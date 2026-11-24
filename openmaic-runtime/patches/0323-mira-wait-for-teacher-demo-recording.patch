@@ -1,0 +1,910 @@
+diff --git a/components/edit/PlaybackChromeRoot.tsx b/components/edit/PlaybackChromeRoot.tsx
+index 0d209b0..40e005a 100644
+--- a/components/edit/PlaybackChromeRoot.tsx
++++ b/components/edit/PlaybackChromeRoot.tsx
+@@ -41,10 +41,10 @@ import {
+   saveActionResumePosition,
+ } from '@/lib/playback/action-resume';
+ import { loadCursor, saveCursor, type PlaybackCursor } from '@/lib/playback/cursor';
+-import { ActionEngine } from '@/lib/action/engine';
++import { ActionEngine, type WidgetMessageCallback } from '@/lib/action/engine';
+ import { createAudioPlayer } from '@/lib/utils/audio-player';
+ import { useDiscussionTTS } from '@/lib/hooks/use-discussion-tts';
+-import { createWidgetIframePlayback, supportsRecordedWidgetReadiness, useWidgetIframeStore } from '@/lib/store/widget-iframe';
++import { createWidgetIframePlayback, requestsWidgetDemoResult, supportsRecordedWidgetReadiness, supportsWidgetDemoRecording, supportsWidgetDemoResult, useWidgetIframeStore } from '@/lib/store/widget-iframe';
+ import type { AudioIndicatorState } from '@/components/roundtable/audio-indicator';
+ import type { Action, DiscussionAction, SpeechAction } from '@/lib/types/action';
+ import { cn } from '@/lib/utils';
+@@ -941,7 +941,12 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
+         // Recorded student widgets use the document that this engine started on.
+         // Other widgets keep the existing lazy per-scene callback lookup.
+         const sceneIdForWidget = currentScene.id;
+-        const widgetSendMessage = (type: string, payload: Record<string, unknown>) => {
++        const widgetSendMessage: WidgetMessageCallback = (type, payload, demoResult) => {
++          if (demoResult) {
++            if (currentScene.content.type !== 'interactive' || !supportsWidgetDemoResult(currentScene.content.html)
++              || (demoResult.recording && !supportsWidgetDemoRecording(currentScene.content.html))) return;
++            return widgetGate?.waitForDemoResult(payload, demoResult.signal, demoResult.recording);
++          }
+           if (widgetGate) widgetGate.send(type, payload);
+           else useWidgetIframeStore.getState().getSendMessage(sceneIdForWidget)?.(type, payload);
+         };
+@@ -957,6 +962,11 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
+         const engine = new PlaybackEngine([currentScene], actionEngine, audioPlayerRef.current, {
+           requireScriptedDiscussions: studentMode,
+           isSpeechManagedByPage: actionId => managedPageSpeech.has(actionId),
++          onWidgetDemoPlaybackIssue: () => {
++            if (!cancelled && engineRef.current === engine) {
++              toast.error('老师的演示还没完成，请点播放再试。');
++            }
++          },
+           onModeChange: (mode) => {
+             setEngineMode(mode);
+             // Interactive pages keep their own teacher lines quiet meanwhile.
+@@ -1250,12 +1260,14 @@ export const PlaybackChromeRoot = forwardRef<PlaybackChromeRootHandle, PlaybackC
+         activeSceneIdRef.current = currentScene.id;
+         if (studentMode && currentScene.type === 'interactive' && currentScene.content.type === 'interactive'
+           && !currentScene.miraActivityPersistence && !currentScene.miraActivity
+-          && supportsRecordedWidgetReadiness(currentScene.content.html)
++          && supportsRecordedWidgetReadiness(currentScene.content.html, requestsWidgetDemoResult(currentScene.actions))
+           && currentScene.actions?.some(action => action.type.startsWith('widget_'))) {
+           const classroomId = currentScene.stageId;
+           widgetGate = createWidgetIframePlayback({
+             classroomId,
+             sceneId: currentScene.id,
++            playDemoRecording: (recording, signal) =>
++              audioPlayerRef.current.playDemoRecording(recording, classroomId, signal),
+             isCurrent: () => {
+               const state = useStageStore.getState();
+               return !cancelled && engineRef.current === engine && state.stage?.id === classroomId
+diff --git a/components/scene-renderers/InteractiveIframeHost.tsx b/components/scene-renderers/InteractiveIframeHost.tsx
+index b288bb2..8d9e812 100644
+--- a/components/scene-renderers/InteractiveIframeHost.tsx
++++ b/components/scene-renderers/InteractiveIframeHost.tsx
+@@ -3,7 +3,7 @@
+ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+ import { createPortal } from 'react-dom';
+ import { toast } from 'sonner';
+-import { supportsRecordedWidgetReadiness, useWidgetIframeStore, type ReadyWidgetIframe } from '@/lib/store/widget-iframe';
++import { requestsWidgetDemoResult, supportsRecordedWidgetReadiness, useWidgetIframeStore, type ReadyWidgetIframe } from '@/lib/store/widget-iframe';
+ import {
+   useInteractiveIframePool,
+   type IframePoolEntry,
+@@ -159,15 +159,20 @@ export function InteractiveIframeHost({ container }: { container?: HTMLElement |
+ 
+   return createPortal(
+     <>
+-      {Object.entries(entries).map(([sceneId, entry]) => (
+-        <PooledIframe
+-          key={`${classroomGeneration}:${sceneId}:${studentMode && supportsRecordedWidgetReadiness(entry.srcDoc) ? entry.documentGeneration : 0}`}
+-          sceneId={sceneId}
+-          entry={entry}
+-          compactViewport={compactViewport}
+-          visible={entry.owner !== null && sceneId === activeSceneId}
+-        />
+-      ))}
++      {Object.entries(entries).map(([sceneId, entry]) => {
++        const actions = classroomScenes.find(scene => scene.id === sceneId)?.actions;
++        const recordedWidget = studentMode && supportsRecordedWidgetReadiness(entry.srcDoc, requestsWidgetDemoResult(actions));
++        return (
++          <PooledIframe
++            key={`${classroomGeneration}:${sceneId}:${recordedWidget ? entry.documentGeneration : 0}`}
++            sceneId={sceneId}
++            entry={entry}
++            compactViewport={compactViewport}
++            visible={entry.owner !== null && sceneId === activeSceneId}
++            recordedWidget={recordedWidget}
++          />
++        );
++      })}
+     </>,
+     portalTarget,
+   );
+@@ -178,6 +183,7 @@ interface PooledIframeProps {
+   readonly entry: IframePoolEntry;
+   readonly compactViewport: boolean;
+   readonly visible: boolean;
++  readonly recordedWidget: boolean;
+ }
+ 
+ /**
+@@ -197,7 +203,7 @@ interface PooledIframeProps {
+  * works correctly with a null origin because the host sends with
+  * targetOrigin='*'.
+  */
+-function PooledIframe({ sceneId, entry, visible, compactViewport }: PooledIframeProps) {
++function PooledIframe({ sceneId, entry, visible, compactViewport, recordedWidget }: PooledIframeProps) {
+   const { t } = useI18n();
+   const studentMode = useMiraStudentRuntime();
+   const runtimeEvents = useMiraStudentRuntimeEvents();
+@@ -447,7 +453,6 @@ function PooledIframe({ sceneId, entry, visible, compactViewport }: PooledIframe
+   shownRef.current = shown;
+   const documentReady = !!source && loadedSource === source
+     && (!needsCheckpoint || readyCheckpoint === checkpointKey) && mathOperationReady;
+-  const recordedWidget = supportsRecordedWidgetReadiness(entry.srcDoc);
+   useLayoutEffect(() => {
+     const frame = iframeRef.current;
+     const target = frame?.contentWindow;
+diff --git a/lib/action/engine.ts b/lib/action/engine.ts
+index 7829c86..043d79c 100644
+--- a/lib/action/engine.ts
++++ b/lib/action/engine.ts
+@@ -33,6 +33,7 @@ import type {
+   WbEditCodeAction,
+   WidgetHighlightAction,
+   WidgetSetStateAction,
++  WidgetDemoRecording,
+   WidgetAnnotationAction,
+   WidgetRevealAction,
+ } from '@/lib/types/action';
+@@ -156,7 +157,11 @@ export function resolveActionVideoMedia(
+ // ==================== ActionEngine ====================
+ 
+ /** Callback for sending messages to widget iframe */
+-export type WidgetMessageCallback = (type: string, payload: Record<string, unknown>) => void;
++export type WidgetMessageCallback = (
++  type: string,
++  payload: Record<string, unknown>,
++  demoResult?: { signal?: AbortSignal; recording?: WidgetDemoRecording },
++) => void | Promise<void>;
+ 
+ export interface ActionExecutionOptions {
+   silent?: boolean;
+@@ -264,7 +269,7 @@ export class ActionEngine {
+       case 'widget_highlight':
+         return this.executeWidgetHighlight(action as WidgetHighlightAction);
+       case 'widget_setState':
+-        return this.executeWidgetSetState(action as WidgetSetStateAction);
++        return this.executeWidgetSetState(action as WidgetSetStateAction, options);
+       case 'widget_annotation':
+         return this.executeWidgetAnnotation(action as WidgetAnnotationAction);
+       case 'widget_reveal':
+@@ -866,9 +871,18 @@ export class ActionEngine {
+   }
+ 
+   /** Execute widget setState action */
+-  private async executeWidgetSetState(action: WidgetSetStateAction): Promise<void> {
+-    this.sendWidgetMessage('SET_WIDGET_STATE', { state: action.state, content: action.content });
+-    // Quick delay for state change to propagate
++  private async executeWidgetSetState(action: WidgetSetStateAction, options: ActionExecutionOptions): Promise<void> {
++    const payload = { state: action.state, content: action.content };
++    if (action.waitForDemoResult === true) {
++      const confirmation = this.widgetMessageCallback?.('SET_WIDGET_STATE', payload, {
++        signal: options.signal,
++        ...(action.demoRecording && { recording: action.demoRecording }),
++      });
++      if (!confirmation) throw new Error('Teacher demonstration result is unavailable');
++      await confirmation;
++      return;
++    }
++    this.sendWidgetMessage('SET_WIDGET_STATE', payload);
+     await delay(WIDGET_MS);
+   }
+ 
+diff --git a/lib/playback/engine.ts b/lib/playback/engine.ts
+index 7f5bc18..d3a9963 100644
+--- a/lib/playback/engine.ts
++++ b/lib/playback/engine.ts
+@@ -96,6 +96,7 @@ export class PlaybackEngine {
+   private browserTTSPausedChunks: string[] = []; // remaining chunks saved on pause (for cancel+re-speak)
+   private speechTimerRemaining: number = 0; // remaining ms (set on pause)
+   private playbackGeneration: number = 0;
++  private pendingDemoResult: AbortController | undefined;
+ 
+   constructor(
+     scenes: Scene[],
+@@ -605,6 +606,8 @@ export class PlaybackEngine {
+ 
+   private invalidatePlaybackGeneration(): number {
+     this.playbackGeneration += 1;
++    this.pendingDemoResult?.abort();
++    this.pendingDemoResult = undefined;
+     return this.playbackGeneration;
+   }
+ 
+@@ -691,6 +694,31 @@ export class PlaybackEngine {
+     // is the desired behaviour for speech (user may have only heard half).
+     this.callbacks.onProgress?.(this.getSnapshot());
+ 
++    if (action.type === 'widget_setState' && action.waitForDemoResult === true) {
++      // Discard the preceding ended audio element so Play retries this action.
++      // The cursor moves only after this attempt confirms a result.
++      this.audioPlayer.stop();
++      const pending = new AbortController();
++      this.pendingDemoResult = pending;
++      try {
++        await this.actionEngine.execute(action, { signal: pending.signal });
++      } catch (error) {
++        if (this.isCurrentGeneration(generation) && this.mode === 'playing'
++          && !(error instanceof DOMException && error.name === 'AbortError')) {
++          this.pause();
++          this.callbacks.onWidgetDemoPlaybackIssue?.();
++        }
++        return;
++      } finally {
++        if (this.pendingDemoResult === pending) this.pendingDemoResult = undefined;
++      }
++      if (this.isCurrentGeneration(generation) && this.mode === 'playing') {
++        this.actionIndex++;
++        this.processNext(generation);
++      }
++      return;
++    }
++
+     this.actionIndex++;
+ 
+     switch (action.type) {
+diff --git a/lib/playback/types.ts b/lib/playback/types.ts
+index 8ca2aa6..b326bb8 100644
+--- a/lib/playback/types.ts
++++ b/lib/playback/types.ts
+@@ -45,6 +45,7 @@ export interface PlaybackEngineCallbacks {
+   /** Only a completed prerecorded audio element, never a cursor or reading timer. */
+   onRecordedSpeechEnd?: (actionId: string) => void;
+   onAudioPlaybackIssue?: (issue: AudioPlaybackIssue) => void;
++  onWidgetDemoPlaybackIssue?: () => void;
+   onTextDelta?: (content: string) => void;
+   onSpeakerChange?: (role: string) => void;
+   onEffectFire?: (effect: Effect) => void;
+diff --git a/lib/store/widget-iframe.ts b/lib/store/widget-iframe.ts
+index b3b1732..84fab64 100644
+--- a/lib/store/widget-iframe.ts
++++ b/lib/store/widget-iframe.ts
+@@ -5,6 +5,7 @@
+  */
+ 
+ import { create } from 'zustand';
++import type { Action, WidgetDemoRecording } from '@/lib/types/action';
+ import { useInteractiveIframePool } from './interactive-iframe-pool';
+ 
+ export interface ReadyWidgetIframe {
+@@ -88,12 +89,27 @@ export const useWidgetIframeStore = create<WidgetIframeState>((set, get) => ({
+ }));
+ 
+ const WIDGET_READY_TIMEOUT_MS = 10_000;
++const WIDGET_DEMO_TIMEOUT_MS = 10_000;
++const WIDGET_DEMO_RESULT = 'mira:widget-demo-result';
+ 
+-export function supportsRecordedWidgetReadiness(html: string | undefined): boolean {
+-  return !!html?.includes('data-courseware-reused-audio')
++export function requestsWidgetDemoResult(actions: readonly Action[] | undefined): boolean {
++  return !!actions?.some(action => action.type === 'widget_setState' && action.waitForDemoResult === true);
++}
++
++export function supportsWidgetDemoResult(html: string | undefined): boolean {
++  return !!html?.includes(WIDGET_DEMO_RESULT)
+     && !html.includes('<meta name="mira-activity-checkpoint" content="v1">');
+ }
+ 
++export function supportsWidgetDemoRecording(html: string | undefined): boolean {
++  return supportsWidgetDemoResult(html) && !!html?.includes('recording-ready');
++}
++
++export function supportsRecordedWidgetReadiness(html: string | undefined, waitForDemo = false): boolean {
++  return !!html && !html.includes('<meta name="mira-activity-checkpoint" content="v1">')
++    && (html.includes('data-courseware-reused-audio') || (waitForDemo && supportsWidgetDemoResult(html)));
++}
++
+ /** Playback waits for the active document before it can emit any timeline actions. */
+ export function createWidgetIframePlayback(options: {
+   classroomId: string;
+@@ -101,10 +117,12 @@ export function createWidgetIframePlayback(options: {
+   isCurrent: () => boolean;
+   onWaiting: (waiting: boolean) => void;
+   onUnavailable: (reason: 'timeout' | 'replaced') => void;
++  playDemoRecording?: (recording: WidgetDemoRecording, signal: AbortSignal) => Promise<void>;
+ }) {
+   let disposed = false;
+   let endWait: (() => void) | undefined;
+   let releaseLease: (() => void) | undefined;
++  let cancelDemo: (() => void) | undefined;
+   let held: ReadyWidgetIframe | undefined;
+ 
+   const currentEntry = () => {
+@@ -124,6 +142,7 @@ export function createWidgetIframePlayback(options: {
+     return true;
+   };
+   const detach = () => {
++    cancelDemo?.();
+     releaseLease?.();
+     releaseLease = undefined;
+     held = undefined;
+@@ -181,6 +200,99 @@ export function createWidgetIframePlayback(options: {
+         held.target.postMessage({ type, ...payload }, '*');
+       }
+     },
++    waitForDemoResult(
++      payload: Record<string, unknown>,
++      signal?: AbortSignal,
++      recording?: WidgetDemoRecording,
++    ): Promise<void> {
++      const lease = held;
++      const active = () => !disposed && !!lease && currentEntry()?.lease === lease && options.isCurrent();
++      if (!lease || signal?.aborted || cancelDemo || !active() || !currentEntry()?.visible) {
++        return Promise.reject(new Error('Teacher demonstration frame is unavailable'));
++      }
++      // The port is transferred only to the exact visible document. An ordinary
++      // frame event and the previous attempt's port cannot complete this action.
++      const channel = new MessageChannel();
++      const recordingAbort = recording ? new AbortController() : undefined;
++      const wasInert = lease.frame.inert;
++      lease.frame.inert = true;
++      return new Promise<void>((resolve, reject) => {
++        let hostFrame: number | undefined;
++        let recordingStarted = false;
++        let recordingFinished = false;
++        const finish = (error?: Error | DOMException) => {
++          if (cancelDemo !== abort) return;
++          cancelDemo = undefined;
++          clearTimeout(timer);
++          if (hostFrame !== undefined) cancelAnimationFrame(hostFrame);
++          unsubscribeFrame();
++          signal?.removeEventListener('abort', abort);
++          lease.frame.inert = wasInert;
++          channel.port1.onmessage = null;
++          if (error) {
++            recordingAbort?.abort();
++            channel.port1.postMessage({ type: 'cancel' });
++          } else if (recording) {
++            channel.port1.postMessage({ type: 'accepted' });
++          }
++          channel.port1.close();
++          channel.port2.close();
++          if (error) reject(error);
++          else resolve();
++        };
++        const abort = () => finish(new DOMException('Teacher demonstration cancelled', 'AbortError'));
++        const unavailable = () => finish(new Error('Teacher demonstration result is unavailable'));
++        const timer = setTimeout(unavailable, WIDGET_DEMO_TIMEOUT_MS);
++        const unsubscribeFrame = useWidgetIframeStore.subscribe(() => {
++          if (!active()) abort();
++          else if (!currentEntry()?.visible) unavailable();
++        });
++        cancelDemo = abort;
++        signal?.addEventListener('abort', abort, { once: true });
++        const canContinue = () => {
++          if (cancelDemo !== abort) return false;
++          if (!active() || signal?.aborted) { abort(); return false; }
++          if (!currentEntry()?.visible) { unavailable(); return false; }
++          return true;
++        };
++        channel.port1.onmessage = ({ data }) => {
++          if (!canContinue() || data?.type !== WIDGET_DEMO_RESULT) return;
++          if (data.status === 'unavailable') {
++            unavailable();
++          } else if (data.status === 'recording-ready' && data.level === 1 && recording && recordingAbort && !recordingStarted) {
++            const play = options.playDemoRecording;
++            if (!play) { unavailable(); return; }
++            recordingStarted = true;
++            // The held game cannot advance until this attempt's real recording ends.
++            void play(recording, recordingAbort.signal).then(() => {
++              if (!canContinue()) return;
++              recordingFinished = true;
++              channel.port1.postMessage({ type: 'release' });
++            }).catch(unavailable);
++          } else if (data.status === 'frame-rendered' && data.level === 1 && hostFrame === undefined
++            && (!recording || recordingFinished)) {
++            // The iframe drew its result. Leave a host rendering opportunity
++            // between two frame callbacks, within the existing deadline.
++            hostFrame = requestAnimationFrame(() => {
++              if (!canContinue()) return;
++              hostFrame = requestAnimationFrame(() => {
++                if (canContinue()) finish();
++              });
++            });
++          }
++        };
++        try {
++          lease.target.postMessage({
++            type: 'SET_WIDGET_STATE',
++            ...payload,
++            waitForDemoResult: true,
++            ...(recording && { waitForRecording: true }),
++          }, '*', [channel.port2]);
++        } catch {
++          unavailable();
++        }
++      });
++    },
+     cancel,
+     dispose() {
+       disposed = true;
+diff --git a/lib/types/action.ts b/lib/types/action.ts
+index a8f6b3a..bbf7d0d 100644
+--- a/lib/types/action.ts
++++ b/lib/types/action.ts
+@@ -36,6 +36,7 @@ export type {
+   DiscussionAction,
+   WidgetHighlightAction,
+   WidgetSetStateAction,
++  WidgetDemoRecording,
+   WidgetAnnotationAction,
+   WidgetRevealAction,
+   Action,
+diff --git a/lib/utils/audio-player.ts b/lib/utils/audio-player.ts
+index f9cf076..97b93ae 100644
+--- a/lib/utils/audio-player.ts
++++ b/lib/utils/audio-player.ts
+@@ -8,6 +8,7 @@
+  */
+ 
+ import { createLogger } from '@/lib/logger';
++import type { WidgetDemoRecording } from '@/lib/types/action';
+ 
+ const log = createLogger('AudioPlayer');
+ const MIRA_STUDENT_AUDIO_GAIN = 10 ** (6 / 20);
+@@ -42,6 +43,7 @@ export class AudioPlayer {
+   private volume: number = 1;
+   private playbackRate: number = 1;
+   private requestToken: number = 0;
++  private cancelDemoRecording: (() => void) | undefined;
+   /** The object URL backing the current audio element, if any. */
+   private blobUrl: string | null = null;
+   /**
+@@ -243,6 +245,7 @@ export class AudioPlayer {
+    * @returns true if audio started playing, false if the referenced audio could not be resolved
+    */
+   public async play(audioId: string, legacyUrl?: string): Promise<boolean> {
++    this.cancelDemoRecording?.();
+     const requestToken = ++this.requestToken;
+     // A new play supersedes any in-flight legacy fetch of the previous one.
+     this.abortLegacyFetch();
+@@ -356,10 +359,65 @@ export class AudioPlayer {
+     }
+   }
+ 
++  /** Play the exact signed textbook asset and complete only on its natural end. */
++  public async playDemoRecording(
++    recording: WidgetDemoRecording,
++    classroomId: string,
++    signal: AbortSignal,
++  ): Promise<void> {
++    const { audioUrl, sha256 } = recording;
++    if (!/^tbpub_[a-f0-9]{24}$/.test(classroomId) || !/^[a-f0-9]{64}$/.test(sha256)
++      || audioUrl !== '/api/classroom-media/' + classroomId + '/audio/' + sha256 + '.wav') {
++      throw new Error('Teacher demonstration recording is not a registered classroom asset');
++    }
++    if (signal.aborted) throw new DOMException('Teacher demonstration recording cancelled', 'AbortError');
++
++    this.stop();
++    const requestToken = this.requestToken;
++    const audio = new Audio();
++    this.audio = audio;
++    audio.src = audioUrl;
++    audio.volume = this.muted ? 0 : this.volume;
++    audio.defaultPlaybackRate = this.playbackRate;
++    audio.playbackRate = this.playbackRate;
++    return new Promise<void>((resolve, reject) => {
++      let settled = false;
++      const finish = (error?: Error | DOMException) => {
++        if (settled) return;
++        settled = true;
++        audio.removeEventListener('ended', ended);
++        audio.removeEventListener('error', failed);
++        signal.removeEventListener('abort', cancel);
++        if (this.cancelDemoRecording === cancel) this.cancelDemoRecording = undefined;
++        if (error) {
++          if (this.audio === audio) this.stopAudioElement();
++          audio.removeAttribute('src');
++          audio.load();
++          reject(error);
++        } else {
++          this.audio = null;
++          resolve();
++        }
++      };
++      const cancel = () => finish(new DOMException('Teacher demonstration recording cancelled', 'AbortError'));
++      const failed = () => finish(new Error('Teacher demonstration recording could not play'));
++      const ended = (event: Event) => {
++        if (event.isTrusted && audio.ended && Number.isFinite(audio.duration) && audio.duration > 0
++          && this.audio === audio && this.requestToken === requestToken && !signal.aborted) finish();
++      };
++      this.cancelDemoRecording = cancel;
++      signal.addEventListener('abort', cancel, { once: true });
++      audio.addEventListener('ended', ended);
++      audio.addEventListener('error', failed);
++      void audio.play().catch(failed);
++    });
++  }
++
+   /**
+    * Pause playback
+    */
+   public pause(): void {
++    this.cancelDemoRecording?.();
+     this.requestToken += 1;
+     if (this.audio && !this.audio.paused) {
+       this.audio.pause();
+@@ -370,6 +428,7 @@ export class AudioPlayer {
+    * Stop playback
+    */
+   public stop(): void {
++    this.cancelDemoRecording?.();
+     this.requestToken += 1;
+     // Cancel a still-fetching legacy narration instead of waiting for it to
+     // settle: the play was superseded and its result is unwanted.
+diff --git a/packages/@openmaic/dsl/src/action.ts b/packages/@openmaic/dsl/src/action.ts
+index 040ef45..9a7c755 100644
+--- a/packages/@openmaic/dsl/src/action.ts
++++ b/packages/@openmaic/dsl/src/action.ts
+@@ -211,10 +211,20 @@ export interface WidgetHighlightAction extends ActionBase {
+   content?: string; // Speech text to accompany the highlight
+ }
+ 
++/** An existing recording scoped to the same textbook classroom. */
++export interface WidgetDemoRecording {
++  audioUrl: string;
++  sha256: string;
++}
++
+ /** Widget SetState — set widget state (e.g., simulation variables) */
+ export interface WidgetSetStateAction extends ActionBase {
+   type: 'widget_setState';
+   state: Record<string, unknown>;
++  /** Wait for the first successful teacher demonstration and its rendered frame. */
++  waitForDemoResult?: true;
++  /** Play one registered recording before releasing the held demonstration. */
++  demoRecording?: WidgetDemoRecording;
+   content?: string; // Speech text to accompany the state change
+ }
+ 
+diff --git a/packages/@openmaic/dsl/src/validate.ts b/packages/@openmaic/dsl/src/validate.ts
+index 45bc0d6..d3a3fc7 100644
+--- a/packages/@openmaic/dsl/src/validate.ts
++++ b/packages/@openmaic/dsl/src/validate.ts
+@@ -161,6 +161,21 @@ function checkAction(doc: unknown, path: string, errors: ValidationIssue[]): voi
+     });
+     return; // can't check variant fields without a known type
+   }
++  if (doc.waitForDemoResult !== undefined && (doc.type !== 'widget_setState' || doc.waitForDemoResult !== true)) {
++    errors.push({ path: `${path}/waitForDemoResult`, message: 'expected true on a widget_setState action' });
++  }
++  const recording = doc.demoRecording;
++  if (recording !== undefined && (
++    doc.type !== 'widget_setState' || doc.waitForDemoResult !== true || !isObject(doc.state)
++    || doc.state.pause !== false || 'demo' in doc.state || 'level' in doc.state || doc.state.restart
++    || !isObject(recording) || Object.keys(recording).length !== 2
++    || typeof recording.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(recording.sha256)
++    || typeof recording.audioUrl !== 'string'
++    || !/^\/api\/classroom-media\/[A-Za-z0-9_-]+\/(?:media\/recording-|audio\/)[a-f0-9]{64}\.wav$/.test(recording.audioUrl)
++    || !recording.audioUrl.endsWith(recording.sha256 + '.wav')
++  )) {
++    errors.push({ path: path + '/demoRecording', message: 'expected a registered recording on a paused demonstration release' });
++  }
+   for (const [field, kind] of Object.entries(ACTION_REQUIRED_FIELDS[doc.type])) {
+     const value = doc[field];
+     if (value === undefined) {
+diff --git a/tests/playback/teacher-demo-result.test.ts b/tests/playback/teacher-demo-result.test.ts
+new file mode 100644
+index 0000000..5748b69
+--- /dev/null
++++ b/tests/playback/teacher-demo-result.test.ts
+@@ -0,0 +1,328 @@
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import { ActionEngine } from '@/lib/action/engine';
++import { PlaybackEngine } from '@/lib/playback/engine';
++import { useStageStore } from '@/lib/store/stage';
++import { useInteractiveIframePool } from '@/lib/store/interactive-iframe-pool';
++import { createWidgetIframePlayback, supportsWidgetDemoRecording, useWidgetIframeStore } from '@/lib/store/widget-iframe';
++import type { Action, WidgetDemoRecording } from '@/lib/types/action';
++import type { Scene } from '@/lib/types/stage';
++import { AudioPlayer } from '@/lib/utils/audio-player';
++
++type PortHandler = (event: { data: unknown }) => void;
++
++class LocalPort {
++  onmessage: PortHandler | null = null;
++  peer?: LocalPort;
++  closed = false;
++  postMessage(data: unknown) {
++    if (!this.closed && !this.peer?.closed) this.peer?.onmessage?.({ data });
++  }
++  close() { this.closed = true; }
++}
++
++class LocalChannel {
++  port1 = new LocalPort();
++  port2 = new LocalPort();
++  constructor() {
++    this.port1.peer = this.port2;
++    this.port2.peer = this.port1;
++  }
++}
++
++const classroomId = 'room';
++const result = { type: 'mira:widget-demo-result', status: 'frame-rendered', level: 1 };
++const cleanup: (() => void)[] = [];
++const publishedClassroom = 'tbpub_' + 'a'.repeat(24);
++const sha256 = 'a'.repeat(64);
++const recording: WidgetDemoRecording = {
++  sha256,
++  audioUrl: '/api/classroom-media/' + publishedClassroom + '/audio/' + sha256 + '.wav',
++};
++const ready = { ...result, status: 'recording-ready' };
++
++function lesson(
++  waitForDemoResult = true,
++  precedingSpeech = false,
++  playDemoRecording?: (recording: WidgetDemoRecording, signal: AbortSignal) => Promise<void>,
++) {
++  const sceneId = 'game';
++  const portMessages = vi.fn<(message: unknown, target: string, transfer?: LocalPort[]) => void>();
++  const target = { postMessage: portMessages } as unknown as Window;
++  const frame = { isConnected: true, inert: false, contentWindow: target } as HTMLIFrameElement;
++  const pool = useInteractiveIframePool.getState();
++  pool.configureClassroom(classroomId, []);
++  pool.mount(sceneId, { srcDoc: '<script>/* fixture */</script>' });
++  const documentGeneration = useInteractiveIframePool.getState().entries[sceneId].documentGeneration;
++  const lease = { classroomId, sceneId, documentGeneration, frame, target };
++  useWidgetIframeStore.getState().registerReadyIframe(lease, true);
++
++  const gate = createWidgetIframePlayback({
++    classroomId, sceneId, isCurrent: () => true, onWaiting: vi.fn(), onUnavailable: vi.fn(), playDemoRecording,
++  });
++  const send = new ActionEngine(useStageStore, null, (type, payload, waiting) => {
++    if (waiting) return gate.waitForDemoResult(payload, waiting.signal, waiting.recording);
++    return gate.send(type, payload);
++  });
++  const actions: Action[] = [{
++    id: 'release-demo', type: 'widget_setState', state: { pause: false },
++    ...(waitForDemoResult ? { waitForDemoResult: true } : {}),
++    ...(playDemoRecording && { demoRecording: recording }),
++  }, { id: 'after-demo', type: 'speech', text: 'The first move succeeded.', audioId: 'after' }];
++  if (precedingSpeech) {
++    actions.unshift({ id: 'before-demo', type: 'speech', text: 'Watch the teacher.', audioId: 'before' });
++  }
++  const scene = { id: sceneId, stageId: classroomId, type: 'interactive', actions } as Scene;
++  let ended: (() => void) | undefined;
++  let activeAudio = false;
++  const resumeAudio = vi.fn(async () => true);
++  const audio = {
++    play: vi.fn(async () => { activeAudio = true; return true; }),
++    onEnded: vi.fn((callback: () => void) => { ended = callback; }),
++    stop: vi.fn(() => { activeAudio = false; }),
++    hasActiveAudio: vi.fn(() => activeAudio),
++    resume: resumeAudio,
++    isPlaying: vi.fn(() => false),
++  } as unknown as AudioPlayer;
++  const onSpeechStart = vi.fn();
++  const onWidgetDemoPlaybackIssue = vi.fn();
++  const playback = new PlaybackEngine([scene], send, audio, { onSpeechStart, onWidgetDemoPlaybackIssue });
++  gate.run(() => playback.start(), () => true);
++  cleanup.push(() => {
++    playback.stop();
++    gate.dispose();
++  });
++  return { playback, gate, frame, lease, portMessages, onSpeechStart, onWidgetDemoPlaybackIssue, resumeAudio,
++    finishAudio: () => ended?.(),
++    reply: (attempt: number, data = result) => portMessages.mock.calls[attempt]?.[2]?.[0].postMessage(data) };
++}
++
++beforeEach(() => {
++  vi.useFakeTimers();
++  vi.stubGlobal('MessageChannel', LocalChannel);
++  let frameId = 0;
++  const frames = new Map<number, ReturnType<typeof setTimeout>>();
++  vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
++    const id = ++frameId;
++    frames.set(id, setTimeout(() => {
++      frames.delete(id);
++      callback(performance.now());
++    }, 16));
++    return id;
++  });
++  vi.stubGlobal('cancelAnimationFrame', (id: number) => {
++    clearTimeout(frames.get(id));
++    frames.delete(id);
++  });
++  useInteractiveIframePool.getState().reset();
++  useWidgetIframeStore.setState({ readyByScene: {}, sendMessageByScene: {}, activeSceneId: null });
++});
++
++afterEach(() => {
++  cleanup.splice(0).forEach(dispose => dispose());
++  vi.unstubAllGlobals();
++  vi.useRealTimers();
++});
++
++describe('teacher demonstration result', () => {
++  it('keeps the result line behind a delayed confirmation and two host frame callbacks', async () => {
++    const run = lesson();
++    setTimeout(() => run.reply(0), 700);
++    run.reply(0, { ...result, level: 2 });
++    run.reply(0, { ...result, status: 'painted' });
++    expect(run.frame.inert).toBe(true);
++    await vi.advanceTimersByTimeAsync(699);
++    expect(run.playback.getSnapshot().actionIndex).toBe(0);
++    expect(run.onSpeechStart).not.toHaveBeenCalled();
++    await vi.advanceTimersByTimeAsync(1);
++    expect(run.onSpeechStart).not.toHaveBeenCalled();
++    await vi.advanceTimersByTimeAsync(16);
++    expect(run.onSpeechStart).not.toHaveBeenCalled();
++    expect(run.frame.inert).toBe(true);
++    await vi.advanceTimersByTimeAsync(16);
++    expect(run.onSpeechStart).toHaveBeenCalledExactlyOnceWith('The first move succeeded.');
++    expect(run.frame.inert).toBe(false);
++    expect(run.onWidgetDemoPlaybackIssue).not.toHaveBeenCalled();
++  });
++
++  it('times out at the original action and retries with a fresh port', async () => {
++    const run = lesson();
++    await vi.advanceTimersByTimeAsync(10_000);
++    expect(run.onWidgetDemoPlaybackIssue).toHaveBeenCalledTimes(1);
++    expect(run.playback.getMode()).toBe('paused');
++    expect(run.playback.getSnapshot().actionIndex).toBe(0);
++    expect(run.onSpeechStart).not.toHaveBeenCalled();
++    expect(run.frame.inert).toBe(false);
++    run.playback.resume();
++    expect(run.portMessages).toHaveBeenCalledTimes(2);
++    run.reply(0);
++    await vi.advanceTimersByTimeAsync(700);
++    expect(run.onSpeechStart).not.toHaveBeenCalled();
++    run.reply(1);
++    await vi.advanceTimersByTimeAsync(32);
++    expect(run.onSpeechStart).toHaveBeenCalledTimes(1);
++  });
++
++  it('cancels the host frame wait on pause and discards the old attempt on retry', async () => {
++    const run = lesson();
++    run.reply(0);
++    await vi.advanceTimersByTimeAsync(16);
++    run.playback.pause();
++    expect(run.frame.inert).toBe(false);
++    run.playback.resume();
++    run.reply(0);
++    await vi.advanceTimersByTimeAsync(700);
++    expect(run.onSpeechStart).not.toHaveBeenCalled();
++    expect(run.onWidgetDemoPlaybackIssue).not.toHaveBeenCalled();
++    run.reply(1);
++    await vi.advanceTimersByTimeAsync(32);
++    expect(run.onSpeechStart).toHaveBeenCalledTimes(1);
++  });
++
++  it('retries the demo after a preceding narration has naturally ended', async () => {
++    const run = lesson(true, true);
++    run.finishAudio();
++    run.playback.pause();
++    run.playback.resume();
++    expect(run.resumeAudio).not.toHaveBeenCalled();
++    expect(run.portMessages).toHaveBeenCalledTimes(2);
++    expect(run.onSpeechStart).toHaveBeenCalledExactlyOnceWith('Watch the teacher.');
++    run.reply(1);
++    await vi.advanceTimersByTimeAsync(32);
++    expect(run.onSpeechStart).toHaveBeenLastCalledWith('The first move succeeded.');
++  });
++
++  it('drops the pending confirmation when changing to another classroom', async () => {
++    const run = lesson();
++    const oldPort = run.portMessages.mock.calls[0][2]?.[0];
++    useInteractiveIframePool.getState().configureClassroom('replacement-room', []);
++    run.playback.stop();
++    run.gate.dispose();
++    run.reply(0);
++    await vi.advanceTimersByTimeAsync(10_000);
++    expect(oldPort?.closed).toBe(true);
++    expect(run.frame.inert).toBe(false);
++    expect(run.playback.getMode()).toBe('idle');
++    expect(run.onSpeechStart).not.toHaveBeenCalled();
++    expect(run.onWidgetDemoPlaybackIssue).not.toHaveBeenCalled();
++  });
++
++  it('cancels the host frame wait when the active document is hidden by a different scene', async () => {
++    const run = lesson();
++    run.reply(0);
++    await vi.advanceTimersByTimeAsync(16);
++    const store = useWidgetIframeStore.getState();
++    store.setActiveScene('next-scene');
++    store.setReadyIframeVisible(run.lease, false);
++    run.reply(0);
++    await vi.advanceTimersByTimeAsync(0);
++    expect(run.frame.inert).toBe(false);
++    expect(run.playback.getMode()).toBe('paused');
++    expect(run.playback.getSnapshot().actionIndex).toBe(0);
++    expect(run.onSpeechStart).not.toHaveBeenCalled();
++  });
++
++  it('retains the original deadline while the host is waiting for its next frame', async () => {
++    const run = lesson();
++    await vi.advanceTimersByTimeAsync(9_975);
++    run.reply(0);
++    await vi.advanceTimersByTimeAsync(40);
++    expect(run.playback.getMode()).toBe('paused');
++    expect(run.playback.getSnapshot().actionIndex).toBe(0);
++    expect(run.onSpeechStart).not.toHaveBeenCalled();
++    expect(run.onWidgetDemoPlaybackIssue).toHaveBeenCalledTimes(1);
++  });
++
++  it('starts only after the correct held acknowledgement and waits for the recording before releasing', async () => {
++    let end!: () => void;
++    const play = vi.fn(() => new Promise<void>(resolve => { end = resolve; }));
++    const run = lesson(true, false, play);
++    const [message, , ports] = run.portMessages.mock.calls[0];
++    expect(message).toMatchObject({ waitForDemoResult: true, waitForRecording: true });
++    expect(message).not.toHaveProperty('demoRecording');
++    const game = vi.fn();
++    ports![0].onmessage = game;
++    run.reply(0, { ...ready, level: 2 });
++    run.reply(0);
++    expect(play).not.toHaveBeenCalled();
++    run.reply(0, ready);
++    run.reply(0, ready);
++    run.reply(0);
++    await vi.advanceTimersByTimeAsync(2_550);
++    expect(play).toHaveBeenCalledExactlyOnceWith(recording, expect.any(AbortSignal));
++    expect(game).not.toHaveBeenCalled();
++    expect(run.playback.getSnapshot().actionIndex).toBe(0);
++    end();
++    await vi.advanceTimersByTimeAsync(0);
++    expect(game).toHaveBeenCalledExactlyOnceWith({ data: { type: 'release' } });
++    run.reply(0);
++    await vi.advanceTimersByTimeAsync(32);
++    expect(game).toHaveBeenLastCalledWith({ data: { type: 'accepted' } });
++    expect(run.onSpeechStart).toHaveBeenCalledTimes(1);
++  });
++
++  it('stops the recording on pause and never sends release from a stale completion', async () => {
++    const ends: Array<() => void> = [];
++    const play = vi.fn((_cue: WidgetDemoRecording, _signal: AbortSignal) =>
++      new Promise<void>(resolve => { ends.push(resolve); }));
++    const run = lesson(true, false, play);
++    const oldGame = vi.fn();
++    run.portMessages.mock.calls[0][2]![0].onmessage = oldGame;
++    run.reply(0, ready);
++    run.playback.pause();
++    expect(play.mock.calls[0][1].aborted).toBe(true);
++    expect(oldGame).toHaveBeenCalledExactlyOnceWith({ data: { type: 'cancel' } });
++    run.playback.resume();
++    const newGame = vi.fn();
++    run.portMessages.mock.calls[1][2]![0].onmessage = newGame;
++    run.reply(1, ready);
++    ends[0]();
++    await vi.advanceTimersByTimeAsync(0);
++    expect(newGame).not.toHaveBeenCalled();
++    expect(run.onSpeechStart).not.toHaveBeenCalled();
++    ends[1]();
++    await vi.advanceTimersByTimeAsync(0);
++    expect(newGame).toHaveBeenCalledExactlyOnceWith({ data: { type: 'release' } });
++  });
++
++  it('aborts a recording on the original deadline and keeps the demo action on the cursor', async () => {
++    const play = vi.fn((_cue: WidgetDemoRecording, _signal: AbortSignal) => new Promise<void>(() => {}));
++    const run = lesson(true, false, play);
++    run.reply(0, ready);
++    await vi.advanceTimersByTimeAsync(10_000);
++    expect(play.mock.calls[0][1].aborted).toBe(true);
++    expect(run.playback.getMode()).toBe('paused');
++    expect(run.playback.getSnapshot().actionIndex).toBe(0);
++    expect(run.onSpeechStart).not.toHaveBeenCalled();
++  });
++
++  it('does not treat an older kit as able to hold for a recording', () => {
++    expect(supportsWidgetDemoRecording('mira:widget-demo-result')).toBe(false);
++    expect(supportsWidgetDemoRecording('mira:widget-demo-result recording-ready')).toBe(true);
++  });
++
++  it('refuses a foreign recording URL or SHA before creating an audio element', async () => {
++    const construct = vi.fn();
++    vi.stubGlobal('Audio', construct);
++    const audio = new AudioPlayer();
++    const signal = new AbortController().signal;
++    await expect(audio.playDemoRecording({ ...recording, audioUrl: '/unknown.wav' }, publishedClassroom, signal))
++      .rejects.toThrow('not a registered classroom asset');
++    await expect(audio.playDemoRecording({ ...recording, sha256: 'b'.repeat(64) }, publishedClassroom, signal))
++      .rejects.toThrow('not a registered classroom asset');
++    await expect(audio.playDemoRecording(recording, 'tbpub_' + 'b'.repeat(24), signal))
++      .rejects.toThrow('not a registered classroom asset');
++    expect(construct).not.toHaveBeenCalled();
++  });
++
++  it('keeps the original delivery and 300 ms sequencing for lessons without the flag', async () => {
++    const run = lesson(false);
++    expect(run.portMessages).toHaveBeenCalledExactlyOnceWith(
++      { type: 'SET_WIDGET_STATE', state: { pause: false }, content: undefined }, '*',
++    );
++    expect(run.frame.inert).toBe(false);
++    await vi.advanceTimersByTimeAsync(299);
++    expect(run.onSpeechStart).not.toHaveBeenCalled();
++    await vi.advanceTimersByTimeAsync(1);
++    expect(run.onSpeechStart).toHaveBeenCalledTimes(1);
++  });
++});

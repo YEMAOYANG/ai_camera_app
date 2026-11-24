@@ -37,6 +37,18 @@ Future<void> captureParentTextbookPreview(
   String name,
 ) async {
   if (!captureParentTextbooks) return;
+  final images = tester
+      .widgetList<Image>(find.byType(Image))
+      .where((image) => image.image is AssetImage)
+      .toList();
+  if (images.isNotEmpty) {
+    final context = tester.element(find.byType(Image).first);
+    await tester.runAsync(() async {
+      await Future.wait(
+        images.map((image) => precacheImage(image.image, context)),
+      );
+    });
+  }
   await tester.pumpAndSettle();
   final boundary = tester.renderObject<RenderRepaintBoundary>(
     find.byKey(parentTextbookPreviewKey),

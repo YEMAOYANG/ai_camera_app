@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "设计制作笔筒",
+  "grade": 1,
+  "description": "画材角从收纳需求出发，选纸材、画图、照图做，再用同一次摆放的两个角度看效果。",
+  "roster": {
+    "teacher": {
+      "name": "小科老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#287B94",
+      "persona": "和孩子观察同一件东西，说明看见什么，慢一点等孩子试。"
+    }
+  },
+  "images": {
+    "desk-scene": {
+      "file": "assets/desk-scene.png"
+    },
+    "material-bench": {
+      "file": "assets/material-bench.png"
+    },
+    "sort-workbench": {
+      "file": "assets/sort-workbench.png"
+    },
+    "photo-workbench": {
+      "file": "assets/photo-workbench.png"
+    },
+    "part-wall-study": {
+      "file": "assets/part-wall-study.png"
+    },
+    "holder-front-study": {
+      "file": "assets/holder-front-study.png"
+    },
+    "design-plan": {
+      "file": "assets/v7/design-plan.png"
+    },
+    "materials-kit": {
+      "file": "assets/v7/materials-kit.png"
+    },
+    "assembled-empty": {
+      "file": "assets/assembled-empty.png"
+    },
+    "family-check": {
+      "file": "assets/family-check.png"
+    },
+    "parts-cart": {
+      "file": "assets/parts-cart.png"
+    },
+    "camera-badge": {
+      "file": "assets/camera-badge.png"
+    },
+    "green-mark": {
+      "file": "assets/green-mark.png"
+    },
+    "part-tall": {
+      "file": "assets/part-tall.png"
+    },
+    "part-low": {
+      "file": "assets/part-low.png"
+    },
+    "part-base": {
+      "file": "assets/part-base.png"
+    },
+    "part-divider": {
+      "file": "assets/part-divider.png"
+    },
+    "part-tray": {
+      "file": "assets/part-tray.png"
+    },
+    "use-tall": {
+      "file": "assets/use-tall.png"
+    },
+    "use-low": {
+      "file": "assets/use-low.png"
+    },
+    "use-base": {
+      "file": "assets/use-base.png"
+    },
+    "use-divider": {
+      "file": "assets/use-divider.png"
+    },
+    "use-tray": {
+      "file": "assets/use-tray.png"
+    },
+    "trial-1-top": {
+      "file": "assets/trial-1-top.png"
+    },
+    "trial-1-side": {
+      "file": "assets/trial-1-side.png"
+    },
+    "trial-2-top": {
+      "file": "assets/trial-2-top.png"
+    },
+    "trial-2-side": {
+      "file": "assets/trial-2-side.png"
+    },
+    "trial-3-top": {
+      "file": "assets/trial-3-top.png"
+    },
+    "trial-3-side": {
+      "file": "assets/trial-3-side.png"
+    },
+    "q1-single": {
+      "file": "assets/q1-single.png"
+    },
+    "q1-split": {
+      "file": "assets/q1-split.png"
+    },
+    "q1-tray": {
+      "file": "assets/q1-tray.png"
+    },
+    "q2-low": {
+      "file": "assets/q2-low.png"
+    },
+    "q2-high": {
+      "file": "assets/q2-high.png"
+    },
+    "q2-flat": {
+      "file": "assets/q2-flat.png"
+    },
+    "q3-both-low": {
+      "file": "assets/q3-both-low.png"
+    },
+    "q3-no-base": {
+      "file": "assets/q3-no-base.png"
+    },
+    "q3-complete": {
+      "file": "assets/q3-complete.png"
+    },
+    "q4-child-tool": {
+      "file": "assets/v7/q4-child-tool.png"
+    },
+    "q4-ask-adult": {
+      "file": "assets/v7/q4-ask-adult.png"
+    },
+    "q4-guess": {
+      "file": "assets/v7/q4-guess.png"
+    },
+    "q5-top": {
+      "file": "assets/q5-top.png"
+    },
+    "q5-side": {
+      "file": "assets/q5-side.png"
+    },
+    "q5-empty": {
+      "file": "assets/q5-empty.png"
+    },
+    "same-load-narrow-base": {
+      "file": "assets/v7/same-load-narrow-base.png"
+    },
+    "same-load-wide-base": {
+      "file": "assets/v7/same-load-wide-base.png"
+    },
+    "low-bin-plan-detail": {
+      "file": "assets/v7/low-bin-plan-detail.png"
+    },
+    "low-bin-trial-detail": {
+      "file": "assets/v7/low-bin-trial-detail.png"
+    },
+    "q4-material-problem": {
+      "file": "assets/v7/q4-material-problem.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "find-a-need",
+      "title": "先看看要收好什么",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "先看看要收好什么",
+        "picture": "desk-scene",
+        "points": [
+          "长尺不乱倒",
+          "短笔露出头",
+          "橡皮一眼能找到"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "画材角刚用过，长尺、短笔和橡皮散在桌上。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先别急着选筒。想一想，我们要收好哪几样？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "长尺高高的，要找能围住它下半截的地方。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "短笔放得太深，手指伸进去就不好抓。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "橡皮可以住在浅浅的小托里，一眼就能找到。"
+        },
+        {
+          "say": "还要想想每一格够不够用，筒放平后站不站得住。"
+        }
+      ]
+    },
+    {
+      "key": "look-at-parts",
+      "title": "笔筒的部件做什么",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "笔筒的部件做什么",
+        "left": {
+          "heading": "看筒壁",
+          "body": "围住长尺的一截"
+        },
+        "left_picture": "part-wall-study",
+        "right": {
+          "heading": "看底和分隔",
+          "body": "托住、隔开、方便取用"
+        },
+        "right_picture": "holder-front-study"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "这个笔筒像一座小站。我们看看它怎样收纳。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "上面是开口，尺子从这里放进去。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "四周的筒壁围着尺子，不让它往旁边滑出去。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "筒口比长尺低，尺头露出来，手能捏住。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "下面的底板托着各格，也让它们站在一块。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "筒壁和浅托分出位置，短笔和橡皮不用挤在一起。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "看清部件做什么，再给这几样文具找位置。"
+        }
+      ]
+    },
+    {
+      "key": "choose-materials",
+      "title": "选材料时，先想用途",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "选材料时，先想用途",
+        "picture": "material-bench",
+        "points": [
+          "高筒围住长尺",
+          "纸板托住各格",
+          "隔片把文具分开"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "找清洁、干燥的旧纸材，做我们这一个笔筒。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图里这些都能挑。先看高低和用处，颜色可以换。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "高筒围住长尺，给它留一个能伸手的开口。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "平平的厚纸板放下面，可以托住几个小格。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "两件容易混在一起，就用隔片把它们分开。"
+        },
+        {
+          "say": "短笔别藏太深。选能让笔头露出来的格。"
+        },
+        {
+          "say": "每个部件都有自己的用处，等你来找。"
+        }
+      ]
+    },
+    {
+      "key": "sort-parts",
+      "title": "把部件送到用途图",
+      "type": "interactive",
+      "page": "sort-parts",
+      "widgetType": "learning-arcade",
+      "startImage": "sort-workbench",
+      "gameAudio": {
+        "sort-first": "choose-materials-6",
+        "sort-next": "sort-parts-13",
+        "sort-mixed": "choose-materials-11",
+        "sort-hint": "sort-parts-14",
+        "sort-help": "sort-parts-15",
+        "sort-praise": "choose-materials-12"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "老师用这辆小车，把部件推到用途图。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "眼前是空高筒。它的筒壁能围住长尺。"
+        },
+        {
+          "highlight": "#parts-first-dock"
+        },
+        {
+          "say": "这张图里，长尺站在高筒里。我要往这边推。"
+        },
+        {
+          "say": "看高筒往哪里走。碰到用途图时，看看它停没停。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "高筒停在长尺的用途图旁。它们的用处对上了。"
+        },
+        {
+          "say": "轮到你。看图再推，推错了先重看用途。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "下一轮有浅托和矮筒。想想哪样更好拿橡皮。"
+        },
+        {
+          "say": "比比它是围住、托住，还是隔开，再推。"
+        },
+        {
+          "say": "绕到部件后面，往它的用途图那边推。"
+        }
+      ],
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "draw-plan",
+      "title": "把想法画到同一张图",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "把想法画到同一张图",
+        "picture": "design-plan",
+        "points": [
+          "画出宽底板",
+          "画好一高一矮两格",
+          "标出浅托和用途"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "部件选好，我们先画一张能看懂的设计图。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "在图边画纸板和纸筒，再连到它们要去的地方。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先把底板画宽些，让三格都有地方站。做好还要试。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "长尺用高格。矮格画两个空圈，留给两支短笔。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "再画个浅托放橡皮。拿橡皮时不用翻找笔。"
+        },
+        {
+          "say": "指着材料小图，按底板、纸筒和浅托来找纸件。"
+        }
+      ]
+    },
+    {
+      "key": "prepare-to-make",
+      "title": "把材料按图找齐",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "把材料按图找齐",
+        "picture": "materials-kit",
+        "points": [
+          "找齐干净的纸件",
+          "在桌面先摆一摆",
+          "要改先记在图上"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "开始制作前，把图放在手边，对着图找材料。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "笔用来给纸件作记号，胶带用来贴牢部件。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看看每一件是否干净，边沿有没有翘起。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "先在底板上空摆一次，留一点伸手的地方。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "如果想换纸筒，就在图上改好，再按新图备料。"
+        },
+        {
+          "say": "剪不动的硬材料先放下，请大人来处理。"
+        }
+      ]
+    },
+    {
+      "key": "build-and-try",
+      "title": "照图做好，再装文具",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "照图做好，再装文具",
+        "left": {
+          "heading": "先把部件固定",
+          "body": "纸筒和浅托贴在底板上"
+        },
+        "left_picture": "assembled-empty",
+        "right": {
+          "heading": "放进去试一下",
+          "body": "尺、短笔和橡皮各找位置"
+        },
+        "right_picture": "trial-1-side"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "在平桌上做。先摆底板，再按图摆好三个部件。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "先别急着粘，看看矮筒会不会挡住浅托。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "位置合适，再用纸胶带把部件固定在底板上。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "筒没有贴牢时，先放回桌面，请大人帮忙。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "现在开始试用。长尺放高筒，短笔放矮筒。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "橡皮放浅托。看看短笔有没有露出一截。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "一次摆好先别换位置。我们从两个方向看看。"
+        },
+        {
+          "say": "这张侧图看不进浅托底。橡皮被前边挡住了。"
+        },
+        {
+          "say": "第一回是尺子、短笔和橡皮，各有自己的格。"
+        }
+      ]
+    },
+    {
+      "key": "take-two-views",
+      "title": "给同一次试用拍两张",
+      "type": "interactive",
+      "page": "take-two-views",
+      "widgetType": "learning-arcade",
+      "startImage": "photo-workbench",
+      "gameAudio": {
+        "photo-load-1": "build-and-try-16",
+        "photo-load-2": "take-two-views-14",
+        "photo-load-3": "take-two-views-15",
+        "photo-top": "compare-photos-7",
+        "photo-side": "compare-photos-14",
+        "photo-hint": "take-two-views-16",
+        "photo-help": "take-two-views-17",
+        "photo-praise": "compare-photos-20"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先看上方的小图。它告诉我这一张要从上面拍。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "画面换个角度，筒里的文具还在原来的格。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "虚线是取景框。用方向键移动框，对准笔筒。"
+        },
+        {
+          "highlight": "#pencil-shutter"
+        },
+        {
+          "say": "和小图同一角度时，按这个圆圆的快门。"
+        },
+        {
+          "say": "看镜头先追到哪里。等角度对上，再看有没有拍到。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "轮到你了。每一回要拍齐两种角度，画面才成一对。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "第二回短笔也放进高筒。看它还能不能露头。"
+        },
+        {
+          "say": "第三回多放了笔。看看哪一格放了两支。"
+        },
+        {
+          "say": "先认小图的角度，别把俯着看和侧着看弄反。"
+        },
+        {
+          "say": "等画面进了框、角度也对，再按快门。"
+        }
+      ],
+      "observationCard": {
+        "title": "同一笔筒三次试用的俯视和侧视",
+        "familyTask": "和家人用清洁预裁纸材画图、制作，放入安全的文具试用。从上面和侧面各看一次，说一处实际看到的线索。较硬材料请成人处理，没试到的，就如实告诉家人还没有试过。",
+        "levels": [
+          {
+            "label": "文具分开放",
+            "trials": [
+              {
+                "id": "same-load-views",
+                "label": "文具分开放的两张取景",
+                "top": {
+                  "trial-1-top": {
+                    "label": "俯看高筒的尺、矮筒的短笔和浅托的橡皮",
+                    "image": "trial-1-top"
+                  }
+                },
+                "side": {
+                  "trial-1-side": {
+                    "label": "侧看同一次摆放，尺和短笔都从各自的筒口露出",
+                    "image": "trial-1-side"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "短笔移进高筒",
+            "trials": [
+              {
+                "id": "same-load-views",
+                "label": "短笔移进高筒的两张取景",
+                "top": {
+                  "trial-2-top": {
+                    "label": "俯看高筒里同时有尺和短笔，矮筒空着",
+                    "image": "trial-2-top"
+                  }
+                },
+                "side": {
+                  "trial-2-side": {
+                    "label": "侧看同一次摆放，只看见高筒口上方的尺头",
+                    "image": "trial-2-side"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "多放几支文具",
+            "trials": [
+              {
+                "id": "same-load-views",
+                "label": "多放几支文具的两张取景",
+                "top": {
+                  "trial-3-top": {
+                    "label": "俯看高筒有尺和蓝笔，矮筒有两支短笔",
+                    "image": "trial-3-top"
+                  }
+                },
+                "side": {
+                  "trial-3-side": {
+                    "label": "侧看同一次摆放，两个筒里都能看见露出的笔头",
+                    "image": "trial-3-side"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "compare-photos",
+      "title": "把两张图放在一起看",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "把两张图放在一起看",
+        "left": {
+          "heading": "从上面看",
+          "body": "高筒里有尺和短笔"
+        },
+        "left_picture": "trial-2-top",
+        "right": {
+          "heading": "从侧面看",
+          "body": "高筒口上方只露尺头"
+        },
+        "right_picture": "trial-2-side"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "这里是第二回摆放的示例。左边和右边是同一次。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "浅托里的橡皮，在侧面被托边挡住了。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "从上方看进去，能找到每一格装了什么。"
+        },
+        {
+          "say": "从上面看两个圆口，找找里面各有什么。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "高筒里有一把尺，还有一支短笔。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "矮筒空着。短笔是移进了高筒，不是消失了。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "从侧边看筒口，看看哪样东西露在边沿上面。"
+        },
+        {
+          "say": "侧着看边沿。找找哪样东西露了头。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "尺头露出来。短笔在里面，侧面看不见。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "要好拿短笔，试试把它放回矮筒，再看一眼。"
+        },
+        {
+          "say": "看清是不是同一回，再用两张图说一条发现。"
+        },
+        {
+          "say": "两个角度都取到了，才能放进同一份记录。"
+        }
+      ]
+    },
+    {
+      "key": "check-trial-capacity",
+      "type": "slide",
+      "title": "留了两个位置，试放装下了吗",
+      "template": "two-columns",
+      "data": {
+        "title": "留了两个位置，试放装下了吗",
+        "left": {
+          "heading": "计划留两个位置",
+          "body": "两个空圈是打算放的位置"
+        },
+        "left_picture": "low-bin-plan-detail",
+        "right": {
+          "heading": "第三次试放，从上面看",
+          "body": "同一个矮格里有两个笔头"
+        },
+        "right_picture": "low-bin-trial-detail"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "设计图留了两个笔位。试放时够用吗？"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "先指左图。橙色矮格里画了两个空圈。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "一个圈留给一支笔。这时只是我们的打算。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "这两个圈记着我们的计划，接着要核对试放。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "右边是第三次试放的俯视示例，找找橙色格口。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "红笔头、黄笔头各一个，一共两支。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "对上左图的两个位置，这次两支都放下了，够装。"
+        },
+        {
+          "say": "家里做好后也按计划试放，再说够不够装。"
+        }
+      ]
+    },
+    {
+      "key": "same-load-stability",
+      "type": "slide",
+      "title": "给底板留地方，再做实物试用",
+      "template": "two-columns",
+      "data": {
+        "title": "给底板留地方，再做实物试用",
+        "left": {
+          "heading": "窄底设计",
+          "body": "两边剩下的地方较少"
+        },
+        "left_picture": "same-load-narrow-base",
+        "right": {
+          "heading": "宽底设计",
+          "body": "底板伸到三格外面"
+        },
+        "right_picture": "same-load-wide-base"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "蓝色高筒里是尺子。我们先看看底板。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "文具和纸筒都一样。只比底板向两旁伸了多少。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边底板贴着三格的边，向两旁伸得少。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "尺子长，往边上歪一点，底下就需要地方撑住。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "右边底板伸到两旁，底下能撑住的范围更宽。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "这样不容易一偏就倒。我们先选宽底画进计划。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "做成后，两种笔筒要放进同样的尺子、短笔和橡皮，再轻轻松手，比一比稳不稳。"
+        },
+        {
+          "say": "图里比的是设计。实物没试的，留待观察。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "看新图，选一选",
+      "type": "quiz",
+      "intro": [
+        "换一套文具和草图。听清要解决什么，再看图。",
+        "每一题选一幅。选完也说说你看到了哪一处。"
+      ],
+      "questions": [
+        {
+          "id": "separate-brush-and-chalk",
+          "question": "长画笔和短粉笔要分开放。选哪种结构？",
+          "skill": "observe-form-use",
+          "answer": [
+            "B"
+          ],
+          "analysis": "有高格和低格两个开口。长画笔进高格，短粉笔留在低格。",
+          "options": {
+            "A": {
+              "label": "只有一个深开口",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-single",
+                "alt": "只有一个深开口"
+              }
+            },
+            "B": {
+              "label": "一个高开口和一个低开口",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-split",
+                "alt": "一个高开口和一个低开口"
+              }
+            },
+            "C": {
+              "label": "一只没有分隔的浅托",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-tray",
+                "alt": "一只没有分隔的浅托"
+              }
+            }
+          }
+        },
+        {
+          "id": "reachable-stub",
+          "question": "想把短蜡笔收进格里，手指又能捏到它。选哪张图？",
+          "skill": "choose-and-design",
+          "answer": [
+            "A"
+          ],
+          "analysis": "矮格围住短蜡笔的下半截，上端还露着。能收住，也留了手指捏取的地方。",
+          "options": {
+            "A": {
+              "label": "短蜡笔竖放在矮格里，上端露出",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-low",
+                "alt": "短蜡笔竖放在矮格里，上端露出"
+              }
+            },
+            "B": {
+              "label": "高格的剖开示意，短蜡笔低于格口",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-high",
+                "alt": "高格的剖开示意，短蜡笔低于格口"
+              }
+            },
+            "C": {
+              "label": "短蜡笔横放在底板上",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-flat",
+                "alt": "短蜡笔横放在底板上"
+              }
+            }
+          }
+        },
+        {
+          "id": "pieces-for-sketch",
+          "question": "这次计划要一块宽底板、一个高纸筒和一个矮纸筒。选哪套备料？",
+          "skill": "make-from-plan",
+          "answer": [
+            "C"
+          ],
+          "analysis": "宽底板、高纸筒和矮纸筒都与计划相合。",
+          "options": {
+            "A": {
+              "label": "一块宽底板、两个矮筒",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-both-low",
+                "alt": "一块宽底板、两个矮筒"
+              }
+            },
+            "B": {
+              "label": "一个高筒、一个矮筒，缺底板",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-no-base",
+                "alt": "一个高筒、一个矮筒，缺底板"
+              }
+            },
+            "C": {
+              "label": "宽底板、一个高筒、一个矮筒",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-complete",
+                "alt": "宽底板、一个高筒、一个矮筒"
+              }
+            }
+          }
+        },
+        {
+          "id": "adult-hard-material",
+          "question": "这块硬材料剪不开。接下来怎么做？",
+          "skill": "make-from-plan",
+          "answer": [
+            "B"
+          ],
+          "analysis": "先停手，请大人按设计图处理这块硬材料。图中儿童的手离开工具；继续硬剪或硬扯，都不是这一步合适的做法。",
+          "options": {
+            "A": {
+              "label": "儿童独自继续用小剪刀剪厚纸板",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-child-tool",
+                "alt": "儿童独自继续用小剪刀剪厚纸板"
+              }
+            },
+            "B": {
+              "label": "成人处理厚纸板，儿童停手并指着设计图",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-ask-adult",
+                "alt": "成人处理厚纸板，儿童停手并指着设计图"
+              }
+            },
+            "C": {
+              "label": "儿童独自用双手硬扯厚纸板",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-guess",
+                "alt": "儿童独自用双手硬扯厚纸板"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "q4-material-problem",
+            "alt": "桌上这块较厚的纸板需要处理"
+          }
+        },
+        {
+          "id": "see-inside-both",
+          "question": "哪张记录能让你看到，两个格里都放了文具？",
+          "skill": "compare-actual-tryout",
+          "answer": [
+            "A"
+          ],
+          "analysis": "俯视记录里，两个开口各有一个文具顶端，能直接核对两格都装了。侧视看不到被筒壁挡住的部分，空筒记录没有这次的文具。",
+          "options": {
+            "A": {
+              "label": "从上面看，两个格里各有一个文具顶端",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-top",
+                "alt": "从上面看，两个格里各有一个文具顶端"
+              }
+            },
+            "B": {
+              "label": "从侧面看，只看见长画笔露出格口",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-side",
+                "alt": "从侧面看，只看见长画笔露出格口"
+              }
+            },
+            "C": {
+              "label": "从上面看，两个格里都是空的",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-empty",
+                "alt": "从上面看，两个格里都是空的"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "family-observation",
+      "title": "把图和实际试用对起来",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "把图和实际试用对起来",
+        "picture": "family-check",
+        "points": [
+          "先说明要收什么",
+          "画图再照图制作",
+          "装进去，用眼睛核对"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "今天先想收纳需要，再选部件和材料。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "设计图能让别人知道，你打算怎样摆这些部件。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "长短文具要好拿，也要给每样留够位置。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "按图准备和制作。较硬材料交给大人处理。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "用安全的文具试装。从上面和侧面都看一看。"
+        },
+        {
+          "say": "家里能做时，和大人说一条实际看见的发现。"
+        },
+        {
+          "say": "没做过的，就说还没有做；没看清的，就说还不知道。下回带着实物来讲。"
+        }
+      ]
+    }
+  ]
+}

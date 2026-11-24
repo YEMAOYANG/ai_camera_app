@@ -1,0 +1,1568 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "校园寻宝",
+  "description": "从准确教材印9–12及全部配套资料独立创作：辨向、路线、同地核对和有条件的自然线索。",
+  "grade": 1,
+  "roster": {
+    "science": {
+      "role": "teacher",
+      "name": "小科老师",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/teachers/mi-chinese-v1.png",
+      "color": "#3d6b50",
+      "persona": "按教师档案mira_science_inquiry，以可见证据和具体操作讲清观察理由；不把模拟等同实物观察。"
+    }
+  },
+  "images": {
+    "blue-book": {
+      "file": "assets/blue-book.png",
+      "mediaName": "pic-fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219.png"
+    },
+    "blue-bucket": {
+      "file": "assets/blue-bucket.png",
+      "mediaName": "pic-981722814d7722d302dc5e80b6ba6d1343c91d407b0d356407bd74f15914017f.png"
+    },
+    "camera-background": {
+      "file": "assets/camera-background.png",
+      "mediaName": "pic-d8b5b20d2f3d43593c665982a029eaa2bae5b8b852e3fcfc61a4fff0f73f01c1.png"
+    },
+    "campus-camera": {
+      "file": "assets/campus-camera.png",
+      "mediaName": "pic-60e4f8955082cce3903db55dcd1a94c05158d97e4cbc3a62ad061cfcbd0820c9.png"
+    },
+    "campus-opening": {
+      "file": "assets/campus-opening.png",
+      "mediaName": "pic-41254a47c73e9ff4f3ebc35b87ffc71f2ac432ea8b7cac508c419b7a7d4845e6.png"
+    },
+    "checkpoint-front-music": {
+      "file": "assets/checkpoint-front-music.png",
+      "mediaName": "pic-c8bebd1792463f21f10f48449ed2cca4a344829fd07308e8ca39b126f4c4cc52.png"
+    },
+    "checkpoint-front-reading": {
+      "file": "assets/checkpoint-front-reading.png",
+      "mediaName": "pic-28b35907aecb771d042b304a388bcacadfb1c8691bcb35d990ed7e78e0833f41.png"
+    },
+    "checkpoint-front-studio": {
+      "file": "assets/checkpoint-front-studio.png",
+      "mediaName": "pic-3bf53063ead4a0d7ee6360260caa9f912162f6413dc55a594fb2d55089d5e4af.png"
+    },
+    "checkpoint-top-music": {
+      "file": "assets/checkpoint-top-music.png",
+      "mediaName": "pic-65056145734252febb2778e637744cbaa79451cf8bf111774c52033b3d3a58e9.png"
+    },
+    "checkpoint-top-reading": {
+      "file": "assets/checkpoint-top-reading.png",
+      "mediaName": "pic-5f1107d775207d908c385caa7126124be171435c64bd112773c2923d841f2da9.png"
+    },
+    "checkpoint-top-studio": {
+      "file": "assets/checkpoint-top-studio.png",
+      "mediaName": "pic-36c9a9f1aca61d57c7b47aeedaade3656ae0970536884b7786b06980f1456b3a.png"
+    },
+    "direction-tools": {
+      "file": "assets/direction-tools.png",
+      "mediaName": "pic-592af919a0836a62a9d44ac4272b2afb238752c89746889a13a6179d9d3caffd.png"
+    },
+    "face-east-same-map": {
+      "file": "assets/face-east-same-map.png",
+      "mediaName": "pic-b9ad5efd14020ed2a254d4e07e212afe734d6c8eea35898d027cd76f9d7a2dd0.png"
+    },
+    "face-north-same-map": {
+      "file": "assets/face-north-same-map.png",
+      "mediaName": "pic-be8f6f7b00515b166fef69efbef0b27f5ea1c087dd636e634bdea264ebe48082.png"
+    },
+    "family-map": {
+      "file": "assets/family-map.png",
+      "mediaName": "pic-af3136e59cd2240069019119ec42b7ee60b3ad7802c853ade1db24a1db326683.png"
+    },
+    "maze-background": {
+      "file": "assets/maze-background.png",
+      "mediaName": "pic-5798ed2c603913d24b8b12d3814e8e632b1a115f69cb2e50b50320c41ede815b.png"
+    },
+    "maze-compass": {
+      "file": "assets/maze-compass.png",
+      "mediaName": "pic-ba12dfcdc69a3623b220f824329b6d6c6282e77faf96c1fa0e34dc08e59b1932.png"
+    },
+    "natural-clues": {
+      "file": "assets/natural-clues.png",
+      "mediaName": "pic-8c932fd14d71f1f594227818e018109bae4eac8277540cefbfbf39b517c5b7ff.png"
+    },
+    "ochre-bench": {
+      "file": "assets/ochre-bench.png",
+      "mediaName": "pic-53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f.png"
+    },
+    "plum-drum": {
+      "file": "assets/plum-drum.png",
+      "mediaName": "pic-9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0.png"
+    },
+    "pot-plant": {
+      "file": "assets/pot-plant.png",
+      "mediaName": "pic-752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505.png"
+    },
+    "q1-a": {
+      "file": "assets/q1-a.png",
+      "mediaName": "pic-5ed4a2924372d8a4982582e8b0e44dd4b58db8670cd7bbfdf205e2bcb10cb161.png"
+    },
+    "q1-b": {
+      "file": "assets/q1-b.png",
+      "mediaName": "pic-0d935b59234806e0e8a8aa4a2a64632c76bba7700ebb651de7fae4f89532e11a.png"
+    },
+    "q1-c": {
+      "file": "assets/q1-c.png",
+      "mediaName": "pic-68cf9b5ea098f1e77bde5618b466e00c3af9c20be3f5ed38cd054b5ac767e860.png"
+    },
+    "q2-a": {
+      "file": "assets/q2-a.png",
+      "mediaName": "pic-92d64c3945a915e0014d41211c72467664cad00888b0beec55341b2a501a1397.png"
+    },
+    "q2-b": {
+      "file": "assets/q2-b.png",
+      "mediaName": "pic-59e40c929d61d82a41f4521bd47ac8f7f31584bdece251a77d6871e3393e094b.png"
+    },
+    "q2-c": {
+      "file": "assets/q2-c.png",
+      "mediaName": "pic-3a41fac26e9606a66d30ade470322417eb355640180d9ee3499851c684e9b874.png"
+    },
+    "q2-stimulus": {
+      "file": "assets/q2-stimulus.png",
+      "mediaName": "pic-c615759a1fc4a5044fd7fd350f59fc4255c84b8fb5cd63343cf346b1dbf77aef.png"
+    },
+    "q3-a": {
+      "file": "assets/q3-a.png",
+      "mediaName": "pic-f31e40de968d5d294a1a4d7b517efeb54706c72bb7d406d576033a2b393b9d08.png"
+    },
+    "q3-b": {
+      "file": "assets/q3-b.png",
+      "mediaName": "pic-a437bc95930c774a78d3b0c8bfa34a532ddfc4a577e93d2e441c1bc6717717a4.png"
+    },
+    "q3-c": {
+      "file": "assets/q3-c.png",
+      "mediaName": "pic-e2ca51053784bb16e842b4cdc53b5e78f40a6ec720fd7f2e9ccd6f07d1b94a91.png"
+    },
+    "q3-stimulus": {
+      "file": "assets/q3-stimulus.png",
+      "mediaName": "pic-b4df5ef1677b7728f3b26240c72db1181dd7cd169c293da4350225f1dfe726e4.png"
+    },
+    "q4-a": {
+      "file": "assets/q4-a.png",
+      "mediaName": "pic-49caa7f9732b004534ebb25b3e073cd0dcac3acb5be03402de11c25a2a2b9ffd.png"
+    },
+    "q4-b": {
+      "file": "assets/q4-b.png",
+      "mediaName": "pic-eb8c4a89faf45d75702220d67a80090142dcc5670dae235860d4543fbc008882.png"
+    },
+    "q4-c": {
+      "file": "assets/q4-c.png",
+      "mediaName": "pic-05edcd0f877aba7700352135eefd8c57305000d4c6514740c6f267e267168100.png"
+    },
+    "q5-a": {
+      "file": "assets/q5-a.png",
+      "mediaName": "pic-10b1f154c8668833a15da6926ab1da72da95c455ca4973916f723fc558ec965b.png"
+    },
+    "q5-b": {
+      "file": "assets/q5-b.png",
+      "mediaName": "pic-096a71c5b058d89a446735bea1b5016bfef4ecfb133d9b17dfb375ced040f404.png"
+    },
+    "q5-c": {
+      "file": "assets/q5-c.png",
+      "mediaName": "pic-b0659156aa9a8415a78f9c2819fc0932eb56f23fb9ef538ca6f0fb96e62a906c.png"
+    },
+    "q6-a": {
+      "file": "assets/q6-a.png",
+      "mediaName": "pic-592af919a0836a62a9d44ac4272b2afb238752c89746889a13a6179d9d3caffd.png"
+    },
+    "q6-b": {
+      "file": "assets/q6-b.png",
+      "mediaName": "pic-51f160d39e5a8b995c4d294c6cc9d7c9e4154677c31236785f1563dab10f3457.png"
+    },
+    "q6-c": {
+      "file": "assets/q6-c.png",
+      "mediaName": "pic-64d551c54298eea81d3391a6586be6d6049153daf6ec081d945e58569d221475.png"
+    },
+    "scout-idle": {
+      "file": "assets/scout-idle.png",
+      "mediaName": "pic-bcfa069e75b79f084e4679db17451b24602020fdadaf7e16d24e17b7371fd786.png"
+    },
+    "scout-move": {
+      "file": "assets/scout-move.png",
+      "mediaName": "pic-697fc57fba3d1a3d912fdaf1fa6207dc42f01847063ebd9763240dcfc519a92d.png"
+    },
+    "teaching-map": {
+      "file": "assets/teaching-map.png",
+      "mediaName": "pic-a40b3f138f12f8e21eda58409b4f88d2105e10e913c33370467700659a8bb953.png"
+    },
+    "treasure-tin": {
+      "file": "assets/treasure-tin.png",
+      "mediaName": "pic-06caf9dded2b8fefc6904cfc0213ec83de975b6257a42ff9b6bc96a1006b3c02.png"
+    },
+    "wind-chime": {
+      "file": "assets/wind-chime.png",
+      "mediaName": "pic-4e06b2a8d56ec05882b0f2932caea49af9e2788b08a1c91929242d22b10a8f45.png"
+    },
+    "wood-palette": {
+      "file": "assets/wood-palette.png",
+      "mediaName": "pic-aebd9ee253efe35540fd5547bf416d4c6ec540e0cb4b9c434c32fae842b6be6d.png"
+    },
+    "wrong-map": {
+      "file": "assets/wrong-map.png",
+      "mediaName": "pic-ead710ad4bf25478ffa6bd5df24bd9d69ce0c3fc0fe81d0e45317a0775329628.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "a-clue-that-others-can-follow",
+      "type": "slide",
+      "title": "先别急着找",
+      "template": "title-picture",
+      "data": {
+        "title": "先别急着找",
+        "picture": "campus-opening",
+        "caption": "先说清，再出发"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "三个门口看着很像，宝物在哪儿？",
+          "by": "science"
+        },
+        {
+          "say": "只听“在那边”，同伴还不知道去哪儿。",
+          "by": "science"
+        },
+        {
+          "say": "今天我们要把寻宝线索说清楚。",
+          "by": "science"
+        },
+        {
+          "say": "先找出发的地方，再看该往哪边走。",
+          "by": "science"
+        },
+        {
+          "say": "途中用看得见的地标核对路线。",
+          "by": "science"
+        },
+        {
+          "say": "到了门前，还要检查是不是要找的地方。",
+          "by": "science"
+        },
+        {
+          "say": "真实校园要在成人带领下，和小组一起慢慢走。",
+          "by": "science"
+        },
+        {
+          "say": "不用跑，也不进入不熟悉的地方。",
+          "by": "science"
+        },
+        {
+          "say": "先看一个问题：人转身以后，右边会变吗？",
+          "by": "science"
+        }
+      ]
+    },
+    {
+      "key": "turning-changes-right",
+      "type": "slide",
+      "title": "转身后，哪边变了",
+      "template": "two-columns",
+      "data": {
+        "title": "转身后，哪边变了",
+        "left": {
+          "heading": "面朝北",
+          "body": "先确认朝向"
+        },
+        "right": {
+          "heading": "面朝东",
+          "body": "地点没有移动"
+        },
+        "left_picture": "face-north-same-map",
+        "right_picture": "face-east-same-map"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先看左图，人面对上方的书，面朝北。",
+          "by": "science"
+        },
+        {
+          "say": "他的右手边有风铃，这一边是东。",
+          "by": "science"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看右图，人原地转身，面朝风铃。",
+          "by": "science"
+        },
+        {
+          "say": "这时右手边变成了鼓所在的南边。",
+          "by": "science"
+        },
+        {
+          "say": "书、鼓和风铃的位置都没有移动。",
+          "by": "science"
+        },
+        {
+          "say": "变化的是人的朝向，右边也跟着变。",
+          "by": "science"
+        },
+        {
+          "say": "图上东仍是东，北仍是北，不随转身变。",
+          "by": "science"
+        },
+        {
+          "say": "所以只说向右，还要说清面朝哪边。",
+          "by": "science"
+        },
+        {
+          "say": "接下来先确定一个方向，再认齐四个方向。",
+          "by": "science"
+        }
+      ]
+    },
+    {
+      "key": "one-direction-gives-four",
+      "type": "slide",
+      "title": "先定一向，再找四向",
+      "template": "picture-points",
+      "data": {
+        "title": "先定一向，再找四向",
+        "picture": "maze-compass",
+        "points": [
+          "早晨日出的一侧是东",
+          "顺时针：东、南、西、北",
+          "先对场地，再对方向标"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这张方向标把四个方向画在一起。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "在真实场地，早晨太阳升起的一侧是东。",
+          "by": "science"
+        },
+        {
+          "say": "观察日出的方向，不要盯着太阳看。",
+          "by": "science"
+        },
+        {
+          "say": "先确定东，才有依据找另外三个方向。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "沿顺时针转一圈，是东、南、西、北。",
+          "by": "science"
+        },
+        {
+          "say": "从东转到南，再到西，最后到北。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "这幅图北在上，东在右，南在下，西在左。",
+          "by": "science"
+        },
+        {
+          "say": "图上的上方要先和场地的北方对好。",
+          "by": "science"
+        },
+        {
+          "say": "不能见到屏幕右边，就说真实校园也是东。",
+          "by": "science"
+        },
+        {
+          "say": "辨清方向后，我们再读路线。",
+          "by": "science"
+        }
+      ]
+    },
+    {
+      "key": "draw-before-walking",
+      "type": "slide",
+      "title": "先把路线说清楚",
+      "template": "picture-points",
+      "data": {
+        "title": "先把路线说清楚",
+        "picture": "teaching-map",
+        "points": [
+          "花盆是起点",
+          "先向东到长椅",
+          "再向北到书的标记"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先看图上的方向标，北在上，东在右。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "花盆下先画一个起点，表示从这里出发。",
+          "by": "science"
+        },
+        {
+          "say": "换了起点，同一句提示可能就走到别处。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "读到向东到长椅，就从起点向右画第一段线。",
+          "by": "science"
+        },
+        {
+          "say": "长椅让我们知道这一段在哪里结束。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "再读向北到书，就从长椅向上画第二段线。",
+          "by": "science"
+        },
+        {
+          "say": "两段线在长椅接起来，表示连续的走法。",
+          "by": "science"
+        },
+        {
+          "say": "先照提示画好路线，实地路线另请大人确认。",
+          "by": "science"
+        },
+        {
+          "say": "下一页换一条路线，老师先示范找第一个地标。",
+          "by": "science"
+        }
+      ]
+    },
+    {
+      "key": "follow-the-route",
+      "type": "interactive",
+      "title": "沿着线索走",
+      "page": "follow-the-route",
+      "widgetType": "game",
+      "startImage": "maze-background",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "纸图小车所在的位置是起点，先听完再走。",
+          "by": "science"
+        },
+        {
+          "highlight": "#route-compass"
+        },
+        {
+          "say": "方向标的北在上方，东就在右方。",
+          "by": "science"
+        },
+        {
+          "highlight": "#route-goal"
+        },
+        {
+          "say": "这关先向东到蓝桶，再向北到风铃。",
+          "by": "science"
+        },
+        {
+          "say": "图卡的先后顺序决定这条路线。",
+          "by": "science"
+        },
+        {
+          "highlight": "#route-east-control"
+        },
+        {
+          "say": "按向右的箭头，沿东边走到蓝桶。",
+          "by": "science"
+        },
+        {
+          "say": "老师先做第一段，留意到达后留下的图卡。",
+          "by": "science"
+        },
+        {
+          "highlight": "#route-bubble-control"
+        },
+        {
+          "say": "浅色纸障挡住路，先朝它喷泡泡，再向东走。",
+          "by": "science"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#route-result"
+        },
+        {
+          "say": "到达蓝桶后，记录里才有第一张蓝桶图。",
+          "by": "science"
+        },
+        {
+          "say": "这只完成了第一段，还没有走完整条路线。",
+          "by": "science"
+        },
+        {
+          "say": "现在清空示范，换你从起点走。",
+          "by": "science"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#route-goal"
+        },
+        {
+          "say": "先听当前图卡的口令，再操作箭头。",
+          "by": "science"
+        },
+        {
+          "say": "顺序不对不算完成，可以停下来核对方向。",
+          "by": "science"
+        },
+        {
+          "say": "从起点向东到蓝桶，再向北到风铃，最后到宝物盒。",
+          "by": "science"
+        },
+        {
+          "say": "先向东到蓝桶。",
+          "by": "science"
+        },
+        {
+          "say": "从蓝桶向北到风铃。",
+          "by": "science"
+        },
+        {
+          "say": "地标按顺序找到后，再到宝物盒。",
+          "by": "science"
+        },
+        {
+          "say": "先看方向标，再看还没有完成的地标。",
+          "by": "science"
+        },
+        {
+          "say": "北在上，东在右。回看当前图卡，不抢先走下一段。",
+          "by": "science"
+        },
+        {
+          "say": "这一关的地标顺序都对，路线接通了。",
+          "by": "science"
+        },
+        {
+          "say": "从起点向北到花盆，再向东到长椅，最后到宝物盒。",
+          "by": "science"
+        },
+        {
+          "say": "换关后先找新的起点和第一个地标。",
+          "by": "science"
+        },
+        {
+          "say": "先到花盆，再找长椅。方向标没有转动。",
+          "by": "science"
+        },
+        {
+          "say": "这条路线的起点和地标都核对上了。",
+          "by": "science"
+        },
+        {
+          "say": "先到调色板，再到鼓，再到书，最后到宝物盒。",
+          "by": "science"
+        },
+        {
+          "say": "地标变多了，仍然一次核对一张图卡。",
+          "by": "science"
+        },
+        {
+          "say": "记住已走到哪里，再找当前图卡，不要跨过中间地标。",
+          "by": "science"
+        },
+        {
+          "say": "三个地标依次核对完，路线完成了。",
+          "by": "science"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "route-1-goal": "follow-the-route-23",
+        "route-1-step1": "follow-the-route-24",
+        "route-1-step2": "follow-the-route-25",
+        "route-1-step3": "follow-the-route-26",
+        "route-1-hint": "follow-the-route-27",
+        "route-1-hint2": "follow-the-route-28",
+        "route-1-praise": "follow-the-route-29",
+        "route-2-goal": "follow-the-route-30",
+        "route-2-hint": "follow-the-route-31",
+        "route-2-hint2": "follow-the-route-32",
+        "route-2-praise": "follow-the-route-33",
+        "route-3-goal": "follow-the-route-34",
+        "route-3-hint": "follow-the-route-35",
+        "route-3-hint2": "follow-the-route-36",
+        "route-3-praise": "follow-the-route-37"
+      }
+    },
+    {
+      "key": "which-turn-caused-the-error",
+      "type": "slide",
+      "title": "走到了不同地方",
+      "template": "two-columns",
+      "data": {
+        "title": "走到了不同地方",
+        "left": {
+          "heading": "长椅后向北",
+          "body": "到书的标记"
+        },
+        "right": {
+          "heading": "长椅后向南",
+          "body": "到了蓝桶"
+        },
+        "left_picture": "teaching-map",
+        "right_picture": "wrong-map"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边从花盆向东到长椅，再向北到书。",
+          "by": "science"
+        },
+        {
+          "say": "先记住长椅，它是两条路线共同经过的地方。",
+          "by": "science"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边也到了长椅，接着却往南走。",
+          "by": "science"
+        },
+        {
+          "say": "所以终点变成蓝桶，不是书的标记。",
+          "by": "science"
+        },
+        {
+          "say": "比较两张完整路线，出错在长椅后的转向。",
+          "by": "science"
+        },
+        {
+          "say": "不是把全部路线重走就一定能找到原因。",
+          "by": "science"
+        },
+        {
+          "say": "要回到分岔的一步，对照方向和提示。",
+          "by": "science"
+        },
+        {
+          "say": "给同伴补上“从长椅向北”，他才好照着走。",
+          "by": "science"
+        },
+        {
+          "say": "走到附近还不够，下一步要核对门前的东西。",
+          "by": "science"
+        }
+      ]
+    },
+    {
+      "key": "two-real-frontages",
+      "type": "slide",
+      "title": "看两处，别只凭相像",
+      "template": "two-columns",
+      "data": {
+        "title": "看两处，别只凭相像",
+        "left": {
+          "heading": "书的门牌",
+          "body": "门旁还有长椅"
+        },
+        "right": {
+          "heading": "鼓的门牌",
+          "body": "门旁还有花盆"
+        },
+        "left_picture": "checkpoint-front-reading",
+        "right_picture": "checkpoint-front-music"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图是第一处门前的模拟图。",
+          "by": "science"
+        },
+        {
+          "say": "书的门牌在左边这扇门上，长椅就在旁边。",
+          "by": "science"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图展示的是另一处，鼓的门牌在中间。",
+          "by": "science"
+        },
+        {
+          "say": "它旁边是花盆，不是长椅。",
+          "by": "science"
+        },
+        {
+          "say": "两幅都有三扇门，只记“有门”分不清。",
+          "by": "science"
+        },
+        {
+          "say": "把门牌和旁侧的东西一起核对，证据更清楚。",
+          "by": "science"
+        },
+        {
+          "say": "也能把地图上的位置和到门前看到的景物对照。",
+          "by": "science"
+        },
+        {
+          "say": "后面的游戏，每关要给同一处拍全两个角度。",
+          "by": "science"
+        },
+        {
+          "say": "到游戏页，老师只示范第一张照片。",
+          "by": "science"
+        }
+      ]
+    },
+    {
+      "key": "match-map-and-front",
+      "type": "slide",
+      "title": "同一处，两种看法",
+      "template": "two-columns",
+      "data": {
+        "title": "同一处，两种看法",
+        "left": {
+          "heading": "从上看",
+          "body": "书牌和旁边的长椅"
+        },
+        "right": {
+          "heading": "到门前看",
+          "body": "两条地标证据对应"
+        },
+        "left_picture": "checkpoint-top-reading",
+        "right_picture": "checkpoint-front-reading"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图是从上方看的模拟图，书牌框在左边。",
+          "by": "science"
+        },
+        {
+          "say": "门前还有长椅，圆圈表示观察的位置。",
+          "by": "science"
+        },
+        {
+          "say": "沿箭头往书牌这扇门去，先记住长椅在旁。",
+          "by": "science"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图换成站在门前的看法。",
+          "by": "science"
+        },
+        {
+          "say": "书牌仍在左边这扇门上，长椅也在门旁。",
+          "by": "science"
+        },
+        {
+          "say": "看的角度变了，两条地标证据对应得上。",
+          "by": "science"
+        },
+        {
+          "say": "不是只看有三扇门，就说已经找对了。",
+          "by": "science"
+        },
+        {
+          "say": "要在两图中找到同一个书牌和旁边的长椅。",
+          "by": "science"
+        },
+        {
+          "say": "下一页拍全这两个角度，才有一对可核对的记录。",
+          "by": "science"
+        }
+      ]
+    },
+    {
+      "key": "check-the-place",
+      "type": "interactive",
+      "title": "拍全两个角度",
+      "page": "check-the-place",
+      "widgetType": "game",
+      "startImage": "campus-camera",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#photo-goal"
+        },
+        {
+          "say": "第一关核对书的门牌和旁边的长椅。",
+          "by": "science"
+        },
+        {
+          "say": "目标卡先要从上看的一张。",
+          "by": "science"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "把移动的画面放进取景框，再看是不是所需角度。",
+          "by": "science"
+        },
+        {
+          "highlight": "#photo-move-controls"
+        },
+        {
+          "say": "四个箭头移动取景框，不会改变门牌。",
+          "by": "science"
+        },
+        {
+          "highlight": "#photo-shutter-control"
+        },
+        {
+          "say": "角度对上再按快门，拍错不留下合格照片。",
+          "by": "science"
+        },
+        {
+          "say": "老师先拍第一张，等它出现在记录区。",
+          "by": "science"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#photo-results"
+        },
+        {
+          "say": "现在记录里只有从上看的一张。",
+          "by": "science"
+        },
+        {
+          "say": "还缺门前的一张，不能说已经完成对照。",
+          "by": "science"
+        },
+        {
+          "say": "把书的门牌和长椅两处证据都看清，再拍另一角度。",
+          "by": "science"
+        },
+        {
+          "say": "接下来清空老师的照片，由你从第一张开始。",
+          "by": "science"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#photo-goal"
+        },
+        {
+          "say": "听目标，看取景框，拍全本关的两个角度。",
+          "by": "science"
+        },
+        {
+          "say": "后面的地点会换，不能一直追着书的门牌。",
+          "by": "science"
+        },
+        {
+          "say": "这关找书的门牌和长椅，先从上看，再从门前看。",
+          "by": "science"
+        },
+        {
+          "say": "先拍从上看的书的门牌和长椅。",
+          "by": "science"
+        },
+        {
+          "say": "再拍从门前看的书的门牌和长椅。",
+          "by": "science"
+        },
+        {
+          "say": "看目标图里的角度，把对应画面放进取景框。",
+          "by": "science"
+        },
+        {
+          "say": "两张图要是同一个地方，门牌和旁侧的地标都要对。",
+          "by": "science"
+        },
+        {
+          "say": "两个角度都拍到了，可以对照同一处的证据。",
+          "by": "science"
+        },
+        {
+          "say": "这关找鼓的门牌和花盆，先从上看，再从门前看。",
+          "by": "science"
+        },
+        {
+          "say": "先拍从上看的鼓的门牌和花盆。",
+          "by": "science"
+        },
+        {
+          "say": "再拍从门前看的鼓的门牌和花盆。",
+          "by": "science"
+        },
+        {
+          "say": "这关找调色板门牌和画板，先从上看，再从门前看。",
+          "by": "science"
+        },
+        {
+          "say": "先拍从上看的调色板门牌和画板。",
+          "by": "science"
+        },
+        {
+          "say": "再拍从门前看的调色板门牌和画板。",
+          "by": "science"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "photo-1-goal": "check-the-place-22",
+        "photo-1-top": "check-the-place-23",
+        "photo-1-front": "check-the-place-24",
+        "photo-1-hint": "check-the-place-25",
+        "photo-1-hint2": "check-the-place-26",
+        "photo-1-praise": "check-the-place-27",
+        "photo-2-goal": "check-the-place-28",
+        "photo-2-top": "check-the-place-29",
+        "photo-2-front": "check-the-place-30",
+        "photo-2-hint": "check-the-place-25",
+        "photo-2-hint2": "check-the-place-26",
+        "photo-2-praise": "check-the-place-27",
+        "photo-3-goal": "check-the-place-31",
+        "photo-3-top": "check-the-place-32",
+        "photo-3-front": "check-the-place-33",
+        "photo-3-hint": "check-the-place-25",
+        "photo-3-hint2": "check-the-place-26",
+        "photo-3-praise": "check-the-place-27"
+      },
+      "observationCard": {
+        "title": "我的模拟寻宝照片",
+        "familyTask": "请成人带领在安全地点实走一条短路线，说清起点、方向和地标；真实观察与口头说明由家人记录，本卡仅为屏幕模拟。",
+        "levels": [
+          {
+            "label": "书的门牌和长椅",
+            "trials": [
+              {
+                "id": "paired",
+                "label": "同一处的两种视角",
+                "top": {
+                  "reading-top": {
+                    "label": "从上看：书的门牌和长椅",
+                    "image": "checkpoint-top-reading"
+                  }
+                },
+                "side": {
+                  "reading-front": {
+                    "label": "从门前看：书的门牌和长椅",
+                    "image": "checkpoint-front-reading"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "鼓的门牌和花盆",
+            "trials": [
+              {
+                "id": "paired",
+                "label": "同一处的两种视角",
+                "top": {
+                  "music-top": {
+                    "label": "从上看：鼓的门牌和花盆",
+                    "image": "checkpoint-top-music"
+                  }
+                },
+                "side": {
+                  "music-front": {
+                    "label": "从门前看：鼓的门牌和花盆",
+                    "image": "checkpoint-front-music"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "调色板门牌和画板",
+            "trials": [
+              {
+                "id": "paired",
+                "label": "同一处的两种视角",
+                "top": {
+                  "studio-top": {
+                    "label": "从上看：调色板门牌和画板",
+                    "image": "checkpoint-top-studio"
+                  }
+                },
+                "side": {
+                  "studio-front": {
+                    "label": "从门前看：调色板门牌和画板",
+                    "image": "checkpoint-front-studio"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-with-a-tool",
+      "type": "slide",
+      "title": "方向不确定，先核对",
+      "template": "picture-points",
+      "data": {
+        "title": "方向不确定，先核对",
+        "picture": "direction-tools",
+        "points": [
+          "看清方向标",
+          "对好地图和场地",
+          "不凭一处景物下结论"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这张图把指南针和带方向标的地图放在一起。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "使用工具时，要先看清它标的是什么方向。",
+          "by": "science"
+        },
+        {
+          "say": "实地找到标出东西的路牌，也能用来辨方向。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "把地图的方向和场地对好，再按路线找。",
+          "by": "science"
+        },
+        {
+          "say": "不确定时请大人示范工具，不边走边乱转。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "有时太阳被云挡住，不能硬猜是哪边。",
+          "by": "science"
+        },
+        {
+          "say": "附近一棵树或一块雪，也不够作唯一证据。",
+          "by": "science"
+        },
+        {
+          "say": "自然现象可以给线索，还要看看条件是否相同。",
+          "by": "science"
+        },
+        {
+          "say": "下一页先看看这些线索为什么只能作参考。",
+          "by": "science"
+        }
+      ]
+    },
+    {
+      "key": "natural-clues-have-conditions",
+      "type": "slide",
+      "title": "自然线索，要看条件",
+      "template": "picture-points",
+      "data": {
+        "title": "自然线索，要看条件",
+        "picture": "natural-clues",
+        "points": [
+          "苔藓还受潮湿和遮挡影响",
+          "成熟花盘常朝东",
+          "线索要相互核对"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图里有树干、向日葵和两面坡的雪。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "课本用阴湿处的苔藓作为辨向线索。",
+          "by": "science"
+        },
+        {
+          "say": "书中树干北侧较阴湿、苔藓较多，能作找北的线索。",
+          "by": "science"
+        },
+        {
+          "say": "但水分和树旁遮挡，也会影响哪边苔藓多。",
+          "by": "science"
+        },
+        {
+          "say": "不能看见一小块苔藓，就认定那一边是北。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "课本还介绍成熟向日葵的花盘常朝东。",
+          "by": "science"
+        },
+        {
+          "say": "要看成熟的花盘，不把所有花都当作方向标。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "这类现象能提醒我们去核对，不能包办判断。",
+          "by": "science"
+        },
+        {
+          "say": "回头对照路牌、地图或指南针，理由才更稳。",
+          "by": "science"
+        },
+        {
+          "say": "雪为什么也能提供线索，我们单独比较两面坡。",
+          "by": "science"
+        }
+      ]
+    },
+    {
+      "key": "compare-snow-in-like-conditions",
+      "type": "slide",
+      "title": "为什么这面先露出地面",
+      "template": "picture-points",
+      "data": {
+        "title": "为什么这面先露出地面",
+        "picture": "q6-c",
+        "points": [
+          "同一天，坡面条件相近",
+          "例中南坡受光多，雪常先融",
+          "风和阴影也会影响"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图里一面坡露出较多地面，另一面雪更多。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "我们把同一天、地形相近的两面坡作比较。",
+          "by": "science"
+        },
+        {
+          "say": "还要留意有没有不同的遮挡，不能只看白色多少。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "这个例子左边是南坡，右边是北坡。",
+          "by": "science"
+        },
+        {
+          "say": "在课本所说的环境，南坡通常得到更多阳光。",
+          "by": "science"
+        },
+        {
+          "say": "受光较多，雪常融得更快，就会先露出地面。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "如果大树挡光，或者风把雪吹走，情形会变。",
+          "by": "science"
+        },
+        {
+          "say": "所以不能凭校园里一块积雪就断定方向。",
+          "by": "science"
+        },
+        {
+          "say": "先说观察到哪边雪少，再说比较条件和可能原因。",
+          "by": "science"
+        },
+        {
+          "say": "最后借助方向工具核对，才有把握写进提示。",
+          "by": "science"
+        }
+      ]
+    },
+    {
+      "key": "new-clue-picture-check",
+      "type": "quiz",
+      "title": "换一条线索，再想一想",
+      "intro": [
+        "下面换新的图和位置，老师读题，你看图选择。",
+        "需要重听就按听题；不确定先核对条件，再选。"
+      ],
+      "questions": [
+        {
+          "id": "facing-at-the-same-start",
+          "question": "看上图，不换地方，转为面朝西。选哪张图？",
+          "skill": "转身与固定方向",
+          "answer": [
+            "b"
+          ],
+          "analysis": "先以上图的位置作参照，原地只转身不移动。第二张仍在画板南边的同一圆圈，并且面朝西；第三张换了位置。",
+          "options": {
+            "a": {
+              "label": "同一圆圈向东",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-a",
+                "alt": "同一圆圈向东"
+              }
+            },
+            "b": {
+              "label": "同一圆圈向西",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-b",
+                "alt": "同一圆圈向西"
+              }
+            },
+            "c": {
+              "label": "另一圆圈向西",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-c",
+                "alt": "另一圆圈向西"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "q1-a",
+            "alt": "转身前站在画板南边圆圈处、面朝东"
+          }
+        },
+        {
+          "id": "another-two-turn-route",
+          "question": "从红旗向北到风铃，再向东到画板。选哪条路线？",
+          "skill": "起点、方向与地标顺序",
+          "answer": [
+            "a"
+          ],
+          "analysis": "以红旗为起点，图上北在上、东在右。先到风铃后向右才到画板；另外两图分别换了顺序或转向。",
+          "options": {
+            "a": {
+              "label": "先北后东",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-a",
+                "alt": "先北后东"
+              }
+            },
+            "b": {
+              "label": "先东后北",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-b",
+                "alt": "先东后北"
+              }
+            },
+            "c": {
+              "label": "先北后西",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-c",
+                "alt": "先北后西"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "q2-stimulus",
+            "alt": "本题场地和位置条件图"
+          }
+        },
+        {
+          "id": "behind-the-west-facing-person",
+          "question": "图中人面朝西，他的后面是哪件东西？",
+          "skill": "身体朝向与相对方位",
+          "answer": [
+            "b"
+          ],
+          "analysis": "面朝西时背后是东；图上人东边是风铃，蓝桶在前方，调色板在北边。",
+          "options": {
+            "a": {
+              "label": "蓝桶",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-a",
+                "alt": "蓝桶"
+              }
+            },
+            "b": {
+              "label": "风铃",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-b",
+                "alt": "风铃"
+              }
+            },
+            "c": {
+              "label": "调色板",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-c",
+                "alt": "调色板"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "q3-stimulus",
+            "alt": "本题场地和位置条件图"
+          }
+        },
+        {
+          "id": "why-forward-is-unclear",
+          "question": "只说往前走，会把两人带向不同处。哪张图最能说明？",
+          "skill": "补全含糊的提示",
+          "answer": [
+            "c"
+          ],
+          "analysis": "第三张两人朝相反方向；各自的前方不同。提示里补充朝向或固定方向，别人才好执行。",
+          "options": {
+            "a": {
+              "label": "一个位置点",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-a",
+                "alt": "一个位置点"
+              }
+            },
+            "b": {
+              "label": "一人面朝北",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-b",
+                "alt": "一人面朝北"
+              }
+            },
+            "c": {
+              "label": "两人朝向相反",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-c",
+                "alt": "两人朝向相反"
+              }
+            }
+          }
+        },
+        {
+          "id": "a-reference-at-the-finish",
+          "question": "宝物在布告板旁、靠花盆的一端。该选哪处？",
+          "skill": "借旁侧参照核对终点",
+          "answer": [
+            "c"
+          ],
+          "analysis": "三处都在板旁，只有第三张在靠近花盆的一端；要同时满足板旁和靠花盆两条条件。",
+          "options": {
+            "a": {
+              "label": "板的左侧",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-a",
+                "alt": "板的左侧"
+              }
+            },
+            "b": {
+              "label": "板的上方",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-b",
+                "alt": "板的上方"
+              }
+            },
+            "c": {
+              "label": "板的右侧靠花盆",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-c",
+                "alt": "板的右侧靠花盆"
+              }
+            }
+          }
+        },
+        {
+          "id": "check-in-an-unfamiliar-yard",
+          "question": "阴天在陌生校园，只有一块积雪。先用哪组东西核对方向？",
+          "skill": "自然线索的条件与交叉核对",
+          "answer": [
+            "a"
+          ],
+          "analysis": "一块雪可能受阴影和风影响，不能单独定向。先请成人帮助，用有方向标的地图和指南针相互核对。",
+          "options": {
+            "a": {
+              "label": "指南针和方向地图",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-a",
+                "alt": "指南针和方向地图"
+              }
+            },
+            "b": {
+              "label": "一处苔藓",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-b",
+                "alt": "一处苔藓"
+              }
+            },
+            "c": {
+              "label": "两面坡的雪",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-c",
+                "alt": "两面坡的雪"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "explain-a-safe-real-route",
+      "type": "slide",
+      "title": "带着理由去实践",
+      "template": "picture-points",
+      "data": {
+        "title": "带着理由去实践",
+        "picture": "family-map",
+        "points": [
+          "说清起点与先后地标",
+          "用证据核对终点",
+          "和成人一起，真实结果待观察"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图上的新路线，从红旗向北到花盆。",
+          "by": "science"
+        },
+        {
+          "say": "到了花盆再向东，才能到宝物旁边。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "回顾今天的方法：先读线索，找起点和方向。",
+          "by": "science"
+        },
+        {
+          "say": "给同伴说路线时，把中途停下的地标也说清。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "找到以后，说出门牌或旁侧物件为什么相符。",
+          "by": "science"
+        },
+        {
+          "say": "没有找到，就回看哪一步漏了条件，不急着乱走。",
+          "by": "science"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "请大人带你在安全地方设计一条短路线。",
+          "by": "science"
+        },
+        {
+          "say": "不跑，不攀爬，不去水边，不直视太阳。",
+          "by": "science"
+        },
+        {
+          "say": "游戏照片只是屏幕模拟，不代表已经实地找过。",
+          "by": "science"
+        },
+        {
+          "say": "实际走法和你的口头理由，请家人另作观察。",
+          "by": "science"
+        }
+      ]
+    }
+  ]
+}

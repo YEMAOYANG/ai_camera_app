@@ -2,6 +2,7 @@
 
 import argparse
 from dataclasses import dataclass
+from math import radians, tan
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -337,6 +338,46 @@ def badge(kind):
     return image
 
 
+def stands_when_released(base_width):
+    """The same loaded model starts at the same angle on a level table."""
+    return 107 * tan(radians(24)) < base_width / 2
+
+
+def stability_trial(base_width):
+    """Show the initial held position, then the simulated result after release."""
+    image, draw = card()
+    pivot_height = 346
+    for center_x in (194, 526):
+        draw.line((center_x - 140, pivot_height, center_x + 140, pivot_height),
+                  fill=INK, width=8)
+    draw.line((338, 223, 374, 223), fill=INK, width=9)
+    draw.polygon(((387, 223), (369, 208), (369, 238)), fill=INK)
+
+    model = Image.new('RGBA', (240, 432))
+    model_draw = ImageDraw.Draw(model)
+    for x, top, fill in ((101, 35, '#17988d'), (121, 76, '#de664f'), (140, 105, '#d88ba5')):
+        model_draw.rounded_rectangle((x - 8, top, x + 8, 186), radius=5,
+                                     fill=fill, outline=INK, width=3)
+    model_draw.rounded_rectangle((82, 125, 158, 207), radius=12,
+                                 fill='#b2c5dd', outline=INK, width=5)
+    model_draw.rounded_rectangle((120-base_width/2, 201, 120+base_width/2, 215), radius=4,
+                                 fill=WOOD, outline=INK, width=4)
+
+    result_angle = 0 if stands_when_released(base_width) else -76
+    for x, angle in ((194, -24), (526, result_angle)):
+        rotated = model.rotate(angle, resample=Image.Resampling.BICUBIC)
+        bounds = rotated.getbbox()
+        if bounds:
+            shape = rotated.crop(bounds)
+            image.paste(shape, (x - shape.width // 2, pivot_height - shape.height), shape)
+    return image
+
+
+def low_bin_capacity_detail(overview):
+    # Match the framing of the planned space to the same bin in the trial.
+    return overview.crop((260, 152, 450, 312))
+
+
 def images():
     exact = {
         'part-wall-study': from_side((Piece('ruler', 'tall'),), {'tall': BINS['tall']}, board=False),
@@ -348,6 +389,10 @@ def images():
         'parts-cart': badge('cart'),
         'camera-badge': badge('camera'),
         'green-mark': badge('mark'),
+        'same-load-narrow-base': stability_trial(72),
+        'same-load-wide-base': stability_trial(144),
+        'low-bin-plan-detail': low_bin_capacity_detail(design_plan()),
+        'low-bin-trial-detail': low_bin_capacity_detail(from_top(TRIALS[2])),
     }
     for role in BINS.keys() | {'base', 'divider'}:
         exact['part-'+role] = compact_part(role)

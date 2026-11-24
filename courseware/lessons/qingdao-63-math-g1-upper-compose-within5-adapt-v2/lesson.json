@@ -1,0 +1,1010 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "5以内数的组成",
+  "description": "青岛版六三制一年级上册。用同一批物品理解总数和部分，有序认识五的分法，迁移到四、三、二，再用图找出未知的一组。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "teacher-math",
+      "color": "#E8A22F",
+      "persona": "用儿童能听懂的短句示范和解释分合，关注整体不变，鼓励孩子观察、操作和说理由。"
+    }
+  },
+  "images": {
+    "label-station": {
+      "file": "assets/label-station.png"
+    },
+    "quiz-1-a": {
+      "file": "assets/quiz-1-a.png"
+    },
+    "quiz-1-b": {
+      "file": "assets/quiz-1-b.png"
+    },
+    "quiz-1-c": {
+      "file": "assets/quiz-1-c.png"
+    },
+    "quiz-1-prompt": {
+      "file": "assets/quiz-1-prompt.png"
+    },
+    "quiz-2-a": {
+      "file": "assets/quiz-2-a.png"
+    },
+    "quiz-2-b": {
+      "file": "assets/quiz-2-b.png"
+    },
+    "quiz-2-c": {
+      "file": "assets/quiz-2-c.png"
+    },
+    "quiz-2-prompt": {
+      "file": "assets/quiz-2-prompt.png"
+    },
+    "quiz-3-a": {
+      "file": "assets/quiz-3-a.png"
+    },
+    "quiz-3-b": {
+      "file": "assets/quiz-3-b.png"
+    },
+    "quiz-3-c": {
+      "file": "assets/quiz-3-c.png"
+    },
+    "quiz-3-prompt": {
+      "file": "assets/quiz-3-prompt.png"
+    },
+    "quiz-4-a": {
+      "file": "assets/quiz-4-a.png"
+    },
+    "quiz-4-b": {
+      "file": "assets/quiz-4-b.png"
+    },
+    "quiz-4-c": {
+      "file": "assets/quiz-4-c.png"
+    },
+    "quiz-4-prompt": {
+      "file": "assets/quiz-4-prompt.png"
+    },
+    "quiz-5-a": {
+      "file": "assets/quiz-5-a.png"
+    },
+    "quiz-5-b": {
+      "file": "assets/quiz-5-b.png"
+    },
+    "quiz-5-c": {
+      "file": "assets/quiz-5-c.png"
+    },
+    "quiz-5-prompt": {
+      "file": "assets/quiz-5-prompt.png"
+    },
+    "quiz-6-a": {
+      "file": "assets/quiz-6-a.png"
+    },
+    "quiz-6-b": {
+      "file": "assets/quiz-6-b.png"
+    },
+    "quiz-6-c": {
+      "file": "assets/quiz-6-c.png"
+    },
+    "quiz-6-prompt": {
+      "file": "assets/quiz-6-prompt.png"
+    },
+    "seed-workbench": {
+      "file": "assets/seed-workbench.png"
+    },
+    "teach-join-five": {
+      "file": "assets/teach-join-five.png"
+    },
+    "teach-seed-groups": {
+      "file": "assets/teach-seed-groups.png"
+    },
+    "teach-split-five": {
+      "file": "assets/teach-split-five.png"
+    },
+    "teach-split-three": {
+      "file": "assets/teach-split-three.png"
+    },
+    "teach-split-two": {
+      "file": "assets/teach-split-two.png"
+    },
+    "teach-clip-groups": {
+      "file": "assets/teach-clip-groups.png"
+    },
+    "teach-hidden-four": {
+      "file": "assets/teach-hidden-four.png"
+    },
+    "teach-reveal-four": {
+      "file": "assets/teach-reveal-four.png"
+    },
+    "quantity-1": {
+      "file": "assets/quantity-1.png"
+    },
+    "quantity-2": {
+      "file": "assets/quantity-2.png"
+    },
+    "quantity-3": {
+      "file": "assets/quantity-3.png"
+    },
+    "quantity-4": {
+      "file": "assets/quantity-4.png"
+    },
+    "teach-split-four": {
+      "file": "assets/teach-split-four.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "种子分装台",
+      "template": "two-columns",
+      "data": {
+        "title": "种子分装台",
+        "left": {
+          "heading": "种植角",
+          "body": "两只空纸袋"
+        },
+        "left_picture": "seed-workbench",
+        "right": {
+          "heading": "同一批种子",
+          "body": "先数全部，再看两组"
+        },
+        "right_picture": "teach-seed-groups"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "小朋友们，今天我们来到种子分装台。"
+        },
+        {
+          "say": "两只空纸袋，一只在左边，一只在右边。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "分以前，先把整批种子数一数。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看，这里有五粒种子，要分到两个袋子里。"
+        },
+        {
+          "say": "左边这个袋子，我们放一粒种子。"
+        },
+        {
+          "say": "右边这个袋子，我们放四粒种子。"
+        },
+        {
+          "say": "左边是一，右边是四。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "一粒和四粒是同一批种子的两个部分。"
+        },
+        {
+          "say": "把两袋合起来，还是原来那五粒种子。"
+        },
+        {
+          "say": "种子没有增加，也没有拿走，总数不变。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "interactive",
+      "title": "五粒种子分双篮",
+      "page": "split-five",
+      "widgetType": "orchardCatch-v1",
+      "startImage": "seed-workbench",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "say": "我们把同一批五粒种子分进两只篮子，两边都要有。"
+        },
+        {
+          "highlight": "#split-one-four"
+        },
+        {
+          "say": "先看第一行，左边一粒，右边四粒，合起来是五粒。"
+        },
+        {
+          "highlight": "#split-two-three"
+        },
+        {
+          "say": "从右边移一粒到左边，就成了左二右三。"
+        },
+        {
+          "highlight": "#split-three-two"
+        },
+        {
+          "say": "再移一粒，左三右二，总数还是五。"
+        },
+        {
+          "highlight": "#split-four-one"
+        },
+        {
+          "say": "最后左四右一。再移右边就空了，今天在这里停。"
+        },
+        {
+          "say": "左边每次多一粒，右边每次少一粒，四种摆法就找齐了。"
+        },
+        {
+          "highlight": "#basket-plan"
+        },
+        {
+          "say": "第一关的左篮有一个位置，右篮有四个位置。空圈是要放种子的地方。"
+        },
+        {
+          "highlight": "#falling-bunch"
+        },
+        {
+          "say": "种子整串落下，要用小车接住，不能把一串拆开。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "左右箭头移动小车，换篮键决定这串送进左篮还是右篮。"
+        },
+        {
+          "say": "先让老师接第一串，看看一粒怎样进入左篮。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#basket-plan"
+        },
+        {
+          "say": "看，老师接到的一粒已经在左篮里，右篮的四个位置还空着。"
+        },
+        {
+          "say": "左边这一粒和接下来要装的四粒，合起来才是原来的五粒。"
+        },
+        {
+          "say": "示范只接了第一串。轮到你时会清空，从第一串重新开始。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先看落下的一串有几粒，再把小车移到下面，接到空位够用的篮子里。"
+        },
+        {
+          "say": "每关的两篮都装满后，再看看这次五分成了几和几。"
+        },
+        {
+          "say": "这一关左篮放一粒，右篮放四粒。用小车接整串，空位不够就换篮。"
+        },
+        {
+          "say": "这关左篮放两粒，右篮放三粒，合起来仍是五粒。"
+        },
+        {
+          "say": "这关左篮放三粒，右篮放两粒，接之前先看每篮还空几个位置。"
+        },
+        {
+          "say": "这关左篮放四粒，右篮放一粒，整串要放进空位够用的篮子。"
+        },
+        {
+          "say": "小车要移到这串种子的正下方，才能接住。"
+        },
+        {
+          "say": "先数整串有几粒，再数篮子空圈；这边不够，就按换篮键。"
+        },
+        {
+          "say": "两篮都装满了。把两部分合着数，仍是五粒。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "seed-one-four": "p02-27",
+        "seed-two-three": "p02-28",
+        "seed-three-two": "p02-29",
+        "seed-four-one": "p02-30",
+        "seed-hint": "p02-31",
+        "seed-help": "p02-32",
+        "seed-praise": "p02-33"
+      }
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "同一组能分也能合",
+      "template": "two-columns",
+      "data": {
+        "title": "同一组能分也能合",
+        "left": {
+          "heading": "从整批看两组",
+          "body": "五分成三和二"
+        },
+        "left_picture": "teach-split-five",
+        "right": {
+          "heading": "从两组看整批",
+          "body": "三和二组成五"
+        },
+        "right_picture": "teach-join-five"
+      },
+      "script": [
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "小朋友们，我们来看同一批种子的分与合。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这张图上面的五表示总数。"
+        },
+        {
+          "say": "左下是三粒，右下是两粒。"
+        },
+        {
+          "say": "从总数看向两个部分，就是分开。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "五粒种子可以分成左边三粒，右边两粒。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "现在从两个部分看回同一个整体。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "把左边三粒和右边两粒合在一起。"
+        },
+        {
+          "say": "右图的五在下方，因为它表示合起来的总数。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "三个和两个组成五个，还是这批种子。"
+        },
+        {
+          "say": "分开和合拢是在说同一组数量关系。"
+        }
+      ]
+    },
+    {
+      "key": "four-examples",
+      "type": "slide",
+      "title": "四的三种摆法",
+      "template": "title-picture",
+      "data": {
+        "title": "四的三种摆法",
+        "picture": "teach-split-four",
+        "caption": "同一组四枚，两个部分都要有"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "再看四枚圆片的三种摆法，三幅图每幅都是四枚。"
+        },
+        {
+          "say": "第一幅左边一枚，右边三枚，一和三组成四。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "中间每边两枚，二和二也组成四。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "第三幅左边三枚，右边一枚，三和一组成四。"
+        },
+        {
+          "say": "和第一幅比，两部分的左右位置换了，总数还是四。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "把四分成两边都有的两组，就按一和三、二和二、三和一来记。"
+        },
+        {
+          "say": "每次把两部分合起来检查，不多一枚，也不少一枚。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "interactive",
+      "title": "给落块找另一部分",
+      "page": "match-parts",
+      "widgetType": "fallingTiles-v1",
+      "startImage": "label-station",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "say": "再来给落下的一部分找搭档，把两部分合成指定的总数。"
+        },
+        {
+          "highlight": "#whole-plan"
+        },
+        {
+          "say": "先看整组，这一关一共有四个圆片。"
+        },
+        {
+          "highlight": "#incoming-part"
+        },
+        {
+          "say": "落块里有两个圆片，它只是其中一部分。"
+        },
+        {
+          "highlight": "#bottom-parts"
+        },
+        {
+          "say": "下面有一片和两片两种底座。先分别数，不能把所有底座一齐数进去。"
+        },
+        {
+          "say": "两个还要和两个合起来，才正好是四个。"
+        },
+        {
+          "say": "左右箭头移动落块，让它挨着两片的底座；落下键能让它快一些落到底。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "老师先做第一次配对，看看这两部分怎样对应。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#matched-parts"
+        },
+        {
+          "say": "老师刚配好的是两个和两个，这两部分合起来是四个。"
+        },
+        {
+          "say": "两边的位置可以不同，总数不变。四还可以分成一和三，或者三和一。"
+        },
+        {
+          "say": "后面的关卡再找三和二的两个部分。先数整组，再数落块，最后找缺少的一部分。"
+        },
+        {
+          "say": "示范得分会清零，你从第一块重新来，下面的底座也会恢复。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "轮到你。先看这一关的整组，再找和落块合起来刚好一样多的底座。"
+        },
+        {
+          "say": "整组是四个，先数落下的两片，找挨着它就能合成四的那一部分。"
+        },
+        {
+          "say": "整组还是四个，落块换了。先数落块，再找缺少的那部分。"
+        },
+        {
+          "say": "这关整组是三个，数清两部分，合起来只能是三个。"
+        },
+        {
+          "say": "这关整组是两个，两部分都要有圆片。"
+        },
+        {
+          "say": "先数落块里的圆片，再分别数它两边的底座。"
+        },
+        {
+          "say": "用整组的位置对应已经有的圆片，还缺几个，就找那一部分。"
+        },
+        {
+          "say": "这一关的两部分都找到了，合起来和整组一样多。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "parts-four-equal": "p04-21",
+        "parts-four-change": "p04-22",
+        "parts-three": "p04-23",
+        "parts-two": "p04-24",
+        "parts-hint": "p04-25",
+        "parts-help": "p04-26",
+        "parts-praise": "p04-27"
+      }
+    },
+    {
+      "key": "p05",
+      "type": "slide",
+      "title": "三和二也能分合",
+      "template": "two-columns",
+      "data": {
+        "title": "三和二也能分合",
+        "left": {
+          "heading": "三的两种摆法",
+          "body": "一和二 · 二和一"
+        },
+        "left_picture": "teach-split-three",
+        "right": {
+          "heading": "二的一种摆法",
+          "body": "一和一"
+        },
+        "right_picture": "teach-split-two"
+      },
+      "script": [
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "先看看三的分与合。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "顶端是三，它是整体。"
+        },
+        {
+          "say": "左边一枚，右边两枚，合起来还是三枚。"
+        },
+        {
+          "say": "也能左边两枚，右边一枚，合起来也是三枚。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "三枚分两边，一边至少一枚，只有这两种摆法。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "再来看看二的分与合。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "顶端是二，左右两边各一枚。"
+        },
+        {
+          "say": "每边都有，二就只能分成一和一。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "把两边的一枚合到一起，又变回两枚。"
+        },
+        {
+          "say": "三有两种摆法，二在今天的规则里只有一种。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "title": "找出盖住的一组",
+      "template": "two-columns",
+      "data": {
+        "title": "找出盖住的一组",
+        "left": {
+          "heading": "整组有四个",
+          "body": "先对应看得见的一个"
+        },
+        "left_picture": "teach-hidden-four",
+        "right": {
+          "heading": "揭开再核对",
+          "body": "一和三组成四"
+        },
+        "right_picture": "teach-reveal-four"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看看收纳盒。上面四个位置，表示这一整组有四个圆片。"
+        },
+        {
+          "say": "左边露出一个，右边的盖子挡住了另一部分。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "先把看到的一个对上一个位置，剩下三个位置还没有对应。"
+        },
+        {
+          "say": "所以盖子下面应当是三个，不能把露出的这一个再算一遍。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "揭开看，右边正好三个。左边一个，右边三个。"
+        },
+        {
+          "say": "把两部分合起来，还是原来的四个。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "知道整组和其中一部分，就能找另一部分，再合起来检查。"
+        },
+        {
+          "say": "换个盒子也可以这样想，先看一共有几个，再对上看得见的部分。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "type": "quiz",
+      "title": "分和合小检查",
+      "intro": [
+        "听老师说任务，再看图片来选。",
+        "每题只有一张图符合要求。"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "两边的书签合起来有几张？选一样多的图。",
+          "skill": "辨认总数和两部分",
+          "answer": [
+            "B"
+          ],
+          "analysis": "左边一张，右边两张。同一批书签合起来是三张。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-1-prompt",
+            "alt": "左边一张青色书签，右边两张黄色书签"
+          },
+          "options": {
+            "A": {
+              "label": "四张书签",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-a",
+                "alt": "四张书签"
+              }
+            },
+            "B": {
+              "label": "三张书签",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-b",
+                "alt": "三张书签"
+              }
+            },
+            "C": {
+              "label": "两张书签",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-c",
+                "alt": "两张书签"
+              }
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question": "右边只移一张牌到左边。哪张图是移完的样子？",
+          "skill": "五的有序分法",
+          "answer": [
+            "A"
+          ],
+          "analysis": "开始是左三右二。右边移走一张就只剩一张，左边收到一张变成四张。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-2-prompt",
+            "alt": "左边三张牌，右边两张牌，箭头向左"
+          },
+          "options": {
+            "A": {
+              "label": "左四右一",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-a",
+                "alt": "左四右一"
+              }
+            },
+            "B": {
+              "label": "左二右三",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-b",
+                "alt": "左二右三"
+              }
+            },
+            "C": {
+              "label": "左三右二",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-c",
+                "alt": "左三右二"
+              }
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question": "两边的书怎么合起来？选和这两组对得上的图。",
+          "skill": "分支图和合起来",
+          "answer": [
+            "C"
+          ],
+          "analysis": "左边两本，右边两本。要找两个部分都对应的图，合起来的总数是四本。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-3-prompt",
+            "alt": "左边两本青色的书，右边两本黄色的书"
+          },
+          "options": {
+            "A": {
+              "label": "左一本右三本组成四本",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-a",
+                "alt": "左一本右三本组成四本"
+              }
+            },
+            "B": {
+              "label": "左三本右一本组成四本",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-b",
+                "alt": "左三本右一本组成四本"
+              }
+            },
+            "C": {
+              "label": "左两本右两本组成四本",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-c",
+                "alt": "左两本右两本组成四本"
+              }
+            }
+          }
+        },
+        {
+          "id": "q4",
+          "question": "把这四个圆印分到两边，每边一样多。选这个摆法。",
+          "skill": "四的分合",
+          "answer": [
+            "B"
+          ],
+          "analysis": "左边两个，右边两个，两边一样多，合起来恰好四个。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-4-prompt",
+            "alt": "一整排有四个印件"
+          },
+          "options": {
+            "A": {
+              "label": "左一右三",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-a",
+                "alt": "左一右三"
+              }
+            },
+            "B": {
+              "label": "左二右二",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-b",
+                "alt": "左二右二"
+              }
+            },
+            "C": {
+              "label": "左三右一",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-c",
+                "alt": "左三右一"
+              }
+            }
+          }
+        },
+        {
+          "id": "q5",
+          "question": "上面有三片叶子，左边放一片。下面两块方纸，两边都要有。选对的图。",
+          "skill": "三和二的分合",
+          "answer": [
+            "A"
+          ],
+          "analysis": "上排三片，左边一片，右边两片。下排只有两块，两边都有就只能各放一块。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-5-prompt",
+            "alt": "上排三片叶形纸片，下排两块方形纸片"
+          },
+          "options": {
+            "A": {
+              "label": "上排左一右二，下排左一右一",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-a",
+                "alt": "上排左一右二，下排左一右一"
+              }
+            },
+            "B": {
+              "label": "上排左二右一，下排左一右一",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-b",
+                "alt": "上排左二右一，下排左一右一"
+              }
+            },
+            "C": {
+              "label": "上排左一右二，下排左一右二",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-c",
+                "alt": "上排左一右二，下排左一右二"
+              }
+            }
+          }
+        },
+        {
+          "id": "q6",
+          "question": "盒里一共有五个球。左边看见一个，右边盖住几个？",
+          "skill": "已知总数和一部分找另一部分",
+          "answer": [
+            "C"
+          ],
+          "analysis": "五格中已有一个球对上一格，还空四格。盖下四个球和露出的一个合起来才是五个。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-6-prompt",
+            "alt": "五个参照格，左边露出一个球，右边有盖"
+          },
+          "options": {
+            "A": {
+              "label": "两个球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-a",
+                "alt": "两个球"
+              }
+            },
+            "B": {
+              "label": "三个球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-b",
+                "alt": "三个球"
+              }
+            },
+            "C": {
+              "label": "四个球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-c",
+                "alt": "四个球"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p08",
+      "type": "slide",
+      "title": "带着分合去生活里",
+      "template": "picture-points",
+      "data": {
+        "title": "带着分合去生活里",
+        "picture": "teach-clip-groups",
+        "points": [
+          "先数整批物品",
+          "分成两组，分别记录",
+          "合起来，再查总数",
+          "换个情境讲一讲"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "今天我们一起学了分与合。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先数一数整体有几个。"
+        },
+        {
+          "say": "每件物品只数一次，才不会数多或数少。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再把整体分成两个部分。"
+        },
+        {
+          "say": "从左一右边其余开始，每次移一件到左边，两边都有才继续。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "分完以后，两个部分还能合回整体。"
+        },
+        {
+          "say": "两边都数到，合起来应当和原来一样多。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "换到美工桌，先说按什么分。这里按夹子的颜色分。"
+        },
+        {
+          "say": "青色有一枚，黄色有两枚，合起来一共有三枚。"
+        },
+        {
+          "say": "换个摆放位置，夹子的颜色没变，仍然属于原来的那组。"
+        },
+        {
+          "say": "把三张大纸片分两堆，一堆在盒里，一堆在盒外。"
+        },
+        {
+          "say": "让大人盖住一堆，你先说看到几张，再猜盖住几张。"
+        },
+        {
+          "say": "打开核对后换个角色，跟大人说说你怎么想。"
+        }
+      ]
+    }
+  ]
+}

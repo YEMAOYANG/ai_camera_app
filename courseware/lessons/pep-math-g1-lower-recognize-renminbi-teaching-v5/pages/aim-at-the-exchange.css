@@ -1,0 +1,27 @@
+#exchange-request-card, #exchange-target-copy {
+  position: fixed;
+  z-index: 8;
+  box-sizing: border-box;
+  pointer-events: none;
+  border: 1px solid #826747;
+  border-radius: 7px;
+  background: #fff6de;
+  color: #173a33;
+  font: 750 17px/22px system-ui, sans-serif;
+}
+#exchange-request-card { display: flex; align-items: center; justify-content: flex-start; gap: 9px; padding-inline: 7px; }
+#exchange-request-card[hidden], #exchange-target-copy[hidden] { display: none; }
+#exchange-request-money { display: flex; align-items: center; justify-content: flex-start; gap: 5px; }
+#exchange-request-unit { font-size: 20px; }
+.exchange-unit-arrow { flex: none; width: 23px; height: 22px; fill: none; stroke: #a25437; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.exchange-order-value { display: inline-block; padding: 0 2px; white-space: nowrap; }
+#exchange-request-card[data-count='6'] .exchange-order-value { padding-inline: 1px; font-size: 16px; }
+#exchange-request-card[data-count='6'] #exchange-request-money { gap: 3px; }
+#exchange-target-copy { padding: 3px; }
+#exchange-target-copy[data-compact='true'] { font-size: 16px; }
+.exchange-money-value { display: flex; align-items: center; gap: 3px; min-height: 23px; white-space: nowrap; }
+.exchange-money-shape { flex: none; display: inline-block; box-sizing: border-box; width: 10px; height: 8px; border: 1px solid #4b775f; background: #d9eed3; }
+.exchange-money-shape[data-kind='c'] { height: 10px; border-radius: 50%; border-color: #897447; background: #ffe5a7; }
+.exchange-result-icon { flex: none; width: 10px; height: 12px; object-fit: contain; }
+#exchange-target-copy[data-result='true'] { border: 2px solid #37835f; background: #e7efd8; }
+#exchange-focus-target { outline: 10px solid #80633d; border-radius: 15px; }

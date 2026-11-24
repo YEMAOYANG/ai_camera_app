@@ -180,6 +180,9 @@ cat > "${FAKE_SOURCE_DIR}/scripts/assert-vendor-maic-importer.mjs" <<'EOF'
 // Intentionally empty: native-runtime.sh must preserve the upstream pre-build check.
 EOF
 cat > "${FAKE_SOURCE_DIR}/node_modules/next/dist/bin/next" <<'EOF'
+if (process.argv[2] === 'build' && !require('node:fs').existsSync('packages/@openmaic/renderer/dist/index.d.ts')) {
+  throw new Error('Renderer build and declarations must precede Next');
+}
 const reviewedModelRoutes = {
   "maic-agent-driver": { model: "deepseek:deepseek-v4-pro", api: "openai-completions", thinking: { mode: "enabled", enabled: true } },
   "generate-classroom": { model: "deepseek:deepseek-v4-pro", thinking: { mode: "disabled", enabled: false } },
@@ -238,6 +241,20 @@ chmod +x "${FAKE_SOURCE_DIR}/node_modules/next/dist/bin/next"
 touch "${FAKE_SOURCE_DIR}/node_modules/.bin/next"
 chmod +x "${FAKE_SOURCE_DIR}/node_modules/.bin/next"
 node "${SCRIPT_DIR}/test-generation-package.mjs" --write-fixture "${FAKE_SOURCE_DIR}"
+renderer_fixture="${FAKE_SOURCE_DIR}/packages/@openmaic/renderer"
+mkdir -p "${renderer_fixture}"
+ln -s ../../packages/@openmaic/renderer "${FAKE_SOURCE_DIR}/node_modules/@openmaic/renderer"
+cat > "${renderer_fixture}/package.json" <<'EOF'
+{"name":"@openmaic/renderer","type":"module","exports":{".":{"types":"./dist/index.d.ts","import":"./dist/index.js"}},"scripts":{"build":"node build.mjs"}}
+EOF
+cat > "${renderer_fixture}/build.mjs" <<'EOF'
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+if (!existsSync('../generation/compiled.test-only')) throw new Error('Generation must precede renderer');
+if (process.env.APP_AI_API_KEY || process.env.NEXT_PUBLIC_PERSISTENCE_TOKEN) throw new Error('Dirty renderer environment');
+mkdirSync('dist', { recursive: true });
+writeFileSync('dist/index.js', 'export const SlideCanvas = null;');
+writeFileSync('dist/index.d.ts', 'export declare const SlideCanvas: null;');
+EOF
 
 ORIGINAL_SOURCE_DIR="${SOURCE_DIR}"
 SOURCE_DIR="${FAKE_SOURCE_DIR}"
@@ -275,6 +292,18 @@ build_output="$(build_openmaic_production)"
 [[ "${build_output}" == *'"modelRoutesPresent":false'* ]] || fail "production build received runtime model routes"
 [[ "${build_output}" == *'"videoKeyPresent":false'* ]] || fail "production build received video credential"
 [[ "${build_output}" != *'secret-never-log'* ]] || fail "production build output leaked a secret"
+
+renderer_install="${FAKE_SOURCE_DIR}/node_modules/@openmaic/renderer"
+ln -sfn "${TMP_ROOT}/foreign-renderer" "${renderer_install}"
+mkdir -p "${TMP_ROOT}/foreign-renderer"
+cp "${renderer_fixture}/package.json" "${TMP_ROOT}/foreign-renderer/package.json"
+if wrong_renderer_output="$(build_openmaic_production 2>&1)"; then
+  fail "production build accepted an external renderer checkout"
+fi
+[[ "${wrong_renderer_output}" == *"renderer dependency must resolve to this source checkout's workspace package"* ]] || fail "external renderer failed for a different reason"
+[[ "${wrong_renderer_output}" != *'"argv":["build","--webpack"]'* ]] || fail "Next ran with an external renderer checkout"
+[[ ! -e "${TMP_ROOT}/foreign-renderer/dist" ]] || fail "production build wrote to the external renderer"
+ln -sfn ../../packages/@openmaic/renderer "${renderer_install}"
 
 if require_openmaic_production_build 2>/dev/null; then
   echo "missing .next/BUILD_ID unexpectedly passed production start gate" >&2

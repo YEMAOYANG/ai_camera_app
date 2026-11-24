@@ -1,0 +1,871 @@
+{
+  "schemaVersion": "mira.courseware.lesson-art-plan.v1",
+  "status": "registered_and_reviewed_offline",
+  "houseStyle": "细纸纹、哑光水粉、剪纸轮廓、深松绿和暖奶油底，橘杏点缀。无文字、数字、品牌。可见条件用代码控制。",
+  "pairReview": "保持三组同张纸角的位置、材色和既有折痕。俯视可找褶线走向，侧视清楚看同一处的隆起；不将模拟图当触感或耐拉。碎片、纸浆、湿网、干纸小图一眼可辨。",
+  "atlases": [
+    {
+      "atlasId": "paper-rebuild-states",
+      "rows": 2,
+      "columns": 3,
+      "background": "cream",
+      "assets": [
+        {
+          "assetKey": "paper-scraps",
+          "description": "A shallow cream tray holding clean ivory waste paper torn into many irregular dry scraps; silhouette stands apart from a bowl and a screen. No letters.",
+          "usedBy": [
+            "rebuild-paper-route",
+            "paper-from-paper"
+          ],
+          "crop": [
+            20,
+            20,
+            503,
+            502
+          ]
+        },
+        {
+          "assetKey": "paper-pulp",
+          "description": "One warm ochre bowl containing wet pale paper pulp, wood stirrer raised over soft wet gray mixture. Shallow clear rim, distinguish from flat screen.",
+          "usedBy": [
+            "rebuild-paper-route",
+            "paper-from-paper"
+          ],
+          "crop": [
+            525,
+            20,
+            1010,
+            502
+          ]
+        },
+        {
+          "assetKey": "paper-on-mesh",
+          "description": "One square wooden mould and visibly fine mesh with a thin, wet uneven fibrous sheet, several drops below mesh. No writing or paper packet.",
+          "usedBy": [
+            "rebuild-paper-route",
+            "paper-from-paper"
+          ],
+          "crop": [
+            1033,
+            20,
+            1516,
+            502
+          ]
+        },
+        {
+          "assetKey": "paper-dry",
+          "description": "One dry, lifted ivory handmade sheet with deckled edges held above a plain pine slatted drying rack. No droplets. Clear separation from wet mesh.",
+          "usedBy": [
+            "rebuild-paper-route",
+            "paper-from-paper"
+          ],
+          "crop": [
+            20,
+            523,
+            503,
+            1003
+          ]
+        },
+        {
+          "assetKey": "paper-scout-idle",
+          "description": "Tiny apricot delivery cart with one recognizable folded-paper emblem and two round pine wheels, facing right. Simple silhouette.",
+          "usedBy": [
+            "rebuild-paper-route"
+          ],
+          "crop": [
+            551,
+            603,
+            986,
+            962
+          ]
+        },
+        {
+          "assetKey": "paper-scout-bubble",
+          "description": "Same apricot cart as adjacent cell, same two wheels and direction, active pose with a single pale mint bubble clear of wheels. No text.",
+          "usedBy": [
+            "rebuild-paper-route"
+          ],
+          "crop": [
+            1063,
+            562,
+            1498,
+            962
+          ]
+        }
+      ]
+    },
+    {
+      "atlasId": "paper-workshop-scenes",
+      "rows": 3,
+      "columns": 3,
+      "background": "cream",
+      "assets": [
+        {
+          "assetKey": "paper-workshop-maze",
+          "description": "Flat quiet paper studio board texture, warm ivory and pine, no items, walls, arrows or labels.",
+          "usedBy": [
+            "rebuild-paper-route"
+          ],
+          "crop": [
+            16,
+            19,
+            408,
+            407
+          ]
+        },
+        {
+          "assetKey": "paper-workshop-cover",
+          "description": "Original school paper craft table with one simple folded paper parcel, a sheet with abstract nontext print blocks, and a few folded thin white tissues. Warm illustration, no logos.",
+          "usedBy": [
+            "paper-around-us"
+          ],
+          "crop": [
+            430,
+            19,
+            823,
+            407
+          ]
+        },
+        {
+          "assetKey": "four-paper-samples",
+          "description": "Four separate flat samples in left-to-right order kraft tan, pale gray abstract print blocks newsprint, bright ivory unprinted copy paper, thin slightly folded ivory tissue. Different edge thickness and surface texture. No words.",
+          "usedBy": [
+            "paper-around-us"
+          ],
+          "crop": [
+            845,
+            19,
+            1237,
+            407
+          ]
+        },
+        {
+          "assetKey": "paper-job-choices",
+          "description": "Two quiet original scenes in one card: tissue wiping a small drop at a school exhibition table, and tan kraft gift pouch carrying a tiny wood block. No letters or fragile weight.",
+          "usedBy": [
+            "choose-paper-for-use"
+          ],
+          "crop": [
+            430,
+            429,
+            823,
+            823
+          ]
+        },
+        {
+          "assetKey": "paper-tug-setup",
+          "description": "Two adult hands hold opposite sides of two visibly equal-width looped paper strips, tan kraft and pale ivory copy, interlinked like two chain links; hands not pinching the shared contact point. Safe tidy close crop.",
+          "usedBy": [
+            "paper-tug"
+          ],
+          "crop": [
+            845,
+            429,
+            1237,
+            823
+          ]
+        },
+        {
+          "assetKey": "paper-observer-camera",
+          "description": "Isolated original pine green paper workshop camera with a circular ochre lens, simple silhouette, no letters.",
+          "usedBy": [
+            "photograph-paper-shapes"
+          ],
+          "crop": [
+            16,
+            845,
+            408,
+            1235
+          ]
+        },
+        {
+          "assetKey": "paper-camera-table",
+          "description": "Quiet clean matte paper atelier worktop texture in muted warm brown, no objects or bright pattern.",
+          "usedBy": [
+            "photograph-paper-shapes"
+          ],
+          "crop": [
+            430,
+            845,
+            823,
+            1235
+          ]
+        },
+        {
+          "assetKey": "paper-fiber-methods",
+          "description": "Three original quiet mini-illustrations with obvious separation: a rectangle kraft sheet and its lightly crumpled spread sheet; an adult gently tears a small clean scrap; a magnifier reveals fibrous torn edge. No copying the textbook setup or lettering.",
+          "usedBy": [
+            "see-fibers"
+          ],
+          "crop": [
+            845,
+            845,
+            1237,
+            1235
+          ]
+        }
+      ]
+    },
+    {
+      "atlasId": "paper-new-picture-questions",
+      "rows": 2,
+      "columns": 3,
+      "background": "cream",
+      "assets": [
+        {
+          "assetKey": "quiz-paper-smooth-edge",
+          "description": "High-magnification macro of one smooth machine-cut ivory paper edge, clean straight line, no visible fuzzy fringe; dark pine background.",
+          "usedBy": [
+            "picture-quiz"
+          ],
+          "crop": [
+            11,
+            10,
+            503,
+            503
+          ]
+        },
+        {
+          "assetKey": "quiz-paper-frayed-edge",
+          "description": "High-magnification macro of one new ivory torn paper edge, very small fine wispy exposed fibers projecting irregularly from ragged edge; dark pine background, no actual print.",
+          "usedBy": [
+            "picture-quiz"
+          ],
+          "crop": [
+            522,
+            10,
+            1014,
+            503
+          ]
+        },
+        {
+          "assetKey": "quiz-paper-printed-center",
+          "description": "Macro of only the middle of a paper sheet with simple muted ink shapes, edges out of frame and no exposed torn fibers; pine green mat border.",
+          "usedBy": [
+            "picture-quiz"
+          ],
+          "crop": [
+            1034,
+            10,
+            1526,
+            503
+          ]
+        },
+        {
+          "assetKey": "quiz-dry-window",
+          "description": "New scene, an intact thin wet paper layer lies safely on a plain cloth by a bright indoor window to dry, a small wooden clothes rack in background, no person or sunbeam hazards.",
+          "usedBy": [
+            "picture-quiz"
+          ],
+          "crop": [
+            11,
+            520,
+            503,
+            1013
+          ]
+        },
+        {
+          "assetKey": "quiz-tear-leftovers",
+          "description": "New scene, adult hands tear a clean left-over pastel sheet into scraps over a shallow basket, no water or mesh.",
+          "usedBy": [
+            "picture-quiz"
+          ],
+          "crop": [
+            522,
+            520,
+            1014,
+            1013
+          ]
+        },
+        {
+          "assetKey": "quiz-stir-new-pulp",
+          "description": "New scene, an adult gently stirs very small paper scraps in a muted green bowl with a wooden utensil, no screen or dry sheet.",
+          "usedBy": [
+            "picture-quiz"
+          ],
+          "crop": [
+            1034,
+            520,
+            1526,
+            1013
+          ]
+        }
+      ]
+    }
+  ],
+  "compositions": {
+    "paper-made-badge": {
+      "layout": "small cropped isolated dry handmade sheet to distinguish the completion sticker",
+      "sources": [
+        "paper-dry"
+      ],
+      "uses": [
+        "rebuild-paper-route"
+      ]
+    },
+    "paper-making-sequence": {
+      "layout": "four wide equal cells left to right with spatial separator, no text",
+      "sources": [
+        "paper-scraps",
+        "paper-pulp",
+        "paper-on-mesh",
+        "paper-dry"
+      ],
+      "uses": [
+        "paper-from-paper"
+      ]
+    },
+    "paper-photo-cover": {
+      "layout": "two views of exactly the same crumpled kraft sheet; small camera icon above",
+      "sources": [
+        "paper-top-kraft",
+        "paper-side-kraft",
+        "paper-observer-camera"
+      ],
+      "uses": [
+        "photograph-paper-shapes"
+      ]
+    },
+    "paper-route-cover": {
+      "layout": "open path from dry scraps to a bowl of wet pulp, small paper cart at start",
+      "sources": [
+        "paper-scraps",
+        "paper-pulp",
+        "paper-scout-idle"
+      ],
+      "uses": [
+        "rebuild-paper-route"
+      ]
+    },
+    "paper-intro-wide": {
+      "layout": "Original registered pixels cropped/reflowed for the existing picture area; no new generated content.",
+      "sources": [
+        "paper-workshop-cover",
+        "four-paper-samples"
+      ],
+      "provenance": {
+        "file": "assets/paper-intro-wide.png",
+        "sha256": "d070eb93d9f8c553e986c5703b78a0f0ae13f65cb6c8e274d4aea8ad7dbc6785",
+        "kind": "original-illustration-crop-reflow",
+        "source": "diagrams/focus_layout.py",
+        "sourceSha256": "5f1c8d0ce0c2f98cb0a8f447b1585aa5ff1e3cd5493e17dfa21881c48b468d2a",
+        "sourceCrops": [
+          {
+            "source": "paper-workshop-cover",
+            "sourceSha256": "390e013da143fae0f7a23494bb00a8764730a42d684fd45aab56cdfe894a1dba",
+            "crop": [
+              5,
+              54,
+              219,
+              252
+            ],
+            "placed": [
+              0,
+              153,
+              145,
+              134
+            ]
+          },
+          {
+            "source": "four-paper-samples",
+            "sourceSha256": "6a257450aba050a71170d87b102d1574adbc50308ef66530d467e4a06f79507c",
+            "crop": [
+              8,
+              102,
+              104,
+              311
+            ],
+            "placed": [
+              165,
+              24,
+              180,
+              392
+            ]
+          },
+          {
+            "source": "four-paper-samples",
+            "sourceSha256": "6a257450aba050a71170d87b102d1574adbc50308ef66530d467e4a06f79507c",
+            "crop": [
+              108,
+              102,
+              203,
+              311
+            ],
+            "placed": [
+              370,
+              22,
+              180,
+              396
+            ]
+          },
+          {
+            "source": "four-paper-samples",
+            "sourceSha256": "6a257450aba050a71170d87b102d1574adbc50308ef66530d467e4a06f79507c",
+            "crop": [
+              207,
+              102,
+              302,
+              311
+            ],
+            "placed": [
+              575,
+              22,
+              180,
+              396
+            ]
+          },
+          {
+            "source": "four-paper-samples",
+            "sourceSha256": "6a257450aba050a71170d87b102d1574adbc50308ef66530d467e4a06f79507c",
+            "crop": [
+              305,
+              102,
+              389,
+              311
+            ],
+            "placed": [
+              783,
+              5,
+              173,
+              430
+            ]
+          }
+        ],
+        "newGenerationRequests": 0
+      }
+    },
+    "paper-methods-wide": {
+      "layout": "Original registered pixels cropped/reflowed for the existing picture area; no new generated content.",
+      "sources": [
+        "paper-fiber-methods"
+      ],
+      "provenance": {
+        "file": "assets/paper-methods-wide.png",
+        "sha256": "9aaa49b20ca58880131fe80011434ee73343d49c9d422252c0c8ba15c8629b71",
+        "kind": "original-illustration-crop-reflow",
+        "source": "diagrams/focus_layout.py",
+        "sourceSha256": "5f1c8d0ce0c2f98cb0a8f447b1585aa5ff1e3cd5493e17dfa21881c48b468d2a",
+        "sourceCrops": [
+          {
+            "source": "paper-fiber-methods",
+            "sourceSha256": "170ff2c484dbc9d73f609f4445ac0bc4bfb960897fdabf3d8b670a07497716ba",
+            "crop": [
+              12,
+              9,
+              168,
+              158
+            ],
+            "placed": [
+              55,
+              0,
+              220,
+              210
+            ]
+          },
+          {
+            "source": "paper-fiber-methods",
+            "sourceSha256": "170ff2c484dbc9d73f609f4445ac0bc4bfb960897fdabf3d8b670a07497716ba",
+            "crop": [
+              180,
+              18,
+              390,
+              163
+            ],
+            "placed": [
+              13,
+              230,
+              304,
+              210
+            ]
+          },
+          {
+            "source": "paper-fiber-methods",
+            "sourceSha256": "170ff2c484dbc9d73f609f4445ac0bc4bfb960897fdabf3d8b670a07497716ba",
+            "crop": [
+              17,
+              155,
+              390,
+              387
+            ],
+            "placed": [
+              350,
+              18,
+              650,
+              404
+            ]
+          }
+        ],
+        "newGenerationRequests": 0
+      }
+    },
+    "paper-water-wide": {
+      "layout": "Original registered pixels cropped/reflowed for the existing picture area; no new generated content.",
+      "sources": [
+        "water-comparison-identified"
+      ],
+      "provenance": {
+        "file": "assets/paper-water-wide.png",
+        "sha256": "d58e066369f7954920ff7a067cb4444a7703daaefa120aa3f51a7fb22339a68b",
+        "kind": "original-illustration-crop-reflow",
+        "source": "diagrams/focus_layout.py",
+        "sourceSha256": "5f1c8d0ce0c2f98cb0a8f447b1585aa5ff1e3cd5493e17dfa21881c48b468d2a",
+        "sourceCrops": [
+          {
+            "source": "water-comparison-identified",
+            "sourceSha256": "eb0f5f36d1c4f68297f9105ce72a49a21e8193a28bc258fdca7d671c25d82e2f",
+            "crop": [
+              75,
+              180,
+              690,
+              510
+            ],
+            "placed": [
+              0,
+              175,
+              1000,
+              265
+            ]
+          },
+          {
+            "source": "water-comparison-identified",
+            "sourceSha256": "eb0f5f36d1c4f68297f9105ce72a49a21e8193a28bc258fdca7d671c25d82e2f",
+            "crop": [
+              232,
+              18,
+              286,
+              84
+            ],
+            "placed": [
+              255,
+              0,
+              139,
+              170
+            ]
+          },
+          {
+            "source": "water-comparison-identified",
+            "sourceSha256": "eb0f5f36d1c4f68297f9105ce72a49a21e8193a28bc258fdca7d671c25d82e2f",
+            "crop": [
+              500,
+              18,
+              554,
+              84
+            ],
+            "placed": [
+              695,
+              0,
+              139,
+              170
+            ]
+          }
+        ],
+        "newGenerationRequests": 0
+      }
+    },
+    "paper-top-kraft-detail": {
+      "layout": "Original registered pixels cropped/reflowed for the existing picture area; no new generated content.",
+      "sources": [
+        "paper-top-kraft"
+      ],
+      "provenance": {
+        "file": "assets/paper-top-kraft-detail.png",
+        "sha256": "57568554964e43e50e4dd466a69a24ac50e2840d09b3925bd1de77cec01c5ae3",
+        "kind": "original-illustration-pixel-crop",
+        "source": "diagrams/focus_layout.py",
+        "sourceSha256": "5f1c8d0ce0c2f98cb0a8f447b1585aa5ff1e3cd5493e17dfa21881c48b468d2a",
+        "sourceCrops": [
+          {
+            "source": "paper-top-kraft",
+            "sourceSha256": "5d1435a3e6f0ec2e7d9df6d080b84ce3b25bf85646bafd23f47f06b32d6d433e",
+            "crop": [
+              40,
+              40,
+              370,
+              280
+            ]
+          }
+        ],
+        "newGenerationRequests": 0
+      }
+    },
+    "paper-top-news-detail": {
+      "layout": "Original registered pixels cropped/reflowed for the existing picture area; no new generated content.",
+      "sources": [
+        "paper-top-news"
+      ],
+      "provenance": {
+        "file": "assets/paper-top-news-detail.png",
+        "sha256": "fbef9f11ae5ccf04147841fe89a115ccecc75472a2fd031c8e8959d6f1555213",
+        "kind": "original-illustration-pixel-crop",
+        "source": "diagrams/focus_layout.py",
+        "sourceSha256": "5f1c8d0ce0c2f98cb0a8f447b1585aa5ff1e3cd5493e17dfa21881c48b468d2a",
+        "sourceCrops": [
+          {
+            "source": "paper-top-news",
+            "sourceSha256": "93e41569645675246f98816a4624569cfe26f317c69d3e87097994ba743b63da",
+            "crop": [
+              40,
+              40,
+              370,
+              280
+            ]
+          }
+        ],
+        "newGenerationRequests": 0
+      }
+    },
+    "paper-top-print-detail": {
+      "layout": "Original registered pixels cropped/reflowed for the existing picture area; no new generated content.",
+      "sources": [
+        "paper-top-print"
+      ],
+      "provenance": {
+        "file": "assets/paper-top-print-detail.png",
+        "sha256": "06e075abedd53a09064033f490d11bb5eac9d35437abfdab6b7d3c369b930f1b",
+        "kind": "original-illustration-pixel-crop",
+        "source": "diagrams/focus_layout.py",
+        "sourceSha256": "5f1c8d0ce0c2f98cb0a8f447b1585aa5ff1e3cd5493e17dfa21881c48b468d2a",
+        "sourceCrops": [
+          {
+            "source": "paper-top-print",
+            "sourceSha256": "b3ed0a576f1d0012127ad64518a3c2edf277f8c8ab565b73bd66550c6958ebff",
+            "crop": [
+              40,
+              40,
+              370,
+              280
+            ]
+          }
+        ],
+        "newGenerationRequests": 0
+      }
+    },
+    "paper-side-kraft-detail": {
+      "layout": "Original registered pixels cropped/reflowed for the existing picture area; no new generated content.",
+      "sources": [
+        "paper-side-kraft"
+      ],
+      "provenance": {
+        "file": "assets/paper-side-kraft-detail.png",
+        "sha256": "d1870d6a26e1646858064172301eea2d988ca5a8269447f99072869ea57d41d2",
+        "kind": "original-illustration-pixel-crop",
+        "source": "diagrams/focus_layout.py",
+        "sourceSha256": "5f1c8d0ce0c2f98cb0a8f447b1585aa5ff1e3cd5493e17dfa21881c48b468d2a",
+        "sourceCrops": [
+          {
+            "source": "paper-side-kraft",
+            "sourceSha256": "c13bc60a1ca7e6437c37e99ad0e88c2ea1cc16071cfb88f779ab873b3540e9a8",
+            "crop": [
+              35,
+              0,
+              385,
+              280
+            ]
+          }
+        ],
+        "newGenerationRequests": 0
+      }
+    },
+    "paper-side-news-detail": {
+      "layout": "Original registered pixels cropped/reflowed for the existing picture area; no new generated content.",
+      "sources": [
+        "paper-side-news"
+      ],
+      "provenance": {
+        "file": "assets/paper-side-news-detail.png",
+        "sha256": "c8e1bc63b44787678b5d98baa18010070a16122b2f767ec004a0248dd5fc6863",
+        "kind": "original-illustration-pixel-crop",
+        "source": "diagrams/focus_layout.py",
+        "sourceSha256": "5f1c8d0ce0c2f98cb0a8f447b1585aa5ff1e3cd5493e17dfa21881c48b468d2a",
+        "sourceCrops": [
+          {
+            "source": "paper-side-news",
+            "sourceSha256": "371d0ade141db0c155428fac3870b6fa61de4d6b72bb977afb93f5f052d4240c",
+            "crop": [
+              35,
+              0,
+              385,
+              280
+            ]
+          }
+        ],
+        "newGenerationRequests": 0
+      }
+    },
+    "paper-side-print-detail": {
+      "layout": "Original registered pixels cropped/reflowed for the existing picture area; no new generated content.",
+      "sources": [
+        "paper-side-print"
+      ],
+      "provenance": {
+        "file": "assets/paper-side-print-detail.png",
+        "sha256": "592b0ced1a97bdf966a8e5511c2f021dff4e21f718b1d7d508045b2450c9b29e",
+        "kind": "original-illustration-pixel-crop",
+        "source": "diagrams/focus_layout.py",
+        "sourceSha256": "5f1c8d0ce0c2f98cb0a8f447b1585aa5ff1e3cd5493e17dfa21881c48b468d2a",
+        "sourceCrops": [
+          {
+            "source": "paper-side-print",
+            "sourceSha256": "5e0eb14ceb8d82323f7df6bf6669362e8cd48c9d19429245904ea3e3d808ad26",
+            "crop": [
+              35,
+              0,
+              385,
+              280
+            ]
+          }
+        ],
+        "newGenerationRequests": 0
+      }
+    },
+    "paper-scraps-detail": {
+      "layout": "Original registered pixels cropped/reflowed for the existing picture area; no new generated content.",
+      "sources": [
+        "paper-scraps"
+      ],
+      "provenance": {
+        "file": "assets/paper-scraps-detail.png",
+        "sha256": "cee130f25a62f1ebc5dd22b4303ad90ffe3119a63e57fbf4588551211ae7a8cc",
+        "kind": "original-illustration-pixel-crop",
+        "source": "diagrams/focus_layout.py",
+        "sourceSha256": "5f1c8d0ce0c2f98cb0a8f447b1585aa5ff1e3cd5493e17dfa21881c48b468d2a",
+        "sourceCrops": [
+          {
+            "source": "paper-scraps",
+            "sourceSha256": "f860f0a5c950d9b7d111858cdbfbe76f1a38d5adb16adb5b15bd46edad8fdb7a",
+            "crop": [
+              12,
+              85,
+              475,
+              419
+            ]
+          }
+        ],
+        "newGenerationRequests": 0
+      }
+    },
+    "paper-pulp-detail": {
+      "layout": "Original registered pixels cropped/reflowed for the existing picture area; no new generated content.",
+      "sources": [
+        "paper-pulp"
+      ],
+      "provenance": {
+        "file": "assets/paper-pulp-detail.png",
+        "sha256": "dcc1a26ba962598b67ab37b44e6350a7b392708a9dacd3c991a5a9bcb7c83354",
+        "kind": "original-illustration-pixel-crop",
+        "source": "diagrams/focus_layout.py",
+        "sourceSha256": "5f1c8d0ce0c2f98cb0a8f447b1585aa5ff1e3cd5493e17dfa21881c48b468d2a",
+        "sourceCrops": [
+          {
+            "source": "paper-pulp",
+            "sourceSha256": "5f2804e0849391cddc61c096d092a78e37e156076df724cf03ccd1f1f7b83e4c",
+            "crop": [
+              25,
+              28,
+              459,
+              448
+            ]
+          }
+        ],
+        "newGenerationRequests": 0
+      }
+    },
+    "paper-on-mesh-detail": {
+      "layout": "Original registered pixels cropped/reflowed for the existing picture area; no new generated content.",
+      "sources": [
+        "paper-on-mesh"
+      ],
+      "provenance": {
+        "file": "assets/paper-on-mesh-detail.png",
+        "sha256": "bcf13a50d892d18375bb5a6a178077efdaac44ec292901d96521ae5d9ace5872",
+        "kind": "original-illustration-pixel-crop",
+        "source": "diagrams/focus_layout.py",
+        "sourceSha256": "5f1c8d0ce0c2f98cb0a8f447b1585aa5ff1e3cd5493e17dfa21881c48b468d2a",
+        "sourceCrops": [
+          {
+            "source": "paper-on-mesh",
+            "sourceSha256": "f04a124db5e0d06bcc3556244fcfc90ce1949e38613d40e0ff2ebedb75ebe424",
+            "crop": [
+              26,
+              48,
+              457,
+              458
+            ]
+          }
+        ],
+        "newGenerationRequests": 0
+      }
+    },
+    "paper-dry-detail": {
+      "layout": "Original registered pixels cropped/reflowed for the existing picture area; no new generated content.",
+      "sources": [
+        "paper-dry"
+      ],
+      "provenance": {
+        "file": "assets/paper-dry-detail.png",
+        "sha256": "62db9c445dc54bf54afd5ccb471a20857db9c975d32a100231ae42e908b0a588",
+        "kind": "original-illustration-pixel-crop",
+        "source": "diagrams/focus_layout.py",
+        "sourceSha256": "5f1c8d0ce0c2f98cb0a8f447b1585aa5ff1e3cd5493e17dfa21881c48b468d2a",
+        "sourceCrops": [
+          {
+            "source": "paper-dry",
+            "sourceSha256": "d546e397b622971ce7ee0b06b0e4de47f4713275fbc64d17ae3a34c35253a2b2",
+            "crop": [
+              16,
+              49,
+              465,
+              455
+            ]
+          }
+        ],
+        "newGenerationRequests": 0
+      }
+    },
+    "water-comparison-identified": {
+      "layout": "Unchanged previously frozen water schematic with the original tissue and printing-paper sample crops; retained as the exact source of the wider reflow.",
+      "sources": [
+        "water-comparison-model",
+        "four-paper-samples"
+      ],
+      "uses": [
+        "paper-water-wide"
+      ],
+      "assetSha256": "eb0f5f36d1c4f68297f9105ce72a49a21e8193a28bc258fdca7d671c25d82e2f"
+    }
+  },
+  "finishedSemanticDiagrams": [
+    "water-comparison-model",
+    "water-setup-fair",
+    "water-setup-width",
+    "water-setup-depth",
+    "tug-result-guide",
+    "tug-both-torn",
+    "tug-kraft-holds",
+    "tug-other-holds",
+    "water-height-low",
+    "water-height-middle",
+    "water-height-high",
+    "paper-top-kraft",
+    "paper-top-news",
+    "paper-top-print",
+    "paper-side-kraft",
+    "paper-side-news",
+    "paper-side-print",
+    "paper-family-record",
+    "quiz-bag-tissue",
+    "quiz-bag-news",
+    "quiz-bag-kraft"
+  ],
+  "rejectedAtlasCells": {
+    "paper-workshop-scenes": {
+      "crop": [
+        16,
+        429,
+        408,
+        823
+      ],
+      "reason": "图上纸条似乎平放在槽底，未明确体现并排同深浸入与同一水线。正式图使用由课堂模型生成的精确示意。"
+    }
+  }
+}

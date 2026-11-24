@@ -147,6 +147,7 @@ class AppChrome {
   static const tabBarDockRadius = 31.0;
   static const tabBarContentGap = 8.0;
   static const pinnedHeaderHeight = 78.0;
+  static const compactHeaderHeight = 56.0;
 
   /// The tab bar is anchored to the bottom edge and pads itself by the full
   /// system inset, so pages reserve that same inset below their content.
@@ -187,6 +188,13 @@ class AppTypography {
   const AppTypography._();
 
   static const systemFont = '.AppleSystemUIFont';
+  static const navigationTitle = TextStyle(
+    color: AppColors.ink,
+    fontFamily: systemFont,
+    fontSize: 17,
+    fontWeight: FontWeight.w600,
+    height: 1.3,
+  );
   static const pageHeading = TextStyle(
     color: AppColors.ink,
     fontSize: 28,

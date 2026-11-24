@@ -69,14 +69,24 @@ class CompareNumbersTo100Test(unittest.TestCase):
                          [('compareSnake', 1), ('sortingDepot', 1)])
         assets = read(LESSON / 'asset-provenance.json')['assets']
         self.assertEqual(set(assets), set(lesson['images']))
-        self.assertEqual(Counter(key for row in notes['factChecks'] for key in row['images']), Counter(assets.keys()))
+        number_assets = {key: row for key, row in assets.items() if row['source'] == 'exact_comparison_render'}
+        self.assertEqual(Counter(key for row in notes['factChecks'] for key in row['images']), Counter(number_assets.keys()))
+        narrative = {key: row for key, row in assets.items() if row['source'] == 'codex_builtin_imagegen'}
+        self.assertEqual(set(narrative), {'workshop-opening', 'snake-workshop', 'sorting-workshop'})
+        self.assertEqual(set(assets), set(number_assets) | set(narrative))
         for row in notes['factChecks']:
             self.assertGreaterEqual(len({source['resource'] for source in row['sources']}), 2)
             for source in row['sources']:
                 self.assertLessEqual(set(source['pageRefs']), set(notes['resources'][source['resource']]['pageRefs']))
         for key, row in assets.items():
             self.assertEqual(digest(LESSON / row['path']), row['sha256'], key)
+        for key, row in number_assets.items():
             self.assertEqual(digest(LESSON / row['renderSource']), row['renderSourceSha256'], key)
+        for key, row in narrative.items():
+            self.assertEqual(digest(LESSON / row['originalPath']), row['originalSha256'], key)
+            self.assertTrue(row['prompt'])
+            for scene in row['usedBy']:
+                self.assertIn(f'__IMG:{key}__', (LESSON / 'pages' / f'{scene}.js').read_text())
         quiz = next(row['questions'] for row in lesson['scenes'] if row['type'] == 'quiz')
         self.assertEqual(Counter(q['answer'][0] for q in quiz), {'a': 2, 'b': 2, 'c': 2})
         actual = [q['options'][q['answer'][0]]['visual']['image'] for q in quiz]

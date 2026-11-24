@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "mira.courseware.prevoice-readiness.v1",
+  "lesson": {
+    "editionId": "smartedu-science-six-year-g1-lower-e231dd57",
+    "revisionId": "directory-359f40a6afba915101f297d3",
+    "nodeId": "8270c23c-2a60-4cd3-9258-b7e81d88cc4f",
+    "unitId": "133c2c07-4952-4ded-962b-03d98fd0358b",
+    "classHours": [
+      "lesson_1"
+    ]
+  },
+  "sourceRevision": "author-rebuilt-v11",
+  "authorModel": "gpt-6.1-sol",
+  "authorModels": [
+    "gpt-6.1-sol"
+  ],
+  "authorEvidence": {
+    "path": "authoring-provenance.json",
+    "sha256": "137cdb2cff30486e896ac8fb86c9d3772a7dbbfb96867a3791a8ee959821012c"
+  },
+  "draftSha256": "111a3af3f007ca6d66eca525714e1d74c33a10e58597984d86daa9177ffc451b",
+  "linesSha256": "0214d127d6215afdad51a57acc43f0869d5107c546c11f9300ed5226b9ca3b09",
+  "sourceHashes": {
+    "asset-sources.json": "4458d8b6baf6a5efa67a1a25127a19a3bedef0767514c64b313a4b8b6926a6d9",
+    "authoring-evidence/revision-turn-context.jsonl": "aa998e67c2e9a51bf70ac36152b362f4cbb2c64b366e5352d0c5dc8f097f0331",
+    "authoring-evidence/turn-context.jsonl": "aa05555b4d534fb753a1463d6dbb2ce71fb9cd411559dc2b944e49219aae3dd1",
+    "brief.json": "6a3b0cb033c81853a507d5eb7a63eca883828c90ce00f15cd85e41663f6af110",
+    "lesson.json": "4eb5eb6e26b23b91dce19b0944531f516ef60ab89c9d4b26b8d6d3ff1880ddb4",
+    "lesson.test.mjs": "520b83f991e8e6d318bb0b98f9c66eb601ea2fd838c5c3ae0fc01b1b75e66612",
+    "official-notes.json": "7f052bfb8600b24bafa099b955717b2ce40db4ff4c492dc179b02653230fbfe4",
+    "pages/check-the-place.css": "1279a370dc7ad3b49c68e61a20528add289bc52eceef138016a674b0e92e64e6",
+    "pages/check-the-place.html": "b50fe722c096700a4cd626532e9ed114205b4315055f02cd5ded1ecccbf1428c",
+    "pages/check-the-place.js": "9eb49d82602fadf7e5c4c81f1142887dcd09a04643ed87198e522882efdc9d37",
+    "pages/follow-the-route.css": "0cedc2a80511a692448f8c9b979c984cd73910db082bcb3890e69dd614b709cc",
+    "pages/follow-the-route.html": "cd1ba966a9ca8896425a262f383b85fd5df565071881feabfe6a5c70a5e117cc",
+    "pages/follow-the-route.js": "0d3c69e16ca7abeeb8464a0583c48f7782ea02064edc8f3d9771cded28c628d1",
+    "release-identity.json": "08013b972bbde9a9b87d661dfacca490e68665d426e84e1f623c4295256bba9c"
+  },
+  "speechCount": 162,
+  "questionCount": 6,
+  "ordinaryTeachingPages": 11,
+  "interactivePages": 2,
+  "officialReadingComplete": true,
+  "staticCheck": {
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": [
+      {
+        "code": "speech_too_long",
+        "scene": 13,
+        "actionId": "quiz_speech_8",
+        "characters": 26
+      }
+    ]
+  },
+  "stateTests": {
+    "path": "lesson.test.mjs",
+    "passed": 11,
+    "failed": 0,
+    "codeUnchangedSinceV9": true,
+    "scope": "pure approved-model tests; no runtime proof"
+  },
+  "readyForPaidCalls": false,
+  "stage": "revised_unvoiced_draft",
+  "paidTtsCalls": 0,
+  "voiceRecordings": 0,
+  "browserRuns": 0,
+  "g7": "context3 delta pending; prior exact V10 evidence retained",
+  "minimumPictureSemantics": "pending actual stock Native",
+  "realFamilyObservation": "pending",
+  "actualStudentAcceptance": false
+}

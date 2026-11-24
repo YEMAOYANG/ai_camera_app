@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "图形的拼组",
+  "binding": {
+    "editionId": "pep-math-g1-lower-2022-standard",
+    "revisionId": "directory-6205d2037284e91f10b25edd",
+    "unitId": "00dd71f6-4bed-412c-951d-dc049bd461b4",
+    "nodeId": "43c58aab-3f26-4ee6-b49d-29086a5ff85f"
+  },
+  "scenario": "纸花房的马赛克缺了几块。孩子用同一盒纸片试不同拼法，修好带直角的空位，再给斜边拼图找刚好能补齐的纸片。",
+  "goals": [
+    "从两块相同的正方形、长方形或三角形开始，先观察边，按相同边的长度试着对齐，辨认拼出的外轮廓。",
+    "能改变同一组图形的摆法，从两块过渡到四块或更多，说清哪些边相接、外轮廓怎样变化。",
+    "能预测正方形纸沿相对边的中点连线或沿对角线分开后的图形，并通过重合、复原核对。",
+    "能按目标轮廓反找合适的部分，用简单图样表达原创拼图的拼接办法。"
+  ],
+  "pageSequence": [
+    {
+      "key": "workbench",
+      "kind": "teaching",
+      "plan": "两块相同纸片先找同样长的边。对照碰一个角、重叠和边完全贴合，沿外沿验证两块小方片拼成一个长方形。"
+    },
+    {
+      "key": "rectangle-pairs",
+      "kind": "teaching",
+      "plan": "分别点亮两块两格长、一格宽的短边拼法与长边拼法，再点亮不同边长的反例。说清两张纸片合起来的宽和原来的长怎样比。"
+    },
+    {
+      "key": "replace-the-tile",
+      "kind": "interactive",
+      "plan": "拼桥中左右移和旋转下落块，补齐由方格组成的桥面空位。计分须完整覆盖，不让孩子凭颜色猜。"
+    },
+    {
+      "key": "triangle-seams",
+      "kind": "teaching",
+      "plan": "给出同样的两个直角等腰三角形，换对齐边，比较拼成的正方形与大三角形。另用选定的两个三角形旋转对齐成斜平行四边形。逐一指明接缝与外轮廓。"
+    },
+    {
+      "key": "four-pieces",
+      "kind": "teaching",
+      "plan": "把四枚同样方片摆成一排或两排两列，比较块数不变、轮廓改变。再用更多同样纸片设计原创图样。"
+    },
+    {
+      "key": "many-paper-pieces",
+      "kind": "teaching",
+      "plan": "在左图找出用四张小三角拼成的大三角，在右图数出两排六张方片，再口头预测换成一排的外轮廓。"
+    },
+    {
+      "key": "fold-and-check",
+      "kind": "teaching",
+      "plan": "指认左右对折的中线与对角对折的斜线，先猜剪出的两片，再按实际图说怎样叠合和复原。"
+    },
+    {
+      "key": "matching-missing-piece",
+      "kind": "interactive",
+      "plan": "弹珠装入几何零件图，瞄准动态候选缺口。填入无空隙、无重叠的缺口才计分。逐轮显示已补图样作为操作反馈。"
+    },
+    {
+      "key": "picture-check",
+      "kind": "quiz",
+      "plan": "六道新图配音读题，覆盖沿边拼、尺寸、三角形、同片多拼法、剪纸和逆向补形。"
+    },
+    {
+      "key": "draw-the-two-designs",
+      "kind": "teaching",
+      "plan": "用同样三张方片具体示范折角形与长条两种拼法，逐格画出简图，保留每块位置和内部接缝，让别人能按图复原。"
+    },
+    {
+      "key": "make-your-mosaic",
+      "kind": "teaching",
+      "plan": "回顾先看边、再试摆、最后验轮廓。留实体拼贴给家人观察，至少保留一种重新摆法的记录。"
+    }
+  ],
+  "games": [
+    {
+      "page": "replace-the-tile",
+      "template": "shapeBridge",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.shapeBridge",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "shape_compose",
+      "selection": "按模板用方格零件完成桥面。可用横竖条形与方片，复杂关允许拐角空位；此模板不画斜边，三角拼组由另一页讲练。",
+      "levels": [
+        "慢降，横向两格条与两行两列方片。",
+        "把竖条旋转后补横条空位，另做一次保持朝向。",
+        "接连比三个无重叠空位的边长和方向，其中包含拐角。"
+      ],
+      "demo": "从暂停的首关观察横放的两格木块和空位。点亮右移键和落下键，只演示一次放对。收到结果帧回执后请孩子看填满条件，再回到0分首关。",
+      "teacherAnchors": [
+        "game-player",
+        "bridge-demo-slot",
+        "bridge-right",
+        "bridge-drop"
+      ]
+    },
+    {
+      "page": "matching-missing-piece",
+      "template": "magnetMarbles",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "pair_match",
+      "selection": "用 pairs 把几何零件映射到可无缝填满的唯一动态缺口。听口令并看清零件，漂移和瞄准时机真实改变结果。零件轮廓应在小屏也可辨，代码图不要借颜色固定正确答案。",
+      "levels": [
+        "大靶低漂移，区分不同宽度的两个缺口。",
+        "要补方形的一半，区分能填满的对角缺口与另一斜边布局。",
+        "混合三种轮廓和干扰，依次用多个零件补齐独立图样。"
+      ],
+      "demo": "点亮左下短纸条、与它同宽同长的虚线、左瞄准键和发射键。只有一次真实命中，右下保留本次填出的图。等帧后再说明，然后回到第一关初始状态。",
+      "teacherAnchors": [
+        "marble-piece-view",
+        "game-target",
+        "marble-aim-left",
+        "marble-launch",
+        "marble-finished-view"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "align-triangle-edges",
+      "skill": "整条边贴合与外形",
+      "prompt": "两张三角片一样大。哪幅图让两条整边紧贴着？",
+      "answer": "一绿一橙两张三角片组成的四边图",
+      "position": 2,
+      "rationale": "这两张纸的长边从头到尾都贴住了。另两组有一组只碰到角，还有一组压在一起。"
+    },
+    {
+      "id": "choose-rectangle-pair",
+      "skill": "长方形拼出正方形",
+      "prompt": "都沿长边贴。哪一组拼起来会是正方形？",
+      "answer": "每张四格长、两格宽的一对纸片",
+      "position": 3,
+      "rationale": "四格长、两格宽的这一组，两张的短边接起来有四格，正好和长边一样长。"
+    },
+    {
+      "id": "match-corner-piece",
+      "skill": "按图框大小找合适的零件",
+      "prompt": "窗贴的虚线框里少了一块。哪张三角纸片刚好补上？",
+      "answer": "一张大三角片，直角在右下",
+      "position": 1,
+      "rationale": "补上的那张，直角能贴在窗贴的角上，三条边也刚好贴住缺口。"
+    },
+    {
+      "id": "fill-window-outline",
+      "skill": "同样四张换摆法",
+      "prompt": "把这四张小方片都用上。哪一种摆法能把这个窗框填满？",
+      "answer": "下面三张方片，左端上面一张",
+      "position": 2,
+      "rationale": "窗框下面是一排三格，左边上面还多一格。这幅正好把四格填满。"
+    },
+    {
+      "id": "work-back-to-fold",
+      "skill": "剪开再拼回正方形",
+      "prompt": "从正方形剪出这两片，应该沿哪条线剪？",
+      "answer": "正方形里连着两个对角的虚线",
+      "position": 1,
+      "rationale": "两张三角片把长斜边贴在一起，接缝就连着正方形的两个对角。"
+    },
+    {
+      "id": "repair-round-window",
+      "skill": "看完整轮廓反找零件",
+      "prompt": "花房的圆窗缺了一块。选哪张纸片，能把外面一圈补圆？",
+      "answer": "两条直边和一条弯边围成的一张大纸片",
+      "position": 3,
+      "rationale": "合适的纸片两条直边贴住里面的缺口，弯边也和外圈接上。"
+    }
+  ],
+  "afterClass": {
+    "familyTask": "请家人预先备好安全纸片，用两块或四块同样纸片先拼两种不同轮廓，再和其他纸片创作一幅图。画下来或说出两段是怎样相接的。",
+    "weeklyQuestionSource": [
+      "同边贴合和整体轮廓",
+      "相同零件换摆法与两块到多块",
+      "正方形分割与复原",
+      "看完整轮廓补部件"
+    ],
+    "evidence": "线上记录图题和拼桥、补形操作，实体剪贴及口头说明由成人观察。"
+  },
+  "artAndLanguage": "几何组件与小题由代码按准确比例绘制，用边界、缝、摆法传意。背景和角色用登记正式素材，口令配音；遮住非目标文字仍能理解玩法。",
+  "goalSources": [
+    {
+      "skill": "align-edges",
+      "target": "从两块相同的正方形、长方形或三角形开始，先观察边，按相同边的长度试着对齐，辨认拼出的外轮廓。",
+      "source": "印3例2、课件5～22"
+    },
+    {
+      "skill": "rearrange-pieces",
+      "target": "能改变同一组图形的摆法，从两块过渡到四块或更多，说清哪些边相接、外轮廓怎样变化。",
+      "source": "印3试一试、课件23～30"
+    },
+    {
+      "skill": "split-and-rebuild",
+      "target": "能预测正方形纸沿相对边的中点连线或沿对角线分开后的图形，并通过重合、复原核对。",
+      "source": "印3做一做1、教案4～5"
+    },
+    {
+      "skill": "choose-components",
+      "target": "能按目标轮廓反找合适的部分，用简单图样表达原创拼图的拼接办法。",
+      "source": "印3做一做2、印7第5题和课后练习"
+    }
+  ],
+  "officialNotesSha256": "6d0ea668a4e7d284bb2e53edf42530752e274d12499fe3c525b273eddac51843",
+  "authoredBy": "gpt-6.2-sol"
+}

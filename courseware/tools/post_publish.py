@@ -31,6 +31,7 @@ IDENTITY = ('editionId', 'revisionId', 'nodeId')
 SHA = re.compile(r'[0-9a-f]{64}\Z')
 DELIVERY_SCHEMA = 'mira.courseware.post-publish-delivery.v2'
 COMPLETION_SCHEMA = 'mira.courseware.post-publish.v2'
+PUBLISHED_DIRECTORY_POLICY_VERSION = 2
 DEFAULT_BATCH = 'currentGoalBatch'
 COS_TRANSFER_TIMEOUT_SECONDS = 3600
 
@@ -76,7 +77,8 @@ def validate_assignment(ledger, owner, identity, source_slug, *, batch_key=DEFAU
     require(isinstance(batch, dict), 'Selected production batch is missing')
     assignment = batch.get('active', {}).get(owner)
     require(isinstance(assignment, dict), 'Owner is not active in the selected production batch')
-    require(assignment['owner'] == '/root/' + owner, 'Ledger owner mismatch')
+    expected_owner = '/root' if owner == 'root' else '/root/' + owner
+    require(assignment['owner'] == expected_owner, 'Ledger owner mismatch')
     require(all(assignment[field] == identity[field] for field in IDENTITY)
             and assignment.get('sourceSlug', assignment.get('slug')) == source_slug, 'Ledger lesson mismatch')
     return batch, assignment
@@ -132,7 +134,33 @@ def readback(scope, release, inventory, store, *, classroom_digest):
             'mediaVerifiedBytes': sum(item['byteSize'] for item in inventory), 'registryOnly': True}
 
 
-def validate_delivery(proof, expected, scope, inventory, *, directory_identity=None):
+def validate_published_directory(student, expected, identity):
+    observed = student.get('directoryIdentity')
+    require(isinstance(identity, dict) and isinstance(identity.get('unitId'), str) and identity['unitId']
+            and isinstance(observed, dict)
+            and observed.get('selected') is False and observed.get('accessMode') == 'published'
+            and all(observed.get(field) == identity[field] for field in (*IDENTITY, 'unitId'))
+            and observed.get('contentKey') == expected['contentKey'],
+            'Student playback did not verify the exact unselected published textbook directory lesson')
+    entry = observed.get('entry')
+    require('entry' not in observed or entry == identity['nodeId'],
+            'Published textbook entry does not match the verified lesson')
+    course_path = '/learning/textbooks/courses/' + expected['contentKey']
+    href = course_path if entry is None else course_path + '?' + urlencode({'entry': entry})
+    require(student.get('directoryHref') == href, 'Published textbook link does not match the verified lesson')
+    expected_launch = {field: identity[field] for field in ('editionId', 'revisionId', 'unitId')}
+    expected_launch.update(contentKey=expected['contentKey'], path='/api' + course_path + '/launch',
+                           method='POST', httpStatus=200)
+    if entry is not None:
+        expected_launch['entry'] = entry
+    launch = student.get('launchBinding')
+    require(launch == expected_launch and type(launch['httpStatus']) is int,
+            'Student launch does not match the verified published directory lesson')
+    require(student.get('classroomPath') == '/classroom/' + expected['classroomId'],
+            'Published textbook classroom frame does not match the launch')
+
+
+def validate_delivery(proof, expected, scope, inventory, *, directory_identity=None, directory_access_policy_version=1):
     require(all(proof.get(field) == value for field, value in expected.items()),
             'Delivery receipt belongs to a different publication')
     media = proof['archiveReadback']
@@ -141,7 +169,13 @@ def validate_delivery(proof, expected, scope, inventory, *, directory_identity=N
             and media['mediaVerifiedBytes'] == sum(item['byteSize'] for item in inventory),
             'Delivery receipt no longer matches the registered archive')
     student = proof['studentPlayback']
-    if directory_identity is not None:
+    version = student.get('directoryAccessPolicyVersion', 1)
+    require(type(directory_access_policy_version) is int and directory_access_policy_version in (1, PUBLISHED_DIRECTORY_POLICY_VERSION)
+            and type(version) is int and version == directory_access_policy_version,
+            'Student playback directory access policy version does not match the requested version')
+    if version == PUBLISHED_DIRECTORY_POLICY_VERSION:
+        validate_published_directory(student, expected, directory_identity)
+    elif directory_identity is not None:
         observed = student.get('directoryIdentity', {})
         require(isinstance(observed, dict) and observed.get('selected') is True
                 and all(observed.get(field) == directory_identity[field] for field in IDENTITY),
@@ -155,17 +189,19 @@ def validate_delivery(proof, expected, scope, inventory, *, directory_identity=N
             'Student playback did not prove a recorded clip of this release')
 
 
-def delivery_checkpoint(path, expected, scope, inventory, collect, *, directory_identity):
+def delivery_checkpoint(path, expected, scope, inventory, collect, *, directory_identity, directory_access_policy_version=1):
     """Called under the lesson's backup lock. Preserve successful delivery across backup retries."""
     require(not path.is_symlink(), 'Linked delivery receipt')
     if path.exists():
         proof = read_json(path)
         require(proof['schemaVersion'] == DELIVERY_SCHEMA, 'Unrecognized delivery receipt')
-        validate_delivery(proof, expected, scope, inventory, directory_identity=directory_identity)
+        validate_delivery(proof, expected, scope, inventory, directory_identity=directory_identity,
+                          directory_access_policy_version=directory_access_policy_version)
         return proof
     require(collect is not None, 'Explicit delivery receipt does not exist')
     proof = {'schemaVersion': DELIVERY_SCHEMA, **expected, **collect()}
-    validate_delivery(proof, expected, scope, inventory, directory_identity=directory_identity)
+    validate_delivery(proof, expected, scope, inventory, directory_identity=directory_identity,
+                      directory_access_policy_version=directory_access_policy_version)
     write_json(path, proof)
     return proof
 
@@ -345,6 +381,9 @@ def finalize(args, workspace):
     unit_id = next(unit['unitId'] for unit in manifest['units']
                    if any(lesson['nodeId'] == identity['nodeId'] for lesson in unit['lessons']))
     directory_query = urlencode({'editionId': identity['editionId'], 'revisionId': identity['revisionId'], 'unitId': unit_id})
+    directory_identity = {**identity, 'unitId': unit_id}
+    directory_access_policy_version = getattr(args, 'directory_access_policy_version', 1)
+    published_directory = directory_access_policy_version == PUBLISHED_DIRECTORY_POLICY_VERSION
     fields = ('contentKey', 'classroomId', 'releaseSha256')
     expected = dict(zip(fields, (release['contentKey'], release['classroomId'], release['sha256'])))
     require(all(publication[k] == v for k, v in expected.items()), 'Package does not match the publish receipt')
@@ -389,7 +428,8 @@ def finalize(args, workspace):
             receipt = read_json(receipt_path)
             schema = receipt['schemaVersion']
             validate_delivery(receipt, expected, scope, inventory,
-                              directory_identity=identity if schema == COMPLETION_SCHEMA else None)
+                              directory_identity=directory_identity if schema == COMPLETION_SCHEMA else None,
+                              directory_access_policy_version=directory_access_policy_version)
             require(schema in ('mira.courseware.post-publish.v1', COMPLETION_SCHEMA) and receipt['ok'] is True
                     and receipt['recovery']['portableRestore'] is True
                     and receipt['recovery']['restoredReleaseSha256'] == release['sha256']
@@ -400,8 +440,9 @@ def finalize(args, workspace):
 
         def playback():
             ensure_state()
+            policy_options = ('--directory-access-policy-version', str(directory_access_policy_version)) if published_directory else ()
             return command_json('node', 'courseware/tools/student_playback.mjs', release['contentKey'],
-                                release['classroomId'], directory_query, identity['nodeId'])
+                                release['classroomId'], directory_query, identity['nodeId'], *policy_options)
 
         def collect_delivery():
             media = step('remoteMediaReadback', lambda: readback(scope, release, inventory, store,
@@ -415,9 +456,11 @@ def finalize(args, workspace):
             proof_path = private_dir(args.delivery_proof, ROOT / 'output/courseware-backups')
             collect = None
         else:
-            proof_path = backup.with_name(backup.name + '-delivery-v2.json')
+            suffix = '-delivery-published-v2.json' if published_directory else '-delivery-v2.json'
+            proof_path = backup.with_name(backup.name + suffix)
             collect = collect_delivery
-        delivery = delivery_checkpoint(proof_path, expected, scope, inventory, collect, directory_identity=identity)
+        delivery = delivery_checkpoint(proof_path, expected, scope, inventory, collect, directory_identity=directory_identity,
+                                       directory_access_policy_version=directory_access_policy_version)
         timings.update(delivery['timingsSeconds'])
         evidence = [private_dir(path, ROOT / 'output/courseware-lessons') for path in args.evidence]
         inputs = {source, package, *evidence}
@@ -456,6 +499,8 @@ def main():
     parser.add_argument('--evidence', type=Path, action='append', default=[])
     parser.add_argument('--delivery-proof', type=Path,
                         help='reuse an existing exact delivery receipt when the recovery destination changes')
+    parser.add_argument('--directory-access-policy-version', type=int, choices=(1, PUBLISHED_DIRECTORY_POLICY_VERSION), default=1,
+                        help='1 requires a selected textbook, 2 verifies the unselected published directory flow')
     parser.add_argument('--verify-cos', action='store_true',
                         help='also download and independently restore this same backup from the configured COS target')
     parser.add_argument('--owner', required=True)

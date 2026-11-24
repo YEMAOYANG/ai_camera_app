@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lesson": {
+    "editionId": "smartedu-english-six-year-g1-lower-sync-c8ae9406",
+    "revisionId": "directory-057e330e9b4c19ff0e6ab21e",
+    "nodeId": "450ced2f-2bc4-3baf-8521-07ad0e231720",
+    "unitId": "c4f01db5-7a93-3c42-a559-bff19502f64b",
+    "subject": "english",
+    "lessonTitle": "Unit 2 There are two footballs under my desk.",
+    "unitTitle": "Module 8",
+    "gradeCode": "primary_1",
+    "volume": "lower",
+    "schoolSystem": "six_year"
+  },
+  "teacher": {
+    "code": "mira_english_standard",
+    "voice": "Jennifer",
+    "gender": "female"
+  },
+  "goals": [
+    {
+      "id": "g-where",
+      "goal": "结合参照物听懂 under 与 on：位置要相对桌面或椅面看，不能只凭球在整张图里高或低。",
+      "pageRefs": [
+        "印47 活动1–2",
+        "印48 活动3",
+        "印49 活动6",
+        "外研218255 p1、5–7",
+        "外研218231 p1"
+      ]
+    },
+    {
+      "id": "g-balls",
+      "goal": "凭外形和口令识别 football、basketball 与 ping-pong ball，逐一数清同一处的一组。",
+      "pageRefs": [
+        "印47 活动2",
+        "外研218247 p4–11"
+      ]
+    },
+    {
+      "id": "g-exists",
+      "goal": "同种物品只有一件时听说 There is，看到两件或更多用 There are 并数清楚；在话里补上实际地点。",
+      "pageRefs": [
+        "印47 活动1–2",
+        "印48 活动3",
+        "印49 活动6",
+        "外研218247 p16–21",
+        "外研218231 p1、3–4"
+      ]
+    },
+    {
+      "id": "g-do",
+      "goal": "听熟悉的穿戴指令做动作，并试着摆好或画出物品，用一句话让家人找到。",
+      "pageRefs": [
+        "印48 活动4",
+        "印49 活动5–6",
+        "外研218255 p6–7",
+        "外研218224 p25、31"
+      ]
+    }
+  ],
+  "keyPoint": "听清球类、数量和位置，用 There are 表达同一处有多个物品。",
+  "difficultPoint": "同一种球同样多时仍要看参照物与相对位置；看到一件与多件时切换 There is/There are。",
+  "authoring": {
+    "method": "direct_authoring",
+    "author": "Codex",
+    "model": "gpt-6.2-sol",
+    "authorModels": [
+      "gpt-6.2-sol"
+    ],
+    "sessionArtifact": {
+      "sessionId": "01a1f3b1-283f-78a3-8046-a0777a664b9d",
+      "turnId": "01a1f3f9-2525-76f1-9b44-3b43da9423e9",
+      "turnContextLine": 1602,
+      "turnContextSha256": "ffee1d6c384322a5d9388d83ab212eacc589bbda828225afcbdfe63b9e6a59af",
+      "recordedAt": "2026-11-19T13:22:33.942Z"
+    },
+    "sourceRevision": "teaching-v4",
+    "nativeGenerationSubmitted": false,
+    "createdInThisRevision": [
+      "lesson.json 脚本与小检查",
+      "两个游戏的本课源码",
+      "diagrams/quiz_layout.py 数量和位置布局"
+    ],
+    "carriedForward": [
+      "官方资料及同版页码证据",
+      "可追溯的原批准画图及原图",
+      "批准游戏模板",
+      "教材原口令"
+    ],
+    "priorFrozenDraft": "output/courseware-lessons/fltrp-g1-lower-two-footballs-under-my-desk/prevoice-v3-game-cues-in-game/draft.json",
+    "priorFrozenDraftSha256": "c97159ca1006b3b506f7fa3f8fb333e20804b7d0c2335c0d777802fb42ef01c2"
+  },
+  "pageSequence": [
+    {
+      "key": "a-ball-rolled-away",
+      "type": "slide",
+      "title": "球滚到哪儿了"
+    },
+    {
+      "key": "recognize-the-balls",
+      "type": "slide",
+      "title": "听球名，找哪一只"
+    },
+    {
+      "key": "compare-the-tabletop",
+      "type": "slide",
+      "title": "两只球，位置变了"
+    },
+    {
+      "key": "one-chair-two-counts",
+      "type": "slide",
+      "title": "同一把椅子，数出几只"
+    },
+    {
+      "key": "box-or-desktop",
+      "type": "slide",
+      "title": "三个小黄球在哪儿"
+    },
+    {
+      "key": "aim-at-the-picture",
+      "type": "interactive",
+      "title": "听清楚，吹泡泡"
+    },
+    {
+      "key": "put-on-the-hat",
+      "type": "slide",
+      "title": "听到口令，做哪个动作"
+    },
+    {
+      "key": "bring-the-balls",
+      "type": "interactive",
+      "title": "听口令，开车送球"
+    },
+    {
+      "key": "six-new-pictures",
+      "type": "quiz",
+      "title": "听一句，找一张图"
+    },
+    {
+      "key": "give-someone-directions",
+      "type": "slide",
+      "title": "自己摆，说给家人听"
+    }
+  ],
+  "games": [
+    {
+      "page": "aim-at-the-picture",
+      "template": "wordBubbles",
+      "version": 1,
+      "knowledgeRule": "listen_match",
+      "progression": "两张同球不同位置，再辨球种与参照物，最后在三图中同时核数和位置。",
+      "demo": "从椅面上下两图中，移动小船并吹一次泡泡。只完成第一回合的示范，随后重置。",
+      "teacherAnchors": [
+        "game-goal",
+        "game-target",
+        "game-player"
+      ]
+    },
+    {
+      "page": "bring-the-balls",
+      "template": "listenDelivery",
+      "version": 1,
+      "knowledgeRule": "listen_pick_deliver",
+      "progression": "一条慢车道送一单，再两条车道送两单，最后三单改变球数与目的地。",
+      "demo": "首关小车从第5列开到第7列并拿一次两只篮球，右上角显示取货图，随后重置。",
+      "teacherAnchors": [
+        "game-player",
+        "game-target",
+        "ball-load-view"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "pick-small-ball",
+      "question": "Point to the ping-pong ball.",
+      "skill": "认球名",
+      "answer": [
+        "C"
+      ],
+      "analysis": "Ping-pong ball 指小小的乒乓球。黄球没有另外两幅图的深色花纹。"
+    },
+    {
+      "id": "three-where",
+      "question": "Three basketballs on the desk.",
+      "skill": "同时核对数量和桌面位置",
+      "answer": [
+        "A"
+      ],
+      "analysis": "听到 three 先找三只。on the desk 指桌面托住球的那组，不选桌腿之间那组。"
+    },
+    {
+      "id": "one-on-seat",
+      "question": "There is a football on the chair.",
+      "skill": "听出一只和椅面",
+      "answer": [
+        "B"
+      ],
+      "analysis": "There is a football 只说一只黑白球，再用 on the chair 找球放在椅面上的图。"
+    },
+    {
+      "id": "four-inside",
+      "question": "Four ping-pong balls in the box.",
+      "skill": "听出箱内和数量",
+      "answer": [
+        "C"
+      ],
+      "analysis": "要找 four，一、二、三、四。in the box 说明四只都在箱子里，不在桌面上。"
+    },
+    {
+      "id": "two-below-seat",
+      "question": "Two footballs under the chair.",
+      "skill": "听清球类和参照物",
+      "answer": [
+        "A"
+      ],
+      "analysis": "先找两只黑白足球。under the chair 要用椅子做参照，球在椅面下面。"
+    },
+    {
+      "id": "one-in-the-box",
+      "question": "There is a basketball in the box.",
+      "skill": "辨单数和位置",
+      "answer": [
+        "B"
+      ],
+      "analysis": "a basketball 是一只橙色篮球。in the box 还说明这只球放在箱子里面。"
+    }
+  ],
+  "afterClass": {
+    "familyTask": "摆一组纸球，按球的种类、数量和相对位置描述，请家人按口令指图或找物。",
+    "weeklyQuestionSource": [
+      "听球名选图",
+      "听数量和参照物找图",
+      "一只和多只分别描述",
+      "听戴帽口令做动作"
+    ],
+    "evidence": "点击仅记录听辨与操作。口头表达与家庭动作待观察。"
+  },
+  "officialNotesSha256": "6ae987754bf5cb222b1cfab0590f28b88736863dde4e855ddf9d5dfde85110f7"
+}

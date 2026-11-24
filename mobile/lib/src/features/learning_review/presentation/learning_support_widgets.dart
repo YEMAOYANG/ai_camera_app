@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:warm_sight/src/app/router/app_route.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
-import 'package:warm_sight/src/shared/widgets/app_state_view.dart';
+import 'learning_page_widgets.dart';
 import '../application/learning_review_repository.dart';
 import '../domain/learning_review_models.dart';
 
@@ -21,8 +21,13 @@ class LearningLoading extends StatelessWidget {
   const LearningLoading({super.key});
   @override
   Widget build(BuildContext context) => const Padding(
-    padding: EdgeInsets.all(24),
-    child: Center(child: CircularProgressIndicator()),
+    padding: EdgeInsets.symmetric(vertical: 32),
+    child: Center(
+      child: SizedBox.square(
+        dimension: 24,
+        child: CircularProgressIndicator(strokeWidth: 2),
+      ),
+    ),
   );
 }
 
@@ -31,13 +36,25 @@ class LearningError extends StatelessWidget {
   final Object error;
   final VoidCallback retry;
   @override
-  Widget build(BuildContext context) => AppStateView(
-    variant: AppStateVariant.serviceUnavailable,
-    title: '暂时无法读取',
-    message: learningError(error),
-    primaryActionLabel: '重新加载',
-    onPrimaryAction: retry,
-    compact: true,
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      LearningNotice(
+        title: '暂时无法读取',
+        message: learningError(error),
+        icon: Icons.cloud_off_outlined,
+        color: AppColors.danger,
+        background: AppColors.dangerWash,
+      ),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          onPressed: retry,
+          icon: const Icon(Icons.refresh_rounded, size: 18),
+          label: const Text('重新加载'),
+        ),
+      ),
+    ],
   );
 }
 
@@ -47,20 +64,12 @@ class LearningHeading extends StatelessWidget {
   final Widget? trailing;
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 16, bottom: 8),
-    child: DecoratedBox(
-      decoration: const BoxDecoration(
-        border: Border(top: BorderSide(color: AppColors.shellRule)),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.only(top: 9),
-        child: Row(
-          children: [
-            Expanded(child: Text(title, style: AppTypography.sectionHeading)),
-            ?trailing,
-          ],
-        ),
-      ),
+    padding: const EdgeInsets.only(top: 26, bottom: 12),
+    child: Row(
+      children: [
+        Expanded(child: Text(title, style: AppTypography.sectionHeading)),
+        ?trailing,
+      ],
     ),
   );
 }
@@ -81,24 +90,41 @@ class ReviewReportEvidence extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (report.isEmpty)
-          const Text('参加测评后，这里会显示具体作答记录。', style: secondary)
+          const LearningNotice(
+            message: '参加测评后，这里会显示具体作答记录。',
+            icon: Icons.menu_book_outlined,
+            background: AppColors.surfaceTinted,
+          )
         else if (report['notParticipated'] == true)
-          const Text('孩子尚未参加。没有作答记录不代表不会。')
+          const LearningNotice(
+            message: '孩子尚未参加。没有作答记录不代表不会。',
+            icon: Icons.event_available_outlined,
+            background: AppColors.surfaceTinted,
+          )
         else ...[
-          Text(
-            '已答 ${number(report['answeredCount'])} / ${number(report['totalQuestions'])} 题',
-          ),
-          Text(
-            independent > 0
-                ? '首次独立答对 ${number(report['independentFirstCorrect'])} / $independent 题'
-                : '暂无可确认的首次独立作答证据。',
-            style: secondary,
-          ),
-          if (number(report['repeatedPracticeCount']) > 0)
-            Text(
-              '原题复练 ${number(report['repeatedPracticeCount'])} 题',
-              style: secondary,
+          LearningPaper(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  '已答 ${number(report['answeredCount'])} / ${number(report['totalQuestions'])} 题',
+                  style: AppTypography.sectionHeading,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  independent > 0
+                      ? '首次独立答对 ${number(report['independentFirstCorrect'])} / $independent 题'
+                      : '暂无可确认的首次独立作答证据。',
+                  style: secondary,
+                ),
+                if (number(report['repeatedPracticeCount']) > 0)
+                  Text(
+                    '原题复练 ${number(report['repeatedPracticeCount'])} 题',
+                    style: secondary,
+                  ),
+              ],
             ),
+          ),
         ],
         if (number(report['withdrawnCount']) > 0)
           Text(
@@ -116,8 +142,18 @@ class ReviewReportEvidence extends StatelessWidget {
             child: Text('口语、发音、背诵和纸笔书写未直接测评，不判断是否掌握。', style: secondary),
           ),
         for (final item in items)
-          ExpansionTile(
-            tilePadding: EdgeInsets.zero,
+          LearningDisclosure(
+            leading: Icon(
+              item.data['correct'] == true
+                  ? Icons.check_circle_outline
+                  : item.data['correct'] == false
+                  ? Icons.edit_note_rounded
+                  : Icons.help_outline_rounded,
+              color: item.data['correct'] == true
+                  ? AppColors.brandSage
+                  : AppColors.warning,
+              size: 22,
+            ),
             title: Text(item.goal),
             subtitle: Text(
               [
@@ -127,8 +163,6 @@ class ReviewReportEvidence extends StatelessWidget {
                 if (item.target.isNotEmpty) '目标字音：${item.target}',
               ].join(' · '),
             ),
-            childrenPadding: const EdgeInsets.only(bottom: 16),
-            expandedCrossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (item.sourceTitle.isNotEmpty) Text('对应课件：${item.sourceTitle}'),
               Text(textValue(item.data['prompt'])),
@@ -175,6 +209,14 @@ Future<bool> confirmLearningAction(
     await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        backgroundColor: AppColors.shellPaper,
+        icon: const Icon(
+          Icons.help_outline_rounded,
+          color: AppColors.brandSage,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.cardLarge),
+        ),
         title: Text(title),
         content: Text(message),
         actions: [

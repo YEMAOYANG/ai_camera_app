@@ -1,0 +1,22 @@
+<style>
+body > .borrow-math-card, body > .borrow-math-anchor {
+  position: fixed; box-sizing: border-box; pointer-events: none; z-index: 6;
+}
+body > .borrow-math-card {
+  color: #284c3c; background: #fff2d5; border: 2px solid #406b50; border-radius: 7px;
+  font: 700 15px/1.15 system-ui, sans-serif; text-align: center;
+}
+body > .borrow-math-card[hidden] { display: none !important; }
+body > img.borrow-math-card { width: 112px; height: auto; }
+body > .borrow-math-label {
+  position: fixed; transform: translate(-50%,-50%); z-index: 5; pointer-events: none;
+  color: #173f31; background: #fff2d5; border-radius: 4px;
+  padding: 1px 3px; font: 700 12px/14px system-ui, sans-serif; white-space: nowrap;
+}
+body > .borrow-math-label[hidden] { display: none !important; }
+</style>
+<span id="game-goal" aria-hidden="true"></span>
+<span id="game-player" aria-hidden="true"></span>
+<span id="game-target" aria-hidden="true"></span>
+<span id="route-direction" class="g-anchor" style="left:30px;top:59px;width:160px;height:150px" aria-hidden="true"></span>
+<span id="landed-quantity" class="g-anchor" style="left:1023px;top:269px;width:180px;height:154px" aria-hidden="true"></span>

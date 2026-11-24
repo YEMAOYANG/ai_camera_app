@@ -14,6 +14,9 @@ from decimal import Decimal, InvalidOperation
 from core.errors import ApiError
 from core.security import now_ms
 from repositories.homework_repository import HomeworkRepository
+from services import homework_tal_grading as tal_grading
+from services.homework_tal_correction import METHOD as TAL_BOX
+from integrations.ai.tal_homework_provider import TalHomeworkProvider
 from services.homework_assets import normalize_image, transformed_image, transformed_geometry, quality_error, crop_region
 from services.homework_math import check_item
 from services.homework_recognition_parser import parse_recognition_response, RecognitionParseError
@@ -65,6 +68,10 @@ def source_review_context(item, result, ordinal):
             answerIndex=hierarchy['answerIndex'],answerCount=hierarchy['answerCount'])
     if grading is not None:
         context['grading']=grading
+    if result.get('method') == TAL_BOX:
+        source=result['_talBox']
+        context.update(answerIndex=source['answerIndex'],answerCount=source['answerCount'],
+                       answerRegion=source['region'])
     return context
 
 
@@ -83,15 +90,18 @@ class HomeworkService:
     def __init__(self,database,*,profile_service,student_auth,asset_store,prompt_registry,
                  vision_provider=None,audio_service=None,capture_service=None,enabled=False,
                  evidence_enabled=False,processing_enabled=True,policy=None,clock=now_ms,
-                 grading_provider=None,tutor_provider=None,source_review_provider=None):
+                 grading_provider=None,tutor_provider=None,tal_tutor_provider=None,source_review_provider=None,essay_grader_factory=None):
         self.repository=HomeworkRepository(database)
         self.profile=profile_service
         self.student_auth=student_auth
         self.store=asset_store
         self.prompts=prompt_registry
         self.provider=grading_provider if grading_provider is not None else vision_provider
+        self.essay_grader_factory=essay_grader_factory
+        self.vision_provider=vision_provider
         self.grading_provider=self.provider
         self.tutor_provider=tutor_provider if tutor_provider is not None else vision_provider
+        self.tal_tutor_provider=tal_tutor_provider
         # Paper-image verification is separate from grading and language
         # teaching. The factory supplies the existing paper vision adapter;
         # legacy embedders can retain the teacher adapter when not configured.
@@ -266,7 +276,7 @@ class HomeworkService:
         self.purge_files()
         return response
 
-    def image(self,token,identity,page_id,*,student=False,original=False):
+    def image(self,token,identity,page_id,*,student=False,original=False,grading=False):
         principal=self._student(token) if student else None
         context=None if student else self._parent(token)
         if student and original:
@@ -274,6 +284,14 @@ class HomeworkService:
         with self.repository.transaction() as conn:
             family=principal['family_id'] if student else self._permit(conn,context)
             self.repository.submission(conn,family,identity,child=principal['child_id'] if student else None)
+            if grading:
+                if original:
+                    raise ApiError('homework_asset_missing','批改图片不可用',404)
+                saved=tal_grading.result_rows(conn,identity,page_id).get(page_id,{})
+                frame=saved.get('frame')
+                if not frame:
+                    raise ApiError('homework_asset_missing','批改图片不可用',404)
+                return self.store.read(frame['storageKey']),'image/jpeg'
             page=conn.execute('SELECT * FROM homework_pages WHERE submission_id=? AND id=?',(identity,page_id)).fetchone()
             if page is None:
                 raise ApiError('homework_page_not_found','作业页不存在',404)
@@ -492,6 +510,8 @@ class HomeworkService:
             if self.processing_enabled and row['status'] in {'queued','quality_check','recognizing','checking'}:
                 raise ApiError('homework_analysis_running','请等待当前分析完成',409)
             old=parsed(item['result_json'])
+            if old.get('method') == TAL_BOX:
+                raise ApiError('homework_receipt_read_only','原卷批改已保存，请在学生端提交订正答案',409)
             raw={**old,'prompt':data.get('prompt',old['prompt']),'studentAnswer':data.get('studentAnswer',old['studentAnswer']),
                 'region':data.get('region',old['region']),'type':data.get('type','arithmetic')}
             if not isinstance(raw['prompt'],str) or not isinstance(raw['studentAnswer'],str) or len(raw['prompt'])>1000 or len(raw['studentAnswer'])>1000:
@@ -539,7 +559,7 @@ class HomeworkService:
                 reference=saved_receipt.get('receivedResponse',{})
                 if reference.get('storageKey'):
                     self._enqueue_delete(conn,reference['storageKey'])
-                for key in ('requestJournalKey','responseJournalKey'):
+                for key in ('requestJournalKey','responseJournalKey','correctedImageKey'):
                     if saved_receipt.get(key):
                         self._enqueue_delete(conn,saved_receipt[key])
                 self._enqueue_delete(conn,self.store.response_key('homework-vision-response:'+call['id']))
@@ -680,6 +700,7 @@ class HomeworkService:
         return correction_view(result,correction,item_revision=item['revision'])
 
     def _view(self,conn,row,*,student=False,include_paper_structure=False):
+        row=tal_grading.ensure_boxes(self,conn,row)
         identity=row['id']
         analysis_kind=self._analysis_kind(conn,identity)
         essay_suggestions=[]
@@ -695,6 +716,7 @@ class HomeworkService:
             pages.append({'id':page['id'],'order':page['page_order'],'rotation':page['rotation'],'crop':crop,
                 'width':width,'height':height,'status':page['status'],'error':page['error_code'],
                 'assetUrl':f'/api/{prefix}/{identity}/pages/{page["id"]}/image'})
+        box_corrections={}
         items=[]
         tutor_items=[]
         original_paper_items=[]
@@ -714,6 +736,9 @@ class HomeworkService:
                 essay_suggestions.extend(result.get('essaySuggestions',[]))
             correction=parsed(item['correction_json'],{})
             student_correction=correction_view(result,correction,item_revision=item['revision'])
+            if result.get('method') == TAL_BOX:
+                source=result['_talBox']
+                box_corrections[(item['page_id'],source['questionId'],source['boxId'])]=(source['answerIndex'],student_correction)
             media=parsed(item['media_json'],{})
             ready=self._is_student_ready(result,media)
             original_summary['total']+=int(not is_essay)
@@ -796,7 +821,7 @@ class HomeworkService:
                 if view['status']!='incorrect':
                     continue
                 view.pop('studentAnswer',None)
-                if result.get('method') in {'decimal_arithmetic.v1','tencent_question.v1'}:
+                if result.get('method') in {'decimal_arithmetic.v1','tencent_question.v1',TAL_BOX}:
                     # This is the saved wrong answer in the photographed paper,
                     # never the reference answer. Regions use the transformed
                     # image above; the ordinal includes correct/unverified items.
@@ -816,6 +841,16 @@ class HomeworkService:
             if is_essay:
                 continue
             items.append(view)
+        tal_fields={}
+        if not student and pages:
+            tal_fields=tal_grading.parent_fields(conn,row,pages,box_corrections)
+        elif student and box_corrections:
+            # Overlays must use the exact frame that TAL measured.
+            saved=tal_grading.result_rows(conn,identity)
+            for page in pages:
+                frame=saved.get(page['id'],{}).get('frame')
+                if frame:
+                    page.update(assetUrl=page['assetUrl']+'?grading=1',width=frame['width'],height=frame['height'])
         summary={status:sum(i['status']==status for i in items) for status in ('correct','incorrect','blank','pending','unsupported')}
         summary.update(total=len(items),corrected=sum(i['correctionStatus']=='corrected' for i in items),
             selfReportedCompleted=sum(i['studentCorrection']['selfReportedCompleted'] for i in items))
@@ -837,13 +872,15 @@ class HomeworkService:
             'title':row['title'],'source':row['source'],'revision':row['revision'],'status':row['status'],'error':row['error_code'],'analysisKind':analysis_kind,
             'analysisAvailable':analysis_available,'availabilityReason':None if analysis_available else unavailable_reason,
             'processing':processing,'retryAllowed':retry_allowed,'retryReason':('继续查询已保存的原批改任务，不会重新提交照片。' if query_retry else '服务配置完成后，可继续处理已保存的作业。') if retry_allowed else None,
-            'pages':pages,'items':items,'tutorItems':tutor_items,'originalPaperItems':original_paper_items,**structure_fields,
+            'pages':pages,**tal_fields,'items':items,'tutorItems':tutor_items,'originalPaperItems':original_paper_items,**structure_fields,
             'tutorAvailable':bool(tutor_items),'tutorSummary':self.tutor.summary(conn,row),'summary':summary,
             'originalSummary':original_summary,'originalPaperSummary':original_paper_summary,
             **({'provisionalPaperSummary':provisional_paper_summary} if provisional_paper_summary['total'] else {}),
             'providerVerdictSummary':provider_verdict_summary,'studentSummary':student_summary,
             'createdAt':row['created_at'],'updatedAt':row['updated_at'],
-            'scope':('essay_guidance_only' if analysis_kind=='essay' else 'tencent_paper_grading_and_ai_guidance' if 'tencent_question.v1' in assessment_methods else 'exact_arithmetic_and_ai_guidance'),
+            'scope':('essay_guidance_only' if analysis_kind=='essay' else 'tal_parent_paper_grading' if tal_fields
+                else 'tal_same_paper_correction' if TAL_BOX in assessment_methods
+                else 'tencent_paper_grading_and_ai_guidance' if 'tencent_question.v1' in assessment_methods else 'exact_arithmetic_and_ai_guidance'),
             **({'essayReview':{'status':'ready' if 'tencent_essay.v1' in assessment_methods and row['status']=='ready' else 'failed' if row['status'] in {'failed','provider_unknown'} else 'pending',
                 'scope':'guidance_only','suggestions':essay_suggestions,'countsForAbility':False}} if analysis_kind=='essay' else {}),
             'helpEvidence':'unknown','readyForStudent':any(i['readyForStudent'] for i in items)}}
@@ -948,15 +985,16 @@ class HomeworkService:
                 if existing['request_sha256']!=request_hash:
                     raise ApiError('homework_idempotency_conflict','该作答编号已经使用',409)
                 saved=parsed(existing['result_json'])
-                active_reference=reference_for_correction(result) if result.get('method')=='tencent_question.v1' else None
+                active_reference=reference_for_correction(result)
                 if active_reference and saved.get('_referenceDigest')!=active_reference['digest']:
                     raise ApiError('homework_reference_changed','原题参考已更新，请刷新后重新作答',409)
                 return {**self._view(conn,row,student=True),'feedback':saved.get('feedback')}
-            reference=reference_for_correction(result) if result.get('method')=='tencent_question.v1' else None
-            if result.get('answerMode')=='spoken':
+            reference=reference_for_correction(result)
+            checks_reference=result.get('answerMode') in {'spoken','paper_box'}
+            if checks_reference:
                 evaluated=evaluate_response(data.get('answer'),reference) if reference else None
                 if evaluated is None:
-                    raise ApiError('homework_answer_unclear','这次答案还没听清，请只说这个空的答案再试一次',400)
+                    raise ApiError('homework_answer_unclear','请只提交这个空的答案，再试一次',400)
                 choice={'id':evaluated['normalizedAnswer'],'count':evaluated['normalizedAnswer']}
             elif result.get('answerMode')=='numeric':
                 value=data.get('answer')
@@ -970,7 +1008,7 @@ class HomeworkService:
             correction=parsed(item['correction_json'],{})
             if correction_view(result,correction,item_revision=item['revision'])['correct'] is True:
                 raise ApiError('homework_already_corrected','这道题已经订正',409)
-            correct=(evaluated['correct'] if result.get('answerMode')=='spoken' else
+            correct=(evaluated['correct'] if checks_reference else
                 Decimal(str(choice['count']))==Decimal(result['expectedAnswer']))
             attempt=int(correction.get('attempts',0))+1
             if attempt>10:
@@ -981,7 +1019,7 @@ class HomeworkService:
             if reference:
                 correction.update(referenceDigest=reference['digest'],referenceAuthority=reference['authority'])
             conn.execute('UPDATE homework_items SET correction_json=? WHERE id=?',(canonical(correction),item_id))
-            if self.evidence_enabled and row['source'] not in NON_ASSESSMENT_SOURCES:
+            if self.evidence_enabled and row['source'] not in NON_ASSESSMENT_SOURCES and result.get('method') != TAL_BOX:
                 from services.learning_evidence_service import record_answer
                 self._evidence(conn,row,item,result)
                 record_answer(conn,family_id=row['family_id'],child_id=row['child_id'],source_kind='homework',source_id=identity,
@@ -999,6 +1037,9 @@ class HomeworkService:
             return response
 
     def _is_student_ready(self,result,media):
+        if result.get('method') == TAL_BOX:
+            return bool(result.get('status')=='incorrect' and result.get('answerMode')=='paper_box'
+                        and reference_for_correction(result))
         if result.get('answerMode')=='spoken':
             from services.homework_correction import speech_digest
             if any(media.get(kind,{}).get('textSha256')!=speech_digest(text)
@@ -1079,7 +1120,7 @@ class HomeworkService:
                     try:
                         recognized=self._recognize(job,row,page,data)
                     except ApiError as error:
-                        if error.code not in RECEIVED_RECOGNITION_ERRORS|{'homework_provider_unknown'}:
+                        if error.code not in RECEIVED_RECOGNITION_ERRORS|tal_grading.PAGE_ERRORS|{'homework_provider_unknown'}:
                             raise
                         with self.repository.transaction() as conn:
                             self._current(conn,job)
@@ -1094,15 +1135,19 @@ class HomeworkService:
                     self._stage(job,'checking')
                     self._save_items(job,row,page,recognized)
             else:
-                page_errors=[p['error_code'] for p in pages if p['error_code'] in RECEIVED_RECOGNITION_ERRORS|{'homework_provider_unknown'}]
+                page_errors=[p['error_code'] for p in pages if p['error_code'] in RECEIVED_RECOGNITION_ERRORS|tal_grading.PAGE_ERRORS|{'homework_provider_unknown'}]
             self._stage(job,'media_preparing',job_stage='media')
             self._prepare_media(job,row)
             with self.repository.transaction() as conn:
                 row=self._current(conn,job)
-                statuses=[parsed(item['result_json'])['status'] for item in self.repository.items(conn,row['id'])]
+                results=[parsed(item['result_json']) for item in self.repository.items(conn,row['id'])]
+                statuses=[r['status'] for r in results if r.get('method') != TAL_BOX]
                 page_pending=any(p['status']=='needs_confirmation' for p in self.repository.pages(conn,row['id']))
                 error=page_errors[0] if page_errors else None
-                status=('provider_unknown' if error=='homework_provider_unknown' else 'failed') if error and not statuses else 'needs_confirmation' if page_pending or 'pending' in statuses else 'ready'
+                has_results=bool(statuses) or (bool(error) and conn.execute(
+                    'SELECT id FROM homework_actions WHERE submission_id=? AND idempotency_key=? LIMIT 1',
+                    (row['id'],tal_grading.MARKER)).fetchone() is not None)
+                status=('provider_unknown' if error=='homework_provider_unknown' else 'failed') if error and not has_results else 'needs_confirmation' if page_pending or 'pending' in statuses else 'ready'
                 conn.execute('UPDATE homework_submissions SET status=?,error_code=?,updated_at=? WHERE id=?',(status,error,self.clock(),row['id']))
                 conn.execute('UPDATE homework_jobs SET status=?,stage=?,error_code=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=?',
                     ('failed' if error else 'succeeded','recognizing' if error else 'done',error,self.clock(),job['id']))
@@ -1142,14 +1187,25 @@ class HomeworkService:
             conn.execute('UPDATE homework_jobs SET stage=?,updated_at=? WHERE id=?',(job_stage or status,self.clock(),job['id']))
 
     def _recognize(self,job,row,page,image):
-        if getattr(self.provider,'is_tencent_grading',False) is True:
+        grader=self.provider
+        if isinstance(grader,TalHomeworkProvider):
+            with self.repository.transaction() as conn:
+                kind=self._analysis_kind(conn,row['id'])
+            if kind=='essay':
+                if self.essay_grader_factory is None:
+                    raise ApiError('homework_provider_unconfigured','作文点评服务尚未配置',503)
+                return HomeworkTencentGrading(self,provider=self.essay_grader_factory()).recognize(job,row,page,image)
+            if row['source']=='parent_app':
+                return tal_grading.recognize(self,job,row,page,image)
+            grader=self.vision_provider
+        if getattr(grader,'is_tencent_grading',False) is True:
             return HomeworkTencentGrading(self).recognize(job,row,page,image)
-        if self.provider is None or getattr(self.provider,'provider_name','') in {'unavailable','disabled','unconfigured'}:
+        if grader is None or getattr(grader,'provider_name','') in {'unavailable','disabled','unconfigured'}:
             raise ApiError('homework_provider_unconfigured','作业识别模型尚未配置',503)
-        if hasattr(self.provider,'api_key') and not self.provider.api_key:
+        if hasattr(grader,'api_key') and not grader.api_key:
             raise ApiError('homework_provider_unconfigured','作业识别模型尚未配置',503)
-        provider=str(getattr(self.provider,'provider_name','unknown'))
-        model=str(getattr(self.provider,'model_name','unknown'))
+        provider=str(getattr(grader,'provider_name','unknown'))
+        model=str(getattr(grader,'model_name','unknown'))
         spec=self.policy['recognitionPrompt']
         prompt=self.prompts.get_prompt(spec['id'],spec['version'])
         if prompt is None:
@@ -1211,7 +1267,7 @@ class HomeworkService:
         # Exactly one dispatch after a durable reservation. Only a missing
         # transport response is ambiguous; parsing a returned body is local.
         try:
-            response=self.provider.analyze_image(system_prompt=self.policy['systemPrompt'],user_prompt=prompt.body,image_bytes=image,
+            response=grader.analyze_image(system_prompt=self.policy['systemPrompt'],user_prompt=prompt.body,image_bytes=image,
                 content_type='image/png',max_tokens=7000,temperature=0.0)
             if response is None:
                 raise ValueError('empty response')
@@ -1342,6 +1398,9 @@ class HomeworkService:
         now=self.clock()
         with self.repository.transaction() as conn:
             row=self._current(conn,job)
+            if recognized.get('schemaVersion')==tal_grading.SCHEMA:
+                tal_grading.attach_page(self,conn,row,job,page,recognized)
+                return
             self._validation_bounds(row,items=recognized['items'])
             for order,raw in enumerate(recognized['items']):
                 item_id='hwi_'+digest([row['id'],job['revision'],page['id'],page['content_sha256'],page['rotation'],parsed(page['crop_json']),order])[:56]
@@ -1367,7 +1426,8 @@ class HomeworkService:
     def _prepare_media(self,job,row):
         with self.repository.transaction() as conn:
             row=self._current(conn,job)
-            items=self.repository.items(conn,row['id'])
+            # A paper-box activity uses the saved photo directly. Its bounds were checked by whole question.
+            items=[item for item in self.repository.items(conn,row['id']) if parsed(item['result_json']).get('method') != TAL_BOX]
             self._validation_bounds(row,items=items)
         for item in items:
             with self.repository.transaction() as conn:

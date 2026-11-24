@@ -72,7 +72,14 @@ def correct_item(identity,item_id):
 @homework_bp.get('/homework-submissions/<identity>/pages/<page_id>/image')
 @endpoint
 def image(identity,page_id):
-    return private_asset(service().image(bearer_token(request),identity,page_id,original=request.args.get('original')=='1'))
+    options={'grading':True} if request.args.get('grading')=='1' else {}
+    return private_asset(service().image(bearer_token(request),identity,page_id,original=request.args.get('original')=='1',**options))
+
+@homework_bp.get('/homework-grading-images/<call_id>.jpg')
+@endpoint
+def grading_input(call_id):
+    from services.homework_tal_grading import delivery_image
+    return private_asset(delivery_image(service(),call_id,request.args.get('expires',''),request.args.get('signature','')))
 
 @homework_bp.get('/homework-submissions/<identity>/items/<item_id>/audio/<kind>')
 @endpoint

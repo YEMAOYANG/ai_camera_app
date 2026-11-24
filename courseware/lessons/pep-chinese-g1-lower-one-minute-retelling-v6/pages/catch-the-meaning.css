@@ -1,0 +1,18 @@
+#cv.classic-arcade #ready .pic { object-fit: contain; }
+#minute-word-listen { display: grid; place-items: center; background: #294a40; }
+#cv:has(#ready:not(.gone), #finish:not(.gone)) #minute-word-listen { visibility: hidden; }
+#minute-word-pictures { display: none; pointer-events: none; }
+#minute-word-pictures[hidden] { display: none !important; }
+@media (max-width: 1000px) and (max-height: 380px) and (orientation: landscape) {
+  #cv.classic-arcade #gm { object-fit: contain; object-position: 196px 0; }
+  #cv.classic-arcade .g-anchor { transform: translateX(196px); }
+  #minute-word-pictures {
+    position: fixed; z-index: 6; display: grid; grid-template-columns: 57px 57px;
+    gap: 4px; width: 118px; top: 24px;
+    left: max(4px, calc(50vw - 88.888889vh + 4px));
+  }
+  #minute-word-pictures img {
+    display: block; width: 57px; height: 57px; object-fit: contain;
+    padding: 1px; border: 3px solid; border-radius: 8px; background: #fff1d1;
+  }
+}

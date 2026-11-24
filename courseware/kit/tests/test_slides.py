@@ -90,6 +90,26 @@ class SlideTests(unittest.TestCase):
                         self.assertEqual(slides.text_box(element), check.text_box(element))
                         self.assertLessEqual(check.text_box(element)[3], element['top'] + element['height'])
 
+    def test_two_column_detail_provides_two_separate_spotlight_targets(self):
+        data = dict(CASES['two-columns'], right_picture_detail='detail')
+        images = dict(IMAGES, detail='/api/classroom-media/stage/media/detail.png')
+        result = slides.render('two-columns', data, image_urls=images, aspects={'pic': 3.2, 'detail': 3.2})
+        elements = {e['id']: e for e in result['elements']}
+        first = elements[result['names']['right-picture']]
+        second = elements[result['names']['right-picture-detail']]
+        self.assertEqual((first['src'], second['src']), (images['pic'], images['detail']))
+        self.assertEqual(first['left'], second['left'])
+        self.assertLess(first['top'] + first['height'], second['top'])
+        self.assertGreaterEqual(second['width'] * 640 / 1000, 280)
+        body = {'stage': {}, 'scenes': [{'type': 'slide', 'content': {
+            'canvas': slides.canvas(result['elements'], result['background'])}}]}
+        self.assertEqual([issue for issue in check.check_classroom(body) if issue['gate'] == 'G2'], [])
+
+        del data['right_picture']
+        with self.assertRaises(slides.LayoutError) as caught:
+            slides.render('two-columns', data, image_urls=images)
+        self.assertEqual(caught.exception.args, ('bad_data', 'right_picture'))
+
     def test_escape_aspect_and_font_fitting(self):
         result = slides.render('title-picture', {'title': '甲 & <乙>', 'picture': 'pic'},
                                image_urls=IMAGES, aspects={'pic': 1})

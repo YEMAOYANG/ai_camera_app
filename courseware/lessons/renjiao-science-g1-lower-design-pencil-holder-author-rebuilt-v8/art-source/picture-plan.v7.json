@@ -1,0 +1,775 @@
+{
+  "schemaVersion": "mira.courseware.lesson-picture-plan.v1",
+  "lesson": "renjiao-science-g1-lower-design-pencil-holder-author-rebuilt-v7",
+  "preparedAt": "2026-11-21T19:27:51.876462+00:00",
+  "mode": "V7 source images inspected: 39 exact V2 PNGs, six knowledge diagrams and four consistent safety quiz pictures; Native pending",
+  "style": "保留本课纸本暖色原创插图；新增六图是知识结构和同装载正交图，用代码精确绘制，无文字替代物体。",
+  "retainedAtlas": {
+    "tool": "Codex built-in image_gen",
+    "path": "art-source/pencil-workbench-atlas.png",
+    "sha256": "73317ad0c7194e88ea1c8d79946ea6f1a111fb04602701b8e41de592d73f9c4e",
+    "originalBasename": "exec-6a8a19a6-a142-4d21-9e76-748d793bf367.png",
+    "bytes": 2729519,
+    "pixels": [
+      1536,
+      1024
+    ],
+    "promptFile": "art-source/pencil-workbench-atlas.prompt.txt",
+    "promptSha256": "9533733b2360d78cc01b1155df8aa7b2e920978fbfa94b848166cdd8b9c7f4f4"
+  },
+  "retainedImages": [
+    {
+      "id": "desk-scene",
+      "path": "assets/desk-scene.png",
+      "sha256": "7b60d94a53aa6eff6ce085b7e9e17d11e54b795f39df2ee967f5c30cb2e08a0c",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "收纳前先观察散落的文具及取用需要。图中的桌面、尺、短笔和橡皮为本课原创。",
+      "usedBy": [
+        "find-a-need"
+      ]
+    },
+    {
+      "id": "material-bench",
+      "path": "assets/material-bench.png",
+      "sha256": "ab259dbff7968e15c35296e772c15e363d15b245bcd3d678de4e78432d1c116e",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "结合高度、分隔和稳定需要选择清洁可利用纸材，图中部件是本课示例。",
+      "usedBy": [
+        "choose-materials"
+      ]
+    },
+    {
+      "id": "sort-workbench",
+      "path": "assets/sort-workbench.png",
+      "sha256": "96a11d17082ed6437d31c9395f62cda8ae5085f9909271c07c13aa122e1d0880",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "原创工作台、工具图标和徽记只作课堂视觉提示，不承担实测事实。",
+      "usedBy": [
+        "sort-parts"
+      ]
+    },
+    {
+      "id": "photo-workbench",
+      "path": "assets/photo-workbench.png",
+      "sha256": "ee7d7ac41976b03257e52af2c637f650724c495ef95e4d11df5d7ae1d952d54c",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "原创工作台、工具图标和徽记只作课堂视觉提示，不承担实测事实。",
+      "usedBy": [
+        "take-two-views"
+      ]
+    },
+    {
+      "id": "part-wall-study",
+      "path": "assets/part-wall-study.png",
+      "sha256": "2d594f91d5c366b259e4843acff2259be8899b0001e723bb4b4cce8009fd5c4e",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "look-at-parts"
+      ]
+    },
+    {
+      "id": "holder-front-study",
+      "path": "assets/holder-front-study.png",
+      "sha256": "21c5e3dc6edda605a7ceb54c59d1c369bf583332f73acf3a707d89e04b840bbb",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "look-at-parts"
+      ]
+    },
+    {
+      "id": "assembled-empty",
+      "path": "assets/assembled-empty.png",
+      "sha256": "f63fbefce6223506c227c654579f064b149a03baaa3f5ed4a7771d7c754412c7",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "按设计准备和制作后放入文具初试。插图展示本课材料或同一模型的部件位置。",
+      "usedBy": [
+        "build-and-try"
+      ]
+    },
+    {
+      "id": "family-check",
+      "path": "assets/family-check.png",
+      "sha256": "505c5e754ef4a1c750a080e7cef754bf05e1a353087aeb34638e8ff2a4911995",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "印61要求放入文具初试，第二课时课件要求对照实际效果。本图是同一虚拟装载的一种视角；图能显示开口/露头，不能测得真实稳定性。",
+      "usedBy": [
+        "family-observation"
+      ]
+    },
+    {
+      "id": "parts-cart",
+      "path": "assets/parts-cart.png",
+      "sha256": "696cee807854506016c061ecc14f48c5feb083eedbd6a31cd903a9a7ed4830d9",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "原创工作台、工具图标和徽记只作课堂视觉提示，不承担实测事实。",
+      "usedBy": [
+        "sort-parts"
+      ]
+    },
+    {
+      "id": "camera-badge",
+      "path": "assets/camera-badge.png",
+      "sha256": "b0fc0d186cde4117d90805f5dcc068638181860d39b77eaa51b34a5fd025e055",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "原创工作台、工具图标和徽记只作课堂视觉提示，不承担实测事实。",
+      "usedBy": [
+        "take-two-views"
+      ]
+    },
+    {
+      "id": "green-mark",
+      "path": "assets/green-mark.png",
+      "sha256": "112c4aad8a6babe6b1d09d36a6392c565d57f6a952ffec8e75fdedbd1bf235a8",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "原创工作台、工具图标和徽记只作课堂视觉提示，不承担实测事实。",
+      "usedBy": [
+        "sort-parts"
+      ]
+    },
+    {
+      "id": "part-tall",
+      "path": "assets/part-tall.png",
+      "sha256": "3fc97aae180bc6c1f6f973a5b4adf9d2110c7567f378dac6c92b45255008070e",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "sort-parts"
+      ]
+    },
+    {
+      "id": "part-low",
+      "path": "assets/part-low.png",
+      "sha256": "b6fa10e740f94009847a8724ac38815d2a5d3c1d99ad207223834cb9bd4e141d",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "sort-parts"
+      ]
+    },
+    {
+      "id": "part-base",
+      "path": "assets/part-base.png",
+      "sha256": "80f94e9d2555bfcf54bb56b48d717186cc26f4036c8aaf173e9fe3866a5bbc3a",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "sort-parts"
+      ]
+    },
+    {
+      "id": "part-divider",
+      "path": "assets/part-divider.png",
+      "sha256": "402e0fd134c8294ae4741edc47b2ca7a1576ad623150c45d3d8760371187b370",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "sort-parts"
+      ]
+    },
+    {
+      "id": "part-tray",
+      "path": "assets/part-tray.png",
+      "sha256": "cf664aa0b5e91e3549ed58336c7ed651b264985cd51f9368ed1ceea5cb3179c3",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "sort-parts"
+      ]
+    },
+    {
+      "id": "use-tall",
+      "path": "assets/use-tall.png",
+      "sha256": "9e6d6a587eeada53437db54de5d13a36810a79bbac710b9646a0bc22c741ec9a",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "sort-parts"
+      ]
+    },
+    {
+      "id": "use-low",
+      "path": "assets/use-low.png",
+      "sha256": "619d79214b93f7f067dd130589457e06e1cbe471c2332c2d80f8428392ef9a11",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "sort-parts"
+      ]
+    },
+    {
+      "id": "use-base",
+      "path": "assets/use-base.png",
+      "sha256": "1b6b286847960d611527e62416bd45534f82f05c35a22e7e70a2f997988260e4",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "sort-parts"
+      ]
+    },
+    {
+      "id": "use-divider",
+      "path": "assets/use-divider.png",
+      "sha256": "adc7fb8e978c2acb9eb9ec1166214023d7ed5094c32ba0f2d4c1839bcb5021a8",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "sort-parts"
+      ]
+    },
+    {
+      "id": "use-tray",
+      "path": "assets/use-tray.png",
+      "sha256": "2d5a606cdac3a9a65214d485c130a04195f6ae525851cd6dedd9501ed3ff6d60",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "sort-parts"
+      ]
+    },
+    {
+      "id": "trial-1-top",
+      "path": "assets/trial-1-top.png",
+      "sha256": "505c5e754ef4a1c750a080e7cef754bf05e1a353087aeb34638e8ff2a4911995",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "印61要求放入文具初试，第二课时课件要求对照实际效果。本图是同一虚拟装载的一种视角；图能显示开口/露头，不能测得真实稳定性。",
+      "usedBy": [
+        "take-two-views"
+      ]
+    },
+    {
+      "id": "trial-1-side",
+      "path": "assets/trial-1-side.png",
+      "sha256": "21c5e3dc6edda605a7ceb54c59d1c369bf583332f73acf3a707d89e04b840bbb",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "印61要求放入文具初试，第二课时课件要求对照实际效果。本图是同一虚拟装载的一种视角；图能显示开口/露头，不能测得真实稳定性。",
+      "usedBy": [
+        "build-and-try",
+        "take-two-views"
+      ]
+    },
+    {
+      "id": "trial-2-top",
+      "path": "assets/trial-2-top.png",
+      "sha256": "6c9a64898299fa090ddb73e52a8a7ba5c7ec349141f02963e615ee3641620bbd",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "印61要求放入文具初试，第二课时课件要求对照实际效果。本图是同一虚拟装载的一种视角；图能显示开口/露头，不能测得真实稳定性。",
+      "usedBy": [
+        "compare-photos",
+        "take-two-views"
+      ]
+    },
+    {
+      "id": "trial-2-side",
+      "path": "assets/trial-2-side.png",
+      "sha256": "3d7f012e535f1bbc23daa942e2e8d2aa4bb525feaf48d93e827762f87c05f15d",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "印61要求放入文具初试，第二课时课件要求对照实际效果。本图是同一虚拟装载的一种视角；图能显示开口/露头，不能测得真实稳定性。",
+      "usedBy": [
+        "compare-photos",
+        "take-two-views"
+      ]
+    },
+    {
+      "id": "trial-3-top",
+      "path": "assets/trial-3-top.png",
+      "sha256": "4eff0114279f56c08cca7a7b1a719463eed77a2b79c540e5fc8293f257c6fba2",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "印61要求放入文具初试，第二课时课件要求对照实际效果。本图是同一虚拟装载的一种视角；图能显示开口/露头，不能测得真实稳定性。",
+      "usedBy": [
+        "take-two-views"
+      ]
+    },
+    {
+      "id": "trial-3-side",
+      "path": "assets/trial-3-side.png",
+      "sha256": "6f6dc0533564b01cd0ee74cc72e66703a347a46d016199d3a77d04ab43157b42",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "印61要求放入文具初试，第二课时课件要求对照实际效果。本图是同一虚拟装载的一种视角；图能显示开口/露头，不能测得真实稳定性。",
+      "usedBy": [
+        "take-two-views"
+      ]
+    },
+    {
+      "id": "q1-single",
+      "path": "assets/q1-single.png",
+      "sha256": "f12a579379e449833db0177b6356bbaed80fea7a906d73546c45572149038bc9",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "picture-check"
+      ]
+    },
+    {
+      "id": "q1-split",
+      "path": "assets/q1-split.png",
+      "sha256": "a489d2c7d7da995b06965a15362d8079ea28b93ddd1f7a3c41eeb0dee4bf6ee9",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "picture-check"
+      ]
+    },
+    {
+      "id": "q1-tray",
+      "path": "assets/q1-tray.png",
+      "sha256": "84417a1303625cde1ecfa566788b563c1d650b981ac641abb2d10e15d0a6db2d",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "picture-check"
+      ]
+    },
+    {
+      "id": "q2-low",
+      "path": "assets/q2-low.png",
+      "sha256": "8ed2d3ca3d71bec6068dd0e99fecd31e184c015b60691d7bf08b5bcb7d6ce631",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "picture-check"
+      ]
+    },
+    {
+      "id": "q2-high",
+      "path": "assets/q2-high.png",
+      "sha256": "c2ffcc40bafa9a1a06e784ce9ca8e9c89c376d7f6355a7af665dd0e89de490ba",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "示意剖面露出蜡笔的位置。蜡笔仍低于高筒口，手不能从筒口捏住它。",
+      "usedBy": [
+        "picture-check"
+      ]
+    },
+    {
+      "id": "q2-flat",
+      "path": "assets/q2-flat.png",
+      "sha256": "e25ca78a4f334478f3f8827d52b3a1a9e150b03a00cfae8bcb7f3eaef0ecb6e5",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "开口、筒壁、底板和分隔的用途由本课原创结构示意表达；角色由结构和可见用途区分。",
+      "usedBy": [
+        "picture-check"
+      ]
+    },
+    {
+      "id": "q3-both-low",
+      "path": "assets/q3-both-low.png",
+      "sha256": "633fc7470d80945c72c3be77ac6fdf550a13c3a3c1fe95bc3080052032620d4d",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "结合高度、分隔和稳定需要选择清洁可利用纸材，图中部件是本课示例。",
+      "usedBy": [
+        "picture-check"
+      ]
+    },
+    {
+      "id": "q3-no-base",
+      "path": "assets/q3-no-base.png",
+      "sha256": "fb3d6d43b144f0c39d2e0a1de2e86a8969b3f8f32f8a29190a850b30d5b34bf1",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "结合高度、分隔和稳定需要选择清洁可利用纸材，图中部件是本课示例。",
+      "usedBy": [
+        "picture-check"
+      ]
+    },
+    {
+      "id": "q3-complete",
+      "path": "assets/q3-complete.png",
+      "sha256": "bf5564795869164393b69801f9ca06cd92d7dedb8018c4b870bff9e50affee03",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "结合高度、分隔和稳定需要选择清洁可利用纸材，图中部件是本课示例。",
+      "usedBy": [
+        "picture-check"
+      ]
+    },
+    {
+      "id": "q5-top",
+      "path": "assets/q5-top.png",
+      "sha256": "14c368f56a13eda04b3cbeb6999b2572f6a104903107e3c998f8fe6cf76713c2",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "印61要求放入文具初试，第二课时课件要求对照实际效果。本图是同一虚拟装载的一种视角；图能显示开口/露头，不能测得真实稳定性。",
+      "usedBy": [
+        "picture-check"
+      ]
+    },
+    {
+      "id": "q5-side",
+      "path": "assets/q5-side.png",
+      "sha256": "2e5ea347c16d6331cb67242e4a78db587fd64b3db0ff9a90e579caef5116a355",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "印61要求放入文具初试，第二课时课件要求对照实际效果。本图是同一虚拟装载的一种视角；图能显示开口/露头，不能测得真实稳定性。",
+      "usedBy": [
+        "picture-check"
+      ]
+    },
+    {
+      "id": "q5-empty",
+      "path": "assets/q5-empty.png",
+      "sha256": "70d97443a44e8bb904299dbd8167a674366eaaaa04c564f5fcf1530fddb903f9",
+      "decision": "retain exact V2 PNG; no new generation or edit",
+      "purpose": "印61要求放入文具初试，第二课时课件要求对照实际效果。本图是同一虚拟装载的一种视角；图能显示开口/露头，不能测得真实稳定性。",
+      "usedBy": [
+        "picture-check"
+      ]
+    }
+  ],
+  "newKnowledgeDiagrams": [
+    {
+      "id": "design-plan",
+      "outputPath": "assets/v7/design-plan.png",
+      "status": "rendered_source_image_inspected",
+      "drawingSource": "diagrams/rebuild.py",
+      "drawingSourceSha256": "26ec66c448073cdf3f5220bf95ee7bb74d9c0100401af01910ad7ce08dfa7ce9",
+      "drawingInstruction": "原创草图三种材料小图分别指向底板、高低纸筒和浅托；保留两处短笔计划位。",
+      "sourceRefs": [
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/textbook/ebook-064.jpg",
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/textbook/ebook-065.jpg",
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_1/lesson_plandesign/03.jpg"
+      ],
+      "mustVerify": [
+        "exact quantities and view meaning",
+        "full aspect ratio",
+        "real Native minimum physical clarity",
+        "current teacher target before its first narration"
+      ],
+      "forbiddenClaims": [
+        "actual physical trial result",
+        "real child mastery",
+        "real parent observation"
+      ],
+      "outputSha256": "4d3393b95751920798389e6f527e206c332b1778c03ad29b28ceea955fb4aa86"
+    },
+    {
+      "id": "low-bin-plan-detail",
+      "outputPath": "assets/v7/low-bin-plan-detail.png",
+      "status": "rendered_source_image_inspected",
+      "drawingSource": "diagrams/rebuild.py",
+      "drawingSourceSha256": "26ec66c448073cdf3f5220bf95ee7bb74d9c0100401af01910ad7ce08dfa7ce9",
+      "drawingInstruction": "放大同一个橙色矮格，两个虚线空圈仅表示预留位置。",
+      "sourceRefs": [
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/textbook/ebook-064.jpg",
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_1/coursewares/05.jpg"
+      ],
+      "mustVerify": [
+        "exact quantities and view meaning",
+        "full aspect ratio",
+        "real Native minimum physical clarity",
+        "current teacher target before its first narration"
+      ],
+      "forbiddenClaims": [
+        "actual physical trial result",
+        "real child mastery",
+        "real parent observation"
+      ],
+      "outputSha256": "2ae880ce26685280bb49e1fdf90c978decea5f1b6eb3a697db2d0488b7764726"
+    },
+    {
+      "id": "low-bin-trial-detail",
+      "outputPath": "assets/v7/low-bin-trial-detail.png",
+      "status": "rendered_source_image_inspected",
+      "drawingSource": "diagrams/rebuild.py",
+      "drawingSourceSha256": "26ec66c448073cdf3f5220bf95ee7bb74d9c0100401af01910ad7ce08dfa7ce9",
+      "drawingInstruction": "第三次装载中橙色矮格的两个实际笔顶；这里只是俯视数量图，不证明侧面露出高度。",
+      "sourceRefs": [
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/textbook/ebook-066.jpg",
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_2/lesson_plandesign/03.jpg",
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_2/coursewares/06.jpg"
+      ],
+      "mustVerify": [
+        "exact quantities and view meaning",
+        "full aspect ratio",
+        "real Native minimum physical clarity",
+        "current teacher target before its first narration"
+      ],
+      "forbiddenClaims": [
+        "actual physical trial result",
+        "real child mastery",
+        "real parent observation"
+      ],
+      "outputSha256": "a326df3114f585dadcaea40b24f64418e6f57caa4acb85920214609aa04fc2b3"
+    },
+    {
+      "id": "materials-kit",
+      "outputPath": "assets/v7/materials-kit.png",
+      "status": "rendered_source_image_inspected",
+      "drawingSource": "diagrams/rebuild.py",
+      "drawingSourceSha256": "26ec66c448073cdf3f5220bf95ee7bb74d9c0100401af01910ad7ce08dfa7ce9",
+      "drawingInstruction": "按计划展示预裁高低纸筒、浅托、底板、作记号的笔与固定用纸胶带，不示范儿童剪硬材料。",
+      "sourceRefs": [
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/textbook/ebook-065.jpg",
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_2/lesson_plandesign/02.jpg"
+      ],
+      "mustVerify": [
+        "exact quantities and view meaning",
+        "full aspect ratio",
+        "real Native minimum physical clarity",
+        "current teacher target before its first narration"
+      ],
+      "forbiddenClaims": [
+        "actual physical trial result",
+        "real child mastery",
+        "real parent observation"
+      ],
+      "outputSha256": "062d9da4cdde2d39c9ed26e13b06c3c3d5de78ab5192f699e0d4c3a9d7216497"
+    },
+    {
+      "id": "same-load-narrow-base",
+      "outputPath": "assets/v7/same-load-narrow-base.png",
+      "status": "rendered_source_image_inspected",
+      "drawingSource": "diagrams/rebuild.py",
+      "drawingSourceSha256": "26ec66c448073cdf3f5220bf95ee7bb74d9c0100401af01910ad7ce08dfa7ce9",
+      "drawingInstruction": "相同带刻度的尺、短笔和橡皮，底板用同样前后范围的斜视面表示，只比较向两旁伸开的范围；未执行或宣称松手结果。",
+      "sourceRefs": [
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/textbook/ebook-064.jpg",
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_1/coursewares/05.jpg",
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_2/lesson_plandesign/03.jpg"
+      ],
+      "mustVerify": [
+        "exact quantities and view meaning",
+        "full aspect ratio",
+        "real Native minimum physical clarity",
+        "current teacher target before its first narration"
+      ],
+      "forbiddenClaims": [
+        "actual physical trial result",
+        "real child mastery",
+        "real parent observation"
+      ],
+      "outputSha256": "799dfba9023ab073a7c46b38628be0488f8b5471d9235e16d33793512468110f"
+    },
+    {
+      "id": "same-load-wide-base",
+      "outputPath": "assets/v7/same-load-wide-base.png",
+      "status": "rendered_source_image_inspected",
+      "drawingSource": "diagrams/rebuild.py",
+      "drawingSourceSha256": "26ec66c448073cdf3f5220bf95ee7bb74d9c0100401af01910ad7ce08dfa7ce9",
+      "drawingInstruction": "相同带刻度的尺、短笔和橡皮，底板用同样前后范围的斜视面表示，只比较向两旁伸开的范围；未执行或宣称松手结果。",
+      "sourceRefs": [
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/textbook/ebook-064.jpg",
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_1/coursewares/05.jpg",
+        "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_2/lesson_plandesign/03.jpg"
+      ],
+      "mustVerify": [
+        "exact quantities and view meaning",
+        "full aspect ratio",
+        "real Native minimum physical clarity",
+        "current teacher target before its first narration"
+      ],
+      "forbiddenClaims": [
+        "actual physical trial result",
+        "real child mastery",
+        "real parent observation"
+      ],
+      "outputSha256": "9c72015b7523c48bab9394eed903465e17c4261c5ee8a990fff7a941bf305e13"
+    }
+  ],
+  "futureRender": {
+    "command": "already rendered from diagrams/rebuild.py into assets/v7; no pending raster invocation",
+    "status": "six V7 rasters rendered; four matched safety panels generated once with built-in tool and cropped without resizing",
+    "imagegenCallsPlanned": 0
+  },
+  "admission": "Rendering alone does not admit the figures. The real silent Native minimum and manual semantic review precede new independent review and first TTS.",
+  "sourceImageInspection": {
+    "reviewedBy": "/root/math_review_resume",
+    "actualModel": "gpt-6.1-sol",
+    "at": "2026-11-21T19:27:51.876462+00:00",
+    "maxDimension": 720,
+    "images": [
+      {
+        "id": "design-plan",
+        "path": "assets/v7/design-plan.png",
+        "sha256": "4d3393b95751920798389e6f527e206c332b1778c03ad29b28ceea955fb4aa86"
+      },
+      {
+        "id": "materials-kit",
+        "path": "assets/v7/materials-kit.png",
+        "sha256": "062d9da4cdde2d39c9ed26e13b06c3c3d5de78ab5192f699e0d4c3a9d7216497"
+      },
+      {
+        "id": "q4-child-tool",
+        "path": "assets/v7/q4-child-tool.png",
+        "sha256": "a030eae883e65e3ab67f7992586295e90c0fe62438d8b4f7618e0422bc1ad78f"
+      },
+      {
+        "id": "q4-ask-adult",
+        "path": "assets/v7/q4-ask-adult.png",
+        "sha256": "57f15a62e9abc0555ae743d3fc2071d29d805ed91644125f4d817d18e534f076"
+      },
+      {
+        "id": "q4-guess",
+        "path": "assets/v7/q4-guess.png",
+        "sha256": "aec8eaa9a92045c16abc738f17e08be5e3516e9f5734ed1d418197a3139faa0c"
+      },
+      {
+        "id": "same-load-narrow-base",
+        "path": "assets/v7/same-load-narrow-base.png",
+        "sha256": "799dfba9023ab073a7c46b38628be0488f8b5471d9235e16d33793512468110f"
+      },
+      {
+        "id": "same-load-wide-base",
+        "path": "assets/v7/same-load-wide-base.png",
+        "sha256": "9c72015b7523c48bab9394eed903465e17c4261c5ee8a990fff7a941bf305e13"
+      },
+      {
+        "id": "low-bin-plan-detail",
+        "path": "assets/v7/low-bin-plan-detail.png",
+        "sha256": "2ae880ce26685280bb49e1fdf90c978decea5f1b6eb3a697db2d0488b7764726"
+      },
+      {
+        "id": "low-bin-trial-detail",
+        "path": "assets/v7/low-bin-trial-detail.png",
+        "sha256": "a326df3114f585dadcaea40b24f64418e6f57caa4acb85920214609aa04fc2b3"
+      },
+      {
+        "id": "q4-material-problem",
+        "path": "assets/v7/q4-material-problem.png",
+        "sha256": "884c108c9d34783c9b86844e49e6bc0c5582c3f5f47c2e425015dc6e5e0c15f2"
+      }
+    ],
+    "meaningReview": "设计纸件材料参照齐；宽底可见支撑面及尺刻度齐；容量明确对计划；安全题动作与题干有可见关系；真实遮挡仍由讲解说明。",
+    "realNativeMinimumPending": true,
+    "failedFirstDesignPng": {
+      "path": "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/author-rebuilt-v6-prevoice/source-history/pre-raster/assets/v6/design-plan.png",
+      "sha256": "3800e0436126240c2e5ea99780b28b9662e42f36450ca27b8062fa8415720e6c"
+    }
+  },
+  "newSafetySheet": {
+    "atlas": {
+      "tool": "Codex built-in image_gen",
+      "path": "art-source/safety-help-sheet.v7.png",
+      "sha256": "2309785c7510cd6c9e8b9ef96c4fdb5532da0d98e248012463f27586a2e15816",
+      "originalPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe17-2806-70f1-abc5-8ddc4049dac0/exec-a662f639-e632-4531-96c9-e365b1463000.png",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "promptFile": "art-source/safety-help-sheet.v7.prompt.txt",
+      "promptSha256": "bc6bba0332c7a8d0c8d641a560971a450086ba906713f7a640db9b695435f1fc",
+      "sourceReadBy": "/root/math_review_resume",
+      "inspectedAt": "2026-11-21T19:27:51.876462+00:00"
+    },
+    "panels": [
+      {
+        "path": "assets/v7/q4-material-problem.png",
+        "sha256": "884c108c9d34783c9b86844e49e6bc0c5582c3f5f47c2e425015dc6e5e0c15f2",
+        "bytes": 508064,
+        "pixels": [
+          744,
+          490
+        ],
+        "sourceKind": "codex_builtin_imagegen_atlas_cell",
+        "source": "art-source/safety-help-sheet.v7.png",
+        "sourceSha256": "2309785c7510cd6c9e8b9ef96c4fdb5532da0d98e248012463f27586a2e15816",
+        "promptFile": "art-source/safety-help-sheet.v7.prompt.txt",
+        "promptSha256": "bc6bba0332c7a8d0c8d641a560971a450086ba906713f7a640db9b695435f1fc",
+        "crop": [
+          12,
+          12,
+          756,
+          502
+        ],
+        "usedBy": [
+          "picture-check"
+        ],
+        "visualClaim": "较厚纸板的题图参照和两筒底板设计纸，为原题干“这块硬材料”提供当前可见对象。",
+        "sourceRefs": [
+          "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/textbook/ebook-065.jpg",
+          "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_2/lesson_plandesign/02.jpg",
+          "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_2/coursewares/05.jpg"
+        ],
+        "visualState": "source_image_inspected_real_native_quiz_pending"
+      },
+      {
+        "path": "assets/v7/q4-child-tool.png",
+        "sha256": "a030eae883e65e3ab67f7992586295e90c0fe62438d8b4f7618e0422bc1ad78f",
+        "bytes": 512404,
+        "pixels": [
+          744,
+          490
+        ],
+        "sourceKind": "codex_builtin_imagegen_atlas_cell",
+        "source": "art-source/safety-help-sheet.v7.png",
+        "sourceSha256": "2309785c7510cd6c9e8b9ef96c4fdb5532da0d98e248012463f27586a2e15816",
+        "promptFile": "art-source/safety-help-sheet.v7.prompt.txt",
+        "promptSha256": "bc6bba0332c7a8d0c8d641a560971a450086ba906713f7a640db9b695435f1fc",
+        "crop": [
+          780,
+          12,
+          1524,
+          502
+        ],
+        "usedBy": [
+          "picture-check"
+        ],
+        "visualClaim": "儿童独自继续用小剪刀对厚纸板用力，没有成人帮助。",
+        "sourceRefs": [
+          "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/textbook/ebook-065.jpg",
+          "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_2/lesson_plandesign/02.jpg",
+          "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_2/coursewares/05.jpg"
+        ],
+        "visualState": "source_image_inspected_real_native_quiz_pending"
+      },
+      {
+        "path": "assets/v7/q4-ask-adult.png",
+        "sha256": "57f15a62e9abc0555ae743d3fc2071d29d805ed91644125f4d817d18e534f076",
+        "bytes": 547049,
+        "pixels": [
+          744,
+          490
+        ],
+        "sourceKind": "codex_builtin_imagegen_atlas_cell",
+        "source": "art-source/safety-help-sheet.v7.png",
+        "sourceSha256": "2309785c7510cd6c9e8b9ef96c4fdb5532da0d98e248012463f27586a2e15816",
+        "promptFile": "art-source/safety-help-sheet.v7.prompt.txt",
+        "promptSha256": "bc6bba0332c7a8d0c8d641a560971a450086ba906713f7a640db9b695435f1fc",
+        "crop": [
+          12,
+          523,
+          756,
+          1013
+        ],
+        "usedBy": [
+          "picture-check"
+        ],
+        "visualClaim": "成人亲自持工具和硬纸板，儿童已停手，手指设计图并远离工具。",
+        "sourceRefs": [
+          "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/textbook/ebook-065.jpg",
+          "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_2/lesson_plandesign/02.jpg",
+          "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_2/coursewares/05.jpg"
+        ],
+        "visualState": "source_image_inspected_real_native_quiz_pending"
+      },
+      {
+        "path": "assets/v7/q4-guess.png",
+        "sha256": "aec8eaa9a92045c16abc738f17e08be5e3516e9f5734ed1d418197a3139faa0c",
+        "bytes": 512684,
+        "pixels": [
+          744,
+          490
+        ],
+        "sourceKind": "codex_builtin_imagegen_atlas_cell",
+        "source": "art-source/safety-help-sheet.v7.png",
+        "sourceSha256": "2309785c7510cd6c9e8b9ef96c4fdb5532da0d98e248012463f27586a2e15816",
+        "promptFile": "art-source/safety-help-sheet.v7.prompt.txt",
+        "promptSha256": "bc6bba0332c7a8d0c8d641a560971a450086ba906713f7a640db9b695435f1fc",
+        "crop": [
+          780,
+          523,
+          1524,
+          1013
+        ],
+        "usedBy": [
+          "picture-check"
+        ],
+        "visualClaim": "儿童独自用两只手硬扯同一厚纸板，和另外两种动作清楚不同。",
+        "sourceRefs": [
+          "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/textbook/ebook-065.jpg",
+          "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_2/lesson_plandesign/02.jpg",
+          "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/official/lesson_2/coursewares/05.jpg"
+        ],
+        "visualState": "source_image_inspected_real_native_quiz_pending"
+      }
+    ],
+    "whyAllChoicesChanged": "One matched sheet supplies all three actions, avoiding a distinctive drawing style that singles out the answer.",
+    "oldThreeImagesPreservedAt": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-design-pencil-holder-author-rebuilt-v6/assets"
+  }
+}

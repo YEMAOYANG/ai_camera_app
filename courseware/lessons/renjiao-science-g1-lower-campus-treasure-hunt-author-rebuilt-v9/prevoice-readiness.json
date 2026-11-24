@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "mira.courseware.prevoice-readiness.v1",
+  "lesson": {
+    "editionId": "smartedu-science-six-year-g1-lower-e231dd57",
+    "revisionId": "directory-359f40a6afba915101f297d3",
+    "nodeId": "8270c23c-2a60-4cd3-9258-b7e81d88cc4f",
+    "unitId": "133c2c07-4952-4ded-962b-03d98fd0358b",
+    "classHours": [
+      "lesson_1"
+    ]
+  },
+  "sourceRevision": "author-rebuilt-v9",
+  "authorModel": "gpt-6.1-sol",
+  "authorModels": [
+    "gpt-6.1-sol"
+  ],
+  "authorEvidence": {
+    "path": "authoring-provenance.json",
+    "sha256": "575aed02aa5556e96612cbeadabe5ffef06e2071a31c783309b4955e4006b419"
+  },
+  "sourceHashes": {
+    "asset-sources.json": "827c163398cc15559dac8d1a461b676385950885891157ddac0102aed1409c16",
+    "authoring-evidence/turn-context.jsonl": "aa05555b4d534fb753a1463d6dbb2ce71fb9cd411559dc2b944e49219aae3dd1",
+    "brief.json": "f6b7bd3fb69f5c5a5edf642d765946b0a6f45aec39eb11a67139f2bb63c54243",
+    "lesson.json": "3681b7e5ad2185558807df874859965b7acb25d23da6557fb5a152aef08d894c",
+    "lesson.test.mjs": "520b83f991e8e6d318bb0b98f9c66eb601ea2fd838c5c3ae0fc01b1b75e66612",
+    "official-notes.json": "7f052bfb8600b24bafa099b955717b2ce40db4ff4c492dc179b02653230fbfe4",
+    "pages/check-the-place.css": "1279a370dc7ad3b49c68e61a20528add289bc52eceef138016a674b0e92e64e6",
+    "pages/check-the-place.html": "b50fe722c096700a4cd626532e9ed114205b4315055f02cd5ded1ecccbf1428c",
+    "pages/check-the-place.js": "9eb49d82602fadf7e5c4c81f1142887dcd09a04643ed87198e522882efdc9d37",
+    "pages/follow-the-route.css": "0cedc2a80511a692448f8c9b979c984cd73910db082bcb3890e69dd614b709cc",
+    "pages/follow-the-route.html": "cd1ba966a9ca8896425a262f383b85fd5df565071881feabfe6a5c70a5e117cc",
+    "pages/follow-the-route.js": "0d3c69e16ca7abeeb8464a0583c48f7782ea02064edc8f3d9771cded28c628d1",
+    "release-identity.json": "eecfb479ec549a8538184f62fc10c5e57ffcd18e5a9cdff25bc0cc97d8860ee1"
+  },
+  "draftSha256": "b43e67024a328542c8e426cdd9d79b9de5ee5a384043715396d0ae61da20d175",
+  "linesSha256": "dd6c55f444c3eed2cfdfbbb8248e2f509e57a37e65a45526ae02a852a461fd9b",
+  "speechCount": 152,
+  "questionCount": 6,
+  "ordinaryTeachingPages": 10,
+  "interactivePages": 2,
+  "officialReadingComplete": true,
+  "officialTextbookPrintedPages": [
+    9,
+    10,
+    11,
+    12
+  ],
+  "allSupportPageCount": 24,
+  "staticCheck": {
+    "command": "courseware.tools.check --prevoice",
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": [
+      {
+        "code": "speech_too_long",
+        "scene": 12,
+        "actionId": "quiz_speech_8",
+        "characters": 26
+      }
+    ]
+  },
+  "stateTests": {
+    "path": "lesson.test.mjs",
+    "passed": 11,
+    "failed": 0,
+    "scope": "approved mechanics and lesson presentation/state; no browser/trusted-input assertion"
+  },
+  "stage": "independent_editable_unvoiced_draft",
+  "readyForPaidCalls": false,
+  "voiceRecordings": 0,
+  "paidCalls": 0,
+  "newImages": 0,
+  "browserRuns": 0,
+  "pending": [
+    "Native minimum viewport legibility of all used pictures",
+    "trusted input of all controls and two full G6 rule runs",
+    "first-result drawn before following original audio",
+    "current v3 independent speech/question/goal review",
+    "normal authorized first voice after admission",
+    "all formal release and parent-observation gates"
+  ],
+  "realFamilyObservation": "pending",
+  "actualStudentAcceptance": false
+}

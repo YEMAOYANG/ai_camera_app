@@ -17,7 +17,9 @@ import sys
 import time
 import wave
 
-from courseware.kit import game, page, slides
+from PIL import Image
+
+from courseware.kit import contract, game, page, slides
 from courseware.tools import game_audio, glyph_picture, observation_card, quiz_upgrade
 
 
@@ -151,7 +153,7 @@ def prepare(lesson_dir, out_dir, *, stage_id, now_ms=None):
         if not isinstance(key, str) or not re.fullmatch(r'[a-z0-9-]+', key) or not isinstance(spec, dict):
             _fail('lesson_invalid', f'images {key}')
         try:
-            if set(spec) == {'file'} and isinstance(spec['file'], str):
+            if 'file' in spec and set(spec) <= {'file', 'mediaName'} and isinstance(spec['file'], str):
                 path = (source / spec['file']).resolve()
                 if not path.is_relative_to((source / 'assets').resolve()) or path.suffix.lower() != '.png':
                     raise ValueError('invalid asset path')
@@ -165,9 +167,26 @@ def prepare(lesson_dir, out_dir, *, stage_id, now_ms=None):
             width, height = struct.unpack('>II', png[16:24])
             if not width or not height:
                 raise ValueError('invalid PNG dimensions')
+            image_sha = hashlib.sha256(png).hexdigest()
+            name = 'pic-' + image_sha + '.png'
+            if 'mediaName' in spec:
+                requested = spec['mediaName']
+                if type(requested) is not str or requested not in (image_sha + '.png', name):
+                    raise ValueError('mediaName must match the PNG bytes')
+                # A frozen PNG can keep its original content-addressed name.
+                # Verify it without re-encoding pixels or changing its bytes.
+                try:
+                    with Image.open(io.BytesIO(png)) as image:
+                        if image.format != 'PNG':
+                            raise ValueError('expected PNG')
+                        image.verify()
+                    with Image.open(io.BytesIO(png)) as image:
+                        image.load()
+                except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+                    raise ValueError('invalid PNG for mediaName') from exc
+                name = requested
         except (OSError, ValueError, KeyError, TypeError) as exc:
             raise BuildError('image_missing', f'{key}: {exc}') from exc
-        name = 'pic-' + hashlib.sha256(png).hexdigest() + '.png'
         (media / name).write_bytes(png)
         urls[key] = f'/api/classroom-media/{stage_id}/media/{name}'
         aspects[key] = width / height
@@ -176,6 +195,7 @@ def prepare(lesson_dir, out_dir, *, stage_id, now_ms=None):
     quiz_specs = []
     speakers = {}
     game_audio_requests = {}
+    game_audio_versions = {}
     seen = set()
     for index, item in enumerate(scenes, 1):
         if not isinstance(item, dict):
@@ -186,7 +206,7 @@ def prepare(lesson_dir, out_dir, *, stage_id, now_ms=None):
         seen.add(key)
         fields = {'key', 'type', 'title', 'script'} | {
             'slide': {'template', 'data'},
-            'interactive': {'page', 'widgetType', 'startImage', 'gameAudio', 'observationCard'},
+            'interactive': {'page', 'widgetType', 'startImage', 'gameAudio', 'gameAudioVersion', 'observationCard'},
             'quiz': {'intro', 'questions'},
         }[kind]
         if set(item) - fields:
@@ -247,6 +267,9 @@ def prepare(lesson_dir, out_dir, *, stage_id, now_ms=None):
                 if not game.uses_game(js):
                     _fail('game_audio_invalid', f'{key}: gameAudio requires K.game')
                 game_audio_requests['scene-' + key] = item['gameAudio']
+                game_audio_versions['scene-' + key] = item.get('gameAudioVersion', 1)
+            elif 'gameAudioVersion' in item:
+                _fail('game_audio_invalid', f'{key}: gameAudioVersion requires gameAudio')
             if 'observationCard' in item:
                 if not game.uses_game(js):
                     _fail('observation_card_invalid', f'{key}: observationCard requires K.game')
@@ -274,9 +297,30 @@ def prepare(lesson_dir, out_dir, *, stage_id, now_ms=None):
             if len(ops) != 1:
                 _fail('lesson_invalid', f'{key} script {number}')
             op = next(iter(ops)); value = beat[op]
-            if set(beat) - ({op, 'content'} if op in ('highlight', 'reveal', 'annotate', 'setState') else {op, 'by'} if op == 'say' else {op}):
+            if set(beat) - ({op, 'content', 'waitForDemoResult', 'demoRecording'} if op == 'setState'
+                            else {op, 'content'} if op in ('highlight', 'reveal', 'annotate')
+                            else {op, 'by'} if op == 'say' else {op}):
                 _fail('lesson_invalid', f'{key} script {number}')
             action = {'id': f'{key}-{number}'}
+            if 'waitForDemoResult' in beat:
+                if beat['waitForDemoResult'] is not True or not contract.valid_demo_result_state(value):
+                    _fail('lesson_invalid', f'{key} script {number} waitForDemoResult')
+                action['waitForDemoResult'] = True
+            if 'demoRecording' in beat:
+                audio_key = beat['demoRecording']
+                if (kind != 'interactive' or 'recording-ready' not in content['html']
+                        or action.get('waitForDemoResult') is not True
+                        or not contract.valid_demo_recording_release(value)
+                        or not contract.has_demo_recording_hold(actions)):
+                    _fail('lesson_invalid', f'{key} script {number} demoRecording requires a held first demonstration')
+                if not isinstance(audio_key, str) or audio_key not in audio_assets:
+                    _fail('audio_asset_missing', f'{key} script {number} demoRecording')
+                filename, _ = audio_assets[audio_key]
+                used_audio.add(audio_key)
+                action['demoRecording'] = {
+                    'audioUrl': f'/api/classroom-media/{stage_id}/media/{filename}',
+                    'sha256': lesson['audio'][audio_key]['sha256'],
+                }
             if op == 'say' and _string(value):
                 speaker = beat.get('by', teacher_key)
                 if speaker not in roster:
@@ -315,7 +359,8 @@ def prepare(lesson_dir, out_dir, *, stage_id, now_ms=None):
         (media / name).write_bytes(raw)
     try:
         game_audio.compile_cues(body, game_audio_requests,
-                                {action_id for action_id, speaker in speakers.items() if speaker == teacher_key})
+                                {action_id for action_id, speaker in speakers.items() if speaker == teacher_key},
+                                versions=game_audio_versions)
     except ValueError as exc:
         raise BuildError('game_audio_invalid', str(exc)) from exc
     quiz_actions = {scene['id']: scene['actions'] for scene in body['scenes'] if scene['type'] == 'quiz'}
@@ -382,7 +427,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         if args.command == 'prepare':
-            prepare(args.lesson, args.out, stage_id=args.stage_id, now_ms=args.now_ms)
+            draft = prepare(args.lesson, args.out, stage_id=args.stage_id, now_ms=args.now_ms)
+            for warning in game_audio.authoring_warnings(draft['body']):
+                print('AuthoringWarning: ' + json.dumps(warning, ensure_ascii=False), file=sys.stderr)
         else:
             draft = _read(Path(args.out) / 'draft.json', 'lesson_invalid', 'draft.json')
             audio = _read(Path(args.audio), 'audio_missing', 'audio.json')

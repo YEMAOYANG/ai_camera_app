@@ -1,0 +1,217 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "整理和复习｜图书角里的数量关系",
+  "binding": {
+    "editionId": "pep-math-g1-lower-2022-standard",
+    "revisionId": "directory-6205d2037284e91f10b25edd",
+    "unitId": "bd8045fb-fd3d-42d3-95ed-a1ca984c5126",
+    "nodeId": "fae44590-aee0-44f3-a913-10128360d603",
+    "classHours": [
+      "lesson_1"
+    ]
+  },
+  "scenario": "整理学校图书角。用两篮书、两层书架以及三层相互比较的书架，追着每一步的问号说明数量之间的联系。数字是本课要读的数学信息；非目标中文文字遮住后，关系图、教师原音和真实游戏操作仍可使用。",
+  "goals": [
+    "把一张数量图里的已知量和问号分开说明。两个部分都要算进去时求合计；已知整体与一部分时找回另一部分。",
+    "从对齐图认出共同的一段和多出来的一段。辨别问相差量还是问另一组的实际数量，并用原关系回查。",
+    "逐问找条件：两问共用原有条件时分别解答；第二问需要中间量时先求出中间量，再带入新的比较或合计。",
+    "给两组生活物品讲一个完整比较故事，指出谁和谁比较、差在哪里，并换一种说法表达同一个差。"
+  ],
+  "goalEvidence": [
+    {
+      "skill": "locate-the-unknown",
+      "source": "印75；官方课件4–6、14；教案1–2"
+    },
+    {
+      "skill": "same-gap-two-directions",
+      "source": "印75；官方课件7–11；任务单1–2"
+    },
+    {
+      "skill": "find-the-other-shelf",
+      "source": "印76第2–4题；官方课件12、24–27；教案2"
+    },
+    {
+      "skill": "reuse-an-intermediate-count",
+      "source": "印75第1题、印76第3–4题；官方课件13、16–23；教案2–3"
+    },
+    {
+      "skill": "explain-a-life-comparison",
+      "source": "印76第5题；官方课件29；课练1"
+    }
+  ],
+  "pageSequence": [
+    {
+      "key": "two-baskets-one-total",
+      "task": "两篮分别4本与6本，问合起来的整篮数量；把两部分都圈进同一范围。"
+    },
+    {
+      "key": "find-the-covered-part",
+      "task": "总共10本，已知借出4本，问留下的一部分；用放回去的关系检查6本。"
+    },
+    {
+      "key": "line-up-and-see-the-gap",
+      "task": "9本与6本从同一边对齐，问多出的3本；把相同部分与差段分开。"
+    },
+    {
+      "key": "one-gap-several-questions",
+      "task": "用同一对数量解释多几、少几、补几与拿走几；所问的都是同一差段。"
+    },
+    {
+      "key": "sort-the-unknown",
+      "task": "批准sortingDepot v1。按问号位于整体、一个部分或差段分类，真实推卡到对应图示托盘。"
+    },
+    {
+      "key": "build-the-longer-shelf",
+      "task": "蓝架24本，比未知橙架少7本；先把逆向句式说回橙架较多，再沿图解释24+7=31。"
+    },
+    {
+      "key": "recover-the-shorter-shelf",
+      "task": "已知长的一层31本，短的一层少7本；去掉长层多出的部分得到24，说明问的不是差量。"
+    },
+    {
+      "key": "two-questions-share-conditions",
+      "task": "同一张9本和6本的图分别求总数与差；两问都可以直接使用原来的两组数量。"
+    },
+    {
+      "key": "carry-the-middle-answer",
+      "task": "9−3先得蓝架6；以6为参照求绿架11，再把第二问换成橙蓝合计，用9和刚求的6得15。"
+    },
+    {
+      "key": "aim-at-the-needed-count",
+      "task": "批准magnetMarbles v1。识别所问量后瞄准数量靶；示范与孩子首题不同，清零后交接。"
+    },
+    {
+      "key": "tell-your-own-book-story",
+      "task": "回顾已知、所求、关系与回查。引导孩子向身边成人口述并画出一个比较故事。"
+    },
+    {
+      "key": "library-picture-check",
+      "task": "6道原创图题，分别检查总数、另一部分、差量、反向表述求另一组、使用中间量和两问条件依赖。"
+    }
+  ],
+  "games": [
+    {
+      "page": "sort-the-unknown",
+      "template": "sortingDepot",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "classification",
+      "reason": "卡片表示一个未知量的位置，托盘用对应的关系模型作样图。数学分类和真实推行路径共同决定是否到达。三关从两个关系、到三个关系、到混合布局；所有图片与数量由本轮新代码独立绘制。"
+    },
+    {
+      "page": "aim-at-the-needed-count",
+      "template": "magnetMarbles",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "pair_match",
+      "reason": "问题图的未知量对应唯一数量靶，方向、瞄准和真实命中决定是否接受。三关从一个未知量，到两位数关系，再到带中间量的两问。固定真实教师示范与不同孩子首题，交接进度清零。"
+    }
+  ],
+  "quizPlan": [
+    {
+      "skill": "whole-from-two-parts",
+      "meaning": "5本与3本合计，选8本数量卡。"
+    },
+    {
+      "skill": "part-from-whole",
+      "meaning": "整体12本、已知部分5本，选另一部分7本。"
+    },
+    {
+      "skill": "difference-after-alignment",
+      "meaning": "9本与6本，选3本相差量。"
+    },
+    {
+      "skill": "reverse-wording-other-group",
+      "meaning": "已知较少组8本且比另一组少4本，求较多组12本。"
+    },
+    {
+      "skill": "intermediate-count-as-new-reference",
+      "meaning": "橙架10，蓝架少3，绿架比蓝架多4；先求蓝架7，再选后问要接用的中间量，参考图不直接写7。"
+    },
+    {
+      "skill": "independent-question-conditions",
+      "meaning": "同一对9与6，求合计和求差都用原条件；选两式关系均正确的图条。"
+    }
+  ],
+  "presentation": "每张普通讲解页用一幅大关系图，已知数、未知框、整体范围和差段保持视觉区分。独立数学图代码用大字号目标数字和纸片色块精确表示关系，细小计数纹理不承担判断；在真实Native小屏准入后才冻结独审。游戏大图只由实际当前对象与接受态驱动，保持控件、瞄准区和路线可见。",
+  "afterClass": {
+    "familyTask": "请孩子取两组同类小物件，画成对齐的两排，口头问多几或少几，再换一个已知量问另一排有多少。成人记录能否指出同样的一段和差段。",
+    "weeklyQuestionSource": [
+      "两部分与整体",
+      "同一差量的不同问法",
+      "参照与差求另一组",
+      "独立两问与依赖中间量的两问"
+    ]
+  },
+  "authorship": {
+    "model": "gpt-6.1-sol",
+    "method": "same_author_precision_revision_of_actual_game_instructions",
+    "scope": "This new branch only; no historical manuscript, page program or old review is relabelled.",
+    "actualModelEvidence": {
+      "path": "authoring-evidence/model-turn-context.jsonl",
+      "sha256": "12d217c69e2d0df4864b2cdb51b4d96b788cc08256d1e6f19bfe2650b6ba9a24",
+      "originalPath": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "originalLine": 6879,
+      "turnId": "01a1ff3a-dfdc-7b22-b5d9-9d09a6efbc4c",
+      "rawIncludesTrailingNewline": true
+    },
+    "additionalModelEvidence": [
+      {
+        "path": "authoring-evidence/model-turn-context-continuation.jsonl",
+        "sha256": "929daa86d62b43e67d3a0ac2625fd8a30c96383ddbe84d2659b3d1d69833a9a6",
+        "originalPath": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+        "originalLine": 8813,
+        "turnId": "01a1ff3a-dfdc-7b22-b5d9-9d09a6efbc4c",
+        "rawIncludesTrailingNewline": true
+      }
+    ],
+    "freezeRecord": "authoring-evidence/authorship-freeze-v9.json"
+  },
+  "legacyPreservation": {
+    "source": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-math-g1-lower-quantity-relations-unit-review-cue-local-v5",
+    "lessonSha256": "6ce1b98650401cfc99d6fb202fbb40b42886c2dbf767605c8af888e61dfa11c0",
+    "historicalAuthorModels": [
+      "Codex"
+    ],
+    "voiceCount": 89,
+    "historicalG7": "89/6/6, zero disagreements; does not establish original author model",
+    "reusePolicy": "Only material with its own adequate provenance may be reused. Old mathematical diagram code and teaching prose are not the starting manuscript for this branch."
+  },
+  "assetPlan": {
+    "method": "independent code-native mathematical diagrams",
+    "oldGeneratedTeachingDiagramsReused": false,
+    "oldDecorativeAtlasesRequired": false,
+    "rationale": "Unknown positions, aligned common segments, exact differences and moved intermediate quantities require precise new mathematical drawings. Approved shared kit and game template versions remain unchanged."
+  },
+  "presentationParent": {
+    "source": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-math-g1-lower-quantity-relations-unit-review-independent-complete-v8",
+    "lessonSha256": "9c6bffbeb89d712009e4835d9ee75a1ee5b94e17298cb623c84dd96416923308",
+    "authorshipFreeze": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-math-g1-lower-quantity-relations-unit-review-independent-complete-v8/authoring-evidence/authorship-freeze-v8.json",
+    "authorshipFreezeSha256": "01972197214556a19a02ecaf78914e283a2eed7859300511fc2097975259d899",
+    "scope": "Only three marble narration instructions and its equivalent optional hint wording. All mathematics, six quiz items, pictures and game rules remain unchanged."
+  },
+  "independentReviewRevision": {
+    "receipt": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/pep-math-g1-lower-quantity-relations-unit-review/independent-complete-v8/candidate/verification-round2-prevoice.json",
+    "sha256": "206b550da282b164bb84c79f4aa744e666c0e524e42f518d51751b4c92bdf778",
+    "issues": [
+      {
+        "kind": "speech",
+        "id": "aim-at-the-needed-count-10",
+        "issue": "补充截图及操作轨迹显示两次错误后进度为零、正确命中后进度为一，但方向输入均在发射前；没有飞行中调整的可信输入和结果证据，无法确认“飞行中能轻轻调整”。"
+      },
+      {
+        "kind": "speech",
+        "id": "aim-at-the-needed-count-14",
+        "issue": "交接后的附件42显示进度归零且新题为11和4，但8、15、19三个数量靶仍在画面中。“靶已清空”容易让孩子以为靶不见了；证据支持的是命中状态和进度被重置。"
+      },
+      {
+        "kind": "speech",
+        "id": "aim-at-the-needed-count-22",
+        "issue": "该游戏提示包含“飞行中轻轻调整”，但补充的可信操作轨迹只显示发射前的方向输入，没有飞行中调整及其结果的证据；字面配置也不能证明这一机制。"
+      }
+    ],
+    "resolution": "The new lesson teaches pre-launch aim and fire, sufficient for all authored levels. It no longer claims in-flight adjustment. The approved template retains that physical capability. The handoff says used targets are usable again, not that targets disappear. Old verdicts are preserved and are not dismissed or re-labelled."
+  }
+}

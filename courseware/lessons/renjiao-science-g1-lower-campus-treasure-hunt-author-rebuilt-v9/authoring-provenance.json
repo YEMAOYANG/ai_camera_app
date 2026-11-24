@@ -1,0 +1,313 @@
+{
+  "schemaVersion": "mira.courseware.authoring-provenance.v1",
+  "method": "independent_rebuild",
+  "lesson": {
+    "editionId": "smartedu-science-six-year-g1-lower-e231dd57",
+    "revisionId": "directory-359f40a6afba915101f297d3",
+    "nodeId": "8270c23c-2a60-4cd3-9258-b7e81d88cc4f",
+    "unitId": "133c2c07-4952-4ded-962b-03d98fd0358b",
+    "classHours": [
+      "lesson_1"
+    ]
+  },
+  "sourceRevision": "author-rebuilt-v9",
+  "authorAlias": "math_compose_resume",
+  "authorModels": [
+    "gpt-6.1-sol"
+  ],
+  "authorModel": "gpt-6.1-sol",
+  "authorEvidence": {
+    "kind": "actual_current_turn_context",
+    "sessionPath": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-31-59-01a1fe17-910e-7bf1-abcd-2971877dcb1f.jsonl",
+    "line": 6704,
+    "rawLineSha256": "aa05555b4d534fb753a1463d6dbb2ce71fb9cd411559dc2b944e49219aae3dd1",
+    "preservedRaw": "authoring-evidence/turn-context.jsonl",
+    "turnId": "01a1ff7a-d0ad-77d2-81fc-38a53197d1c3",
+    "rootTurnId": "01a1fe12-50ae-7752-81c0-59b7a8db8af7",
+    "timestamp": "2026-11-21T19:15:56.787Z",
+    "model": "gpt-6.1-sol",
+    "scope": "new independently written V9 script, quiz and page code only; never substituted for V8 authors"
+  },
+  "sourceInputs": {
+    "asset-sources.json": {
+      "sha256": "827c163398cc15559dac8d1a461b676385950885891157ddac0102aed1409c16",
+      "bytes": 91481
+    },
+    "assets/blue-book.png": {
+      "sha256": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+      "bytes": 151283
+    },
+    "assets/blue-bucket.png": {
+      "sha256": "981722814d7722d302dc5e80b6ba6d1343c91d407b0d356407bd74f15914017f",
+      "bytes": 172589
+    },
+    "assets/camera-background.png": {
+      "sha256": "d8b5b20d2f3d43593c665982a029eaa2bae5b8b852e3fcfc61a4fff0f73f01c1",
+      "bytes": 187045
+    },
+    "assets/campus-camera.png": {
+      "sha256": "60e4f8955082cce3903db55dcd1a94c05158d97e4cbc3a62ad061cfcbd0820c9",
+      "bytes": 181072
+    },
+    "assets/campus-opening.png": {
+      "sha256": "41254a47c73e9ff4f3ebc35b87ffc71f2ac432ea8b7cac508c419b7a7d4845e6",
+      "bytes": 494852
+    },
+    "assets/checkpoint-front-music.png": {
+      "sha256": "c8bebd1792463f21f10f48449ed2cca4a344829fd07308e8ca39b126f4c4cc52",
+      "bytes": 114915
+    },
+    "assets/checkpoint-front-reading.png": {
+      "sha256": "28b35907aecb771d042b304a388bcacadfb1c8691bcb35d990ed7e78e0833f41",
+      "bytes": 111501
+    },
+    "assets/checkpoint-front-studio.png": {
+      "sha256": "3bf53063ead4a0d7ee6360260caa9f912162f6413dc55a594fb2d55089d5e4af",
+      "bytes": 115662
+    },
+    "assets/checkpoint-top-music.png": {
+      "sha256": "65056145734252febb2778e637744cbaa79451cf8bf111774c52033b3d3a58e9",
+      "bytes": 58573
+    },
+    "assets/checkpoint-top-reading.png": {
+      "sha256": "5f1107d775207d908c385caa7126124be171435c64bd112773c2923d841f2da9",
+      "bytes": 54699
+    },
+    "assets/checkpoint-top-studio.png": {
+      "sha256": "36c9a9f1aca61d57c7b47aeedaade3656ae0970536884b7786b06980f1456b3a",
+      "bytes": 58175
+    },
+    "assets/direction-tools.png": {
+      "sha256": "592af919a0836a62a9d44ac4272b2afb238752c89746889a13a6179d9d3caffd",
+      "bytes": 82060
+    },
+    "assets/face-east-same-map.png": {
+      "sha256": "b9ad5efd14020ed2a254d4e07e212afe734d6c8eea35898d027cd76f9d7a2dd0",
+      "bytes": 51744
+    },
+    "assets/face-north-same-map.png": {
+      "sha256": "be8f6f7b00515b166fef69efbef0b27f5ea1c087dd636e634bdea264ebe48082",
+      "bytes": 53402
+    },
+    "assets/family-map.png": {
+      "sha256": "af3136e59cd2240069019119ec42b7ee60b3ad7802c853ade1db24a1db326683",
+      "bytes": 29689
+    },
+    "assets/maze-background.png": {
+      "sha256": "5798ed2c603913d24b8b12d3814e8e632b1a115f69cb2e50b50320c41ede815b",
+      "bytes": 159353
+    },
+    "assets/maze-compass.png": {
+      "sha256": "ba12dfcdc69a3623b220f824329b6d6c6282e77faf96c1fa0e34dc08e59b1932",
+      "bytes": 4534
+    },
+    "assets/natural-clues.png": {
+      "sha256": "8c932fd14d71f1f594227818e018109bae4eac8277540cefbfbf39b517c5b7ff",
+      "bytes": 144435
+    },
+    "assets/ochre-bench.png": {
+      "sha256": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f",
+      "bytes": 117966
+    },
+    "assets/plum-drum.png": {
+      "sha256": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+      "bytes": 140276
+    },
+    "assets/pot-plant.png": {
+      "sha256": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505",
+      "bytes": 134964
+    },
+    "assets/q1-a.png": {
+      "sha256": "5ed4a2924372d8a4982582e8b0e44dd4b58db8670cd7bbfdf205e2bcb10cb161",
+      "bytes": 31540
+    },
+    "assets/q1-b.png": {
+      "sha256": "0d935b59234806e0e8a8aa4a2a64632c76bba7700ebb651de7fae4f89532e11a",
+      "bytes": 31556
+    },
+    "assets/q1-c.png": {
+      "sha256": "68cf9b5ea098f1e77bde5618b466e00c3af9c20be3f5ed38cd054b5ac767e860",
+      "bytes": 31143
+    },
+    "assets/q2-a.png": {
+      "sha256": "92d64c3945a915e0014d41211c72467664cad00888b0beec55341b2a501a1397",
+      "bytes": 38900
+    },
+    "assets/q2-b.png": {
+      "sha256": "59e40c929d61d82a41f4521bd47ac8f7f31584bdece251a77d6871e3393e094b",
+      "bytes": 38854
+    },
+    "assets/q2-c.png": {
+      "sha256": "3a41fac26e9606a66d30ade470322417eb355640180d9ee3499851c684e9b874",
+      "bytes": 38869
+    },
+    "assets/q2-stimulus.png": {
+      "sha256": "c615759a1fc4a5044fd7fd350f59fc4255c84b8fb5cd63343cf346b1dbf77aef",
+      "bytes": 38573
+    },
+    "assets/q3-a.png": {
+      "sha256": "f31e40de968d5d294a1a4d7b517efeb54706c72bb7d406d576033a2b393b9d08",
+      "bytes": 56424
+    },
+    "assets/q3-b.png": {
+      "sha256": "a437bc95930c774a78d3b0c8bfa34a532ddfc4a577e93d2e441c1bc6717717a4",
+      "bytes": 19097
+    },
+    "assets/q3-c.png": {
+      "sha256": "e2ca51053784bb16e842b4cdc53b5e78f40a6ec720fd7f2e9ccd6f07d1b94a91",
+      "bytes": 51431
+    },
+    "assets/q3-stimulus.png": {
+      "sha256": "b4df5ef1677b7728f3b26240c72db1181dd7cd169c293da4350225f1dfe726e4",
+      "bytes": 38378
+    },
+    "assets/q4-a.png": {
+      "sha256": "49caa7f9732b004534ebb25b3e073cd0dcac3acb5be03402de11c25a2a2b9ffd",
+      "bytes": 1847
+    },
+    "assets/q4-b.png": {
+      "sha256": "eb8c4a89faf45d75702220d67a80090142dcc5670dae235860d4543fbc008882",
+      "bytes": 9098
+    },
+    "assets/q4-c.png": {
+      "sha256": "05edcd0f877aba7700352135eefd8c57305000d4c6514740c6f267e267168100",
+      "bytes": 13739
+    },
+    "assets/q5-a.png": {
+      "sha256": "10b1f154c8668833a15da6926ab1da72da95c455ca4973916f723fc558ec965b",
+      "bytes": 39091
+    },
+    "assets/q5-b.png": {
+      "sha256": "096a71c5b058d89a446735bea1b5016bfef4ecfb133d9b17dfb375ced040f404",
+      "bytes": 39261
+    },
+    "assets/q5-c.png": {
+      "sha256": "b0659156aa9a8415a78f9c2819fc0932eb56f23fb9ef538ca6f0fb96e62a906c",
+      "bytes": 39058
+    },
+    "assets/q6-a.png": {
+      "sha256": "592af919a0836a62a9d44ac4272b2afb238752c89746889a13a6179d9d3caffd",
+      "bytes": 82060
+    },
+    "assets/q6-b.png": {
+      "sha256": "51f160d39e5a8b995c4d294c6cc9d7c9e4154677c31236785f1563dab10f3457",
+      "bytes": 91885
+    },
+    "assets/q6-c.png": {
+      "sha256": "64d551c54298eea81d3391a6586be6d6049153daf6ec081d945e58569d221475",
+      "bytes": 67540
+    },
+    "assets/scout-idle.png": {
+      "sha256": "bcfa069e75b79f084e4679db17451b24602020fdadaf7e16d24e17b7371fd786",
+      "bytes": 189546
+    },
+    "assets/scout-move.png": {
+      "sha256": "697fc57fba3d1a3d912fdaf1fa6207dc42f01847063ebd9763240dcfc519a92d",
+      "bytes": 189616
+    },
+    "assets/teaching-map.png": {
+      "sha256": "a40b3f138f12f8e21eda58409b4f88d2105e10e913c33370467700659a8bb953",
+      "bytes": 39060
+    },
+    "assets/treasure-tin.png": {
+      "sha256": "06caf9dded2b8fefc6904cfc0213ec83de975b6257a42ff9b6bc96a1006b3c02",
+      "bytes": 134156
+    },
+    "assets/wind-chime.png": {
+      "sha256": "4e06b2a8d56ec05882b0f2932caea49af9e2788b08a1c91929242d22b10a8f45",
+      "bytes": 91750
+    },
+    "assets/wood-palette.png": {
+      "sha256": "aebd9ee253efe35540fd5547bf416d4c6ec540e0cb4b9c434c32fae842b6be6d",
+      "bytes": 167613
+    },
+    "assets/wrong-map.png": {
+      "sha256": "ead710ad4bf25478ffa6bd5df24bd9d69ce0c3fc0fe81d0e45317a0775329628",
+      "bytes": 38978
+    },
+    "authoring-evidence/turn-context.jsonl": {
+      "sha256": "aa05555b4d534fb753a1463d6dbb2ce71fb9cd411559dc2b944e49219aae3dd1",
+      "bytes": 720
+    },
+    "brief.json": {
+      "sha256": "f6b7bd3fb69f5c5a5edf642d765946b0a6f45aec39eb11a67139f2bb63c54243",
+      "bytes": 8961
+    },
+    "lesson.json": {
+      "sha256": "3681b7e5ad2185558807df874859965b7acb25d23da6557fb5a152aef08d894c",
+      "bytes": 45303
+    },
+    "lesson.test.mjs": {
+      "sha256": "520b83f991e8e6d318bb0b98f9c66eb601ea2fd838c5c3ae0fc01b1b75e66612",
+      "bytes": 9170
+    },
+    "official-notes.json": {
+      "sha256": "7f052bfb8600b24bafa099b955717b2ce40db4ff4c492dc179b02653230fbfe4",
+      "bytes": 84853
+    },
+    "pages/check-the-place.css": {
+      "sha256": "1279a370dc7ad3b49c68e61a20528add289bc52eceef138016a674b0e92e64e6",
+      "bytes": 203
+    },
+    "pages/check-the-place.html": {
+      "sha256": "b50fe722c096700a4cd626532e9ed114205b4315055f02cd5ded1ecccbf1428c",
+      "bytes": 514
+    },
+    "pages/check-the-place.js": {
+      "sha256": "9eb49d82602fadf7e5c4c81f1142887dcd09a04643ed87198e522882efdc9d37",
+      "bytes": 4367
+    },
+    "pages/follow-the-route.css": {
+      "sha256": "0cedc2a80511a692448f8c9b979c984cd73910db082bcb3890e69dd614b709cc",
+      "bytes": 262
+    },
+    "pages/follow-the-route.html": {
+      "sha256": "cd1ba966a9ca8896425a262f383b85fd5df565071881feabfe6a5c70a5e117cc",
+      "bytes": 593
+    },
+    "pages/follow-the-route.js": {
+      "sha256": "0d3c69e16ca7abeeb8464a0583c48f7782ea02064edc8f3d9771cded28c628d1",
+      "bytes": 6147
+    },
+    "release-identity.json": {
+      "sha256": "eecfb479ec549a8538184f62fc10c5e57ffcd18e5a9cdff25bc0cc97d8860ee1",
+      "bytes": 477
+    }
+  },
+  "compiled": {
+    "draftPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/renjiao-science-g1-lower-campus-treasure-hunt/author-rebuilt-v9-prevoice/draft.json",
+    "draftSha256": "b43e67024a328542c8e426cdd9d79b9de5ee5a384043715396d0ae61da20d175",
+    "linesPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/renjiao-science-g1-lower-campus-treasure-hunt/author-rebuilt-v9-prevoice/lines.json",
+    "linesSha256": "dd6c55f444c3eed2cfdfbbb8248e2f509e57a37e65a45526ae02a852a461fd9b",
+    "speechCount": 152,
+    "questionCount": 6,
+    "sceneCount": 13
+  },
+  "reuseBoundary": {
+    "allowed": [
+      "official notes and unchanged fact-check evidence",
+      "registered original PNG bytes",
+      "approved kit, bubbleMaze v1, shutterScout v1"
+    ],
+    "notReused": [
+      "V8 speech and question wording",
+      "V8 page JavaScript or HTML",
+      "V8 G7 or author declarations"
+    ],
+    "oldSource": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working",
+    "oldSourceRetained": true
+  },
+  "officialReading": {
+    "mainTextbookPages": 4,
+    "supportPages": 24,
+    "currentNotesSha256": "7f052bfb8600b24bafa099b955717b2ce40db4ff4c492dc179b02653230fbfe4"
+  },
+  "status": {
+    "paidCalls": 0,
+    "newImages": 0,
+    "voiceRecordings": 0,
+    "browserRuns": 0,
+    "g7Submitted": false,
+    "actualStudentAcceptance": false
+  }
+}

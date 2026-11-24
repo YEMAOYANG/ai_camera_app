@@ -26,6 +26,7 @@ class AppScreen extends StatelessWidget {
     this.onBack,
     this.backLabel = '返回',
     this.fixedHeader = true,
+    this.compactHeader = false,
     this.showHeader = true,
     this.plainBackground = false,
     this.backgroundColor,
@@ -54,6 +55,7 @@ class AppScreen extends StatelessWidget {
   final VoidCallback? onBack;
   final String backLabel;
   final bool fixedHeader;
+  final bool compactHeader;
   final bool showHeader;
   final bool plainBackground;
   final Color? backgroundColor;
@@ -77,12 +79,15 @@ class AppScreen extends StatelessWidget {
       double.infinity,
     );
     final basePadding = padding.resolve(Directionality.of(context));
+    final headerHeight = compactHeader
+        ? AppChrome.compactHeaderHeight
+        : pinnedHeaderHeight;
     final hasFooter = footer != null;
     final useEasyRefresh = onRefresh != null || onLoadMore != null;
     final pinnedHeaderVisible = fixedHeader && showHeader;
     final scrollBelowPinnedHeader = pinnedHeaderVisible && useEasyRefresh;
     final scrollTopInset = scrollBelowPinnedHeader
-        ? safeArea.top + pinnedHeaderHeight
+        ? safeArea.top + headerHeight
         : 0.0;
     final chromeBottom =
         reserveBottomNavigation &&
@@ -106,7 +111,7 @@ class AppScreen extends StatelessWidget {
     final topPadding = pinnedHeaderVisible
         ? (scrollBelowPinnedHeader
               ? basePadding.top
-              : safeArea.top + pinnedHeaderHeight + basePadding.top)
+              : safeArea.top + headerHeight + basePadding.top)
         : basePadding.top + safeArea.top + 2;
     final adjustedPadding = EdgeInsets.fromLTRB(
       basePadding.left + extraInset,
@@ -143,7 +148,8 @@ class AppScreen extends StatelessWidget {
                 backLabel: backLabel,
                 trailing: trailing,
                 headerContent: headerContent,
-                headerHeight: pinnedHeaderHeight,
+                headerHeight: headerHeight,
+                compact: compactHeader,
                 backgroundColor: backgroundColor,
               ),
             if (footer != null)
@@ -358,6 +364,7 @@ class _AppPinnedHeader extends StatelessWidget {
     this.trailing,
     this.headerContent,
     this.headerHeight = AppChrome.pinnedHeaderHeight,
+    this.compact = false,
     this.backgroundColor,
   });
 
@@ -370,13 +377,14 @@ class _AppPinnedHeader extends StatelessWidget {
   final Widget? trailing;
   final Widget? headerContent;
   final double headerHeight;
+  final bool compact;
   final Color? backgroundColor;
 
   Widget _surface(Widget child) {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: backgroundColor ?? AppColors.shellPaper,
-        border: headerContent != null
+        border: headerContent != null || compact
             ? null
             : const Border(bottom: BorderSide(color: AppColors.shellRule)),
       ),
@@ -424,11 +432,13 @@ class _AppPinnedHeader extends StatelessWidget {
                             title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: AppTypography.pageHeading.copyWith(
-                              fontSize: hasBack ? 24 : 28,
-                            ),
+                            style: compact
+                                ? AppTypography.navigationTitle
+                                : AppTypography.pageHeading.copyWith(
+                                    fontSize: hasBack ? 24 : 28,
+                                  ),
                           ),
-                          if (subtitle != null) ...[
+                          if (subtitle != null && !compact) ...[
                             const SizedBox(height: 7),
                             Text(
                               subtitle!,

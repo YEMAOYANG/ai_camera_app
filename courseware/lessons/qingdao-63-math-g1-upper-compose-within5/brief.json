@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lesson": "5以内数的组成",
+  "goals": [
+    "把一个总数分成两组，分别数出两组，并明白物品没有增减时总数不变。",
+    "每次从右边移一个到左边，有顺序地找齐五分成两个非空部分的四种摆法。",
+    "看懂总数和两个部分在分支图上的位置，并能对同一组说出分开和合拢两种关系。",
+    "用物品或点图说清四、三、二各能分成哪两组，并能把两组再合成原来的数。",
+    "知道总数和已知的一部分时，先对应已知的数量，再数出藏着的一部分，合起来验证。",
+    "在新情境中先说清按什么分，再分别说明两部分和总数。口头讲述由成人观察。"
+  ],
+  "goalsBasis": "按官方唯一课时教学设计第1至3页、教材第8页下部及第10页第4题、第11页第9题拆成可讲解目标。",
+  "keyPoint": "分时找清整个数量和两个部分，合时把同一个整体里的两部分合在一起。",
+  "difficultPoint": "左边逐次多一个，右边逐次少一个。两边都要有物品，用同一批物品有序记录，找齐且不重复。",
+  "pageSequence": [
+    {
+      "id": "p01",
+      "type": "slide",
+      "title": "种子分装台",
+      "experience": "种植角领取种子，先逐粒数出五粒，再看同一批种子能进入两只不同颜色的收纳袋。说清总数和两部分的角色。",
+      "assetIds": [
+        "seed-workbench",
+        "counted-seeds"
+      ]
+    },
+    {
+      "id": "p02",
+      "type": "interactive",
+      "title": "五粒种子分双篮",
+      "experience": "同一页先有序看1与4、2与3、3与2、4与1的图，再用真实整串接物和换篮填满双篮；老师真首接后停住，交接清零。",
+      "assetIds": [
+        "seed-workbench",
+        "counted-seeds"
+      ]
+    },
+    {
+      "id": "p03",
+      "type": "slide",
+      "title": "同一组能分也能合",
+      "experience": "聚光灯按总数、左组、右组的顺序点亮，口述五的分法，再从两组看回一个整体。展示同一批种子的分支图与合拢方向。",
+      "assetIds": [
+        "seed-workbench",
+        "exact-branch-diagrams"
+      ]
+    },
+    {
+      "id": "p04",
+      "type": "interactive",
+      "title": "给落块找另一部分",
+      "experience": "落块与真实相邻底座配成指定总数，先分开数两部分再合起来验证；4、3、2逐步迁移，原规则首次失败提示、二错放慢。",
+      "assetIds": [
+        "label-station",
+        "counted-discs"
+      ]
+    },
+    {
+      "id": "p05",
+      "type": "slide",
+      "title": "三和二也能分合",
+      "experience": "示范三可分一与二、二与一，两边重新合回三；二分一与一，两边重新合回二。每种图按组逐项点亮。",
+      "assetIds": [
+        "label-station",
+        "exact-branch-diagrams"
+      ]
+    },
+    {
+      "id": "p06",
+      "type": "slide",
+      "title": "找出盖住的一组",
+      "experience": "用四个参照位置对应露出的一个，推断盖住三个，再看揭开图把同一组核回四。",
+      "assetIds": [
+        "sorting-shutter",
+        "counted-discs"
+      ]
+    },
+    {
+      "id": "p07",
+      "type": "quiz",
+      "title": "分和合小检查",
+      "experience": "6道全图片新场景读题，唯一答案，从总数、部分、位置、顺序和未知部分推理，不只复述口诀。",
+      "assetIds": [
+        "original-quiz-diagrams"
+      ]
+    },
+    {
+      "id": "p08",
+      "type": "slide",
+      "title": "带着分合去生活里",
+      "experience": "回顾数整体、分两组、有序记录和合起来检查。成人可同孩子做大纸卡分组游戏，交换谁分谁猜，练习说明理由。",
+      "assetIds": [
+        "seed-workbench",
+        "exact-branch-diagrams"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "q1",
+      "skill": "辨认总数和两部分",
+      "intent": "原创小书签分区，选能与左右给定图形同时配对的整组数量图，三项同质材料。"
+    },
+    {
+      "id": "q2",
+      "skill": "五的有序分法",
+      "intent": "原创双格公交模型摆五个无人物数量符号的乘车牌。已知左三右二，右边只移一张到左边，选移后准确左右图。"
+    },
+    {
+      "id": "q3",
+      "skill": "分支图和合起来",
+      "intent": "原创图书分类情境，给两组可数书册图，让学生选唯一能合成相同总数的图片；不使用加号。"
+    },
+    {
+      "id": "q4",
+      "skill": "四的分合",
+      "intent": "原创邮局两格装四枚印件，选与画面两边一样多的摆法，两个干扰项也各有四枚。"
+    },
+    {
+      "id": "q5",
+      "skill": "三和二的分合",
+      "intent": "原创可区别的小木牌或图形组情境，读题明说同时核对三的一种摆法与二的一种摆法；每选项双行小图且每行各有两组，两个干扰项每个恰错一行。"
+    },
+    {
+      "id": "q6",
+      "skill": "已知总数和一部分找另一部分",
+      "intent": "原创种植以外的场景，例如球筐侧面盖住一组；给清楚总数和可见组，选看得见的可数物品补被盖的一组。"
+    }
+  ],
+  "afterClass": {
+    "suggestion": "让孩子和家长把最多五张大纸片分成两堆，轮流遮住一堆并解释为什么。",
+    "weeklyQuestionSource": [
+      "看情境区分总数和两部分",
+      "有序找全非空分法",
+      "看两部分合成整体",
+      "补全一个看不见的部分"
+    ],
+    "adultObservation": "口头说明、离线分物和纸笔记录由成人观察。"
+  },
+  "authoring": {
+    "authorModel": "gpt-6.1-sol",
+    "retainedSource": "courseware/lessons/qingdao-54-math-g1-upper-compose-within5",
+    "retainedLessonSha256": "651d9ddc46bc44686d8983e0e7f8c9ade8eb2b721898c0862ca280c067d8bd89",
+    "retainedProvenanceFile": "source-authoring-provenance.json",
+    "newSections": [
+      "p02 approved orchardCatch teacher/game sequence",
+      "p04 approved fallingTiles teacher/game sequence",
+      "p06 explained covered group slide",
+      "physical foreground views and exact quantity assets"
+    ],
+    "authorContext": {
+      "path": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-31-10-01a1fe16-cf59-7c91-8a62-335d2ce9af2d.jsonl",
+      "line": 16549,
+      "lineSha256": "e7bf392d2427095e214c520e2f8577f4925ac5efb5d26f0b9e17d708a9563d3a",
+      "model": "gpt-6.1-sol",
+      "turnId": "01a207ea-5a33-7c61-b3b1-617be9128ae1"
+    }
+  },
+  "gameTemplates": [
+    {
+      "id": "orchardCatch",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "knowledgeRule": "split_quantity",
+      "reason": "五粒分进两个有确定容量的篮子，整串不可拆，必须同时判断部分数量和剩余容量。",
+      "progression": [
+        "1与4",
+        "2与3",
+        "3与2",
+        "4与1"
+      ],
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "id": "fallingTiles",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.fallingTiles",
+      "knowledgeRule": "sum_pair",
+      "reason": "数出落块和相邻底座的两部分，只有两部分与本关整组同量才配对。",
+      "progression": [
+        "4的2与2并迁移1与3",
+        "4的1与3、3与1",
+        "3的1与2、2与1",
+        "2的1与1"
+      ],
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "runtimeEvidenceScope": "仅制作私有验收，不代表真实学生完成；先通过实际minimum图义再首次TTS。"
+}

@@ -123,6 +123,9 @@ class AppConfig:
     HOMEWORK_VISION_MAX_DIMENSION: int
     HOMEWORK_VISION_TIMEOUT_SECONDS: float
     HOMEWORK_GRADING_PROVIDER: str
+    TAL_ACCESS_KEY_ID: str
+    TAL_ACCESS_KEY_SECRET: str
+    HOMEWORK_TAL_PUBLIC_BASE_URL: str
     HOMEWORK_TENCENT_SECRET_ID: str
     HOMEWORK_TENCENT_SECRET_KEY: str
     HOMEWORK_TENCENT_CREDENTIALS_CSV: str
@@ -132,6 +135,9 @@ class AppConfig:
     HOMEWORK_TUTOR_MODEL: str
     HOMEWORK_TUTOR_API_KEY: str
     HOMEWORK_TUTOR_BASE_URL: str
+    HOMEWORK_TAL_TUTOR_MODEL: str
+    HOMEWORK_TAL_TUTOR_API_KEY: str
+    HOMEWORK_TAL_TUTOR_BASE_URL: str
     HOMEWORK_DOCUMENT_CAPTURE_APPROVED_EVIDENCE_IDS: list[str]
     LEARNING_DAILY_PREPARATION_ENABLED: bool
     LEARNING_DAILY_PREPARATION_HOUR: int
@@ -427,6 +433,9 @@ class AppConfig:
             HOMEWORK_VISION_MAX_DIMENSION=int(_env("HOMEWORK_VISION_MAX_DIMENSION", "3200")),
             HOMEWORK_VISION_TIMEOUT_SECONDS=float(_env("HOMEWORK_VISION_TIMEOUT_SECONDS", "120")),
             HOMEWORK_GRADING_PROVIDER=_env("HOMEWORK_GRADING_PROVIDER", "").strip().lower(),
+            TAL_ACCESS_KEY_ID=_env("TAL_ACCESS_KEY_ID", "").strip(),
+            TAL_ACCESS_KEY_SECRET=_env("TAL_ACCESS_KEY_SECRET", "").strip(),
+            HOMEWORK_TAL_PUBLIC_BASE_URL=_env("HOMEWORK_TAL_PUBLIC_BASE_URL", "").strip(),
             HOMEWORK_TENCENT_SECRET_ID=homework_tencent_id,
             HOMEWORK_TENCENT_SECRET_KEY=homework_tencent_key,
             HOMEWORK_TENCENT_CREDENTIALS_CSV=_env("HOMEWORK_TENCENT_CREDENTIALS_CSV", "").strip(),
@@ -436,6 +445,9 @@ class AppConfig:
             HOMEWORK_TUTOR_MODEL=_env("HOMEWORK_TUTOR_MODEL", "deepseek-flash" if homework_tutor_provider == "deepseek" else "").strip(),
             HOMEWORK_TUTOR_API_KEY=(_env("HOMEWORK_TUTOR_API_KEY", "").strip() or (_env("DEEPSEEK_API_KEY", "").strip() if homework_tutor_provider == "deepseek" else "")),
             HOMEWORK_TUTOR_BASE_URL=_env("HOMEWORK_TUTOR_BASE_URL", "https://api.deepseek.com" if homework_tutor_provider == "deepseek" else "").strip(),
+            HOMEWORK_TAL_TUTOR_MODEL=_env("HOMEWORK_TAL_TUTOR_MODEL", "deepseek-v4.1-flash").strip(),
+            HOMEWORK_TAL_TUTOR_API_KEY=_env("HOMEWORK_TAL_TUTOR_API_KEY", _env("DASHSCOPE_API_KEY", "")).strip(),
+            HOMEWORK_TAL_TUTOR_BASE_URL=_env("HOMEWORK_TAL_TUTOR_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1").strip(),
             HOMEWORK_DOCUMENT_CAPTURE_APPROVED_EVIDENCE_IDS=_csv(_env("HOMEWORK_DOCUMENT_CAPTURE_APPROVED_EVIDENCE_IDS", "")),
             LEARNING_DAILY_PREPARATION_ENABLED=_bool(
                 _env("LEARNING_DAILY_PREPARATION_ENABLED", "1")
@@ -1023,8 +1035,8 @@ def validate_flask_config(config: dict) -> None:
     tencent_timeout = config.get("HOMEWORK_TENCENT_TIMEOUT_SECONDS", 30)
     if type(tencent_timeout) not in {int, float} or not 5 <= tencent_timeout <= 120:
         raise ConfigError("HOMEWORK_TENCENT_TIMEOUT_SECONDS must be between 5 and 120.")
-    if str(config.get("HOMEWORK_GRADING_PROVIDER") or "").strip().lower() not in {"", "vision", "tencent"}:
-        raise ConfigError("HOMEWORK_GRADING_PROVIDER must be empty, vision or tencent.")
+    if str(config.get("HOMEWORK_GRADING_PROVIDER") or "").strip().lower() not in {"", "vision", "tencent", "tal"}:
+        raise ConfigError("HOMEWORK_GRADING_PROVIDER must be empty, vision, tencent or tal.")
     tutor_provider = str(config.get("HOMEWORK_TUTOR_PROVIDER") or "").strip().lower()
     if tutor_provider not in {"", "moonshot", "kimi", "openai", "openai_compatible", "qwen", "dashscope", "deepseek"}:
         raise ConfigError("Unsupported HOMEWORK_TUTOR_PROVIDER.")

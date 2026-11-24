@@ -13,6 +13,9 @@ String learningError(Object error) {
     final data = jsonMap(error.response?.data);
     if (data['message'] is String) return data['message'] as String;
     if (error.response?.statusCode == 403) return '当前身份没有操作权限，请联系家庭管理员。';
+    if ((error.response?.statusCode ?? 0) >= 500) {
+      return '学习服务暂时不可用，请稍后重新加载。';
+    }
     return '连接暂时中断，已保存的记录仍会保留，请重新加载。';
   }
   return '暂时无法完成，请稍后重试。';

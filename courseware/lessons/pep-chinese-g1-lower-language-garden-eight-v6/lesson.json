@@ -1,0 +1,1187 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "语文园地八",
+  "grade": 1,
+  "description": "加减部件、分辨形近字，听说心情，回到纸书读诗和故事。",
+  "images": {
+    "garden8-bear-seasons": {
+      "file": "assets/garden8-bear-seasons.png"
+    },
+    "garden8-four-grid": {
+      "file": "assets/garden8-four-grid.png"
+    },
+    "garden8-four-moods": {
+      "file": "assets/garden8-four-moods.png"
+    },
+    "garden8-join-parts": {
+      "file": "assets/garden8-join-parts.png"
+    },
+    "garden8-launch-ball": {
+      "file": "assets/garden8-launch-ball.png"
+    },
+    "garden8-look-jade-main": {
+      "file": "assets/garden8-look-jade-main.png"
+    },
+    "garden8-look-knife-strength": {
+      "file": "assets/garden8-look-knife-strength.png"
+    },
+    "garden8-look-noon-cow": {
+      "file": "assets/garden8-look-noon-cow.png"
+    },
+    "garden8-look-person-enter": {
+      "file": "assets/garden8-look-person-enter.png"
+    },
+    "garden8-merge-cart": {
+      "file": "assets/garden8-merge-cart.png"
+    },
+    "garden8-merge-cart-hop": {
+      "file": "assets/garden8-merge-cart-hop.png"
+    },
+    "garden8-mood-angry": {
+      "file": "assets/garden8-mood-angry.png"
+    },
+    "garden8-mood-happy": {
+      "file": "assets/garden8-mood-happy.png"
+    },
+    "garden8-mood-sad": {
+      "file": "assets/garden8-mood-sad.png"
+    },
+    "garden8-mood-scared": {
+      "file": "assets/garden8-mood-scared.png"
+    },
+    "garden8-morning-courtyard": {
+      "file": "assets/garden8-morning-courtyard.png"
+    },
+    "garden8-quiz-bear-winter": {
+      "file": "assets/garden8-quiz-bear-winter.png"
+    },
+    "garden8-quiz-bird-nest": {
+      "file": "assets/garden8-quiz-bird-nest.png"
+    },
+    "garden8-quiz-calf": {
+      "file": "assets/garden8-quiz-calf.png"
+    },
+    "garden8-quiz-entry": {
+      "file": "assets/garden8-quiz-entry.png"
+    },
+    "garden8-quiz-face-angry": {
+      "file": "assets/garden8-quiz-face-angry.png"
+    },
+    "garden8-quiz-face-happy": {
+      "file": "assets/garden8-quiz-face-happy.png"
+    },
+    "garden8-quiz-face-scared": {
+      "file": "assets/garden8-quiz-face-scared.png"
+    },
+    "garden8-quiz-glyph-big": {
+      "file": "assets/garden8-quiz-glyph-big.png"
+    },
+    "garden8-quiz-glyph-cow": {
+      "file": "assets/garden8-quiz-glyph-cow.png"
+    },
+    "garden8-quiz-glyph-cross": {
+      "file": "assets/garden8-quiz-glyph-cross.png"
+    },
+    "garden8-quiz-glyph-enter": {
+      "file": "assets/garden8-quiz-glyph-enter.png"
+    },
+    "garden8-quiz-glyph-father": {
+      "file": "assets/garden8-quiz-glyph-father.png"
+    },
+    "garden8-quiz-glyph-half": {
+      "file": "assets/garden8-quiz-glyph-half.png"
+    },
+    "garden8-quiz-glyph-noon": {
+      "file": "assets/garden8-quiz-glyph-noon.png"
+    },
+    "garden8-quiz-glyph-person": {
+      "file": "assets/garden8-quiz-glyph-person.png"
+    },
+    "garden8-quiz-glyph-ticket": {
+      "file": "assets/garden8-quiz-glyph-ticket.png"
+    },
+    "garden8-quiz-pair-fat": {
+      "file": "assets/garden8-quiz-pair-fat.png"
+    },
+    "garden8-quiz-pair-mouth": {
+      "file": "assets/garden8-quiz-pair-mouth.png"
+    },
+    "garden8-quiz-pair-now": {
+      "file": "assets/garden8-quiz-pair-now.png"
+    },
+    "garden8-quiz-red-fruit": {
+      "file": "assets/garden8-quiz-red-fruit.png"
+    },
+    "garden8-quiz-spring-bloom": {
+      "file": "assets/garden8-quiz-spring-bloom.png"
+    },
+    "garden8-quiz-thunder": {
+      "file": "assets/garden8-quiz-thunder.png"
+    },
+    "garden8-quiz-word-shelf": {
+      "file": "assets/garden8-quiz-word-shelf.png"
+    },
+    "garden8-rooster": {
+      "file": "assets/garden8-rooster.png"
+    },
+    "garden8-sentence-grid": {
+      "file": "assets/garden8-sentence-grid.png"
+    },
+    "garden8-stage": {
+      "file": "assets/garden8-stage.png"
+    },
+    "garden8-sticker": {
+      "file": "assets/garden8-sticker.png"
+    },
+    "garden8-take-parts": {
+      "file": "assets/garden8-take-parts.png"
+    },
+    "garden8-quiz-school-tree-complete": {
+      "file": "assets/garden8-quiz-school-tree-complete.png"
+    }
+  },
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "带孩子看清关键笔形，用短句和具体场景表达，再回到纸书。"
+    }
+  },
+  "scenes": [
+    {
+      "key": "join-parts",
+      "type": "slide",
+      "title": "把两块部件合成一个字",
+      "template": "picture-points",
+      "data": {
+        "title": "把两块部件合成一个字",
+        "picture": "garden8-join-parts",
+        "points": [
+          "口和少，合成吵。",
+          "王和见，合成现。",
+          "丁和页，合成顶。",
+          "月和半，合成胖。"
+        ]
+      },
+      "script": [
+        {
+          "say": "字片桌上有好几块部件。摆对地方，两块能成一个字。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看清每块在成品的哪一边。我们从第一组看起。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "口放左边，少放右边，合成吵。大声争执是吵架。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "左边是王旁，右边是见。合起来是现在的现。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "丁放在左，页放在右，成了屋顶的顶。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "月在左，半在右，拼成胖。它说的是形体。"
+        },
+        {
+          "say": "字片要找对搭档，还要看成品里两边怎么排。"
+        },
+        {
+          "say": "有的字也能去掉一部分，留下另一个字。"
+        }
+      ]
+    },
+    {
+      "key": "take-a-part-away",
+      "type": "slide",
+      "title": "拿掉一部分，再认留下的字",
+      "template": "picture-points",
+      "data": {
+        "title": "拿掉一部分，再认留下的字",
+        "picture": "garden8-take-parts",
+        "points": [
+          "飘去掉风，剩票。",
+          "房去掉方，剩户。",
+          "校去掉木，剩交。",
+          "爸去掉巴，剩父。"
+        ]
+      },
+      "script": [
+        {
+          "say": "找剩下的字时，先指清要拿走的是哪一块。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图上的灰块准备拿走。眼睛看还留在格里的字。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "飘的右边是风。去掉右边的风，左边留下票。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "房的方在下面。拿掉方，上面是户。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "从学校的校拿走左边木，右边剩交通的交。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "爸的巴在下面。去掉巴，上面留下父亲的父。"
+        },
+        {
+          "say": "把拿走的那块放回原位，还能拼回刚才的字。"
+        }
+      ]
+    },
+    {
+      "key": "observe-the-grid",
+      "type": "slide",
+      "title": "在田字格里观察四个字",
+      "template": "picture-points",
+      "data": {
+        "title": "在田字格里观察四个字",
+        "picture": "garden8-four-grid",
+        "points": [
+          "页　看上下的大小。",
+          "交　看下边撇捺。",
+          "户　看顶上的点和左下的撇。",
+          "父　看两组向两边伸开的笔画。"
+        ]
+      },
+      "script": [
+        {
+          "say": "请翻到纸书的田字格。先看字在格子里怎样站稳。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "中间一横一竖是细实线，把格子分成上下和左右。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "页字上面一横占的高度少，下面几笔占的高度多。这里比上下占位。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "交的下面撇和捺往两边伸。留心它们伸开的位置。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "户的点在上方，长撇往左下伸。两边留白不同。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "父的下半部分撇捺交叉。看看交叉处在格子哪里。"
+        },
+        {
+          "say": "照纸书每个试写一个。再和样字比位置。"
+        },
+        {
+          "say": "请大人看你写的字，尤其看看有没有挤到格线外。"
+        }
+      ]
+    },
+    {
+      "key": "look-for-a-stroke",
+      "type": "slide",
+      "title": "午和牛、刀和力，只差一点形",
+      "template": "two-columns",
+      "data": {
+        "title": "午和牛、刀和力，只差一点形",
+        "left": {
+          "heading": "午 / 牛",
+          "body": "看竖有没有冒过上横。"
+        },
+        "left_picture": "garden8-look-noon-cow",
+        "right": {
+          "heading": "刀 / 力",
+          "body": "看撇的头有没有露出来。"
+        },
+        "right_picture": "garden8-look-knife-strength"
+      },
+      "script": [
+        {
+          "say": "两对字长得像。先找哪一笔不同，再想你听见的词。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "午和牛都有一竖。用手指在格子上找竖的上头。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "午的竖不冒过上面那横，牛的竖冒出来。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "听到午睡想午，听到小牛想牛。换过去，意思就变了。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "刀和力都像带一个钩。把眼睛移到撇的上头。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "力的撇上头露出来，刀的撇不露头。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "刀可以切菜。用力抬箱子，说的是力气的力。"
+        },
+        {
+          "say": "碰到形近字，就先比字形，再把字放进词里听一听。"
+        }
+      ]
+    },
+    {
+      "key": "check-position-and-meaning",
+      "type": "slide",
+      "title": "人和入、玉和主，看笔画在哪",
+      "template": "two-columns",
+      "data": {
+        "title": "人和入、玉和主，看笔画在哪",
+        "left": {
+          "heading": "人 / 入",
+          "body": "看上头是哪一笔。"
+        },
+        "left_picture": "garden8-look-person-enter",
+        "right": {
+          "heading": "玉 / 主",
+          "body": "看那一点在什么地方。"
+        },
+        "right_picture": "garden8-look-jade-main"
+      },
+      "script": [
+        {
+          "say": "有两对字笔画都差不多，先不要凭整个轮廓猜。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "人和入都像两笔支起来。看看最高处是哪一笔。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "人是撇头高，入是捺头高。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "一个人说的是人。走进大门，说的是进入的入。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "玉和主都有一点。看点是在字头，还是在里面。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "主的一点在最上边，玉的一点在里面靠右。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "玉石用玉。主人用主。把点搬错，意思就换了。"
+        },
+        {
+          "say": "换个句子。小明是这间屋子的主人。应该选玉，还是主？"
+        },
+        {
+          "say": "我选主。屋子的主人说的是人，不是一块玉石。"
+        },
+        {
+          "say": "再查字形，点在最上面的是主。词义和字形都对得上。"
+        },
+        {
+          "say": "找到区别，再想整个词。两次检查都对，再选。"
+        }
+      ]
+    },
+    {
+      "key": "slide-word-parts",
+      "type": "interactive",
+      "title": "滑字片，给部件找搭档",
+      "page": "slide-word-parts",
+      "widgetType": "game",
+      "startImage": "garden8-stage",
+      "script": [
+        {
+          "say": "字片在小格子里。要拼对部件，才能把字收进右边。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "右边空格先等着吵和现。我们看看吵还差哪两块。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "这排有口和少。它们在一排，能滑到一块。"
+        },
+        {
+          "highlight": "#demo-merge-controls"
+        },
+        {
+          "say": "我点左箭头。口和少在一排，往左滑就会碰上。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "拼这个字，口放左边，少放右边，两块合在一起读吵。"
+        },
+        {
+          "say": "现在轮到你。撞上不搭的字片，不会合成目标。"
+        },
+        {
+          "say": "去掉过的部件也能拼回去。先找同伴，再换方向。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "右边等着吵和现。先选一个字，找它的两块。"
+        },
+        {
+          "say": "这关要拼顶、胖和飘。看右边的目标字，再找字片。"
+        },
+        {
+          "say": "看清横着摆还是上下叠，帮剩下的字找部件。"
+        },
+        {
+          "say": "看看还差哪块，先让两块落在同一排或同一列。"
+        },
+        {
+          "say": "沿着亮箭头试一次，别急着把所有字片挤到一起。"
+        },
+        {
+          "say": "目标格收齐了。每个字的部件都找对了。"
+        }
+      ],
+      "gameAudio": {
+        "merge-first": "slide-word-parts-14",
+        "merge-next": "slide-word-parts-15",
+        "merge-last": "slide-word-parts-16",
+        "merge-hint": "slide-word-parts-17",
+        "merge-help": "slide-word-parts-18",
+        "merge-good": "slide-word-parts-19"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "events-and-feelings",
+      "type": "slide",
+      "title": "先想发生了什么，再说心情",
+      "template": "picture-points",
+      "data": {
+        "title": "先想发生了什么，再说心情",
+        "picture": "garden8-four-moods",
+        "points": [
+          "高兴　可能笑起来。",
+          "生气　可能皱眉。",
+          "害怕　可能往后躲。",
+          "难过　可能低下头。"
+        ]
+      },
+      "script": [
+        {
+          "say": "同一个人会有不同的心情。脸和动作能给我们线索。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "别只看嘴。也想想这个时候发生了什么。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "盼了很久的事成了。她拍手笑起来，可能很高兴。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "别人故意弄坏她的作品。她皱眉说别这样，可能在生气。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "听见突然的大响动，她缩到大人身后，可能有些害怕。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "她想念走远的朋友，抱着照片掉泪，可能很难过。"
+        },
+        {
+          "say": "表情不只一种意思。要把事情和动作放一起想。"
+        },
+        {
+          "say": "把事情和心情连起来说，下一页再试着写一句。"
+        }
+      ]
+    },
+    {
+      "key": "say-it-then-write",
+      "type": "slide",
+      "title": "先说事情和心情，再把它写下来",
+      "template": "picture-points",
+      "data": {
+        "title": "先说事情和心情，再把它写下来",
+        "picture": "garden8-sentence-grid",
+        "points": [
+          "第一步，先说发生的事。",
+          "第二步，再说我的感受。",
+          "第三步，写下来，读回去。"
+        ]
+      },
+      "script": [
+        {
+          "say": "雨停了，我很高兴。先把事情和感受说清楚。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看看这张格子纸。开头先留两格。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先写雨停了。别人听见这句，才知道事情是什么。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "接着写我很高兴。这里用逗号把两部分分开。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "句末放句号。标点和字各占一格，写完读一遍。"
+        },
+        {
+          "say": "有字不会写，先请大人帮你查字典，再接着写。"
+        },
+        {
+          "say": "想一件自己的事。先说给家人听，再试着写下来。"
+        }
+      ]
+    },
+    {
+      "key": "aim-for-feelings",
+      "type": "interactive",
+      "title": "听情境，瞄准可能的心情",
+      "page": "aim-for-feelings",
+      "widgetType": "game",
+      "startImage": "garden8-stage",
+      "script": [
+        {
+          "say": "先学怎样瞄准和发射，再换你听情境选心情。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "下方弹珠还没发射，虚线指着它要飞的方向。"
+        },
+        {
+          "highlight": "#demo-mood-controls"
+        },
+        {
+          "say": "用左右箭头转方向，按发射让弹珠飞出去。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "前面是表情图。先把视线放到图的中间。"
+        },
+        {
+          "say": "弹珠要碰到符合情境的图，才算选对。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "示范停下来后，你听完整件事，再选可能的心情。"
+        },
+        {
+          "say": "要是第一次没中，先重听，不着急猜。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "盼了好久的风筝飞起来了，她拍着手笑。"
+        },
+        {
+          "say": "她的好朋友搬远了。她抱着照片掉泪。"
+        },
+        {
+          "say": "有人故意撕坏她的画。她皱眉握紧拳。"
+        },
+        {
+          "say": "楼道突然一声响。她躲在门后不敢走。"
+        },
+        {
+          "say": "小红看见自己种的小苗冒了新叶，笑着跳起来。"
+        },
+        {
+          "say": "有人抢走她正用的球。她皱眉说别抢。"
+        },
+        {
+          "say": "窗外突然一声雷。她一缩，躲到大人身后。"
+        },
+        {
+          "say": "心爱的纸船泡坏了。她低着头擦眼泪。"
+        },
+        {
+          "say": "想一想先发生什么，再想她做了什么。"
+        },
+        {
+          "say": "想想刚才的事。选好表情图，虚线对准了就按发射。"
+        },
+        {
+          "say": "找到啦。你听见了哪一条线索？"
+        }
+      ],
+      "gameAudio": {
+        "hear-happy-a": "aim-for-feelings-14",
+        "hear-sad-a": "aim-for-feelings-15",
+        "hear-angry-a": "aim-for-feelings-16",
+        "hear-scared-a": "aim-for-feelings-17",
+        "hear-happy-b": "aim-for-feelings-18",
+        "hear-angry-b": "aim-for-feelings-19",
+        "hear-scared-b": "aim-for-feelings-20",
+        "hear-sad-b": "aim-for-feelings-21",
+        "mood-hint": "aim-for-feelings-22",
+        "mood-help": "aim-for-feelings-23",
+        "mood-good": "aim-for-feelings-24"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "read-the-rooster",
+      "type": "slide",
+      "title": "打开纸书读《画鸡》",
+      "template": "two-columns",
+      "data": {
+        "title": "打开纸书读《画鸡》",
+        "left": {
+          "heading": "看外形",
+          "body": "红冠和白羽。"
+        },
+        "left_picture": "garden8-rooster",
+        "right": {
+          "heading": "想声音",
+          "body": "公鸡一叫，早晨热闹起来。"
+        },
+        "right_picture": "garden8-morning-courtyard"
+      },
+      "script": [
+        {
+          "say": "翻到纸书日积月累。题目是画鸡，明代唐寅写的。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先看这只公鸡。头上红红的是鸡冠，身上羽毛是白的。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "冠在这里是头顶像帽子的东西。请在纸书指给大人看。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "先找头顶，再找身上。这样读到两个颜色就能想出画面。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "读到后两句，想象一声清亮又响的鸡叫，传进院子里。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "我们再想象叫声传来以前，院子可能还安安静静。"
+        },
+        {
+          "say": "这幅院子图画的是后来，门打开了，人们在做事。"
+        },
+        {
+          "say": "把响亮的叫声和开门的画面连起来，再跟大人读诗的后两句。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "可以跟大人对照纸书读。读一句，停一下，看看图。"
+        },
+        {
+          "say": "用手指出一句里让你看见颜色，或让你想到声音的地方。"
+        }
+      ]
+    },
+    {
+      "key": "read-the-bear",
+      "type": "slide",
+      "title": "跟家人读《小熊住山洞》",
+      "template": "picture-points",
+      "data": {
+        "title": "跟家人读《小熊住山洞》",
+        "picture": "garden8-bear-seasons",
+        "points": [
+          "春天，树上开花。",
+          "夏天，满树绿叶。",
+          "秋天，树上结果。",
+          "冬天，树上有鸟的家。"
+        ]
+      },
+      "script": [
+        {
+          "say": "打开共读故事。小熊为什么劝爸爸别砍树？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "跟大人一页一页读。每遇到一个季节，就找一张图。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "春天小熊先看到花。他觉得留着树还能看到花开。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "夏天他又舍不得绿叶。请指出图里和春天不一样的地方。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "秋天果子挂在树上。小熊还有理由不砍这棵树。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "冬天他想到树上的鸟家。要是树没了，鸟住哪儿？"
+        },
+        {
+          "say": "后来他们一直住山洞。动物送花和果子表示感谢。"
+        },
+        {
+          "say": "合上纸书试着讲一季。为什么留下树，请家人听你说。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "看新图，听一句再选",
+      "intro": [
+        "先听清要找什么，再在图里找线索。",
+        "把几张选项图都看一眼。想好要选哪张，再点下去。"
+      ],
+      "questions": [
+        {
+          "id": "parts-for-xian",
+          "question": "我发现了一只蜗牛。要拼发现的现，该选哪组字片？",
+          "skill": "在新词里认出目标字并选择能拼出的两个部件",
+          "answer": [
+            "B"
+          ],
+          "analysis": "发现的现和现在的现是同一个字。左边要放王旁，右边要放见。",
+          "visual": {
+            "kind": "asset",
+            "image": "garden8-quiz-word-shelf",
+            "alt": "字片盒和空收藏格"
+          },
+          "options": {
+            "A": {
+              "label": "口与少",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-pair-mouth",
+                "alt": "口与少"
+              }
+            },
+            "B": {
+              "label": "王旁与见",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-pair-now",
+                "alt": "王旁与见"
+              }
+            },
+            "C": {
+              "label": "月与半",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-pair-fat",
+                "alt": "月与半"
+              }
+            }
+          }
+        },
+        {
+          "id": "remove-from-school",
+          "question": "要拼学校的校。图上木字片在左，右边该放哪一张？",
+          "skill": "根据原字和左边部件选择能拼回整个字的右部件",
+          "answer": [
+            "C"
+          ],
+          "analysis": "校的左边是木，右边是交。把交放到木字片右边，就拼回了校。",
+          "visual": {
+            "kind": "asset",
+            "image": "garden8-quiz-school-tree-complete",
+            "alt": "左边是木字片，右边是一张空字格"
+          },
+          "options": {
+            "A": {
+              "label": "票",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-glyph-ticket",
+                "alt": "票"
+              }
+            },
+            "B": {
+              "label": "父",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-glyph-father",
+                "alt": "父"
+              }
+            },
+            "C": {
+              "label": "交",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-glyph-cross",
+                "alt": "交"
+              }
+            }
+          }
+        },
+        {
+          "id": "small-calf",
+          "question": "草地上跑来一头小牛。小牛的牛选哪个？",
+          "skill": "午/牛的竖与词义双核",
+          "answer": [
+            "A"
+          ],
+          "analysis": "牛的竖冒过上横，和小牛这个词一致。午是午睡的午。",
+          "visual": {
+            "kind": "asset",
+            "image": "garden8-quiz-calf",
+            "alt": "草地上跑来一头小牛"
+          },
+          "options": {
+            "A": {
+              "label": "牛",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-glyph-cow",
+                "alt": "牛"
+              }
+            },
+            "B": {
+              "label": "午",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-glyph-noon",
+                "alt": "午"
+              }
+            },
+            "C": {
+              "label": "半",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-glyph-half",
+                "alt": "半"
+              }
+            }
+          }
+        },
+        {
+          "id": "enter-the-room",
+          "question": "给图里的门做一块入口牌。入口的入，要选哪个字？",
+          "skill": "在新的词语和场景中分辨人和入",
+          "answer": [
+            "B"
+          ],
+          "analysis": "入口是走进去的地方，要用入。入的捺头高，人的撇头高。",
+          "visual": {
+            "kind": "asset",
+            "image": "garden8-quiz-entry",
+            "alt": "一个小朋友正走进开着的门"
+          },
+          "options": {
+            "A": {
+              "label": "人",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-glyph-person",
+                "alt": "人"
+              }
+            },
+            "B": {
+              "label": "入",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-glyph-enter",
+                "alt": "入"
+              }
+            },
+            "C": {
+              "label": "大",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-glyph-big",
+                "alt": "大"
+              }
+            }
+          }
+        },
+        {
+          "id": "heard-thunder",
+          "question": "看看门边的小宁。她会选哪张图说自己的心情？",
+          "skill": "从新图的情境、动作与表情推断可能的心情",
+          "answer": [
+            "C"
+          ],
+          "analysis": "小宁缩在门边，抓着门，窗外还有闪电。把这些线索放在一起看，她最可能有点害怕。",
+          "visual": {
+            "kind": "asset",
+            "image": "garden8-quiz-thunder",
+            "alt": "闪电照亮窗，小宁缩在门后"
+          },
+          "options": {
+            "A": {
+              "label": "高兴的表情",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-face-happy",
+                "alt": "高兴的表情"
+              }
+            },
+            "B": {
+              "label": "生气的表情",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-face-angry",
+                "alt": "生气的表情"
+              }
+            },
+            "C": {
+              "label": "害怕的表情",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-face-scared",
+                "alt": "害怕的表情"
+              }
+            }
+          }
+        },
+        {
+          "id": "winter-nest",
+          "question": "冬天小熊为什么劝爸爸留下树？",
+          "skill": "从共读情节选出相符的冬天证据",
+          "answer": [
+            "A"
+          ],
+          "analysis": "树上是小鸟的家。冬天小熊怕鸟没家，才劝爸爸把树留下。",
+          "visual": {
+            "kind": "asset",
+            "image": "garden8-quiz-bear-winter",
+            "alt": "雪地里小熊看着一棵树"
+          },
+          "options": {
+            "A": {
+              "label": "树杈里有鸟窝和小鸟",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-bird-nest",
+                "alt": "树杈里有鸟窝和小鸟"
+              }
+            },
+            "B": {
+              "label": "秋树结了红果",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-red-fruit",
+                "alt": "秋树结了红果"
+              }
+            },
+            "C": {
+              "label": "春树开满花",
+              "visual": {
+                "kind": "asset",
+                "image": "garden8-quiz-spring-bloom",
+                "alt": "春树开满花"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "closing",
+      "type": "slide",
+      "title": "把今天的发现说给家人听",
+      "template": "summary",
+      "data": {
+        "title": "把今天的发现说给家人听",
+        "items": [
+          "部件拼上或拿走，字会变。",
+          "形近字先看形，再用词来核。",
+          "先说事情和心情，再写一句。",
+          "打开纸书读《画鸡》和小熊的故事。"
+        ]
+      },
+      "script": [
+        {
+          "say": "今天我们在字片、表情和纸书里找了很多线索。"
+        },
+        {
+          "spotlight": "item-1"
+        },
+        {
+          "say": "加上或去掉一块，都要认清原来的位置。看剩下什么。"
+        },
+        {
+          "spotlight": "item-2"
+        },
+        {
+          "say": "两字长得像，就比竖、撇、捺或点。还要把它放进词里。"
+        },
+        {
+          "spotlight": "item-3"
+        },
+        {
+          "say": "心情不用猜自己对不对。先讲一件事，再说我当时怎样。"
+        },
+        {
+          "say": "自己试写一句。读给家人听，看看格子和标点。"
+        },
+        {
+          "spotlight": "item-4"
+        },
+        {
+          "say": "在纸书里找鸡冠和白羽，再说小熊冬天看见了什么。"
+        },
+        {
+          "say": "朗读、练字和讲故事，请家人亲耳听、亲眼看。"
+        }
+      ]
+    }
+  ]
+}

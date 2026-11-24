@@ -1,0 +1,184 @@
+diff --git a/components/audio/question-narration.tsx b/components/audio/question-narration.tsx
+--- a/components/audio/question-narration.tsx
++++ b/components/audio/question-narration.tsx
+@@ -24,6 +24,7 @@
+ export function QuestionNarration({ src, number, autoPlay = false, sceneId, questionId, controlSlot, label }: { src: string; number: number; autoPlay?: boolean; sceneId?: string; questionId?: string; controlSlot?: ReactNode; label?: string }) {
+   const audio = useRef<HTMLAudioElement | null>(null);
+   const play = useRef<(() => Promise<void>) | null>(null);
++  const playbackPhase = useRef<'idle' | 'pending' | 'playing'>('idle');
+   const [playing, setPlaying] = useState(false);
+   const [failed, setFailed] = useState(false);
+ 
+@@ -32,6 +33,7 @@
+     player.preload = 'none';
+     player.src = src;
+     audio.current = player;
++    playbackPhase.current = 'idle';
+     let disposed = false;
+     let pendingAutomatic = autoPlay;
+     let timer: ReturnType<typeof setTimeout> | undefined;
+@@ -49,16 +51,19 @@
+       setFailed(false);
+       playIntent = true;
+       const attempt = ++request;
++      playbackPhase.current = 'pending';
+       registration.phase('pending');
+       try {
+         await player.play();
+         if (disposed || !playIntent || blocked()) { player.pause(); return; }
+         if (attempt !== request) return;
++        playbackPhase.current = player.paused ? 'idle' : 'playing';
+         setPlaying(!player.paused);
+         registration.phase(player.paused ? 'paused' : 'playing');
+         if (!player.paused && sceneId && questionId) notifyQuestionNarration(sceneId, questionId, src);
+       } catch {
+         if (!disposed && attempt === request) {
++          playbackPhase.current = 'idle';
+           setPlaying(false); setFailed(true); registration.phase('paused');
+         }
+       }
+@@ -72,9 +77,9 @@
+       play: () => { void start(false); }, pause,
+     });
+     play.current = () => start(true);
+-    const stopped = () => { setPlaying(false); registration.phase('paused'); };
+-    const ended = () => { setPlaying(false); registration.phase('ended'); };
+-    const error = () => { setPlaying(false); setFailed(true); registration.phase('paused'); };
++    const stopped = () => { playbackPhase.current = 'idle'; setPlaying(false); registration.phase('paused'); };
++    const ended = () => { playbackPhase.current = 'idle'; setPlaying(false); registration.phase('ended'); };
++    const error = () => { playbackPhase.current = 'idle'; setPlaying(false); setFailed(true); registration.phase('paused'); };
+     const schedule = () => {
+       clearTimeout(timer);
+       const settings = getPageNarration();
+@@ -97,6 +102,7 @@
+     schedule();
+     return () => {
+       disposed = true;
++      playbackPhase.current = 'idle';
+       playIntent = false; ++request;
+       unsubscribe(); registration.dispose();
+       clearTimeout(timer);
+@@ -116,7 +122,10 @@
+   async function toggle() {
+     const player = audio.current;
+     if (!player) return;
+-    if (!player.paused) { player.pause(); return; }
++    // A pending play() can already clear paused while the button still says listen.
++    // Keep that exact request; only the playing pause action may interrupt it.
++    if (playbackPhase.current === 'pending') return;
++    if (playbackPhase.current === 'playing' && !player.paused) { player.pause(); return; }
+     // An explicit replay takes the classroom sound channel from the lecture.
+     window.dispatchEvent(new Event(ACTIVITY_AUDIO_EVENT));
+     releasePageNarrationPause();
+diff --git a/tests/quiz/question-narration-lifecycle.test.ts b/tests/quiz/question-narration-lifecycle.test.ts
+--- a/tests/quiz/question-narration-lifecycle.test.ts
++++ b/tests/quiz/question-narration-lifecycle.test.ts
+@@ -389,3 +389,108 @@
+     hidden.mockRestore();
+   });
+ });
++
++
++describe('pending recorded-question playback and the listen button', () => {
++  function deferPlay(player: FakeAudio, pausedWhilePending = false) {
++    let resolve!: () => void;
++    let reject!: (error: Error) => void;
++    let pending = false;
++    player.play.mockImplementationOnce(() => {
++      pending = true;
++      player.paused = pausedWhilePending;
++      return new Promise<void>((yes, no) => {
++        resolve = () => { pending = false; player.paused = false; yes(); };
++        reject = error => { pending = false; player.paused = true; no(error); };
++      });
++    });
++    player.pause.mockImplementation(() => {
++      player.paused = true;
++      player.dispatchEvent(new Event('pause'));
++      if (pending) reject(new DOMException('play interrupted by pause', 'AbortError'));
++    });
++    return { resolve: () => resolve(), reject: (error: Error) => reject(error) };
++  }
++
++  it.each([false, true])('keeps the same pending automatic request when listen is tapped (paused=%s)', async paused => {
++    await render(true);
++    const player = players[0];
++    const delayed = deferPlay(player, paused);
++    await act(async () => { await vi.advanceTimersByTimeAsync(120); });
++    expect(getPageNarration().phase).toBe('pending');
++    expect(host.querySelector('button')!.getAttribute('aria-label')).toBe('听第 1 题');
++    const pauses = player.pause.mock.calls.length;
++    await act(async () => host.querySelector('button')!.click());
++    await tick();
++    expect(player.play).toHaveBeenCalledTimes(1);
++    expect(player.pause).toHaveBeenCalledTimes(pauses);
++    expect(player.src).toBe(src);
++    expect(getPageNarration().phase).toBe('pending');
++    expect(host.querySelector('[role=status]')).toBeNull();
++    await act(async () => delayed.resolve());
++    expect(getPageNarration().phase).toBe('playing');
++    expect(host.querySelector('button')!.getAttribute('aria-label')).toBe('暂停第 1 题');
++  });
++
++  it('starts once when listen is tapped immediately before automatic playback', async () => {
++    await render(true);
++    const player = players[0];
++    const delayed = deferPlay(player);
++    await act(async () => { await vi.advanceTimersByTimeAsync(119); });
++    await act(async () => host.querySelector('button')!.click());
++    await tick();
++    expect(player.play).toHaveBeenCalledTimes(1);
++    expect(getPageNarration().phase).toBe('pending');
++    await act(async () => delayed.resolve());
++    expect(host.querySelector('button')!.getAttribute('aria-label')).toBe('暂停第 1 题');
++    await act(async () => host.querySelector('button')!.click());
++    expect(player.paused).toBe(true);
++    expect(getPageNarration().phase).toBe('paused');
++    expect(host.querySelector('button')!.getAttribute('aria-label')).toBe('听第 1 题');
++    await act(async () => host.querySelector('button')!.click());
++    expect(player.play).toHaveBeenCalledTimes(2);
++    expect(getPageNarration().phase).toBe('playing');
++  });
++
++  it('keeps a failed pending request visible and allows an explicit retry', async () => {
++    await render(true);
++    const player = players[0];
++    const delayed = deferPlay(player);
++    await tick();
++    await act(async () => delayed.reject(new DOMException('media unavailable', 'NotSupportedError')));
++    expect(host.querySelector('[role=status]')?.textContent).toContain('声音暂时没放出来');
++    expect(getPageNarration().phase).toBe('paused');
++    await act(async () => host.querySelector('button')!.click());
++    expect(player.play).toHaveBeenCalledTimes(2);
++    expect(getPageNarration().phase).toBe('playing');
++    expect(host.querySelector('[role=status]')).toBeNull();
++  });
++
++  it('still allows classroom pause to cancel pending playback and resume explicitly', async () => {
++    await render(true);
++    const player = players[0];
++    deferPlay(player);
++    await tick();
++    act(() => pausePageNarration());
++    await act(async () => {});
++    expect(player.paused).toBe(true);
++    expect(getPageNarration().phase).toBe('paused');
++    await act(async () => host.querySelector('button')!.click());
++    expect(player.play).toHaveBeenCalledTimes(2);
++    expect(getPageNarration().phase).toBe('playing');
++  });
++
++  it('cancels pending audio on question replacement without blocking the new question', async () => {
++    await render(true);
++    const previous = players[0];
++    deferPlay(previous);
++    await tick();
++    await render(true, '/api/classroom-media/lesson/audio/next.wav');
++    expect(previous.paused).toBe(true);
++    expect(previous.src).toBe('');
++    await tick();
++    expect(players[1].play).toHaveBeenCalledTimes(1);
++    expect(getPageNarration().phase).toBe('playing');
++    expect(host.querySelector('[role=status]')).toBeNull();
++  });
++});

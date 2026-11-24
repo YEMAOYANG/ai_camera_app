@@ -41,7 +41,7 @@ const config = {
   cues:Array.from({length:3},()=>({goal:'sort-goal',hint:'sort-hint',hint2:'sort-help',praise:'sort-praise'}))
 };
 
-K.ready({title:config.title,sub:config.sub});
+K.ready({title:config.title,sub:config.sub,img:'__IMG:role-start__'});
 K.stage().append(K.$('#lotus-first-role'),K.$('#lotus-first-cradle'));
 const activity = K.gameTemplates.sortingDepot(config);
 activity.onState = (_,state) => {

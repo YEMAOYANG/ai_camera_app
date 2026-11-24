@@ -1,0 +1,1118 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "影子",
+  "description": "小语老师带孩子读出影子的陪伴感，用前后左右说清位置，比较四个字的笔顺。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "用亲切清楚的普通话带一年级孩子看图识字、听读和表达。"
+    }
+  },
+  "images": {
+    "yard": {
+      "file": "assets/yard.png"
+    },
+    "dog": {
+      "file": "assets/dog.png"
+    },
+    "friends": {
+      "file": "assets/friends.png"
+    },
+    "hand-shadow": {
+      "file": "assets/hand-shadow.png"
+    },
+    "rover": {
+      "file": "assets/rover.png"
+    },
+    "rover-carry": {
+      "file": "assets/rover-carry.png"
+    },
+    "patrol": {
+      "file": "assets/patrol.png"
+    },
+    "lamp": {
+      "file": "assets/lamp.png"
+    },
+    "leaf": {
+      "file": "assets/leaf.png"
+    },
+    "bell": {
+      "file": "assets/bell.png"
+    },
+    "bookmark": {
+      "file": "assets/bookmark.png"
+    },
+    "station-front": {
+      "file": "assets/station-front.png"
+    },
+    "station-back": {
+      "file": "assets/station-back.png"
+    },
+    "station-left": {
+      "file": "assets/station-left.png"
+    },
+    "station-right": {
+      "file": "assets/station-right.png"
+    },
+    "direction-map": {
+      "file": "assets/direction-map.png"
+    },
+    "write-left-right": {
+      "file": "assets/write-left-right.png"
+    },
+    "write-at-me": {
+      "file": "assets/write-at-me.png"
+    },
+    "front-choice-a": {
+      "file": "assets/front-choice-a.png"
+    },
+    "front-choice-b": {
+      "file": "assets/front-choice-b.png"
+    },
+    "front-choice-c": {
+      "file": "assets/front-choice-c.png"
+    },
+    "left-choice-a": {
+      "file": "assets/left-choice-a.png"
+    },
+    "left-choice-b": {
+      "file": "assets/left-choice-b.png"
+    },
+    "left-choice-c": {
+      "file": "assets/left-choice-c.png"
+    },
+    "lamp-choice-a": {
+      "file": "assets/lamp-choice-a.png"
+    },
+    "lamp-choice-b": {
+      "file": "assets/lamp-choice-b.png"
+    },
+    "lamp-choice-c": {
+      "file": "assets/lamp-choice-c.png"
+    },
+    "follow-choice-a": {
+      "file": "assets/follow-choice-a.png"
+    },
+    "follow-choice-b": {
+      "file": "assets/follow-choice-b.png"
+    },
+    "follow-choice-c": {
+      "file": "assets/follow-choice-c.png"
+    },
+    "radical-choice-a": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "影"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "radical-choice-b": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "狗"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "radical-choice-c": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "朋"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "stroke-choice-a": {
+      "file": "assets/stroke-choice-a.png"
+    },
+    "stroke-choice-b": {
+      "file": "assets/stroke-choice-b.png"
+    },
+    "stroke-choice-c": {
+      "file": "assets/stroke-choice-c.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "谁跟到门口了",
+      "template": "title-picture",
+      "data": {
+        "title": "谁跟到门口了",
+        "picture": "yard",
+        "caption": "脚边的轮廓跟着动"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "小满要出院门。低头看看，他脚边多了个什么？"
+        },
+        {
+          "say": "顺着鞋尖往地上看，那片深色的样子就挨着他的脚。"
+        },
+        {
+          "say": "太阳照下来，小满挡住了一点光，地上就有了影子。"
+        },
+        {
+          "say": "他往门口走，影子也会跟着挪。等会儿我们来试试。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "你手边有课本吗？翻到《影子》，先找一找两小节。"
+        },
+        {
+          "say": "一会儿我们回到书上，看看为什么作者会把影子当朋友。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "影子总在同一个地方吗",
+      "template": "picture-points",
+      "data": {
+        "title": "影子总在同一个地方吗",
+        "picture": "yard",
+        "points": [
+          "影　彡",
+          "前 · 后",
+          "左 · 右",
+          "常 · 常常"
+        ]
+      },
+      "script": [
+        {
+          "say": "脚边的小伙伴有个名字。先来认认这个名字。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "脚边这个黑色的形状，是小满的影子。我们来认影。"
+        },
+        {
+          "say": "看影的最右边，一撇、两撇、三撇，三笔都斜向左下。"
+        },
+        {
+          "say": "这一小块叫三撇。下次见到影，先在右边找这三笔。"
+        },
+        {
+          "say": "回到课题，哪个字的右边有三撇？就是影子的影。"
+        },
+        {
+          "say": "试着跟我念：影子。声音先落在影上，再带一下子。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "小满看着门。门在小满前面，背对着的那头是后面。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "还有左和右。先跟小满朝同一边，再想是哪只手那边。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "常读第二声。常常跟着，就是一次又一次遇见它。"
+        },
+        {
+          "say": "要是你也站在门前，试着说一说：什么东西在你前面？"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "跟着和陪着",
+      "template": "picture-points",
+      "data": {
+        "title": "跟着和陪着",
+        "picture": "dog",
+        "points": [
+          "小黑狗 · 狗 犭",
+          "它",
+          "好朋友 · 朋 月",
+          "跟着 · 陪着"
+        ]
+      },
+      "script": [
+        {
+          "say": "这回来了条真的小狗。它也能跟着小满一路走。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看图里的小狗，毛是黑的。黑是一声，狗是三声。"
+        },
+        {
+          "say": "狗字左边这小块叫反犬旁。找一找中间那一笔弯钩。"
+        },
+        {
+          "say": "猫的左边也有它。看到这个偏旁，可以想想是不是在说动物。"
+        },
+        {
+          "say": "我在小黑狗里找狗，先找左边有反犬旁的字。就是它。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "想说这条小狗，也可以只说它。它读第一声。"
+        },
+        {
+          "say": "儿歌说到影子时，也用这个它。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "好是三声。想认出朋，先看它的左半边。"
+        },
+        {
+          "say": "左边像个月字，叫月字旁。右半边也有个一样的形状。"
+        },
+        {
+          "say": "两个像月的部分并排站。我就从朋友里认出朋了。"
+        },
+        {
+          "say": "朋读第二声，是朋友的朋。朋友彼此友好。"
+        },
+        {
+          "say": "朋友可以一起玩、聊天，也会互相关心、帮助。"
+        },
+        {
+          "say": "好朋友，慢一点连起来念。友落在后头，声音轻轻收住。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "小满走到哪儿，小狗走到哪儿，这叫跟着。"
+        },
+        {
+          "say": "他歇一会儿，小狗愿意待在身边，这也叫陪着。"
+        },
+        {
+          "say": "听听这两个词的末尾：跟着，陪着。着读轻一点。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "slide",
+      "title": "先看清他朝哪儿",
+      "template": "picture-points",
+      "data": {
+        "title": "先看清他朝哪儿",
+        "picture": "direction-map",
+        "points": [
+          "看前面",
+          "看后面",
+          "看左边",
+          "看右边"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这是剧场的站位图。先学怎么认四边，下一页我们要送一片叶子。"
+        },
+        {
+          "say": "像从屋顶往下看。绿纸偶的鼻尖朝小门，小箭头也指着那儿。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "纸偶看着小门。顺着它看过去，门边就是它的前面。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "沿箭头反过来找，就是背后。想想背包在身上的哪面。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "想象你正站在纸偶的位置，也看着门。抬一下左手。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "再抬右手。要是转向右边的墙，两只手指向哪里也跟着变。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看回这张图，纸偶还是朝着门。现在把四个人的位置说给别人听。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "我来示范：门边的小伙伴在纸偶的前面。"
+        },
+        {
+          "say": "先说是谁，再说在谁的哪边。"
+        },
+        {
+          "say": "纸偶面朝门，所以门边这一位在它前面。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "图下方的小伙伴在纸偶的后面。"
+        },
+        {
+          "say": "那里是纸偶背朝的方向。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "图左边的小伙伴在纸偶的左边。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "图右边的小伙伴在纸偶的右边。"
+        },
+        {
+          "say": "只说在前面，别人还不知道是谁的前面。"
+        },
+        {
+          "say": "说完整，就能把位置告诉别人。"
+        },
+        {
+          "say": "找一找身边的人，先看他朝哪儿。"
+        },
+        {
+          "say": "再试着说：谁在谁的哪一边。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "type": "interactive",
+      "title": "听方位送道具",
+      "page": "direction-delivery",
+      "widgetType": "game",
+      "startImage": "direction-map",
+      "script": [
+        {
+          "say": "剧场少了一片叶子，我们开车给它送过去。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先找绿色叶子那一格。这一单先拿叶子，再去送。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "箭头可以开车。我先把车开到叶子格，再按方块取件。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#shadow-delivery-demo-drop"
+        },
+        {
+          "say": "取到后，右边道具框会出现叶子。接着看上面的收件图。"
+        },
+        {
+          "say": "深绿纸偶的小箭头指着前面。这个小伙伴就在它面前。"
+        },
+        {
+          "say": "过车道要等巡车开过去，再到收件格按一次方块。"
+        },
+        {
+          "say": "轮到你了。从起点出发，先听一听这一单要取什么。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先拿叶子。车停在叶子格上再按方块。"
+        },
+        {
+          "say": "先拿铃铛，把车开到画着小铃铛的那格。"
+        },
+        {
+          "say": "先拿书签。开到书签格上，再按方块拿取。"
+        },
+        {
+          "say": "送给纸偶前面的小伙伴。看纸偶朝哪边。"
+        },
+        {
+          "say": "送给纸偶后面的小伙伴。想想它的背朝哪边。"
+        },
+        {
+          "say": "送给纸偶左边的小伙伴。先想象跟它朝同一边。"
+        },
+        {
+          "say": "送给纸偶右边的小伙伴。再按方块交给他。"
+        },
+        {
+          "say": "先看看车上。空着就取道具，带着才去找收件人。"
+        },
+        {
+          "say": "停在草地上听一遍。认准发亮的格子再开过去。"
+        },
+        {
+          "say": "这一关的道具都送到了。剧场能接着演啦！"
+        }
+      ],
+      "gameAudio": {
+        "pick-leaf": "p05-14",
+        "pick-bell": "p05-15",
+        "pick-bookmark": "p05-16",
+        "send-front": "p05-17",
+        "send-back": "p05-18",
+        "send-left": "p05-19",
+        "send-right": "p05-20",
+        "delivery-hint": "p05-21",
+        "delivery-hint-again": "p05-22",
+        "delivery-praise": "p05-23"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "title": "为什么像小黑狗",
+      "template": "picture-points",
+      "data": {
+        "title": "为什么像小黑狗",
+        "picture": "friends",
+        "points": [
+          "第一节 · 跟着",
+          "第二节 · 陪着",
+          "轻一点，像叫朋友",
+          "换个方向看影子"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看路上的两个朋友。他们一起走。儿歌里的影子也陪着人。"
+        },
+        {
+          "say": "打开课本。第一节为什么说像小狗，第二节又像朋友？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先看课本第一节，影子一会儿在人的前面。"
+        },
+        {
+          "say": "换个时候，又在人的后面，位置变了。"
+        },
+        {
+          "say": "可它还是跟着人走，这就是常常跟着。"
+        },
+        {
+          "say": "像小黑狗跟着主人，所以把影子比作小黑狗。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再看第二节，影子一会儿在人的左边。"
+        },
+        {
+          "say": "换个时候，又在人的右边。"
+        },
+        {
+          "say": "左右换了，它还在身边陪着，像朋友作伴。"
+        },
+        {
+          "say": "所以把影子想成好朋友，读出了有人陪的欢喜。"
+        },
+        {
+          "say": "前后、左右，是在不同的时候看到的位置。"
+        },
+        {
+          "say": "不是同一时刻四面都有影子。"
+        },
+        {
+          "say": "不管换到哪边，影子仍陪着他，小满喜欢它。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "想想你在和喜欢的朋友说话。听我带着笑意读两句。"
+        },
+        {
+          "say": "小影子，追着我的脚步跑！"
+        },
+        {
+          "say": "小影子呀，有你陪着，真好。"
+        },
+        {
+          "say": "第一句读得轻快，好像小狗正跟过来。"
+        },
+        {
+          "say": "第二句我放慢一点，轻轻说真好，像在对朋友说话。"
+        },
+        {
+          "say": "逗号处停一小下，再连起来读。影子和朋友的尾音读轻。"
+        },
+        {
+          "say": "拿起课本。前后、左右分开读，到逗号处停一停。"
+        },
+        {
+          "say": "读到小黑狗，想想小狗跟着跑的样子，读得轻快。"
+        },
+        {
+          "say": "读到好朋友，想想有人陪你的高兴劲儿，声音再放柔一点。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "读完再想一想，同一个影子后来怎么换边了？"
+        },
+        {
+          "say": "到小剧场，先不挪纸片，只换一换灯的位置试试。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "type": "interactive",
+      "title": "把影子照进框",
+      "page": "shadow-projection",
+      "widgetType": "game",
+      "startImage": "hand-shadow",
+      "script": [
+        {
+          "say": "这是幕布小实验。我们让纸片不动，只挪这盏灯。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "看下面的小灯。按左右箭头，它就往那一边挪。"
+        },
+        {
+          "highlight": "#shadow-paper"
+        },
+        {
+          "say": "纸片挡住了光。幕布上照不到光的那一块，就是影子。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "幕布左边有个虚线圈。想让影子往左走，灯该往哪挪？"
+        },
+        {
+          "say": "我把灯挪向右边。影子一进圈，我就按圆钮定格。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "你看，灯移到纸片右边，影子却落在幕布左边。"
+        },
+        {
+          "say": "光从右边来，被纸片挡住，幕布左边就有一块照不到光。"
+        },
+        {
+          "say": "轮到你时，小灯会回到中间。先看虚线，再决定往哪边挪。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先找幕布上的虚线。挪下面的灯，让深色影子进框。"
+        },
+        {
+          "say": "影子要往哪边走？把灯朝相反一边挪一点试试。"
+        },
+        {
+          "say": "看深色轮廓和虚线还有多远。挪一点，对上再按圆钮。"
+        },
+        {
+          "say": "这一关的影子都进框了，每一个都定住了。"
+        }
+      ],
+      "gameAudio": {
+        "shadow-goal": "p07-16",
+        "shadow-hint": "p07-17",
+        "shadow-hint-again": "p07-18",
+        "shadow-praise": "p07-19"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p08",
+      "type": "slide",
+      "title": "左和右下面有区别",
+      "template": "picture-points",
+      "data": {
+        "title": "左和右下面有区别",
+        "picture": "write-left-right",
+        "points": [
+          "先横，再撇",
+          "左 · 横竖横",
+          "右 · 竖横折横"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "给剧场的两扇侧门做门牌，一张写左，一张写右。"
+        },
+        {
+          "say": "图上大格给你看整个字。旁边小格带你一步一步写。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先看两排的头两个小格。都是先画横，再向左下撇。"
+        },
+        {
+          "say": "手指跟着小格走一遍。写好这两笔，往下才不一样。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "上排写左。下面是工，短横下面接竖，最后用长横托住。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "下排写右。下面是口，从左竖起笔，横折转下，横画封口。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看大格，工两边敞着，口围了起来。分清了就不写串。"
+        },
+        {
+          "say": "拿纸各试一个。写完可以用下半部认一认两张门牌。"
+        }
+      ]
+    },
+    {
+      "key": "p09",
+      "type": "slide",
+      "title": "我和在怎么写",
+      "template": "picture-points",
+      "data": {
+        "title": "我和在怎么写",
+        "picture": "write-at-me",
+        "points": [
+          "在 · 第三笔是竖",
+          "我 · 第五笔是斜钩",
+          "慢写再比对"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "拿着门牌说，我在这儿。咱们把在和我也写下来。"
+        },
+        {
+          "say": "上排写在，下排写我。先用手指沿上排的小格走。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "在也是横、撇起笔。看上排第三格，添的是左边的竖。"
+        },
+        {
+          "say": "这笔要先落下来。接着写横、竖、横，最后一横托底。"
+        },
+        {
+          "say": "和刚才的左比一比。左的第三笔是小横，在的第三笔先添一竖。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "换到下排。写我，先撇、横，再直着往下钩，是第三笔。"
+        },
+        {
+          "say": "第四笔提。小格换行后添的一笔，右边斜下去，那是斜钩。"
+        },
+        {
+          "say": "斜钩别写直，从上向右下走，到头往上挑个小钩。"
+        },
+        {
+          "say": "它是第五笔。再接一撇，最后补一点，我就写好了。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "请家人看看在的第三笔竖，再看我字的第五笔斜钩。"
+        }
+      ]
+    },
+    {
+      "key": "p10",
+      "type": "quiz",
+      "title": "听老师问，看图找",
+      "intro": [
+        "小演员，先听完整个问题，再在三张图里选出一张。"
+      ],
+      "questions": [
+        {
+          "id": "shadow-q1",
+          "question": "纸偶顺着箭头朝小门。哪张图把铃藏在它背后了？",
+          "skill": "chinese-shadow-position",
+          "answer": [
+            "C"
+          ],
+          "analysis": "从绿纸偶的鼻尖顺箭头看过去，前面是门。铃放在门的相反一侧，才是纸偶的背后。",
+          "options": {
+            "A": {
+              "label": "铃在侧面",
+              "visual": {
+                "kind": "asset",
+                "image": "front-choice-a",
+                "alt": "小铃位于绿衣纸偶的左边，小门在前"
+              }
+            },
+            "B": {
+              "label": "铃在门前一侧",
+              "visual": {
+                "kind": "asset",
+                "image": "front-choice-b",
+                "alt": "小铃处在绿衣纸偶和正前方小门之间"
+              }
+            },
+            "C": {
+              "label": "铃在背后",
+              "visual": {
+                "kind": "asset",
+                "image": "front-choice-c",
+                "alt": "小铃位于绿衣纸偶的后面，小门在前"
+              }
+            }
+          }
+        },
+        {
+          "id": "shadow-q2",
+          "question": "纸偶转向右边的门。想想跟它一起转，哪张叶子在右手边？",
+          "skill": "chinese-shadow-position",
+          "answer": [
+            "B"
+          ],
+          "analysis": "纸偶的鼻尖和箭头都朝门。你跟着它朝画面右边，右手自然指到画面下面，叶子要放在那一侧。",
+          "options": {
+            "A": {
+              "label": "叶子在左",
+              "visual": {
+                "kind": "asset",
+                "image": "left-choice-a",
+                "alt": "纸偶朝画面右边的门，叶子在纸偶左手侧，也就是图的上方"
+              }
+            },
+            "B": {
+              "label": "叶子在右",
+              "visual": {
+                "kind": "asset",
+                "image": "left-choice-b",
+                "alt": "纸偶朝画面右边的门，叶子在纸偶右手侧，也就是图的下方"
+              }
+            },
+            "C": {
+              "label": "叶子在前",
+              "visual": {
+                "kind": "asset",
+                "image": "left-choice-c",
+                "alt": "纸偶朝画面右边的门，叶子在纸偶和门之间"
+              }
+            }
+          }
+        },
+        {
+          "id": "shadow-q3",
+          "question": "小灯在纸片左边。选张图猜猜，幕布上的影子会落在哪边？",
+          "skill": "chinese-shadow-light-context",
+          "answer": [
+            "C"
+          ],
+          "analysis": "淡黄的光从左侧小灯照向中间纸片。像剧场里看到的那样，纸片挡光，影子在灯的另一侧，这回在幕布右边。",
+          "options": {
+            "A": {
+              "label": "影子在正中",
+              "visual": {
+                "kind": "asset",
+                "image": "lamp-choice-a",
+                "alt": "左边小灯的光束照到中间纸片，幕布正中画着深色影子"
+              }
+            },
+            "B": {
+              "label": "影子在左侧",
+              "visual": {
+                "kind": "asset",
+                "image": "lamp-choice-b",
+                "alt": "左边小灯的光束照到中间纸片，幕布左侧画着深色影子"
+              }
+            },
+            "C": {
+              "label": "影子在右侧",
+              "visual": {
+                "kind": "asset",
+                "image": "lamp-choice-c",
+                "alt": "左边小灯的光束照到中间纸片，幕布右侧画着深色影子"
+              }
+            }
+          }
+        },
+        {
+          "id": "shadow-q4",
+          "question": "读到儿歌第二节，你会用哪张图讲清楚影子为什么像个朋友？",
+          "skill": "chinese-shadow-language",
+          "answer": [
+            "A"
+          ],
+          "analysis": "画面里两个孩子顺着同一条路一起走。第二节里影子有时在左、有时在右，也一路陪着人。",
+          "options": {
+            "A": {
+              "label": "一起走",
+              "visual": {
+                "kind": "asset",
+                "image": "follow-choice-a",
+                "alt": "两个朋友在小路上朝同一个方向一起走"
+              }
+            },
+            "B": {
+              "label": "分别离开",
+              "visual": {
+                "kind": "asset",
+                "image": "follow-choice-b",
+                "alt": "两个小朋友朝相反方向分别走开"
+              }
+            },
+            "C": {
+              "label": "物品留在原地",
+              "visual": {
+                "kind": "asset",
+                "image": "follow-choice-c",
+                "alt": "长椅上放着一顶帽子和一把雨伞，没有人物"
+              }
+            }
+          }
+        },
+        {
+          "id": "shadow-q5",
+          "question": "老师要找左边有月字旁的字。你来帮我点出它。",
+          "skill": "chinese-shadow-components",
+          "answer": [
+            "C"
+          ],
+          "analysis": "朋的两半像两个并排的月。要找的月字旁是左边那半。",
+          "options": {
+            "A": {
+              "label": "影",
+              "visual": {
+                "kind": "asset",
+                "image": "radical-choice-a",
+                "alt": "影字"
+              }
+            },
+            "B": {
+              "label": "狗",
+              "visual": {
+                "kind": "asset",
+                "image": "radical-choice-b",
+                "alt": "狗字"
+              }
+            },
+            "C": {
+              "label": "朋",
+              "visual": {
+                "kind": "asset",
+                "image": "radical-choice-c",
+                "alt": "朋字"
+              }
+            }
+          }
+        },
+        {
+          "id": "shadow-q6",
+          "question": "写我字时，哪张图把第三笔涂成橙色了？",
+          "skill": "chinese-shadow-writing",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第三笔是竖钩，从上往下直着写，到末尾钩一下。斜着出去的那一钩是第五笔。",
+          "options": {
+            "A": {
+              "label": "橙色是短撇",
+              "visual": {
+                "kind": "asset",
+                "image": "stroke-choice-a",
+                "alt": "我字左上方的第一笔短撇为橙色"
+              }
+            },
+            "B": {
+              "label": "橙色是竖钩",
+              "visual": {
+                "kind": "asset",
+                "image": "stroke-choice-b",
+                "alt": "我字左侧第三笔竖钩为橙色"
+              }
+            },
+            "C": {
+              "label": "橙色是斜钩",
+              "visual": {
+                "kind": "asset",
+                "image": "stroke-choice-c",
+                "alt": "我字右侧第五笔，从上方向右下并向上钩的笔画为橙色"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p11",
+      "type": "slide",
+      "title": "影子小演员",
+      "template": "picture-points",
+      "data": {
+        "title": "影子小演员",
+        "picture": "hand-shadow",
+        "points": [
+          "开口说清位置",
+          "读儿歌给家人听",
+          "在纸上写四个字",
+          "跟家人演手影"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "瞧，手挡住灯光，幕布上长出两只长耳朵。像什么？"
+        },
+        {
+          "say": "你也可以和家人试一试，让一只小兔在幕布上走路。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "和家人各摆一个手影人物。看它们朝哪儿，再说谁在谁后面。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "演完读给家人听。一节想小狗跟着跑，一节想朋友在身边。"
+        },
+        {
+          "say": "读到逗号稍等一下，影子和朋友的最后一个字轻轻带过去。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "写左、右、在、我。想不起哪一笔，就翻回刚才两张笔顺图。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "换家人挪灯，你来猜影子去哪边。再轮流讲一句故事。"
+        }
+      ]
+    }
+  ]
+}

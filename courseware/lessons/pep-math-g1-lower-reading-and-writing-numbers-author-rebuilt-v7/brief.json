@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "读法和写法",
+  "binding": {
+    "editionId": "pep-math-g1-lower-2022-standard",
+    "revisionId": "directory-6205d2037284e91f10b25edd",
+    "unitId": "acfb0386-a55f-4542-9d5d-619a3e2d9023",
+    "nodeId": "e0fe1ec3-dc6a-4da3-8f94-d868461a40c0"
+  },
+  "authoredBy": {
+    "agent": "/root/math_review_resume",
+    "actualModel": "gpt-6.1-sol",
+    "scope": "新独立分支的正文、六题、页代码及数量图源码；明确列出的17合法旧句及可追溯插画分别登记来源，不以当前型号覆盖历史。"
+  },
+  "officialNotesSha256": "fc9816353a61b1df56492ac95ec5399e5efc926ced6c12e31b5078009974da5c",
+  "scenario": "邮局把每十张信卡装一盒，为整盒和散卡填写数量签，再按口头号码投递。实物、计数器和两格数位板始终明确对应。",
+  "goals": [
+    "能把一组十个和一个单件对应到计数器的十位、个位，说明十位一珠表示一个十、个位一珠表示一个一。",
+    "能先确认十位和个位，再把两位数的组成写成数字，并从十位起读出数名。",
+    "能用33的两个3和换位对比说明同一数码的位置改变时所表示的量也会改变。",
+    "能解释40中个位的0表示没有单个的一，写出整十数并区分40与4。",
+    "能把口头数名、计数器、实物十组与个位数转换成相应数字，再回读核对；在家由大人观察实际读写。"
+  ],
+  "goalSources": [
+    {
+      "skill": "unit-to-place",
+      "target": "能把一组十个和一个单件对应到计数器的十位、个位，说明十位一珠表示一个十、个位一珠表示一个一。",
+      "source": "印26；教案2至3"
+    },
+    {
+      "skill": "read-and-write",
+      "target": "能先确认十位和个位，再把两位数的组成写成数字，并从十位起读出数名。",
+      "source": "印26至27；课件9至28"
+    },
+    {
+      "skill": "same-digit-place",
+      "target": "能用33的两个3和换位对比说明同一数码的位置改变时所表示的量也会改变。",
+      "source": "印26的33；任务单2"
+    },
+    {
+      "skill": "zero-holder",
+      "target": "能解释40中个位的0表示没有单个的一，写出整十数并区分40与4。",
+      "source": "印26的40；教案2"
+    },
+    {
+      "skill": "listen-and-transfer",
+      "target": "能把口头数名、计数器、实物十组与个位数转换成相应数字，再回读核对；在家由大人观察实际读写。",
+      "source": "印27做一做；课后练习1"
+    }
+  ],
+  "pageSequence": [
+    {
+      "key": "ten-cards-one-box",
+      "title": "十张装成一盒",
+      "type": "slide"
+    },
+    {
+      "key": "one-box-one-bead",
+      "title": "一颗珠，要先看它在哪一位",
+      "type": "slide"
+    },
+    {
+      "key": "twenty-seven",
+      "title": "把二十七写清楚",
+      "type": "slide"
+    },
+    {
+      "key": "same-three",
+      "title": "两个三，各表示多少",
+      "type": "slide"
+    },
+    {
+      "key": "zero-holds-the-place",
+      "title": "四十为什么要写零",
+      "type": "slide"
+    },
+    {
+      "key": "take-the-number-cards",
+      "title": "按数位取数卡",
+      "type": "interactive"
+    },
+    {
+      "key": "life-picture-to-number",
+      "title": "给信卡贴数量签",
+      "type": "slide"
+    },
+    {
+      "key": "hear-then-write",
+      "title": "听清楚，再写下来",
+      "type": "slide"
+    },
+    {
+      "key": "deliver-by-number",
+      "title": "听号码开车送信",
+      "type": "interactive"
+    },
+    {
+      "key": "picture-check",
+      "title": "把读写方法换个数试试",
+      "type": "quiz"
+    },
+    {
+      "key": "read-and-write-at-home",
+      "title": "读一遍，写一写，再核对",
+      "type": "slide"
+    }
+  ],
+  "games": [
+    {
+      "page": "take-the-number-cards",
+      "template": "bubbleMaze",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.bubbleMaze",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "ordered_route",
+      "levels": [
+        30,
+        72,
+        27,
+        58,
+        85
+      ],
+      "selection": "看当前计数器先取十位卡再取个位卡，最后到拱门；个位空时仍须取0。只读公开已取卡与数量图进行放大，不显示隐藏下一答案。",
+      "demo": "首关30仅取3停住，解释左格3和未取的个位，原waitForDemoResult后先清0再交接；后续目标仅提示读珠和数位，不提前报具体数或0。",
+      "recordings": "同游戏页专用cue使用gameAudioVersion2，不夹在普通讲解页。"
+    },
+    {
+      "page": "deliver-by-number",
+      "template": "listenDelivery",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.listenDelivery",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "listen_order",
+      "levels": [
+        31,
+        80,
+        47
+      ],
+      "selection": "先听数名，按数量珠图选信，再驾驶穿过车道到相应数字号箱。目标号不提前打印为答案；当前邻近图、实际载物和交付结果仅按真实公开状态放大。",
+      "demo": "首关只拿取31的珠图后停；先说清三个十一个一再释放，真实结果后清0交接。",
+      "recordings": "逐步骤目标、重听、两级错因提示及表扬只用正式录音；同游戏页专用cue v2。"
+    }
+  ],
+  "quiz": {
+    "count": 6,
+    "skills": [
+      "计数器到数字",
+      "同数码异位",
+      "整十占位",
+      "听数写数",
+      "实物数量写数",
+      "反序数位描述"
+    ],
+    "newCorrectNumbers": [
+      64,
+      77,
+      70,
+      56,
+      61,
+      84
+    ],
+    "answerPositions": [
+      "b",
+      "c",
+      "a",
+      "b",
+      "c",
+      "a"
+    ],
+    "nonRepetition": "正确例子均不与本课讲解和游戏目标重复；选项为精确数量图、数位图或放大的目标数字。",
+    "honesty": "选择匹配只记录选项证据，不称实际会口读或纸笔书写。"
+  },
+  "afterClass": {
+    "activity": "大人说一个本课范围的两位数，孩子用十位个位两张卡摆数并写在纸上，再读回核对；换角色。",
+    "evidenceStatus": "家庭口读与实际书写待观察",
+    "weeklyPack": "从五个目标与六题技能生成原创变式题源，不单独凑每课周测。"
+  },
+  "reuseBoundary": {
+    "legacy120Audio": "原120PCM与原课票不改；17句具名实际6.1作者凭证且语境吻合时用stock同文同声参数组合，其余必须新写与首次配音。",
+    "legacyUnknownScope": "103句、6题及初始数字图和页面源码不拷贝为当前新作者；只参考已确认缺陷与官方目标。",
+    "media": "仅保留可追溯内置imagegen原图及生成证明，经本课新绑定和真实小屏目检后准入；所有旧数量图重新写源码。"
+  },
+  "artAndLanguage": {
+    "quantityArt": "十组与单件、两杆珠位、数字卡和题图精确代码绘制；细纸感暖奶油、深松绿、杏橙，数量不交给模型猜。",
+    "minimum": "先真Native外640×360/内容640×300/真实chat，DOM图片decode后看图义；profile不是会读会写证据。",
+    "teacher": "真人老师先提出数量问题，操作和指向在先，讲清每一步为什么，再回图验证；不把游戏cue夹到普通页。",
+    "payment": "新图义准入与新context3独审零异议后才首次配音；任何unknown不盲重。"
+  }
+}

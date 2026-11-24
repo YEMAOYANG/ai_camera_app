@@ -1,8 +1,23 @@
 {
   "schemaVersion": "mira.courseware.asset-sources.v1",
-  "generatedBy": "Exact geometric quantity diagrams",
+  "generatedBy": "Exact geometric quantity diagrams and built-in ImageGen",
   "imagegenPlan": "courseware/lessons/pep-math-g1-lower-compare-how-much/imagegen-plan.json",
-  "plates": {},
+  "plates": {
+    "greenhouse-landscapes": {
+      "file": "art-source/greenhouse-landscapes.png",
+      "sha256": "9f74aeb3f10957e5131de3f6713cb7bc567bcc5143b5e71ed13937ae0267c35f",
+      "mode": "builtin_native_imagegen",
+      "sourceImage": "exec-be9218a2-982d-415d-bf6e-9d099db01822.png",
+      "prompt": "Make one landscape 2x2 equal-cell atlas for use as four individual first-grade mathematics lesson backdrops; hard straight boundaries exactly centered, no separators, no cell labels, none of the art crosses a middle line. Each tile landscape, lower or middle whitespace as appropriate; allow center crop to 16:9. Cohesive delicate paper texture and matte gouache, clean paper-cut silhouettes, pine green, cream and apricot orange. Upper left: morning broad view of greenhouse, gardener and distant empty utility carts, inviting warm cover. Upper right: low-detail greenhouse floor and distant empty shelves, leave central and lower foreground empty for a game. Lower left: simple quiet greenhouse trellis and diagonal window light, small potted plant at left, central and lower foreground empty for a game. Lower right: adult and child in warmly lit greenhouse sitting by window talking and gesturing with hands, quiet space for review. All tiles nonnumeric scenic backgrounds, no letters, numbers, symbols, readable signage or counted teaching items."
+    },
+    "greenhouse-props": {
+      "file": "art-source/greenhouse-props.png",
+      "sha256": "83644c9710f0e0c800516bbdd8c029faf2b4d77dd2d3faed027f97880a01edd4",
+      "mode": "builtin_native_imagegen",
+      "sourceImage": "exec-e2fccbb3-11eb-461d-ab5a-408e8f0a715c.png",
+      "prompt": "Make one landscape transparent educational sprite atlas with a mathematically strict invisible uniform grid, 3 columns by 2 rows, each cell with broad transparent padding; all object contours fully enclosed by their own cell. Five distinct matte gouache/paper-cut items, warm orange and pine green, no written glyphs. Top left warm apricot two-wheeled EMPTY garden trolley from clean side view, static. Top middle same empty trolley precisely same scale and viewing angle with curved wheel motion marks, both wheels visible. Top right one amber glass marble with subtle glint. Bottom left single flat sprouting seed sticker, two small green leaves. Bottom middle completely empty transparent. Bottom right single warm orange circle sticker bearing a single leaf silhouette. Grid is invisible, no backgrounds, no borders, no grids rendered, no drop-shadows outside items, no typography. Models sit centered on each cell and are clearly legible downscaled."
+    }
+  },
   "plannedRasterAssets": {
     "cover-greenhouse": {
       "file": "assets/cover-greenhouse.png",
@@ -974,6 +989,123 @@
         "trays": 1,
         "capacityPerTray": 100
       }
+    },
+    "cover-greenhouse": {
+      "file": "assets/cover-greenhouse.png",
+      "sha256": "4b3c82646d476ee5474446edde324e6a332fe992b6625d55f1d1f17814054df2",
+      "type": "imagegen_atlas_crop",
+      "plate": "greenhouse-landscapes",
+      "cropLTRB": [
+        0,
+        0,
+        836,
+        470
+      ],
+      "sourceSha256": "9f74aeb3f10957e5131de3f6713cb7bc567bcc5143b5e71ed13937ae0267c35f"
+    },
+    "depot-backdrop": {
+      "file": "assets/depot-backdrop.png",
+      "sha256": "d53eedc4fa072a97e38024f06b9081a6a2350b62a292f5a77d02d3d2916de03b",
+      "type": "imagegen_atlas_crop",
+      "plate": "greenhouse-landscapes",
+      "cropLTRB": [
+        836,
+        0,
+        1672,
+        470
+      ],
+      "sourceSha256": "9f74aeb3f10957e5131de3f6713cb7bc567bcc5143b5e71ed13937ae0267c35f"
+    },
+    "aim-backdrop": {
+      "file": "assets/aim-backdrop.png",
+      "sha256": "b7a175e4c5481f0277f7d6f8c59f91bb1e51b34af7456df7127a0537c3117326",
+      "type": "imagegen_atlas_crop",
+      "plate": "greenhouse-landscapes",
+      "cropLTRB": [
+        0,
+        471,
+        836,
+        941
+      ],
+      "sourceSha256": "9f74aeb3f10957e5131de3f6713cb7bc567bcc5143b5e71ed13937ae0267c35f"
+    },
+    "family-greenhouse": {
+      "file": "assets/family-greenhouse.png",
+      "sha256": "68920a1f76cf19bd16ee0d3af5e5b1423aeeeabb06b8c48c95d652e5d14bde93",
+      "type": "imagegen_atlas_crop",
+      "plate": "greenhouse-landscapes",
+      "cropLTRB": [
+        836,
+        471,
+        1672,
+        941
+      ],
+      "sourceSha256": "9f74aeb3f10957e5131de3f6713cb7bc567bcc5143b5e71ed13937ae0267c35f"
+    },
+    "cart-ready": {
+      "file": "assets/cart-ready.png",
+      "sha256": "b3b3f0d7679ee54b53bc962d4e7aa2a3af0fc17d0fccc5c3811d03e242149e13",
+      "type": "imagegen_atlas_crop",
+      "plate": "greenhouse-props",
+      "cropLTRB": [
+        48,
+        110,
+        475,
+        436
+      ],
+      "sourceSha256": "83644c9710f0e0c800516bbdd8c029faf2b4d77dd2d3faed027f97880a01edd4"
+    },
+    "cart-push": {
+      "file": "assets/cart-push.png",
+      "sha256": "8aec229e74bd5379a909e3a4d3fe67484c564708ad6dc1f82c1794a59408d0ce",
+      "type": "imagegen_atlas_crop",
+      "plate": "greenhouse-props",
+      "cropLTRB": [
+        542,
+        110,
+        981,
+        436
+      ],
+      "sourceSha256": "83644c9710f0e0c800516bbdd8c029faf2b4d77dd2d3faed027f97880a01edd4"
+    },
+    "seed-marble": {
+      "file": "assets/seed-marble.png",
+      "sha256": "194d98a00797717232145dfe8ba93da42a8fbd4eada229680fa50d26d232f1f4",
+      "type": "imagegen_atlas_crop",
+      "plate": "greenhouse-props",
+      "cropLTRB": [
+        1120,
+        123,
+        1430,
+        424
+      ],
+      "sourceSha256": "83644c9710f0e0c800516bbdd8c029faf2b4d77dd2d3faed027f97880a01edd4"
+    },
+    "sprout-sticker": {
+      "file": "assets/sprout-sticker.png",
+      "sha256": "093fa2564e8e338815c96c12ee9123323dabc8570e7dd6f1557dc5abaf4f78f1",
+      "type": "imagegen_atlas_crop",
+      "plate": "greenhouse-props",
+      "cropLTRB": [
+        103,
+        592,
+        432,
+        958
+      ],
+      "sourceSha256": "83644c9710f0e0c800516bbdd8c029faf2b4d77dd2d3faed027f97880a01edd4"
+    },
+    "ticket-sticker": {
+      "file": "assets/ticket-sticker.png",
+      "sha256": "eedce2c21ea7453eefe9187d55b12b2395d843e922b6ba63db7683621b86f132",
+      "type": "imagegen_atlas_crop",
+      "plate": "greenhouse-props",
+      "cropLTRB": [
+        1079,
+        568,
+        1461,
+        953
+      ],
+      "sourceSha256": "83644c9710f0e0c800516bbdd8c029faf2b4d77dd2d3faed027f97880a01edd4"
     }
   }
 }

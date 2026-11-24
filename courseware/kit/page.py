@@ -66,6 +66,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#FDE9C0;font-family:
 JS_HEAD = r"""
 (function(){
 var W=window,D=document;
+var acceptWidgetDemoResult;
 var K=W.K={log:[],errs:[],problems:[],cps:[],drags:[],started:false,scale:1,stars:0};
 W.__errs=K.errs;
 W.addEventListener('error',function(e){K.errs.push(String(e.message||e.type)+' @'+(e.lineno||0))});
@@ -105,7 +106,28 @@ K.annotate=function(sel,text){var el=K.$(sel),tip=K.$('#tip');if(!el||!text||!ti
  var w=tip.offsetWidth,h=tip.offsetHeight;var x=Math.max(12,Math.min(1280-12-w,p.x+p.w/2-w/2));var y=p.y-h-14;if(y<80)y=p.y+p.h+14;if(y+h>712)y=Math.max(80,p.y+p.h/2-h/2);tip.style.left=x+'px';tip.style.top=y+'px';clearTimeout(K._tt);K._tt=setTimeout(function(){tip.style.display='none'},4600)};
 K.reveal=function(sel){var el=K.$(sel);if(!el)return;el.classList.remove('hide','hidden');el.style.visibility='visible';el.style.opacity='1';if(K.onReveal)K.onReveal(sel,el);K.highlight(sel)};
 W.addEventListener('message',function(e){var d=e.data||{};if(!d||typeof d!=='object')return;
- if(d.type==='SET_WIDGET_STATE'){K.begin();if(K.onState)K.onState(d.state||{},d.content)}
+ if(d.type==='SET_WIDGET_STATE'){
+  var wait=d.waitForDemoResult===true;
+  if(wait&&(e.source!==W.parent||e.ports.length!==1))return;
+  var state=d.state||{};
+  K.begin();
+  var accept=acceptWidgetDemoResult;
+  // Keep the port private to this kit document. Authored wrappers receive two arguments.
+  if(wait&&d.waitForRecording===true){
+   if(accept)accept(state,e.ports[0],function(){
+    if(accept!==acceptWidgetDemoResult||!K.onState)return false;
+    K.onState(state,d.content);
+    return accept===acceptWidgetDemoResult;
+   });
+   else e.ports[0].close();
+   return;
+  }
+  if(K.onState)K.onState(state,d.content);
+  if(wait){
+   if(accept&&accept===acceptWidgetDemoResult)accept(state,e.ports[0]);
+   else e.ports[0].close();
+  }
+ }
  else if(d.type==='HIGHLIGHT_ELEMENT'){var ht=K.$(d.target);if(!(ht&&ht.closest('#ready')))K.begin();K.highlight(d.target)}
  else if(d.type==='ANNOTATE_ELEMENT'){var at=K.$(d.target);if(!(at&&at.closest('#ready')))K.begin();K.annotate(d.target,d.content)}
  else if(d.type==='REVEAL_ELEMENT'){K.begin();K.reveal(d.target)}});

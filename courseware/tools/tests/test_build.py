@@ -1,9 +1,13 @@
 import hashlib
+import io
 import json
 from pathlib import Path
 import shutil
 import tempfile
 import unittest
+import wave
+
+from PIL import Image
 
 from courseware.tools import build, check
 
@@ -101,6 +105,48 @@ class BuildTests(unittest.TestCase):
             build.finish(draft, self.out, {})
         self.assertEqual(caught.exception.args[0], 'audio_missing')
 
+    def test_build_passes_the_opt_in_only_to_a_teacher_demo_state(self):
+        self.change(lambda lesson: lesson['scenes'][1]['script'].append(
+            {'setState': {'pause': False}, 'waitForDemoResult': True}))
+        actions = self.prepare()['body']['scenes'][1]['actions']
+        self.assertEqual(actions[-1], {'id': actions[-1]['id'], 'type': 'widget_setState',
+                                      'state': {'pause': False}, 'waitForDemoResult': True})
+        self.assertTrue(all('waitForDemoResult' not in action for action in actions[:-1]))
+        self.change(lambda lesson: lesson['scenes'][1]['script'][-1].update(setState={'demo': False}))
+        with self.assertRaisesRegex(build.BuildError, 'waitForDemoResult'):
+            self.prepare()
+
+    def test_held_demo_binds_a_registered_recording_and_rejects_missing_hold(self):
+        (self.lesson / 'pages/play.js').write_text("K.game({demoOnce: true, draw() {}}); K.ready({title:'开始'});")
+        recording = self.lesson / 'assets/held.wav'
+        with wave.open(str(recording), 'wb') as file:
+            file.setparams((1, 2, 24000, 0, 'NONE', 'not compressed'))
+            file.writeframes(b'\0\0' * 240)
+        sha256 = hashlib.sha256(recording.read_bytes()).hexdigest()
+
+        def add_cue(lesson):
+            lesson['audio'] = {'first-demo': {'file': 'assets/held.wav', 'sha256': sha256}}
+            lesson['scenes'][1]['script'] += [
+                {'setState': {'demo': True, 'pause': True, 'level': 1}},
+                {'setState': {'pause': False}, 'waitForDemoResult': True, 'demoRecording': 'first-demo'},
+            ]
+        self.change(add_cue)
+        draft = self.prepare()
+        body = build.finish(draft, self.out, self.clips(draft))
+        action = body['scenes'][1]['actions'][-1]
+        self.assertEqual(action['demoRecording'], {
+            'sha256': sha256,
+            'audioUrl': f'/api/classroom-media/stage-test/media/recording-{sha256}.wav',
+        })
+        self.assertEqual((self.out / 'media' / f'recording-{sha256}.wav').read_bytes(), recording.read_bytes())
+        self.assertNotIn('widget_demo_recording_invalid', {i['code'] for i in check.check_classroom(body, self.out / 'media')})
+        self.change(lambda lesson: lesson['scenes'][1]['script'][-1].update(demoRecording='unknown'))
+        with self.assertRaisesRegex(build.BuildError, 'audio_asset_missing'):
+            self.prepare()
+        self.change(lambda lesson: lesson['scenes'][1]['script'].pop(-2))
+        with self.assertRaisesRegex(build.BuildError, 'requires a held first demonstration'):
+            self.prepare()
+
     def test_a_line_can_be_spoken_by_a_companion_with_its_own_voice(self):
         def add_lines(lesson):
             scene = lesson['scenes'][0]
@@ -164,6 +210,76 @@ class BuildTests(unittest.TestCase):
         with self.assertRaises(build.BuildError) as caught:
             self.prepare()
         self.assertEqual(caught.exception.args[0], 'roster_invalid')
+
+    def png_asset(self):
+        output = io.BytesIO()
+        Image.new('RGB', (32, 24), '#c07838').save(output, format='PNG')
+        raw = output.getvalue()
+        (self.lesson / 'assets/picture.png').write_bytes(raw)
+        return raw
+
+    def test_file_image_can_keep_either_exact_png_digest_name(self):
+        raw = self.png_asset()
+        sha = hashlib.sha256(raw).hexdigest()
+        for name in (sha + '.png', 'pic-' + sha + '.png'):
+            with self.subTest(name=name):
+                self.out = self.root / name.removesuffix('.png')
+                def edit(lesson):
+                    lesson['images']['picture']['mediaName'] = name
+                    lesson['scenes'][2]['questions'][0]['options']['A']['visual'] = {
+                        'kind': 'asset', 'image': 'picture', 'alt': '原图'}
+                self.change(edit)
+                draft = self.prepare()
+                url = '/api/classroom-media/stage-test/media/' + name
+                self.assertIn(url, draft['body']['scenes'][1]['content']['html'])
+                visual = draft['body']['scenes'][2]['content']['questions'][0]['optionVisuals']['A']
+                self.assertEqual(visual, {'kind': 'image', 'src': url, 'alt': '原图'})
+                self.assertEqual((self.out / 'media' / name).read_bytes(), raw)
+                body = build.finish(draft, self.out, self.clips(draft))
+                self.assertEqual(body['scenes'][2]['content']['questions'][0]['optionVisuals']['A'], visual)
+                self.assertEqual((self.out / 'media' / name).read_bytes(), raw)
+
+    def test_file_image_media_name_is_opt_in_and_default_remains_prefixed(self):
+        raw = self.png_asset()
+        draft = self.prepare()
+        name = 'pic-' + hashlib.sha256(raw).hexdigest() + '.png'
+        self.assertEqual((self.out / 'media' / name).read_bytes(), raw)
+        self.assertIn('/media/' + name, draft['body']['scenes'][1]['content']['html'])
+
+    def test_file_image_media_name_rejects_forgery_types_and_paths(self):
+        raw = self.png_asset()
+        sha = hashlib.sha256(raw).hexdigest()
+        bad = [None, True, 7, [], {}, '', '0' * 64 + '.png', sha.upper() + '.png',
+               sha + '.PNG', sha + '.jpg', sha + '.png?x=1', sha + '.png\n',
+               '../' + sha + '.png', '/' + sha + '.png', 'media/' + sha + '.png',
+               '..\\' + sha + '.png', '%2f' + sha + '.png']
+        for value in bad:
+            with self.subTest(value=value):
+                self.change(lambda lesson: lesson['images']['picture'].update(mediaName=value))
+                with self.assertRaises(build.BuildError) as caught:
+                    self.prepare()
+                self.assertEqual(caught.exception.args[0], 'image_missing')
+        self.assertFalse((self.out / (sha + '.png')).exists())
+
+    def test_media_name_cannot_enable_non_png_or_other_image_types(self):
+        raw = self.png_asset()
+        fake = b'\x89PNG\r\n\x1a\n' + b'\0\0\0\rIHDR' + (32).to_bytes(4, 'big') + (24).to_bytes(4, 'big')
+        output = io.BytesIO()
+        Image.new('RGB', (32, 24)).save(output, format='JPEG')
+        for data in (b'not a PNG', output.getvalue(), fake):
+            with self.subTest(data=data[:8]):
+                (self.lesson / 'assets/picture.png').write_bytes(data)
+                self.change(lambda lesson: lesson['images']['picture'].update(
+                    mediaName=hashlib.sha256(data).hexdigest() + '.png'))
+                with self.assertRaises(build.BuildError) as caught:
+                    self.prepare()
+                self.assertEqual(caught.exception.args[0], 'image_missing')
+        (self.lesson / 'assets/picture.png').write_bytes(raw)
+        self.change(lambda lesson: lesson['images'].update(picture={
+            'glyph': {'text': '字'}, 'mediaName': hashlib.sha256(raw).hexdigest() + '.png'}))
+        with self.assertRaises(build.BuildError) as caught:
+            self.prepare()
+        self.assertEqual(caught.exception.args[0], 'image_missing')
 
     def test_cli_round_trip(self):
         self.assertEqual(build.main(['prepare', '--lesson', str(self.lesson), '--out', str(self.out), '--stage-id', 'stage-test', '--now-ms', '123']), 0)

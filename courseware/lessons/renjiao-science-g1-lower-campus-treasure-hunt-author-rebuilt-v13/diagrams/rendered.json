@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "mira.courseware.lesson-diagrams.v1",
+  "renderer": "diagrams/layout.py",
+  "rendererSha256": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+  "images": {
+    "teaching-map": {
+      "file": "assets/minimum/teaching-map.png",
+      "sha256": "23c10db96b7d9ba8240f48da962267354be7cda53d9f87997a06d0777ef04d23",
+      "sourceInputs": {
+        "maze-compass": "ba12dfcdc69a3623b220f824329b6d6c6282e77faf96c1fa0e34dc08e59b1932",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505",
+        "ochre-bench": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "blue-bucket": "981722814d7722d302dc5e80b6ba6d1343c91d407b0d356407bd74f15914017f"
+      },
+      "semantics": "Same east-then-north route; exact code geometry, larger original landmarks."
+    },
+    "wrong-map": {
+      "file": "assets/minimum/wrong-map.png",
+      "sha256": "72b85a0d3586c8692fd5002973bfb513b61b6102ccd1e3727914bbf159ba867f",
+      "sourceInputs": {
+        "maze-compass": "ba12dfcdc69a3623b220f824329b6d6c6282e77faf96c1fa0e34dc08e59b1932",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505",
+        "ochre-bench": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "blue-bucket": "981722814d7722d302dc5e80b6ba6d1343c91d407b0d356407bd74f15914017f"
+      },
+      "semantics": "The second leg goes south instead of north; other landmark positions are identical."
+    },
+    "route-comparison": {
+      "file": "assets/minimum/route-comparison.png",
+      "sha256": "64a9698125452725751eaaa756fa842d7035ec673da73942f1fdca4a240e97de",
+      "sourceInputs": {
+        "maze-compass": "ba12dfcdc69a3623b220f824329b6d6c6282e77faf96c1fa0e34dc08e59b1932",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505",
+        "ochre-bench": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "blue-bucket": "981722814d7722d302dc5e80b6ba6d1343c91d407b0d356407bd74f15914017f"
+      },
+      "semantics": "Both complete examples are simultaneously present."
+    },
+    "family-map": {
+      "file": "assets/minimum/family-map.png",
+      "sha256": "673c51100a16a7122f1abdc76c6ff34daa84ee48f63ed520b0e44d73f3d25920",
+      "sourceInputs": {
+        "q2-stimulus": "c615759a1fc4a5044fd7fd350f59fc4255c84b8fb5cd63343cf346b1dbf77aef",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505",
+        "treasure-tin": "06caf9dded2b8fefc6904cfc0213ec83de975b6257a42ff9b6bc96a1006b3c02",
+        "maze-compass": "ba12dfcdc69a3623b220f824329b6d6c6282e77faf96c1fa0e34dc08e59b1932"
+      },
+      "semantics": "Flag to plant north; plant to treasure east; no distances asserted."
+    },
+    "facing-comparison": {
+      "file": "assets/minimum/facing-comparison.png",
+      "sha256": "a2775fafcfc44f513682f410c784daa8b076004f46cdcd98bdfdf397ada44d2a",
+      "sourceInputs": {
+        "face-north-same-map": "be8f6f7b00515b166fef69efbef0b27f5ea1c087dd636e634bdea264ebe48082",
+        "face-east-same-map": "b9ad5efd14020ed2a254d4e07e212afe734d6c8eea35898d027cd76f9d7a2dd0",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "plum-drum": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+        "wind-chime": "4e06b2a8d56ec05882b0f2932caea49af9e2788b08a1c91929242d22b10a8f45",
+        "maze-compass": "ba12dfcdc69a3623b220f824329b6d6c6282e77faf96c1fa0e34dc08e59b1932"
+      },
+      "semantics": "Same landmark positions, heading changes, red heading and blue right-hand direction."
+    },
+    "checkpoint-top-reading": {
+      "file": "assets/minimum/checkpoint-top-reading.png",
+      "sha256": "aa83a231ccb949c44e76ec663aee30e8330aaa33453e89b30ed9e80231494249",
+      "sourceInputs": {
+        "checkpoint-top-reading": "5f1107d775207d908c385caa7126124be171435c64bd112773c2923d841f2da9",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "ochre-bench": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f"
+      },
+      "semantics": "Original view context above; its two public landmarks enlarged below. Not a real-campus photograph."
+    },
+    "checkpoint-front-reading": {
+      "file": "assets/minimum/checkpoint-front-reading.png",
+      "sha256": "8de75eff9457fc5bb52ce5478d3316960a4ee9d568f5086b02491585b1189ee2",
+      "sourceInputs": {
+        "checkpoint-front-reading": "28b35907aecb771d042b304a388bcacadfb1c8691bcb35d990ed7e78e0833f41",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "ochre-bench": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f"
+      },
+      "semantics": "Original view context above; its two public landmarks enlarged below. Not a real-campus photograph."
+    },
+    "checkpoint-top-music": {
+      "file": "assets/minimum/checkpoint-top-music.png",
+      "sha256": "ff426bc9ccc0e01f17e6710da9d8bef97db4f8c03d9f4a62523b74e373472972",
+      "sourceInputs": {
+        "checkpoint-top-music": "65056145734252febb2778e637744cbaa79451cf8bf111774c52033b3d3a58e9",
+        "plum-drum": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505"
+      },
+      "semantics": "Original view context above; its two public landmarks enlarged below. Not a real-campus photograph."
+    },
+    "checkpoint-front-music": {
+      "file": "assets/minimum/checkpoint-front-music.png",
+      "sha256": "c781472d7dcb9ae25e893126b219a6bc8d5300cf4fe60d0d73f98913698d5c78",
+      "sourceInputs": {
+        "checkpoint-front-music": "c8bebd1792463f21f10f48449ed2cca4a344829fd07308e8ca39b126f4c4cc52",
+        "plum-drum": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505"
+      },
+      "semantics": "Original view context above; its two public landmarks enlarged below. Not a real-campus photograph."
+    },
+    "checkpoint-top-studio": {
+      "file": "assets/minimum/checkpoint-top-studio.png",
+      "sha256": "4cab1cbd0b5f2a40c4b641b66f0292eb81fbb0447114cbdd0ec8b46270a20587",
+      "sourceInputs": {
+        "checkpoint-top-studio": "36c9a9f1aca61d57c7b47aeedaade3656ae0970536884b7786b06980f1456b3a",
+        "wood-palette": "aebd9ee253efe35540fd5547bf416d4c6ec540e0cb4b9c434c32fae842b6be6d"
+      },
+      "semantics": "Original view context above; its two public landmarks enlarged below. Not a real-campus photograph."
+    },
+    "checkpoint-front-studio": {
+      "file": "assets/minimum/checkpoint-front-studio.png",
+      "sha256": "8f52e361ad7b7a44beb0a8a5feb39d84f1285580b56fdc5dafbd9658b260de2e",
+      "sourceInputs": {
+        "checkpoint-front-studio": "3bf53063ead4a0d7ee6360260caa9f912162f6413dc55a594fb2d55089d5e4af",
+        "wood-palette": "aebd9ee253efe35540fd5547bf416d4c6ec540e0cb4b9c434c32fae842b6be6d"
+      },
+      "semantics": "Original view context above; its two public landmarks enlarged below. Not a real-campus photograph."
+    },
+    "two-frontages": {
+      "file": "assets/minimum/two-frontages.png",
+      "sha256": "547f606a0d77f236214d378ff625a485e022a9df2ab2e900609fc5697d2feaa5",
+      "sourceInputs": {
+        "checkpoint-front-reading": "28b35907aecb771d042b304a388bcacadfb1c8691bcb35d990ed7e78e0833f41",
+        "checkpoint-front-music": "c8bebd1792463f21f10f48449ed2cca4a344829fd07308e8ca39b126f4c4cc52",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "ochre-bench": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f",
+        "plum-drum": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505"
+      },
+      "semantics": "Two different frontages, both actually present."
+    },
+    "same-place-pair": {
+      "file": "assets/minimum/same-place-pair.png",
+      "sha256": "62eae06709d07bf8974102568d937f27ebfe16d6d06effcc5405f20acfbae225",
+      "sourceInputs": {
+        "checkpoint-top-reading": "5f1107d775207d908c385caa7126124be171435c64bd112773c2923d841f2da9",
+        "checkpoint-front-reading": "28b35907aecb771d042b304a388bcacadfb1c8691bcb35d990ed7e78e0833f41",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "ochre-bench": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f"
+      },
+      "semantics": "Two actual views of the same reading place, including the same book and bench details."
+    }
+  }
+}

@@ -2,8 +2,9 @@ import json
 import os
 import tempfile
 import unittest
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
+from datetime import datetime
 from hashlib import sha256
 from io import StringIO
 from pathlib import Path
@@ -62,13 +63,16 @@ class VerifyDeltaTest(unittest.TestCase):
             {'id': 'keyPoint', 'verdict': 'taught', 'taughtAt': '2', 'issue': None},
         ]
 
-    def baseline(self):
-        requests = verify.build_requests(self.prior, self.notes, media=self.prior_media, teaching=True)
+    def baseline(self, *, speech_context_version=0):
+        requests = verify.build_requests(self.prior, self.notes, media=self.prior_media, teaching=True,
+                                         speech_context_version=speech_context_version)
         value = {'schemaVersion': verify.EVIDENCE_SCHEMA,
                  'inputSha256': verify.evidence_input_hash(self.prior, requests),
                  'reviewedBodySha256': verify.body_hash(self.prior), 'notesSha256': verify.body_hash(self.notes),
                  'model': verify.VERIFIER_MODEL, 'effort': verify.VERIFIER_EFFORT,
                  'ranAt': '2026-11-10T15:00:00+00:00', 'verdicts': self.verdicts}
+        if speech_context_version:
+            value['speechContextVersion'] = speech_context_version
         raw = (json.dumps(value, indent=2) + '\n').encode()
         return raw, sha256(raw).hexdigest()
 
@@ -91,6 +95,290 @@ class VerifyDeltaTest(unittest.TestCase):
         runner.assert_called_once()
         self.assertEqual(runner.call_args.args[0], (plan or self.plan()).requests)
         return receipt, evidence
+
+    def test_opt_in_completed_delta_chain_replays_and_rejects_tampering(self):
+        _, first = self.run_fixture()
+        raw = json.dumps(first).encode()
+        current = deepcopy(self.body)
+        current['scenes'][1]['actions'][0]['text'] = 'Count each object carefully.'
+        args = dict(body=current, notes=self.notes, media=self.media, prior_body=self.body,
+                    prior_notes=self.notes, prior_media=self.media, prior_evidence=raw,
+                    prior_evidence_sha256=sha256(raw).hexdigest(), prior_evidence_policy_version=2)
+        plan = verify_delta.plan_review(**args)
+        self.assertIn(('speech', ['c']), self.selected(plan))
+        self.assertNotIn(('speech', ['a']), self.selected(plan))
+        verdicts = []
+        for request in plan.requests:
+            for item in request['items']:
+                verdicts.append({'id': item['id'], 'ok': True, 'issue': None} if request['kind'] == 'speech'
+                                else {'id': item['id'], 'verdict': 'taught', 'taughtAt': '2', 'issue': None})
+        with patch.object(verify, 'run_requests', return_value=verdicts):
+            receipt, second = verify_delta.run_review(plan)
+        self.assertEqual(second['priorEvidencePolicyVersion'], 2)
+        self.assertEqual(verify_delta.replay(current, self.notes, self.media, second), receipt)
+        self.assertEqual((receipt['speechChecked'], receipt['questionsChecked'], receipt['goalsChecked']), (3, 1, 3))
+        third_body = deepcopy(current)
+        third_body['scenes'][0]['actions'][1]['text'] = 'Now sort the cards.'
+        second_raw = json.dumps(second).encode()
+        third = verify_delta.plan_review(**{**args, 'body': third_body, 'prior_body': current,
+            'prior_evidence': second_raw, 'prior_evidence_sha256': sha256(second_raw).hexdigest()})
+        self.assertTrue(third.requests)
+        self.assertIn(('speech', ['b']), self.selected(third))
+        for mutation in (
+            lambda e: e.update(state='started_outcome_unconfirmed'),
+            lambda e: e.update(reviewedBodySha256='0' * 64),
+            lambda e: e['deltaVerdicts'].pop(),
+            lambda e: e['prior']['pictures'].update({'option.png': '0' * 64}),
+            lambda e: e.update(model='another-model'),
+        ):
+            bad = deepcopy(first); mutation(bad); data = json.dumps(bad).encode()
+            with self.assertRaises((ValueError, KeyError)):
+                verify_delta.plan_review(**{**args, 'prior_evidence': data, 'prior_evidence_sha256': sha256(data).hexdigest()})
+        with self.assertRaises(ValueError):
+            verify_delta.plan_review(**{**args, 'prior_evidence_policy_version': 1})
+
+    def repeated_picture_fixture(self):
+        for body in (self.prior, self.body):
+            for scene in body['scenes'][:2]:
+                scene['content'] = {'canvas': slides.canvas([{
+                    'id': 'picture', 'type': 'image',
+                    'src': '/api/classroom-media/stage/media/option.png',
+                }])}
+
+    def delta_cli_args(self, command='plan', *, prior_speech_context_version=0, **options):
+        raw, pin = self.baseline(speech_context_version=prior_speech_context_version)
+        for name, value in [('body', self.body), ('prior-body', self.prior), ('notes', self.notes)]:
+            (self.root / (name + '.json')).write_text(json.dumps(value))
+        (self.root / 'prior-evidence.json').write_bytes(raw)
+        args = [command, '--body', str(self.root / 'body.json'), '--notes', str(self.root / 'notes.json'),
+                '--prior-body', str(self.root / 'prior-body.json'),
+                '--prior-evidence', str(self.root / 'prior-evidence.json'), '--prior-evidence-sha256', pin,
+                '--media', str(self.media), '--prior-media', str(self.prior_media)]
+        for key, value in options.items():
+            args.extend(['--' + key.replace('_', '-'), str(value)])
+        return args
+
+    def test_cli_warns_once_for_a_new_namespace_without_reusing_unchanged_speech(self):
+        self.body = deepcopy(self.prior)
+        self.repeated_picture_fixture()
+        raw, pin = self.baseline(speech_context_version=3)
+        stable = self.plan(prior_evidence=raw, prior_evidence_sha256=pin, speech_context_version=3)
+        self.assertNotIn('speech', dict(self.selected(stable)))
+
+        self.body['stage']['id'] = 'renamed-stage'
+        for scene in self.body['scenes'][:2]:
+            elements = scene['content']['canvas']['elements']
+            elements[0]['src'] = '/api/classroom-media/renamed-stage/media/option.png'
+            scene['content']['canvas'] = slides.canvas(elements)
+        self.body['scenes'][2]['content']['questions'][0]['optionVisuals']['A']['src'] = (
+            '/api/classroom-media/renamed-stage/media/option.png')
+        self.assertNotEqual(self.body['scenes'][0]['content']['canvas']['id'],
+                            self.prior['scenes'][0]['content']['canvas']['id'])
+        self.assertEqual(verify_delta._changed_scenes(self.prior, self.body), set())
+        plan = self.plan(prior_evidence=raw, prior_evidence_sha256=pin, speech_context_version=3,
+                         delta_request_policy_version=2)
+        self.assertEqual(dict(self.selected(plan))['speech'], ['a', 'b', 'c'])
+
+        with redirect_stdout(StringIO()) as stdout, redirect_stderr(StringIO()) as stderr:
+            self.assertEqual(verify_delta.main(self.delta_cli_args(prior_speech_context_version=3)), 0)
+        warning = stderr.getvalue()
+        self.assertEqual(len(warning.splitlines()), 1)
+        self.assertIn("'stage'", warning)
+        self.assertIn("'renamed-stage'", warning)
+        self.assertIn('media', warning.lower())
+        self.assertIn('canvas', warning.lower())
+        self.assertEqual(json.loads(stdout.getvalue())['inputSha256'], plan.input_sha256)
+
+        verdicts = verify_delta._verdict_index(plan.full, self.verdicts)
+        verdicts['teaching', 'keyPoint'] = self.fresh[-1]
+        fresh = [verdicts[request['kind'], item['id']]
+                 for request in plan.requests for item in request['items']]
+        out, evidence = self.root / 'receipt.json', self.root / 'evidence.json'
+        args = self.delta_cli_args('run', prior_speech_context_version=3, out=out, save_evidence=evidence,
+                                   expected_input_sha256=plan.input_sha256)
+        with (patch.object(verify_delta, '_run_requests', return_value=fresh) as runner,
+              redirect_stdout(StringIO()), redirect_stderr(StringIO()) as stderr):
+            self.assertEqual(verify_delta.main(args), 0)
+        self.assertEqual(stderr.getvalue(), warning)
+        runner.assert_called_once_with(plan, 1)
+        self.assertEqual(verify_delta.replay(self.body, self.notes, self.media, json.loads(evidence.read_bytes())),
+                         json.loads(out.read_bytes()))
+
+    def test_cli_is_quiet_when_a_revision_keeps_its_namespace(self):
+        with redirect_stdout(StringIO()) as stdout, redirect_stderr(StringIO()) as stderr:
+            self.assertEqual(verify_delta.main(self.delta_cli_args()), 0)
+        self.assertEqual(stderr.getvalue(), '')
+        self.assertTrue(json.loads(stdout.getvalue())['requests'])
+
+    def test_cli_default_plan_deduplicates_repeated_picture_references(self):
+        self.repeated_picture_fixture()
+        old_plan = self.plan(speech_context_version=3)
+        self.assertTrue(any(len(r['images']) > len(set(r['images'])) for r in old_plan.requests))
+        with redirect_stdout(StringIO()) as output:
+            self.assertEqual(verify_delta.main(self.delta_cli_args(speech_context_version=3)), 0)
+        result = json.loads(output.getvalue())
+        self.assertEqual([r['images'] for r in result['requests']],
+                         [len(set(r['images'])) for r in old_plan.requests])
+        self.assertEqual(result['deltaRequestPolicyVersion'], 2)
+        with redirect_stdout(StringIO()) as output:
+            self.assertEqual(verify_delta.main(self.delta_cli_args(
+                speech_context_version=3, delta_request_policy_version=1)), 0)
+        legacy = json.loads(output.getvalue())
+        self.assertNotIn('deltaRequestPolicyVersion', legacy)
+        self.assertEqual([r['images'] for r in legacy['requests']],
+                         [len(r['images']) for r in old_plan.requests])
+
+    def test_policy_two_keeps_full_attachment_order_names_and_quantity_bindings(self):
+        images = [str(self.media / name) for name in ('first.png', 'same-bytes.png', 'unused.png')]
+        request = verify._request('speech', [
+            {'id': 'omit', 'text': 'Before.', 'pictures': [{'for': 'before', 'attachment': 1}]},
+            {'id': 'keep', 'text': 'Compare.', 'pictures': [
+                {'for': 'right', 'attachment': 2}, {'for': 'left', 'attachment': 1},
+                {'for': 'right-again', 'attachment': 2}, {'for': 'quantity', 'count': 3}]},
+        ], self.notes, images=images, speech_context_version=3)
+        original = deepcopy(request)
+        requests = verify_delta._subset([request], {('speech', 'keep')}, self.body, self.notes,
+                                        delta_request_policy_version=2)
+        self.assertEqual(request, original)
+        self.assertEqual(requests[0]['images'], images[:2])
+        self.assertEqual(requests[0]['items'][0]['pictures'], [
+            {'for': 'right', 'attachment': 2}, {'for': 'left', 'attachment': 1},
+            {'for': 'right-again', 'attachment': 2}, {'for': 'quantity', 'count': 3}])
+        # Equal bytes under distinct names remain distinct registered attachments.
+        pictures = {name: 'a' * 64 for name in images}
+        self.assertEqual(verify_delta._item_index(requests, pictures)['speech', 'keep'],
+                         verify_delta._item_index([request], pictures)['speech', 'keep'])
+
+    def test_policy_two_preserves_existing_speech_batches_and_51_unique_images(self):
+        scene = deepcopy(self.prior['scenes'][0])
+        scene['actions'] = [{'id': f'line-{n}', 'type': 'speech', 'text': f'Look at picture {n}.'}
+                            for n in range(81)]
+        scene['content'] = {'canvas': slides.canvas([
+            {'id': f'image-{n}', 'type': 'image', 'src': f'/api/classroom-media/stage/media/{n}.png'}
+            for n in range(51)])}
+        body = {'stage': self.prior['stage'], 'scenes': [scene]}
+        full = verify.build_requests(body, self.notes, media=self.media, teaching=True,
+                                     check_files=False, speech_context_version=3)
+        selected = {(r['kind'], item['id']) for r in full for item in r['items']}
+        requests = verify_delta._subset(full, selected, body, self.notes, delta_request_policy_version=2)
+        self.assertEqual([len(r['items']) for r in requests if r['kind'] == 'speech'], [40, 40, 1])
+        self.assertTrue(all(len(r['images']) == len(set(r['images'])) == 51 for r in requests))
+        self.assertEqual(requests, full)
+
+    def test_policy_two_records_replays_and_rejects_changed_or_unknown_policy(self):
+        # No repeated attachments here: the policy must still be hash-bound.
+        plan = self.plan(delta_request_policy_version=2)
+        self.assertEqual(plan.requests, self.plan().requests)
+        self.assertNotEqual(verify_delta._request_hashes(plan), verify_delta._request_hashes(self.plan()))
+        with patch.object(verify_delta, '_run_requests', return_value=self.fresh):
+            receipt, evidence = verify_delta.run_review(plan)
+        self.assertEqual(evidence['deltaRequestPolicyVersion'], 2)
+        self.assertEqual(verify_delta.replay(self.body, self.notes, self.media, evidence), receipt)
+        for marker in (1, 'missing'):
+            damaged = deepcopy(evidence)
+            if marker == 'missing':
+                damaged.pop('deltaRequestPolicyVersion')
+            else:
+                damaged['deltaRequestPolicyVersion'] = marker
+            with self.subTest(marker=marker), self.assertRaisesRegex(ValueError, 'Delta requests do not match'):
+                verify_delta.replay(self.body, self.notes, self.media, damaged)
+        for unsupported in (0, 3, '2', True, None):
+            with self.subTest(unsupported=unsupported):
+                with self.assertRaisesRegex(ValueError, 'Unsupported delta request policy version'):
+                    verify_delta.replay(self.body, self.notes, self.media,
+                                        {**evidence, 'deltaRequestPolicyVersion': unsupported})
+        plan.delta_request_policy_version = 3
+        with patch.object(verify_delta, '_run_requests') as runner:
+            with self.assertRaisesRegex(ValueError, 'Unsupported delta request policy version'):
+                verify_delta.run_review(plan)
+        runner.assert_not_called()
+
+    def test_cli_started_claim_retains_policy_after_an_unconfirmed_call(self):
+        self.repeated_picture_fixture()
+        plan = self.plan(speech_context_version=3, delta_request_policy_version=2)
+        out, evidence = self.root / 'receipt.json', self.root / 'evidence.json'
+        args = self.delta_cli_args('run', speech_context_version=3, out=out, save_evidence=evidence,
+                                   expected_input_sha256=plan.input_sha256)
+        with (patch.object(verify_delta, '_run_requests', side_effect=RuntimeError('unconfirmed')) as runner,
+              redirect_stderr(StringIO()) as errors, self.assertRaises(SystemExit) as status):
+            verify_delta.main(args)
+        self.assertEqual(status.exception.code, 2)
+        self.assertIn('unconfirmed', errors.getvalue())
+        runner.assert_called_once()
+        started = json.loads(evidence.read_text())
+        self.assertEqual(started['state'], 'started_outcome_unconfirmed')
+        self.assertEqual(started['deltaRequestPolicyVersion'], 2)
+        self.assertEqual(started['deltaRequestSha256'], verify_delta._request_hashes(plan))
+        self.assertFalse(out.exists())
+
+    def test_policy_two_append_inherits_its_frozen_request_policy(self):
+        second_plan = self.plan(delta_request_policy_version=2)
+        second_verdicts = deepcopy(self.fresh)
+        second_verdicts[1].update(verdict='weak', issue='Show the color clue aloud.')
+        second_verdicts[2].update(taughtAt='1,2')
+        with patch.object(verify_delta, '_run_requests', return_value=second_verdicts):
+            _, second = verify_delta.run_review(second_plan)
+        prior = json.dumps(second, ensure_ascii=False, indent=2).encode()
+        body = deepcopy(self.body)
+        body['scenes'][0]['actions'][0]['text'] += ' Follow the red edge.'
+        body['scenes'][0]['actions'][1]['text'] += ' Follow me once.'
+        fields = self.append_fields(body, prior)
+        plan = verify_delta.plan_review(**fields)
+        self.assertEqual(plan.delta_request_policy_version, 2)
+        with patch.object(verify_delta, '_run_requests', return_value=[deepcopy(self.verdicts[i]) for i in (0, 1, 5)]):
+            receipt, evidence = verify_delta.run_review(plan)
+        self.assertEqual(evidence['deltaRequestPolicyVersion'], 2)
+        self.assertEqual(verify_delta.replay(body, self.notes, self.media, evidence), receipt)
+        with self.assertRaisesRegex(ValueError, 'frozen append authorization cannot change the delta request policy'):
+            verify_delta.plan_review(**fields, delta_request_policy_version=1)
+        damaged = {**evidence, 'deltaRequestPolicyVersion': 1}
+        with self.assertRaisesRegex(ValueError, 'frozen append authorization cannot change the delta request policy'):
+            verify_delta.replay(body, self.notes, self.media, damaged)
+
+    def test_legacy_request_policies_keep_original_v0_to_v3_and_append_bytes(self):
+        # Captured from the unmodified v1 scheduler, including repeated pictures.
+        expected = {
+            0: ('d22f4a40e84ad229f840e8b997ad9c3e185bbc9c4114ba2c3b39d704e54e9ae5',
+                '52151f2b0ce5ef86eff2d51f81ac6b3f91de17256c5e37f883ae0591a013008c'),
+            1: ('e1a5467028388cf7d2e4d6f269d8c15e426bf2c882004b3d1f3f62fbbd217f85',
+                '385b39a9f9ea00fa780503bc06953564c0e2df56770f243cbc29574e09a5c9a5'),
+            2: ('8ac3fd119ddc4992ada803084e06b60b81fcf3aa7cdeee98e74be049e43e70a8',
+                'bb111e3ccd818b84f75fb59fe9894ddf473df8c7c4959c8727b0e34bf560fb77'),
+            3: ('56d61fe6bc402cfc6b8a42a7589baae0071d72529f6a240cf1d2d501006a2ef9',
+                'cdd496ba7aee5c03c74033c68793e3ee88b44ec65931adc9f205a636d7a0aeeb'),
+        }
+        with patch.object(verify_delta, 'datetime', wraps=datetime) as clock:
+            clock.now.return_value = datetime.fromisoformat('2026-11-20T01:02:03+00:00')
+            for version, digests in expected.items():
+                fixture = VerifyDeltaTest()
+                fixture.setUp()
+                try:
+                    fixture.repeated_picture_fixture()
+                    raw, pin = fixture.baseline(speech_context_version=version)
+                    plan = fixture.plan(prior_evidence=raw, prior_evidence_sha256=pin, speech_context_version=version)
+                    fresh = [{'id': i['id'], 'ok': True, 'issue': None} if r['kind'] == 'speech' else
+                             {'id': i['id'], 'verdict': 'taught', 'taughtAt': '1,2', 'issue': None}
+                             for r in plan.requests for i in r['items']]
+                    with patch.object(verify_delta, '_run_requests', return_value=fresh):
+                        receipt, evidence = verify_delta.run_review(plan)
+                    self.assertNotIn('deltaRequestPolicyVersion', evidence)
+                    replayed = verify_delta.replay(fixture.body, fixture.notes, fixture.media, evidence)
+                    for value, digest in ((evidence, digests[0]), (receipt, digests[1]), (replayed, digests[1])):
+                        self.assertEqual(sha256((json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()).hexdigest(), digest)
+                finally:
+                    fixture.doCleanups()
+            body, prior = self.append_fixture()
+            plan = verify_delta.plan_review(**self.append_fields(body, prior))
+            with patch.object(verify_delta, '_run_requests', return_value=[deepcopy(self.verdicts[i]) for i in (0, 1, 5)]):
+                receipt, evidence = verify_delta.run_review(plan)
+            self.assertNotIn('deltaRequestPolicyVersion', evidence)
+            replayed = verify_delta.replay(body, self.notes, self.media, evidence)
+            for value, digest in (
+                (evidence, 'f2ec080f3d9768dea8f1dc3765bb1b6959d965bf6cfe1868b3786593663475cd'),
+                (receipt, '4149b123f753d5c2e2fda70b934c41bd18d8acf9330970df3ee0f28e27ebd756'),
+                (replayed, '4149b123f753d5c2e2fda70b934c41bd18d8acf9330970df3ee0f28e27ebd756'),
+            ):
+                self.assertEqual(sha256((json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode()).hexdigest(), digest)
 
     def test_reuses_exact_old_verdicts_and_reviews_affected_and_previously_weak_targets(self):
         plan = self.plan()
@@ -137,6 +425,127 @@ class VerifyDeltaTest(unittest.TestCase):
     def test_removing_a_cited_speech_rechecks_the_goal(self):
         self.body['scenes'][1]['actions'].clear()
         self.assertIn('goal-2', dict(self.selected(self.plan()))['teaching'])
+
+    def question_disagreement_with_chinese_citations(self):
+        self.notes.update(objectives=['Sort', 'Count', 'Compare', 'Explain'], difficultPoint='Combine clues')
+        self.body = deepcopy(self.prior)
+        self.verdicts[3].update(solved='B', picturesMatch=False, issue='Misread the picture.')
+        self.verdicts[5:] = [
+            {'id': ident, 'verdict': 'taught', 'taughtAt': pages, 'issue': None}
+            for ident, pages in (
+                ('goal-1', '第1、2页'), ('goal-2', '第2页'), ('goal-3', '第1， 2页'),
+                ('goal-4', '第1,2页'), ('keyPoint', '第1、2、3页'), ('difficultPoint', '第2、3页'),
+            )
+        ]
+
+    def test_version_two_reviews_only_the_disputed_question_and_replays_with_original_verdicts(self):
+        self.question_disagreement_with_chinese_citations()
+        raw, pin = self.baseline(speech_context_version=3)
+        fields = {'prior_evidence': raw, 'prior_evidence_sha256': pin, 'speech_context_version': 3}
+        old_plan = self.plan(**fields)
+        self.assertEqual(self.selected(old_plan), [('question_solve', ['q']),
+            ('teaching', ['goal-1', 'goal-2', 'goal-3', 'goal-4', 'keyPoint', 'difficultPoint'])])
+        plan = self.plan(**fields, teaching_citation_version=2)
+        self.assertEqual(plan.requests, old_plan.requests[:1])
+        self.assertEqual(plan.input_sha256, old_plan.input_sha256)
+        self.assertEqual(len(plan.reused), 10)
+        for original in self.verdicts[5:]:
+            self.assertEqual(plan.reused['teaching', original['id']], original)
+        self.assertEqual(plan.teaching['keyPoint']['citedScenes'], [1, 2, 3])
+        corrected = {**self.verdicts[3], 'solved': 'A', 'picturesMatch': True, 'issue': None}
+        with patch.object(verify_delta, '_run_requests', return_value=[corrected]) as runner:
+            receipt, evidence = verify_delta.run_review(plan)
+        runner.assert_called_once_with(plan, 1)
+        self.assertEqual(evidence['teachingCitationVersion'], 2)
+        self.assertEqual(evidence['prior']['evidenceUtf8'].encode('utf-8'), raw)
+        self.assertEqual(evidence['prior']['evidenceSha256'], pin)
+        self.assertEqual(receipt['disagreements'], [])
+        self.assertEqual(verify_delta.replay(self.body, self.notes, self.media, evidence), receipt)
+        without_version = dict(evidence)
+        without_version.pop('teachingCitationVersion')
+        with self.assertRaisesRegex(ValueError, 'Delta requests do not match'):
+            verify_delta.replay(self.body, self.notes, self.media, without_version)
+        # Citation v3 is now an explicit opt-in; the next unknown version still rejects.
+        for unsupported in (0, 4, '2', True, None):
+            with self.subTest(unsupported=unsupported):
+                with self.assertRaisesRegex(ValueError, 'Unsupported teaching citation version'):
+                    self.plan(teaching_citation_version=unsupported)
+                with self.assertRaisesRegex(ValueError, 'Unsupported teaching citation version'):
+                    verify_delta.replay(self.body, self.notes, self.media,
+                                        {**evidence, 'teachingCitationVersion': unsupported})
+
+    def test_version_two_keeps_ambiguous_citations_and_incomplete_goals_in_review(self):
+        self.question_disagreement_with_chinese_citations()
+        for verdict, pages in zip(self.verdicts[5:], ('第1至2页', '第2、4页', '第1页，见上', '第1、1页', '第1页', '2, 3')):
+            verdict['taughtAt'] = pages
+        self.verdicts[-2].update(verdict='weak', issue='Show why the clue works.')
+        self.verdicts[-1].update(verdict='missing', issue='No explanation of the combined clues.')
+        plan = self.plan(teaching_citation_version=2)
+        self.assertEqual(dict(self.selected(plan))['teaching'], list(plan.teaching))
+        self.assertTrue(all(item['citedScenes'] is None for item in list(plan.teaching.values())[:4]))
+        self.assertTrue(plan.teaching['keyPoint']['priorFailed'])
+        self.assertTrue(plan.teaching['difficultPoint']['priorFailed'])
+        self.assertEqual(plan.teaching['difficultPoint']['citedScenes'], [2, 3])
+
+    def test_version_two_reviews_cited_scene_changes_and_changed_picture_bytes(self):
+        self.question_disagreement_with_chinese_citations()
+        self.body['scenes'][0]['actions'][0]['text'] += ' Show the blue card.'
+        plan = self.plan(teaching_citation_version=2)
+        self.assertEqual(plan.teaching['goal-1']['changedCitedScenes'], [1])
+        self.assertTrue(plan.teaching['goal-1']['reviewAgain'])
+        self.assertFalse(plan.teaching['goal-2']['reviewAgain'])
+        self.prior['scenes'][0]['content'] = {'canvas': slides.canvas([{
+            'id': 'exhibit', 'type': 'image', 'src': '/api/classroom-media/stage/media/teaching.png',
+        }])}
+        self.body = deepcopy(self.prior)
+        (self.prior_media / 'teaching.png').write_bytes(b'original slide picture')
+        (self.media / 'teaching.png').write_bytes(b'changed slide picture under the same name')
+        raw, pin = self.baseline(speech_context_version=3)
+        plan = self.plan(prior_evidence=raw, prior_evidence_sha256=pin, speech_context_version=3,
+                         teaching_citation_version=2)
+        self.assertTrue(plan.teaching['goal-1']['reviewAgain'])
+        self.assertIn('goal-1', dict(self.selected(plan))['teaching'])
+
+    def test_legacy_delta_selection_and_replayed_receipt_keep_identical_bytes(self):
+        self.question_disagreement_with_chinese_citations()
+        plan = self.plan()
+        corrected = {**self.verdicts[3], 'solved': 'A', 'picturesMatch': True, 'issue': None}
+        with (patch.object(verify_delta, '_run_requests', return_value=[corrected, *self.verdicts[5:]]),
+              patch.object(verify_delta, 'datetime', wraps=datetime) as clock):
+            clock.now.return_value = datetime.fromisoformat('2026-11-20T01:02:03+00:00')
+            receipt, evidence = verify_delta.run_review(plan)
+        self.assertNotIn('teachingCitationVersion', evidence)
+        self.assertEqual(len(evidence['deltaRequestSha256']), 2)
+        # These hashes were captured from the CSV-only tool before introducing v2.
+        for name, value, expected in (
+            ('delta.json', evidence, 'e57254547dc9c41dae546097ef279901bd0e2b0ace396a52eb03bc1b49c1f430'),
+            ('receipt.json', receipt, '9fe860ddf57a6e63b1966c676e4911af6f0b29e9f272b3332463c26b8875920d'),
+            ('replayed.json', verify_delta.replay(self.body, self.notes, self.media, evidence),
+             '9fe860ddf57a6e63b1966c676e4911af6f0b29e9f272b3332463c26b8875920d'),
+        ):
+            path = self.root / name
+            verify_delta._write_json(path, value)
+            self.assertEqual(sha256(path.read_bytes()).hexdigest(), expected)
+
+    def test_current_speech_context_replays_after_an_explicit_downgrade(self):
+        self.question_disagreement_with_chinese_citations()
+        raw, pin = self.baseline(speech_context_version=3)
+        original = verify_delta._verdict_index(
+            verify.build_requests(self.prior, self.notes, media=self.prior_media, teaching=True, speech_context_version=3),
+            self.verdicts)
+        original['question_solve', 'q'] = {**self.verdicts[3], 'solved': 'A', 'picturesMatch': True, 'issue': None}
+        for version in (3, 0, 1):
+            with self.subTest(version=version):
+                plan = self.plan(prior_evidence=raw, prior_evidence_sha256=pin,
+                                 speech_context_version=version, teaching_citation_version=2)
+                fresh = [original[request['kind'], item['id']]
+                         for request in plan.requests for item in request['items']]
+                with patch.object(verify_delta, '_run_requests', return_value=fresh) as runner:
+                    receipt, evidence = verify_delta.run_review(plan)
+                runner.assert_called_once_with(plan, 1)
+                self.assertEqual(evidence['speechContextVersion'], version)
+                self.assertEqual(receipt['disagreements'], [])
+                self.assertEqual(verify_delta.replay(self.body, self.notes, self.media, evidence), receipt)
 
     def test_cli_rejects_unapproved_current_input_before_claim_or_runner(self):
         raw, pin = self.baseline()

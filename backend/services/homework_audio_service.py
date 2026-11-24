@@ -232,9 +232,22 @@ class HomeworkAudioService:
         fmt=result['format']
         if fmt=='wav':
             with wave.open(io.BytesIO(audio),'rb') as wav:
-                if wav.getnframes()<=0 or wav.getframerate()<=0:
+                # Streaming WAV headers may advertise a placeholder chunk size until EOF.
+                frame_width=wav.getnchannels()*wav.getsampwidth()
+                pcm=wav.readframes(len(audio)//frame_width)
+                if not pcm or len(pcm) % frame_width or wav.getframerate()<=0:
                     raise ValueError('empty WAV')
-                duration=round(wav.getnframes()/wav.getframerate()*1000)
+                frames=len(pcm)//frame_width
+                duration=round(frames/wav.getframerate()*1000)
+                if frames != wav.getnframes():
+                    if wav.getnframes()*frame_width <= 16*1024*1024:
+                        raise ValueError('truncated WAV')
+                    # Give players a seekable file. The original transport receipt keeps its bytes.
+                    output=io.BytesIO()
+                    with wave.open(output,'wb') as playable:
+                        playable.setparams(wav.getparams()._replace(nframes=frames))
+                        playable.writeframes(pcm)
+                    audio=output.getvalue()
         else:
             if not (audio.startswith(b'ID3') or audio[:2] in {b'\xff\xfb',b'\xff\xf3',b'\xff\xf2'}):
                 raise ValueError('invalid MP3')

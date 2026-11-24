@@ -30,7 +30,13 @@ describe("private student homework-photo proxy", () => {
     expect(mocks.refresh).toHaveBeenCalledWith(response, refreshed);
   });
 
-  it.each(["?childId=other", "?familyId=other", "?url=https://example.test/photo", "?token=parent", "?size=small"])("rejects query injection %s before requesting the backend", async (query) => {
+  it("loads the same child's saved grading frame for box coordinates", async () => {
+    mocks.backend.mockResolvedValue({ response: new Response("frame", { headers: { "Content-Type": "image/jpeg" } }) });
+    expect((await GET(request("?grading=1"), context)).status).toBe(200);
+    expect(mocks.backend).toHaveBeenCalledWith(expect.any(NextRequest), `/api/v2/student/learning/homework/${submissionId}/pages/${pageId}/image?grading=1`, { cache: "no-store" });
+  });
+
+  it.each(["?childId=other", "?familyId=other", "?url=https://example.test/photo", "?token=parent", "?size=small", "?grading=1&original=1", "?grading=1&grading=1"])("rejects query injection %s before requesting the backend", async (query) => {
     const response = await GET(request(query), context);
     expect(response.status).toBe(400);
     expect(response.headers.get("Cache-Control")).toBe("private, no-store");

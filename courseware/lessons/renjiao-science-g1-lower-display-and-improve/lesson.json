@@ -1,0 +1,935 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "展示与改进",
+  "description": "展示笔筒，按试用结果说出评价，画改法并对照两次观察。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小科老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#287B94",
+      "persona": "像和孩子并肩观察一样清楚地讲。"
+    }
+  },
+  "images": {
+    "share": {
+      "file": "assets/share.png"
+    },
+    "show": {
+      "file": "assets/show.png"
+    },
+    "capacity": {
+      "file": "assets/capacity.png"
+    },
+    "height": {
+      "file": "assets/height.png"
+    },
+    "before-side": {
+      "file": "assets/before-side.png"
+    },
+    "bench": {
+      "file": "assets/bench.png"
+    },
+    "after-side": {
+      "file": "assets/after-side.png"
+    },
+    "organization": {
+      "file": "assets/organization.png"
+    },
+    "before-top": {
+      "file": "assets/before-top.png"
+    },
+    "q1-a": {
+      "file": "assets/q1-a.png"
+    },
+    "q1-b": {
+      "file": "assets/q1-b.png"
+    },
+    "q1-c": {
+      "file": "assets/q1-c.png"
+    },
+    "q2-a": {
+      "file": "assets/q2-a.png"
+    },
+    "q2-b": {
+      "file": "assets/q2-b.png"
+    },
+    "q2-c": {
+      "file": "assets/q2-c.png"
+    },
+    "q3-a": {
+      "file": "assets/q3-a.png"
+    },
+    "q3-b": {
+      "file": "assets/q3-b.png"
+    },
+    "q3-c": {
+      "file": "assets/q3-c.png"
+    },
+    "q4-a": {
+      "file": "assets/q4-a.png"
+    },
+    "q4-b": {
+      "file": "assets/q4-b.png"
+    },
+    "q4-c": {
+      "file": "assets/q4-c.png"
+    },
+    "q5-a": {
+      "file": "assets/q5-a.png"
+    },
+    "q5-b": {
+      "file": "assets/q5-b.png"
+    },
+    "q5-c": {
+      "file": "assets/q5-c.png"
+    },
+    "q6-a": {
+      "file": "assets/q6-a.png"
+    },
+    "q6-b": {
+      "file": "assets/q6-b.png"
+    },
+    "q6-c": {
+      "file": "assets/q6-c.png"
+    },
+    "after-top": {
+      "file": "assets/after-top.png"
+    },
+    "repeat-top": {
+      "file": "assets/repeat-top.png"
+    },
+    "repeat-side": {
+      "file": "assets/repeat-side.png"
+    },
+    "notice-sticker": {
+      "file": "assets/notice-sticker.png"
+    },
+    "sort-cart": {
+      "file": "assets/sort-cart.png"
+    },
+    "sort-cart-push": {
+      "file": "assets/sort-cart-push.png"
+    },
+    "unstable": {
+      "file": "assets/unstable.png"
+    },
+    "stable-dock": {
+      "file": "assets/stable-dock.png"
+    },
+    "height-dock": {
+      "file": "assets/height-dock.png"
+    },
+    "capacity-dock": {
+      "file": "assets/capacity-dock.png"
+    },
+    "organization-dock": {
+      "file": "assets/organization-dock.png"
+    },
+    "home-layout-first": {
+      "file": "assets/home-layout-first.png"
+    },
+    "home-layout-revised": {
+      "file": "assets/home-layout-revised.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "share-example",
+      "title": "把你的笔筒介绍给伙伴",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "把你的笔筒介绍给伙伴",
+        "left": {
+          "heading": "做法",
+          "body": "旧纸筒和硬纸板"
+        },
+        "right": {
+          "heading": "用途",
+          "body": "长笔和短笔"
+        },
+        "left_picture": "share",
+        "right_picture": "show"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这只笔筒能帮我们做什么？嘴巴先说，手先别急着试。"
+        },
+        {
+          "say": "我用旧纸筒做筒身，用硬纸板做筒底，把纸筒固定在底上。"
+        },
+        {
+          "say": "它能把散在桌上的笔收在一起。我先说材料，再说用途。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "伙伴在看短笔。他建议我试一试，看看短笔能不能拿出来。"
+        },
+        {
+          "say": "我愿意听。先谢谢他，再用同一支短笔试一遍，看看手够不够得到。"
+        },
+        {
+          "say": "能收住笔是优点。如果手够不到，就把不好拿这件事记下来。"
+        }
+      ]
+    },
+    {
+      "key": "listen-and-test",
+      "title": "放进去了，怎么拿不出来",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "放进去了，怎么拿不出来",
+        "left": {
+          "heading": "装进去",
+          "body": "和容量有关"
+        },
+        "right": {
+          "heading": "拿出来",
+          "body": "看高度合不合适"
+        },
+        "left_picture": "capacity",
+        "right_picture": "height"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "两只筒看着都挺漂亮。都能装下同样的笔吗？我们先试装。"
+        },
+        {
+          "say": "把同一批笔放进去，全装得下，才算这次装得下。"
+        },
+        {
+          "say": "桌上还有笔没放进去。这个筒的容量就得再想一想。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "这次笔全装进了高筒，可短笔落到筒口下面，手够不到。"
+        },
+        {
+          "say": "这回遇到的是高度问题。给短笔一个矮格，笔头露出来就容易拿。"
+        },
+        {
+          "say": "用同一支短笔再试，才知道改矮的这格有没有帮上忙。"
+        }
+      ]
+    },
+    {
+      "key": "five-checks",
+      "title": "用五种眼光看笔筒",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "用五种眼光看笔筒",
+        "left": {
+          "heading": "试装取放",
+          "body": "看稳、够不够、好不好拿"
+        },
+        "right": {
+          "heading": "看收纳",
+          "body": "分开好找，外观整洁"
+        },
+        "left_picture": "before-side",
+        "right_picture": "organization-dock"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "给这只筒放入一把长尺。先猜它能不能站住，再用眼睛看。"
+        },
+        {
+          "say": "筒脚翘了，筒身斜了。这是站不稳的证据。把它轻轻扶好。"
+        },
+        {
+          "say": "还要看能装下多少，以及短笔放进去后手能不能顺利拿到。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看小夹子和笔有没有分开。夹子藏在笔下，就不容易找。"
+        },
+        {
+          "say": "看看边缘齐不齐、颜色是否整洁。外观是另一项，可以说自己的感受。"
+        },
+        {
+          "say": "选择一个优点和一条建议。用你看到的样子说明为什么这样说。"
+        }
+      ]
+    },
+    {
+      "key": "sort-evidence",
+      "title": "推着结果卡找评价格",
+      "type": "interactive",
+      "widgetType": "game",
+      "page": "sort-evidence",
+      "startImage": "bench",
+      "script": [
+        {
+          "say": "这里的卡是试用结果。我们要把它推到对应的评价格。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先看卡上的筒口。短笔头藏在里面，手够不着。"
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "矮格图说的是够不够得着，倒下的筒图说的是站不站稳。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我让小车走到卡后面，朝对的那一格推过去。"
+        },
+        {
+          "setState": {
+            "pause": false
+          }
+        },
+        {
+          "say": "这张图进了评价格。刚才看的是短笔的位置和能不能拿出来。"
+        },
+        {
+          "say": "从头交给你。先听每关要看哪两项，再把试用结果送过去。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        }
+      ],
+      "gameAudio": {
+        "sort-first": "sort-cues-2",
+        "sort-second": "sort-cues-3",
+        "sort-third": "sort-cues-4",
+        "sort-hint": "sort-cues-6",
+        "sort-help": "sort-cues-7",
+        "sort-praise": "sort-cues-8"
+      }
+    },
+    {
+      "key": "record-the-change",
+      "title": "画出要改的一个地方",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "画出要改的一个地方",
+        "left": {
+          "heading": "原来的筒",
+          "body": "装入后底边翘"
+        },
+        "right": {
+          "heading": "改法画出来",
+          "body": "加一块平整宽底"
+        },
+        "left_picture": "before-side",
+        "right_picture": "after-side"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "长尺放进原来的筒就偏向一边。你觉得哪一部分先改？"
+        },
+        {
+          "say": "先看底边。它一侧离开桌面，说明这次没站稳。"
+        },
+        {
+          "say": "于是我们先画宽平的底板，把筒固定在底板上。圈出新加的底。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "筒和尺的用途没换。还用同一把尺和两支笔，放在同一张桌上。"
+        },
+        {
+          "say": "从侧面看筒身直不直、底贴不贴桌。上面一张看看装的东西有没有换。"
+        },
+        {
+          "say": "如果换成另一把短尺，结果就不能只算到底板头上，所以用品保持一样。"
+        }
+      ]
+    },
+    {
+      "key": "photograph-the-retest",
+      "title": "同样装入，再拍两种角度",
+      "type": "interactive",
+      "widgetType": "game",
+      "page": "photograph-the-retest",
+      "startImage": "bench",
+      "script": [
+        {
+          "say": "这次观察的是课堂模型。我们拍下加宽底板前后的样子。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#photo-preview"
+        },
+        {
+          "say": "先猜窄底装进去会怎样。看小样辨认俯视和侧视。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我移动取景框，让整张图进框，才看得到筒、底和桌面。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "等画面转到小样要求的角度，再按圆快门留下一张。"
+        },
+        {
+          "setState": {
+            "pause": false
+          }
+        },
+        {
+          "say": "第一张拍好了。接着等另一角度，看看装的用品是不是同一批。"
+        },
+        {
+          "say": "现在轮到你。两种角度都拍到，才有一对照片可比。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        }
+      ],
+      "gameAudio": {
+        "photo-before": "sort-cues-9",
+        "photo-after": "photo-cues-2",
+        "photo-repeat": "photo-cues-3",
+        "photo-top": "photo-cues-4",
+        "photo-side": "photo-cues-6",
+        "photo-hint": "photo-cues-7",
+        "photo-help": "photo-cues-8",
+        "photo-praise": "photo-cues-9"
+      },
+      "observationCard": {
+        "title": "一尺两笔的改前改后记录",
+        "familyTask": "请和家人用干净、无尖角的空纸盒设计一种收纳。先画两个分区，试放适合的物品，再讲一处改法。需剪切或粘牢时请大人协助，家庭实际取放由家长观察。",
+        "levels": [
+          {
+            "label": "改前：窄底",
+            "trials": [
+              {
+                "id": "same-load",
+                "label": "同一把尺和两支笔",
+                "top": {
+                  "before-top": {
+                    "label": "窄底筒口；同一把尺和两支笔",
+                    "image": "before-top"
+                  }
+                },
+                "side": {
+                  "before-side": {
+                    "label": "筒身偏斜，底边一侧离桌",
+                    "image": "before-side"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "改后：固定宽底",
+            "trials": [
+              {
+                "id": "same-load",
+                "label": "同一把尺和两支笔",
+                "top": {
+                  "after-top": {
+                    "label": "宽底外沿；同一把尺和两支笔",
+                    "image": "after-top"
+                  }
+                },
+                "side": {
+                  "after-side": {
+                    "label": "宽底贴住桌面，筒身直",
+                    "image": "after-side"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "同样装入再试",
+            "trials": [
+              {
+                "id": "same-load",
+                "label": "同一把尺和两支笔",
+                "top": {
+                  "repeat-top": {
+                    "label": "同一把尺、两支笔，摆法相同",
+                    "image": "repeat-top"
+                  }
+                },
+                "side": {
+                  "repeat-side": {
+                    "label": "复试仍看到宽底贴桌、筒身直",
+                    "image": "repeat-side"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "sort-cues",
+      "title": "说出卡片告诉我们的事",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "说出卡片告诉我们的事",
+        "left": {
+          "heading": "两类结果",
+          "body": "稳不稳，好不好拿"
+        },
+        "right": {
+          "heading": "另外两类",
+          "body": "够不够，好不好找"
+        },
+        "left_picture": "before-side",
+        "right_picture": "organization"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "听第一关。把短笔拿不到的卡和站不稳的卡送到不同位置。"
+        },
+        {
+          "say": "听第二关。还有物品装不下，看容量。混在一起找不到，看收纳。"
+        },
+        {
+          "say": "听第三关。多种结果一起出现，还是先看现象，再选观察项。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "先看图里发生了什么。是拿不到，还是放进去就站不稳？"
+        },
+        {
+          "say": "还有个办法。比对卡片和泊位的小图，先认物品，再看它的问题。"
+        },
+        {
+          "say": "这次送对了。你找到了这个试用结果能说明的那一项。"
+        },
+        {
+          "say": "第一站是原来的窄底。还没拍之前，猜底边会不会翘起来。"
+        }
+      ]
+    },
+    {
+      "key": "photo-cues",
+      "title": "把条件对齐再看照片",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "把条件对齐再看照片",
+        "left": {
+          "heading": "俯视",
+          "body": "核对一尺两笔"
+        },
+        "right": {
+          "heading": "侧视",
+          "body": "看底边贴不贴桌"
+        },
+        "left_picture": "before-top",
+        "right_picture": "after-side"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "第二站加上宽底，桌面和一尺两笔都保留。找俯视和侧视。"
+        },
+        {
+          "say": "第三站用同样的摆法再试一回。用两种角度记录这一次。"
+        },
+        {
+          "say": "这一张从正上方看。先对准整张图，再拍装进去的用品。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "这张从侧面看。等看见筒脚和桌面，再拍下来。"
+        },
+        {
+          "say": "移动方向键，把整张模型图送到虚线框里面。"
+        },
+        {
+          "say": "拿上面的小样比一下，是从上往下，还是从桌面这边看？"
+        },
+        {
+          "say": "照片留住了。把两张对起来，就能说出用的东西和看到的变化。"
+        }
+      ]
+    },
+    {
+      "key": "repeat-and-extend",
+      "title": "照片里，哪一点变了",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "照片里，哪一点变了",
+        "left": {
+          "heading": "改前",
+          "body": "筒脚翘起来"
+        },
+        "right": {
+          "heading": "改后",
+          "body": "宽底贴着桌面"
+        },
+        "left_picture": "before-side",
+        "right_picture": "after-side"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先说一说，哪张试用照片提醒我们，原筒用起来不够稳定？"
+        },
+        {
+          "say": "改前照片上，筒脚和桌面有一道空，筒身朝旁边偏。"
+        },
+        {
+          "say": "这次我们先把筒扶好，再加一块宽平底板，并在图上圈好。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "改后还是同一把尺和两支笔。你看宽底贴在桌上，筒也直了。"
+        },
+        {
+          "say": "再照原来的摆法重试一回，看看这次是不是也能站住。"
+        },
+        {
+          "say": "照片记的是课堂模型。家里的真实东西试过以后，再告诉家人结果。"
+        }
+      ]
+    },
+    {
+      "key": "picture-quiz",
+      "title": "看图想一想",
+      "type": "quiz",
+      "intro": [
+        "听完题，再看三张图。想一想哪张最能说明这件事。"
+      ],
+      "questions": [
+        {
+          "id": "hear-peer",
+          "skill": "show-and-listen",
+          "question": "同伴说，试放一把纸尺。哪张图照着建议做了？",
+          "analysis": "把纸尺放进筒里，才开始检查用起来能不能站稳。",
+          "answer": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "label": "贴纸花",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-a",
+                "alt": "贴纸花"
+              }
+            },
+            "B": {
+              "label": "把一把纸尺放进筒",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-b",
+                "alt": "把一把纸尺放进筒"
+              }
+            },
+            "C": {
+              "label": "把笔筒拿走",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-c",
+                "alt": "把笔筒拿走"
+              }
+            }
+          }
+        },
+        {
+          "id": "equal-load",
+          "skill": "evaluate-from-test",
+          "question": "想看笔筒装着用品还能站稳，哪张图能直接说明？",
+          "analysis": "尺和笔都装进去了，筒底还贴着桌，能支持这次站稳。",
+          "answer": [
+            "C"
+          ],
+          "options": {
+            "A": {
+              "label": "筒倒下了",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-a",
+                "alt": "筒倒下了"
+              }
+            },
+            "B": {
+              "label": "空筒站着，用品在旁边",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-b",
+                "alt": "空筒站着，用品在旁边"
+              }
+            },
+            "C": {
+              "label": "装着尺和笔的筒站稳",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-c",
+                "alt": "装着尺和笔的筒站稳"
+              }
+            }
+          }
+        },
+        {
+          "id": "reachable-height",
+          "skill": "evaluate-from-test",
+          "question": "短笔全放进去了，可手够不着。哪张图改到了需要看的高度？",
+          "analysis": "多一个矮格让短笔头露出来，和取放高度有直接关系。",
+          "answer": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "label": "有露出短笔头的矮格",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-a",
+                "alt": "有露出短笔头的矮格"
+              }
+            },
+            "B": {
+              "label": "只换成更宽的空筒",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-b",
+                "alt": "只换成更宽的空筒"
+              }
+            },
+            "C": {
+              "label": "只把筒外贴漂亮",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-c",
+                "alt": "只把筒外贴漂亮"
+              }
+            }
+          }
+        },
+        {
+          "id": "matching-fix",
+          "skill": "improve-and-recheck",
+          "question": "装好尺，筒就往一边斜。哪个改法直接帮它试着站稳？",
+          "analysis": "宽平底板能试着改善稳定。装回同一把尺，再看它能不能站稳。",
+          "answer": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "label": "贴叶子",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-a",
+                "alt": "贴叶子"
+              }
+            },
+            "B": {
+              "label": "固定在平整的宽底板上",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-b",
+                "alt": "固定在平整的宽底板上"
+              }
+            },
+            "C": {
+              "label": "再放一个空筒在旁边",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-c",
+                "alt": "再放一个空筒在旁边"
+              }
+            }
+          }
+        },
+        {
+          "id": "same-test",
+          "skill": "improve-and-recheck",
+          "question": "给短木棒加了矮格。接着怎么知道现在好不好拿？",
+          "analysis": "拿同一批短木棒再试取放，才知道改矮是不是有用。",
+          "answer": [
+            "C"
+          ],
+          "options": {
+            "A": {
+              "label": "换一批长笔",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-a",
+                "alt": "换一批长笔"
+              }
+            },
+            "B": {
+              "label": "给筒贴星星",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-b",
+                "alt": "给筒贴星星"
+              }
+            },
+            "C": {
+              "label": "拿同一批短木棒再试取放",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-c",
+                "alt": "拿同一批短木棒再试取放"
+              }
+            }
+          }
+        },
+        {
+          "id": "family-drawing",
+          "skill": "transfer-to-home",
+          "question": "纸要平放，胶带要随手拿。哪张收纳图画对了？",
+          "analysis": "宽浅格能平放纸，单独的小格方便拿胶带。",
+          "answer": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "label": "左边平放纸，右边单放胶带",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-a",
+                "alt": "左边平放纸，右边单放胶带"
+              }
+            },
+            "B": {
+              "label": "纸折着和胶带挤在一格",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-b",
+                "alt": "纸折着和胶带挤在一格"
+              }
+            },
+            "C": {
+              "label": "空盒盖着，东西全在外面",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-c",
+                "alt": "空盒盖着，东西全在外面"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "family-recap",
+      "title": "跟家人分享改进图",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "跟家人分享改进图",
+        "left": {
+          "heading": "第一次试",
+          "body": "卡片原来是平的"
+        },
+        "right": {
+          "heading": "挪一下隔板",
+          "body": "同一张卡片放平了"
+        },
+        "left_picture": "home-layout-first",
+        "right_picture": "home-layout-revised"
+      },
+      "script": [
+        {
+          "say": "分享时，先说用了什么材料、要收什么，再听一条同伴建议。"
+        },
+        {
+          "say": "试用时看稳不稳、够不够、好不好拿、好不好找和整不整洁。"
+        },
+        {
+          "say": "找到一个问题，画出具体改法。用一样的东西再试，再说发现。"
+        },
+        {
+          "say": "请大人挑个没有尖角的干净纸盒，帮我们画出两个小格。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看这张原来平平的明信片。放进窄格，边就被挤翘了。"
+        },
+        {
+          "say": "我们把隔板往线轴那侧移一点。请大人帮忙剪和粘。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再用原来的卡片和线轴试。卡片平放，线轴还能直接拿起。"
+        },
+        {
+          "say": "卡片需要一大片平处。线轴另放，线头就不会被压在下面。"
+        },
+        {
+          "say": "先说你改了哪一处。家里实际怎样，要亲自观察以后才能记录。"
+        }
+      ]
+    }
+  ]
+}

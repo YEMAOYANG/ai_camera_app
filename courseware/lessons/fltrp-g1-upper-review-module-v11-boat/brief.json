@@ -1,0 +1,323 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "Review Module",
+  "binding": {
+    "editionId": "smartedu-english-six-year-g1-upper-sync-af05bc77",
+    "revisionId": "20260928-metadata-1",
+    "nodeId": "889dee65-cd97-39a8-8d43-c3587fdad537",
+    "unitId": "889dee65-cd97-39a8-8d43-c3587fdad537"
+  },
+  "scenario": "社区玩具交换会的邀请卡有四个图标，孩子用听颜色、数道具、猜角色和礼貌送物完成小任务。",
+  "goals": [
+    "按颜色与对象两种线索找图，并说出物件。",
+    "按英语听见的一到十、物件类别或拍手次数找数量，询问和回答。",
+    "听问答中的猜测、肯定和否定，根据明确线索缩小范围。",
+    "听年龄问题，观察虚构年龄牌并完整回应。",
+    "区别祝福、赠物、感谢和回应发生的角色与动作。"
+  ],
+  "pageSequence": [
+    {
+      "key": "swap-meet",
+      "kind": "teaching",
+      "plan": "先听老师欢迎，再观察交换会的不同图标。邀请孩子指出同色不同物或同物不同色，说明两个线索都要听。"
+    },
+    {
+      "key": "point-and-name",
+      "kind": "teaching",
+      "plan": "老师说颜色和对象，依次亮它们对应的部位，再用原创短问答从指图转到说物品名。"
+    },
+    {
+      "key": "ready-for-the-pond",
+      "kind": "teaching",
+      "plan": "用整套动物玩具图练听两条线索，熟悉动作、重听和反馈；游戏中再在新搭配和位置上操作。"
+    },
+    {
+      "key": "listen-and-aim",
+      "kind": "interactive",
+      "plan": "驾驶小艇移动，听颜色和对象后瞄准图卡。搭配用独立原创玩具图，词音响起后再行动。"
+    },
+    {
+      "key": "count-by-ear",
+      "kind": "teaching",
+      "plan": "先听拍手次数。再指原图，只数三只球，排除旁边的书。等这句话播完，移到带箭头的独立十球数序图，按原声从一到十顺数，再回到拍手。"
+    },
+    {
+      "key": "guess-after-clues",
+      "kind": "teaching",
+      "plan": "分别示范对物件和角色的猜测与肯否定回答，角色线索由录音和已见图标提供。把Yes和No的结果各做一次。"
+    },
+    {
+      "key": "guess-the-volunteer",
+      "kind": "teaching",
+      "plan": "用已经介绍的三个角色标记猜谁说话，先听No排除再用Yes确认。"
+    },
+    {
+      "key": "name-and-age-badge",
+      "kind": "teaching",
+      "plan": "看一个虚构角色画年龄牌。先问年龄、后数牌上点、再听完整回答。用另一张原创牌让孩子跟答。"
+    },
+    {
+      "key": "orders-from-the-desk",
+      "kind": "teaching",
+      "plan": "对照数量相近的文具图，练习听英语数量和物件种类，再把同样的步骤用于邮车。"
+    },
+    {
+      "key": "count-and-deliver",
+      "kind": "interactive",
+      "plan": "首关实际听五次程序拍手声后判断球数。后两关听英语种类与数量，从取货点接货，再按名字送对应标记；遮图记忆放在独立讲解页。"
+    },
+    {
+      "key": "say-it-kindly",
+      "kind": "teaching",
+      "plan": "原创生日小场景按祝福、赠礼、感谢和回应练换角色，先听动作意图，再请孩子说给家人。"
+    },
+    {
+      "key": "cover-and-remember",
+      "kind": "teaching",
+      "plan": "看原创书包和文具展台，听老师说要数什么，看一会后盖住，尝试听问并回答；答后复看核对。"
+    },
+    {
+      "key": "recall-from-memory",
+      "kind": "teaching",
+      "plan": "独立遮图页只留整块遮布，暂停让孩子先回忆并答英语，继续后核对，再回看。"
+    },
+    {
+      "key": "picture-check",
+      "kind": "quiz",
+      "plan": "九道新图题读题配音，测颜色对象、英语数量、问答判断、年龄和礼貌动作。正式选项均为图，必要时用短音频提示。"
+    },
+    {
+      "key": "wrap-up",
+      "kind": "teaching",
+      "plan": "逐项回到四个图标，复习问物、数量、猜测、年龄和送礼答谢。请家人现场交换角色，教材练习可回纸书。"
+    }
+  ],
+  "games": [
+    {
+      "page": "listen-and-aim",
+      "template": "wordBubbles",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.wordBubbles",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "listen_match",
+      "selection": "口令同时包含已学颜色和对象，至少一项干扰有同色异物或同物异色。孩子实际移动瞄准，击中满足两条件的图卡才得分。",
+      "levels": [
+        "两轮，两张差异明显的玩具卡，移动幅度小。",
+        "三轮，加入同色异物和同物异色干扰。",
+        "三至四轮，使用未在讲解重复的词语组合，漂移稍快。"
+      ],
+      "demo": "先亮两张蓝色图卡，听一遍 Point to the blue dog.，再指给孩子看长耳朵和圆鼻子。示范移动小艇和发泡泡，只接一张后归零。"
+    },
+    {
+      "page": "count-and-deliver",
+      "template": "listenDelivery",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.listenDelivery",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "listen_pick_deliver",
+      "selection": "取货点用不同类别和数量的图，收件站显示听到的指定数量或角色图。只有听对两个条件并驾驶到站才通过，逐个画出物品，不能借装饰猜。",
+      "levels": [
+        "一单。点击实际拍手音，听完先取对应数量的球，再送蓝星窗。",
+        "两单。区分书和书包，同时区分两个书包与四个书包。",
+        "三单。区分六、七支铅笔和六本书，再分别送不同角色。"
+      ],
+      "demo": "两组球图一直可见。先说明为什么听拍手、怎么找相同数量。老师所用的五拍录音播完后，邮车示范取一次，右侧货框显示同一组球，再讲取货结果。交接后孩子用右侧拍手按钮独立再听。"
+    }
+  ],
+  "quizPlan": [
+    {
+      "skill": "听颜色和动物指图",
+      "prompt": "Point to the green bird.",
+      "correctImage": "q-green-bird",
+      "position": 1,
+      "rationale": "green 是绿色，bird 是小鸟。绿色小狗只有颜色对，黄鸟只有动物对。"
+    },
+    {
+      "skill": "从物品回答中听出橙色和小猫",
+      "prompt": "It’s an orange cat.",
+      "correctImage": "q-orange-cat",
+      "position": 3,
+      "rationale": "orange 是橙色，cat 是小猫。第三张同时符合两个线索。"
+    },
+    {
+      "skill": "听物件类别和七并按类计数",
+      "prompt": "How many pencils? Seven.",
+      "correctImage": "q-pencil-count-2",
+      "position": 2,
+      "rationale": "pencils 指铅笔，seven 是七。第二张有七支铅笔，书包不算。"
+    },
+    {
+      "skill": "听懂英语数字 ten 并选同样多的点",
+      "prompt": "How many? Ten.",
+      "correctImage": "q-dots-ten",
+      "position": 1,
+      "rationale": "Ten 是十。第一张上面五点、下面五点，一共十点。"
+    },
+    {
+      "skill": "听否定后选择真正的物件和颜色",
+      "prompt": "Red? No. A blue bag.",
+      "correctImage": "q-blue-bag",
+      "position": 3,
+      "rationale": "No 排除了红色。blue 是蓝色，bag 是书包，蓝铅笔只有颜色对。"
+    },
+    {
+      "skill": "听肯定回答确认物品",
+      "prompt": "Is it a red book? Yes, it is.",
+      "correctImage": "q-red-book-red-book",
+      "position": 2,
+      "rationale": "听到 Yes, it is.，就知道猜对了。red book 指红色的书。绿色的书颜色不同，红色的铅笔是另一种物品。"
+    },
+    {
+      "skill": "听出英语年龄回答并认领年龄牌",
+      "prompt": "How old are you? I’m 9.",
+      "correctImage": "q-age-nine",
+      "position": 3,
+      "rationale": "How old 问几岁。nine 是九，第三张牌有九个点。"
+    },
+    {
+      "skill": "判断礼貌用语的说话角色",
+      "prompt": "Thank you! 谁在说？",
+      "correctImage": "q-receiver",
+      "position": 2,
+      "rationale": "戴绿围巾的孩子已经收到礼物。收到礼物的人说 Thank you。"
+    },
+    {
+      "skill": "听赠物句和物件词，选择对应动作",
+      "prompt": "A pencil for you.",
+      "correctImage": "q-give-pencil",
+      "position": 1,
+      "rationale": "pencil 是铅笔。for you 是送给你。第一张把一支铅笔递给了同伴。"
+    }
+  ],
+  "afterClass": {
+    "familyTask": "用原创图、书包内物品或纸偶练问物、数数和生日对话，交换角色。可用虚构年龄和亲属关系，不需提供私人资料。",
+    "weeklyQuestionSource": [
+      "听颜色和对象",
+      "问并回答数量",
+      "听猜测与确认",
+      "问答年龄",
+      "祝福送物和礼貌回应"
+    ],
+    "evidence": "系统记录图题及游戏操作，实际听说、朗读和问答由家人观察。"
+  },
+  "artAndLanguage": "原创交换会、年龄牌和玩具道具。精确数量由代码摆放。中文说明与英语句型均用预录，图片保留判断所需线索。",
+  "goalBindings": [
+    {
+      "skill": "listen-and-identify",
+      "target": "按颜色与对象两种线索找图，并说出物件。",
+      "source": "原书印62活动1、外研216264第2页"
+    },
+    {
+      "skill": "ask-and-count",
+      "target": "按英语听见的一到十、物件类别或拍手次数找数量，询问和回答。",
+      "source": "原书印62活动2、印65活动6"
+    },
+    {
+      "skill": "guess-and-confirm",
+      "target": "听问答中的猜测、肯定和否定，根据明确线索缩小范围。",
+      "source": "原书印63活动3、外研216265第5页"
+    },
+    {
+      "skill": "age-and-greetings",
+      "target": "听年龄问题，观察虚构年龄牌并完整回应。",
+      "source": "原书印64活动4～5、外研216265第6～10页"
+    },
+    {
+      "skill": "gift-and-thanks",
+      "target": "区别祝福、赠物、感谢和回应发生的角色与动作。",
+      "source": "原书印64活动5、外研216265第11页"
+    }
+  ],
+  "authorship": {
+    "sourceMode": "direct",
+    "authorModels": [
+      "gpt-6.1-sol",
+      "gpt-6.2-sol"
+    ],
+    "revision": {
+      "workingVersion": 10,
+      "ownerAuthorizationMessageId": "01a1f701-2d6f-7600-9f96-c682146b2261",
+      "ownerAuthorizationReply": "按照你的建议来",
+      "ownerAuthorizationReadAt": "2026-11-20T03:31:27Z",
+      "revisedByModel": "gpt-6.2-sol",
+      "modelEvidence": {
+        "sessionId": "01a1f38f-56cf-73d2-a658-340c5c0546f7",
+        "turnId": "01a1f705-a842-76e1-b5d4-f8ed116051b5",
+        "turnContextLine": 4723,
+        "authoringToolLine": 4801
+      },
+      "previousLessonSha256": "f8be10d574433a28f55dc20a2d29a27f88455cfe45df23d98d9e0e299d9763df",
+      "revisedSceneOrders": [
+        5
+      ],
+      "editorialChanges": "仅第五页新增确定性十球数序图并调整指向，所有台词、题目及其余页沿用。"
+    },
+    "priorRevision": {
+      "workingVersion": 7,
+      "ownerAuthorizationMessageId": "01a1f682-714d-7a10-a94b-35447e720d47",
+      "ownerAuthorizationReply": "允许本课追加一版",
+      "previousLessonSha256": "711f542a821bbfef5989caacff77cad5f5d81096d45364de2320322aad476a60",
+      "revisedSceneOrders": [
+        4,
+        10
+      ],
+      "revisedByModel": "gpt-6.2-sol",
+      "reusedSpeechAndQuestionsByModel": "gpt-6.1-sol",
+      "addedOrReorderedSpeech": "第4页老师重播第3页已登记的 Point to the blue dog.。该页孩子首轮单独使用原录音 Look for the blue dog.，目标仍为蓝狗，适配公共框架的课堂与游戏台词规则。保留所有原台词、问答和图片。"
+    },
+    "v8Revision": {
+      "workingVersion": 8,
+      "ownerAuthorizationMessageId": "01a1f699-ffed-7c52-a33f-3cf6f9422365",
+      "ownerAuthorizationReply": "允许本课按上述范围再修一版",
+      "previousLessonSha256": "ec94006ad99db7482d7fba2a4dd82b7de00d414932cd61bdcea6cc8d675e6548",
+      "revisedSceneOrders": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "revisedByModel": "gpt-6.2-sol",
+      "reusedSpeechAndQuestionsByModel": "gpt-6.1-sol",
+      "editorialChanges": "第1、6、7、8页补实物、成组对话与当页比较，第8页直接用已有英文音起问。第3、9页的两句游戏提示移给第4、10页同场景专用，沿用前版两个互动示范及全部知识和题目，所有声音使用同原件。"
+    },
+    "v9Revision": {
+      "workingVersion": 9,
+      "ownerAuthorizationMessageId": "01a1f6a9-fe35-7002-a944-dd87bb5c00f9",
+      "ownerAuthorizationReply": "允许替换这一题",
+      "previousLessonSha256": "cc59b863e39d8cc17d48e7e0c7830db525d1e41116ea36f88cbda4c13aecac72",
+      "revisedSceneOrders": [
+        14
+      ],
+      "revisedQuestionId": "swap-q6",
+      "revisedByModel": "gpt-6.2-sol",
+      "editorialChanges": "仅小检查第6题。沿用已核Jennifer全句和同册原始裁切图。用图和听到的英语肯定回答确定同一物件，答案位置沿用。"
+    },
+    "visualRevision": {
+      "teachingRevision": "2",
+      "previousTeachingRevision": "1",
+      "sourceBodySha256": "22437d13c4ac13de2621826a64415c826dd2931251f78aed9947e04ef1c90564",
+      "sceneId": "scene-listen-and-aim",
+      "assetKey": "toy-boat",
+      "assetSha256": "352dcbdd2d8087e1bf0b3861597d8ce96e413efdfc7616635218afa609a46426",
+      "instruction": {
+        "messageId": "01a1f7d1-f1de-76b3-941d-f948f3bb4a2e",
+        "turnId": "01a1f77f-43ef-7380-89bf-adabee0ded6c",
+        "confirmedAt": "2026-11-20T07:19:47Z",
+        "userQuote": "这个船都不对，调整一下"
+      },
+      "qualityInstruction": {
+        "messageId": "01a1f7d2-c000-70d3-adbb-152581ea586a",
+        "userQuote": "这些细节要注意，不要反复的返工，很费token啊"
+      },
+      "editorialChanges": "第四页仅换用同画风、适配原模板旋转的俯视船图，复用原图卡、台词、题目、动作与录音。"
+    }
+  },
+  "gameCatalog": {
+    "path": "courseware/kit/game_templates/catalog.json",
+    "sha256": "1f04d478644e68af67bc264bf46227ece3d94d9c4070e8a8dd219846a48f4753"
+  }
+}

@@ -6,6 +6,8 @@ verification.json (also from the work folder), official-notes.json and brief.jso
 Nothing is packaged while a gate of courseware/tools/check.py reports an error.
 """
 import argparse
+import hashlib
+import io
 import json
 import math
 import re
@@ -13,7 +15,11 @@ import shutil
 import sys
 from pathlib import Path
 
-from courseware.tools import check, verify_delta, verify_presentation
+from PIL import Image
+
+from backend.content import g7_owner_decisions
+from courseware.tools import check, verify, verify_delta, verify_presentation
+from tools.courseware_backup import BackupError, _clone_file
 
 
 class PackageError(Exception):
@@ -24,6 +30,36 @@ MEDIA_REFERENCE = re.compile(
     r'/api/classroom-media/[A-Za-z0-9_-]+/(?:audio|media)/([A-Za-z0-9_.-]+)'
 )
 VERIFICATION_EVIDENCE = 'verification-evidence.json'
+AUTHOR_MODEL_PLACEHOLDERS = {'codex', 'codex gpt-6', 'claude'}
+
+
+def _check_author_models(author_models, page_author_models):
+    """Reject unresolved attribution before reading artifacts; preserve recorded model strings."""
+    if not author_models:
+        raise PackageError('author_models_unresolved',
+                           f'--author-model={author_models!r}: record at least one actual historical model identifier')
+    for parameter, models in (('--author-model', author_models), ('--page-author-model', page_author_models)):
+        for model in models:
+            normalized = ' '.join(model.split()).casefold() if isinstance(model, str) else ''
+            if not normalized or normalized in AUTHOR_MODEL_PLACEHOLDERS:
+                raise PackageError('author_models_unresolved',
+                                   f'{parameter}={model!r}: record the actual historical model identifier, '
+                                   'not an empty value or brand placeholder')
+
+
+def _checked_confirmation(value):
+    if value is None:
+        return None  # Existing callers may supply confirmation later at publish.
+    backend = str(Path(__file__).resolve().parents[2] / 'backend')
+    sys.path.insert(0, backend)
+    try:
+        from content.courseware_release import _confirmation
+    finally:
+        sys.path.remove(backend)
+    try:
+        return _confirmation(value)
+    except ValueError as exc:
+        raise PackageError(str(exc), 'identity.confirmation') from exc
 
 
 def _load(path):
@@ -49,20 +85,92 @@ def estimate_minutes(body):
     return min(60, max(10, 5 * math.ceil(seconds / 60 / 5)))
 
 
+def _copy_media_file(source, destination):
+    """Give a new package its own file, sharing APFS blocks when cloning is available."""
+    source, destination = Path(source), Path(destination)
+    try:
+        _clone_file(source, destination)
+    except (BackupError, OSError, AttributeError):
+        shutil.copyfile(source, destination)
+    return destination
+
+
+def _visual_baseline_attachments(brief, lesson):
+    """Validate declared review PNGs separately from the classroom media inventory."""
+    checks = brief.get('criticalVisualChecks', [])
+    if not isinstance(checks, list):
+        raise PackageError('visual_baseline_invalid', 'criticalVisualChecks must be a list')
+    reserved = {'media', 'body.json', 'identity.json', 'brief.json', 'official-notes.json',
+                'roster.json', 'verification.json', VERIFICATION_EVIDENCE,
+                'audit-receipt.json', 'play-receipt.json', 'owner-waiver.json'}
+    attachments = {}
+    for item in checks:
+        if not isinstance(item, dict):
+            raise PackageError('visual_baseline_invalid', 'criticalVisualChecks item must be an object')
+        baseline = item.get('baseline')
+        if baseline is None:
+            continue
+        relative = baseline.get('path') if isinstance(baseline, dict) else None
+        expected = baseline.get('sha256') if isinstance(baseline, dict) else None
+        if (not isinstance(relative, str) or not relative or '\\' in relative or ':' in relative
+                or any(ord(character) < 32 or ord(character) == 127 for character in relative)
+                or any(part in ('', '.', '..') for part in relative.split('/'))
+                or Path(relative).is_absolute() or Path(relative).suffix.lower() != '.png'
+                or relative.split('/')[0].casefold() in reserved
+                or not isinstance(expected, str) or re.fullmatch(r'[0-9a-f]{64}', expected) is None):
+            raise PackageError('visual_baseline_invalid', str(relative))
+        key = relative.casefold()
+        if key in attachments:
+            previous = attachments[key]
+            if (relative, expected) != (previous[0], previous[2]):
+                raise PackageError('visual_baseline_conflict', relative)
+            continue
+        source = lesson
+        for part in ('', *relative.split('/')):
+            source = source / part
+            if source.is_symlink():
+                raise PackageError('visual_baseline_link', relative)
+        try:
+            if not source.is_file() or not source.resolve().is_relative_to(lesson.resolve()):
+                raise PackageError('visual_baseline_invalid', relative)
+            raw = source.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != expected:
+                raise PackageError('visual_baseline_sha_mismatch', relative)
+            with Image.open(io.BytesIO(raw)) as picture:
+                if picture.format != 'PNG':
+                    raise PackageError('visual_baseline_not_png', relative)
+                picture.verify()
+            with Image.open(io.BytesIO(raw)) as picture:
+                picture.load()
+        except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+            raise PackageError('visual_baseline_not_png', relative) from exc
+        attachments[key] = (relative, source, expected)
+    return list(attachments.values())
+
+
+def _copy_visual_baselines(attachments, destination):
+    for relative, source, expected in attachments:
+        target = destination / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        _copy_media_file(source, target)
+        if hashlib.sha256(target.read_bytes()).hexdigest() != expected:
+            raise PackageError('visual_baseline_sha_mismatch', relative)
+
+
 def _copy_referenced_media(body, source, destination):
     """Incremental builds keep content-addressed files from earlier drafts; a release package must not carry them."""
     names = sorted(set(MEDIA_REFERENCE.findall(json.dumps(body, ensure_ascii=False))))
     # Valid built lessons always have namespaced media. Keeping this fallback makes the helper compatible with synthetic
     # callers whose checker is replaced in tests, while the real checker still rejects a lesson without bound media.
     if not names:
-        shutil.copytree(source, destination)
+        shutil.copytree(source, destination, copy_function=_copy_media_file)
         return
     missing = [name for name in names if not (source / name).is_file()]
     if missing:
         raise PackageError('media_missing', ', '.join(missing))
     destination.mkdir()
     for name in names:
-        shutil.copyfile(source / name, destination / name)
+        _copy_media_file(source / name, destination / name)
 
 
 def _check_verification_evidence(build, body, notes, verification):
@@ -80,12 +188,32 @@ def _check_verification_evidence(build, body, notes, verification):
             schema = evidence.get('schemaVersion') if isinstance(evidence, dict) else None
             if isinstance(schema, str) and schema in replayers:
                 raise PackageError('verification_evidence_changed', 'missing replay evidence reference')
-        return
+            if schema == verify.EVIDENCE_SCHEMA and 'runtimeSupplement' in evidence:
+                reference = {'sha256': check.body_hash(evidence)}
+        if reference is None:
+            return
     evidence = _load(path)
     if not isinstance(reference, dict) or reference.get('sha256') != check.body_hash(evidence):
         raise PackageError('verification_evidence_changed', VERIFICATION_EVIDENCE)
     schema = evidence.get('schemaVersion') if isinstance(evidence, dict) else None
     reference_schema = reference.get('schemaVersion')
+    if schema == verify.EVIDENCE_SCHEMA and 'runtimeSupplement' in evidence:
+        try:
+            from courseware.tools import verify_runtime_supplement as runtime
+            requests = verify.build_requests(body, notes, media=build / 'media', teaching=True,
+                speech_context_version=verify.speech_context_version(evidence),
+                runtime_supplement=runtime.from_evidence(evidence, build / 'media', body, notes))
+            answers = {q['id']: q['answer'] for s in body['scenes'] if s['type'] == 'quiz'
+                       for q in s['content']['questions']}
+            verifier = verification['verifier']
+            rebuilt = verify.verification_from_evidence(body, notes, requests, answers, evidence,
+                                                        model=verifier['model'], effort=verifier['effort'])
+            if 'reusedEvidence' not in verification:
+                rebuilt.pop('reusedEvidence')
+            if rebuilt != verification:
+                raise ValueError('Runtime evidence does not reconstruct the supplied receipt')
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise PackageError('verification_evidence_changed', str(exc)) from exc
     if any(isinstance(name, str) and name in replayers for name in (reference_schema, schema)):
         try:
             if reference_schema != schema:
@@ -101,19 +229,39 @@ def _check_verification_evidence(build, body, notes, verification):
 
 def package_lesson(lesson_dir, build_dir, out_dir, *, edition_id, revision_id, node_id, teacher_code, author_models,
                    page_author_models=(), teaching_revision='1', g7_owner_quote=None,
-                   g7_confirmed_at=None, confirmation=None, student_activity_controls=False):
+                   g7_confirmed_at=None, confirmation=None, student_activity_controls=False,
+                   g7_owner_decisions_path=None):
     """author_models wrote lines or questions and so may not verify them; page_author_models wrote only page code, which
     the verifier does not read, so one of them may verify. Both are recorded as authors."""
     lesson, build, out = Path(lesson_dir), Path(build_dir), Path(out_dir)
     if out.exists():
         raise PackageError('out_exists', str(out))
-    body = _load(build / 'body.json')
-    notes, brief = _load(lesson / 'official-notes.json'), _load(lesson / 'brief.json')
+    _check_author_models(author_models, page_author_models)
+    confirmation = _checked_confirmation(confirmation)
+    scope = {'editionId': edition_id, 'revisionId': revision_id, 'nodeId': node_id,
+             'teachingRevision': str(teaching_revision)}
+    models = list(author_models) + [model for model in page_author_models if model not in author_models]
+    adjudication = None
+    if g7_owner_decisions_path is None:
+        body = _load(build / 'body.json')
+        notes = _load(lesson / 'official-notes.json')
+    else:
+        if g7_owner_quote is not None or g7_confirmed_at is not None:
+            raise PackageError('g7_owner_decisions_conflict_with_waiver', '')
+        try:
+            raw, values = g7_owner_decisions.read_inputs(body=build / 'body.json', notes=lesson / 'official-notes.json',
+                verification=build / 'verification.json', decisions=g7_owner_decisions_path)
+            adjudication = g7_owner_decisions.validate(raw, values, {**scope, 'authorModels': models}, build / 'media')
+        except (OSError, ValueError) as exc:
+            raise PackageError(str(exc), '') from exc
+        body, notes, verification = (values[key] for key in ('body', 'notes', 'verification'))
+    brief = _load(lesson / 'brief.json')
     roster, receipt = _load(build / 'roster.json'), _load(build / 'audit-receipt.json')
     play_receipt = _load(build / 'play-receipt.json')
-    verification = _load(build / 'verification.json')
+    if adjudication is None:
+        verification = _load(build / 'verification.json')
+        _check_verification_evidence(build, body, notes, verification)
     reused_evidence = verification.get('reusedEvidence')
-    _check_verification_evidence(build, body, notes, verification)
     if bool(g7_owner_quote) != bool(g7_confirmed_at):
         raise PackageError('g7_owner_waiver_invalid', 'owner quote and confirmation time are both required')
     waiver = None
@@ -129,6 +277,8 @@ def package_lesson(lesson_dir, build_dir, out_dir, *, edition_id, revision_id, n
                                     teaching=True, require_play=True)
     try:
         checked = check.apply_g7_owner_waiver(checked, waiver, body, notes, verification)
+        if adjudication is not None:
+            checked = g7_owner_decisions.apply_to_issues(checked, adjudication)
     except ValueError as exc:
         raise PackageError(str(exc), '') from exc
     issues = [i for i in checked if i['severity'] == 'error']
@@ -146,21 +296,44 @@ def package_lesson(lesson_dir, build_dir, out_dir, *, edition_id, revision_id, n
     title = body.get('stage', {}).get('name')
     if not isinstance(title, str) or not title.strip():
         raise PackageError('title_missing', 'body.stage.name')
-    identity = {'editionId': edition_id, 'revisionId': revision_id, 'nodeId': node_id, 'teachingRevision': str(teaching_revision),
+    identity = {**scope,
                 'title': title, 'objective': '；'.join(g.strip() for g in goals), 'teacherCode': teacher_code,
-                'authorModels': list(author_models) + [m for m in page_author_models if m not in author_models], 'estimatedMinutes': estimate_minutes(body)}
+                'authorModels': models, 'estimatedMinutes': estimate_minutes(body)}
     if confirmation is not None:
         identity['confirmation'] = confirmation
     if student_activity_controls:
         identity['studentActivityControls'] = True
+    attachments = _visual_baseline_attachments(brief, lesson)
     out.mkdir(parents=True)
     _copy_referenced_media(body, build / 'media', out / 'media')
-    for name in ('body.json', 'roster.json', 'audit-receipt.json', 'play-receipt.json', 'verification.json'):
+    for name in ('roster.json', 'audit-receipt.json', 'play-receipt.json'):
         shutil.copyfile(build / name, out / name)
-    if reused_evidence is not None:
-        shutil.copyfile(build / VERIFICATION_EVIDENCE, out / VERIFICATION_EVIDENCE)
-    for name in ('official-notes.json', 'brief.json'):
-        shutil.copyfile(lesson / name, out / name)
+    shutil.copyfile(lesson / 'brief.json', out / 'brief.json')
+    _copy_visual_baselines(attachments, out)
+    if (build / VERIFICATION_EVIDENCE).is_file():
+        from courseware.tools import verify_runtime_supplement as runtime
+        try:
+            evidence = _load(build / VERIFICATION_EVIDENCE)
+        except PackageError:
+            # Historical direct reviews may have an unused, unreadable sidecar.
+            if reused_evidence is not None or adjudication is not None:
+                raise
+        else:
+            runtime.copy_evidence_bundles(evidence, build, out)
+    if adjudication is None:
+        for name in ('body.json', 'verification.json'):
+            shutil.copyfile(build / name, out / name)
+        shutil.copyfile(lesson / 'official-notes.json', out / 'official-notes.json')
+        if reused_evidence is not None:
+            shutil.copyfile(build / VERIFICATION_EVIDENCE, out / VERIFICATION_EVIDENCE)
+    else:
+        filenames = {'body': 'body.json', 'notes': 'official-notes.json', 'verification': 'verification.json',
+                     'evidence': VERIFICATION_EVIDENCE, 'decisions': g7_owner_decisions.FILENAME}
+        if 'sourceBody' in raw:
+            filenames['sourceBody'] = g7_owner_decisions.REVIEWED_BODY_FILENAME
+            filenames['originalVerification'] = g7_owner_decisions.ORIGINAL_VERIFICATION_FILENAME
+        for key, name in filenames.items():
+            (out / name).write_bytes(raw[key])
     if waiver is not None:
         (out / 'owner-waiver.json').write_text(
             json.dumps(waiver, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -185,6 +358,7 @@ def main(argv=None):
     parser.add_argument('--author-attestation')
     parser.add_argument('--waive-g7-owner-quote')
     parser.add_argument('--waive-g7-confirmed-at')
+    parser.add_argument('--g7-owner-decisions', type=Path, help='existing owner decisions, separate from the model evidence')
     parser.add_argument('--student-activity-controls', action='store_true',
                         help='request controls for approved templates, verified against the local source at G8')
     args = parser.parse_args(argv)
@@ -201,7 +375,8 @@ def main(argv=None):
                                   page_author_models=args.page_author_model, teaching_revision=args.teaching_revision,
                                   g7_owner_quote=args.waive_g7_owner_quote,
                                   g7_confirmed_at=args.waive_g7_confirmed_at, confirmation=confirmation,
-                                  student_activity_controls=args.student_activity_controls)
+                                  student_activity_controls=args.student_activity_controls,
+                                  g7_owner_decisions_path=args.g7_owner_decisions)
     except PackageError as exc:
         print(f'PackageError: {exc.args[0]}: {exc.args[1] if len(exc.args) > 1 else ""}', file=sys.stderr)
         return 1

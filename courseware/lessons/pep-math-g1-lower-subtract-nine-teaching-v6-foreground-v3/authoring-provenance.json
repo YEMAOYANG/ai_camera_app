@@ -1,0 +1,421 @@
+{
+  "schemaVersion": "mira.courseware.author-provenance.v1",
+  "recordedAt": "2026-11-20T12:36:37.279936+00:00",
+  "authorModels": [
+    "gpt-6.1-sol"
+  ],
+  "authorAgentPath": "/root/demo_negative_control",
+  "actualModelEvidence": {
+    "sessionFile": "/Users/sqcopenclaw/.codex/sessions/2026/11/20/rollout-2026-11-20T07-46-46-01a1f634-a066-7393-b227-d5bc00cd259c.jsonl",
+    "turnContextLine": 5299,
+    "turnContextAt": "2026-11-20T12:21:16.777Z",
+    "turnId": "01a1f8da-d3b9-7c11-992c-bb2375046104",
+    "model": "gpt-6.1-sol",
+    "actualSourceWriteCall": {
+      "line": 5526,
+      "callId": "call_38e5450bcbc54a3cbf8b43aed4f1f38e",
+      "at": "2026-11-20T12:30:18.294Z"
+    },
+    "actualDiagramWriteCall": {
+      "line": 5533,
+      "callId": "call_caa9cc3cf2ea46efa8ec57fecb5ea043",
+      "at": "2026-11-20T12:31:00.477Z"
+    }
+  },
+  "sourceFiles": {
+    "art-source/display-progress-diagram.py": "f448059a60b6bb074d8595b2fe5c491f045508476f36858680373fa31f96dcd7",
+    "asset-provenance.json": "55475d3e13964b26a14c41c36202483af5ce5941a206e893958f0d6c326c8255",
+    "brief.json": "c6f05a67b184aff930c239cfe047790f608a3a07aa0ecb6e09ec0c6970e62778",
+    "identity.json": "f2ad96d8403866f716d615dfc16fc357c9b294c4117e15fdfd0f5844d3d84693",
+    "lesson.json": "70fa715a040b2a3e53725bd86f673cce0151d425db382e9a53d9fe6b680cafe9",
+    "official-notes.json": "cd18aa7b2406fbbb13bb42cc194bf41972b2cc3b5b61515ad25736c2152921c0",
+    "pages/match-the-remainder.js": "d8c501074b5e067cd6df623236f5a269a6f4b26da1b0a6449ebd4b6718bcb007",
+    "pages/return-the-quantity.js": "a915012a5d24056df5bfcfa8f440cbb676ef44a911ddcae2e3cc3f0cc756f6f6",
+    "tests/foreground.test.mjs": "b914c61a82d147af6177ca682b5c85c994388929bac3c062cfd0b59059efeba1",
+    "tests/test_display_progress.py": "606649fdb0215562adcaee7cbfad8814a51aa6297ca984fcad7a6896b744c99c"
+  },
+  "scope": "Current independently rewritten classroom scripts, same-page game cues, questions/analyses and teaching captions; exact new display-slot diagram. Retained official facts, arithmetic examples, approved game recipes and traceable picture assets are separately identified. No authorship claim for old frozen drafts or their unproven writer model.",
+  "previousCandidate": {
+    "source": "courseware/lessons/pep-math-g1-lower-subtract-nine-teaching-v4-quantity-steps",
+    "body": "output/courseware-lessons/pep-math-g1-lower-subtract-nine/teaching-v4-quantity-steps-candidate/body.json",
+    "bodyFileSha256": "5e9f690ee0a0a06ed8417123d0e8d9d6952958fe6cebb062e68ec13b00670ff5",
+    "oldEvidenceUnchanged": true
+  },
+  "currentSubstantiveRevision": 6,
+  "revision6ActualWrite": {
+    "line": 5616,
+    "callId": "call_5e91e1cc66584c7fa91542e98c4735dd",
+    "at": "2026-11-20T12:35:22.521Z",
+    "turnContextLine": 5299,
+    "actualModel": "gpt-6.1-sol",
+    "turnId": "01a1f8da-d3b9-7c11-992c-bb2375046104"
+  },
+  "revision6Scope": "One accepted independent-review issue: family manipulation now explicitly removes nine physical objects before putting the nine back.",
+  "frozenPreviousSource": {
+    "path": "courseware/lessons/pep-math-g1-lower-subtract-nine-teaching-v6",
+    "lessonJsonSha256": "70fa715a040b2a3e53725bd86f673cce0151d425db382e9a53d9fe6b680cafe9",
+    "authoringProvenanceSha256": "22e03308ee61bc1be0bcfbb763faca0c3bbc8383db8a92120edf87570ca8650f",
+    "originalSourceFiles": {
+      "lesson.json": "70fa715a040b2a3e53725bd86f673cce0151d425db382e9a53d9fe6b680cafe9",
+      "official-notes.json": "cd18aa7b2406fbbb13bb42cc194bf41972b2cc3b5b61515ad25736c2152921c0",
+      "brief.json": "1b7a03690b4ef89dbca15123c206818c7e7a76f75342991ccfd9b91d0dcb681c",
+      "identity.json": "f2ad96d8403866f716d615dfc16fc357c9b294c4117e15fdfd0f5844d3d84693",
+      "asset-provenance.json": "55475d3e13964b26a14c41c36202483af5ce5941a206e893958f0d6c326c8255",
+      "art-source/display-progress-diagram.py": "f448059a60b6bb074d8595b2fe5c491f045508476f36858680373fa31f96dcd7",
+      "pages/match-the-remainder.js": "17cc25536cb42db770aa988cfbc90c1774ca879994dd6a933e25c753058aeece",
+      "pages/return-the-quantity.js": "ca64f0c2696917394582471dc8ac803d0f3395d949f963d22f6734a374e950ea",
+      "tests/test_display_progress.py": "606649fdb0215562adcaee7cbfad8814a51aa6297ca984fcad7a6896b744c99c"
+    }
+  },
+  "presentationRevision": {
+    "id": "foreground-v2",
+    "pageOnlyAuthorModel": "gpt-6.1-sol",
+    "authorAgentPath": "/root/math_nine_resume",
+    "contextEvidence": {
+      "sessionFile": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-32-26-01a1fe17-fa40-7123-821c-9709a897a246.jsonl",
+      "turnContextLine": 2693,
+      "turnId": "01a1feb4-e187-7170-b98a-c8707d15d441",
+      "rawLineSha256": "98afff335c0501579b94a03230753a193c699ebe03e8545adc6293cef4bf0229",
+      "rawLineShaBasis": "exact JSONL raw line including LF"
+    },
+    "scope": "仅当前载灯前景解码、同步绘图/缓存与避开全部7控件的布局；不替代原105句作者。",
+    "actualPageWriteCalls": [
+      {
+        "line": 3535,
+        "callId": "call_c43d1747d4184d18b71715f72bba743b",
+        "timestamp": "2026-11-21T16:09:12.608Z",
+        "context": {
+          "line": 2693,
+          "model": "gpt-6.1-sol",
+          "turnId": "01a1feb4-e187-7170-b98a-c8707d15d441",
+          "rawLineSha256": "98afff335c0501579b94a03230753a193c699ebe03e8545adc6293cef4bf0229"
+        }
+      }
+    ],
+    "actualTestWriteCalls": [
+      {
+        "line": 3549,
+        "callId": "call_88a393640de748ca88420dc86380564f",
+        "timestamp": "2026-11-21T16:09:55.154Z",
+        "context": {
+          "line": 2693,
+          "model": "gpt-6.1-sol",
+          "turnId": "01a1feb4-e187-7170-b98a-c8707d15d441",
+          "rawLineSha256": "98afff335c0501579b94a03230753a193c699ebe03e8545adc6293cef4bf0229"
+        }
+      }
+    ],
+    "pageFiles": {
+      "pages/return-the-quantity.js": "a915012a5d24056df5bfcfa8f440cbb676ef44a911ddcae2e3cc3f0cc756f6f6",
+      "tests/foreground.test.mjs": "b914c61a82d147af6177ca682b5c85c994388929bac3c062cfd0b59059efeba1"
+    },
+    "voiceReuse": {
+      "sourceWork": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/pep-math-g1-lower-subtract-nine/voiced-teaching-v6",
+      "linesSha256": "e2844359a06993ffcee3e8636b8668df7506337a8d2de28fb958e844c7149da0",
+      "exactClipCount": 105,
+      "paidPostsByThisPresentationRevision": 0,
+      "originalFirstUnknownAndAuthorizedSecondAttemptPreserved": true
+    }
+  },
+  "pageOnlyAuthorModels": [
+    "gpt-6.1-sol"
+  ],
+  "authorAgentPathScope": "原冻结105句、题目和原教学字幕；本次页面呈现作者单列在presentationRevision。",
+  "sourceFileScopes": {
+    "art-source/display-progress-diagram.py": "frozen-content-unchanged",
+    "asset-provenance.json": "frozen-content-unchanged",
+    "brief.json": "presentation-only",
+    "identity.json": "frozen-content-unchanged",
+    "lesson.json": "frozen-content-unchanged",
+    "official-notes.json": "frozen-content-unchanged",
+    "pages/match-the-remainder.js": "presentation-only",
+    "pages/return-the-quantity.js": "presentation-only",
+    "tests/foreground.test.mjs": "presentation-only",
+    "tests/test_display_progress.py": "frozen-content-unchanged"
+  },
+  "previousPresentationRevision": {
+    "schemaVersion": "mira.courseware.author-provenance.v1",
+    "recordedAt": "2026-11-20T12:36:37.279936+00:00",
+    "authorModels": [
+      "gpt-6.1-sol"
+    ],
+    "authorAgentPath": "/root/demo_negative_control",
+    "actualModelEvidence": {
+      "sessionFile": "/Users/sqcopenclaw/.codex/sessions/2026/11/20/rollout-2026-11-20T07-46-46-01a1f634-a066-7393-b227-d5bc00cd259c.jsonl",
+      "turnContextLine": 5299,
+      "turnContextAt": "2026-11-20T12:21:16.777Z",
+      "turnId": "01a1f8da-d3b9-7c11-992c-bb2375046104",
+      "model": "gpt-6.1-sol",
+      "actualSourceWriteCall": {
+        "line": 5526,
+        "callId": "call_38e5450bcbc54a3cbf8b43aed4f1f38e",
+        "at": "2026-11-20T12:30:18.294Z"
+      },
+      "actualDiagramWriteCall": {
+        "line": 5533,
+        "callId": "call_caa9cc3cf2ea46efa8ec57fecb5ea043",
+        "at": "2026-11-20T12:31:00.477Z"
+      }
+    },
+    "sourceFiles": {
+      "art-source/display-progress-diagram.py": "f448059a60b6bb074d8595b2fe5c491f045508476f36858680373fa31f96dcd7",
+      "asset-provenance.json": "55475d3e13964b26a14c41c36202483af5ce5941a206e893958f0d6c326c8255",
+      "brief.json": "c6f05a67b184aff930c239cfe047790f608a3a07aa0ecb6e09ec0c6970e62778",
+      "identity.json": "f2ad96d8403866f716d615dfc16fc357c9b294c4117e15fdfd0f5844d3d84693",
+      "lesson.json": "70fa715a040b2a3e53725bd86f673cce0151d425db382e9a53d9fe6b680cafe9",
+      "official-notes.json": "cd18aa7b2406fbbb13bb42cc194bf41972b2cc3b5b61515ad25736c2152921c0",
+      "pages/match-the-remainder.js": "d8c501074b5e067cd6df623236f5a269a6f4b26da1b0a6449ebd4b6718bcb007",
+      "pages/return-the-quantity.js": "a915012a5d24056df5bfcfa8f440cbb676ef44a911ddcae2e3cc3f0cc756f6f6",
+      "tests/foreground.test.mjs": "b914c61a82d147af6177ca682b5c85c994388929bac3c062cfd0b59059efeba1",
+      "tests/test_display_progress.py": "606649fdb0215562adcaee7cbfad8814a51aa6297ca984fcad7a6896b744c99c"
+    },
+    "scope": "Current independently rewritten classroom scripts, same-page game cues, questions/analyses and teaching captions; exact new display-slot diagram. Retained official facts, arithmetic examples, approved game recipes and traceable picture assets are separately identified. No authorship claim for old frozen drafts or their unproven writer model.",
+    "previousCandidate": {
+      "source": "courseware/lessons/pep-math-g1-lower-subtract-nine-teaching-v4-quantity-steps",
+      "body": "output/courseware-lessons/pep-math-g1-lower-subtract-nine/teaching-v4-quantity-steps-candidate/body.json",
+      "bodyFileSha256": "5e9f690ee0a0a06ed8417123d0e8d9d6952958fe6cebb062e68ec13b00670ff5",
+      "oldEvidenceUnchanged": true
+    },
+    "currentSubstantiveRevision": 6,
+    "revision6ActualWrite": {
+      "line": 5616,
+      "callId": "call_5e91e1cc66584c7fa91542e98c4735dd",
+      "at": "2026-11-20T12:35:22.521Z",
+      "turnContextLine": 5299,
+      "actualModel": "gpt-6.1-sol",
+      "turnId": "01a1f8da-d3b9-7c11-992c-bb2375046104"
+    },
+    "revision6Scope": "One accepted independent-review issue: family manipulation now explicitly removes nine physical objects before putting the nine back.",
+    "frozenPreviousSource": {
+      "path": "courseware/lessons/pep-math-g1-lower-subtract-nine-teaching-v6",
+      "lessonJsonSha256": "70fa715a040b2a3e53725bd86f673cce0151d425db382e9a53d9fe6b680cafe9",
+      "authoringProvenanceSha256": "22e03308ee61bc1be0bcfbb763faca0c3bbc8383db8a92120edf87570ca8650f",
+      "originalSourceFiles": {
+        "lesson.json": "70fa715a040b2a3e53725bd86f673cce0151d425db382e9a53d9fe6b680cafe9",
+        "official-notes.json": "cd18aa7b2406fbbb13bb42cc194bf41972b2cc3b5b61515ad25736c2152921c0",
+        "brief.json": "1b7a03690b4ef89dbca15123c206818c7e7a76f75342991ccfd9b91d0dcb681c",
+        "identity.json": "f2ad96d8403866f716d615dfc16fc357c9b294c4117e15fdfd0f5844d3d84693",
+        "asset-provenance.json": "55475d3e13964b26a14c41c36202483af5ce5941a206e893958f0d6c326c8255",
+        "art-source/display-progress-diagram.py": "f448059a60b6bb074d8595b2fe5c491f045508476f36858680373fa31f96dcd7",
+        "pages/match-the-remainder.js": "17cc25536cb42db770aa988cfbc90c1774ca879994dd6a933e25c753058aeece",
+        "pages/return-the-quantity.js": "ca64f0c2696917394582471dc8ac803d0f3395d949f963d22f6734a374e950ea",
+        "tests/test_display_progress.py": "606649fdb0215562adcaee7cbfad8814a51aa6297ca984fcad7a6896b744c99c"
+      }
+    },
+    "presentationRevision": {
+      "id": "foreground-v2",
+      "pageOnlyAuthorModel": "gpt-6.1-sol",
+      "authorAgentPath": "/root/math_nine_resume",
+      "contextEvidence": {
+        "sessionFile": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-32-26-01a1fe17-fa40-7123-821c-9709a897a246.jsonl",
+        "turnContextLine": 2693,
+        "turnId": "01a1feb4-e187-7170-b98a-c8707d15d441",
+        "rawLineSha256": "98afff335c0501579b94a03230753a193c699ebe03e8545adc6293cef4bf0229",
+        "rawLineShaBasis": "exact JSONL raw line including LF"
+      },
+      "scope": "仅当前载灯前景解码、同步绘图/缓存与避开全部7控件的布局；不替代原105句作者。",
+      "actualPageWriteCalls": [
+        {
+          "line": 3535,
+          "callId": "call_c43d1747d4184d18b71715f72bba743b",
+          "timestamp": "2026-11-21T16:09:12.608Z",
+          "context": {
+            "line": 2693,
+            "model": "gpt-6.1-sol",
+            "turnId": "01a1feb4-e187-7170-b98a-c8707d15d441",
+            "rawLineSha256": "98afff335c0501579b94a03230753a193c699ebe03e8545adc6293cef4bf0229"
+          }
+        }
+      ],
+      "actualTestWriteCalls": [
+        {
+          "line": 3549,
+          "callId": "call_88a393640de748ca88420dc86380564f",
+          "timestamp": "2026-11-21T16:09:55.154Z",
+          "context": {
+            "line": 2693,
+            "model": "gpt-6.1-sol",
+            "turnId": "01a1feb4-e187-7170-b98a-c8707d15d441",
+            "rawLineSha256": "98afff335c0501579b94a03230753a193c699ebe03e8545adc6293cef4bf0229"
+          }
+        }
+      ],
+      "pageFiles": {
+        "pages/return-the-quantity.js": "a915012a5d24056df5bfcfa8f440cbb676ef44a911ddcae2e3cc3f0cc756f6f6",
+        "tests/foreground.test.mjs": "b914c61a82d147af6177ca682b5c85c994388929bac3c062cfd0b59059efeba1"
+      },
+      "voiceReuse": {
+        "sourceWork": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/pep-math-g1-lower-subtract-nine/voiced-teaching-v6",
+        "linesSha256": "e2844359a06993ffcee3e8636b8668df7506337a8d2de28fb958e844c7149da0",
+        "exactClipCount": 105,
+        "paidPostsByThisPresentationRevision": 0,
+        "originalFirstUnknownAndAuthorizedSecondAttemptPreserved": true
+      }
+    },
+    "pageOnlyAuthorModels": [
+      "gpt-6.1-sol"
+    ],
+    "authorAgentPathScope": "原冻结105句、题目和原教学字幕；本次页面呈现作者单列在presentationRevision。",
+    "sourceFileScopes": {
+      "art-source/display-progress-diagram.py": "frozen-content-unchanged",
+      "asset-provenance.json": "frozen-content-unchanged",
+      "brief.json": "presentation-only",
+      "identity.json": "frozen-content-unchanged",
+      "lesson.json": "frozen-content-unchanged",
+      "official-notes.json": "frozen-content-unchanged",
+      "pages/match-the-remainder.js": "presentation-only",
+      "pages/return-the-quantity.js": "presentation-only",
+      "tests/foreground.test.mjs": "presentation-only",
+      "tests/test_display_progress.py": "frozen-content-unchanged"
+    },
+    "previousPresentationRevision": {
+      "source": "courseware/lessons/pep-math-g1-lower-subtract-nine-teaching-v6-foreground-v1",
+      "work": "output/courseware-lessons/pep-math-g1-lower-subtract-nine/voiced-teaching-v6-foreground-v1",
+      "bodyFileSha256": "14c9830aedb0dbef8ea65ed99562541aa23ce7f833cf2bc3ab62ade4f9fe42c3",
+      "authoringProvenanceSha256": "26b0d26a1750155d0130b8f2902f874b77dcb580180abc053342b056cfd925ab",
+      "record": {
+        "id": "foreground-v1",
+        "pageOnlyAuthorModel": "gpt-6.1-sol",
+        "authorAgentPath": "/root/math_nine_resume",
+        "contextEvidence": {
+          "sessionFile": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-32-26-01a1fe17-fa40-7123-821c-9709a897a246.jsonl",
+          "turnContextLine": 215,
+          "turnId": "01a1fe27-50e1-7913-8483-3da963a43730",
+          "rawLineSha256": "86b621ce1599e82d8c79b8118012b2977a8ccd47d6b8d308e54b03bb42f57bb0",
+          "rawLineShaBasis": "exact JSONL raw line including LF"
+        },
+        "actualPageWriteCallsPendingBinding": false,
+        "scope": "仅本次新增页面呈现代码；不替代原105句正文作者的原始证据。",
+        "actualPageWriteCalls": [
+          {
+            "line": 1601,
+            "callId": "call_386570bac29c4311905cf71c99147bf3",
+            "timestamp": "2026-11-21T13:58:52.212Z",
+            "context": {
+              "line": 215,
+              "model": "gpt-6.1-sol",
+              "turnId": "01a1fe27-50e1-7913-8483-3da963a43730",
+              "rawLineSha256": "86b621ce1599e82d8c79b8118012b2977a8ccd47d6b8d308e54b03bb42f57bb0"
+            }
+          },
+          {
+            "line": 1778,
+            "callId": "call_f0a83d1ed45640f7b9183cac7e2e65ce",
+            "timestamp": "2026-11-21T14:08:34.257Z",
+            "context": {
+              "line": 215,
+              "model": "gpt-6.1-sol",
+              "turnId": "01a1fe27-50e1-7913-8483-3da963a43730",
+              "rawLineSha256": "86b621ce1599e82d8c79b8118012b2977a8ccd47d6b8d308e54b03bb42f57bb0"
+            }
+          },
+          {
+            "line": 1912,
+            "callId": "call_2e31599b67d446198ac420e60c14c7f0",
+            "timestamp": "2026-11-21T14:24:20.295Z",
+            "context": {
+              "line": 215,
+              "model": "gpt-6.1-sol",
+              "turnId": "01a1fe27-50e1-7913-8483-3da963a43730",
+              "rawLineSha256": "86b621ce1599e82d8c79b8118012b2977a8ccd47d6b8d308e54b03bb42f57bb0"
+            }
+          }
+        ],
+        "actualTestWriteCalls": [
+          {
+            "line": 1614,
+            "callId": "call_1a9ab5712e85446d8922ff04a51c44d4",
+            "timestamp": "2026-11-21T14:00:06.723Z",
+            "context": {
+              "line": 215,
+              "model": "gpt-6.1-sol",
+              "turnId": "01a1fe27-50e1-7913-8483-3da963a43730",
+              "rawLineSha256": "86b621ce1599e82d8c79b8118012b2977a8ccd47d6b8d308e54b03bb42f57bb0"
+            }
+          },
+          {
+            "line": 1912,
+            "callId": "call_2e31599b67d446198ac420e60c14c7f0",
+            "timestamp": "2026-11-21T14:24:20.295Z",
+            "context": {
+              "line": 215,
+              "model": "gpt-6.1-sol",
+              "turnId": "01a1fe27-50e1-7913-8483-3da963a43730",
+              "rawLineSha256": "86b621ce1599e82d8c79b8118012b2977a8ccd47d6b8d308e54b03bb42f57bb0"
+            }
+          }
+        ],
+        "pageFiles": {
+          "pages/match-the-remainder.js": "d8c501074b5e067cd6df623236f5a269a6f4b26da1b0a6449ebd4b6718bcb007",
+          "pages/return-the-quantity.js": "3015e6e0c0b2b42599b3efda1ce647c8cc7d5c363e1f9abc6bfc2e4838fe75cc",
+          "tests/foreground.test.mjs": "0f7a5d111631919a116e817b8c08753e2148a09f624b9081d565ca2740a25c52"
+        },
+        "voiceReuse": {
+          "sourceWork": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/pep-math-g1-lower-subtract-nine/voiced-teaching-v6",
+          "linesSha256": "e2844359a06993ffcee3e8636b8668df7506337a8d2de28fb958e844c7149da0",
+          "exactClipCount": 105,
+          "paidPostsByThisPresentationRevision": 0,
+          "originalFirstUnknownAndAuthorizedSecondAttemptPreserved": true
+        }
+      }
+    }
+  },
+  "currentPresentationRevision": {
+    "revision": "foreground-v3-player-result",
+    "model": "gpt-6.1-sol",
+    "scope": "page-only player proof relocation; explicit first-demo plus real control geometry for right-side teacher result; actual board removal result retained until next trusted gameplay input; music/replay activation excluded; wrong-placement delay cannot display the preceding matched question",
+    "source": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-math-g1-lower-subtract-nine-teaching-v6-foreground-v3",
+    "actualWriteEvidence": {
+      "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-32-26-01a1fe17-fa40-7123-821c-9709a897a246.jsonl",
+      "calls": [
+        {
+          "line": 5059,
+          "callId": "call_c3bc27d655c940df9ac488251ff0354e",
+          "timestamp": "2026-11-21T17:40:30.646Z",
+          "rawLineSha256": "29f975cbbc5a50ab1701c6a82c6d71ec75bba62973b64ca2770d4c7c6f06d998",
+          "context": {
+            "line": 3945,
+            "model": "gpt-6.1-sol",
+            "turnId": "01a1fef9-6c59-7650-8aed-5a0eeb9faa75",
+            "rawLineSha256": "ab7b22bd096fadbabcc8ae5cb8b80d677eb7a2da4927042f4d14bcb29b8d0f17"
+          }
+        }
+      ]
+    },
+    "original105WordsAndPcmUnchanged": false,
+    "files": [
+      {
+        "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-math-g1-lower-subtract-nine-teaching-v6-foreground-v3/lesson.json",
+        "sha256": "f9d8ae582dca84408d6bb9fca5edca480a1f5ced23699ea54b1735ce3cfe659b"
+      },
+      {
+        "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-math-g1-lower-subtract-nine-teaching-v6-foreground-v3/brief.json",
+        "sha256": "e64b14ffde89c67da9752da4e4157e8b9f3819fb4314b93f9921cf31bf253707"
+      },
+      {
+        "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-math-g1-lower-subtract-nine-teaching-v6-foreground-v3/official-notes.json",
+        "sha256": "cd18aa7b2406fbbb13bb42cc194bf41972b2cc3b5b61515ad25736c2152921c0"
+      },
+      {
+        "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-math-g1-lower-subtract-nine-teaching-v6-foreground-v3/pages/match-the-remainder.js",
+        "sha256": "075f0aaba4cb8588789ff33f259162b0926a74cd6ae024008cc173c00254b690"
+      },
+      {
+        "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-math-g1-lower-subtract-nine-teaching-v6-foreground-v3/pages/match-the-remainder.html",
+        "sha256": "9d3f9c1590ea0cd5bae09ee68555de9785189430be2342f5e33371445818ce22"
+      },
+      {
+        "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-math-g1-lower-subtract-nine-teaching-v6-foreground-v3/tests/player-result.test.mjs",
+        "sha256": "b6b33485fac75dde77dd0274c8b16a6672fd97d736acf3cf7ed150f7daf803bd"
+      }
+    ],
+    "unchangedWordsAndSuccessfulVoiceBindings": 104,
+    "newFirstVoiceRequired": {
+      "id": "match-the-remainder-17",
+      "text": "进入新一关，仍只把一样多的灯配在一起。",
+      "status": "unsubmitted until current G7 and visual inputs pass"
+    },
+    "draftFileSha256": "3607d0673e7244b3019ad7a77377c6dd0ad2c3f4cef80fc5e9919540d581bab1",
+    "original17ReceiptsAndPcmPreserved": true
+  }
+}

@@ -1,0 +1,1045 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "认识人民币·认一认、换一换",
+  "description": "在图书角读钱币面额，按单位数金额，摆一摆等额兑换。",
+  "grade": 1,
+  "roster": {
+    "math": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/teachers/ashu-math-v1.png",
+      "color": "#53726a",
+      "persona": "带孩子把钱牌指清楚，逐份数到和原来一样多，再请孩子试着说理由。"
+    }
+  },
+  "images": {
+    "reading-fair-cover": {
+      "file": "assets/reading-fair-cover.png"
+    },
+    "reading-fair-table": {
+      "file": "assets/reading-fair-table.png"
+    },
+    "reading-fair-booth": {
+      "file": "assets/reading-fair-booth.png"
+    },
+    "book-cart": {
+      "file": "assets/book-cart.png"
+    },
+    "book-cart-moving": {
+      "file": "assets/book-cart-moving.png"
+    },
+    "book-badge": {
+      "file": "assets/book-badge.png"
+    },
+    "glass-marble": {
+      "file": "assets/glass-marble.png"
+    },
+    "two-forms-of-one-yuan": {
+      "file": "assets/two-forms-of-one-yuan.png"
+    },
+    "same-number-new-units": {
+      "file": "assets/same-number-new-units.png"
+    },
+    "yuan-note-display": {
+      "file": "assets/yuan-note-display.png"
+    },
+    "jiao-fen-display": {
+      "file": "assets/jiao-fen-display.png"
+    },
+    "count-yuan-11": {
+      "file": "assets/count-yuan-11.png"
+    },
+    "count-jiao-7": {
+      "file": "assets/count-jiao-7.png"
+    },
+    "change-one-ten-yuan-note": {
+      "file": "assets/change-one-ten-yuan-note.png"
+    },
+    "change-two-five-yuan-notes": {
+      "file": "assets/change-two-five-yuan-notes.png"
+    },
+    "change-one-yuan-coin": {
+      "file": "assets/change-one-yuan-coin.png"
+    },
+    "change-ten-one-jiao-coins": {
+      "file": "assets/change-ten-one-jiao-coins.png"
+    },
+    "change-one-jiao-note": {
+      "file": "assets/change-one-jiao-note.png"
+    },
+    "change-ten-one-fen-coins": {
+      "file": "assets/change-ten-one-fen-coins.png"
+    },
+    "depot-n5j": {
+      "file": "assets/depot-n5j.png"
+    },
+    "depot-c1j": {
+      "file": "assets/depot-c1j.png"
+    },
+    "depot-n5y": {
+      "file": "assets/depot-n5y.png"
+    },
+    "depot-c1y": {
+      "file": "assets/depot-c1y.png"
+    },
+    "depot-c5f": {
+      "file": "assets/depot-c5f.png"
+    },
+    "depot-c2f": {
+      "file": "assets/depot-c2f.png"
+    },
+    "depot-c1f": {
+      "file": "assets/depot-c1f.png"
+    },
+    "depot-n1j": {
+      "file": "assets/depot-n1j.png"
+    },
+    "depot-c5j": {
+      "file": "assets/depot-c5j.png"
+    },
+    "depot-n10y": {
+      "file": "assets/depot-n10y.png"
+    },
+    "depot-n20y": {
+      "file": "assets/depot-n20y.png"
+    },
+    "order-six-yuan": {
+      "file": "assets/order-six-yuan.png"
+    },
+    "order-twelve-yuan": {
+      "file": "assets/order-twelve-yuan.png"
+    },
+    "order-yuan-to-jiao": {
+      "file": "assets/order-yuan-to-jiao.png"
+    },
+    "order-jiao-to-fen": {
+      "file": "assets/order-jiao-to-fen.png"
+    },
+    "order-jiao-back": {
+      "file": "assets/order-jiao-back.png"
+    },
+    "order-fen-back": {
+      "file": "assets/order-fen-back.png"
+    },
+    "bundle-six-yuan": {
+      "file": "assets/bundle-six-yuan.png"
+    },
+    "bundle-twelve-yuan": {
+      "file": "assets/bundle-twelve-yuan.png"
+    },
+    "bundle-fifteen-yuan": {
+      "file": "assets/bundle-fifteen-yuan.png"
+    },
+    "bundle-ten-jiao": {
+      "file": "assets/bundle-ten-jiao.png"
+    },
+    "bundle-ten-fen": {
+      "file": "assets/bundle-ten-fen.png"
+    },
+    "bundle-six-jiao": {
+      "file": "assets/bundle-six-jiao.png"
+    },
+    "bundle-two-yuan": {
+      "file": "assets/bundle-two-yuan.png"
+    },
+    "bundle-three-jiao": {
+      "file": "assets/bundle-three-jiao.png"
+    },
+    "bundle-two-jiao": {
+      "file": "assets/bundle-two-jiao.png"
+    },
+    "bundle-three-yuan": {
+      "file": "assets/bundle-three-yuan.png"
+    },
+    "quiz-units-a": {
+      "file": "assets/quiz-units-a.png"
+    },
+    "quiz-units-b": {
+      "file": "assets/quiz-units-b.png"
+    },
+    "quiz-units-c": {
+      "file": "assets/quiz-units-c.png"
+    },
+    "quiz-yuan-pocket": {
+      "file": "assets/quiz-yuan-pocket.png"
+    },
+    "quiz-yuan-a": {
+      "file": "assets/quiz-yuan-a.png"
+    },
+    "quiz-yuan-b": {
+      "file": "assets/quiz-yuan-b.png"
+    },
+    "quiz-yuan-c": {
+      "file": "assets/quiz-yuan-c.png"
+    },
+    "quiz-jiao-pocket": {
+      "file": "assets/quiz-jiao-pocket.png"
+    },
+    "quiz-jiao-a": {
+      "file": "assets/quiz-jiao-a.png"
+    },
+    "quiz-jiao-b": {
+      "file": "assets/quiz-jiao-b.png"
+    },
+    "quiz-jiao-c": {
+      "file": "assets/quiz-jiao-c.png"
+    },
+    "quiz-double-twenty": {
+      "file": "assets/quiz-double-twenty.png"
+    },
+    "quiz-forty-a": {
+      "file": "assets/quiz-forty-a.png"
+    },
+    "quiz-forty-b": {
+      "file": "assets/quiz-forty-b.png"
+    },
+    "quiz-forty-c": {
+      "file": "assets/quiz-forty-c.png"
+    },
+    "quiz-fives-a": {
+      "file": "assets/quiz-fives-a.png"
+    },
+    "quiz-fives-b": {
+      "file": "assets/quiz-fives-b.png"
+    },
+    "quiz-fives-c": {
+      "file": "assets/quiz-fives-c.png"
+    },
+    "quiz-fen-start": {
+      "file": "assets/quiz-fen-start.png"
+    },
+    "quiz-fen-a": {
+      "file": "assets/quiz-fen-a.png"
+    },
+    "quiz-fen-b": {
+      "file": "assets/quiz-fen-b.png"
+    },
+    "quiz-fen-c": {
+      "file": "assets/quiz-fen-c.png"
+    },
+    "quiz-three-yuan-start": {
+      "file": "assets/quiz-three-yuan-start.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "read-the-whole-money-label",
+      "type": "slide",
+      "title": "同样写一，钱数一样吗",
+      "template": "two-columns",
+      "data": {
+        "title": "同样写一，钱数一样吗",
+        "left": {
+          "heading": "纸币和硬币",
+          "body": "一张一元，一枚一元"
+        },
+        "left_picture": "two-forms-of-one-yuan",
+        "right": {
+          "heading": "再看看单位",
+          "body": "一个是一角，一个是一分"
+        },
+        "right_picture": "same-number-new-units"
+      },
+      "script": [
+        {
+          "say": "图书角要把一元的零钱单独收好。哪两件该放一起？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先看左边这张长方形的钱牌。数字一后面写着元。"
+        },
+        {
+          "say": "它旁边这枚圆硬币，数字一后面也写着元。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "收进同一个袋子吧。纸币一张、硬币一枚，各是一元。"
+        },
+        {
+          "say": "小满说，右边两个也写一，我该怎么选？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "从数字往后看。第一枚的单位是角，旁边的是分。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "读成一角、一分。连着单位读，才知道这钱值多少。"
+        }
+      ]
+    },
+    {
+      "key": "meet-more-denominations",
+      "type": "slide",
+      "title": "元、角、分都读得出",
+      "template": "two-columns",
+      "data": {
+        "title": "元、角、分都读得出",
+        "left": {
+          "heading": "元的纸币",
+          "body": "一元到一百元"
+        },
+        "left_picture": "yuan-note-display",
+        "right": {
+          "heading": "角和分的钱",
+          "body": "角有纸币和硬币"
+        },
+        "right_picture": "jiao-fen-display"
+      },
+      "script": [
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "常见的钱里面，还有和一元不同的面额。我们先看元。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "上排三张，从左往右读，一元、五元、十元。"
+        },
+        {
+          "say": "往下一排，二十元、五十元、一百元。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "这两排的单位都是元。数字告诉我们各有多少元。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边上排先找圆片，这两枚是一角和五角。"
+        },
+        {
+          "say": "再看同排右半边，一角和五角也有长方形的纸币。"
+        },
+        {
+          "say": "右边下排三枚，从左往右是一分、二分、五分。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "分零钱时，把单位放在心里。相同单位可以先放在一起。"
+        }
+      ]
+    },
+    {
+      "key": "sort-the-envelopes",
+      "type": "interactive",
+      "title": "给零钱送对地方",
+      "page": "sort-the-envelopes",
+      "startImage": "reading-fair-table",
+      "widgetType": "learning-arcade",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "sort-open": "sort-the-envelopes-13",
+        "sort-three-units": "sort-the-envelopes-14",
+        "sort-new-route": "sort-the-envelopes-15",
+        "sort-look-at-unit": "sort-the-envelopes-16",
+        "sort-find-the-back": "sort-the-envelopes-17",
+        "sort-finished": "sort-the-envelopes-18"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "这次小车帮我们理零钱。我把它放在钱牌后面。"
+        },
+        {
+          "highlight": "#sorting-current-money"
+        },
+        {
+          "say": "这张写五角。要去哪一盒，我先看单位角。"
+        },
+        {
+          "highlight": "#sorting-dock-money"
+        },
+        {
+          "say": "它右边的盒子画着一角。都是角，这张能往右推。"
+        },
+        {
+          "say": "我试着推一格。请你看钱牌进盒时，画面怎样变。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "接下来你开小车。按方向键，让它到钱牌背后。"
+        },
+        {
+          "say": "先对一对单位，再推。两处的数字可以不同。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "看钱牌和盒子，单位相同的归在一起。"
+        },
+        {
+          "say": "这回三个单位都有。看清一件，再推一件。"
+        },
+        {
+          "say": "盒子挪过了。找好去路，再推手边的钱牌。"
+        },
+        {
+          "say": "指一指数字后面的字。盒子那边是同一个字吗？"
+        },
+        {
+          "say": "推不动时，先开到钱牌背后，想一想往哪边走。"
+        },
+        {
+          "say": "钱牌进了同单位的盒子。看，钱留在盒里了。"
+        }
+      ]
+    },
+    {
+      "key": "add-money-by-unit",
+      "type": "slide",
+      "title": "先数元，再数角",
+      "template": "two-columns",
+      "data": {
+        "title": "先数元，再数角",
+        "left": {
+          "heading": "元先在左边数",
+          "body": "十元和一元，合成十一元"
+        },
+        "left_picture": "count-yuan-11",
+        "right": {
+          "heading": "角留在右边数",
+          "body": "五角、一角、一角，合成七角"
+        },
+        "right_picture": "count-jiao-7"
+      },
+      "script": [
+        {
+          "say": "桌上这两份是同一个钱袋里的钱。一共有多少呢？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "从左边数起。一张十元和一枚一元，都用元来数。"
+        },
+        {
+          "say": "十元再添一元，手指往后数一下，就是十一元。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "先把十一元记在左边，右边的角还等着我们数。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边先拿五角当起点。添一角是六角，再添一角是七角。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "这边记七角。把两边的结果连着读，十一元七角。"
+        },
+        {
+          "say": "以后如果是角和分，也按单位各数各的，再连起来读。"
+        }
+      ]
+    },
+    {
+      "key": "follow-the-same-ten-yuan",
+      "type": "slide",
+      "title": "换了张数，钱还是十元",
+      "template": "two-columns",
+      "data": {
+        "title": "换了张数，钱还是十元",
+        "left": {
+          "heading": "换以前",
+          "body": "一张十元"
+        },
+        "left_picture": "change-one-ten-yuan-note",
+        "right": {
+          "heading": "换以后",
+          "body": "两张五元"
+        },
+        "right_picture": "change-two-five-yuan-notes"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "图书角想把这一张十元换成五元的。要给几张才合适？"
+        },
+        {
+          "say": "先记住左边的钱数。也想想，光拿一张五元够吗？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "从右边第一张开始数，先是五元，离原来还差五元。"
+        },
+        {
+          "say": "再把旁边这张五元合进来。五元加五元是十元。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "回头对一对，左边那张也是十元。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "换完成了两张。两边加到同一个钱数，刚好能换。"
+        },
+        {
+          "say": "朵朵想倒着换。收回右边两张，也只要给左边这一张。"
+        }
+      ]
+    },
+    {
+      "key": "trade-yuan-for-ten-jiao",
+      "type": "slide",
+      "title": "一元怎样换成角",
+      "template": "two-columns",
+      "data": {
+        "title": "一元怎样换成角",
+        "left": {
+          "heading": "手里的一元",
+          "body": "一枚一元"
+        },
+        "left_picture": "change-one-yuan-coin",
+        "right": {
+          "heading": "换到的一角硬币",
+          "body": "两排一角，一共十角"
+        },
+        "right_picture": "change-ten-one-jiao-coins"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边这一枚是小满的一元。要换成角，得给他多少角？"
+        },
+        {
+          "say": "先在心里猜一猜。右边已经把一角一枚枚排好了。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "上排每枚都是一角。让眼睛从左走到右，数到五枚。"
+        },
+        {
+          "say": "下排也有五枚一角。两排合起来，十枚就是十角。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "右边十角值一元。这一组才能换走左边那枚。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "倒过来，把右边十枚还回去，也能领回这里的一元。"
+        },
+        {
+          "say": "右边枚数多。十枚一角，合起来和左边一样多。"
+        }
+      ]
+    },
+    {
+      "key": "trade-jiao-for-ten-fen",
+      "type": "slide",
+      "title": "一角怎样换成分",
+      "template": "two-columns",
+      "data": {
+        "title": "一角怎样换成分",
+        "left": {
+          "heading": "原来的一角",
+          "body": "一张一角纸币"
+        },
+        "left_picture": "change-one-jiao-note",
+        "right": {
+          "heading": "换到的一分硬币",
+          "body": "两排一分，一共十分"
+        },
+        "right_picture": "change-ten-one-fen-coins"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "再做一次换零钱。这回起点是这张一角纸币。"
+        },
+        {
+          "say": "朵朵要把它换成分。右边得拿多少枚一分呢？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看每枚上的字。这回是一分。上排五枚，下排也有五枚。"
+        },
+        {
+          "say": "两排合起来有十枚，每枚一分，合起来就是十分。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "这一组十分，刚好等于左边的一角。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "你也可以从右往左换。收足这十分，就领回一角。"
+        },
+        {
+          "say": "刚才一元能换十角。这回换的是一角，所以小单位用分。"
+        }
+      ]
+    },
+    {
+      "key": "aim-at-the-exchange",
+      "type": "interactive",
+      "title": "给等额的零钱击个掌",
+      "page": "aim-at-the-exchange",
+      "startImage": "reading-fair-booth",
+      "widgetType": "learning-arcade",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "order-six-yuan": "aim-at-the-exchange-13",
+        "order-twelve-yuan": "aim-at-the-exchange-14",
+        "order-yuan-to-jiao": "aim-at-the-exchange-15",
+        "order-jiao-to-fen": "aim-at-the-exchange-16",
+        "order-jiao-back": "aim-at-the-exchange-17",
+        "order-fen-back": "aim-at-the-exchange-18",
+        "exchange-hear-the-unit": "aim-at-the-exchange-19",
+        "exchange-add-the-values": "aim-at-the-exchange-20",
+        "exchange-finished": "aim-at-the-exchange-21"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#exchange-request-card"
+        },
+        {
+          "say": "先看，左边的请求写着六元。今天这次还要换成元。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "瞧靶上这一组。一张五元和一枚一元，合起来是六元。"
+        },
+        {
+          "say": "钱值对上了，才轮到瞄准。你看看弹珠离哪个靶最近。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我用左右键摆好方向，再按发射。先做给你看一次。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "等弹珠碰到靶子，留意它碰的是哪一组。"
+        },
+        {
+          "say": "现在换你。先听要求，再核对总金额，最后瞄准。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "换出六元。找一组用元表示、合起来是六元的钱。"
+        },
+        {
+          "say": "现在要换十二元。看清每张和每枚，再瞄准。"
+        },
+        {
+          "say": "把一元换成角。找一组同样多的角币。"
+        },
+        {
+          "say": "左边是一角。这回要换成分，找值同样多的一组。"
+        },
+        {
+          "say": "左边是四枚五角。把这一组换成元。"
+        },
+        {
+          "say": "左边有六枚五分。这次要换成角。"
+        },
+        {
+          "say": "重听一次。先弄清现在要换成元、角还是分。"
+        },
+        {
+          "say": "挑一组看全。把写在每件钱币上的面额合起来。"
+        },
+        {
+          "say": "换到一样多的钱了。看，靶上留下了一枚小贴纸。"
+        }
+      ]
+    },
+    {
+      "key": "separate-and-count-check",
+      "type": "quiz",
+      "title": "看看钱袋里有多少",
+      "intro": [
+        "听完题，再从三张图卡里选。"
+      ],
+      "questions": [
+        {
+          "id": "find-two-yuan-units",
+          "question": "理零钱时，哪一组的两件钱币都应该放进元盒？",
+          "skill": "按数字和单位识别人民币",
+          "answer": [
+            "C"
+          ],
+          "analysis": "五十元纸币和一元硬币都以元作单位。另两组里还有角或分。",
+          "visual": {
+            "kind": "asset",
+            "image": "reading-fair-cover",
+            "alt": "图书角的零钱整理台"
+          },
+          "options": {
+            "A": {
+              "label": "图卡1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-units-a",
+                "alt": "一元纸币和一角硬币"
+              }
+            },
+            "B": {
+              "label": "图卡2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-units-b",
+                "alt": "五角纸币和五分硬币"
+              }
+            },
+            "C": {
+              "label": "图卡3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-units-c",
+                "alt": "五十元纸币和一元硬币"
+              }
+            }
+          }
+        },
+        {
+          "id": "read-a-different-pocket",
+          "question": "小布袋倒出图里的钱。这里一共有几元几角？",
+          "skill": "同单位累计元和角",
+          "answer": [
+            "B"
+          ],
+          "analysis": "五元、一元、一元合成七元。五角和一角合成六角，所以一共七元六角。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-yuan-pocket",
+            "alt": "五元纸币、一角硬币、一元纸币、五角硬币、一元硬币"
+          },
+          "options": {
+            "A": {
+              "label": "图卡1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-yuan-a",
+                "alt": "八元六角"
+              }
+            },
+            "B": {
+              "label": "图卡2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-yuan-b",
+                "alt": "七元六角"
+              }
+            },
+            "C": {
+              "label": "图卡3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-yuan-c",
+                "alt": "七元七角"
+              }
+            }
+          }
+        },
+        {
+          "id": "read-the-tiny-pocket",
+          "question": "小零钱盒里是图上的这些。一共有几角几分？",
+          "skill": "同单位累计角和分",
+          "answer": [
+            "A"
+          ],
+          "analysis": "五角和一角是六角。另两枚五分、二分合起来是七分，连着读六角七分。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-jiao-pocket",
+            "alt": "五角纸币、五分硬币、一角硬币、二分硬币"
+          },
+          "options": {
+            "A": {
+              "label": "图卡1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-jiao-a",
+                "alt": "六角七分"
+              }
+            },
+            "B": {
+              "label": "图卡2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-jiao-b",
+                "alt": "七角六分"
+              }
+            },
+            "C": {
+              "label": "图卡3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-jiao-c",
+                "alt": "六角六分"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "same-money-check",
+      "type": "quiz",
+      "title": "哪些钱能换成一样多",
+      "intro": [
+        "先听清要换哪种钱，再选图卡。"
+      ],
+      "questions": [
+        {
+          "id": "keep-forty-yuan",
+          "question": "交换袋里的两张二十元。哪组纸币能换成同样多的钱？",
+          "skill": "核对同单位等额兑换",
+          "answer": [
+            "B"
+          ],
+          "analysis": "两张二十元是四十元。二十、十、五、五相加也是四十元。另两组是三十六和四十五元。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-double-twenty",
+            "alt": "两张二十元纸币"
+          },
+          "options": {
+            "A": {
+              "label": "图卡1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-forty-a",
+                "alt": "二十元、十元、五元、一元"
+              }
+            },
+            "B": {
+              "label": "图卡2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-forty-b",
+                "alt": "二十元、十元、五元、五元"
+              }
+            },
+            "C": {
+              "label": "图卡3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-forty-c",
+                "alt": "二十元、十元、十元、五元"
+              }
+            }
+          }
+        },
+        {
+          "id": "three-yuan-in-fives",
+          "question": "柜上三枚一元都要换成五角硬币。哪组刚好能换？",
+          "skill": "从元换成等额的角",
+          "answer": [
+            "C"
+          ],
+          "analysis": "两枚五角合成十角，能换一元。三元要三组这样的五角，共六枚。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-three-yuan-start",
+            "alt": "三枚一元硬币"
+          },
+          "options": {
+            "A": {
+              "label": "图卡1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-fives-a",
+                "alt": "四枚五角硬币"
+              }
+            },
+            "B": {
+              "label": "图卡2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-fives-b",
+                "alt": "五枚五角硬币"
+              }
+            },
+            "C": {
+              "label": "图卡3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-fives-c",
+                "alt": "六枚五角硬币"
+              }
+            }
+          }
+        },
+        {
+          "id": "four-five-fen-in-jiao",
+          "question": "把图里的四枚五分都换成一角硬币。哪组钱一样多？",
+          "skill": "从分换成等额的角",
+          "answer": [
+            "A"
+          ],
+          "analysis": "每两枚五分合成十分，能换一角。四枚五分有两组十分，换成两枚一角。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-fen-start",
+            "alt": "四枚五分硬币"
+          },
+          "options": {
+            "A": {
+              "label": "图卡1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-fen-a",
+                "alt": "两枚一角硬币"
+              }
+            },
+            "B": {
+              "label": "图卡2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-fen-b",
+                "alt": "一枚一角硬币"
+              }
+            },
+            "C": {
+              "label": "图卡3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-fen-c",
+                "alt": "两枚一分硬币"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "pack-up-with-the-family",
+      "type": "slide",
+      "title": "把零钱办法带回家",
+      "template": "picture-points",
+      "data": {
+        "title": "把零钱办法带回家",
+        "picture": "reading-fair-cover",
+        "points": [
+          "读钱先看数字和单位",
+          "同单位的钱先合起来数",
+          "两边钱值一样，才能交换"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图书角的零钱桌可以收好了。我们把刚才的办法带回家。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "挑两件钱牌读一读。先念数字，还要接着念元、角或分。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "把同单位放在一边，各数各的，再把结果连起来说。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "换钱时摆两边，一边是换前，一边是换好后的零钱。"
+        },
+        {
+          "say": "家人摆一元，你拿足十角。说说钱怎么一样多。"
+        },
+        {
+          "say": "也可以把十个一分换回一角。轮换摆牌，听听对方的办法。"
+        }
+      ]
+    }
+  ]
+}

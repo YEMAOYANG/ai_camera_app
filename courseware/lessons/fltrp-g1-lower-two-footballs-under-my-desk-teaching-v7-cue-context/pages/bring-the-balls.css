@@ -1,0 +1,18 @@
+
+/* Physical-pixel figures sit above the field, with all alternatives treated equally. */
+body>.football-figure,body>#football-public-links,body>#football-public-hud,
+body>#ball-load-view.football-load{position:fixed!important;pointer-events:none!important;transform:none!important;box-sizing:border-box}
+.football-figure[hidden],#football-public-hud[hidden]{display:none!important}
+#football-public-choices{display:grid;grid-template-rows:minmax(0,1fr);gap:4px;z-index:6;background:transparent}
+#football-public-choices figure,#football-earned-view{min-width:0;min-height:0;margin:0;padding:3px;background:#fff6df;border:1px solid #466653;border-radius:6px;overflow:hidden;box-sizing:border-box}
+#football-public-choices img,#football-earned-view img,#ball-load-view.football-load img{display:block;width:100%;height:100%;object-fit:contain}
+#football-public-choices img[hidden],#football-earned-view img[hidden],#ball-load-view.football-load img[hidden]{display:none!important}
+#football-public-links{inset:0;width:100%;height:100%;z-index:4;overflow:hidden}
+#football-public-links line{stroke:#f6e9be;stroke-width:1;stroke-dasharray:3 3;opacity:.75}
+#football-earned-view{z-index:6;border:2px solid #b58b36;background:#fff0bc}
+#football-public-hud{height:21px;display:flex;gap:8px;align-items:center;justify-content:center;z-index:7}
+#football-public-hud .arc-route,#football-public-hud .arc-score{position:static!important;inset:auto!important;margin:0;padding:1px 5px;font-size:11px;line-height:17px;border-width:1px;border-radius:7px;transform:none!important}
+#football-public-hud .arc-route{gap:4px;padding:0}
+#football-public-hud .arc-node{width:17px;height:17px;font-size:10px;line-height:1;border-width:1px}
+#ball-load-view.football-load{z-index:6}
+#ball-load-view.football-load-compact{padding:3px;border:2px solid #466653;border-radius:7px;background:#f5e3b2}

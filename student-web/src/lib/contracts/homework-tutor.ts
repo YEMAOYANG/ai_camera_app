@@ -20,6 +20,7 @@ export const homeworkStudentCorrectionSchema = z.object({
 export const homeworkReviewContextSchema = z.object({
   pageId: z.string().regex(/^hwp_[a-f0-9]{32}$/), region: region.nullable(),
   originalAnswer: z.string().optional(), originalOrdinal: z.number().int().positive(),
+  answerRegion: region.nullable().optional(),
   sourceQuestionLabel: z.string().max(120).nullable().optional(),
   sourcePath: z.array(z.string()).optional(), answerIndex: z.number().int().positive().nullable().optional(), answerCount: z.number().int().min(0).optional(),
   sourceHierarchy: z.object({ schemaVersion: z.string(), receiptIndex: z.number().int().positive().nullable(), markPath: z.array(z.number().int().positive()), sourcePath: z.array(z.string()), hierarchyVerified: z.boolean().optional(),
@@ -47,7 +48,7 @@ export const homeworkTutorItemSchema = z.object({
   reviewContext: homeworkReviewContextSchema.optional(),
   studentCorrection: homeworkStudentCorrectionSchema.optional(),
   latestTutorTeachingQuality: homeworkTeachingQualitySchema.nullable().optional(),
-  answerMode: z.enum(["picture_choice", "numeric", "spoken"]).nullable().optional(),
+  answerMode: z.enum(["picture_choice", "numeric", "spoken", "paper_box"]).nullable().optional(),
 });
 const visual = z.object({
   kind: z.enum(["paper_region", "quantity", "groups", "shapes", "choices"]), region: region.nullable().optional(), count: z.number().int().min(0).max(100).optional(),
@@ -56,11 +57,12 @@ const visual = z.object({
   choices: z.array(z.object({ id: z.string().max(40), label: z.string().max(100).optional(), region: region.optional(), count: z.number().int().min(0).max(100).optional() })).max(6).optional(),
 });
 export const homeworkTutorResponseSchema = z.object({ ok: z.literal(true), tutor: z.object({ itemId: z.string(), itemRevision: z.number().int().positive(), enabled: z.boolean(), voiceAvailable: z.boolean(),
+  followupAvailable: z.boolean().optional(),
   correction: homeworkStudentCorrectionSchema.optional(),
   remainingTurnsPerItem: z.number().int().min(0).optional(), remainingCallsPerSubmission: z.number().int().min(0).optional(), turns: z.array(z.object({
   id: homeworkTutorTurnIdSchema, requestKey: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/).optional(), mode: z.enum(["explain", "followup", "answer"]), message: z.string(), status: z.enum(["queued", "working", "ready", "unknown", "failed"]), teacherText: z.string(), errorCode: z.string().nullable().optional(),
   steps: z.array(z.object({ id: z.string().max(80), text: z.string().max(1000), visual })).max(8), assessment: assessment.nullable().optional(), audio: z.object({ status: z.enum(["ready", "pending", "unavailable"]), assetUrl: z.string().optional(), errorCode: z.string().nullable().optional() }), createdAt: z.number(),
-  teachingScope: z.literal("original_image_guidance").optional(),
+  teachingScope: z.enum(["original_image_guidance", "saved_grading_analysis"]).optional(),
   teachingQuality: homeworkTeachingQualitySchema.optional(),
   replyReady: z.boolean().optional(),
   reviewState: z.enum(["required", "not_required"]).optional(),

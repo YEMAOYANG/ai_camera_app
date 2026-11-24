@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "mira.courseware.quantity-diagram-presentation.v1",
+  "baselineSource": "courseware/lessons/pep-math-g1-lower-subtract-five-to-two-reteaching-v5",
+  "baselineProvenanceSha256": "09edb2a650e0a29e501cbcc40658b663d86114fc36282dbd43e3c3c55e9bc99c",
+  "minimumDisplayCssPixels": [
+    90.3,
+    43.1
+  ],
+  "coordinateFrame": [
+    90,
+    43
+  ],
+  "sourceSprite": {
+    "file": "../assets/single-clip.png",
+    "sha256": "4cf76d6111219fac6c18b5fe98b87f09261a946f591dcd994bf0637987c421e6"
+  },
+  "diagrams": {
+    "twelve-before": {
+      "kind": "board",
+      "quantity": {
+        "total": 12,
+        "tray": 10,
+        "loose": 2,
+        "takenTray": 0,
+        "takenLoose": 0,
+        "taken": 0,
+        "left": 12
+      },
+      "expression": "10 + 2 = 12"
+    },
+    "five-from-ten": {
+      "kind": "board",
+      "quantity": {
+        "total": 12,
+        "tray": 10,
+        "loose": 2,
+        "takenTray": 5,
+        "takenLoose": 0,
+        "taken": 5,
+        "left": 7
+      },
+      "expression": "10 − 5 = 5"
+    },
+    "keep-seven": {
+      "kind": "board",
+      "quantity": {
+        "total": 12,
+        "tray": 10,
+        "loose": 2,
+        "takenTray": 5,
+        "takenLoose": 0,
+        "taken": 5,
+        "left": 7
+      },
+      "expression": "5 + 2 = 7"
+    },
+    "first-take-two": {
+      "kind": "board",
+      "quantity": {
+        "total": 12,
+        "tray": 10,
+        "loose": 2,
+        "takenTray": 0,
+        "takenLoose": 2,
+        "taken": 2,
+        "left": 10
+      },
+      "expression": "12 − 2 = 10"
+    },
+    "then-take-three": {
+      "kind": "board",
+      "quantity": {
+        "total": 12,
+        "tray": 10,
+        "loose": 2,
+        "takenTray": 3,
+        "takenLoose": 2,
+        "taken": 5,
+        "left": 7
+      },
+      "expression": "10 − 3 = 7"
+    },
+    "break-for-two": {
+      "kind": "board",
+      "quantity": {
+        "total": 11,
+        "tray": 10,
+        "loose": 1,
+        "takenTray": 2,
+        "takenLoose": 0,
+        "taken": 2,
+        "left": 9
+      },
+      "expression": "8 + 1 = 9"
+    },
+    "chain-for-two": {
+      "kind": "board",
+      "quantity": {
+        "total": 11,
+        "tray": 10,
+        "loose": 1,
+        "takenTray": 1,
+        "takenLoose": 1,
+        "taken": 2,
+        "left": 9
+      },
+      "expression": "11 − 1 − 1 = 9"
+    },
+    "three-from-units": {
+      "kind": "board",
+      "quantity": {
+        "total": 13,
+        "tray": 10,
+        "loose": 3,
+        "takenTray": 0,
+        "takenLoose": 3,
+        "taken": 3,
+        "left": 10
+      },
+      "expression": "13 − 3 = 10"
+    },
+    "put-five-back": {
+      "kind": "grouped",
+      "quantity": {
+        "total": 12,
+        "taken": 5,
+        "left": 7
+      }
+    },
+    "four-seven-family": {
+      "kind": "family",
+      "quantity": {
+        "total": 11,
+        "taken": 4,
+        "left": 7,
+        "converseTaken": 7,
+        "converseLeft": 4
+      }
+    },
+    "same-three": {
+      "kind": "comparison",
+      "quantity": {
+        "examples": [
+          {
+            "total": 11,
+            "taken": 3,
+            "left": 8
+          },
+          {
+            "total": 12,
+            "taken": 3,
+            "left": 9
+          },
+          {
+            "total": 13,
+            "taken": 3,
+            "left": 10
+          }
+        ]
+      }
+    },
+    "same-twelve": {
+      "kind": "comparison",
+      "quantity": {
+        "examples": [
+          {
+            "total": 12,
+            "taken": 3,
+            "left": 9
+          },
+          {
+            "total": 12,
+            "taken": 4,
+            "left": 8
+          },
+          {
+            "total": 12,
+            "taken": 5,
+            "left": 7
+          }
+        ]
+      }
+    },
+    "same-eleven": {
+      "kind": "comparison",
+      "quantity": {
+        "examples": [
+          {
+            "total": 11,
+            "taken": 2,
+            "left": 9
+          },
+          {
+            "total": 11,
+            "taken": 3,
+            "left": 8
+          },
+          {
+            "total": 11,
+            "taken": 4,
+            "left": 7
+          }
+        ]
+      }
+    },
+    "all-nine": {
+      "kind": "comparison",
+      "quantity": {
+        "examples": [
+          {
+            "total": 11,
+            "taken": 2,
+            "left": 9
+          },
+          {
+            "total": 12,
+            "taken": 3,
+            "left": 9
+          },
+          {
+            "total": 13,
+            "taken": 4,
+            "left": 9
+          }
+        ]
+      }
+    },
+    "equal-symbols": {
+      "kind": "equal",
+      "quantity": {
+        "equalLeft": 9
+      }
+    }
+  }
+}

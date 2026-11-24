@@ -20,7 +20,7 @@ function level(down,bottom,pieces,interval){
   return {symbol:down>0?'down':'up',bottom,pieces,interval,hints,pairs:pieces.map(n=>[n,n-10*down])};
 }
 const options=K.gameTemplates.fallingTiles({
-  art:{icons},voiceLead:true,stepVoiceLead:true,
+  art:{icons,backdrop:'__IMG:ticket-drop__'},voiceLead:true,stepVoiceLead:true,
   cues:[{...cue,steps:['tile-down']},{...cue,steps:['tile-up','tile-up-more']},
     {...cue,steps:['tile-down-again','tile-keep-down','tile-keep-down']}],
   levels:[

@@ -1,4 +1,4 @@
-import type { HomeworkSubmission } from "@/lib/contracts/homework";
+import { homeworkImagePath, type HomeworkItem, type HomeworkSubmission } from "@/lib/contracts/homework";
 import { homeworkStudentCopy } from "./homework-student-copy";
 import { homeworkCorrectionSelfReported, homeworkCorrectionWorkflowDone } from "./homework-correction-status";
 import { homeworkPaperJudgment, homeworkTutorQuestions } from "./homework-paper-context";
@@ -9,13 +9,21 @@ export function homeworkProcessing(submission: HomeworkSubmission) {
   return !failedHomeworkStatuses.includes(submission.status) && (submission.processing ?? ["processing", "queued", "working", "quality_check", "recognizing", "checking", "media_preparing"].includes(submission.status));
 }
 
+export function hasPracticePicture(submission: HomeworkSubmission, item: HomeworkItem) {
+  if (item.answerMode === "paper_box") {
+    const page = submission.pages.find(page => page.id === item.reviewContext?.pageId);
+    return !!page && !!item.reviewContext?.answerRegion &&
+      homeworkImagePath(page.assetUrl, submission.id, page.id)?.endsWith("?grading=1") === true;
+  }
+  return !["primary_1", "primary_2"].includes(submission.gradeCode) || !!item.picture;
+}
+
 export function homeworkAvailability(submission: HomeworkSubmission) {
-  const lowReading = ["primary_1", "primary_2"].includes(submission.gradeCode);
   const questions = homeworkTutorQuestions(submission), wrong = questions.filter(item => homeworkPaperJudgment(item) === "incorrect");
   const pendingOriginal = (submission.originalPaperSummary?.unknown ?? questions.filter(item => homeworkPaperJudgment(item) === "unknown").length) > 0 || !!submission.originalSummary?.pending || !!submission.originalSummary?.blank;
   if (!pendingOriginal && wrong.length && wrong.some(item => homeworkCorrectionSelfReported(item.studentCorrection)) && wrong.every(item => homeworkCorrectionWorkflowDone(item.studentCorrection) || (!item.studentCorrection && item.correctionStatus === "corrected"))) return "self_reported";
-  if (submission.readyForStudent && submission.items.some(item => item.correctionStatus !== "corrected" && item.readyForStudent && (!lowReading || !!item.picture))) return "ready";
-  if ([...submission.tutorItems, ...(submission.originalPaperItems ?? [])].some(item => item.tutorAvailable)) return "ready";
+  if (submission.readyForStudent && submission.items.some(item => item.correctionStatus !== "corrected" && item.readyForStudent && hasPracticePicture(submission, item))) return "ready";
+  if (questions.some(item => item.tutorAvailable && item.assessmentMethod !== "tal_answer_box.v1")) return "ready";
   if (failedHomeworkStatuses.includes(submission.status)) return "needs_check";
   if (homeworkProcessing(submission)) return "processing";
   if (submission.originalSummary?.pending || submission.originalSummary?.blank || submission.error || submission.retryAllowed || submission.status === "needs_confirmation") return "needs_check";

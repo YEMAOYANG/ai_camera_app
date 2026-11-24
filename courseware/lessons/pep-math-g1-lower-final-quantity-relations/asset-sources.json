@@ -1,0 +1,490 @@
+{
+  "schemaVersion": "mira.courseware.asset-sources.v1",
+  "generatedBy": "Codex built-in ImageGen and deterministic mathematical diagrams",
+  "plates": {
+    "school-atlas": {
+      "file": "art-source/school-atlas.png",
+      "sha256": "3ab809fa7cc64e383f2aa04e965385003119839e40eba50a75ca9843dddd3191",
+      "prompt": "Create an original polished first-grade math picturebook sprite atlas, exact 3 columns x 3 rows equal cells, 1536 square or highest available square. Warm matte gouache with subtle paper, cream, pine green and apricot. No text letters numerals equations or watermarks. Flat clean broad silhouettes, big easily cropped main subjects and 8% safe padding in each cell, equal invisible grid. Scene: children operate a school open-day craft materials counter and pretend shop. Panel1 calm school craft counter with two trays of paper fans, ribbons and stamp boxes, no count-critical tiny items. Panel2 calm pretend market stall with pencil cases and paper hats, blank labels. Panel3 adult with child jointly drawing a simple plan on blank paper at a craft table, warm realistic interaction. Panel4 pale green empty workshop backdrop, corner props only, big open center for game map. Panel5 cream delivery yard backdrop with a school stall near edge, open center for car game. Panel6 isolated pine-green pushcart with orange handle facing right on solid warm cream. Panel7 same pushcart same frame and scale with wheels slightly rolling and two tiny motion marks, on cream. Panel8 isolated apricot delivery van facing right, broad small cab and open rear bin, no labels on cream. Panel9 same van same size with a little dust puff behind, identical right facing cab. Consistency and clarity. Images original, never imitate textbook.",
+      "tool": "Codex built-in imagegen",
+      "grid": [
+        3,
+        3
+      ]
+    }
+  },
+  "assets": {
+    "badge-step": {
+      "file": "assets/badge-step.png",
+      "sha256": "15fa070bd9c2806f442c8fe86bf9429b73c7fe364258214d2df13c422a4ef087",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "badge-total": {
+      "file": "assets/badge-total.png",
+      "sha256": "8987bc619a7a3345d39535766e576911451e6f84fb56ee186fc6a7bc43169352",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "cart": {
+      "file": "assets/cart.png",
+      "sha256": "f70b12810281bd2b61f9bbf45fde4a717d320861bfecb552906b911f134fc7f6",
+      "type": "imagegen_plate_crop",
+      "source": "art-source/school-atlas.png",
+      "box": [
+        842,
+        424,
+        1248,
+        830
+      ]
+    },
+    "cart-moving": {
+      "file": "assets/cart-moving.png",
+      "sha256": "8b91755cc23adcbdf66ed007c1718fea1a0e475593d659931ca940a7820a920d",
+      "type": "imagegen_plate_crop",
+      "source": "art-source/school-atlas.png",
+      "box": [
+        6,
+        842,
+        412,
+        1248
+      ]
+    },
+    "cmp-16-9-gap": {
+      "file": "assets/cmp-16-9-gap.png",
+      "sha256": "55fc41baac5bec4673efb2a6f4eae7f304a1c34b53e79fd31d1b0b815ed0e572",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "cmp-16-9-large": {
+      "file": "assets/cmp-16-9-large.png",
+      "sha256": "c74869cac64a9a046ec961b0ca445cd64dcab67ea4e39dd5025ba3d2d9e8c061",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "cmp-25-17-gap": {
+      "file": "assets/cmp-25-17-gap.png",
+      "sha256": "55fc41baac5bec4673efb2a6f4eae7f304a1c34b53e79fd31d1b0b815ed0e572",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "cmp-25-17-small": {
+      "file": "assets/cmp-25-17-small.png",
+      "sha256": "2da41e6a0734571dcb8f81783b38bb4d992a09d96204a4d7c381dd0cb25fbeed",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "cmp-28-13-large": {
+      "file": "assets/cmp-28-13-large.png",
+      "sha256": "c74869cac64a9a046ec961b0ca445cd64dcab67ea4e39dd5025ba3d2d9e8c061",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "cmp-28-13-small": {
+      "file": "assets/cmp-28-13-small.png",
+      "sha256": "2da41e6a0734571dcb8f81783b38bb4d992a09d96204a4d7c381dd0cb25fbeed",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "cmp-30-18-gap": {
+      "file": "assets/cmp-30-18-gap.png",
+      "sha256": "55fc41baac5bec4673efb2a6f4eae7f304a1c34b53e79fd31d1b0b815ed0e572",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "cmp-30-18-large": {
+      "file": "assets/cmp-30-18-large.png",
+      "sha256": "c74869cac64a9a046ec961b0ca445cd64dcab67ea4e39dd5025ba3d2d9e8c061",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "cmp-30-18-small": {
+      "file": "assets/cmp-30-18-small.png",
+      "sha256": "2da41e6a0734571dcb8f81783b38bb4d992a09d96204a4d7c381dd0cb25fbeed",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "compare-gap": {
+      "file": "assets/compare-gap.png",
+      "sha256": "5b80c0214b60c3b4b246d51739d9e5b340a9fd63128684fd819c8b539528c337",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "compare-large": {
+      "file": "assets/compare-large.png",
+      "sha256": "3af83519417b392e643133c9d7357e043c71eaa518ad886115157655aa0fd5e9",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "compare-small": {
+      "file": "assets/compare-small.png",
+      "sha256": "21a83025f31508150ac669bee83680bb325137b6e6c4ae063b576e6ecd9c8699",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "dock-gap": {
+      "file": "assets/dock-gap.png",
+      "sha256": "55fc41baac5bec4673efb2a6f4eae7f304a1c34b53e79fd31d1b0b815ed0e572",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "dock-large": {
+      "file": "assets/dock-large.png",
+      "sha256": "c74869cac64a9a046ec961b0ca445cd64dcab67ea4e39dd5025ba3d2d9e8c061",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "dock-small": {
+      "file": "assets/dock-small.png",
+      "sha256": "2da41e6a0734571dcb8f81783b38bb4d992a09d96204a4d7c381dd0cb25fbeed",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "family": {
+      "file": "assets/family.png",
+      "sha256": "bc0cadd0a34aa8e6ad2141cd4ad5c92968818c026fd4eb0db661653afd6196b1",
+      "type": "imagegen_plate_crop",
+      "source": "art-source/school-atlas.png",
+      "box": [
+        842,
+        6,
+        1248,
+        412
+      ]
+    },
+    "market": {
+      "file": "assets/market.png",
+      "sha256": "8e4922e5352561e831bb22dbd2c679f207ce966c4325888a453f2345d66d3ba0",
+      "type": "imagegen_plate_crop",
+      "source": "art-source/school-atlas.png",
+      "box": [
+        424,
+        6,
+        830,
+        412
+      ]
+    },
+    "merge-11-8": {
+      "file": "assets/merge-11-8.png",
+      "sha256": "2fe09b302278e1ecd47a23c8abb4064115b041771488fe20b2a218ed07a97047",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "num-12": {
+      "file": "assets/num-12.png",
+      "sha256": "258c37807ba19aa4c90f9f3269578af289949ca68b4bf43bbb625cdcf40d5008",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "num-20": {
+      "file": "assets/num-20.png",
+      "sha256": "c250b9f1e36d4e4ca0ce7629bf3b9664ff538079fef5be781564abe4673d9efa",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "num-23": {
+      "file": "assets/num-23.png",
+      "sha256": "d8102a5a21cdb6cd39e32104b14e703310189eb6c65aa16a125ec9fa4bee49b0",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "num-24": {
+      "file": "assets/num-24.png",
+      "sha256": "ee8ca8a229f8ccf5acba9909b1b0a49cc5890c87232772fb71d8d4b6109da0e3",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "num-26": {
+      "file": "assets/num-26.png",
+      "sha256": "5ded0d64067f96313dbfe25edb65c20ba9fe18d0a0d0810de9702766f720fb60",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "num-30": {
+      "file": "assets/num-30.png",
+      "sha256": "6e417eeb7ecf7930fc9f7a272f1a647a9fa205d88790199fa781589aa055bafa",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "num-42": {
+      "file": "assets/num-42.png",
+      "sha256": "1b9707fe6c4196be0c0d7efaf0b35e64aa792ee19a29aeb5e14daac6a6489598",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "num-47": {
+      "file": "assets/num-47.png",
+      "sha256": "d79b62ad2eec50568e108e25c6a692a14156f9e903b0269e5a0fc8215324358f",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "num-8": {
+      "file": "assets/num-8.png",
+      "sha256": "7c6b6d06f1540c8cb7847fe4ac6d5931fd7cb6fe04fc0a25faccd00a05c920f2",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-1-a": {
+      "file": "assets/quiz-1-a.png",
+      "sha256": "1e0d2c94bab7a0614f44cdca62fe85e86b707ee9cecb4c792de6afa00984b517",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-1-b": {
+      "file": "assets/quiz-1-b.png",
+      "sha256": "d2d681c863c23b2ca4cbaec29738dfbeac51f9e74082099a59b4cfaf288e0d11",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-1-c": {
+      "file": "assets/quiz-1-c.png",
+      "sha256": "018fa9f1074584bdaadbe65fef297e84ded6319da5aa10f841dfb1777144c0fe",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-2-a": {
+      "file": "assets/quiz-2-a.png",
+      "sha256": "b44d6f6f5851f6e1025e02e36ea1528ff479cd8f2a2fd0f8744d190ab7e42e3b",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-2-b": {
+      "file": "assets/quiz-2-b.png",
+      "sha256": "9a817e18b311b5487144ebbb225adca806a113fd6863585ec812b3f6b08e2830",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-2-c": {
+      "file": "assets/quiz-2-c.png",
+      "sha256": "1d177fa966f5565f116386b2dc91d61dd6edfd53fef7548b1fe68e2ae382d6a8",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-3-a": {
+      "file": "assets/quiz-3-a.png",
+      "sha256": "ce480154af495129445e94aa01847f1fc3920e5d43f722345b9ef58dc7db7bd9",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-3-b": {
+      "file": "assets/quiz-3-b.png",
+      "sha256": "4cb400c7e9a363ad9be8217626067724676db4258076debf95876a272e8c1cfe",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-3-c": {
+      "file": "assets/quiz-3-c.png",
+      "sha256": "787fc507465800225c1e0f4ba360a898892949e39269d264f8da6f84f80f6650",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-4-a": {
+      "file": "assets/quiz-4-a.png",
+      "sha256": "ac980bb04b1d68e27d9125d3aea0b62a3885a7227a253f74132b34472cff2866",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-4-b": {
+      "file": "assets/quiz-4-b.png",
+      "sha256": "e425c25f251f4ae239a2a39652e7b247fda7d33690e10e7efdffd152399343a7",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-4-c": {
+      "file": "assets/quiz-4-c.png",
+      "sha256": "a30bfc78d6fa1b6e72fade9893cb0a71fd4af980e84a86b966222e6b8e3b115e",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-5-a": {
+      "file": "assets/quiz-5-a.png",
+      "sha256": "2d263c43768cb16a36b714539f10627d16c35418c023e7783de9d885b6b33044",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-5-b": {
+      "file": "assets/quiz-5-b.png",
+      "sha256": "ac980bb04b1d68e27d9125d3aea0b62a3885a7227a253f74132b34472cff2866",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-5-c": {
+      "file": "assets/quiz-5-c.png",
+      "sha256": "221af9535a0894869c3a9dff35b257e3ec65b0481888c2b354a57db0456bfcf3",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-6-a": {
+      "file": "assets/quiz-6-a.png",
+      "sha256": "22f0c185190febc5f5ddf291810016cd92fb378f452bfd8d5658b6c33eec2e53",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-6-b": {
+      "file": "assets/quiz-6-b.png",
+      "sha256": "bb99df48e5525e8d81154d18030453cfd63c88404198a3640feceeab34ca3c77",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "quiz-6-c": {
+      "file": "assets/quiz-6-c.png",
+      "sha256": "271963f29d5bf84030246f90f90e13132a0ac2a696a8fce754e88abdfa5f83af",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "remaining-31-7": {
+      "file": "assets/remaining-31-7.png",
+      "sha256": "1bd7b171fd9c544853597431b42a2fa9ef2da20b853357abd28133562d9cd3c6",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "shop-above": {
+      "file": "assets/shop-above.png",
+      "sha256": "736479b2d92e0591e0e99c264f26a0d76d646aa76ec86158cb434d425d7010f7",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "shop-below": {
+      "file": "assets/shop-below.png",
+      "sha256": "383a1c6601ba9557a93a1423c172d81f533f9aa9b41925e71964f28ef2f74ded",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "shop-equal": {
+      "file": "assets/shop-equal.png",
+      "sha256": "44665ca6907d4ae14c7b3515ec8c0005b435bc0aeced0423a4559ae891df2180",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "van": {
+      "file": "assets/van.png",
+      "sha256": "fa8ea6da77d6ca9620fa2a049b8497ecd83c0a14d30465e51e85956ae7cf336a",
+      "type": "imagegen_plate_crop",
+      "source": "art-source/school-atlas.png",
+      "box": [
+        424,
+        842,
+        830,
+        1248
+      ]
+    },
+    "van-moving": {
+      "file": "assets/van-moving.png",
+      "sha256": "749c3408167a259a4e11a0091f90504bbcd5627bd338c6408e9fb8a171387d59",
+      "type": "imagegen_plate_crop",
+      "source": "art-source/school-atlas.png",
+      "box": [
+        842,
+        842,
+        1248,
+        1248
+      ]
+    },
+    "workshop": {
+      "file": "assets/workshop.png",
+      "sha256": "56a004801bd273a660bb2057542f746f442929d704d0476d5eb2d48b95bdf664",
+      "type": "imagegen_plate_crop",
+      "source": "art-source/school-atlas.png",
+      "box": [
+        6,
+        6,
+        412,
+        412
+      ]
+    },
+    "workshop-backdrop": {
+      "file": "assets/workshop-backdrop.png",
+      "sha256": "358dc998b80fe7d70b7d0d70ef7f9cfb52e54f36e5cebf5643c4d4fe4a594489",
+      "type": "imagegen_plate_crop",
+      "source": "art-source/school-atlas.png",
+      "box": [
+        6,
+        424,
+        412,
+        830
+      ]
+    },
+    "yard": {
+      "file": "assets/yard.png",
+      "sha256": "1d7c14f5c0bd60e3d1b0595c57a23d583ba17d004e49fd55bbc4500589a63c0c",
+      "type": "imagegen_plate_crop",
+      "source": "art-source/school-atlas.png",
+      "box": [
+        424,
+        424,
+        830,
+        830
+      ]
+    },
+    "merged-job-1": {
+      "file": "assets/merged-job-1.png",
+      "sha256": "ea5bc42ffcc2859f411e8c98eeb4291f9af611b3ad5394d67364d6c9f190222d",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "merged-job-2": {
+      "file": "assets/merged-job-2.png",
+      "sha256": "b82cfac13b5b25ccc50ac087690528b65e249c36e18ed21c691a3be2e114240f",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    },
+    "merged-job-3": {
+      "file": "assets/merged-job-3.png",
+      "sha256": "648a2f4c223b394137e28d4bdf053cc508715f862c7485a46deb3ac0cb16ae7f",
+      "type": "precise_code_diagram",
+      "source": "diagrams.py",
+      "sourceSha256": "94bb60e77ca70373961078dfc84c6606f473d074490fb727a34268734beae9fb"
+    }
+  }
+}

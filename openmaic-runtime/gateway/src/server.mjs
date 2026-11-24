@@ -4,6 +4,7 @@ import { Writable } from "node:stream";
 import { URL } from "node:url";
 import { parse } from "parse5";
 import { createTextbookMediaCache } from "./textbook-media-cache.mjs";
+import { injectNativePhysicsLayout, transientNativePhysics } from "./native-physics-layout.mjs";
 
 const DEFAULT_MAX_BODY_BYTES = 25 * 1024 * 1024;
 const MAX_ACTIVITY_STATE_BODY_BYTES = 384 * 1024;
@@ -11,7 +12,7 @@ const MAX_RUNTIME_AUDIO_BYTES = 16 * 1024 * 1024;
 const STUDENT_ACTIVITY_CONTROLS_V1_TEMPLATES = new Set([
   'sortingDepot', 'bubbleMaze', 'magnetMarbles', 'platformHop',
   'shutterScout', 'listenDelivery', 'fallingTiles', 'compareSnake',
-  'slideMerge', 'fireflySwing', 'orchardCatch', 'wordBubbles',
+  'slideMerge', 'fireflySwing', 'orchardCatch', 'wordBubbles', 'shapeBridge', 'shadowStage',
 ]);
 const RUNTIME_COOKIE = "mira_openmaic_runtime";
 const CLASSROOM_COOKIE_PREFIX = `${RUNTIME_COOKIE}_classroom_`;
@@ -664,6 +665,7 @@ export function bindTextbookActivityPersistence(scene, runtime) {
   if (matches.length !== 1 || !/^[a-f0-9]{64}$/.test(matches[0].contentSha256 || '')
       || !Number.isInteger(matches[0].sceneIndex) || matches[0].sceneIndex < 0 || matches[0].sceneIndex >= 60
       || createHash('sha256').update(scene.content.html, 'utf8').digest('hex') !== matches[0].contentSha256) return;
+  if (transientNativePhysics(scene.content.html)) return;
   scene.miraActivityPersistence = { schemaVersion: 'mira.textbook.activity-state.v1',
     releaseSha256: runtime.releaseSha256, contentSha256: matches[0].contentSha256 };
   const contract = runtime.courseInteraction;
@@ -733,12 +735,19 @@ export function bindTextbookPageNarration(scene, runtime, verifiedMediaPaths = n
       if (!action || typeof action.id !== 'string' || !/^[\w-]{1,128}$/.test(action.id) || actionIds.has(action.id)) return;
       actionIds.add(action.id);
       if (action.type !== 'speech') continue;
+      // An explicit source-action claim may not contradict that action's text
+      // or recording, even when another matching alias would be valid.
+      if (payload.cues.some(cue => cue.speechId === action.id
+          && (cue.text !== action.text || clips[cue.id] !== action.audioUrl))) return;
       const cues = payload.cues.filter(cue => cue.text === action.text && clips[cue.id] === action.audioUrl);
-      if (cues.length > 1) return; // Ambiguous ownership must not suppress a lecture line.
-      if (cues.length === 1) {
-        if (boundCues.has(cues[0].id)) return;
-        boundCues.add(cues[0].id);
-        bindings.push({ speechId: action.id, cueId: cues[0].id,
+      // Multiple cue IDs can legitimately reuse one frozen sentence. Require
+      // their explicit common speechId; do not guess by text or cue-name role.
+      if (cues.some(cue => (cues.length > 1 || Object.hasOwn(cue, 'speechId'))
+          && cue.speechId !== action.id)) return;
+      for (const cue of cues) {
+        if (boundCues.has(cue.id)) return;
+        boundCues.add(cue.id);
+        bindings.push({ speechId: action.id, cueId: cue.id,
           text: action.text, audioPath: action.audioUrl });
       }
     }
@@ -999,6 +1008,12 @@ async function proxyToUpstream(request, response, url, runtime, config, decision
   response.statusCode = upstream.status;
   copyResponseHeaders(upstream.headers, response, config, decision, url.pathname);
   if (!upstream.body) return response.end();
+  if (runtime.purpose === 'fixed_textbook' && decision.kind === 'document' && upstream.ok
+      && /^text\/html(?:;|$)/i.test(upstream.headers.get('content-type') || '')) {
+    const raw = await readFetchBody(upstream.body, config.maxBodyBytes, runtimeAudioBindingError);
+    response.end(injectNativePhysicsLayout(raw.toString('utf8')));
+    return;
+  }
   // Consume the fetch Web stream directly. Readable.fromWeb adds a second
   // emitter whose late socket-abort error can escape after cancellation.
   // pipeTo owns upstream errors and cancels its reader when the client closes;
@@ -1041,8 +1056,10 @@ export function injectRuntimeActivityBindings(raw, runtime, manifest) {
     if (!item || item.sceneIndex !== index || scene.stageId !== runtime.classroomId
         || createHash('sha256').update(scene.content.html, 'utf8').digest('hex') !== item.contentSha256)
       return runtimeAudioBindingError();
-    scene.miraActivityPersistence = { schemaVersion: 'mira.textbook.activity-state.v1',
-      releaseSha256: manifest.releaseSha256, contentSha256: item.contentSha256 };
+    if (!transientNativePhysics(scene.content.html)) {
+      scene.miraActivityPersistence = { schemaVersion: 'mira.textbook.activity-state.v1',
+        releaseSha256: manifest.releaseSha256, contentSha256: item.contentSha256 };
+    }
     byId.delete(scene.id);
   }
   if (byId.size) return runtimeAudioBindingError();

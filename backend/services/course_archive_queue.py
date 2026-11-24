@@ -28,6 +28,8 @@ ADAPTER_SOURCES = (
     "backend/services/course_archive_history.py",
     "backend/services/course_media_object_store.py",
     "openmaic-runtime/scripts/course-archive-assets.mjs",
+    "openmaic-runtime/scripts/courseware-vendor-assets.mjs",
+    "backend/content/courseware_vendor_assets.v1.json",
     "openmaic-runtime/.runtime/OpenMAIC/packages/@openmaic/dsl/dist/index.js",
 )
 

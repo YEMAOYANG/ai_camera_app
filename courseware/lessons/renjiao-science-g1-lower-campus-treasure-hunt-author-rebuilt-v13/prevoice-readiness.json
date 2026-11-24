@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "mira.courseware.prevoice-readiness.v1",
+  "lesson": {
+    "editionId": "smartedu-science-six-year-g1-lower-e231dd57",
+    "revisionId": "directory-359f40a6afba915101f297d3",
+    "nodeId": "8270c23c-2a60-4cd3-9258-b7e81d88cc4f",
+    "unitId": "133c2c07-4952-4ded-962b-03d98fd0358b",
+    "classHours": [
+      "lesson_1"
+    ]
+  },
+  "sourceRevision": "author-rebuilt-v13",
+  "authorModel": "gpt-6.1-sol",
+  "authorModels": [
+    "gpt-6.1-sol"
+  ],
+  "authorEvidence": {
+    "path": "authoring-provenance.json",
+    "sha256": "dd5214ff9f0844f3c239f96453b51e1a81129151bb2f36ccaaf8df4066a63cad"
+  },
+  "draftSha256": "e09cd3c0bb6c2eae6d95d82369b64c4cec67fa89d7fb17d0c02cf159945fa7ff",
+  "linesSha256": "7c81a385b37fca674eb00fe5951490670cce6071f8e82dd97d3a482b43842e18",
+  "sourceHashes": {
+    "asset-sources.json": "74d471081faf20f633885454a651fadcf152207f7f9e32eabd0f99602c9cda96",
+    "authoring-evidence/revision-turn-context.jsonl": "aa998e67c2e9a51bf70ac36152b362f4cbb2c64b366e5352d0c5dc8f097f0331",
+    "authoring-evidence/turn-context.jsonl": "aa05555b4d534fb753a1463d6dbb2ce71fb9cd411559dc2b944e49219aae3dd1",
+    "brief.json": "92a3e63aec122b1b3b0cfaab81f719a842b12ad6f582d65d0bfeb64c294ccb51",
+    "diagrams/layout.py": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+    "diagrams/rendered.json": "b231bf429c7fc50f219e23d3f70952e8c148bcfbd268d17274737e39885498d9",
+    "diagrams/test_layout.py": "d187a0106506f5c09a918264f25ea7cbfd5d4bcf9aae07f1a8e399767e91e042",
+    "lesson.json": "13bc294200e66c88ed8846069a2ad3c105f24d3acb31c63a706a5ebb342e8634",
+    "lesson.test.mjs": "e7dfb97466660a459351cc4631f8508da6e632eb7f2364cd06bbfaf382bbee7d",
+    "official-notes.json": "7f052bfb8600b24bafa099b955717b2ce40db4ff4c492dc179b02653230fbfe4",
+    "pages/check-the-place.css": "1279a370dc7ad3b49c68e61a20528add289bc52eceef138016a674b0e92e64e6",
+    "pages/check-the-place.html": "b50fe722c096700a4cd626532e9ed114205b4315055f02cd5ded1ecccbf1428c",
+    "pages/check-the-place.js": "3055e5db44e3376b6c9eda5110c41cdf74a1888991033160db9753f0be2caa20",
+    "pages/follow-the-route.css": "0cedc2a80511a692448f8c9b979c984cd73910db082bcb3890e69dd614b709cc",
+    "pages/follow-the-route.html": "cd1ba966a9ca8896425a262f383b85fd5df565071881feabfe6a5c70a5e117cc",
+    "pages/follow-the-route.js": "35ed559e5f64e3799298c5326bf960f621c6fe4d430309885aa425e39e8b3bc2",
+    "release-identity.json": "89890e2d48fe3d96678a7502928e26f48da27c20582edddafc45ccf80d89a7a9"
+  },
+  "speechCount": 164,
+  "questionCount": 6,
+  "ordinaryTeachingPages": 11,
+  "interactivePages": 2,
+  "officialReadingComplete": true,
+  "staticCheck": {
+    "exitCode": 0,
+    "errors": 0,
+    "warnings": [
+      {
+        "code": "speech_too_long",
+        "scene": 13,
+        "actionId": "quiz_speech_8",
+        "characters": 26
+      }
+    ]
+  },
+  "stateTests": {
+    "path": "lesson.test.mjs",
+    "passed": 14,
+    "failed": 0,
+    "diagramTests": 3,
+    "scope": "state/geometry/reproducibility; not true Native image acceptance"
+  },
+  "readyForPaidCalls": false,
+  "stage": "revised_unvoiced_draft",
+  "paidTtsCalls": 0,
+  "voiceRecordings": 0,
+  "browserRuns": 0,
+  "g7": "current changed pictures and two convention lines require a new bound v3 delta; V12 zero is not claimed for V13",
+  "minimumPictureSemantics": "pending V13 real Native; prior V12 raw retained as red",
+  "realFamilyObservation": "pending",
+  "actualStudentAcceptance": false,
+  "newImageProviderCalls": 0
+}

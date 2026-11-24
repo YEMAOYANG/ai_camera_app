@@ -19,11 +19,10 @@ def detail(identity):
 @student_homework_bp.get('/homework/<identity>/pages/<page_id>/image')
 @endpoint
 def image(identity,page_id):
-    # This route has one representation: the current normalized, rotated and
-    # cropped paper. A query can never select the stored pre-edit original.
-    if request.args:
+    grading=list(request.args.items(multi=True)) == [('grading','1')]
+    if request.args and not grading:
         raise ApiError('homework_image_query_unsupported','作业回顾图片不支持查询参数',400)
-    return private_asset(service().image(bearer_token(request),identity,page_id,student=True))
+    return private_asset(service().image(bearer_token(request),identity,page_id,student=True,grading=grading))
 
 @student_homework_bp.post('/homework/<identity>/items/<item_id>/actions')
 @endpoint

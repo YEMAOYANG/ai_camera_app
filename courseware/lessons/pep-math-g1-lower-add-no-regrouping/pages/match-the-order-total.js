@@ -28,7 +28,7 @@ const cues=(steps)=>({goal:steps[0],steps,hint:"drop-hint",hint2:"drop-help",pra
 const level=(bottom,pieces,interval)=>({bottom,pieces,interval,hints,labels:formulas,
   matches:(order,total)=>totals[order]===total});
 
-K.ready({title:"接住正确的总数",sub:"先听订单，看看整条和散贴。移动订单牌，让它落到正确总数旁。"});
+K.ready({title:"接住正确的总数",sub:"先听订单，看看整条和散贴。移动订单牌，让它落到正确总数旁。",img:"__IMG:tile-yard__"});
 
 const options=K.gameTemplates.fallingTiles({
   voiceLead:true, stepVoiceLead:true,

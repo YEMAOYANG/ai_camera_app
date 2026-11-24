@@ -2480,7 +2480,7 @@
       "id": "picture-q4-a",
       "assetKey": "q4-a",
       "claims": [
-        "指尖凑近并接触尖刺"
+        "孩子伸手向尖刺靠近。画面能看到伸手和尖刺，两者有间隔。"
       ],
       "sources": [
         {
@@ -2902,6 +2902,86 @@
         "q6-c": "ae2a81cc9d050c1f1378d1e0798e51476b6cc08d98f13aec48834991240ca5e9"
       },
       "artVerifiedAt": "2026-11-10T18:33:34+08:00"
+    },
+    {
+      "id": "picture-colored-leaf-note",
+      "assetKey": "colored-leaf-note",
+      "claims": [
+        "用绿色填入对应叶片，保留原轮廓和看见的三条主纹路，用于示范颜色记录。"
+      ],
+      "sources": [
+        {
+          "resource": "textbook",
+          "pageRefs": [
+            18
+          ],
+          "finding": "通过看、摸、闻和画记一片叶，列出银杏、松和樟叶的例子。",
+          "file": "output/courseware-lessons/renjiao-science-g1-lower-leaf-variety/official/textbook/ebook-23.jpg",
+          "sha256": "14055cdf17beaf3cd3d5e75f89654bc5041b336a8303ca6dbd5dc7ac136bda38"
+        },
+        {
+          "resource": "courseware",
+          "pageRefs": [
+            "lesson_1/courseware:8"
+          ],
+          "finding": "记录画上保留叶轮廓和看见的叶片线条。",
+          "file": "output/courseware-lessons/renjiao-science-g1-lower-leaf-variety/official/lesson_1/courseware-08.jpg",
+          "sha256": "5edd572b59dfed02979fa9d41ace40f158cfdbae0891878cb2178f498f1db22c"
+        },
+        {
+          "resource": "leafBotany",
+          "pageRefs": [
+            "Leaves"
+          ],
+          "finding": "叶片和叶柄是典型叶的结构，叶柄可能缺失；叶脉位于叶片，可呈不同分布。",
+          "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/3-botany"
+        }
+      ],
+      "status": "source_and_art_checked_offline",
+      "assetSha256": {
+        "colored-leaf-note": "264cc17233cfae5b72aed3684abe489e4bc50ff7d60e2aa0d591555a0c30b993"
+      },
+      "artVerifiedAt": "2026-11-16T02:45:25.886642+00:00"
+    },
+    {
+      "id": "picture-waterlily-rim-note",
+      "assetKey": "waterlily-rim-note",
+      "claims": [
+        "画下斜看王莲时的绿色椭圆叶面及前侧升起的一圈边，作为模拟观察记录。"
+      ],
+      "sources": [
+        {
+          "resource": "textbook",
+          "pageRefs": [
+            20
+          ],
+          "finding": "对比王莲、蒲葵、仙人球、葱和生石花的特殊叶。",
+          "file": "output/courseware-lessons/renjiao-science-g1-lower-leaf-variety/official/textbook/ebook-25.jpg",
+          "sha256": "78bf9be09d23a29f477e1dc3ec30a0c7f040d2c90d8859ed2ba60d343419e698"
+        },
+        {
+          "resource": "teachingDesign",
+          "pageRefs": [
+            "lesson_1/teachingDesign:4"
+          ],
+          "finding": "展示特殊叶，讨论它们的形态和环境。",
+          "file": "output/courseware-lessons/renjiao-science-g1-lower-leaf-variety/official/lesson_1/teachingDesign-04.jpg",
+          "sha256": "19937b50f42fb035f60c44b36799adf88f6cae29c2b4adb9a5a9927098aafc4d"
+        },
+        {
+          "resource": "giantWaterlilyCollection",
+          "pageRefs": [
+            "Plant description"
+          ],
+          "finding": "巨大圆形水生叶的边缘向上翻。",
+          "url": "https://www.kew.org/plants/giant-waterlily"
+        }
+      ],
+      "status": "source_and_art_checked_offline",
+      "assetSha256": {
+        "waterlily-rim-note": "4ea8690e1d4415ab90d7101acfd2e19f9fc34e34d302ea305d76ef64eb0a37f4"
+      },
+      "artVerifiedAt": "2026-11-16T02:45:25.924468+00:00"
     }
   ]
 }

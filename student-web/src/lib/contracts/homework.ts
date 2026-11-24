@@ -52,7 +52,8 @@ export const homeworkItemSchema = z.object({
   readyForStudent: z.boolean(), correctionStatus: z.string(), hintViewed: z.boolean(), explanationViewed: z.boolean(),
   tutorAvailable: z.boolean().optional(), questionType: z.string().optional(), assessmentMethod: z.string().optional(),
   studentCorrection: homeworkStudentCorrectionSchema.optional(), latestTutorTeachingQuality: homeworkTeachingQualitySchema.nullable().optional(),
-  answerMode: z.enum(["picture_choice", "numeric", "spoken"]).nullable().optional(),
+  answerMode: z.enum(["picture_choice", "numeric", "spoken", "paper_box"]).nullable().optional(),
+  numericEntry: z.boolean().optional(),
   hint: z.string().optional(), explanation: z.string().optional(),
   expectedAnswer: z.string().optional(),
   reviewContext: homeworkReviewContextSchema.optional(),
@@ -97,5 +98,5 @@ export function homeworkAudioPath(value: string | undefined, submissionId: strin
 export function homeworkImagePath(value: string | undefined, submissionId: string, pageId: string): string | null {
   if (!homeworkIdSchema.safeParse(submissionId).success || !homeworkPageIdSchema.safeParse(pageId).success) return null;
   const expected = `/api/v2/student/learning/homework/${submissionId}/pages/${pageId}/image`;
-  return value === expected ? `/api/learning/homework/${submissionId}/pages/${pageId}/image` : null;
+  return value === expected || value === expected + "?grading=1" ? value.replace("/api/v2/student/", "/api/") : null;
 }

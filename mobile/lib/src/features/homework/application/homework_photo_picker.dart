@@ -241,6 +241,20 @@ class HomeworkPhotoPicker {
   Future<HomeworkUploadPhoto> prepare(PendingHomeworkPhoto photo) async =>
       prepareBytes(await XFile(photo.path).readAsBytes());
 
+  static Future<(int, int)> _dimensions(ui.ImageDescriptor descriptor) async {
+    if (!kIsWeb) return (descriptor.width, descriptor.height);
+    // Flutter Web exposes encoded image dimensions on the decoded frame.
+    final codec = await descriptor.instantiateCodec();
+    ui.Image? image;
+    try {
+      image = (await codec.getNextFrame()).image;
+      return (image.width, image.height);
+    } finally {
+      image?.dispose();
+      codec.dispose();
+    }
+  }
+
   // Keep camera JPEGs compressed. The backend applies EXIF orientation and
   // removes metadata; converting a normal JPEG to PNG here can exceed 12 MiB.
   Future<HomeworkUploadPhoto> prepareBytes(
@@ -252,7 +266,7 @@ class HomeworkPhotoPicker {
     try {
       buffer = await ui.ImmutableBuffer.fromUint8List(bytes);
       descriptor = await ui.ImageDescriptor.encoded(buffer);
-      final width = descriptor.width, height = descriptor.height;
+      final (width, height) = await _dimensions(descriptor);
       final jpeg =
           bytes.length >= 3 &&
           bytes[0] == 0xff &&

@@ -1,8 +1,110 @@
 {
   "schemaVersion": "mira.courseware.imagegen-plan.v1",
   "mode": "builtin_native_imagegen",
-  "state": "planned_disk_hold",
-  "plates": [
+  "state": "context_reviewed_640x360",
+  "plannedAssets": {
+    "cover-exhibit": {
+      "file": "assets/cover-exhibit.png",
+      "plate": "review-stories",
+      "crop": [
+        0,
+        0,
+        1086,
+        724
+      ]
+    },
+    "depot-backdrop": {
+      "file": "assets/depot-backdrop.png",
+      "plate": "review-worlds",
+      "crop": [
+        0,
+        56,
+        1086,
+        667
+      ]
+    },
+    "snake-backdrop": {
+      "file": "assets/snake-backdrop.png",
+      "plate": "review-worlds",
+      "crop": [
+        1086,
+        56,
+        2172,
+        667
+      ]
+    },
+    "family-exhibit": {
+      "file": "assets/family-exhibit.png",
+      "plate": "review-stories",
+      "crop": [
+        1086,
+        0,
+        2172,
+        724
+      ]
+    },
+    "cart-ready": {
+      "file": "assets/cart-ready.png",
+      "plate": "review-sprites",
+      "crop": [
+        145,
+        206,
+        403,
+        371
+      ]
+    },
+    "cart-push": {
+      "file": "assets/cart-push.png",
+      "plate": "review-sprites",
+      "crop": [
+        646,
+        205,
+        903,
+        372
+      ]
+    },
+    "snake-head": {
+      "file": "assets/snake-head.png",
+      "plate": "review-sprites",
+      "crop": [
+        1167,
+        172,
+        1407,
+        369
+      ]
+    },
+    "snake-body": {
+      "file": "assets/snake-body.png",
+      "plate": "review-sprites",
+      "crop": [
+        166,
+        666,
+        367,
+        866
+      ]
+    },
+    "snake-tail": {
+      "file": "assets/snake-tail.png",
+      "plate": "review-sprites",
+      "crop": [
+        635,
+        692,
+        900,
+        842
+      ]
+    },
+    "exhibit-sticker": {
+      "file": "assets/exhibit-sticker.png",
+      "plate": "review-sprites",
+      "crop": [
+        1157,
+        651,
+        1392,
+        884
+      ]
+    }
+  },
+  "originalPlanPlates": [
     {
       "id": "button-exhibit-scenes",
       "transparent": false,
@@ -14,56 +116,27 @@
       "prompt": "An equally divided 3 by 2 transparent sprite atlas, exactly one subject in each tile centered and comfortably inside the middle 55 percent. Cut-paper grain, matte gouache, cream and pine with apricot. Top-left: tiny side-view wooden cart pointing right. Top-center: same cart pushing in motion, same scale. Top-right: cheerful small round snake head looking right, green jade with an orange cheek, no tongue. Bottom-left: a small round matching snake-body segment. Bottom-center: a tapered matching tail segment pointing left. Bottom-right: a cute wood button shaped exhibit completion sticker. Transparent, no lettering, floor, text or cell lines."
     }
   ],
-  "plannedAssets": {
-    "cover-exhibit": {
-      "file": "assets/cover-exhibit.png",
-      "plate": "button-exhibit-scenes",
-      "cell": "top-left"
+  "plates": [
+    {
+      "id": "review-stories",
+      "transparent": false,
+      "prompt": "A precise 2-panel horizontal diptych, each panel occupying exactly half, with a razor-straight center boundary, no margin, no overlap, no frame, both equal wide rectangles. Left panel: in a warm Chinese elementary school maker room, two first-grade children and a friendly teacher setting up a wooden-button exhibit, holding one tray with uncounted wooden buttons, no diagrams or labels, simple and immediately legible. Right panel: one child shows a hand-drawn card to a parent at a warm home table, smiles and gestures, blank card at oblique angle, no legible writing. Each panel is an independent complete 3:2 wide scene with all people comfortably within it. Approved paper grain, matte gouache, crisp cut-paper shapes, warm cream and deep pine green, restrained apricot and persimmon, quiet backgrounds. No text, numerals, symbols, graphs, or UI. Render an especially wide full sheet, two landscape panels.",
+      "original": "art-source/review-stories-imagegen.png",
+      "sha256": "487dc219d76faaeb7e7ae3f32ce094b60da7fff9a19dcb758d118d986161ea62"
     },
-    "depot-backdrop": {
-      "file": "assets/depot-backdrop.png",
-      "plate": "button-exhibit-scenes",
-      "cell": "top-right"
+    {
+      "id": "review-worlds",
+      "transparent": false,
+      "prompt": "A precise 2-panel horizontal diptych. Each panel occupies exactly half with a razor-straight vertical center boundary, no margin or overlap. Two independent landscape pictures for school games with quiet open centers. Left panel: empty warm ivory workshop wall and pale wooden floor, quiet toolkit and tall cabinet at far edges; backdrop for a mini delivery cart. Right panel: airy cream-and-green garden terrace by school exhibit windows, warm pale gravel across the open center and near sidelines with grass, no snake, no props in center; backdrop for a tile grid. Matte gouache, thin subtle paper grain and crisp cut-paper silhouettes, muted warm cream, deep pine green, restrained apricot, persimmon. No people or labels, no text, numbers, grids, icons, floor markings or UI. Very wide full sheet with two equal landscape panels.",
+      "original": "art-source/review-worlds-imagegen.png",
+      "sha256": "8be3956b7db97b02272e0bda7858bc00efde86e3d0feb22611c9946b98869ee1"
     },
-    "snake-backdrop": {
-      "file": "assets/snake-backdrop.png",
-      "plate": "button-exhibit-scenes",
-      "cell": "bottom-left"
-    },
-    "family-exhibit": {
-      "file": "assets/family-exhibit.png",
-      "plate": "button-exhibit-scenes",
-      "cell": "bottom-right"
-    },
-    "cart-ready": {
-      "file": "assets/cart-ready.png",
-      "plate": "button-exhibit-sprites",
-      "cell": "top-left"
-    },
-    "cart-push": {
-      "file": "assets/cart-push.png",
-      "plate": "button-exhibit-sprites",
-      "cell": "top-center"
-    },
-    "snake-head": {
-      "file": "assets/snake-head.png",
-      "plate": "button-exhibit-sprites",
-      "cell": "top-right"
-    },
-    "snake-body": {
-      "file": "assets/snake-body.png",
-      "plate": "button-exhibit-sprites",
-      "cell": "bottom-left"
-    },
-    "snake-tail": {
-      "file": "assets/snake-tail.png",
-      "plate": "button-exhibit-sprites",
-      "cell": "bottom-center"
-    },
-    "exhibit-sticker": {
-      "file": "assets/exhibit-sticker.png",
-      "plate": "button-exhibit-sprites",
-      "cell": "bottom-right"
+    {
+      "id": "review-sprites",
+      "transparent": true,
+      "prompt": "An exactly evenly divided 3 by 2 TRANSPARENT PNG sprite atlas. Tiles are same size with huge fully transparent safe margins. Exactly one subject per tile, inside center 50 percent. No cell lines, labels or background. Top-left: tiny side-view wooden cart pointing right with two wheels. Top-middle: same cart with shifted wheels as a motion frame, identical camera and scale. Top-right: cheerful small round snake head in jade and deep pine green facing right with tiny ochre cheek, no tongue. Bottom-left: small circular matching snake-body segment with simple pine green and jade motif. Bottom-middle: matching green tapered snake tail segment pointing LEFT. Bottom-right: one round wooden button achievement sticker with four dark holes and a cream rim (decorative, not counted). Matte gouache, fine paper grain, clean schoolbook cut-paper silhouettes, cream/pine and apricot. No numerals, letters, shadows, floor, or gradients. True transparent negative space.",
+      "original": "art-source/review-sprites-imagegen.png",
+      "sha256": "415f58393fc71a723c1b9ecef1d223589a40f682647c16af13269be15e78ac24"
     }
-  }
+  ]
 }

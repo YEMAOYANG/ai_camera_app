@@ -342,12 +342,14 @@ Future<void> _pick(
 }) async {
   final row = find.byKey(ValueKey('textbookSubject_$subject'));
   await tester.ensureVisible(row);
+  await tester.pumpAndSettle();
   await tester.tap(row);
   await tester.pumpAndSettle();
   final option = find.byKey(
     ValueKey('textbookOption_$subject-g3-$volume:review-1'),
   );
   await tester.ensureVisible(option);
+  await tester.pumpAndSettle();
   await tester.tap(option);
   await tester.pumpAndSettle();
 }
@@ -401,6 +403,7 @@ void main() {
     await tester.ensureVisible(
       find.byKey(const ValueKey('textbookSubject_english')),
     );
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('textbookSubject_english')));
     await tester.pumpAndSettle();
     final search = find.byKey(const ValueKey('textbookVersionSearch'));
@@ -435,6 +438,7 @@ void main() {
       await tester.ensureVisible(
         find.byKey(const ValueKey('textbookSubject_english')),
       );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('textbookSubject_english')));
       await tester.pumpAndSettle();
       await tester.enterText(
@@ -564,6 +568,7 @@ void main() {
       await tester.ensureVisible(
         find.byKey(const ValueKey('textbookSubject_english')),
       );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('textbookSubject_english')));
       await tester.pumpAndSettle();
       await tester.enterText(
@@ -739,6 +744,7 @@ void main() {
       await tester.ensureVisible(
         find.byKey(const ValueKey('textbookSubject_english')),
       );
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('textbookSubject_english')));
       await tester.pumpAndSettle();
       tester.view.viewInsets = const FakeViewPadding(bottom: 280);
@@ -764,6 +770,7 @@ void main() {
       );
       final option = find.byKey(ValueKey('textbookOption_${book.key}'));
       await tester.ensureVisible(option);
+      await tester.pumpAndSettle();
       await tester.tap(option);
       await tester.pumpAndSettle();
       expect(find.text('五四制 · 上册'), findsOneWidget);
@@ -819,6 +826,11 @@ void main() {
       await _pick(tester, 'math', volume: 'lower');
       expect(find.textContaining('下册'), findsWidgets);
       expect(gateway.writes, 0);
+      await Scrollable.ensureVisible(
+        tester.element(find.text('修改学期')),
+        alignment: 0.5,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.text('修改学期'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('按日期自动判断'));
@@ -838,6 +850,11 @@ void main() {
       final gateway = _Gateway()..fail = true;
       await _mount(tester, gateway);
       await _pick(tester, 'math');
+      await Scrollable.ensureVisible(
+        tester.element(find.text('修改学期')),
+        alignment: 0.5,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(find.text('修改学期'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('下学期'));

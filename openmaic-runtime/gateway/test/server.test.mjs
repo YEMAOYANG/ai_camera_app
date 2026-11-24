@@ -38,6 +38,65 @@ function narrationFixture() {
   return { scene, runtime, bytes, audioPath };
 }
 
+function narrationAliasFixture(change = () => {}) {
+  const fixture = narrationFixture();
+  const action = fixture.scene.actions[0];
+  const cues = ['step-one', 'step-two', 'step-three', 'step-four'].map(id =>
+    ({ id, text: action.text, speechId: action.id }));
+  const clips = Object.fromEntries(cues.map(cue => [cue.id, fixture.audioPath]));
+  change(cues, clips, fixture);
+  fixture.scene.content.html = '<script type="application/json" id="mira-narration-cues">'
+    + JSON.stringify({ schemaVersion: 'mira.interactive.narration-cues.v1', cues }) + '</script>'
+    + '<script id="mira-pre-recorded-audio">(()=>{const clips='
+    + JSON.stringify(clips) + ';let active=null;})();</script>';
+  return { ...fixture, cues };
+}
+
+test('gateway retains every exact same-speech cue alias before sandbox embedding', () => {
+  for (const large of [false, true]) {
+    const {scene, runtime, bytes, audioPath, cues} = narrationAliasFixture();
+    const actions = JSON.stringify(scene.actions);
+    const assets = [{path: audioPath, mimeType:'audio/mpeg', base64:bytes.toString('base64')}];
+    if (large) {
+      const path = `/api/classroom-media/${runtime.classroomId}/media/atlas.png`;
+      scene.content.html += `<img src="${path}">`.repeat(3);
+      assets.push({path, mimeType:'image/png', base64:Buffer.alloc(1024*1024).toString('base64')});
+    }
+    bindTextbookPageNarration(scene, runtime, new Set(assets.map(asset => asset.path)));
+    assert.deepEqual(scene.miraPageNarration, {schemaVersion:'mira.textbook.page-narration.v1',
+      classroomId:runtime.classroomId, sceneId:scene.id,
+      bindings:cues.map(cue => ({speechId:cue.speechId, cueId:cue.id, text:cue.text, audioPath}))});
+    const bindings = JSON.stringify(scene.miraPageNarration);
+    scene.content.html = embedTextbookSceneMedia(scene.content.html, assets);
+    assert.equal(scene.content.html.includes('document.write(page)'), large);
+    assert.equal(JSON.stringify(scene.miraPageNarration), bindings);
+    assert.equal(JSON.stringify(scene.actions), actions);
+  }
+});
+
+test('same-media aliases cannot hide conflicting or missing original speech ownership', () => {
+  const cases = {
+    missingSpeech: cues => { delete cues[1].speechId; },
+    otherSpeech: cues => { cues[1].speechId = 'other'; },
+    changedText: cues => { cues[1].text = '另一条指令。'; },
+    competingActions: (_c, _p, {scene}) => { scene.actions.push({...scene.actions[0], id:'other'}); },
+    duplicateCue: cues => { cues[1].id = cues[0].id; },
+    missingMedia: (_c, _p, {runtime}) => { runtime.media = []; },
+  };
+  for (const [name, change] of Object.entries(cases)) {
+    const {scene, runtime} = narrationAliasFixture(change);
+    bindTextbookPageNarration(scene, runtime, new Set(runtime.media.map(asset => asset.path)));
+    assert.equal(Object.hasOwn(scene, 'miraPageNarration'), false, name);
+  }
+  const {scene, runtime} = narrationAliasFixture((cues, clips, fixture) => {
+    const otherPath = fixture.audioPath.replace('correct.mp3','other.mp3');
+    clips[cues[1].id] = otherPath;
+    fixture.runtime.media.push({...fixture.runtime.media[0], path:otherPath});
+  });
+  bindTextbookPageNarration(scene, runtime, new Set(runtime.media.map(asset => asset.path)));
+  assert.equal(Object.hasOwn(scene, 'miraPageNarration'), false, 'changed audio');
+});
+
 test('gateway derives page speech ownership before data URI and blob embedding', () => {
   for (const large of [false, true]) {
     const {scene, runtime, bytes, audioPath} = narrationFixture();
@@ -756,7 +815,7 @@ test('fixed textbook binds student controls to a unique published page before em
   const approvedTemplates = [
     'sortingDepot', 'bubbleMaze', 'magnetMarbles', 'platformHop',
     'shutterScout', 'listenDelivery', 'fallingTiles', 'compareSnake',
-    'slideMerge', 'fireflySwing', 'orchardCatch', 'wordBubbles',
+    'slideMerge', 'fireflySwing', 'orchardCatch', 'wordBubbles', 'shapeBridge', 'shadowStage',
   ];
   for (const template of approvedTemplates) {
     session = structuredClone(originalRuntime);
@@ -773,6 +832,14 @@ test('fixed textbook binds student controls to a unique published page before em
     'wrong content hash': (_c, r) => { r.studentActivityControls.scenes[0].contentSha256 = 'b'.repeat(64); },
     'unapproved template': (_c, r) => { r.studentActivityControls.scenes[0].template = 'unknownTemplate'; },
     'unapproved version': (_c, r) => { r.studentActivityControls.scenes[0].version = 2; },
+    'shadow stage unapproved version': (_c, r) => {
+      r.studentActivityControls.scenes[0].template = 'shadowStage';
+      r.studentActivityControls.scenes[0].version = 2;
+    },
+    'shape bridge unapproved version': (_c, r) => {
+      r.studentActivityControls.scenes[0].template = 'shapeBridge';
+      r.studentActivityControls.scenes[0].version = 2;
+    },
     'string version': (_c, r) => { r.studentActivityControls.scenes[0].version = '1'; },
     'different scene id': (_c, r) => { r.studentActivityControls.scenes[0].sceneId = 'elsewhere'; },
     'duplicate authority for a page': (_c, r) => {

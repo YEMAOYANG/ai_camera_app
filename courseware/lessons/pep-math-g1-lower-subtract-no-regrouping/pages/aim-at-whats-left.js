@@ -37,7 +37,8 @@ const level=(targets,queue,drift,speed)=>({
   }
 });
 
-K.ready({title:"瞄准架上的剩余",sub:"听减式，看拿走的那份。左右瞄准表示余数的图，点发射。"});
+K.ready({title:"瞄准架上的剩余",sub:"听减式，看拿走的那份。左右瞄准表示余数的图，点发射。",
+  img:"__IMG:seedling-marble-yard__"});
 
 const options=K.gameTemplates.magnetMarbles({
   voiceLead:true, stepVoiceLead:true,

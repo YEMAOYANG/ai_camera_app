@@ -1,0 +1,1008 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "各种各样的叶",
+  "sourceRevision": "author-rebuilt-v9",
+  "binding": {
+    "editionId": "smartedu-science-six-year-g1-lower-e231dd57",
+    "revisionId": "directory-359f40a6afba915101f297d3",
+    "nodeId": "c4b03dab-6eab-4ee2-999d-bd3ce28e9e56",
+    "unitId": "11983e8e-c931-46a7-97de-589b20d31258"
+  },
+  "scenario": "给叶片观察角留下有理由的记录：先描述一个真实可见样本，再选安全的方法、换角度观察、画下证据，并把不同样本放在一起比较。",
+  "goals": [
+    {
+      "id": "visible-description",
+      "text": "看颜色、外轮廓和清楚的纹路，用能指出相像处的生活物品描述叶；不把外形相像当成同一种植物。",
+      "sources": [
+        "textbook:17-19",
+        "courseware:4-12"
+      ]
+    },
+    {
+      "id": "safe-observation",
+      "text": "知道安全样本才由成人确认后轻摸/扇闻，未知和带刺对象只看，不入口；图上未实测的触感气味不作完成记录。",
+      "sources": [
+        "textbook:18",
+        "teachingDesign:2"
+      ]
+    },
+    {
+      "id": "draw-an-observation",
+      "text": "对着实际样本画轮廓、叶柄和清楚的叶脉，逐项回对原对象；不靠想象补细节。",
+      "sources": [
+        "textbook:18",
+        "learningTaskSheet:1-2"
+      ]
+    },
+    {
+      "id": "observe-viewpoints",
+      "text": "知道俯视更适合看整片外轮廓、侧视补充薄/弯曲的样子，用同一对象的登记图观察，不把侧视说成叶背。",
+      "sources": [
+        "textbook:18",
+        "teachingDesign:2"
+      ]
+    },
+    {
+      "id": "leaf-parts",
+      "text": "在两种典型叶上依次寻找叶片和叶柄，知道叶脉在叶片里；通过真实比较归纳，不强推给无明显叶柄的例外。",
+      "sources": [
+        "textbook:19",
+        "teachingDesign:3"
+      ]
+    },
+    {
+      "id": "classify-outlines",
+      "text": "按本轮可见外轮廓分类，能应对同色不同形和同形不同色；不凭颜色送托盘。",
+      "sources": [
+        "textbook:18-19",
+        "courseware:12-14"
+      ]
+    },
+    {
+      "id": "unusual-leaves",
+      "text": "认识王莲翻边圆叶、蒲葵扇叶、仙人球叶刺、葱管状叶、生石花厚叶，先指出具体形态再比较。",
+      "sources": [
+        "textbook:20",
+        "courseware:16-20"
+      ]
+    },
+    {
+      "id": "family-observation-and-recap",
+      "text": "区分模拟照片与真实家庭观察，知道用成人核准的安全落叶作记录，并持续观察同一熟悉植物。",
+      "sources": [
+        "teachingDesign:4",
+        "courseware:21-22",
+        "learningTaskSheet:2"
+      ]
+    }
+  ],
+  "pageSequence": [
+    {
+      "id": "same-green-different-outlines",
+      "type": "teaching",
+      "goal": "visible-description",
+      "visible": [
+        "ginkgo-new-top",
+        "maize-top"
+      ],
+      "anchors": [
+        "fan-leaf",
+        "long-leaf",
+        "both-outlines"
+      ],
+      "source": [
+        "textbook:17",
+        "courseware:3-5"
+      ],
+      "speechDraft": [
+        "两片叶都是绿的，能只用绿色介绍吗？",
+        "先看左边，从细柄向外展开了一大片。",
+        "外边弯成扇面，中间还有一个小缺口。",
+        "右边却又长又窄，末端慢慢变尖。",
+        "绿色相近，外边的形状却很不一样。",
+        "介绍一片叶，要说自己真的看到的特征。",
+        "我会说，这片叶是绿色，展开的样子像扇子。",
+        "你也选一片，指着外边，说说哪里不同。"
+      ],
+      "visualPlan": "两张相同面积的正式叶图并排；先单独亮左叶外轮廓，再亮右叶外轮廓，最后双亮比较。颜色不作分类答案。"
+    },
+    {
+      "id": "a-safe-way-to-look-closely",
+      "type": "teaching",
+      "goal": "safe-observation",
+      "visible": [
+        "camphor-top",
+        "observe-child",
+        "careful-hand",
+        "waft-child",
+        "barrel-cactus"
+      ],
+      "anchors": [
+        "known-sample",
+        "safe-touch",
+        "waft",
+        "spines"
+      ],
+      "source": [
+        "textbook:18",
+        "teachingDesign:2"
+      ],
+      "speechDraft": [
+        "想多发现一点，马上把叶送到嘴边行吗？",
+        "先让成人确认，这是可以安全观察的样本。",
+        "用眼睛看，能发现颜色、外边和细细的纹路。",
+        "安全样本可以轻轻摸，感受表面是什么样。",
+        "想闻一闻，把气味轻轻扇过来。",
+        "图上的气味和触感，我们隔着屏幕测不到。",
+        "这盆仙人球带着刺，就保持距离用眼看。",
+        "陌生植物不随便摸闻，所有植物都不入口。",
+        "稍后画记录，只填亲自看到或实际查过的发现。"
+      ],
+      "visualPlan": "同一安全样本卡先展示看/轻摸/扇闻三幅本课登记图，再单独展示仙人球与站开观察图；不把手伸近刺。"
+    },
+    {
+      "id": "start-with-the-real-outline",
+      "type": "teaching",
+      "goal": "draw-an-observation",
+      "visible": [
+        "pale-camphor",
+        "leaf-notebook"
+      ],
+      "anchors": [
+        "sample-edge",
+        "drawn-edge",
+        "petiole-record",
+        "vein-record"
+      ],
+      "source": [
+        "textbook:18",
+        "courseware:8-9",
+        "learningTaskSheet:2"
+      ],
+      "speechDraft": [
+        "这片叶要画进记录本，从哪里开始呢？",
+        "先沿外边看一圈，找最宽处和尖尖的叶端。",
+        "我照着这条边画，不能换成心里记的圆圈。",
+        "再看叶片外伸出的小柄，把它接在原来的位置。",
+        "里面还看到了纹路，我先画清楚的一条。",
+        "再添两旁看得清的纹路，不把猜的线塞进去。",
+        "颜色也照着这片叶，别因为喜欢就全涂红。",
+        "再对照原图，边、小柄和纹路都要检查。",
+        "触感和气味没实测，先留作待观察。"
+      ],
+      "visualPlan": "原正式叶图与新代码绘制的记录并排。外轮廓由实际叶图几何定位，逐步显示边、柄、可见脉；不复用旧叶课绘图代码。"
+    },
+    {
+      "id": "keep-two-views-of-one-leaf",
+      "type": "game",
+      "goal": "observe-viewpoints",
+      "visible": [
+        "camphor-top",
+        "camphor-side",
+        "maize-top",
+        "maize-side",
+        "ginkgo-new-top",
+        "ginkgo-new-side",
+        "leaf-camera"
+      ],
+      "anchors": [
+        "leaf-current-goal",
+        "game-player",
+        "leaf-live-view",
+        "earned-first-photo"
+      ],
+      "source": [
+        "textbook:18",
+        "learningTaskSheet:1-2"
+      ],
+      "speechDraft": [
+        "这一次，用取景框留下叶的两种观察角度。",
+        "先看上方样图，这一步要从上面看清这片宽叶。",
+        "视窗中的叶会移动，先用箭头把它放进框里。",
+        "只对准位置还不够，还要看它是不是样图的角度。",
+        "从上面看，叶片展开的轮廓和纹路比较清楚。",
+        "我等两样都合适，再按一下快门。",
+        "这一张保留下来了，可以对照刚才的叶片。",
+        "它只说明这一次拍到了上面的样子。",
+        "侧面的样子还不同，要另外观察，不能用这张代替。",
+        "现在清空老师的示范，从第一步交给你。"
+      ],
+      "demoSequence": {
+        "prepare": {
+          "demo": true,
+          "level": 1,
+          "pause": true
+        },
+        "beforeReleaseSpeech": 6,
+        "run": {
+          "pause": false,
+          "waitForDemoResult": true
+        },
+        "afterResultSpeech": 7,
+        "resultAnchor": "earned-first-photo",
+        "handoff": {
+          "demo": false,
+          "level": 1
+        },
+        "afterHandoff": "当前关目标原音自然结束再操作；照片清0；教师/auto记录不得导出孩子观察卡。"
+      },
+      "visualPlan": "原游戏的目标/移动物/已得照片都以同一登记top/side图驱动；独立前景读实际world.photos，不伪造。teacher首结果后只指已得照片，不指已切换的下一目标。"
+    },
+    {
+      "id": "one-angle-cannot-answer-everything",
+      "type": "teaching",
+      "goal": "compare-viewpoints",
+      "visible": [
+        "ginkgo-view-top",
+        "ginkgo-view-side"
+      ],
+      "anchors": [
+        "top-view",
+        "side-view",
+        "same-petiole"
+      ],
+      "source": [
+        "textbook:18",
+        "teachingDesign:2"
+      ],
+      "speechDraft": [
+        "只看这两张，为什么叶会一张宽、一张细？",
+        "左边是从上面看，扇面向两边展开。",
+        "右边是从侧面看，薄薄的边和一点弯曲更明显。",
+        "这两幅图示意同一片银杏叶的不同角度。",
+        "侧面显得细，不能据此说原来的叶只是一根针。",
+        "想说外轮廓像什么，先看能看全叶片的角度。",
+        "想看是不是弯了，再用侧面的图作补充。",
+        "同样一个问题，可以换合适的角度再找证据。"
+      ],
+      "visualPlan": "用本次同对象reference-edit原证绑定的新银杏俯/侧；明确这是同一叶的两种角度示意，不从两段小柄相像推断身份。"
+    },
+    {
+      "id": "a-fan-and-a-needle-remind-us",
+      "type": "teaching",
+      "goal": "shape-association",
+      "visible": [
+        "ginkgo-new-top",
+        "paper-fan",
+        "pine-needles",
+        "green-pencil"
+      ],
+      "anchors": [
+        "fan-base",
+        "fan-edge",
+        "needle-outline"
+      ],
+      "source": [
+        "textbook:18",
+        "courseware:10-12"
+      ],
+      "speechDraft": [
+        "银杏叶为什么会让人想到展开的小扇子？",
+        "看小柄这一头窄，往外慢慢展开。",
+        "小扇子也从握住的一头，向外打开。",
+        "相像的是外轮廓，叶片可不是纸做的扇子。",
+        "再看松树的叶，一根根又细又长。",
+        "旁边的铅笔也细长，相像的是长长的轮廓。",
+        "说出像哪里，联想才有看得见的理由。",
+        "只因都绿色，就说两片叶形状一样，可不够。"
+      ],
+      "visualPlan": "扇叶/纸扇一组；松针/细长实物另一组，分组依序显示。精确银杏脉型只作美术核验，不给一年级额外术语。"
+    },
+    {
+      "id": "a-ribbon-and-a-round-plate",
+      "type": "teaching",
+      "goal": "shape-association",
+      "visible": [
+        "maize-top",
+        "cloth-ribbon",
+        "lotus-blade",
+        "round-plate"
+      ],
+      "anchors": [
+        "long-outline",
+        "round-outline",
+        "two-shapes"
+      ],
+      "source": [
+        "textbook:19",
+        "courseware:12"
+      ],
+      "speechDraft": [
+        "玉米叶和荷叶也都是绿的，像同一种东西吗？",
+        "先看玉米叶，长长一条，右边慢慢变尖。",
+        "一条展开的带子，能帮我们说出这种细长的样子。",
+        "荷叶从上面看，外边围成近圆的一圈。",
+        "它让人想到圆盘，不必每一处都像画出的圆。",
+        "比较外轮廓，再说哪里像，而不是只报物品名字。",
+        "相像只能帮忙描述，不能凭这点认定植物种类。",
+        "你可以另想一个物品，并指明相像的地方。"
+      ],
+      "visualPlan": "每组两图，先长条后近圆。照片保原比例；盘/带只作形状比喻，不冒当叶的部件。"
+    },
+    {
+      "id": "compare-before-we-say-they-share-parts",
+      "type": "teaching",
+      "goal": "leaf-parts",
+      "visible": [
+        "attached-broad-leaf-view",
+        "maple-blade"
+      ],
+      "anchors": [
+        "left-picture",
+        "right-picture"
+      ],
+      "source": [
+        "textbook:19",
+        "teachingDesign:3"
+      ],
+      "speechDraft": [
+        "这两片边缘不同，展开的部分还能一起找吗？",
+        "先看左边，向外展开的一大片，叫叶片。",
+        "右边虽然分出尖角，也能找到展开的一大片。",
+        "我们把两片都检查过，再说它们都有叶片。",
+        "形状不同，也能在具体观察后找出共同的部分。",
+        "接着换近一点的图，看小柄到底接在哪里。"
+      ],
+      "visualPlan": "两种完整叶各占一个现有两栏图位，不在一张小合图里再分两叶。"
+    },
+    {
+      "id": "follow-the-petiole-to-its-ends",
+      "type": "teaching",
+      "goal": "leaf-parts",
+      "visible": [
+        "petiole-broad-focus",
+        "petiole-maple-focus"
+      ],
+      "anchors": [
+        "left-picture",
+        "right-picture"
+      ],
+      "source": [
+        "textbook:19",
+        "teachingDesign:3"
+      ],
+      "speechDraft": [
+        "展开的叶片外，这根细细的小柄在哪里？",
+        "看左图，一头接叶片，另一头连着这段茎。",
+        "连接的小柄叫叶柄，旁边粗直的茎要分开看。",
+        "右图也有叶片外的小柄，这是它的叶柄。",
+        "叶片里面的纹路，不能当成外面的小柄。",
+        "有些叶没有明显叶柄，别把两例套给所有叶。"
+      ],
+      "visualPlan": "两个叶柄各占一栏，用原像素裁切保留左图茎/柄/叶片连接和右图叶片外的小柄；不称右图有未展示的茎。"
+    },
+    {
+      "id": "veins-stay-inside-the-blade",
+      "type": "teaching",
+      "goal": "leaf-parts",
+      "visible": [
+        "vein-broad-focus",
+        "vein-maple-focus"
+      ],
+      "anchors": [
+        "left-picture",
+        "right-picture"
+      ],
+      "source": [
+        "textbook:19",
+        "teachingDesign:3"
+      ],
+      "speechDraft": [
+        "再换近一点的图，这两片叶里面有什么？",
+        "先看左边，能找到一条清楚的纹路。",
+        "沿着它看，两旁还分出细细的纹路。",
+        "右边的尖角叶里，也有从中间分出的纹路。",
+        "这些叫叶脉，它们就在叶片里，不是叶外的小柄。",
+        "两种叶都找过，才说这两个样本有共同处。"
+      ],
+      "visualPlan": "两种原叶内部近图各占一栏；仍先左后右讲纹路在叶片里面，再回扣两例共有。"
+    },
+    {
+      "id": "move-leaves-by-outline",
+      "type": "game",
+      "goal": "classify-outlines",
+      "visible": [
+        "ginkgo-new-top",
+        "gold-ginkgo",
+        "maize-top",
+        "straw-maize",
+        "lotus-blade",
+        "caddy-still",
+        "caddy-moving",
+        "sample-tray"
+      ],
+      "anchors": [
+        "current-leaf",
+        "sample-dock",
+        "game-player",
+        "earned-leaf",
+        "leaf-undo-control"
+      ],
+      "source": [
+        "textbook:18-19",
+        "courseware:12-14"
+      ],
+      "speechDraft": [
+        "小车要整理叶片，这次按什么放到一起？",
+        "看这片叶从小柄向外展开，先比它的外轮廓。",
+        "样例托盘里也是扇形，颜色不同也能归到这一类。",
+        "不能只跟着绿色走，绿色叶还可能又长又窄。",
+        "小车要到叶片背后，才能朝托盘方向推。",
+        "我先站到背后，再沿着通道推过去。",
+        "这片叶到了同类样例旁，外边的形状对得上。",
+        "下一个物件要重新比较，不沿用刚才的答案。",
+        "卡住时按弯箭头，撤一步，再找能站的位置。",
+        "现在复位，轮到你按当前叶和样例来判断。"
+      ],
+      "demoSequence": {
+        "prepare": {
+          "demo": true,
+          "level": 1,
+          "pause": true
+        },
+        "beforeReleaseSpeech": 6,
+        "run": {
+          "pause": false,
+          "waitForDemoResult": true
+        },
+        "afterResultSpeech": 7,
+        "resultAnchor": "earned-leaf",
+        "handoff": {
+          "demo": false,
+          "level": 1
+        },
+        "afterHandoff": "真实清0；不同课色/形不能当状态预写；孩子走位推送按模板同规则。"
+      },
+      "visualPlan": "所有当前候选叶/托盘样例均可见；前景只读真实accepted/sent状态，错误第一次不给正确盘，第二次才亮比较提示。"
+    },
+    {
+      "id": "a-water-tray-and-a-large-fan",
+      "type": "teaching",
+      "goal": "unusual-leaves",
+      "visible": [
+        "victoria-float",
+        "fan-palm"
+      ],
+      "anchors": [
+        "water-surface",
+        "turned-up-rim",
+        "palm-segments"
+      ],
+      "source": [
+        "textbook:20",
+        "courseware:18-19"
+      ],
+      "speechDraft": [
+        "这两片叶很特别，你先看出了哪一点？",
+        "左边是王莲的叶，叶片宽圆，浮在水面。",
+        "再看外边，向上翻起来，像盘子的边。",
+        "这是图里能指出的形状，不是拿它真的装东西。",
+        "右边是蒲葵的叶，从柄的一头向四周展开。",
+        "它分成许多细长片，整体像一把大扇子。",
+        "两片都能让我们联想到生活用品，相像处却不同。",
+        "观察特殊叶，也要先指清对象，再说明理由。"
+      ],
+      "visualPlan": "两个大图分步揭示，王莲水面和翻边都保留；蒲葵是掌状扇叶，不换成椰子羽状叶。"
+    },
+    {
+      "id": "prickles-and-the-opening-of-a-tube",
+      "type": "teaching",
+      "goal": "unusual-leaves",
+      "visible": [
+        "barrel-cactus",
+        "green-scallion"
+      ],
+      "anchors": [
+        "cactus-spines",
+        "cactus-body",
+        "scallion-opening"
+      ],
+      "source": [
+        "textbook:20",
+        "courseware:16-17"
+      ],
+      "speechDraft": [
+        "这盆仙人球，哪里还能找到叶的样子？",
+        "它的叶变成了细刺，绿绿的胖身体不是普通宽叶片。",
+        "尖刺会扎手，我们只远看，不伸手摸。",
+        "再看这张葱的示意图，叶像一根根细管子。",
+        "图中切口能看见中间空着，不是扁平的带子。",
+        "这个切口是图里的观察线索，不让你拿刀去切植物。",
+        "介绍葱叶时，也要把中间空着的特点说出来。",
+        "比较清楚哪里相同、哪里不同，发现才更准确。"
+      ],
+      "visualPlan": "仙人球叶刺局部放大采用原正式图的可追溯局部；葱切口保持原图。各图用实际源坐标定位，不造看不见的结构。"
+    },
+    {
+      "id": "a-stone-like-leaf-still-needs-evidence",
+      "type": "teaching",
+      "goal": "unusual-leaves-and-habitat",
+      "visible": [
+        "living-stones",
+        "victoria-float"
+      ],
+      "anchors": [
+        "paired-thick-leaves",
+        "gravel",
+        "pond-water"
+      ],
+      "source": [
+        "textbook:20",
+        "teachingDesign:4",
+        "learningTaskSheet:2"
+      ],
+      "speechDraft": [
+        "这些小块像石头，真的只是石头吗？",
+        "它们是生石花，像石块的部分是厚厚的叶。",
+        "看每株中间的缝，两片厚叶挨在一起。",
+        "生石花在较干燥、多石的地方也能生活。",
+        "和它比较，王莲叶浮着的水面就很明显。",
+        "环境不同，叶的样子也能有很大差别。",
+        "前页仙人球的刺，不能证明所有仙人球都住沙漠。",
+        "想知道别的植物住在哪里，和成人找可靠资料再记下。"
+      ],
+      "visualPlan": "生石花配对厚叶/碎石与王莲水面构成有证据的环境对照；不从盆栽仙人球图猜普遍环境。"
+    },
+    {
+      "id": "leaf-picture-check",
+      "type": "quiz",
+      "goal": "transfer",
+      "source": [
+        "textbook:17-20"
+      ],
+      "visualPlan": "6道独立原语音图题，正确位置均衡；各选项原PNG与自有几何圈点，现有viewer保原src和比例。题干/解析定稿时并排查，不提前给出应由孩子提取的规则。"
+    },
+    {
+      "id": "leave-a-real-observation-for-home",
+      "type": "teaching",
+      "goal": "family-observation-and-recap",
+      "visible": [
+        "leaf-notebook",
+        "camphor-top",
+        "ginkgo-new-top",
+        "maize-top"
+      ],
+      "anchors": [
+        "record-outline",
+        "record-parts",
+        "pending-senses",
+        "same-plant"
+      ],
+      "source": [
+        "teachingDesign:4",
+        "courseware:21-22",
+        "learningTaskSheet:2"
+      ],
+      "speechDraft": [
+        "今天的叶片记录，哪些发现可以带回家再做？",
+        "看颜色和外边，能用相像的物品把形状说清。",
+        "换合适的角度看，再画下叶片、小柄和可见纹路。",
+        "比较几片都找到的部分，才说它们有什么共同处。",
+        "和成人找一片确认安全的落叶，先看再画，不随便采摘。",
+        "把没测过的触感和气味留作待观察，不把图上猜想当实测。",
+        "还可以持续看看同一棵熟悉植物，记下叶子的变化。",
+        "线上照片是模拟观察，家里的发现要由你和成人真的去做。",
+        "愿意的话，用安全落叶做一张书签，讲讲你留下的线索。"
+      ],
+      "visualPlan": "新记录卡使用当前实际游戏完成后才导出的模拟照片；家庭任务、口头描述和季节记录保持待观察。"
+    }
+  ],
+  "games": [
+    {
+      "page": "keep-two-views-of-one-leaf",
+      "template": "shutterScout",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.shutterScout",
+      "knowledgeRule": "observe_state",
+      "ownerApprovedOn": "2026-11-09",
+      "gameAudioVersion": 2,
+      "voiceLead": true,
+      "observation": {
+        "scope": "actual player-completed simulation only",
+        "trialId": "leaf-viewpoints-v5",
+        "pairs": [
+          [
+            "camphor-top",
+            "camphor-side"
+          ],
+          [
+            "maize-top",
+            "maize-side"
+          ],
+          [
+            "ginkgo-new-top",
+            "ginkgo-new-side"
+          ]
+        ],
+        "parentTask": "成人核准的安全叶真实观察与画图；未做留待观察"
+      },
+      "levels": [
+        {
+          "id": "broad",
+          "rate": 0.64,
+          "range": 110,
+          "aperture": 154,
+          "shots": [
+            1,
+            0
+          ],
+          "photoViews": {
+            "top": "camphor-top",
+            "side": "camphor-side"
+          },
+          "goal": "这片宽叶的上面和侧面都留下；先看上方当前样图。"
+        },
+        {
+          "id": "long",
+          "rate": 0.86,
+          "range": 166,
+          "aperture": 132,
+          "shots": [
+            0,
+            1
+          ],
+          "photoViews": {
+            "top": "maize-top",
+            "side": "maize-side"
+          },
+          "goal": "这次换成长叶，先从侧面看，再补能看全叶片的一张。"
+        },
+        {
+          "id": "fan",
+          "rate": 1.12,
+          "range": 218,
+          "aperture": 108,
+          "shots": [
+            1,
+            0,
+            1
+          ],
+          "photoViews": {
+            "top": "ginkgo-new-top",
+            "side": "ginkgo-new-side"
+          },
+          "goal": "扇叶会更快移动，依当前样图把两种角度都找清楚。"
+        }
+      ],
+      "firstMiss": "只提示重新看位置和角度，不报正在等待的正确状态。",
+      "secondMiss": "模板自然帮助/更宽容，亮当前目标与实际位置，仍由真实快门获得结果。"
+    },
+    {
+      "page": "move-leaves-by-outline",
+      "template": "sortingDepot",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "knowledgeRule": "classification",
+      "ownerApprovedOn": "2026-11-09",
+      "gameAudioVersion": 2,
+      "voiceLead": true,
+      "levels": [
+        {
+          "map": [
+            "########",
+            "#......#",
+            "#.S....#",
+            "#......#",
+            "########"
+          ],
+          "step": 0.3,
+          "items": [
+            {
+              "x": 3,
+              "y": 2,
+              "token": "ginkgo-new-top",
+              "group": "fan"
+            },
+            {
+              "x": 3,
+              "y": 3,
+              "token": "maize-top",
+              "group": "long"
+            }
+          ],
+          "docks": [
+            {
+              "x": 5,
+              "y": 2,
+              "sample": "gold-ginkgo",
+              "group": "fan"
+            },
+            {
+              "x": 5,
+              "y": 3,
+              "sample": "straw-maize",
+              "group": "long"
+            }
+          ]
+        },
+        {
+          "map": [
+            "#########",
+            "#.......#",
+            "#..#....#",
+            "#.S.....#",
+            "#.......#",
+            "#########"
+          ],
+          "step": 0.23,
+          "items": [
+            {
+              "x": 4,
+              "y": 2,
+              "token": "lotus-blade",
+              "group": "round"
+            },
+            {
+              "x": 4,
+              "y": 4,
+              "token": "ginkgo-new-top",
+              "group": "fan"
+            },
+            {
+              "x": 3,
+              "y": 3,
+              "token": "straw-maize",
+              "group": "long"
+            }
+          ],
+          "docks": [
+            {
+              "x": 6,
+              "y": 2,
+              "sample": "lotus-blade",
+              "group": "round"
+            },
+            {
+              "x": 7,
+              "y": 4,
+              "sample": "gold-ginkgo",
+              "group": "fan"
+            },
+            {
+              "x": 6,
+              "y": 3,
+              "sample": "maize-top",
+              "group": "long"
+            }
+          ]
+        },
+        {
+          "map": [
+            "##########",
+            "#........#",
+            "#..#.....#",
+            "#.S......#",
+            "#....#...#",
+            "#........#",
+            "##########"
+          ],
+          "step": 0.19,
+          "items": [
+            {
+              "x": 4,
+              "y": 3,
+              "token": "gold-ginkgo",
+              "group": "fan"
+            },
+            {
+              "x": 7,
+              "y": 4,
+              "token": "ginkgo-new-top",
+              "group": "fan"
+            },
+            {
+              "x": 4,
+              "y": 2,
+              "token": "maize-top",
+              "group": "long"
+            },
+            {
+              "x": 4,
+              "y": 5,
+              "token": "lotus-blade",
+              "group": "round"
+            }
+          ],
+          "docks": [
+            {
+              "x": 7,
+              "y": 3,
+              "sample": "ginkgo-new-top",
+              "group": "fan"
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "sample": "gold-ginkgo",
+              "group": "fan"
+            },
+            {
+              "x": 8,
+              "y": 2,
+              "sample": "straw-maize",
+              "group": "long"
+            },
+            {
+              "x": 7,
+              "y": 5,
+              "sample": "lotus-blade",
+              "group": "round"
+            }
+          ]
+        }
+      ],
+      "progression": [
+        "首关两件、两个样例，叶和样例颜色不同但轮廓可比较。",
+        "三类叶，出现同为绿色而外形不同的干扰，需绕开一处墙。",
+        "四件三类，扇叶有不同颜色；先为后续物件留路，一盘一片。"
+      ],
+      "firstMiss": "不亮正确托盘，不把颜色当答案。",
+      "secondMiss": "按实际未送叶与托盘轮廓提供可见比较，保持实际miss=2才出现。"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "same-outline-new-colour",
+      "skill": "听比较目标找图",
+      "question": "哪一组叶外边的样子最相近？",
+      "correctPosition": 2,
+      "visualPlan": "三组新比较：扇与条；浅绿阔叶与深绿阔叶；条与圆。",
+      "reason": "只比较外轮廓，两片阔叶都有窄柄、较宽的中部和尖叶端；颜色深浅不是本题线索。"
+    },
+    {
+      "id": "petiole-in-the-picture",
+      "skill": "定位叶柄",
+      "question": "看这片宽叶，哪张图亮出的是叶柄？",
+      "correctPosition": 1,
+      "visualPlan": "同一正式结构图，用新代码分别圈叶柄、叶脉、叶尖；圈与源像素精确对应。",
+      "reason": "叶柄在叶片外，连着叶片与茎；叶内纹路是叶脉。"
+    },
+    {
+      "id": "safe-observation-of-a-prickly-plant",
+      "skill": "安全观察",
+      "question": "看到这盆带刺的植物，哪一种观察做法合适？",
+      "correctPosition": 3,
+      "visualPlan": "同一正式仙人球，手触尖刺/脸靠近尖刺/站开看三图；只以精确位置合成原插图，不画新人物。",
+      "reason": "带刺植物只站开观察，不把手或脸靠近。"
+    },
+    {
+      "id": "a-record-that-matches-the-sample",
+      "skill": "对照对象画记录",
+      "question": "对照这片叶，哪一张记录把看得见的特点留下了？",
+      "correctPosition": 3,
+      "visualPlan": "改用尖角槭叶作新的记录对象；错误圆轮廓/只涂颜色/由本题源叶真实alpha轮廓及可见脉绘制的记录。",
+      "reason": "记录要与眼前对象对应，不能用喜欢的形状或颜色替代实际。"
+    },
+    {
+      "id": "choose-a-view-for-the-outline",
+      "skill": "选择观察角度",
+      "question": "想看清整片叶的外轮廓，哪一张观察图更合适？",
+      "correctPosition": 2,
+      "visualPlan": "同一新银杏的侧视/俯视/叶柄局部，均绑定同一源对象。",
+      "reason": "能看全叶片展开轮廓的俯视较合适；侧面或局部给的是另一种信息。"
+    },
+    {
+      "id": "a-strange-thick-leaf",
+      "skill": "听特征辨认特殊叶",
+      "question": "哪一种植物的叶厚厚的，样子像石头？",
+      "correctPosition": 1,
+      "visualPlan": "生石花/蒲葵/葱三张原登记正式图。",
+      "reason": "生石花的配对厚叶外表像石头，另两种图是扇叶和管状叶。"
+    }
+  ],
+  "artPlan": {
+    "reuseBoundary": "Only verified registered illustrations and official facts; no legacy leaf lesson sentences, quiz wording or page source code. Current registered base art remains immutable.",
+    "neededNewFigures": [
+      {
+        "assetKey": "ginkgo-new-top",
+        "use": [
+          "pages1,4,6,9,14",
+          "quiz5"
+        ],
+        "description": "一片完整绿色银杏俯视；窄叶柄、向外展开扇面、浅中央缺口；细脉反复二分，不画网状或大主脉。",
+        "status": "generated_original_preserved; current composed pixels reviewed; Native minimum pending"
+      },
+      {
+        "assetKey": "ginkgo-new-side",
+        "use": [
+          "page4",
+          "quiz5"
+        ],
+        "description": "与新俯视确为同一叶：相同颜色、叶柄长度、完整外边和浅缺口；正交近侧视，薄叶稍有自然弯曲，不能冒作叶背。",
+        "status": "generated_original_preserved; current composed pixels reviewed; Native minimum pending"
+      },
+      {
+        "assetKey": "attached-broad-leaf-new",
+        "use": [
+          "page8"
+        ],
+        "description": "普通有叶柄阔叶结构示意；一片大叶、清楚的叶柄连到侧面的茎，不把茎并入叶柄；叶脉在叶片内，不标物种。",
+        "status": "generated_original_preserved; current composed pixels reviewed; Native minimum pending"
+      }
+    ],
+    "rejectedLegacyAssets": [
+      {
+        "key": "ginkgo-top",
+        "reason": "当前图可见网状/羽状分支，不能用于银杏叶脉观察。"
+      },
+      {
+        "key": "ginkgo-side",
+        "reason": "不得将旧绿色错误叶配到新同叶俯视；两角度必须绑定同一新对象。"
+      }
+    ],
+    "pending": "All three original native imagegen outputs and prompts preserved. Current-source Native minimum still pending; no TTS submitted.",
+    "status": "three missing originals generated; current composed/Native minimum acceptance pending"
+  },
+  "afterClass": {
+    "task": "由成人确认一片安全落叶，孩子先看再画外边、小柄和可见纹路；比较另一片，再随季节看看同一熟悉植物。可选安全落叶书签。",
+    "pending": [
+      "真实触感",
+      "真实气味",
+      "口头比较",
+      "家庭画图",
+      "季节记录"
+    ],
+    "onlineEvidence": "仅真实玩家完成的模拟照片/实际选择，不当作实物观察或已经掌握。"
+  },
+  "status": "V9 single finished-record picture repair after authentic V8 one remaining finding; all 153 speech lines, game rules/data and nine official fact groups unchanged; current Native minimum and delta pending",
+  "implementationEvidence": [
+    {
+      "resource": "courseware/kit/game_templates/shutterScout.js",
+      "sha256": "322d53daa4c81cebf95e9ed6cd7d79fad1f521355fb1d201bb42c985a910191a",
+      "claim": "Actual second miss widens the existing positional tolerance by 1.35; it does not fabricate a photo.",
+      "sourceExcerpt": "adapt(w,n){w.help=n>=2;} / tol=l.aperture*(w.help?1.35:1)",
+      "status": "source and pure same-rule tests verified; actual Native runtime material still pending"
+    },
+    {
+      "resource": "courseware/kit/game_templates/sortingDepot.js",
+      "sha256": "3d0c4b37fe2fb4400460f75a44d311065652311716b9bcc110bdf0e2990f485e",
+      "claim": "The curved-arrow action really restores previous state; when history is empty it restarts this room and resets checkpoint progress.",
+      "sourceExcerpt": "if(input.press('action')){const previous=w.history.pop(); w.old=w.state;w.state=previous||m.initial; ... if(!previous)fb.resetCheckpoint();}",
+      "status": "source and pure same-rule tests verified; actual Native runtime material still pending"
+    },
+    {
+      "resource": "courseware/kit/game_templates/classic.js",
+      "sha256": "10edb323a27a8a58563209e69fba67578db31a0508fdfbd88a08268ba149e589",
+      "claim": "An authored level-one handoff resets this room using the approved mechanic reset, not just a counter.",
+      "sourceExcerpt": "g.data={level,w:m.reset(level,l),total:base,combo:0,progress:0,failures:0,end:0}",
+      "status": "source and pure same-rule tests verified; actual Native runtime material still pending"
+    }
+  ],
+  "currentArtEvidence": {
+    "topReceipt": "art-source/ginkgo-top.receipt.json",
+    "topOriginalSha256": "3b9b62af0ddcf5d01eb7d6686310b9f19c7c8c28b30e4d65022e9a54b0aa644d",
+    "sideReceipt": "art-source/ginkgo-side.receipt.json",
+    "sideOriginalSha256": "436798018a95fc95212a8eb0339a11b7295505f8c082e458fda5e021e68cafa2",
+    "sideReferenceSha256": "3b9b62af0ddcf5d01eb7d6686310b9f19c7c8c28b30e4d65022e9a54b0aa644d",
+    "scope": "authored same-leaf angle illustration, not a photographed real plant or actual child observation"
+  },
+  "officialNotesLineage": {
+    "baseNotesSha256": "40be560ba731a63f17d2451c90f1b58da35e5248e48a8260def3a91e214680e0",
+    "priorMetadataDraft": "authoring-evidence/v6-pre-delta-official-notes.json",
+    "currentNotesSha256": "5be78c4d0b7a0d3e06807ff44cc87e8c507bd4bc800ac49b430c2af974c81a36",
+    "reason": "Added missing same-lesson pine-needle factCheck with exact previously read textbook/PPT evidence. New notes require a complete authentic current context-v3 review; do not rebind old verdicts."
+  },
+  "minimumRepairEvidence": {
+    "priorRawSha256": "b41b9b53150cc39fdc90133563b39829bc6cbd88b25633487dee8252d9993791",
+    "priorSceneContent": "V6 initial ordinary PPTs at true chat-open minimum; technical ok did not imply readable vein/petiole details",
+    "repair": "drop a tiny record stage and split the parts comparison into three teacher-led focused two-column pages",
+    "unchanged": "all game page code/level data and eight other ordinary scenes unchanged"
+  },
+  "reviewRepairEvidence": {
+    "priorSource": "courseware/lessons/renjiao-science-g1-lower-leaf-variety-author-rebuilt-v7",
+    "priorReceipt": "output/courseware-lessons/renjiao-science-g1-lower-leaf-variety/author-rebuilt-v7-prevoice/verification-prevoice-v7.json",
+    "priorReceiptSha256": "e3ae95269440131c1c1be6d25628a20c2ee219c366cf31793d6bf07e215a5e59",
+    "priorEvidenceSha256": "283c5ec08c7b2edf0fd791075374c04611b5c343e0e7a5d0b795bc9e63c17564",
+    "scope": "Correct record topology and moving-frame instruction; level cues refer to the actual current sample instead of unobserved order/speed comparisons. Approved game mechanics, actual level data, original plant art and official facts unchanged.",
+    "paidCalls": 0
+  },
+  "recordRepairEvidence": {
+    "priorReceipt": "output/courseware-lessons/renjiao-science-g1-lower-leaf-variety/author-rebuilt-v8-prevoice/verification-delta-v8.json",
+    "priorReceiptSha256": "0d3a662fee627e6a7cf3e3e5d3a1b98f6a07c98288afdb55e46ea6ffcd76323e",
+    "priorEvidenceSha256": "39221637c58e167ba03bcc22decaa6eaa10b7c74363d22f8c64fc8a12d4e4cbf",
+    "remainingId": "start-with-the-real-outline-9",
+    "scope": "One complete formal original placed unchanged in the teacher record example. Full source crop and exact composite pixels checked; no vein simplification.",
+    "manualComparison": "At <=792px, compared full edge, petiole, midrib, both sides and branching junctions to the registered original; actual minimum still pending.",
+    "paidCalls": 0
+  }
+}

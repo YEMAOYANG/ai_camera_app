@@ -1,0 +1,1355 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "动物王国开大会",
+  "description": "听狗熊怎么把四回通知一点点说全。跟人物读出不同口气，认字写字，再给自己的通知补上关键信息。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8C",
+      "persona": "用清楚的短句，带一年级孩子听懂通知和故事。"
+    }
+  },
+  "images": {
+    "start-story-board": {
+      "file": "assets/start-story-board.png"
+    },
+    "first-message-board": {
+      "file": "assets/first-message-board.png"
+    },
+    "second-message-board": {
+      "file": "assets/second-message-board.png"
+    },
+    "third-message-board": {
+      "file": "assets/third-message-board.png"
+    },
+    "last-message-board": {
+      "file": "assets/last-message-board.png"
+    },
+    "four-notice-board": {
+      "file": "assets/four-notice-board.png"
+    },
+    "hop-start": {
+      "file": "assets/hop-start.png"
+    },
+    "write-guo-dou-board": {
+      "file": "assets/write-guo-dou-board.png"
+    },
+    "write-bai-dian-board": {
+      "file": "assets/write-bai-dian-board.png"
+    },
+    "write-ting-shi-board": {
+      "file": "assets/write-ting-shi-board.png"
+    },
+    "write-lin-board": {
+      "file": "assets/write-lin-board.png"
+    },
+    "notice-rehearsal-board": {
+      "file": "assets/notice-rehearsal-board.png"
+    },
+    "sorting-examples-board": {
+      "file": "assets/sorting-examples-board.png"
+    },
+    "sort-start": {
+      "file": "assets/sort-start.png"
+    },
+    "meeting-sticker": {
+      "file": "assets/meeting-sticker.png"
+    },
+    "hop-tiger-icon": {
+      "file": "assets/hop-tiger-icon.png"
+    },
+    "hop-first-icon": {
+      "file": "assets/hop-first-icon.png"
+    },
+    "hop-fox-icon": {
+      "file": "assets/hop-fox-icon.png"
+    },
+    "hop-day-icon": {
+      "file": "assets/hop-day-icon.png"
+    },
+    "hop-wolf-icon": {
+      "file": "assets/hop-wolf-icon.png"
+    },
+    "hop-eight-icon": {
+      "file": "assets/hop-eight-icon.png"
+    },
+    "hop-deer-icon": {
+      "file": "assets/hop-deer-icon.png"
+    },
+    "hop-plaza-icon": {
+      "file": "assets/hop-plaza-icon.png"
+    },
+    "hop-final-icon": {
+      "file": "assets/hop-final-icon.png"
+    },
+    "bear-ready": {
+      "file": "assets/bear-ready.png"
+    },
+    "bear-run": {
+      "file": "assets/bear-run.png"
+    },
+    "bear-jump": {
+      "file": "assets/bear-jump.png"
+    },
+    "story-scroll": {
+      "file": "assets/story-scroll.png"
+    },
+    "hop-backdrop": {
+      "file": "assets/hop-backdrop.png"
+    },
+    "sort-backdrop": {
+      "file": "assets/sort-backdrop.png"
+    },
+    "notice-cart": {
+      "file": "assets/notice-cart.png"
+    },
+    "notice-cart-up": {
+      "file": "assets/notice-cart-up.png"
+    },
+    "dock-date": {
+      "file": "assets/dock-date.png"
+    },
+    "dock-time": {
+      "file": "assets/dock-time.png"
+    },
+    "dock-place": {
+      "file": "assets/dock-place.png"
+    },
+    "dock-full": {
+      "file": "assets/dock-full.png"
+    },
+    "missing-day-card": {
+      "file": "assets/missing-day-card.png"
+    },
+    "missing-time-card": {
+      "file": "assets/missing-time-card.png"
+    },
+    "missing-place-card": {
+      "file": "assets/missing-place-card.png"
+    },
+    "complete-card": {
+      "file": "assets/complete-card.png"
+    },
+    "quiz-1-a": {
+      "file": "assets/quiz-1-a.png"
+    },
+    "quiz-1-b": {
+      "file": "assets/quiz-1-b.png"
+    },
+    "quiz-1-c": {
+      "file": "assets/quiz-1-c.png"
+    },
+    "quiz-2-a": {
+      "file": "assets/quiz-2-a.png"
+    },
+    "quiz-2-b": {
+      "file": "assets/quiz-2-b.png"
+    },
+    "quiz-3-a": {
+      "file": "assets/quiz-3-a.png"
+    },
+    "quiz-3-b": {
+      "file": "assets/quiz-3-b.png"
+    },
+    "quiz-3-c": {
+      "file": "assets/quiz-3-c.png"
+    },
+    "quiz-4-a": {
+      "file": "assets/quiz-4-a.png"
+    },
+    "quiz-4-b": {
+      "file": "assets/quiz-4-b.png"
+    },
+    "quiz-4-c": {
+      "file": "assets/quiz-4-c.png"
+    },
+    "quiz-5-a": {
+      "file": "assets/quiz-5-a.png"
+    },
+    "quiz-5-b": {
+      "file": "assets/quiz-5-b.png"
+    },
+    "quiz-5-c": {
+      "file": "assets/quiz-5-c.png"
+    },
+    "quiz-6-a": {
+      "file": "assets/quiz-6-a.png"
+    },
+    "quiz-6-b": {
+      "file": "assets/quiz-6-b.png"
+    },
+    "quiz-6-c": {
+      "file": "assets/quiz-6-c.png"
+    },
+    "fox-asks": {
+      "file": "assets/fox-asks.png"
+    },
+    "role-urgent-and-surprised": {
+      "file": "assets/role-urgent-and-surprised.png"
+    },
+    "role-understood": {
+      "file": "assets/role-understood.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "the-broadcast-station",
+      "type": "slide",
+      "title": "谁来告诉大家",
+      "template": "picture-points",
+      "data": {
+        "title": "谁来告诉大家",
+        "picture": "start-story-board",
+        "points": [
+          "老虎和狗熊",
+          "通知",
+          "注意"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "森林要开会。看左边，老虎把一件事交给了谁？"
+        },
+        {
+          "say": "再看右边。狗熊举起喇叭，要让隔得远的伙伴也听到。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "有条纹的是老虎。读虎，第三声。它在老虎的后面。"
+        },
+        {
+          "say": "围围巾的是狗熊。熊，第二声。你在狗熊里找得到它吗？"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "先把一件事告诉大家，让大家有空准备，这就叫通知。"
+        },
+        {
+          "say": "听我读通知。通读第一声，下面的走之像是往前走。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "狗熊开口要大家注意。听到这两个字，先把耳朵转过来。"
+        },
+        {
+          "say": "注左边是三点水，意下面有个心。注意，就是用心听要说的事。"
+        },
+        {
+          "say": "注和意都是第四声。现在听听狗熊到底告诉了大家什么。"
+        }
+      ]
+    },
+    {
+      "key": "which-day",
+      "type": "slide",
+      "title": "狐狸要知道哪一天",
+      "template": "picture-points",
+      "data": {
+        "title": "狐狸要知道哪一天",
+        "picture": "first-message-board",
+        "points": [
+          "喊一遍",
+          "一百遍",
+          "为什么、因为、舌头",
+          "明天"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "从左边看。狗熊只说要开会。中间那只狐狸为什么跑来了？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "狗熊把一条话从头喊到尾，这才叫喊一遍。遍是第四声，下面是走之。"
+        },
+        {
+          "say": "狗熊把同一条说了十遍。说得多，话里的内容会自己变吗？"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "狐狸说，就算喊一百遍，还是来不了。百读第三声，最上面一横长。"
+        },
+        {
+          "say": "一百遍是狐狸打的比方。狗熊实际喊了十遍。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "问为什么，就是要听原因。因为没讲哪天，听的人不知道哪天来。"
+        },
+        {
+          "say": "找因为的因，外面有个框。为什么和因为的为，都读第四声。"
+        },
+        {
+          "say": "故事里狗熊还伸了伸舌头。你伸一下，认一认舌头的舌，第二声。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "看回最右边。狗熊把问题带给老虎，老虎告诉他是明天。"
+        },
+        {
+          "say": "现在知道哪天了。如果你是狐狸，明天能随便挑时候去吗？"
+        }
+      ]
+    },
+    {
+      "key": "what-time",
+      "type": "slide",
+      "title": "大灰狼要问几点",
+      "template": "picture-points",
+      "data": {
+        "title": "大灰狼要问几点",
+        "picture": "second-message-board",
+        "points": [
+          "哪天已经知道",
+          "有道理",
+          "上午八点"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "瞧上面第一幅，狗熊这回连哪天也说了。旁边大灰狼却举起钟表。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "只听见明天，有的动物会上午来，有的可能下午才到。"
+        },
+        {
+          "say": "声音传到了，可每个人想到的钟点还不一样。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "大灰狼问的是几点。狗熊听完，明白这句话有道理。"
+        },
+        {
+          "say": "理读第三声，认道理的理。左边那个王字旁可以帮你找到它。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "再看下边，老虎给了一个钟点。图上长针指十二，短针指八。"
+        },
+        {
+          "say": "老虎告诉狗熊，明天上午八点。狗熊待会儿要把这个钟点喊给大家听。"
+        },
+        {
+          "say": "哪天、几点都有了。等大家听到这两件事，还会有什么要问呢？"
+        }
+      ]
+    },
+    {
+      "key": "which-place",
+      "type": "slide",
+      "title": "梅花鹿要找会场",
+      "template": "picture-points",
+      "data": {
+        "title": "梅花鹿要找会场",
+        "picture": "third-message-board",
+        "points": [
+          "明天上午八点",
+          "我们的图挂在哪儿呀？",
+          "哎呀！忘说地点了。"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "上面左边，狗熊连几点也喊出来了。右边的路却分成两条。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "明天、上午八点，这两件事都对上了。可是没有一个能照着找的地方。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "梅花鹿要问在哪儿。老师换个例子，你听：我们的图挂在哪儿呀？"
+        },
+        {
+          "say": "指问号前面的呀。它读轻声，问完等一等，给别人时间回答。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看下排左边，有老虎抬起爪子。下排右边，是他告诉狗熊的森林广场。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "老虎这才想起来。试着说：哎呀！忘说地点了。"
+        },
+        {
+          "say": "看看哎呀后面的叹号。这里的呀读第一声，声音一下子出来。"
+        },
+        {
+          "say": "忘读第四声，底下有心。本来该说的事一时没想起来，就是忘了。"
+        }
+      ]
+    },
+    {
+      "key": "they-all-arrive",
+      "type": "slide",
+      "title": "为什么这次准时到了",
+      "template": "picture-points",
+      "data": {
+        "title": "为什么这次准时到了",
+        "picture": "last-message-board",
+        "points": [
+          "第四条通知",
+          "明天、上午八点、森林广场",
+          "大家到了会场"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "最右边，动物们聚在森林广场。你猜，这回为什么能碰到一起？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "这是第四条。听我读第一、第二、第四。第读第四声，上面是竹字头。"
+        },
+        {
+          "say": "光说是第四条，还不能说明来得齐。得听听这条说了什么。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "哪一天？明天。几点？上午八点。去哪儿？森林广场。"
+        },
+        {
+          "say": "把三件事放进同一条通知，听的人才知道何时到哪个地方。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "第二天上午，大家真到了广场。到了同一个地方，才能一起开会。"
+        },
+        {
+          "say": "这一条也只喊了十遍。让大家听明白的是说清了，声音不用比前几次更响。"
+        },
+        {
+          "say": "要是最后还没报地点，你觉得谁又要去问一次？"
+        }
+      ]
+    },
+    {
+      "key": "four-calls-or-ten",
+      "type": "slide",
+      "title": "四条消息，每条喊十遍",
+      "template": "title-picture",
+      "data": {
+        "title": "四条消息，每条喊十遍",
+        "picture": "four-notice-board",
+        "caption": "上排左到右，再看下排。每个小点记一次重复。"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先读上排，从左张到右张。再到下排，也从左边开始。"
+        },
+        {
+          "say": "第一张三个空处。到了第二张，先多了一页日历。"
+        },
+        {
+          "say": "下面左边又有了钟表。到右边，才出现森林广场。"
+        },
+        {
+          "say": "所以，牌和牌之间，换了一点消息。从第一张排到最后，有四条消息。"
+        },
+        {
+          "say": "再往牌下面看。说完一遍，就记一个小点。每张牌都记了十个。"
+        },
+        {
+          "say": "十个点记的是同一句重新喊，换到下一张牌，才换了一些话。"
+        },
+        {
+          "say": "想一想，第三张再多喊几遍，大家就能找到广场了吗？"
+        },
+        {
+          "say": "当然还得把场地说出来。按刚才的顺序指四张，再说说每回添了什么。"
+        }
+      ]
+    },
+    {
+      "key": "hop-through-the-story",
+      "type": "interactive",
+      "title": "沿着故事往下跳",
+      "page": "hop-through-the-story",
+      "widgetType": "game",
+      "startImage": "hop-start",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#meeting-hop-listen"
+        },
+        {
+          "say": "这些故事图打乱了。我们先听一幕，想好它该接在哪儿。"
+        },
+        {
+          "highlight": "#meeting-first-platform"
+        },
+        {
+          "say": "最开始，老虎派狗熊去通知。看老虎伸着爪子的那张。"
+        },
+        {
+          "say": "狗熊要先接到任务，才会拿喇叭出去喊。这就是它排第一的原因。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按方向键让小熊走到台边。再按跳键，落在选好的台上。"
+        },
+        {
+          "say": "我只示范第一张。你留心看小熊要往哪张画下面跳。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "第一张接的是交任务。等小熊回起点，你自己沿着故事往下接。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "故事刚开头。找老虎把差事交给狗熊的故事牌。"
+        },
+        {
+          "say": "狗熊接了差事，开始用喇叭喊。哪张图里能看到他的喇叭？"
+        },
+        {
+          "say": "第一次没说是哪天。跳去狐狸来问的那张牌。"
+        },
+        {
+          "say": "狐狸问过以后，老虎补了明天。找带日历的那一幕。"
+        },
+        {
+          "say": "知道了明天，还缺几点来。找来追问的大灰狼。"
+        },
+        {
+          "say": "老虎补了上午八点。看钟表，找添上钟点的画面。"
+        },
+        {
+          "say": "几点知道了，还得去对地方。哪张牌上是来问会场的梅花鹿？"
+        },
+        {
+          "say": "这次添的是森林广场。找那片围着松树的空地。"
+        },
+        {
+          "say": "最后看谁已经来到森林广场。选大家到场的图。"
+        },
+        {
+          "say": "先想想刚才听见谁在做什么。看准画这件事的那座台，再跳。"
+        },
+        {
+          "say": "先看亮起来的故事台，再把小熊跳到那张画下面。"
+        },
+        {
+          "say": "这几幅图顺着接上了。你还能说出后面接前面的理由吗？"
+        }
+      ],
+      "gameAudio": {
+        "hop-tiger": "hop-through-the-story-13",
+        "hop-first": "hop-through-the-story-14",
+        "hop-fox": "hop-through-the-story-15",
+        "hop-day": "hop-through-the-story-16",
+        "hop-wolf": "hop-through-the-story-17",
+        "hop-eight": "hop-through-the-story-18",
+        "hop-deer": "hop-through-the-story-19",
+        "hop-plaza": "hop-through-the-story-20",
+        "hop-final": "hop-through-the-story-21",
+        "hop-hint": "hop-through-the-story-22",
+        "hop-help": "hop-through-the-story-23",
+        "hop-praise": "hop-through-the-story-24"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "voices-in-the-forest",
+      "type": "slide",
+      "title": "把人物的心情读出来",
+      "template": "two-columns",
+      "data": {
+        "title": "把人物的心情读出来",
+        "left": {
+          "heading": "先问，再提醒",
+          "body": "我该哪天来呀？"
+        },
+        "right": {
+          "heading": "着急和听明白的口气",
+          "body": "哎呀！忘说地方了！"
+        },
+        "left_picture": "fox-asks",
+        "right_picture": "role-urgent-and-surprised",
+        "right_picture_detail": "role-understood"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "狐狸举手想问明白。用老师新编的句子练一练：我该哪天来呀？"
+        },
+        {
+          "say": "试着把呀读轻些。问完先停一停，给狗熊留一点答话的时间。"
+        },
+        {
+          "say": "想帮他补一句时，可以慢一些：你把哪一天告诉大家吧。"
+        },
+        {
+          "say": "听听这两种口气。前一句在等答案，后一句是告诉人该补什么。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "梅花鹿在岔路口停下。它不知道会场在哪儿，急着问：大会在哪儿开呀？"
+        },
+        {
+          "say": "这回可以读快一点。在哪儿开要说清楚，狗熊才知道你是在问会场。"
+        },
+        {
+          "say": "看旁边的老虎摸着脑袋。刚想起来，可以用这句：哎呀！忘说地方了！"
+        },
+        {
+          "say": "看见叹号时，先把哎呀读得像刚想起来，再把后面的话说完整。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "看下边右边的两个孩子。假如你听明白了，就松口气答：噢，我明白了。"
+        },
+        {
+          "say": "回纸书选两个人物。先想他着不着急，再读给同伴听。"
+        }
+      ]
+    },
+    {
+      "key": "write-country-all",
+      "type": "slide",
+      "title": "国的底横，都的右边",
+      "template": "picture-points",
+      "data": {
+        "title": "国的底横，都的右边",
+        "picture": "write-guo-dou-board",
+        "points": [
+          "国，最后封口",
+          "都，右边两笔",
+          "写好后自己看一眼"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "国家的国像一座有围墙的院子。都参加的都，是两个部分左右站。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "国，先写左竖、横折。像开着门，最下面先留一个口。"
+        },
+        {
+          "say": "里面写玉：横、横、竖、横、点。把里面写完，再从左到右封底。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "都先写左边。横、竖、横、撇，下面接竖、横折、横、横。"
+        },
+        {
+          "say": "右边横撇弯钩是一笔，接着从上到下写竖。它要有自己的位置。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "先在格子里写一遍，再找国的底横和都的末竖。"
+        },
+        {
+          "say": "国是不是最后合起来的？都的右边有没有挤到左边？给大人看看。"
+        }
+      ]
+    },
+    {
+      "key": "write-hundred-and-dot",
+      "type": "slide",
+      "title": "百的一横，点的四点",
+      "template": "picture-points",
+      "data": {
+        "title": "百的一横，点的四点",
+        "picture": "write-bai-dian-board",
+        "points": [
+          "一百的百",
+          "八点的点",
+          "比长横和四点"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这一页有一百的百和八点的点。找找谁上面有长横，谁下边排了四点。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "百的头上先写一长横，再从它下面写短撇。"
+        },
+        {
+          "say": "接着写下面的竖、横折、横、横。整个下半部分别挤到上面。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "点的上面先写竖、横。接下来写小口，竖、横折、横。"
+        },
+        {
+          "say": "四点要留出脚下的位置。先左点，再往右走，一个挨一个写。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "先用手指沿上面那一横走。再把下面的四点从左数到右。"
+        },
+        {
+          "say": "纸上各写一个，请大人看看长横够不够舒展，四点有没有挤作一团。"
+        }
+      ]
+    },
+    {
+      "key": "write-listen-time",
+      "type": "slide",
+      "title": "左右写好听和时",
+      "template": "picture-points",
+      "data": {
+        "title": "左右写好听和时",
+        "picture": "write-ting-shi-board",
+        "points": [
+          "听：口和斤",
+          "时：日和寸",
+          "左右留出位置"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "听通知，还要记住时间。听和时都是两个部分，先找找左边的样子。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "听字先写小口：竖、横折、横。给右边留宽一点。"
+        },
+        {
+          "say": "斤先写两个撇，再写横，最后从这横的位置往下写一竖。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "时字左边是日。写竖、横折，再写两横。里面比口多一横。"
+        },
+        {
+          "say": "右边是寸。横过去，竖钩下来，最后一点放在横下面。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "把两个字靠在一起看。一个是小口，一个是稍长的日。"
+        },
+        {
+          "say": "在纸上各写一个。看看右边的斤和寸，有没有留下放笔的空儿。"
+        }
+      ]
+    },
+    {
+      "key": "write-woods",
+      "type": "slide",
+      "title": "林的点和捺",
+      "template": "picture-points",
+      "data": {
+        "title": "林的点和捺",
+        "picture": "write-lin-board",
+        "points": [
+          "左木最后写点",
+          "右木最后写捺",
+          "纸上的两个木"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "森林的林有两个木。看最后一笔，左一边和右一边是一样的吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边写横、竖、撇，再轻轻点一下。点短一点，就给右边留下位置。"
+        },
+        {
+          "say": "想一想，要是左边也写一长捺，两边会不会撞在一起？"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右边也从横开始，接竖、撇。最后向右下边舒展开，写成捺。"
+        },
+        {
+          "say": "用手指在空中做一做。左边一点就停，右边还能向外走。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "在纸格里写一个林，先放左木，再放右木。"
+        },
+        {
+          "say": "让大人看看两边的最后一笔。你能指给他看，哪边是点、哪边是捺吗？"
+        }
+      ]
+    },
+    {
+      "key": "make-a-clear-message",
+      "type": "slide",
+      "title": "替伙伴听通知",
+      "template": "picture-points",
+      "data": {
+        "title": "替伙伴听通知",
+        "picture": "notice-rehearsal-board",
+        "points": [
+          "日历帮忙找哪天",
+          "钟表说清几点",
+          "到了还要找地方",
+          "说清要做什么"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "我们来替伙伴听几张新通知。图上的空处，提醒我们还得问一句。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左上有钟和木屋。听我读：上午十点，到木屋画花。你还得问哪一句？"
+        },
+        {
+          "say": "哪一天得补在日历那儿。要不然你挑错日子，到了木屋也遇不见我。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右上这张说，明天到果园捡叶子。你想上午去，可我几点到呢？"
+        },
+        {
+          "say": "要把上午还是下午、几时开始说清，朋友才能按时来。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "下面左边说，后天上午九点讲故事。到了九点，往哪儿走呢？"
+        },
+        {
+          "say": "一个找不到地方的人，听见几点也会着急。所以再说出具体的地点。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "最后一张能听到完整的话：明天下午三点，到大树下面交换画纸。"
+        },
+        {
+          "say": "听的人知道哪天、几点、去哪儿，也知道该带着画纸去做什么。"
+        }
+      ]
+    },
+    {
+      "key": "sort-the-gaps",
+      "type": "slide",
+      "title": "卡上空着的是哪件事",
+      "template": "picture-points",
+      "data": {
+        "title": "卡上空着的是哪件事",
+        "picture": "sorting-examples-board",
+        "points": [
+          "从日历和钟表找",
+          "再看场地",
+          "说出缺的问题"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "四张卡排在眼前。你听完，再比一比哪一处还空着。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左上有钟有木屋，找不到日历。你会问：这事是哪一天？"
+        },
+        {
+          "say": "右上正好相反。日子有了，钟表空了。要问什么时候开始。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "左下日历和钟表都有，地点留着空。你就问在哪里见面。"
+        },
+        {
+          "say": "右下还有一棵大树，日历和钟表也齐。这样的消息听了有地方去。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "你挑一张空着的，用自己的话问出来。只问你还不知道的那一件事。"
+        },
+        {
+          "say": "把答案补到空处，听的人就能把这次活动说完整。"
+        }
+      ]
+    },
+    {
+      "key": "sort-announcements",
+      "type": "interactive",
+      "title": "让小车送对通知",
+      "page": "sort-announcements",
+      "widgetType": "game",
+      "startImage": "sort-start",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#meeting-first-card"
+        },
+        {
+          "say": "这一张有钟表，也有木屋。你先找一找，是哪处没有图。"
+        },
+        {
+          "say": "日历那里空着。听的人少了哪一天这个答案。"
+        },
+        {
+          "highlight": "#meeting-first-dock"
+        },
+        {
+          "say": "这个托盘画的是日历。少了哪一天的通知，送进这里。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "走到卡片后面，再沿着同一方向推。只挪到空地还没有送到。"
+        },
+        {
+          "say": "要是三种图都有，就放进完整的托盘。这次我们先推一张给你看。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "缺日历的卡和有日历的托盘配在一起。等小车回去，你来试。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "这两张都缺一个图。听听，哪张少了哪一天，哪张少了几点？"
+        },
+        {
+          "say": "这一关有一张都齐了。再看看别的卡，少了日期还是少了地方？"
+        },
+        {
+          "say": "四张卡各有去处。看看日历、钟表、地点，或者是不是已经都齐。"
+        },
+        {
+          "say": "慢一下。看卡片空的地方，再找表示那一项的托盘。"
+        },
+        {
+          "say": "托盘亮起来时先看是哪一项。把小车开到要推的卡后面。"
+        },
+        {
+          "say": "这些卡都送到合适的托盘了。挑一张说说，为什么要送到那里？"
+        }
+      ],
+      "gameAudio": {
+        "sort-goal-one": "sort-announcements-13",
+        "sort-goal-two": "sort-announcements-14",
+        "sort-goal-three": "sort-announcements-15",
+        "sort-hint": "sort-announcements-16",
+        "sort-help": "sort-announcements-17",
+        "sort-praise": "sort-announcements-18"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "picture-quiz",
+      "type": "quiz",
+      "title": "听明白，再选图",
+      "intro": [
+        "听完再选图。想一想，你是从哪张图看出来的？"
+      ],
+      "questions": [
+        {
+          "id": "notice-rounds",
+          "question": "每幅图都先看上排，再看下排。哪幅把狗熊的四回通知排对了？",
+          "skill": "four-announcements",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二幅从三项都空开始，先有日期，再添钟点，最后补上森林广场。这样才和故事里的四回相同。",
+          "options": {
+            "A": {
+              "label": "第一张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-a",
+                "alt": "第一张和第四张三格都有，第二张和第三张有空格"
+              }
+            },
+            "B": {
+              "label": "第二张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-b",
+                "alt": "四张通知卡依次少三项、少两项、少一项和三项齐全"
+              }
+            },
+            "C": {
+              "label": "第三张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-c",
+                "alt": "前两张卡齐全，后两张仍有空格"
+              }
+            }
+          }
+        },
+        {
+          "id": "need-the-day",
+          "question": "来花坛种花，上午十点见。听了这条消息，你还得问哪件事？",
+          "skill": "complete-message",
+          "answer": [
+            "A"
+          ],
+          "analysis": "听到了上午十点，也有花坛的位置。约的是哪一天还没说，所以要选日历。",
+          "options": {
+            "A": {
+              "label": "第一张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-a",
+                "alt": "翻页日历图"
+              }
+            },
+            "B": {
+              "label": "第二张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-b",
+                "alt": "带指针的时钟图"
+              }
+            },
+            "C": {
+              "label": "第三张",
+              "visual": {
+                "kind": "asset",
+                "image": "dock-place",
+                "alt": "一座林间木台，表示活动地点"
+              }
+            }
+          }
+        },
+        {
+          "id": "need-the-site",
+          "question": "领戏票的时间是明天下午三点。到了那时，你还要问清什么？",
+          "skill": "complete-message",
+          "answer": [
+            "C"
+          ],
+          "analysis": "明天是哪天，下午三点是几点。话里没讲去什么地方领票，得问清地点。",
+          "options": {
+            "A": {
+              "label": "第一张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-a",
+                "alt": "日历页图"
+              }
+            },
+            "B": {
+              "label": "第二张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-b",
+                "alt": "钟表和午后太阳图"
+              }
+            },
+            "C": {
+              "label": "第三张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-c",
+                "alt": "木桌和石亭分在道路两边，需要确认领票处"
+              }
+            }
+          }
+        },
+        {
+          "id": "deliver-clear-message",
+          "question": "想去做叶片拓印。哪张卡让你知道什么时候到、到哪里？",
+          "skill": "complete-message",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二张写了5月12日上午九点，也画着木屋和叶片拓印。第一张缺日期，第三张没给地点。",
+          "options": {
+            "A": {
+              "label": "第一张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-a",
+                "alt": "日期格空着，标明上午九点，画着木屋与叶片拓印"
+              }
+            },
+            "B": {
+              "label": "第二张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-b",
+                "alt": "日历写5月12日，标明上午九点，还有木屋与叶片拓印"
+              }
+            },
+            "C": {
+              "label": "第三张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-c",
+                "alt": "日历写5月12日，标明上午九点，地点格空着，有叶片拓印图"
+              }
+            }
+          }
+        },
+        {
+          "id": "read-with-surprise",
+          "question": "听我读：哎呀，我想起来了！哪个孩子最像这样的口气？",
+          "skill": "read-in-role",
+          "answer": [
+            "C"
+          ],
+          "analysis": "想起来时，第三个孩子手扶额头、眼睛睁大。前两幅像是在等回答或慢慢提醒。",
+          "options": {
+            "A": {
+              "label": "第一张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-a",
+                "alt": "小朋友抬起手，等同伴回答"
+              }
+            },
+            "B": {
+              "label": "第二张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-b",
+                "alt": "小朋友伸手给同伴指出展桌"
+              }
+            },
+            "C": {
+              "label": "第三张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-c",
+                "alt": "小朋友手碰脑门、睁大眼睛，手里还拿着通知卡"
+              }
+            }
+          }
+        },
+        {
+          "id": "close-the-box",
+          "question": "国字里头的玉写完了。要把外框合住，该接着写哪一笔？",
+          "skill": "read-and-write",
+          "answer": [
+            "A"
+          ],
+          "analysis": "先写框的两边和玉，最后从左向右写下面一横。下面合住，才变成完整的国。",
+          "options": {
+            "A": {
+              "label": "第一张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-a",
+                "alt": "橙色标出外框最后从左到右的底横"
+              }
+            },
+            "B": {
+              "label": "第二张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-b",
+                "alt": "橙色标出左边竖线"
+              }
+            },
+            "C": {
+              "label": "第三张",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-c",
+                "alt": "橙色标出玉中的点"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "tell-the-next-listener",
+      "type": "slide",
+      "title": "把完整消息说回家",
+      "template": "picture-points",
+      "data": {
+        "title": "把完整消息说回家",
+        "picture": "meeting-sticker",
+        "points": [
+          "想想故事里的四回",
+          "说一件家里的事",
+          "朗读和写字"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "如果你是森林的广播员，给你一张纸，你会先在上面记什么？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先想到哪一天，再想到几点和在哪儿。前几次狗熊就是这样一项项补回来的。"
+        },
+        {
+          "say": "每回喊十遍，中间不换话。最后那回说齐了三件事，大家才准时到了。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "回家挑一件小事，像一起收玩具或去散步。说清哪天、几点、在哪儿做。"
+        },
+        {
+          "say": "请家人把听到的话说回来。要是还漏一项，你补上，再让他听一遍。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "拿纸书分人读，听听问、提醒、着急的口气哪里不一样。"
+        },
+        {
+          "say": "再挑两个今天的字写给大人看，告诉他你特别留心了哪一笔。"
+        }
+      ]
+    }
+  ]
+}

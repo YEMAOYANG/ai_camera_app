@@ -158,6 +158,12 @@
     },
     "workshop-finale": {
       "file": "assets/workshop-finale.png"
+    },
+    "transfer-bears-little-lift": {
+      "file": "assets/transfer-bears-little-lift.png"
+    },
+    "transfer-bears-big-lift": {
+      "file": "assets/transfer-bears-big-lift.png"
     }
   },
   "scenes": [
@@ -428,7 +434,7 @@
           "spotlight": "right-body"
         },
         {
-          "say": "The little pandas keep the box down."
+          "say": "The box is still on the ground."
         },
         {
           "say": "找图时先听个头，再看箱底，不用先猜哪组厉害。"
@@ -438,6 +444,63 @@
         },
         {
           "say": "这张图卡配对成功啦。"
+        }
+      ]
+    },
+    {
+      "key": "transfer-two-traits-demo",
+      "type": "slide",
+      "title": "换一组新玩具，逐条核对",
+      "template": "two-columns",
+      "data": {
+        "title": "换一组新玩具，逐条核对",
+        "left": {
+          "heading": "左边的新玩具",
+          "body": "听两条线索，再核对。"
+        },
+        "left_picture": "transfer-bears-little-lift",
+        "right": {
+          "heading": "右边的新玩具",
+          "body": "每条线索都要符合。"
+        },
+        "right_picture": "transfer-bears-big-lift"
+      },
+      "script": [
+        {
+          "say": "这是老师示范的新熊玩具图。先听两条，再看我怎样找。"
+        },
+        {
+          "say": "They’re little and strong."
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "第一条是little，小。左边两只熊个头小，先留下这张。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边两只个头大，little不符合。即使能举起，也不能选。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "第二条是strong。逐只看左边：两块积木底下都有空。"
+        },
+        {
+          "say": "两只熊都用小杆举高了积木。这张也符合strong。"
+        },
+        {
+          "say": "我指左边这张。小和有力气，两条都核对过了。"
+        },
+        {
+          "say": "They’re little and strong."
+        },
+        {
+          "say": "这次是老师示范。后面换动物、换图片，由你自己听完两条再选。"
         }
       ]
     },

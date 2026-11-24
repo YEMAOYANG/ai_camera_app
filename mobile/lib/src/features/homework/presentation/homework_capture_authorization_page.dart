@@ -7,6 +7,7 @@ import 'package:warm_sight/src/shared/widgets/app_toast.dart';
 import '../../learning_review/application/learning_review_repository.dart';
 import '../../learning_review/domain/learning_review_models.dart';
 import '../../learning_review/presentation/learning_support_widgets.dart';
+import '../../learning_review/presentation/learning_page_widgets.dart';
 import '../application/homework_repository.dart';
 
 class HomeworkCaptureAuthorizationPage extends ConsumerStatefulWidget {
@@ -18,9 +19,17 @@ class HomeworkCaptureAuthorizationPage extends ConsumerStatefulWidget {
 }
 
 class _CaptureState extends ConsumerState<HomeworkCaptureAuthorizationPage> {
+  final _scrollController = ScrollController();
   String? taskId, deviceId, error;
   bool busy = false;
   int days = 1;
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
   Future<void> save(Json value) async {
     setState(() {
       busy = true;
@@ -33,7 +42,10 @@ class _CaptureState extends ConsumerState<HomeworkCaptureAuthorizationPage> {
       ref.invalidate(homeworkCaptureAuthorizationProvider(widget.childId));
       if (mounted) showAppToast(context, '拍摄授权已更新', tone: AppToastTone.success);
     } catch (e) {
-      if (mounted) setState(() => error = learningError(e));
+      if (mounted) {
+        setState(() => error = learningError(e));
+        if (_scrollController.hasClients) _scrollController.jumpTo(0);
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -41,19 +53,22 @@ class _CaptureState extends ConsumerState<HomeworkCaptureAuthorizationPage> {
 
   @override
   Widget build(BuildContext context) => AppScreen(
+    compactHeader: true,
     title: '设备拍作业授权',
-    subtitle: '由家长选择任务和设备，默认关闭',
     reserveBottomNavigation: false,
+    scrollController: _scrollController,
     onBack: () => learningBack(context),
     children: [
-      const Text(
-        '仅允许经过验收、无需转向或打断看护的设备拍摄指定学习任务。授权最长 7 天，可随时关闭。',
-        style: TextStyle(color: AppColors.mutedStrong, height: 1.6),
+      const LearningNotice(
+        title: '拍什么、用多久，由你决定',
+        message: '仅允许经过验收、无需转向或打断看护的设备拍摄指定学习任务。默认关闭，授权最长 7 天，可随时关闭。',
+        icon: Icons.verified_user_outlined,
       ),
       if (error != null)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          child: Text(error!, style: const TextStyle(color: AppColors.danger)),
+        LearningNotice(
+          message: error!,
+          color: AppColors.danger,
+          background: AppColors.dangerWash,
         ),
       ref
           .watch(homeworkCaptureAuthorizationProvider(widget.childId))
@@ -75,38 +90,59 @@ class _CaptureState extends ConsumerState<HomeworkCaptureAuthorizationPage> {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (authorizations.isNotEmpty) const LearningHeading('已有授权'),
                   for (final a in authorizations)
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        tasks
-                                .where((t) => t['id'] == a['taskId'])
-                                .map((t) => textValue(t['title']))
-                                .firstOrNull ??
-                            '学习任务',
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: LearningPaper(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 6,
+                        ),
+                        child: ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: Icon(
+                            a['enabled'] == true
+                                ? Icons.verified_user_outlined
+                                : Icons.shield_outlined,
+                            color: AppColors.brandSage,
+                          ),
+                          title: Text(
+                            tasks
+                                    .where((t) => t['id'] == a['taskId'])
+                                    .map((t) => textValue(t['title']))
+                                    .firstOrNull ??
+                                '学习任务',
+                          ),
+                          subtitle: Text(
+                            '${a['enabled'] == true ? '已授权' : '已关闭'} · ${learningDate(a['expiresAt'] is num ? DateTime.fromMillisecondsSinceEpoch(number(a['expiresAt'])) : null)} 到期',
+                          ),
+                          trailing: a['enabled'] == true
+                              ? TextButton(
+                                  onPressed: busy
+                                      ? null
+                                      : () => save({...a, 'enabled': false}),
+                                  child: const Text('关闭'),
+                                )
+                              : null,
+                        ),
                       ),
-                      subtitle: Text(
-                        '${a['enabled'] == true ? '已授权' : '已关闭'} · ${learningDate(a['expiresAt'] is num ? DateTime.fromMillisecondsSinceEpoch(number(a['expiresAt'])) : null)} 到期',
-                      ),
-                      trailing: a['enabled'] == true
-                          ? TextButton(
-                              onPressed: busy
-                                  ? null
-                                  : () => save({...a, 'enabled': false}),
-                              child: const Text('关闭'),
-                            )
-                          : null,
                     ),
                   if (tasks.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 20),
-                      child: Text('请先创建学习任务，再为该任务授权拍摄。'),
+                    const LearningNotice(
+                      message: '请先创建学习任务，再为该任务授权拍摄。',
+                      icon: Icons.assignment_outlined,
+                      background: AppColors.surfaceTinted,
                     ),
                   if (available.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 20),
-                      child: Text('当前没有通过无干扰拍摄验收的设备。请在“学习与作业”中使用手机拍照或相册上传。'),
+                    const LearningNotice(
+                      title: '暂无可用于拍作业的设备',
+                      message: '当前没有通过无干扰拍摄验收的设备。请在“学习与作业”中使用手机拍照或相册上传。',
+                      icon: Icons.photo_camera_outlined,
+                      background: AppColors.surfaceTinted,
                     ),
+                  if (devices.any((d) => d['available'] != true))
+                    const LearningHeading('设备支持情况'),
                   for (final d in devices.where((d) => d['available'] != true))
                     ListTile(
                       contentPadding: EdgeInsets.zero,
@@ -120,52 +156,65 @@ class _CaptureState extends ConsumerState<HomeworkCaptureAuthorizationPage> {
                     ),
                   if (tasks.isNotEmpty && available.isNotEmpty) ...[
                     const LearningHeading('新增授权'),
-                    DropdownButtonFormField<String>(
-                      initialValue: taskId,
-                      decoration: const InputDecoration(labelText: '学习任务'),
-                      items: [
-                        for (final t in tasks)
-                          DropdownMenuItem(
-                            value: textValue(t['id']),
-                            child: Text(
-                              textValue(t['title']),
-                              overflow: TextOverflow.ellipsis,
+                    LearningPaper(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          DropdownButtonFormField<String>(
+                            initialValue: taskId,
+                            decoration: const InputDecoration(
+                              labelText: '学习任务',
                             ),
+                            items: [
+                              for (final t in tasks)
+                                DropdownMenuItem(
+                                  value: textValue(t['id']),
+                                  child: Text(
+                                    textValue(t['title']),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                            ],
+                            isExpanded: true,
+                            onChanged: busy
+                                ? null
+                                : (v) => setState(() => taskId = v),
                           ),
-                      ],
-                      isExpanded: true,
-                      onChanged: busy
-                          ? null
-                          : (v) => setState(() => taskId = v),
-                    ),
-                    const SizedBox(height: 12),
-                    DropdownButtonFormField<String>(
-                      initialValue: deviceId,
-                      decoration: const InputDecoration(labelText: '用于拍摄的设备'),
-                      items: [
-                        for (final d in available)
-                          DropdownMenuItem(
-                            value: textValue(d['id']),
-                            child: Text(
-                              textValue(d['name']),
-                              overflow: TextOverflow.ellipsis,
+                          const SizedBox(height: 12),
+                          DropdownButtonFormField<String>(
+                            initialValue: deviceId,
+                            decoration: const InputDecoration(
+                              labelText: '用于拍摄的设备',
                             ),
+                            items: [
+                              for (final d in available)
+                                DropdownMenuItem(
+                                  value: textValue(d['id']),
+                                  child: Text(
+                                    textValue(d['name']),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                            ],
+                            isExpanded: true,
+                            onChanged: busy
+                                ? null
+                                : (v) => setState(() => deviceId = v),
                           ),
-                      ],
-                      isExpanded: true,
-                      onChanged: busy
-                          ? null
-                          : (v) => setState(() => deviceId = v),
-                    ),
-                    const SizedBox(height: 12),
-                    DropdownButtonFormField<int>(
-                      initialValue: days,
-                      decoration: const InputDecoration(labelText: '有效期'),
-                      items: [
-                        for (final n in [1, 3, 7])
-                          DropdownMenuItem(value: n, child: Text('$n 天')),
-                      ],
-                      onChanged: busy ? null : (v) => setState(() => days = v!),
+                          const SizedBox(height: 12),
+                          DropdownButtonFormField<int>(
+                            initialValue: days,
+                            decoration: const InputDecoration(labelText: '有效期'),
+                            items: [
+                              for (final n in [1, 3, 7])
+                                DropdownMenuItem(value: n, child: Text('$n 天')),
+                            ],
+                            onChanged: busy
+                                ? null
+                                : (v) => setState(() => days = v!),
+                          ),
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 20),
                     AppPrimaryButton(

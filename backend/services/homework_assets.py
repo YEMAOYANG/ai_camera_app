@@ -15,7 +15,7 @@ class HomeworkAssetStore:
         self.root = Path(root).resolve()
 
     def _path(self, key):
-        if not isinstance(key, str) or not re.fullmatch(r'[a-f0-9]{2}/[a-f0-9]{64}\.(png|wav|mp3|json)', key):
+        if not isinstance(key, str) or not re.fullmatch(r'[a-f0-9]{2}/[a-f0-9]{64}\.(png|jpg|wav|mp3|json|sse)', key):
             raise ApiError('homework_asset_invalid', '作业文件无效', 404)
         result = (self.root / key).resolve()
         if self.root not in result.parents:
@@ -41,10 +41,27 @@ class HomeworkAssetStore:
                     os.unlink(temporary)
         return key
 
-    def response_key(self, namespace):
+    def response_key(self, namespace, suffix="json"):
         """Private deterministic journal address; never a public asset URL."""
         identity=hashlib.sha256(('homework-response-journal:'+namespace).encode()).hexdigest()
-        return f'{identity[:2]}/{identity}.json'
+        return f'{identity[:2]}/{identity}.{suffix}'
+
+    def open_stream(self, key):
+        """Create an exclusive private response journal before the worker dispatches."""
+        path = self._path(key)
+        path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        try:
+            if os.name != 'nt':
+                directory = os.open(path.parent, os.O_RDONLY)
+                try:
+                    os.fsync(directory)
+                finally:
+                    os.close(directory)
+            return os.fdopen(fd, 'wb', buffering=0)
+        except BaseException:
+            os.close(fd)
+            raise
 
     def put_response(self, data, *, namespace):
         # The durable reservation's namespace gives recovery one exact file to

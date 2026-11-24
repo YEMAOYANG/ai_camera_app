@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "整理和复习｜图书角里的数量关系",
+  "binding": {
+    "editionId": "pep-math-g1-lower-2022-standard",
+    "revisionId": "directory-6205d2037284e91f10b25edd",
+    "unitId": "bd8045fb-fd3d-42d3-95ed-a1ca984c5126",
+    "nodeId": "fae44590-aee0-44f3-a913-10128360d603",
+    "classHours": [
+      "lesson_1"
+    ]
+  },
+  "scenario": "整理学校图书角。用两篮书、两层书架以及三层相互比较的书架，追着每一步的问号说明数量之间的联系。数字是本课要读的数学信息；非目标中文文字遮住后，关系图、教师原音和真实游戏操作仍可使用。",
+  "goals": [
+    "把一张数量图里的已知量和问号分开说明。两个部分都要算进去时求合计；已知整体与一部分时找回另一部分。",
+    "从对齐图认出共同的一段和多出来的一段。辨别问相差量还是问另一组的实际数量，并用原关系回查。",
+    "逐问找条件：两问共用原有条件时分别解答；第二问需要中间量时先求出中间量，再带入新的比较或合计。",
+    "给两组生活物品讲一个完整比较故事，指出谁和谁比较、差在哪里，并换一种说法表达同一个差。"
+  ],
+  "goalEvidence": [
+    {
+      "skill": "locate-the-unknown",
+      "source": "印75；官方课件4–6、14；教案1–2"
+    },
+    {
+      "skill": "same-gap-two-directions",
+      "source": "印75；官方课件7–11；任务单1–2"
+    },
+    {
+      "skill": "find-the-other-shelf",
+      "source": "印76第2–4题；官方课件12、24–27；教案2"
+    },
+    {
+      "skill": "reuse-an-intermediate-count",
+      "source": "印75第1题、印76第3–4题；官方课件13、16–23；教案2–3"
+    },
+    {
+      "skill": "explain-a-life-comparison",
+      "source": "印76第5题；官方课件29；课练1"
+    }
+  ],
+  "pageSequence": [
+    {
+      "key": "two-baskets-one-total",
+      "task": "两篮分别4本与6本，问合起来的整篮数量；把两部分都圈进同一范围。"
+    },
+    {
+      "key": "find-the-covered-part",
+      "task": "总共10本，已知借出4本，问留下的一部分；用放回去的关系检查6本。"
+    },
+    {
+      "key": "line-up-and-see-the-gap",
+      "task": "9本与6本从同一边对齐，问多出的3本；把相同部分与差段分开。"
+    },
+    {
+      "key": "one-gap-several-questions",
+      "task": "用同一对数量解释多几、少几、补几与拿走几；所问的都是同一差段。"
+    },
+    {
+      "key": "sort-the-unknown",
+      "task": "批准sortingDepot v1。按问号位于整体、一个部分或差段分类，真实推卡到对应图示托盘。"
+    },
+    {
+      "key": "build-the-longer-shelf",
+      "task": "已知24本，另一层多7本；把相同24与多出的7接起来求31，并减回去检查。"
+    },
+    {
+      "key": "recover-the-shorter-shelf",
+      "task": "已知长的一层31本，短的一层少7本；去掉长层多出的部分得到24，说明问的不是差量。"
+    },
+    {
+      "key": "two-questions-share-conditions",
+      "task": "同一张9本和6本的图分别求总数与差；两问都可以直接使用原来的两组数量。"
+    },
+    {
+      "key": "carry-the-middle-answer",
+      "task": "一层9本，下一层少3本，第三层比第二层多5本；先求中间6，再从6出发求11。"
+    },
+    {
+      "key": "aim-at-the-needed-count",
+      "task": "批准magnetMarbles v1。识别所问量后瞄准数量靶；示范与孩子首题不同，清零后交接。"
+    },
+    {
+      "key": "tell-your-own-book-story",
+      "task": "回顾已知、所求、关系与回查。引导孩子向身边成人口述并画出一个比较故事。"
+    },
+    {
+      "key": "library-picture-check",
+      "task": "6道原创图题，分别检查总数、另一部分、差量、反向表述求另一组、使用中间量和两问条件依赖。"
+    }
+  ],
+  "games": [
+    {
+      "page": "sort-the-unknown",
+      "template": "sortingDepot",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "classification",
+      "reason": "卡片表示一个未知量的位置，托盘用对应的关系模型作样图。数学分类和真实推行路径共同决定是否到达。三关从两个关系、到三个关系、到混合布局；所有图片与数量由本轮新代码独立绘制。"
+    },
+    {
+      "page": "aim-at-the-needed-count",
+      "template": "magnetMarbles",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "pair_match",
+      "reason": "问题图的未知量对应唯一数量靶，方向、瞄准和真实命中决定是否接受。三关从一个未知量，到两位数关系，再到带中间量的两问。固定真实教师示范与不同孩子首题，交接进度清零。"
+    }
+  ],
+  "quizPlan": [
+    {
+      "skill": "whole-from-two-parts",
+      "meaning": "5本与3本合计，选8本数量卡。"
+    },
+    {
+      "skill": "part-from-whole",
+      "meaning": "整体12本、已知部分5本，选另一部分7本。"
+    },
+    {
+      "skill": "difference-after-alignment",
+      "meaning": "9本与6本，选3本相差量。"
+    },
+    {
+      "skill": "reverse-wording-other-group",
+      "meaning": "已知较少组8本且比另一组少4本，求较多组12本。"
+    },
+    {
+      "skill": "intermediate-count-as-new-reference",
+      "meaning": "第一问已得到7本，第二问从这7本出发，选需要带入的7本卡。"
+    },
+    {
+      "skill": "independent-question-conditions",
+      "meaning": "同一对9与6，求合计和求差都用原条件；选两式关系均正确的图条。"
+    }
+  ],
+  "presentation": "每张普通讲解页用一幅大关系图，已知数、未知框、整体范围和差段保持视觉区分。独立数学图代码用大字号目标数字和纸片色块精确表示关系，细小计数纹理不承担判断；在真实Native小屏准入后才冻结独审。游戏大图只由实际当前对象与接受态驱动，保持控件、瞄准区和路线可见。",
+  "afterClass": {
+    "familyTask": "请孩子取两组同类小物件，画成对齐的两排，口头问多几或少几，再换一个已知量问另一排有多少。成人记录能否指出同样的一段和差段。",
+    "weeklyQuestionSource": [
+      "两部分与整体",
+      "同一差量的不同问法",
+      "参照与差求另一组",
+      "独立两问与依赖中间量的两问"
+    ]
+  },
+  "authorship": {
+    "model": "gpt-6.1-sol",
+    "method": "independent_original_authoring_from_verified_official_materials",
+    "scope": "This new branch only; no historical manuscript, page program or old review is relabelled.",
+    "actualModelEvidence": {
+      "path": "authoring-evidence/model-turn-context.jsonl",
+      "sha256": "12d217c69e2d0df4864b2cdb51b4d96b788cc08256d1e6f19bfe2650b6ba9a24",
+      "originalPath": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "originalLine": 6879,
+      "turnId": "01a1ff3a-dfdc-7b22-b5d9-9d09a6efbc4c",
+      "rawIncludesTrailingNewline": true
+    },
+    "additionalModelEvidence": [
+      {
+        "path": "authoring-evidence/model-turn-context-continuation.jsonl",
+        "sha256": "929daa86d62b43e67d3a0ac2625fd8a30c96383ddbe84d2659b3d1d69833a9a6",
+        "originalPath": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+        "originalLine": 8813,
+        "turnId": "01a1ff3a-dfdc-7b22-b5d9-9d09a6efbc4c",
+        "rawIncludesTrailingNewline": true
+      }
+    ],
+    "freezeRecord": "authoring-evidence/authorship-freeze-v1.json"
+  },
+  "legacyPreservation": {
+    "source": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-math-g1-lower-quantity-relations-unit-review-cue-local-v5",
+    "lessonSha256": "6ce1b98650401cfc99d6fb202fbb40b42886c2dbf767605c8af888e61dfa11c0",
+    "historicalAuthorModels": [
+      "Codex"
+    ],
+    "voiceCount": 89,
+    "historicalG7": "89/6/6, zero disagreements; does not establish original author model",
+    "reusePolicy": "Only material with its own adequate provenance may be reused. Old mathematical diagram code and teaching prose are not the starting manuscript for this branch."
+  },
+  "assetPlan": {
+    "method": "independent code-native mathematical diagrams",
+    "oldGeneratedTeachingDiagramsReused": false,
+    "oldDecorativeAtlasesRequired": false,
+    "rationale": "Unknown positions, aligned common segments, exact differences and moved intermediate quantities require precise new mathematical drawings. Approved shared kit and game template versions remain unchanged."
+  }
+}

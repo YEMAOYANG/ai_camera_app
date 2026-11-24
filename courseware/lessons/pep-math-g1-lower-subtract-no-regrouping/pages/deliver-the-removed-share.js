@@ -23,7 +23,8 @@ for (const path of [...Object.values(supplies),...Object.values(stations),...Obj
 const cues=steps=>({goal:steps[0],steps,hint:"truck-hint",hint2:"truck-help",praise:"truck-praise"});
 const hints=["再听是整盘、散盆，还是都有。","看亮起的数量图，停稳再按方键。"];
 
-K.ready({title:"开车送走指定的一份",sub:"听清取走几盘几盆。按方键装货，再开去指定的站。"});
+K.ready({title:"开车送走指定的一份",sub:"听清取走几盘几盆。按方键装货，再开去指定的站。",
+  img:"__IMG:seedling-delivery-yard__"});
 
 const options=K.gameTemplates.listenDelivery({
   voiceLead:true, stepVoiceLead:true,
@@ -65,14 +66,14 @@ function card(c,path,x,y,w,h,highlighted,fallback) {
   c.drawImage(art,x+(w-width)/2,y+(h-height)/2,width,height);
 }
 
-const top=i=>101+i*119;
+const pickupCardTop=i=>101+i*119;
 const draw=options.draw;
 options.draw=(frame,c)=>{
   draw(frame,c);
   const {w:world,level}=frame.data;
   if (!world) return;
   const next=level.orders[world.order];
-  level.pickup.forEach(([id],i)=>card(c,supplies[id],20,top(i),204,106,
+  level.pickup.forEach(([id],i)=>card(c,supplies[id],20,pickupCardTop(i),204,106,
     world.help&&world.carried===null&&next?.[0]===id,id));
   if (next) {
     const [id]=next;
@@ -91,5 +92,5 @@ options.onState=(_game,state)=>{
 };
 
 const game=K.game(options);
-game.follow("#first-removal-card",()=>({x:20,y:top(0),w:204,h:106}));
+game.follow("#first-removal-card",()=>({x:20,y:pickupCardTop(0),w:204,h:106}));
 game.follow("#first-removal-bay",()=>({x:602,y:497,w:76,h:78}));

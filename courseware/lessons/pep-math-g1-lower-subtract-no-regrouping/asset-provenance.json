@@ -1,0 +1,1902 @@
+{
+  "schemaVersion": "mira.courseware.asset-provenance.v1",
+  "visualPhase": "exact_subtraction_diagrams_and_imagegen_nursery",
+  "plan": "art-source/diagram-plan.json",
+  "planSha256": "c74938a3bed7143bedcaef50306ad6f58e9428797338958ee3e004ea04bcb1a0",
+  "assets": {
+    "seedling-station-welcome": {
+      "path": "assets/seedling-station-welcome.png",
+      "sha256": "399f7e95f7a709974d764ee4f48ba7b6b98f3aab30e7be2a36b6f79e44feda79",
+      "usedBy": [
+        "seedling-station"
+      ],
+      "semantics": {
+        "originalImagegen": "种苗站的工作台和两位孩子，不出现确定数量；前景用代码精确摆种苗",
+        "before": {
+          "value": 57,
+          "tens": 5,
+          "ones": 7
+        },
+        "removed": {
+          "value": 4,
+          "tens": 0,
+          "ones": 4
+        },
+        "resultVisible": false
+      },
+      "source": "codex_imagegen",
+      "original": "art-source/imagegen/seedling-station-welcome.png",
+      "originalSha256": "8c1d8897b07b5406b166bdf2ffc7f8f0b27f186e0d6cc6c62951c0777bcaae34",
+      "prompt": "Children’s grade-one Chinese mathematics textbook illustration, no text, no digits, no watermark. Matte gouache, fine warm paper grain, clean hand-cut-paper shapes, deep pine green, warm butter cream, sage and tiny persimmon-orange highlights. Quiet composition, visual clarity on a small screen. No grids of objects, no groups of countable plant pots, no math diagrams, no written signs. Landscape 16:9 single large picture. Inside a welcoming seedling nursery, two young primary school children in simple sage and muted orange overshirts stand side by side behind the ends of a long low pale timber worktable, gesturing kindly toward the working surface. Show a bright greenhouse window with soft garden greenery behind them. Reserve central and lower foreground pale undetailed worktable space for separate exact math task overlays. Their hands empty. No potted inventory. Children small enough to remain readable when picture cropped lightly around edges. Warm morning.",
+      "renderSource": "art-source/render_illustrations.sh",
+      "renderSourceSha256": "75bb7d58e1d96d5c40daff15bfa9d721d8bebb3d0769352aa7ce88ddada18976",
+      "diagramSource": "art-source/render_diagrams.py",
+      "diagramSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "model-10": {
+      "path": "assets/model-10.png",
+      "sha256": "92e4eb44a67b1a3de79fd8dbb96b09fe964417433a73788b76c4c06036b4881c",
+      "usedBy": [
+        "read-the-trays"
+      ],
+      "semantics": {
+        "value": 10,
+        "tens": 1,
+        "ones": 0
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "model-57": {
+      "path": "assets/model-57.png",
+      "sha256": "ca49eca15704ec71b7428b921452bdc9ee66d91f5677a6800b6daec313ed5c58",
+      "usedBy": [
+        "read-the-trays",
+        "take-away-ones",
+        "take-away-tens",
+        "take-both-units"
+      ],
+      "semantics": {
+        "value": 57,
+        "tens": 5,
+        "ones": 7
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "step-57-minus-4": {
+      "path": "assets/step-57-minus-4.png",
+      "sha256": "8179f4c902dd9bb108f44a29cb3c695cc5a27370e19433fcf73154871c8bd303",
+      "usedBy": [
+        "take-away-ones"
+      ],
+      "semantics": {
+        "kind": "subtraction-sequence",
+        "before": {
+          "value": 57,
+          "tens": 5,
+          "ones": 7
+        },
+        "removed": {
+          "value": 4,
+          "tens": 0,
+          "ones": 4
+        },
+        "left": {
+          "value": 53,
+          "tens": 5,
+          "ones": 3
+        },
+        "representation": "取走份由箭头移出，原有、取走、剩余分画；不在原有份上重复加画。"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "step-57-minus-40": {
+      "path": "assets/step-57-minus-40.png",
+      "sha256": "253e2694e39f85e997f6ed83687d96f9f7b2d463a56db65bca48cc6517cd9ca2",
+      "usedBy": [
+        "take-away-tens"
+      ],
+      "semantics": {
+        "kind": "subtraction-sequence",
+        "before": {
+          "value": 57,
+          "tens": 5,
+          "ones": 7
+        },
+        "removed": {
+          "value": 40,
+          "tens": 4,
+          "ones": 0
+        },
+        "left": {
+          "value": 17,
+          "tens": 1,
+          "ones": 7
+        },
+        "representation": "取走份由箭头移出，原有、取走、剩余分画；不在原有份上重复加画。"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "step-57-minus-24": {
+      "path": "assets/step-57-minus-24.png",
+      "sha256": "e043010e29657dcfccb10b054c9b7997add3c3ada5fc5e019ae5f43da0914faf",
+      "usedBy": [
+        "take-both-units"
+      ],
+      "semantics": {
+        "kind": "subtraction-sequence",
+        "before": {
+          "value": 57,
+          "tens": 5,
+          "ones": 7
+        },
+        "removed": {
+          "value": 24,
+          "tens": 2,
+          "ones": 4
+        },
+        "left": {
+          "value": 33,
+          "tens": 3,
+          "ones": 3
+        },
+        "representation": "取走份由箭头移出，原有、取走、剩余分画；不在原有份上重复加画。"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "before-46": {
+      "path": "assets/before-46.png",
+      "sha256": "f6d8a7a5d5cad3792f87d34ab2de70c008950bc70cf9b0d56b574f4a9e24bfe1",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 46,
+        "tens": 4,
+        "ones": 6,
+        "role": "订单开始时原有量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "before-58": {
+      "path": "assets/before-58.png",
+      "sha256": "bb2cb2c07a81251a798796f813a6eef15635e9593089abf9968734b1dabb55ba",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 58,
+        "tens": 5,
+        "ones": 8,
+        "role": "订单开始时原有量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "before-65": {
+      "path": "assets/before-65.png",
+      "sha256": "934cebba2e32de003f22ab34794a58db283f9d1f2eac1ddc37d55f837623a493",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 65,
+        "tens": 6,
+        "ones": 5,
+        "role": "订单开始时原有量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "before-68": {
+      "path": "assets/before-68.png",
+      "sha256": "d4ffdcfef9029220cbded419bf741a3d6d5d1720f957c342ed5a4b490314cb97",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 68,
+        "tens": 6,
+        "ones": 8,
+        "role": "订单开始时原有量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "before-76": {
+      "path": "assets/before-76.png",
+      "sha256": "6a54e5acd4cc84a8c011c5de9cf2bc8b9b359e782ceeea4e1fb3deeb80eeed32",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 76,
+        "tens": 7,
+        "ones": 6,
+        "role": "订单开始时原有量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "before-82": {
+      "path": "assets/before-82.png",
+      "sha256": "39c2a460cadcb12fbb3c462bc99b92375e5f4cd47e923da6d7b48a93a389545e",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 82,
+        "tens": 8,
+        "ones": 2,
+        "role": "订单开始时原有量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "before-97": {
+      "path": "assets/before-97.png",
+      "sha256": "1af5e11492bdd77ce98a380bb7c098b49df5df78cafe313d5dcf8b1ab696bc79",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 97,
+        "tens": 9,
+        "ones": 7,
+        "role": "订单开始时原有量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "quantity-2": {
+      "path": "assets/quantity-2.png",
+      "sha256": "fd0495b3b321125d616e8f5d03bf63977cdb6ea2446bb07bf16e25bbe4aad0fe",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 2,
+        "tens": 0,
+        "ones": 2,
+        "role": "从货架里取走的量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "quantity-20": {
+      "path": "assets/quantity-20.png",
+      "sha256": "b2c413e009481f439921042711eff98d9cd06b68b80cbec87c541d74f1ae916f",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 20,
+        "tens": 2,
+        "ones": 0,
+        "role": "从货架里取走的量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "quantity-25": {
+      "path": "assets/quantity-25.png",
+      "sha256": "baf155cff41c062ac1ee977efa6dacfc30d5dc43363c9815992b3f9e0cc15411",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 25,
+        "tens": 2,
+        "ones": 5,
+        "role": "从货架里取走的量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "quantity-3": {
+      "path": "assets/quantity-3.png",
+      "sha256": "b7a4f6a829da423c0c37b21a291231f8669d4692d2ff1574ac721c61570e898d",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 3,
+        "tens": 0,
+        "ones": 3,
+        "role": "从货架里取走的量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "quantity-30": {
+      "path": "assets/quantity-30.png",
+      "sha256": "7b737a295955458f1bcd787c3e5248205f4389acd317231068832fcb1da18d00",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 30,
+        "tens": 3,
+        "ones": 0,
+        "role": "从货架里取走的量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "quantity-34": {
+      "path": "assets/quantity-34.png",
+      "sha256": "aa165e99fd265fb9ecf0362abc8ab92517ab20e89e813b3d78c1104579cf1885",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 34,
+        "tens": 3,
+        "ones": 4,
+        "role": "从货架里取走的量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "quantity-4": {
+      "path": "assets/quantity-4.png",
+      "sha256": "edf863954667b93fcf6f83aefbe20f59f38fd09223ada2a6d1f990afe67d97e5",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 4,
+        "tens": 0,
+        "ones": 4,
+        "role": "从货架里取走的量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "quantity-40": {
+      "path": "assets/quantity-40.png",
+      "sha256": "49842472bbb04963965011efa4df5ffc868db836db88daedae4a84d264cea9b0",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 40,
+        "tens": 4,
+        "ones": 0,
+        "role": "从货架里取走的量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "quantity-43": {
+      "path": "assets/quantity-43.png",
+      "sha256": "ce539352a3cd17808a384be9b468e275469d45a2a480e89676b93000f9bc295b",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 43,
+        "tens": 4,
+        "ones": 3,
+        "role": "从货架里取走的量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "quantity-52": {
+      "path": "assets/quantity-52.png",
+      "sha256": "884f5a0297c4bf70062384513c090450b837697c9097680e3f66e50f6c5526e1",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 52,
+        "tens": 5,
+        "ones": 2,
+        "role": "从货架里取走的量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "quantity-6": {
+      "path": "assets/quantity-6.png",
+      "sha256": "1e96232fdfbdfe40b6935eedda90eaa6528d710372a06f1c1e3f3d3d2b854a1a",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 6,
+        "tens": 0,
+        "ones": 6,
+        "role": "从货架里取走的量"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "remaining-35": {
+      "path": "assets/remaining-35.png",
+      "sha256": "3970b1f415bb7aa7273b5fad823171181c81b825452c1356ddf234caa260d443",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 35,
+        "tens": 3,
+        "ones": 5,
+        "role": "完成上一单的架上余量，绿色角章"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "remaining-42": {
+      "path": "assets/remaining-42.png",
+      "sha256": "659166290c8211c27dd2b58a2ba5748fb98637674de06c452d72e5aaab183b21",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 42,
+        "tens": 4,
+        "ones": 2,
+        "role": "完成上一单的架上余量，绿色角章"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "remaining-43": {
+      "path": "assets/remaining-43.png",
+      "sha256": "2710e012bd3b2ece932cd261539409d7245f32cad7ddbbabb5f6c29496a7380f",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 43,
+        "tens": 4,
+        "ones": 3,
+        "role": "完成上一单的架上余量，绿色角章"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "remaining-44": {
+      "path": "assets/remaining-44.png",
+      "sha256": "f493c4071ea219c2e85f0ce3f2119b4d9550680adfce339832ff41a7dfab500b",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 44,
+        "tens": 4,
+        "ones": 4,
+        "role": "完成上一单的架上余量，绿色角章"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "remaining-52": {
+      "path": "assets/remaining-52.png",
+      "sha256": "6fbb78d373043b5087cc62ddfa3ba0a4d9c530a8284a248acc18dded8da0ca22",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 52,
+        "tens": 5,
+        "ones": 2,
+        "role": "完成上一单的架上余量，绿色角章"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "remaining-54": {
+      "path": "assets/remaining-54.png",
+      "sha256": "a5f9f92158a388cd74b4b83f2b93c5a6fb47c78019b52880d75d2cf2ed7278c2",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 54,
+        "tens": 5,
+        "ones": 4,
+        "role": "完成上一单的架上余量，绿色角章"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "seedling-badge": {
+      "path": "assets/seedling-badge.png",
+      "sha256": "ee29f61c338828584b8989d687eb4277921cc92719d2d63f7a98ad167d2b06e0",
+      "usedBy": [
+        "deliver-the-removed-share",
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      },
+      "source": "codex_imagegen",
+      "original": "art-source/imagegen/seedling-props.png",
+      "originalSha256": "f20cc1de4c7b00f59eb336544f5194dbdc212db9ce31214ac66325257d9bfe42",
+      "prompt": "Children’s grade-one Chinese mathematics textbook illustration, no text, no digits, no watermark. Matte gouache, fine warm paper grain, clean hand-cut-paper shapes, deep pine green, warm butter cream, sage and tiny persimmon-orange highlights. Quiet composition, visual clarity on a small screen. No grids of objects, no groups of countable plant pots, no math diagrams, no written signs. Landscape source sprite sheet. Exactly eight separate unlabelled objects for a nursery game, each neatly centered in its own identical invisible cell: four columns by two rows, evenly spaced, all fully visible, separated by wide clear gutters, never overlap. Upper row left to right: little wooden delivery cart facing right, low pine-green traffic barrier of straw/wood, persimmon-orange flower pictogram, sage-green leaf pictogram. Lower row left to right: butter-yellow sun pictogram, rounded seedling reward badge stamped with one sprout, smooth mint green toy marble with light highlight, empty tan wooden tray icon. Opaque pristine uniform plain pure white sheet backing, no lines, shadows or scenery. Consistent bold silhouette and padding for digital clipping. Every object's silhouette strongly separates from white; avoid white components.",
+      "renderSource": "art-source/render_illustrations.sh",
+      "renderSourceSha256": "75bb7d58e1d96d5c40daff15bfa9d721d8bebb3d0769352aa7ce88ddada18976"
+    },
+    "seedling-cart": {
+      "path": "assets/seedling-cart.png",
+      "sha256": "83926ea35922441abcef82df636a649bba87670b7314df9d78f3ce7d02f7b5a9",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      },
+      "source": "codex_imagegen",
+      "original": "art-source/imagegen/seedling-props.png",
+      "originalSha256": "f20cc1de4c7b00f59eb336544f5194dbdc212db9ce31214ac66325257d9bfe42",
+      "prompt": "Children’s grade-one Chinese mathematics textbook illustration, no text, no digits, no watermark. Matte gouache, fine warm paper grain, clean hand-cut-paper shapes, deep pine green, warm butter cream, sage and tiny persimmon-orange highlights. Quiet composition, visual clarity on a small screen. No grids of objects, no groups of countable plant pots, no math diagrams, no written signs. Landscape source sprite sheet. Exactly eight separate unlabelled objects for a nursery game, each neatly centered in its own identical invisible cell: four columns by two rows, evenly spaced, all fully visible, separated by wide clear gutters, never overlap. Upper row left to right: little wooden delivery cart facing right, low pine-green traffic barrier of straw/wood, persimmon-orange flower pictogram, sage-green leaf pictogram. Lower row left to right: butter-yellow sun pictogram, rounded seedling reward badge stamped with one sprout, smooth mint green toy marble with light highlight, empty tan wooden tray icon. Opaque pristine uniform plain pure white sheet backing, no lines, shadows or scenery. Consistent bold silhouette and padding for digital clipping. Every object's silhouette strongly separates from white; avoid white components.",
+      "renderSource": "art-source/render_illustrations.sh",
+      "renderSourceSha256": "75bb7d58e1d96d5c40daff15bfa9d721d8bebb3d0769352aa7ce88ddada18976"
+    },
+    "seedling-delivery-yard": {
+      "path": "assets/seedling-delivery-yard.png",
+      "sha256": "0b4b41b1d4514284eead7adcc5737c20813374be11db8f7f06b171c1d43e9eb0",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      },
+      "source": "codex_imagegen",
+      "original": "art-source/imagegen/seedling-game-art.png",
+      "originalSha256": "2435bb060b9292e2033c7ddcf54e47f24558f6723cd9e09801e8e63b7c719176",
+      "prompt": "Children’s grade-one Chinese mathematics textbook illustration, no text, no digits, no watermark. Matte gouache, fine warm paper grain, clean hand-cut-paper shapes, deep pine green, warm butter cream, sage and tiny persimmon-orange highlights. Quiet composition, visual clarity on a small screen. No grids of objects, no groups of countable plant pots, no math diagrams, no written signs. Single seamless landscape 16:9 plate for two game scenes, together as a wide overhead view of a small nursery garden clearing, no literal game board and no people. Broad soft sage central clearing and cream paths, keep broad middle subdued; at far left just a wooden greenhouse wall and bark texture, far right a gentle hedge and pale warm paths. Only thin perimeter plant shapes, no clutter or distinct countable foreground objects. Unified outdoor setting. Each side should crop well sequentially, art main color muted sage.",
+      "renderSource": "art-source/render_illustrations.sh",
+      "renderSourceSha256": "75bb7d58e1d96d5c40daff15bfa9d721d8bebb3d0769352aa7ce88ddada18976"
+    },
+    "seedling-traffic": {
+      "path": "assets/seedling-traffic.png",
+      "sha256": "53d2337ec67a99e8cd100a66790fedbc6de00afc7c35c564e3e5223d7d385395",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      },
+      "source": "codex_imagegen",
+      "original": "art-source/imagegen/seedling-props.png",
+      "originalSha256": "f20cc1de4c7b00f59eb336544f5194dbdc212db9ce31214ac66325257d9bfe42",
+      "prompt": "Children’s grade-one Chinese mathematics textbook illustration, no text, no digits, no watermark. Matte gouache, fine warm paper grain, clean hand-cut-paper shapes, deep pine green, warm butter cream, sage and tiny persimmon-orange highlights. Quiet composition, visual clarity on a small screen. No grids of objects, no groups of countable plant pots, no math diagrams, no written signs. Landscape source sprite sheet. Exactly eight separate unlabelled objects for a nursery game, each neatly centered in its own identical invisible cell: four columns by two rows, evenly spaced, all fully visible, separated by wide clear gutters, never overlap. Upper row left to right: little wooden delivery cart facing right, low pine-green traffic barrier of straw/wood, persimmon-orange flower pictogram, sage-green leaf pictogram. Lower row left to right: butter-yellow sun pictogram, rounded seedling reward badge stamped with one sprout, smooth mint green toy marble with light highlight, empty tan wooden tray icon. Opaque pristine uniform plain pure white sheet backing, no lines, shadows or scenery. Consistent bold silhouette and padding for digital clipping. Every object's silhouette strongly separates from white; avoid white components.",
+      "renderSource": "art-source/render_illustrations.sh",
+      "renderSourceSha256": "75bb7d58e1d96d5c40daff15bfa9d721d8bebb3d0769352aa7ce88ddada18976"
+    },
+    "station-flower": {
+      "path": "assets/station-flower.png",
+      "sha256": "d29fcf4df59c561374e3387e43dfbd7da46d6e176cf40a7b8bb85762483a00e5",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      },
+      "source": "codex_imagegen",
+      "original": "art-source/imagegen/seedling-props.png",
+      "originalSha256": "f20cc1de4c7b00f59eb336544f5194dbdc212db9ce31214ac66325257d9bfe42",
+      "prompt": "Children’s grade-one Chinese mathematics textbook illustration, no text, no digits, no watermark. Matte gouache, fine warm paper grain, clean hand-cut-paper shapes, deep pine green, warm butter cream, sage and tiny persimmon-orange highlights. Quiet composition, visual clarity on a small screen. No grids of objects, no groups of countable plant pots, no math diagrams, no written signs. Landscape source sprite sheet. Exactly eight separate unlabelled objects for a nursery game, each neatly centered in its own identical invisible cell: four columns by two rows, evenly spaced, all fully visible, separated by wide clear gutters, never overlap. Upper row left to right: little wooden delivery cart facing right, low pine-green traffic barrier of straw/wood, persimmon-orange flower pictogram, sage-green leaf pictogram. Lower row left to right: butter-yellow sun pictogram, rounded seedling reward badge stamped with one sprout, smooth mint green toy marble with light highlight, empty tan wooden tray icon. Opaque pristine uniform plain pure white sheet backing, no lines, shadows or scenery. Consistent bold silhouette and padding for digital clipping. Every object's silhouette strongly separates from white; avoid white components.",
+      "renderSource": "art-source/render_illustrations.sh",
+      "renderSourceSha256": "75bb7d58e1d96d5c40daff15bfa9d721d8bebb3d0769352aa7ce88ddada18976"
+    },
+    "station-leaf": {
+      "path": "assets/station-leaf.png",
+      "sha256": "2bfc6baa4eb09978b2bcc6c1e8f98efd6bdf8737195243a92f5d7ccfee45c6fe",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      },
+      "source": "codex_imagegen",
+      "original": "art-source/imagegen/seedling-props.png",
+      "originalSha256": "f20cc1de4c7b00f59eb336544f5194dbdc212db9ce31214ac66325257d9bfe42",
+      "prompt": "Children’s grade-one Chinese mathematics textbook illustration, no text, no digits, no watermark. Matte gouache, fine warm paper grain, clean hand-cut-paper shapes, deep pine green, warm butter cream, sage and tiny persimmon-orange highlights. Quiet composition, visual clarity on a small screen. No grids of objects, no groups of countable plant pots, no math diagrams, no written signs. Landscape source sprite sheet. Exactly eight separate unlabelled objects for a nursery game, each neatly centered in its own identical invisible cell: four columns by two rows, evenly spaced, all fully visible, separated by wide clear gutters, never overlap. Upper row left to right: little wooden delivery cart facing right, low pine-green traffic barrier of straw/wood, persimmon-orange flower pictogram, sage-green leaf pictogram. Lower row left to right: butter-yellow sun pictogram, rounded seedling reward badge stamped with one sprout, smooth mint green toy marble with light highlight, empty tan wooden tray icon. Opaque pristine uniform plain pure white sheet backing, no lines, shadows or scenery. Consistent bold silhouette and padding for digital clipping. Every object's silhouette strongly separates from white; avoid white components.",
+      "renderSource": "art-source/render_illustrations.sh",
+      "renderSourceSha256": "75bb7d58e1d96d5c40daff15bfa9d721d8bebb3d0769352aa7ce88ddada18976"
+    },
+    "station-sun": {
+      "path": "assets/station-sun.png",
+      "sha256": "0b26a74749497a3284bb07fabc25cbd884781e42a7a72ab4914f3b37e7ef5dd6",
+      "usedBy": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      },
+      "source": "codex_imagegen",
+      "original": "art-source/imagegen/seedling-props.png",
+      "originalSha256": "f20cc1de4c7b00f59eb336544f5194dbdc212db9ce31214ac66325257d9bfe42",
+      "prompt": "Children’s grade-one Chinese mathematics textbook illustration, no text, no digits, no watermark. Matte gouache, fine warm paper grain, clean hand-cut-paper shapes, deep pine green, warm butter cream, sage and tiny persimmon-orange highlights. Quiet composition, visual clarity on a small screen. No grids of objects, no groups of countable plant pots, no math diagrams, no written signs. Landscape source sprite sheet. Exactly eight separate unlabelled objects for a nursery game, each neatly centered in its own identical invisible cell: four columns by two rows, evenly spaced, all fully visible, separated by wide clear gutters, never overlap. Upper row left to right: little wooden delivery cart facing right, low pine-green traffic barrier of straw/wood, persimmon-orange flower pictogram, sage-green leaf pictogram. Lower row left to right: butter-yellow sun pictogram, rounded seedling reward badge stamped with one sprout, smooth mint green toy marble with light highlight, empty tan wooden tray icon. Opaque pristine uniform plain pure white sheet backing, no lines, shadows or scenery. Consistent bold silhouette and padding for digital clipping. Every object's silhouette strongly separates from white; avoid white components.",
+      "renderSource": "art-source/render_illustrations.sh",
+      "renderSourceSha256": "75bb7d58e1d96d5c40daff15bfa9d721d8bebb3d0769352aa7ce88ddada18976"
+    },
+    "step-68-minus-8": {
+      "path": "assets/step-68-minus-8.png",
+      "sha256": "8d5d081c7783bbdbc581bb2f89c5b771494e0e0f7a0588789283129b07335431",
+      "usedBy": [
+        "zero-in-one-place"
+      ],
+      "semantics": {
+        "kind": "subtraction-sequence",
+        "before": {
+          "value": 68,
+          "tens": 6,
+          "ones": 8
+        },
+        "removed": {
+          "value": 8,
+          "tens": 0,
+          "ones": 8
+        },
+        "left": {
+          "value": 60,
+          "tens": 6,
+          "ones": 0
+        },
+        "representation": "取走份由箭头移出，原有、取走、剩余分画；不在原有份上重复加画。"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "step-68-minus-60": {
+      "path": "assets/step-68-minus-60.png",
+      "sha256": "35097c180daf4545ad60cd064457568d00929725d56b50b72c355818d1779035",
+      "usedBy": [
+        "zero-in-one-place"
+      ],
+      "semantics": {
+        "kind": "subtraction-sequence",
+        "before": {
+          "value": 68,
+          "tens": 6,
+          "ones": 8
+        },
+        "removed": {
+          "value": 60,
+          "tens": 6,
+          "ones": 0
+        },
+        "left": {
+          "value": 8,
+          "tens": 0,
+          "ones": 8
+        },
+        "representation": "取走份由箭头移出，原有、取走、剩余分画；不在原有份上重复加画。"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "problem-39-minus-3": {
+      "path": "assets/problem-39-minus-3.png",
+      "sha256": "08c7e0de5d05873e615dab5bf1367da9d0eb6d6887e969912bb48e4bf8745b0f",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 39,
+          "tens": 3,
+          "ones": 9
+        },
+        "removed": {
+          "value": 3,
+          "tens": 0,
+          "ones": 3
+        },
+        "format": "problem",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "problem-46-minus-30": {
+      "path": "assets/problem-46-minus-30.png",
+      "sha256": "a3d0232cfb6c54c8bfa2724caa0bac9b30a4d7fb1dc56999029332b19ccd536f",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 46,
+          "tens": 4,
+          "ones": 6
+        },
+        "removed": {
+          "value": 30,
+          "tens": 3,
+          "ones": 0
+        },
+        "format": "problem",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "problem-66-minus-6": {
+      "path": "assets/problem-66-minus-6.png",
+      "sha256": "a6b6e24e17a23d0f22f981628b4dc5328154f482984b151152dff80c5c9bb9d9",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 66,
+          "tens": 6,
+          "ones": 6
+        },
+        "removed": {
+          "value": 6,
+          "tens": 0,
+          "ones": 6
+        },
+        "format": "problem",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "problem-66-minus-60": {
+      "path": "assets/problem-66-minus-60.png",
+      "sha256": "aecc2f097550543c0ed767ca0070f920898cb9aecb342113d6553586e817e96b",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 66,
+          "tens": 6,
+          "ones": 6
+        },
+        "removed": {
+          "value": 60,
+          "tens": 6,
+          "ones": 0
+        },
+        "format": "problem",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "problem-68-minus-23": {
+      "path": "assets/problem-68-minus-23.png",
+      "sha256": "a0ce3d40710888bbac7d86dc8b68becf0f1f052d016b371e6123242c5f33f20b",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 68,
+          "tens": 6,
+          "ones": 8
+        },
+        "removed": {
+          "value": 23,
+          "tens": 2,
+          "ones": 3
+        },
+        "format": "problem",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "problem-77-minus-24": {
+      "path": "assets/problem-77-minus-24.png",
+      "sha256": "4c0ce08c0cc90f649889a9f16aedb37b4f03f72e12fc4c64736b6f609b1b0e73",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 77,
+          "tens": 7,
+          "ones": 7
+        },
+        "removed": {
+          "value": 24,
+          "tens": 2,
+          "ones": 4
+        },
+        "format": "problem",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "problem-86-minus-25": {
+      "path": "assets/problem-86-minus-25.png",
+      "sha256": "f37b2eef560825f2e9ea83821c809ace4a1776ce4d69cdaf6833c3b763d6e858",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 86,
+          "tens": 8,
+          "ones": 6
+        },
+        "removed": {
+          "value": 25,
+          "tens": 2,
+          "ones": 5
+        },
+        "format": "problem",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "problem-94-minus-53": {
+      "path": "assets/problem-94-minus-53.png",
+      "sha256": "69cd63ceeb2061266d60a020127bf31f6cd3b423e0138e4f4316eb51abf3a9f6",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 94,
+          "tens": 9,
+          "ones": 4
+        },
+        "removed": {
+          "value": 53,
+          "tens": 5,
+          "ones": 3
+        },
+        "format": "problem",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "seedling-marble": {
+      "path": "assets/seedling-marble.png",
+      "sha256": "d67f80590deee90d154f869ef9ec1c62c0e117f12eb833f0524d520aea6541d4",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      },
+      "source": "codex_imagegen",
+      "original": "art-source/imagegen/seedling-props.png",
+      "originalSha256": "f20cc1de4c7b00f59eb336544f5194dbdc212db9ce31214ac66325257d9bfe42",
+      "prompt": "Children’s grade-one Chinese mathematics textbook illustration, no text, no digits, no watermark. Matte gouache, fine warm paper grain, clean hand-cut-paper shapes, deep pine green, warm butter cream, sage and tiny persimmon-orange highlights. Quiet composition, visual clarity on a small screen. No grids of objects, no groups of countable plant pots, no math diagrams, no written signs. Landscape source sprite sheet. Exactly eight separate unlabelled objects for a nursery game, each neatly centered in its own identical invisible cell: four columns by two rows, evenly spaced, all fully visible, separated by wide clear gutters, never overlap. Upper row left to right: little wooden delivery cart facing right, low pine-green traffic barrier of straw/wood, persimmon-orange flower pictogram, sage-green leaf pictogram. Lower row left to right: butter-yellow sun pictogram, rounded seedling reward badge stamped with one sprout, smooth mint green toy marble with light highlight, empty tan wooden tray icon. Opaque pristine uniform plain pure white sheet backing, no lines, shadows or scenery. Consistent bold silhouette and padding for digital clipping. Every object's silhouette strongly separates from white; avoid white components.",
+      "renderSource": "art-source/render_illustrations.sh",
+      "renderSourceSha256": "75bb7d58e1d96d5c40daff15bfa9d721d8bebb3d0769352aa7ce88ddada18976"
+    },
+    "seedling-marble-yard": {
+      "path": "assets/seedling-marble-yard.png",
+      "sha256": "36d74d91d6889620d26fb1fecbc46acc4afede30a370cf6412f82c87bc621118",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      },
+      "source": "codex_imagegen",
+      "original": "art-source/imagegen/seedling-game-art.png",
+      "originalSha256": "2435bb060b9292e2033c7ddcf54e47f24558f6723cd9e09801e8e63b7c719176",
+      "prompt": "Children’s grade-one Chinese mathematics textbook illustration, no text, no digits, no watermark. Matte gouache, fine warm paper grain, clean hand-cut-paper shapes, deep pine green, warm butter cream, sage and tiny persimmon-orange highlights. Quiet composition, visual clarity on a small screen. No grids of objects, no groups of countable plant pots, no math diagrams, no written signs. Single seamless landscape 16:9 plate for two game scenes, together as a wide overhead view of a small nursery garden clearing, no literal game board and no people. Broad soft sage central clearing and cream paths, keep broad middle subdued; at far left just a wooden greenhouse wall and bark texture, far right a gentle hedge and pale warm paths. Only thin perimeter plant shapes, no clutter or distinct countable foreground objects. Unified outdoor setting. Each side should crop well sequentially, art main color muted sage.",
+      "renderSource": "art-source/render_illustrations.sh",
+      "renderSourceSha256": "75bb7d58e1d96d5c40daff15bfa9d721d8bebb3d0769352aa7ce88ddada18976"
+    },
+    "shot-39-minus-3": {
+      "path": "assets/shot-39-minus-3.png",
+      "sha256": "d53c9c6c969a5dd4eefb40645c18cd9ac08d51f45dc934840a75ad901132b5fb",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 39,
+          "tens": 3,
+          "ones": 9
+        },
+        "removed": {
+          "value": 3,
+          "tens": 0,
+          "ones": 3
+        },
+        "format": "shot",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "shot-46-minus-30": {
+      "path": "assets/shot-46-minus-30.png",
+      "sha256": "ac937363601de8870a0cdf3e4bb5d2e6f266cd98c41264827c8b47bd418d15a9",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 46,
+          "tens": 4,
+          "ones": 6
+        },
+        "removed": {
+          "value": 30,
+          "tens": 3,
+          "ones": 0
+        },
+        "format": "shot",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "shot-66-minus-6": {
+      "path": "assets/shot-66-minus-6.png",
+      "sha256": "543d1130c3f1e5a989a2764f00590fba7dc8c73b58c12b48562be69f2ca0bfb8",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 66,
+          "tens": 6,
+          "ones": 6
+        },
+        "removed": {
+          "value": 6,
+          "tens": 0,
+          "ones": 6
+        },
+        "format": "shot",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "shot-66-minus-60": {
+      "path": "assets/shot-66-minus-60.png",
+      "sha256": "d1178a5f29682be4efcadef4361f2e5e3ea028e84a52745ce6744f9006c7786b",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 66,
+          "tens": 6,
+          "ones": 6
+        },
+        "removed": {
+          "value": 60,
+          "tens": 6,
+          "ones": 0
+        },
+        "format": "shot",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "shot-68-minus-23": {
+      "path": "assets/shot-68-minus-23.png",
+      "sha256": "321f75239246b012acdde36c7d548133d886af67f27f3d75f321433ce07a2d03",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 68,
+          "tens": 6,
+          "ones": 8
+        },
+        "removed": {
+          "value": 23,
+          "tens": 2,
+          "ones": 3
+        },
+        "format": "shot",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "shot-77-minus-24": {
+      "path": "assets/shot-77-minus-24.png",
+      "sha256": "f295f52dddfee6d09b059777b57d1010cf0a0c0d6f2c9a0cbf16ef17af8b07f5",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 77,
+          "tens": 7,
+          "ones": 7
+        },
+        "removed": {
+          "value": 24,
+          "tens": 2,
+          "ones": 4
+        },
+        "format": "shot",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "shot-86-minus-25": {
+      "path": "assets/shot-86-minus-25.png",
+      "sha256": "fba1fb30bbed62d98e0bd3b38e6371c03cb2149eab55e6ac27e165498036a0f3",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 86,
+          "tens": 8,
+          "ones": 6
+        },
+        "removed": {
+          "value": 25,
+          "tens": 2,
+          "ones": 5
+        },
+        "format": "shot",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "shot-94-minus-53": {
+      "path": "assets/shot-94-minus-53.png",
+      "sha256": "028de618cbe577dcdb73aa16b3f331da8f55ac8eb3588fc9252e85345def7bac",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 94,
+          "tens": 9,
+          "ones": 4
+        },
+        "removed": {
+          "value": 53,
+          "tens": 5,
+          "ones": 3
+        },
+        "format": "shot",
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "target-16": {
+      "path": "assets/target-16.png",
+      "sha256": "93fb876283b8daebe995fdc5d1d38c294d71fdbeae57e77c9204703c1a225119",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 16,
+        "tens": 1,
+        "ones": 6,
+        "role": "可选剩余图"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "target-34": {
+      "path": "assets/target-34.png",
+      "sha256": "39c8debca70a57e8d886aac5af91ef8c47e100ff4e1ee75af8ececb20b28ad72",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 34,
+        "tens": 3,
+        "ones": 4,
+        "role": "可选剩余图"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "target-36": {
+      "path": "assets/target-36.png",
+      "sha256": "481ba5ea674447bf01accb35c9ce64b9a4e10b9efdc73c33d3f6b14b9e480970",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 36,
+        "tens": 3,
+        "ones": 6,
+        "role": "可选剩余图"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "target-41": {
+      "path": "assets/target-41.png",
+      "sha256": "7ddeaa7d09f95bb4ff84ce20000e1f13938bdbcf3f7bcd5cb9a00481d8e61f08",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 41,
+        "tens": 4,
+        "ones": 1,
+        "role": "可选剩余图"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "target-45": {
+      "path": "assets/target-45.png",
+      "sha256": "e6705d49aa3b597657e24540b663d6eaa754de34bab7ccc2803c13ed04b63010",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 45,
+        "tens": 4,
+        "ones": 5,
+        "role": "可选剩余图"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "target-53": {
+      "path": "assets/target-53.png",
+      "sha256": "8855e13f0f15d326d5867ece65d20f77ea0c0d091b514ea276b29991c9c8d29f",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 53,
+        "tens": 5,
+        "ones": 3,
+        "role": "可选剩余图"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "target-57": {
+      "path": "assets/target-57.png",
+      "sha256": "ca49eca15704ec71b7428b921452bdc9ee66d91f5677a6800b6daec313ed5c58",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 57,
+        "tens": 5,
+        "ones": 7,
+        "role": "可选剩余图"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "target-6": {
+      "path": "assets/target-6.png",
+      "sha256": "92e963ea1974c5e34ac4ca7e397598b9703c9bf3af662cf2ac98daa4024a5cd8",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 6,
+        "tens": 0,
+        "ones": 6,
+        "role": "可选剩余图"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "target-60": {
+      "path": "assets/target-60.png",
+      "sha256": "4ef89d1d0461f6770789150e826d432f408a8848648fae0d9a2e9cc2422b901a",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 60,
+        "tens": 6,
+        "ones": 0,
+        "role": "可选剩余图"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "target-61": {
+      "path": "assets/target-61.png",
+      "sha256": "78845a40cea5bd004be9b95e24a5f561c838e4dde63ee27c5a342d4a83313519",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 61,
+        "tens": 6,
+        "ones": 1,
+        "role": "可选剩余图"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "target-65": {
+      "path": "assets/target-65.png",
+      "sha256": "934cebba2e32de003f22ab34794a58db283f9d1f2eac1ddc37d55f837623a493",
+      "usedBy": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 65,
+        "tens": 6,
+        "ones": 5,
+        "role": "可选剩余图"
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-1-task": {
+      "path": "assets/check-1-task.png",
+      "sha256": "6c9733f13971f81f8b03348ad8d378a71103d802228ebcabbd12a74546285bae",
+      "usedBy": [
+        "nob-q1"
+      ],
+      "semantics": {
+        "kind": "quiz operands",
+        "groups": [
+          {
+            "value": 43,
+            "tens": 4,
+            "ones": 3
+          },
+          {
+            "value": 2,
+            "tens": 0,
+            "ones": 2
+          }
+        ],
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-1-card-1": {
+      "path": "assets/check-1-card-1.png",
+      "sha256": "7ddeaa7d09f95bb4ff84ce20000e1f13938bdbcf3f7bcd5cb9a00481d8e61f08",
+      "usedBy": [
+        "nob-q1"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 41,
+            "tens": 4,
+            "ones": 1
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-1-card-2": {
+      "path": "assets/check-1-card-2.png",
+      "sha256": "50162315f13edb713be37bd82335d01010d9c471769ab185b566b2255c01d679",
+      "usedBy": [
+        "nob-q1"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 23,
+            "tens": 2,
+            "ones": 3
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-1-card-3": {
+      "path": "assets/check-1-card-3.png",
+      "sha256": "659166290c8211c27dd2b58a2ba5748fb98637674de06c452d72e5aaab183b21",
+      "usedBy": [
+        "nob-q1"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 42,
+            "tens": 4,
+            "ones": 2
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-2-task": {
+      "path": "assets/check-2-task.png",
+      "sha256": "5fa37de788c3687deac0e87bcbd4a69a7235bb763c1e7d209993b641d6c479fc",
+      "usedBy": [
+        "nob-q2"
+      ],
+      "semantics": {
+        "kind": "quiz operands",
+        "groups": [
+          {
+            "value": 74,
+            "tens": 7,
+            "ones": 4
+          },
+          {
+            "value": 30,
+            "tens": 3,
+            "ones": 0
+          }
+        ],
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-2-card-1": {
+      "path": "assets/check-2-card-1.png",
+      "sha256": "91944061564ad4dfdfd9d0df2197aee26b8efed6481a056fdeb0b43b6548f298",
+      "usedBy": [
+        "nob-q2"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 71,
+            "tens": 7,
+            "ones": 1
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-2-card-2": {
+      "path": "assets/check-2-card-2.png",
+      "sha256": "f493c4071ea219c2e85f0ce3f2119b4d9550680adfce339832ff41a7dfab500b",
+      "usedBy": [
+        "nob-q2"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 44,
+            "tens": 4,
+            "ones": 4
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-2-card-3": {
+      "path": "assets/check-2-card-3.png",
+      "sha256": "addae3f0d40432a1b81496b2c00f73036dd9f2db21a97961b8a367b905c42119",
+      "usedBy": [
+        "nob-q2"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 47,
+            "tens": 4,
+            "ones": 7
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-3-task": {
+      "path": "assets/check-3-task.png",
+      "sha256": "2ecbda1a7738f581b4b03bb259cf0e68c520a5701bc5d54ce61634d40b38c10e",
+      "usedBy": [
+        "nob-q3"
+      ],
+      "semantics": {
+        "kind": "quiz operands",
+        "groups": [
+          {
+            "value": 85,
+            "tens": 8,
+            "ones": 5
+          },
+          {
+            "value": 42,
+            "tens": 4,
+            "ones": 2
+          }
+        ],
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-3-card-1": {
+      "path": "assets/check-3-card-1.png",
+      "sha256": "addae3f0d40432a1b81496b2c00f73036dd9f2db21a97961b8a367b905c42119",
+      "usedBy": [
+        "nob-q3"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 47,
+            "tens": 4,
+            "ones": 7
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-3-card-2": {
+      "path": "assets/check-3-card-2.png",
+      "sha256": "e6705d49aa3b597657e24540b663d6eaa754de34bab7ccc2803c13ed04b63010",
+      "usedBy": [
+        "nob-q3"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 45,
+            "tens": 4,
+            "ones": 5
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-3-card-3": {
+      "path": "assets/check-3-card-3.png",
+      "sha256": "2710e012bd3b2ece932cd261539409d7245f32cad7ddbbabb5f6c29496a7380f",
+      "usedBy": [
+        "nob-q3"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 43,
+            "tens": 4,
+            "ones": 3
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-4-task": {
+      "path": "assets/check-4-task.png",
+      "sha256": "59412074d68d4b584fd1608d17081438c6df77ff1d779dff8104b3e2a2e5f851",
+      "usedBy": [
+        "nob-q4"
+      ],
+      "semantics": {
+        "kind": "quiz operands",
+        "groups": [
+          {
+            "value": 69,
+            "tens": 6,
+            "ones": 9
+          },
+          {
+            "value": 9,
+            "tens": 0,
+            "ones": 9
+          }
+        ],
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-4-card-1": {
+      "path": "assets/check-4-card-1.png",
+      "sha256": "4ef89d1d0461f6770789150e826d432f408a8848648fae0d9a2e9cc2422b901a",
+      "usedBy": [
+        "nob-q4"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 60,
+            "tens": 6,
+            "ones": 0
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-4-card-2": {
+      "path": "assets/check-4-card-2.png",
+      "sha256": "1b569a6bdc9fe4e596e862e9cb832c943bead0b067f46455fbf8e9dd02b69e55",
+      "usedBy": [
+        "nob-q4"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 9,
+            "tens": 0,
+            "ones": 9
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-4-card-3": {
+      "path": "assets/check-4-card-3.png",
+      "sha256": "92e963ea1974c5e34ac4ca7e397598b9703c9bf3af662cf2ac98daa4024a5cd8",
+      "usedBy": [
+        "nob-q4"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 6,
+            "tens": 0,
+            "ones": 6
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-5-task": {
+      "path": "assets/check-5-task.png",
+      "sha256": "1266626ac8e183c658942fa589431ee01af88e2950884f76af32f76baf45a0b6",
+      "usedBy": [
+        "nob-q5"
+      ],
+      "semantics": {
+        "kind": "quiz operands",
+        "groups": [
+          [
+            {
+              "value": 96,
+              "tens": 9,
+              "ones": 6
+            },
+            {
+              "value": 4,
+              "tens": 0,
+              "ones": 4
+            }
+          ],
+          [
+            {
+              "value": 96,
+              "tens": 9,
+              "ones": 6
+            },
+            {
+              "value": 40,
+              "tens": 4,
+              "ones": 0
+            }
+          ]
+        ],
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-5-card-1": {
+      "path": "assets/check-5-card-1.png",
+      "sha256": "79d852923b43b5d2017d235828eeaabcd78608673771d99da8541ea7a6c93e46",
+      "usedBy": [
+        "nob-q5"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 56,
+            "tens": 5,
+            "ones": 6
+          },
+          {
+            "value": 92,
+            "tens": 9,
+            "ones": 2
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-5-card-2": {
+      "path": "assets/check-5-card-2.png",
+      "sha256": "ab9071026e29802c48cf657cdcd2b14d79c90fafbbfa1cabcd68a28d0a806b08",
+      "usedBy": [
+        "nob-q5"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 92,
+            "tens": 9,
+            "ones": 2
+          },
+          {
+            "value": 92,
+            "tens": 9,
+            "ones": 2
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-5-card-3": {
+      "path": "assets/check-5-card-3.png",
+      "sha256": "de8d3cb069d2c7937088a2509df154a6ad2211fec2f1efb086cfe2beff208279",
+      "usedBy": [
+        "nob-q5"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 92,
+            "tens": 9,
+            "ones": 2
+          },
+          {
+            "value": 56,
+            "tens": 5,
+            "ones": 6
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-6-task": {
+      "path": "assets/check-6-task.png",
+      "sha256": "9c45a9b16cb771baa982b10c8c1a11638b838c3aad5ed75e4b970a3cfa977341",
+      "usedBy": [
+        "nob-q6"
+      ],
+      "semantics": {
+        "kind": "quiz operands",
+        "groups": [
+          {
+            "value": 82,
+            "tens": 8,
+            "ones": 2
+          },
+          {
+            "value": 31,
+            "tens": 3,
+            "ones": 1
+          }
+        ],
+        "resultVisible": false
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-6-card-1": {
+      "path": "assets/check-6-card-1.png",
+      "sha256": "da2ceafc43309cee5ad2a917d549ab4ad1c504489f7f66f643e8ae17671c67d2",
+      "usedBy": [
+        "nob-q6"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 50,
+            "tens": 5,
+            "ones": 0
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-6-card-2": {
+      "path": "assets/check-6-card-2.png",
+      "sha256": "fd65325fd66744c3ee99f90dd4caa03d2dcde7c4f8b4c4349af5fca040107bc5",
+      "usedBy": [
+        "nob-q6"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 51,
+            "tens": 5,
+            "ones": 1
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "check-6-card-3": {
+      "path": "assets/check-6-card-3.png",
+      "sha256": "78845a40cea5bd004be9b95e24a5f561c838e4dde63ee27c5a342d4a83313519",
+      "usedBy": [
+        "nob-q6"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 61,
+            "tens": 6,
+            "ones": 1
+          }
+        ]
+      },
+      "source": "exact_subtraction_render",
+      "renderSource": "art-source/render_diagrams.py",
+      "renderSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    },
+    "seedling-review-map": {
+      "path": "assets/seedling-review-map.png",
+      "sha256": "b977a2245e10f82a467820296076245932050dbbe9b813532faa8f2f3b1e1965",
+      "usedBy": [
+        "explain-the-remainder"
+      ],
+      "semantics": {
+        "originalImagegen": "原创种苗站收尾画面，三个独立示意卡",
+        "examples": [
+          {
+            "value": 4,
+            "tens": 0,
+            "ones": 4
+          },
+          {
+            "value": 40,
+            "tens": 4,
+            "ones": 0
+          },
+          {
+            "value": 24,
+            "tens": 2,
+            "ones": 4
+          }
+        ]
+      },
+      "source": "codex_imagegen",
+      "original": "art-source/imagegen/seedling-game-art.png",
+      "originalSha256": "2435bb060b9292e2033c7ddcf54e47f24558f6723cd9e09801e8e63b7c719176",
+      "prompt": "Children’s grade-one Chinese mathematics textbook illustration, no text, no digits, no watermark. Matte gouache, fine warm paper grain, clean hand-cut-paper shapes, deep pine green, warm butter cream, sage and tiny persimmon-orange highlights. Quiet composition, visual clarity on a small screen. No grids of objects, no groups of countable plant pots, no math diagrams, no written signs. Single seamless landscape 16:9 plate for two game scenes, together as a wide overhead view of a small nursery garden clearing, no literal game board and no people. Broad soft sage central clearing and cream paths, keep broad middle subdued; at far left just a wooden greenhouse wall and bark texture, far right a gentle hedge and pale warm paths. Only thin perimeter plant shapes, no clutter or distinct countable foreground objects. Unified outdoor setting. Each side should crop well sequentially, art main color muted sage.",
+      "renderSource": "art-source/render_illustrations.sh",
+      "renderSourceSha256": "75bb7d58e1d96d5c40daff15bfa9d721d8bebb3d0769352aa7ce88ddada18976",
+      "diagramSource": "art-source/render_diagrams.py",
+      "diagramSourceSha256": "cccc47fdad09c273b529adb069ebd774b437faac29a24ab25e22a7282f845439"
+    }
+  }
+}

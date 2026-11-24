@@ -40,7 +40,7 @@ const config = {
   ]
 };
 
-K.ready({title:config.title,sub:config.sub});
+K.ready({title:config.title,sub:config.sub,img:'__IMG:marble-start__'});
 K.stage().append(K.$('#lotus-listen-mark'),K.$('#lotus-first-action'));
 const activity = K.gameTemplates.magnetMarbles(config);
 activity.onState = (_,state) => {

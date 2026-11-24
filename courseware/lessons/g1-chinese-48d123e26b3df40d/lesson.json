@@ -16,46 +16,127 @@
   },
   "images": {
     "garden-cover": {
-      "file": "assets/garden-cover.png"
+      "file": "assets/modern-v4-garden-cover.png"
     },
     "full-meal": {
-      "file": "assets/full-meal.png"
+      "file": "assets/modern-v4-full-meal.png"
     },
     "tea-pour": {
-      "file": "assets/tea-pour.png"
+      "file": "assets/modern-v4-tea-pour.png"
     },
     "child-run": {
-      "file": "assets/child-run.png"
+      "file": "assets/modern-v4-child-run.png"
     },
     "child-hug": {
-      "file": "assets/child-hug.png"
+      "file": "assets/modern-v4-child-hug.png"
     },
     "long-robe": {
-      "file": "assets/long-robe.png"
+      "file": "assets/modern-v4-long-robe.png"
     },
     "firecrackers": {
-      "file": "assets/firecrackers.png"
+      "file": "assets/modern-v4-firecrackers.png"
     },
     "green-grass": {
-      "file": "assets/green-grass.png"
+      "file": "assets/modern-v4-green-grass.png"
     },
     "clear-stream": {
-      "file": "assets/clear-stream.png"
+      "file": "assets/modern-v4-clear-stream.png"
     },
     "child-blow": {
-      "file": "assets/child-blow.png"
+      "file": "assets/modern-v4-child-blow.png"
     },
     "child-kick": {
-      "file": "assets/child-kick.png"
+      "file": "assets/modern-v4-child-kick.png"
     },
     "quiz-hug-cat": {
-      "file": "assets/quiz-hug-cat.png"
+      "file": "assets/modern-v4-quiz-hug-cat.png"
     },
     "quiz-clear-glass": {
-      "file": "assets/quiz-clear-glass.png"
+      "file": "assets/modern-v4-quiz-clear-glass.png"
     },
     "quiz-eat-noodles": {
-      "file": "assets/quiz-eat-noodles.png"
+      "file": "assets/modern-v4-quiz-eat-noodles.png"
+    },
+    "modern-writing": {
+      "file": "assets/modern-writing.png"
+    },
+    "modern-dict-1": {
+      "file": "assets/modern-dict-1.png"
+    },
+    "modern-dict-2": {
+      "file": "assets/modern-dict-2.png"
+    },
+    "modern-dict-3": {
+      "file": "assets/modern-dict-3.png"
+    },
+    "modern-pairs": {
+      "file": "assets/modern-pairs.png"
+    },
+    "modern-glyph-board": {
+      "file": "assets/modern-glyph-board.png"
+    },
+    "modern-action-board": {
+      "file": "assets/modern-action-board.png"
+    },
+    "modern-game-backdrop": {
+      "file": "assets/modern-game-backdrop.png"
+    },
+    "modern-pond": {
+      "file": "assets/modern-pond.png"
+    },
+    "modern-cart": {
+      "file": "assets/modern-cart.png"
+    },
+    "modern-cart-move": {
+      "file": "assets/modern-cart-move.png"
+    },
+    "modern-boat": {
+      "file": "assets/modern-boat.png"
+    },
+    "modern-boat-move": {
+      "file": "assets/modern-boat-move.png"
+    },
+    "modern-glyph-1": {
+      "file": "assets/modern-glyph-1.png"
+    },
+    "modern-glyph-3": {
+      "file": "assets/modern-glyph-3.png"
+    },
+    "modern-glyph-8": {
+      "file": "assets/modern-glyph-8.png"
+    },
+    "modern-glyph-9": {
+      "file": "assets/modern-glyph-9.png"
+    },
+    "modern-glyph-10": {
+      "file": "assets/modern-glyph-10.png"
+    },
+    "modern-glyph-11": {
+      "file": "assets/modern-glyph-11.png"
+    },
+    "modern-glyph-12": {
+      "file": "assets/modern-glyph-12.png"
+    },
+    "modern-glyph-13": {
+      "file": "assets/modern-glyph-13.png"
+    },
+    "modern-glyph-14": {
+      "file": "assets/modern-glyph-14.png"
+    },
+    "modern-glyph-15": {
+      "file": "assets/modern-glyph-15.png"
+    },
+    "modern-glyph-16": {
+      "file": "assets/modern-glyph-16.png"
+    },
+    "modern-glyph-17": {
+      "file": "assets/modern-glyph-17.png"
+    },
+    "modern-glyph-22": {
+      "file": "assets/modern-glyph-22.png"
+    },
+    "modern-dict-table": {
+      "file": "assets/modern-dict-table.png"
     }
   },
   "scenes": [
@@ -315,182 +396,156 @@
     {
       "key": "p04-read",
       "type": "slide",
-      "title": "把六幅画读成儿歌",
+      "title": "用自己的话说字族",
       "template": "picture-points",
       "data": {
-        "title": "听读教材字族儿歌",
-        "picture": "garden-cover",
+        "title": "用自己的话说字族",
+        "picture": "modern-glyph-board",
         "points": [
-          "有饭能吃饱，有水把茶泡。",
-          "有足快快跑，有手轻轻抱。",
-          "有衣穿长袍，有火放鞭炮。"
+          "食物让人吃饱",
+          "水里泡，手里抱",
+          "形旁不同，意思不同"
         ]
       },
       "script": [
         {
-          "spotlight": "picture"
-        },
-        {
-          "say": "现在把刚才的字放回教材儿歌里。"
-        },
-        {
-          "say": "老师先读，你可以轻声跟读。"
+          "say": "一起想想六个带包的字，各能用在什么事情里。"
         },
         {
           "spotlight": "point-1"
         },
         {
-          "say": "有饭能吃饱，"
+          "say": "早饭吃完，肚子不饿了。我们可以说，我吃饱了。"
         },
         {
-          "say": "有水把茶泡。"
-        },
-        {
-          "say": "第一组连着饭和水，把意思装进画面。"
+          "say": "饱的食字旁把我们带回吃东西的情境。右边的包帮助记相近读音。"
         },
         {
           "spotlight": "point-2"
         },
         {
-          "say": "有足快快跑，"
+          "say": "茶叶进水里泡一会儿。玩具放在手臂中，叫抱起来。"
         },
         {
-          "say": "有手轻轻抱。"
-        },
-        {
-          "say": "跑可以读得轻快，抱的动作要轻柔。"
+          "say": "泡和抱右边一样，左边分别联系水和手，不能只看共同部件就认。"
         },
         {
           "spotlight": "point-3"
         },
         {
-          "say": "有衣穿长袍，"
+          "say": "跑要用脚，袍是衣服，炮和火有关。字形的不同部分提醒我们想意思。"
         },
         {
-          "say": "有火放鞭炮。"
-        },
-        {
-          "say": "最后一组用衣和火，提醒我们看形旁。"
-        },
-        {
-          "say": "六个末尾的字都有包，声音有相近处。"
-        },
-        {
-          "say": "跟读的字音和节奏，请大人帮你听一听。"
+          "say": "回到纸书，请家人听你读教材里的字族儿歌。现在先用自己的话各说一件事。"
         }
       ]
     },
     {
       "key": "p05",
       "type": "interactive",
-      "title": "给包字家族找画面",
-      "page": "p05",
-      "widgetType": "mira-p05",
+      "title": "把形旁线索送回生活",
+      "page": "modern-p05",
+      "widgetType": "courseware_game",
       "startImage": "garden-cover",
       "script": [
         {
-          "highlight": "#family-word"
-        },
-        {
-          "say": "先看大字，再观察它左边的形旁。"
-        },
-        {
-          "say": "老师用泡做一次示范，不算你的答题。"
-        },
-        {
           "setState": {
-            "demo": true
+            "demo": true,
+            "level": 1,
+            "pause": true
           }
         },
         {
-          "say": "泡的左边是三点水，我们想到水。"
+          "say": "小车运的是带包的字卡。给它找意思对应的生活图，不只看读音。"
         },
         {
-          "annotate": "#family-gallery",
-          "content": "看形旁，再联系意思"
+          "highlight": "#game-target"
         },
         {
-          "say": "画里成人把水倒进茶杯，正是在泡茶。"
+          "say": "第一张是饱，食字旁联系吃饱。看过饭后的生活图，想想它该到哪里。"
         },
         {
-          "say": "我们把这幅图放进泡字的生活相册。"
+          "highlight": "#game-goal"
         },
         {
-          "say": "等会儿出现新的字，先想它和什么有关。"
+          "say": "先站在字卡后面，再推向那幅生活图。只要推错位置，字就和意思对不上。"
         },
         {
-          "say": "找饱想吃饭，找抱想手臂围住东西。"
+          "highlight": "#game-player"
         },
         {
-          "say": "找跑看脚的动作，找袍看衣服。"
-        },
-        {
-          "say": "找炮看对应的物品，不只看右边的包。"
+          "say": "老师只送一张。小车和货物都能动，先安排站位，别把别张字卡挡住。"
         },
         {
           "setState": {
-            "play": true
+            "pause": false
           }
         },
         {
-          "say": "现在轮到你，选中的图会进入相册。"
+          "say": "示范的一个字到位了。现在从头开始，你看左边形旁，也看图里的动作。"
+        },
+        {
+          "say": "先按字义找托盘，再计划推送。推错先退一步想一想，不把字形相近当成意思相同。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
         }
-      ]
+      ],
+      "gameAudio": {
+        "sort-goal": "p10-16",
+        "sort-hint": "p10-17",
+        "sort-help": "p10-18",
+        "sort-praise": "p10-19"
+      }
     },
     {
       "key": "p06",
-      "type": "interactive",
-      "title": "饱和抱进田字格",
-      "page": "p06",
-      "widgetType": "mira-p06",
-      "startImage": "garden-cover",
+      "type": "slide",
+      "title": "饱和抱在格里怎么摆",
+      "template": "picture-points",
+      "data": {
+        "title": "饱和抱在格里怎么摆",
+        "picture": "modern-writing",
+        "points": [
+          "左边窄，右边宽",
+          "各自在半格里站稳",
+          "纸上练，成人观察"
+        ]
+      },
       "script": [
         {
-          "highlight": "#practice-glyph"
+          "say": "这次先看范字，再拿纸笔练。两个字共同的部分在哪里？"
         },
         {
-          "say": "饱和抱的右边相同，左边的偏旁不同。"
+          "spotlight": "point-1"
         },
         {
-          "say": "先看清两个部分，再看它们在格中的位置。"
+          "say": "两个字右边都是包。左边饱是食字旁，抱是提手旁。"
         },
         {
-          "annotate": "#write-grid",
-          "content": "观察两部分，轻轻描画"
+          "say": "看格中间竖线。左边的偏旁让出位置，比右边的包窄一些。"
         },
         {
-          "say": "老师先指着饱，左边是食字旁。"
+          "spotlight": "point-2"
         },
         {
-          "setState": {
-            "demo": true
-          }
+          "say": "食字旁和提手旁在左半格，包的主体在右半格。不要挤成同样宽。"
         },
         {
-          "say": "换成抱时，左边要认清提手旁。"
+          "say": "看横线，上下留一点空白。让整个字在格子中站稳，别贴住格边。"
         },
         {
-          "say": "描画时让笔迹跟着淡字走，不要着急。"
+          "spotlight": "point-3"
         },
         {
-          "say": "这里是自由描画，不会判断笔顺是否正确。"
+          "say": "请在纸上的淡字上轻轻描一遍，再各写一个。写完对照两个部分的大小。"
         },
         {
-          "say": "如果想重来，点清除就能擦掉自己的笔迹。"
-        },
-        {
-          "setState": {
-            "play": true
-          }
-        },
-        {
-          "say": "两个字都描过，再拿纸和笔各练一练。"
-        },
-        {
-          "say": "请大人看看笔画、字迹和书写姿势。"
-        },
-        {
-          "say": "屏幕上的完成，只表示你做过这次描画。"
+          "say": "请大人观察笔画、笔顺和姿势。画面帮助你看位置，纸上的书写要实际检查。"
         }
       ]
     },
@@ -626,56 +681,67 @@
     {
       "key": "p09",
       "type": "interactive",
-      "title": "听意思，让画面动起来",
-      "page": "p09",
-      "widgetType": "mira-p09",
+      "title": "听句子，吹向合适的字",
+      "page": "modern-p09",
+      "widgetType": "courseware_game",
       "startImage": "garden-cover",
       "script": [
         {
-          "highlight": "#context-picture"
-        },
-        {
-          "say": "这一关先听情境，再在两个字里作选择。"
-        },
-        {
-          "say": "看老师怎么从句子和生活画面里找线索。"
-        },
-        {
-          "annotate": "#word-options",
-          "content": "声音相同，联系意思来选"
-        },
-        {
-          "say": "先判断说的是颜色、水、位置，还是又一次。"
-        },
-        {
           "setState": {
-            "demo": true
+            "demo": true,
+            "level": 1,
+            "pause": true
           }
         },
         {
-          "say": "孩子坐在饭桌旁，说的是位置，老师选在。"
+          "say": "小艇要听清句子，把泡泡吹向用得合适的字。同音字也要先想意思。"
         },
         {
-          "say": "练习时先听懂意思，再点你选的字。"
+          "highlight": "#game-target"
         },
         {
-          "say": "老师的饭桌例子结束了，接下来是四幅新图。"
+          "say": "这一单说，杯里的水透明干净。想想水前面该用哪个字，看看它的偏旁。"
         },
         {
-          "say": "拿不准时可以再听一遍，慢慢想。"
+          "highlight": "#game-player"
         },
         {
-          "say": "放好字后，水面或人物动作会发生变化。"
+          "say": "小艇左右移动，对准以后再吹泡泡。字卡在漂动，别急着在中间乱吹。"
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "老师只选一次。泡泡碰到正确的字卡才算这一单完成，光碰到一张还不够。"
         },
         {
           "setState": {
-            "play": true
+            "pause": false
           }
         },
         {
-          "say": "现在听明白情境，再让合适的字帮助画面。"
+          "say": "先清空示范，轮到你从第一句开始。可以重听老师的句子，再选字义对应的那张。"
+        },
+        {
+          "say": "后面会换句子，也会换卡片位置。听见重复做，就想又一次；听见地点，就想在哪里。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
         }
-      ]
+      ],
+      "gameAudio": {
+        "word-clear": "p10-20",
+        "word-green": "p10-21",
+        "word-again": "p10-22",
+        "word-place": "p10-23",
+        "word-hint": "p10-24",
+        "word-help": "p10-25",
+        "word-praise": "p10-26"
+      }
     },
     {
       "key": "p10",
@@ -696,7 +762,7 @@
           "spotlight": "picture"
         },
         {
-          "say": "孩子把气从嘴里吹出来，泡泡就飞走了。"
+          "say": "孩子从嘴里吹气，风车的叶片转起来。"
         },
         {
           "spotlight": "point-1"
@@ -736,178 +802,277 @@
         },
         {
           "say": "一边做动作一边认字，记忆会更有联系。"
+        },
+        {
+          "say": "看字卡左边的形旁，推到能说明字义的生活图。"
+        },
+        {
+          "say": "同样带包，左边偏旁不同，意思也要重新想。"
+        },
+        {
+          "say": "先退一步，看字卡和图都表示什么。"
+        },
+        {
+          "say": "这一张字卡和生活图对应上了。"
+        },
+        {
+          "say": "杯里的水透明干净，水前面用哪个字？"
+        },
+        {
+          "say": "山坡上的草绿绿的，草前面用哪个字？"
+        },
+        {
+          "say": "这张画画完了一遍，又画一遍，用哪个字表示又一次？"
+        },
+        {
+          "say": "你正站在小桥旁边，用哪个字说所在的位置？"
+        },
+        {
+          "say": "别只听读音，把字放回刚才的整句话。"
+        },
+        {
+          "say": "先想这句是说颜色、水，还是次数和地点。"
+        },
+        {
+          "say": "这个字放进句子，字形和意思对上了。"
         }
       ]
     },
     {
       "key": "p11",
-      "type": "interactive",
-      "title": "动作图送到哪一家",
-      "page": "p11",
-      "widgetType": "mira-p11",
-      "startImage": "garden-cover",
+      "type": "slide",
+      "title": "三种形旁，联系三类动作",
+      "template": "picture-points",
+      "data": {
+        "title": "三种形旁，联系三类动作",
+        "picture": "modern-action-board",
+        "points": [
+          "吃叫吹唱，联系嘴",
+          "抱拔提拍，联系手",
+          "跑跳踢跟，联系脚"
+        ]
+      },
       "script": [
         {
-          "highlight": "#mouth-home"
+          "say": "看三幅动作图。做这些事主要用了身体哪里？"
         },
         {
-          "say": "三个字族柜，分别放口、手和脚的动作。"
+          "spotlight": "point-1"
         },
         {
-          "say": "这里的口字旁，提醒我们想一想嘴。"
+          "say": "吹风车，用嘴把气吹出去。吃、叫、吹、唱都有口字旁。"
         },
         {
-          "annotate": "#action-card",
-          "content": "看动作，用到了身体哪里"
+          "say": "我们可以从这个偏旁联系嘴的动作，再看整句话确认意思。"
         },
         {
-          "say": "老师先拿吹泡泡的图，嘴把气吹出去。"
+          "spotlight": "point-2"
         },
         {
-          "setState": {
-            "demo": true
-          }
+          "say": "抱玩具，手臂把它围住。抱、拔、提、拍都有提手旁。"
         },
         {
-          "say": "所以把吹的画面送到口字旁这一家。"
+          "say": "看手在做什么，比只背四个字更容易把字义想清楚。"
         },
         {
-          "say": "抱玩具要用手臂，想想提手旁这一家。"
+          "spotlight": "point-3"
         },
         {
-          "say": "踢球要用脚，想想足字旁这一家。"
+          "say": "踢球要用脚。跑、跳、踢、跟都有足字旁。"
         },
         {
-          "say": "拖动时看图里的动作，不按衣服颜色分。"
-        },
-        {
-          "say": "每放好一幅图，它就会留在对应的柜子里。"
-        },
-        {
-          "setState": {
-            "play": true
-          }
-        },
-        {
-          "say": "现在请你自己观察，试着给动作图分家。"
+          "say": "看到相同形旁，可以先想到大致意思。还要回到句子，不能每个字都当成同一个动作。"
         }
       ]
     },
     {
       "key": "p12",
       "type": "slide",
-      "title": "字典里的寻字路",
-      "template": "steps",
+      "title": "准的完整拼音，先找开头",
+      "template": "picture-points",
       "data": {
-        "title": "字典里的寻字路",
-        "steps": [
-          "准 zhǔn：开头 z → 大写 Z",
-          "示例索引 Z 栏：zhun → 26 页",
-          "示例正文第 26 页：找 zhǔn 准"
+        "title": "准的完整拼音，先找开头",
+        "picture": "modern-dict-1",
+        "points": [
+          "准 zhǔn，第三声",
+          "只看拼音最前面的 z",
+          "小写 z 对应大写 Z"
         ]
       },
       "script": [
         {
-          "spotlight": "step-1"
+          "say": "用准这个字走一遍查字路。先别翻页，看它的完整拼音。"
         },
         {
-          "say": "以准这个字为例，画面里给出了它的拼音。"
+          "spotlight": "point-1"
         },
         {
-          "say": "知的声母，拼上温的韵母。听，准，第三声。"
+          "say": "准，第三声。声母是知的声母，韵母是温的韵母。合起来读准。"
         },
         {
-          "say": "准的首字母和资的一样。它的大写就是音序。"
+          "say": "温的韵母跟在声母后面，画面里的字母会省写。我们查的是整串拼音。"
         },
         {
-          "spotlight": "step-2"
+          "spotlight": "point-2"
         },
         {
-          "say": "在索引的大写下面，找准的整串拼音，先不看声调。"
+          "say": "找音序只看拼音最前面的字母，不把后面那条竖线一起带走。"
         },
         {
-          "say": "练习小字典里，这行写着二十六，告诉我们翻哪页。"
+          "say": "看红框里小写的折线形字母。它有上横、斜线和下横，和右边的大写对应。"
         },
         {
-          "spotlight": "step-3"
+          "spotlight": "point-3"
         },
         {
-          "say": "翻到第二十六页，找同音节里的第三声，找到准。"
+          "say": "我把它的大写放在旁边。两者形状相似，大写更高，就是索引要找的音序。"
         },
         {
-          "say": "同一个音节可能跨页，要接着按声调寻找。"
-        },
-        {
-          "say": "准在本课读第三声，字和声音都要看清。"
-        },
-        {
-          "say": "不同的字典页码可能不同，不要照抄。"
-        },
-        {
-          "say": "这次要查溪、解、准、楼、伯五个字。"
-        },
-        {
-          "say": "先练音序，再请大人陪你用实际字典查。"
-        },
-        {
-          "say": "查到后，把自己这本字典的真实页码记下来。"
+          "say": "先认准的完整读音，再定首字母，最后找对应大写。不是只猜一个读音接近的字。"
         }
       ]
     },
     {
       "key": "p13",
-      "type": "interactive",
-      "title": "给音序找大写伙伴",
-      "page": "p13",
-      "widgetType": "mira-p13",
-      "startImage": "garden-cover",
+      "type": "slide",
+      "title": "索引给页码，正文找第三声",
+      "template": "picture-points",
+      "data": {
+        "title": "索引给页码，正文找第三声",
+        "picture": "modern-dict-2",
+        "points": [
+          "到大写 Z 栏",
+          "找到完整 zhun",
+          "练习页码26，实际字典另查"
+        ]
+      },
       "script": [
         {
-          "highlight": "#sound-card"
+          "say": "音序确定以后，再看我们的原创练习索引。它只是示范字典怎么用。"
         },
         {
-          "say": "先看小写字母，给它找对应的大写伙伴。"
+          "spotlight": "point-1"
         },
         {
-          "say": "到了汉字关，再看它上方的目标拼音。"
+          "say": "先到刚才那个大写字母的栏目。看左上方的字母，和上一页大写相同。"
         },
         {
-          "annotate": "#index-area",
-          "content": "只看开头字母，再找大写"
+          "say": "不要把只看开头，误解成后面的字母都不看。接下来要找完整拼音。"
         },
         {
-          "say": "读音有几个字母，找音序先看最开头。"
+          "spotlight": "point-2"
         },
         {
-          "setState": {
-            "demo": true
-          }
+          "say": "看这一行，准的拼音去掉声调，所有字母都按顺序相同。找到它再看右边。"
         },
         {
-          "say": "老师把小写字母和它的大写伙伴放在一起。"
+          "say": "右边的二十六是本练习的页码，指向练习正文，不能当成你的字典页码。"
         },
         {
-          "say": "溪，第一声；解，在本课读第三声。"
+          "spotlight": "point-3"
         },
         {
-          "say": "准，第三声；楼，第二声；伯，第二声。"
+          "say": "真正用字典，按自己那一本的索引页码翻到正文，再找第三声的准。"
         },
         {
-          "say": "它们的拼音会留在画面里，帮助你观察。"
+          "say": "同一音节如果跨页，就继续按声调找。找到后核对字形和读音。"
+        }
+      ]
+    },
+    {
+      "key": "p13-body",
+      "type": "slide",
+      "title": "正文中核对字形和声调",
+      "template": "picture-points",
+      "data": {
+        "title": "正文中核对字形和声调",
+        "picture": "modern-dict-3",
+        "points": [
+          "看完整音节",
+          "找到第三声的准",
+          "回实际字典记录页码"
+        ]
+      },
+      "script": [
+        {
+          "say": "翻到练习第二十六页，还不能看到相近读音就停。看看三个声调。"
         },
         {
-          "say": "选好音序，字卡就会进入对应的索引栏。"
+          "spotlight": "point-1"
         },
         {
-          "setState": {
-            "play": true
-          }
+          "say": "前面的字母相同，声调却有区别。要找的准读第三声。"
         },
         {
-          "say": "这里完成的是字母和音序练习。"
+          "say": "读一遍，准。注意声音先降再上来，看看画面里的第三声记号。"
         },
         {
-          "say": "真正翻到字典正文，还要拿自己的字典试。"
+          "spotlight": "point-2"
+        },
+        {
+          "say": "找到这个读音下面的准，再核对准的两点和右半边。字形也要一样。"
+        },
+        {
+          "say": "这样才是从音序到音节，从音节到声调，再核对汉字的完整过程。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "把溪、解、准、楼、伯的拼音留在纸书前，请家人陪你查实际字典。"
+        },
+        {
+          "say": "查到后记自己那一本的真实页码。今天的字母练习不等于已经会独立查字典。"
+        }
+      ]
+    },
+    {
+      "key": "p13-transfer",
+      "type": "slide",
+      "title": "换个字，方法还是一样",
+      "template": "picture-points",
+      "data": {
+        "title": "换个字，方法还是一样",
+        "picture": "modern-dict-table",
+        "points": [
+          "先读完整拼音，认清声调",
+          "首字母找对应的大写",
+          "音序、音节、正文再核对"
+        ]
+      },
+      "script": [
+        {
+          "say": "换三个字，再照刚才的路走一走。听准读音，也看完整拼音。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "溪，第一声，溪水的溪。解，第三声，解开的解。楼，第二声，楼房的楼。"
+        },
+        {
+          "say": "每一行先是字和拼音。声调标在里面，不能把它当成另一个字母。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "中间的小写字母，都是这一行拼音的开头。右边各放一个对应的大写。"
+        },
+        {
+          "say": "溪的开头像两笔交叉，大写也交叉。解的开头像钩，大写同样向下弯。"
+        },
+        {
+          "say": "楼的开头是一条竖线，对应的大写还多一条底横。不要凭大小随便选。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "找到对应大写，再去索引找整串拼音，按页码翻正文，核对声调和字形。"
+        },
+        {
+          "say": "换字也不换顺序。查得对不对，要用手边的真字典实际翻一次才知道。"
         }
       ]
     },
@@ -1185,7 +1350,7 @@
         "title": "把字用到生活里",
         "items": [
           "看形旁，联系意思；包字族读音相近",
-          "饱、抱：先观察，描画后再纸笔练写",
+          "饱、抱：先观察结构，再纸笔练写",
           "青清、再在：同音字联系语境",
           "口、手、足：动作帮助发现形旁线索",
           "看拼音找音序，再去实际字典核对"
@@ -1205,7 +1370,7 @@
           "spotlight": "item-2"
         },
         {
-          "say": "我们观察饱和抱，描过它们的淡字。"
+          "say": "我们观察饱和抱，左边窄，右边宽。"
         },
         {
           "say": "纸上的笔画和字形，还要请大人帮你看看。"

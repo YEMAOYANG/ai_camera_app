@@ -199,6 +199,45 @@ K.game=function(o){
  const observation=gameObservation(o.observation,o.levels||1);
  var st=K.stage(),c=D.createElement('canvas');c.id='gm';st.insertBefore(c,st.firstChild);
  var x=c.getContext('2d'),sc=0,last=0,card=null,running=true,reduce=false;
+ var demoReceipt=null;
+
+ function postDemoResult(port,status,keepOpen){
+   port.postMessage({type:'mira:widget-demo-result',status:status,level:1});
+   if(!keepOpen)port.close();
+ }
+ function finishDemoReceipt(receipt,status){
+   if(demoReceipt!==receipt)return;
+   demoReceipt=null;
+   receipt.port.onmessage=null;
+   if(status)postDemoResult(receipt.port,status);
+   else receipt.port.close();
+ }
+ function discardDemoReceipt(){
+   if(demoReceipt)finishDemoReceipt(demoReceipt,'unavailable');
+ }
+ function cancelDemoReceipt(receipt){
+   if(g.autoLoop&&(g.state==='play'||(receipt.released&&g.state==='between')))g.paused=true;
+   finishDemoReceipt(receipt);
+   if(receipt.released&&g.paused&&g.level===0&&g.autoLoop)g.start(0);
+ }
+ function watchDemoResult(port,releaseRecording,released=false){
+   var receipt={port:port,succeeded:false,scheduled:false,reported:false,
+                recorded:!!releaseRecording||released,released:released};
+   demoReceipt=receipt;
+   port.onmessage=function(event){
+     if(demoReceipt!==receipt)return;
+     if(event.data?.type==='cancel'){
+       cancelDemoReceipt(receipt);
+     }else if(event.data?.type==='release'&&releaseRecording){
+       demoReceipt=null;
+       port.onmessage=null;
+       releaseRecording();
+     }else if(event.data?.type==='accepted'&&receipt.recorded&&receipt.reported){
+       finishDemoReceipt(receipt);
+     }
+   };
+   if(releaseRecording)postDemoResult(port,'recording-ready',true);
+ }
  try{reduce=W.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
  var g={W:1280,H:720,t:0,dt:0,ctx:x,canvas:c,level:0,levels:o.levels||1,maxLives:o.lives||0,lives:o.lives||0,auto:false,paused:false,state:'ready',misses:0,levelMisses:0,stars:[],parts:[],floats:[],timers:[],taps:[],followers:[],keys:{},pointer:{x:640,y:360,down:false,active:false},shakeAmt:0,bannerObj:null,bubbleObj:null,reduce:reduce};g.data={};
  const narration=gameNarration(o.narration,st,g);
@@ -227,10 +266,12 @@ K.game=function(o){
  g.miss=function(reason){g.misses++;g.levelMisses++;score?.miss();K.log.push('miss:'+(g.level+1));narration?.miss(reason)};
  g.awardPoint=function(){if(g.state==='play'&&!g.autoLoop)score?.award()};
  g.hurt=function(){if(!g.maxLives||g.state!=='play')return false;g.lives--;g.miss();g.shake(1);K.sfx.buzz();if(g.lives<=0){g.fail(o.failTitle||'再来一次！');return true}return false};
- g.setAuto=function(on,loop){g.auto=!!on;g.autoLoop=!!(on&&loop);if(g.auto){observation?.automated();narration?.reset()}K.log.push('auto:'+(g.auto?1:0)+(g.autoLoop?':loop':''))};
+ g.setAuto=function(on,loop){discardDemoReceipt();g.auto=!!on;g.autoLoop=!!(on&&loop);if(g.auto){observation?.automated();narration?.reset()}K.log.push('auto:'+(g.auto?1:0)+(g.autoLoop?':loop':''))};
  g.demoAction=function(){
    if(!o.demoOnce||!g.autoLoop||g.state!=='play')return false;
-   g.state='between';g.timers=[];K.log.push('demo:action:'+(g.level+1));return true;
+   g.state='between';g.timers=[];K.log.push('demo:action:'+(g.level+1));
+   if(demoReceipt&&g.level===0&&g.auto)demoReceipt.succeeded=true;
+   return true;
  };
  g.recordObservation=function(trial,views){return !!(observation&&!g.auto&&!g.paused&&g.state==='play'&&observation.record(g.level,trial,views))};
  g.observation=function(){return observation?.read()??null};
@@ -244,6 +285,7 @@ K.game=function(o){
  function nextCard(title,sub,n,fn){if(!card){card=K.el('div','',null,st);card.id='gcard'}card.className='';card.innerHTML='<div class="card"><h1>'+title+'</h1><p>'+sub+'</p>'+stars(n)+'<button class="btn xl" id="g-next">下一关 ▶</button></div>';K.$('button',card).addEventListener('click',function(){K.sfx.pick();hideCard();fn()})}
  function retryCard(title,sub,fn){if(!card){card=K.el('div','',null,st);card.id='gcard'}card.className='';card.innerHTML='<div class="card"><h1>'+title+'</h1><p>'+sub+'</p><button class="btn xl" id="g-retry">再试一次 ↺</button></div>';K.$('button',card).addEventListener('click',function(){K.sfx.pick();hideCard();fn()})}
  g.start=function(level){
+  discardDemoReceipt();
   hideCard();g.level=Math.max(0,Math.min(g.levels-1,level|0));
   if(g.level===0&&o.demoOnce){g.stars=[];K.stars=0;var counter=K.$('#star-n');if(counter)counter.textContent='0'}
   score?.reset(g.level);observation?.reset(g.level,g.auto);g.state='play';g.levelMisses=0;g.lives=g.maxLives;g.parts=[];g.floats=[];g.timers=[];g.taps=[];g.bubbleObj=null;
@@ -259,7 +301,50 @@ K.game=function(o){
     K.finish({title:o.doneTitle||'全部通关！',sub,mark:o.finishMark,again:function(){g.stars=[];g.start(0)}});observation?.finish()}})};
  g.fail=function(title){if(g.state!=='play')return;g.state='between';K.sfx.no();var lv=g.level;K.log.push('fail:'+(lv+1));g.after(0.7,function(){if(g.auto){g.start(lv);return}retryCard(title||'再来一次！',o.retryText||'别着急，看清楚再来。',function(){g.start(lv)})})};
  K.onStart=function(){g.start(0)};
- K.onState=function(s){s=s||{};if(s.demo!=null)g.setAuto(s.demo,true);if(s.demo===true&&o.demoOnce)g.start(0);else if(s.level!=null)g.start((s.level|0)-1);else if(s.restart)g.start(g.level);if(s.pause!=null)g.paused=!!s.pause;if(o.onState)o.onState(g,s)};
+ K.onState=function(s){
+  s=s||{};
+  discardDemoReceipt();
+  if(s.demo!=null)g.setAuto(s.demo,true);
+  if(s.demo===true&&o.demoOnce)g.start(0);
+  else if(s.level!=null)g.start((s.level|0)-1);
+  else if(s.restart)g.start(g.level);
+  if(s.pause!=null)g.paused=!!s.pause;
+  if(o.onState)o.onState(g,s)
+ };
+ function isFirstTeacherDemo(){
+  return o.demoOnce&&typeof o.draw==='function'&&g.auto&&g.autoLoop&&g.level===0;
+ }
+ acceptWidgetDemoResult=function(s,port,applyAfterRecording,recorded=false){
+  var starting=s.demo===true&&s.pause!==true;
+  var release=s.demo==null&&s.pause===false&&s.level==null&&!s.restart;
+  var teacherDemo=isFirstTeacherDemo();
+  if(applyAfterRecording){
+   if(teacherDemo&&release&&demoReceipt?.recorded)cancelDemoReceipt(demoReceipt);
+   if(!teacherDemo||!release||'demo' in s||'level' in s||!g.paused||g.state!=='play'||demoReceipt){
+    postDemoResult(port,'unavailable');
+    return;
+   }
+   watchDemoResult(port,function(){
+    try{
+     if(isFirstTeacherDemo()&&g.paused&&g.state==='play'&&applyAfterRecording()){
+      acceptWidgetDemoResult(s,port,null,true);
+      return;
+     }
+    }catch(error){g.paused=true;K.errs.push('demo release: '+String(error?.message||error))}
+    postDemoResult(port,'unavailable');
+   });
+   return;
+  }
+  // Only an opted-in fresh start clears an old cancellation's pause by default.
+  if(teacherDemo&&starting&&s.pause===undefined)g.paused=false;
+  if(teacherDemo&&release&&!g.paused&&g.state==='between')g.start(0);
+  if(!teacherDemo||!(starting||release)||g.paused||g.state!=='play'){
+   postDemoResult(port,'unavailable');
+   return;
+  }
+  g.keys={};g.taps=[];g.pointer.down=false;g.pointer.active=false;
+  watchDemoResult(port,null,recorded);
+ };
  function stepParts(dt){for(var i=0;i<g.parts.length;i++){var p=g.parts[i];p.life-=dt;p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.vr)p.rot+=p.vr*dt}
   g.parts=g.parts.filter(function(p){return p.life>0&&p.y<780});g.floats.forEach(function(f){f.t+=dt});g.floats=g.floats.filter(function(f){return f.t<f.dur})}
  function drawParts(){for(var i=0;i<g.parts.length;i++){var p=g.parts[i];x.save();x.globalAlpha=Math.max(0,Math.min(1,p.life/(p.max*0.5)));
@@ -289,8 +374,21 @@ K.game=function(o){
    g.followers.forEach(function(f){var r=f.fn(g);if(!r)return;f.el.style.left=r.x+'px';f.el.style.top=r.y+'px';f.el.style.width=r.w+'px';f.el.style.height=r.h+'px'});
    x.setTransform(sc,0,0,sc,0,0);x.clearRect(0,0,1280,720);x.save();
    if(g.shakeAmt>0.05)x.translate((Math.random()*2-1)*g.shakeAmt*7,(Math.random()*2-1)*g.shakeAmt*7);
-   if(o.draw)o.draw(g,x);drawParts();x.restore();drawFloats();if(o.drawTop)o.drawTop(g,x);drawBubble();drawBanner()
-  }catch(err){running=false;K.errs.push('game: '+String(err&&err.message||err));return}
+   if(o.draw)o.draw(g,x);drawParts();x.restore();drawFloats();if(o.drawTop)o.drawTop(g,x);drawBubble();drawBanner();
+   if(demoReceipt?.succeeded&&!demoReceipt.scheduled){
+    const receipt=demoReceipt;
+    receipt.scheduled=true;
+    // The successful action has completed a draw cycle; artwork is checked in the lesson preview.
+    W.requestAnimationFrame(function(){
+     if(demoReceipt!==receipt)return;
+     const visible=D.visibilityState==='visible'&&g.state==='between'&&g.level===0&&g.auto&&g.autoLoop;
+     if(visible&&receipt.recorded){
+      receipt.reported=true;
+      postDemoResult(receipt.port,'frame-rendered',true);
+     }else finishDemoReceipt(receipt,visible?'frame-rendered':'unavailable');
+    });
+   }
+  }catch(err){running=false;discardDemoReceipt();K.errs.push('game: '+String(err&&err.message||err));return}
   W.requestAnimationFrame(frame)}
  if(o.setup)o.setup(g);
  W.requestAnimationFrame(frame);

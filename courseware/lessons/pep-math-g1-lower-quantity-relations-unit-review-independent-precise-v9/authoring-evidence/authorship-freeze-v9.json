@@ -1,0 +1,579 @@
+{
+  "schemaVersion": "mira.courseware.authorship-freeze.v1",
+  "status": "authored_candidate_not_yet_reviewed",
+  "recordedAt": "2026-11-22T00:13:58.478340+00:00",
+  "owner": "/root/math_subtract_resume",
+  "authorModels": [
+    "gpt-6.1-sol"
+  ],
+  "method": "Three precise basic-control narration revisions and equivalent hint text. Mathematics, quiz and images unchanged; optional in-flight physics stays in the approved template but is not asserted in the new teaching.",
+  "identity": {
+    "editionId": "pep-math-g1-lower-2022-standard",
+    "revisionId": "directory-6205d2037284e91f10b25edd",
+    "unitId": "bd8045fb-fd3d-42d3-95ed-a1ca984c5126",
+    "nodeId": "fae44590-aee0-44f3-a913-10128360d603",
+    "teachingRevision": "1"
+  },
+  "parentAuthorshipFreeze": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-math-g1-lower-quantity-relations-unit-review-independent-complete-v8/authoring-evidence/authorship-freeze-v8.json",
+    "sha256": "01972197214556a19a02ecaf78914e283a2eed7859300511fc2097975259d899",
+    "byteSize": 25452
+  },
+  "priorIndependentReview": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/pep-math-g1-lower-quantity-relations-unit-review/independent-complete-v8/candidate/verification-round2-prevoice.json",
+    "sha256": "206b550da282b164bb84c79f4aa744e666c0e524e42f518d51751b4c92bdf778",
+    "byteSize": 1732
+  },
+  "priorIndependentEvidence": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/pep-math-g1-lower-quantity-relations-unit-review/independent-complete-v8/candidate/g7-round2-evidence.json",
+    "sha256": "360c0b95a711d5b6283571770cc1d2cece11a4ee553166265b36599f29e6d4c9",
+    "byteSize": 631414
+  },
+  "modelEvidence": [
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-math-g1-lower-quantity-relations-unit-review-independent-precise-v9/authoring-evidence/model-turn-context-continuation.jsonl",
+      "sha256": "929daa86d62b43e67d3a0ac2625fd8a30c96383ddbe84d2659b3d1d69833a9a6",
+      "byteSize": 720
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-math-g1-lower-quantity-relations-unit-review-independent-precise-v9/authoring-evidence/model-turn-context.jsonl",
+      "sha256": "12d217c69e2d0df4864b2cdb51b4d96b788cc08256d1e6f19bfe2650b6ba9a24",
+      "byteSize": 720
+    }
+  ],
+  "authoredFiles": [
+    {
+      "path": "lesson.json",
+      "sha256": "4d031a0bcecf75155016f158c6f670721287758c6c2292dad43fc756555cf034",
+      "byteSize": 29842,
+      "parentSha256": "9c6bffbeb89d712009e4835d9ee75a1ee5b94e17298cb623c84dd96416923308",
+      "authorship": "this_model_precision_revision"
+    },
+    {
+      "path": "identity.json",
+      "sha256": "45349b2b7bf8e49bcf98c8a2c661427fdac42186f7e6175596de70d8e90ee395",
+      "byteSize": 1124,
+      "parentSha256": "f8821bc11034e60be41f7b5976f3c091f19c86c532bf6ae3f28eb7de2079e519",
+      "authorship": "this_model_precision_revision"
+    },
+    {
+      "path": "brief.json",
+      "sha256": "af17d0f4a211c18dcc33031b1703709bc6774a92e2e992bea52f8a66950219c7",
+      "byteSize": 11391,
+      "parentSha256": "409718b7e6ff873b545648ab56b061595e8ba26ec3a8f102103130b65d4fbc0b",
+      "authorship": "this_model_precision_revision"
+    },
+    {
+      "path": "diagrams.py",
+      "sha256": "6650555397e993a1eddd76cd86ebc5a64c3f25e09fc00dff8dd95af675d4c9da",
+      "byteSize": 16979,
+      "parentSha256": "6650555397e993a1eddd76cd86ebc5a64c3f25e09fc00dff8dd95af675d4c9da",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "asset-sources.json",
+      "sha256": "e8564dc68613c233e38d739cad0a7f4b3f063e7dc5662ae87b590f1c18301f5f",
+      "byteSize": 24734,
+      "parentSha256": "e8564dc68613c233e38d739cad0a7f4b3f063e7dc5662ae87b590f1c18301f5f",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "pages/aim-at-the-needed-count.css",
+      "sha256": "71c366560824bfea19968aaad27134df53f56dff170141e8524a21e99c67c5c0",
+      "byteSize": 32,
+      "parentSha256": "71c366560824bfea19968aaad27134df53f56dff170141e8524a21e99c67c5c0",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "pages/aim-at-the-needed-count.html",
+      "sha256": "61dced3ab84a5e5598fb06e0935239af321094e02c15df54356bc4ca9e3be841",
+      "byteSize": 356,
+      "parentSha256": "61dced3ab84a5e5598fb06e0935239af321094e02c15df54356bc4ca9e3be841",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "pages/aim-at-the-needed-count.js",
+      "sha256": "646d60add1a096ceb7237a6eef103084ab4321723816af62d2baf40c152fbc89",
+      "byteSize": 8177,
+      "parentSha256": "d5c213efca033e4bbd01a09af5d9e6d05b363aaaa9c11cd2a52258014a420ca7",
+      "authorship": "this_model_precision_revision"
+    },
+    {
+      "path": "pages/sort-the-unknown.css",
+      "sha256": "71c366560824bfea19968aaad27134df53f56dff170141e8524a21e99c67c5c0",
+      "byteSize": 32,
+      "parentSha256": "71c366560824bfea19968aaad27134df53f56dff170141e8524a21e99c67c5c0",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "pages/sort-the-unknown.html",
+      "sha256": "61cf17442938d3eb418bdd9cfc1781b66a18f25f4235b44c9e36a0c700d42e7a",
+      "byteSize": 346,
+      "parentSha256": "61cf17442938d3eb418bdd9cfc1781b66a18f25f4235b44c9e36a0c700d42e7a",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "pages/sort-the-unknown.js",
+      "sha256": "6dd9397fd3a8c88139e2446cda4c0143ce3d2d920872aa031864395799571a5b",
+      "byteSize": 8744,
+      "parentSha256": "6dd9397fd3a8c88139e2446cda4c0143ce3d2d920872aa031864395799571a5b",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "tests/game_rules.test.cjs",
+      "sha256": "3504b1446a55372e7e5f9494a2f5a15f47b2d3fa0b09e2bf07832f1bf640746e",
+      "byteSize": 6797,
+      "parentSha256": "3504b1446a55372e7e5f9494a2f5a15f47b2d3fa0b09e2bf07832f1bf640746e",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "tests/test_math_content.py",
+      "sha256": "03040bd860fb681a4a35d6a6858203501623189c76575bba179942bce82fe434",
+      "byteSize": 11964,
+      "parentSha256": "b73359736e58245ae0af0ac141dbf764ead491586831cb215661558b3cb5fa9e",
+      "authorship": "this_model_precision_revision"
+    },
+    {
+      "path": "assets/aligned-gap.png",
+      "sha256": "87d0cc9af79d85723535cf0e9de7313c1f1fc5a28cde9d857451fc17acc21979",
+      "byteSize": 31740,
+      "parentSha256": "87d0cc9af79d85723535cf0e9de7313c1f1fc5a28cde9d857451fc17acc21979",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/child-11-plus-4.png",
+      "sha256": "335840549724719204cb4899f30591613be211d548938136ac31e7893b0ee02c",
+      "byteSize": 6864,
+      "parentSha256": "335840549724719204cb4899f30591613be211d548938136ac31e7893b0ee02c",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-10.png",
+      "sha256": "b4ae836ac512f013cf0696427b8e9cd7a4def2af185d57b93336426288efb26f",
+      "byteSize": 6980,
+      "parentSha256": "b4ae836ac512f013cf0696427b8e9cd7a4def2af185d57b93336426288efb26f",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-11.png",
+      "sha256": "d833c1eee0798ee87d18ec51ed60bace189be2307f3b464759b858322d83465f",
+      "byteSize": 3329,
+      "parentSha256": "d833c1eee0798ee87d18ec51ed60bace189be2307f3b464759b858322d83465f",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-12.png",
+      "sha256": "945cbfa3749c02ed3df607af93167d3dc70787331f12ebe90b4a373124785378",
+      "byteSize": 6382,
+      "parentSha256": "945cbfa3749c02ed3df607af93167d3dc70787331f12ebe90b4a373124785378",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-15.png",
+      "sha256": "16a3bc8cf0f625c975bb71449c886c71665fd6b3ecec88d00e6cb3c2a7e38abe",
+      "byteSize": 6828,
+      "parentSha256": "16a3bc8cf0f625c975bb71449c886c71665fd6b3ecec88d00e6cb3c2a7e38abe",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-17.png",
+      "sha256": "07ad6a7fd19103bade8554c593f0761c0130aed4af3e4289079b2e34c426d864",
+      "byteSize": 5263,
+      "parentSha256": "07ad6a7fd19103bade8554c593f0761c0130aed4af3e4289079b2e34c426d864",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-19.png",
+      "sha256": "69b489b275a4679a68b74c171ee5bc300185986b972f42d69eedc3d7012d8cd4",
+      "byteSize": 7697,
+      "parentSha256": "69b489b275a4679a68b74c171ee5bc300185986b972f42d69eedc3d7012d8cd4",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-2.png",
+      "sha256": "6d971fdaa73c40e85870a741475382b6add484edb3bc0978cc8fd7f49d1b2557",
+      "byteSize": 5445,
+      "parentSha256": "6d971fdaa73c40e85870a741475382b6add484edb3bc0978cc8fd7f49d1b2557",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-26.png",
+      "sha256": "7dc8fb145d92dfcca8db2a8e48666f9f53d3935fe6f7d294f95739826e806e93",
+      "byteSize": 9571,
+      "parentSha256": "7dc8fb145d92dfcca8db2a8e48666f9f53d3935fe6f7d294f95739826e806e93",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-3.png",
+      "sha256": "d9b1bf850e31b2b2ed482eb87915143e95c7a2e66c8725a838f90a6f744ed3cf",
+      "byteSize": 6389,
+      "parentSha256": "d9b1bf850e31b2b2ed482eb87915143e95c7a2e66c8725a838f90a6f744ed3cf",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-31.png",
+      "sha256": "1bc7090b2fbd7a21b7624ba885e15920fee7e1207b2855569a0ead5b103c481b",
+      "byteSize": 7389,
+      "parentSha256": "1bc7090b2fbd7a21b7624ba885e15920fee7e1207b2855569a0ead5b103c481b",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-33.png",
+      "sha256": "e3a2713b631d6512fb765da79a471cee5e62f3d368343ebcbbd2fbe9240ffe46",
+      "byteSize": 6579,
+      "parentSha256": "e3a2713b631d6512fb765da79a471cee5e62f3d368343ebcbbd2fbe9240ffe46",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-4.png",
+      "sha256": "d86d90adac56d942a79d80a409e98dde984518a14065876aabc5739f7b44ba69",
+      "byteSize": 3989,
+      "parentSha256": "d86d90adac56d942a79d80a409e98dde984518a14065876aabc5739f7b44ba69",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-41.png",
+      "sha256": "a8f95c8e60db0c3d54db27e42c03595f607b2f5de4e785f69d9c27dfcbae0e60",
+      "byteSize": 4970,
+      "parentSha256": "a8f95c8e60db0c3d54db27e42c03595f607b2f5de4e785f69d9c27dfcbae0e60",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-42.png",
+      "sha256": "55757c06c17a303b15d843c019f48fb1ef1b367eb51a2d0f71355749e8c93e77",
+      "byteSize": 7133,
+      "parentSha256": "55757c06c17a303b15d843c019f48fb1ef1b367eb51a2d0f71355749e8c93e77",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-5.png",
+      "sha256": "b5b1e4cac187cda10ece9e784f84f8adaf0cab81b0ae1927d2fc09c28cd254d3",
+      "byteSize": 5842,
+      "parentSha256": "b5b1e4cac187cda10ece9e784f84f8adaf0cab81b0ae1927d2fc09c28cd254d3",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-6.png",
+      "sha256": "60b696409ca02a2875307397c20a6cb121ceee638ab37054ea800881f6907717",
+      "byteSize": 6676,
+      "parentSha256": "60b696409ca02a2875307397c20a6cb121ceee638ab37054ea800881f6907717",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-7.png",
+      "sha256": "b5b4d842c3481582e79700ed41d3794dd8b3a482e9ff101ba410a89a1792d2f2",
+      "byteSize": 4233,
+      "parentSha256": "b5b4d842c3481582e79700ed41d3794dd8b3a482e9ff101ba410a89a1792d2f2",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-8.png",
+      "sha256": "af281baf35c6590c9dd32dbb0f12f3d7e621ffb39414a76cbf20281dab8ca4b3",
+      "byteSize": 6746,
+      "parentSha256": "af281baf35c6590c9dd32dbb0f12f3d7e621ffb39414a76cbf20281dab8ca4b3",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/count-9.png",
+      "sha256": "91b629bfd19eb09e538ee7e0ff8d3e4ad5fc6c4f834c8124d440de9abd7ccaed",
+      "byteSize": 6637,
+      "parentSha256": "91b629bfd19eb09e538ee7e0ff8d3e4ad5fc6c4f834c8124d440de9abd7ccaed",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/covered-part.png",
+      "sha256": "b088a54a1f1929c39725108ca6b1565c0af7e8c80224adde2fa974bf98aad050",
+      "byteSize": 25272,
+      "parentSha256": "b088a54a1f1929c39725108ca6b1565c0af7e8c80224adde2fa974bf98aad050",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/dock-gap.png",
+      "sha256": "78459144160c3d77239054382fc7cdcfd427c94297efe69897a32eb97175d703",
+      "byteSize": 7139,
+      "parentSha256": "78459144160c3d77239054382fc7cdcfd427c94297efe69897a32eb97175d703",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/dock-part.png",
+      "sha256": "52860bdd3345a0d829866aca22770708cf211701b1b08d8866e8b9532636779f",
+      "byteSize": 8091,
+      "parentSha256": "52860bdd3345a0d829866aca22770708cf211701b1b08d8866e8b9532636779f",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/dock-whole.png",
+      "sha256": "5b868afe47931f65743e656b18f5babbfaec1e66e4c12b4262fc75c402fbae1b",
+      "byteSize": 7969,
+      "parentSha256": "5b868afe47931f65743e656b18f5babbfaec1e66e4c12b4262fc75c402fbae1b",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/independent-questions.png",
+      "sha256": "451268d95f0a37fddcb75b6645e1b7b3280715058bc332ea6709439b09bd1e81",
+      "byteSize": 40927,
+      "parentSha256": "451268d95f0a37fddcb75b6645e1b7b3280715058bc332ea6709439b09bd1e81",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/library-cart.png",
+      "sha256": "5ab2ceac1cb1536ae4ba45e8f023dc878bbb86a236dd944ab44e418a9f9fb393",
+      "byteSize": 7764,
+      "parentSha256": "5ab2ceac1cb1536ae4ba45e8f023dc878bbb86a236dd944ab44e418a9f9fb393",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/library-marble.png",
+      "sha256": "48b7058272795e53f6610262bcb56f1fc9cd98c022b028a65a8aed8fda8b5846",
+      "byteSize": 12089,
+      "parentSha256": "48b7058272795e53f6610262bcb56f1fc9cd98c022b028a65a8aed8fda8b5846",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/library-reward.png",
+      "sha256": "90ee4ac636eea0e1624d6c4b1537144e4c67c6b30218bbaa2dd5b62535f918a3",
+      "byteSize": 2583,
+      "parentSha256": "90ee4ac636eea0e1624d6c4b1537144e4c67c6b30218bbaa2dd5b62535f918a3",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/life-comparison.png",
+      "sha256": "2c7523f2331655c823e015076fd4dbe50b15f875c9eb2b7eb2ad3c3067818dcb",
+      "byteSize": 28352,
+      "parentSha256": "2c7523f2331655c823e015076fd4dbe50b15f875c9eb2b7eb2ad3c3067818dcb",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/longer-shelf.png",
+      "sha256": "ffd81b26a2c23066e643f57a766e8b9b9de3f9af87c88fb6f5d8259b920f10a6",
+      "byteSize": 30198,
+      "parentSha256": "ffd81b26a2c23066e643f57a766e8b9b9de3f9af87c88fb6f5d8259b920f10a6",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/marble-start.png",
+      "sha256": "b1ad9bee6b75c50fb60b88626290abdf573ddf884891c9ba5e7c99049d7a91c4",
+      "byteSize": 15114,
+      "parentSha256": "b1ad9bee6b75c50fb60b88626290abdf573ddf884891c9ba5e7c99049d7a91c4",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/middle-answer.png",
+      "sha256": "7b9867e9ec7a7e947c7351301a7989c0845b87bb8fd10689e3ff77355a4f92b3",
+      "byteSize": 48169,
+      "parentSha256": "7b9867e9ec7a7e947c7351301a7989c0845b87bb8fd10689e3ff77355a4f92b3",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/north-26-plus-7.png",
+      "sha256": "b17241ca17ba6b59f89a6eb0902345b52f1f219b3923102d9c1b73e048fdffb3",
+      "byteSize": 8810,
+      "parentSha256": "b17241ca17ba6b59f89a6eb0902345b52f1f219b3923102d9c1b73e048fdffb3",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/quiz-gap.png",
+      "sha256": "09a2c1cb7e57241db49bd6fef02d891ace4dac7ba47e22a7ecd06e3bf324ca3e",
+      "byteSize": 20452,
+      "parentSha256": "09a2c1cb7e57241db49bd6fef02d891ace4dac7ba47e22a7ecd06e3bf324ca3e",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/quiz-larger.png",
+      "sha256": "e97a8e4790d3ccab91fe94637fd7663add88e18e8f4b2781e9ebc7b1e3a6505e",
+      "byteSize": 18488,
+      "parentSha256": "e97a8e4790d3ccab91fe94637fd7663add88e18e8f4b2781e9ebc7b1e3a6505e",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/quiz-middle.png",
+      "sha256": "4c811a6cb475957201425a132416b8dda24746e6edd9f55f7b36f04c14700722",
+      "byteSize": 29156,
+      "parentSha256": "4c811a6cb475957201425a132416b8dda24746e6edd9f55f7b36f04c14700722",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/quiz-pair-a.png",
+      "sha256": "0bf41ef1ffbb935a36bfd0116a321a5f6b07655058a9182f463b1e3d95b6de93",
+      "byteSize": 13810,
+      "parentSha256": "0bf41ef1ffbb935a36bfd0116a321a5f6b07655058a9182f463b1e3d95b6de93",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/quiz-pair-b.png",
+      "sha256": "27886ed2d52fb3d2277cdc599cfa6c770a536d30dda39eb9ba8b9ce4b78943be",
+      "byteSize": 14410,
+      "parentSha256": "27886ed2d52fb3d2277cdc599cfa6c770a536d30dda39eb9ba8b9ce4b78943be",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/quiz-pair-c.png",
+      "sha256": "d5af4397d8ec22fba84d80a15cb07518ea010d541d64755b02aa3a1c7700993b",
+      "byteSize": 13399,
+      "parentSha256": "d5af4397d8ec22fba84d80a15cb07518ea010d541d64755b02aa3a1c7700993b",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/quiz-part.png",
+      "sha256": "ccbee3d8181756593423cb35bed387c8d248cf220fd96c743994415d58a9de1e",
+      "byteSize": 15609,
+      "parentSha256": "ccbee3d8181756593423cb35bed387c8d248cf220fd96c743994415d58a9de1e",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/quiz-two-questions.png",
+      "sha256": "09a2c1cb7e57241db49bd6fef02d891ace4dac7ba47e22a7ecd06e3bf324ca3e",
+      "byteSize": 20452,
+      "parentSha256": "09a2c1cb7e57241db49bd6fef02d891ace4dac7ba47e22a7ecd06e3bf324ca3e",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/quiz-whole.png",
+      "sha256": "a200d0c722b6a5f0ca9df829754bfb72964c94c2e916566d4d0a1e7961492460",
+      "byteSize": 15394,
+      "parentSha256": "a200d0c722b6a5f0ca9df829754bfb72964c94c2e916566d4d0a1e7961492460",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/same-gap.png",
+      "sha256": "031aef366607187f7d2049055961e6ffc210a9f0df0c561d2ac555abdbf78f17",
+      "byteSize": 38208,
+      "parentSha256": "031aef366607187f7d2049055961e6ffc210a9f0df0c561d2ac555abdbf78f17",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/shorter-shelf.png",
+      "sha256": "1333ce2af80060560ce1be6a03d2c4c75375c040ac51a1be3c60ef598c41cbad",
+      "byteSize": 30163,
+      "parentSha256": "1333ce2af80060560ce1be6a03d2c4c75375c040ac51a1be3c60ef598c41cbad",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/smaller-24-minus-7.png",
+      "sha256": "4f6e12a5d91feba3d07f4f9fa54c1efe60d3358f9ad2f34291c609dc441fa3a4",
+      "byteSize": 8104,
+      "parentSha256": "4f6e12a5d91feba3d07f4f9fa54c1efe60d3358f9ad2f34291c609dc441fa3a4",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/sort-gap-1.png",
+      "sha256": "3ba904612af4b1544d7502d12c449d2213691a86cebaa678eb69a2ac6f6f47d8",
+      "byteSize": 8166,
+      "parentSha256": "3ba904612af4b1544d7502d12c449d2213691a86cebaa678eb69a2ac6f6f47d8",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/sort-gap-2.png",
+      "sha256": "b69e5582a9b49a61f72f8052adb9bc5b55ed932e61214a52dc7462f99743effb",
+      "byteSize": 8638,
+      "parentSha256": "b69e5582a9b49a61f72f8052adb9bc5b55ed932e61214a52dc7462f99743effb",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/sort-gap-3.png",
+      "sha256": "5cf0dc117bd409db085768d1e9a5af8b4f6519fc0904d8b4bd7f7fa1d7dc0c41",
+      "byteSize": 8087,
+      "parentSha256": "5cf0dc117bd409db085768d1e9a5af8b4f6519fc0904d8b4bd7f7fa1d7dc0c41",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/sort-part-2.png",
+      "sha256": "1e165a8f5982d3b2f4c2cf014768f6491a923c690c3d3543e903d08a1b33e307",
+      "byteSize": 8460,
+      "parentSha256": "1e165a8f5982d3b2f4c2cf014768f6491a923c690c3d3543e903d08a1b33e307",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/sort-part-3a.png",
+      "sha256": "d493df264422ebe51de83aa41c6ccc4942faeebf1c36b30b128a9569270ed0d4",
+      "byteSize": 7870,
+      "parentSha256": "d493df264422ebe51de83aa41c6ccc4942faeebf1c36b30b128a9569270ed0d4",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/sort-part-3b.png",
+      "sha256": "26499a8fa8140aa7e9ab40fae0315158530416275590d56adf8a0bd19608d5bd",
+      "byteSize": 9069,
+      "parentSha256": "26499a8fa8140aa7e9ab40fae0315158530416275590d56adf8a0bd19608d5bd",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/sort-start.png",
+      "sha256": "64b71a759ab97ca16f1111433ec4b31b3d019b42310e414b71deea460ff4caf8",
+      "byteSize": 14407,
+      "parentSha256": "64b71a759ab97ca16f1111433ec4b31b3d019b42310e414b71deea460ff4caf8",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/sort-whole-1.png",
+      "sha256": "49e1600120efb93a2e7002df28158595f7d20435b38a04b380a53892ecf68fe6",
+      "byteSize": 7617,
+      "parentSha256": "49e1600120efb93a2e7002df28158595f7d20435b38a04b380a53892ecf68fe6",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/sort-whole-2.png",
+      "sha256": "6720b87dea07e3fc91b0983ce28994631d79820521409717452ec6c0e55b1647",
+      "byteSize": 7568,
+      "parentSha256": "6720b87dea07e3fc91b0983ce28994631d79820521409717452ec6c0e55b1647",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/sort-whole-3.png",
+      "sha256": "8a4bffc9419b6dfd2c6713d82154d66ba9b082c408d2f6ab841071937f50e433",
+      "byteSize": 7459,
+      "parentSha256": "8a4bffc9419b6dfd2c6713d82154d66ba9b082c408d2f6ab841071937f50e433",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/teacher-14-minus-6.png",
+      "sha256": "74ad4896894681f64fbd08af42ada7b9107d50d1131aadf70bd805f5750a3f77",
+      "byteSize": 7856,
+      "parentSha256": "74ad4896894681f64fbd08af42ada7b9107d50d1131aadf70bd805f5750a3f77",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/total-24-plus-17.png",
+      "sha256": "cc44354bf689853ae63d74b34d3b27d50278acefb4b29a010d8719f36fdeb139",
+      "byteSize": 8360,
+      "parentSha256": "cc44354bf689853ae63d74b34d3b27d50278acefb4b29a010d8719f36fdeb139",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/two-baskets.png",
+      "sha256": "bd1aed1181957698440343f8b7d1da900c0262b0da5d1a748ce3ad23660c3add",
+      "byteSize": 25093,
+      "parentSha256": "bd1aed1181957698440343f8b7d1da900c0262b0da5d1a748ce3ad23660c3add",
+      "authorship": "same_author_preserved"
+    },
+    {
+      "path": "assets/west-35-minus-9.png",
+      "sha256": "a309ae1086ecc07402f7d39bfbcb691d230dd7e1bc157c88b6b36c870cdad592",
+      "byteSize": 9576,
+      "parentSha256": "a309ae1086ecc07402f7d39bfbcb691d230dd7e1bc157c88b6b36c870cdad592",
+      "authorship": "same_author_preserved"
+    }
+  ],
+  "changedFiles": [
+    "lesson.json",
+    "identity.json",
+    "brief.json",
+    "pages/aim-at-the-needed-count.js",
+    "tests/test_math_content.py"
+  ],
+  "candidateCompilation": [
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/pep-math-g1-lower-quantity-relations-unit-review/independent-precise-v9/candidate/draft.json",
+      "sha256": "63ffe881307abe09b6a5f0bf01cc348d54b6f747a7fb67302081beceb7fcb448",
+      "byteSize": 204958
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/pep-math-g1-lower-quantity-relations-unit-review/independent-precise-v9/candidate/lines.json",
+      "sha256": "54b98033bf154d9820a44d2f6e9322ed7762a9977dd73b255bf88af9ae057c12",
+      "byteSize": 14159
+    }
+  ],
+  "paidTtsRequests": 0,
+  "independentReviewStatus": "pending_minimal_delta",
+  "nativeRuntimeRebindStatus": "pending_current_body_stock_sequence"
+}

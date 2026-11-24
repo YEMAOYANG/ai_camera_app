@@ -1,0 +1,328 @@
+K.ready({"title": "听两句，帮衣服找主人", "sub": "先听取什么，再听送给谁。"});
+
+const shoreOptions=K.gameTemplates.listenDelivery({
+  "art": {
+    "backdrop": "__IMG:shore-stage__",
+    "sticker": "__IMG:shore-sticker__",
+    "frames": [
+      "__IMG:shore-van__",
+      "__IMG:shore-van-run__",
+      "__IMG:shore-traffic__"
+    ],
+    "icons": {
+      "under": "__IMG:shore-pick-under__",
+      "beside": "__IMG:shore-pick-beside__",
+      "navy": "__IMG:shore-navy-pair__",
+      "socks": "__IMG:shore-socks__",
+      "leo": "__IMG:shore-leo__",
+      "nina": "__IMG:shore-nina__"
+    }
+  },
+  "voiceLead": true,
+  "stepVoiceLead": true,
+  "doneText": "衣物都送回来了！",
+  "cues": [
+    {
+      "goal": "under",
+      "steps": [
+        "under",
+        "her-shorts"
+      ],
+      "hint": "route-hint",
+      "hint2": "route-help",
+      "praise": "route-good"
+    },
+    {
+      "goal": "navy",
+      "steps": [
+        "navy",
+        "her-shoes",
+        "socks",
+        "his-socks"
+      ],
+      "hint": "route-hint",
+      "hint2": "route-help",
+      "praise": "route-good"
+    },
+    {
+      "goal": "under",
+      "steps": [
+        "under",
+        "her-shorts",
+        "socks",
+        "his-socks",
+        "navy",
+        "her-shoes"
+      ],
+      "hint": "route-hint",
+      "hint2": "route-help",
+      "praise": "route-good"
+    }
+  ],
+  "levels": [
+    {
+      "pickup": [
+        [
+          "under",
+          3
+        ],
+        [
+          "beside",
+          4
+        ],
+        [
+          "navy",
+          7
+        ]
+      ],
+      "drop": [
+        [
+          "leo",
+          2
+        ],
+        [
+          "nina",
+          6
+        ]
+      ],
+      "orders": [
+        [
+          "under",
+          "nina"
+        ]
+      ],
+      "step": 0.33,
+      "lanes": [
+        {
+          "row": 2,
+          "speed": 0.87,
+          "spacing": 5.8,
+          "phase": 0
+        }
+      ],
+      "hints": [
+        "先听清衣物。要是说了鸭子，再核对位置。",
+        "停一停重听，再看发亮的图。"
+      ]
+    },
+    {
+      "pickup": [
+        [
+          "navy",
+          2
+        ],
+        [
+          "socks",
+          5
+        ],
+        [
+          "beside",
+          7
+        ]
+      ],
+      "drop": [
+        [
+          "leo",
+          2
+        ],
+        [
+          "nina",
+          6
+        ]
+      ],
+      "orders": [
+        [
+          "navy",
+          "nina"
+        ],
+        [
+          "socks",
+          "leo"
+        ]
+      ],
+      "step": 0.28,
+      "lanes": [
+        {
+          "row": 1,
+          "speed": -1.12,
+          "spacing": 5,
+          "phase": 2
+        },
+        {
+          "row": 3,
+          "speed": 1.22,
+          "spacing": 4.8,
+          "phase": 1
+        }
+      ],
+      "hints": [
+        "先听清衣物。要是说了鸭子，再核对位置。",
+        "停一停重听，再看发亮的图。"
+      ]
+    },
+    {
+      "pickup": [
+        [
+          "beside",
+          1
+        ],
+        [
+          "under",
+          3
+        ],
+        [
+          "navy",
+          5
+        ],
+        [
+          "socks",
+          8
+        ]
+      ],
+      "drop": [
+        [
+          "leo",
+          2
+        ],
+        [
+          "nina",
+          6
+        ]
+      ],
+      "orders": [
+        [
+          "under",
+          "nina"
+        ],
+        [
+          "socks",
+          "leo"
+        ],
+        [
+          "navy",
+          "nina"
+        ]
+      ],
+      "step": 0.23,
+      "lanes": [
+        {
+          "row": 1,
+          "speed": 1.2,
+          "spacing": 4.8,
+          "phase": 0
+        },
+        {
+          "row": 2,
+          "speed": -1.42,
+          "spacing": 4.7,
+          "phase": 1
+        },
+        {
+          "row": 3,
+          "speed": 1.51,
+          "spacing": 4.8,
+          "phase": 4
+        }
+      ],
+      "hints": [
+        "先听清衣物。要是说了鸭子，再核对位置。",
+        "停一停重听，再看发亮的图。"
+      ]
+    }
+  ]
+});
+
+// These course pictures expose only actual public game state. The approved
+// template still owns input, collision, scoring, hints, pilot and reset.
+function shoreOverlaps(a,b){return Math.min(a.left+a.width,b.left+b.width)>Math.max(a.left,b.left)&&Math.min(a.top+a.height,b.top+b.height)>Math.max(a.top,b.top);}
+function shoreLayout(kind,board,width,height,controls){
+  const count=kind==='catch'?5:7,w=kind==='catch'?64:96;
+  if(controls.length!==count||width<420||height<188)return null;
+  const utilities=controls.filter(r=>r.right<board.left);
+  if(utilities.length!==2)return null;
+  const left=Math.max(...utilities.map(r=>r.right))+4;
+  const inkLeft=board.left+(kind==='catch'?44:253)*board.width/1280;
+  const boxes=[{left,top:4,width:w,height:86},{left,top:102,width:w,height:86}];
+  if(left+w>inkLeft||boxes.some(b=>b.top+b.height>height||controls.some(c=>shoreOverlaps(b,c))))return null;
+  return {left,width:w,boxes};
+}
+async function shoreDecode(images){
+  await Promise.all(images.map(async image=>{await image.decode();if(!image.complete||!image.naturalWidth||!image.naturalHeight)throw new Error('衣物图片未能解码');}));return true;
+}
+function shoreOpaquePixels(data){let count=0;for(let i=3;i<data.length;i+=4)if(data[i]>=32)count++;return count;}
+function shoreImageInk(el,x,y,w,h){return shoreOpaquePixels(el.getContext('2d').getImageData(x*2,y*2,w*2,h*2).data);}
+function shorePictures(sources){return Object.fromEntries(Object.entries(sources).map(([key,src])=>{const image=new Image();image.src=src;return [key,image];}));}
+function shoreFit(c,image,x,y,width,height,mirror=false){
+  if(!image?.complete||!image.naturalWidth)return false;
+  const scale=Math.min(width/image.naturalWidth,height/image.naturalHeight),w=image.naturalWidth*scale,h=image.naturalHeight*scale;
+  c.save();if(mirror){c.translate(2*x+width,0);c.scale(-1,1);}
+  c.drawImage(image,x+(width-w)/2,y+(height-h)/2,w,h);c.restore();return true;
+}
+function shoreForeground(kind,options,setup){
+  if(typeof document==='undefined'||!document.body)return;
+  const style=document.createElement('style');style.textContent='body > .shore-picture{position:fixed;z-index:6;box-sizing:border-box;pointer-events:none;background:#fff3d8;border:2px solid #315c49;border-radius:7px}body > .shore-picture[hidden]{display:none!important}body > .shore-anchor{position:fixed;z-index:7;pointer-events:none}.shore-picture.teach-hl,.shore-anchor.teach-hl{animation:none!important;outline:3px solid #ff6b35!important;outline-offset:0!important;border-radius:6px}';document.head.append(style);
+  const w=kind==='catch'?64:96;
+  function canvas(id,label){const el=K.$('#'+id)||document.createElement('canvas');el.id=id;el.className='shore-picture';el.width=w*2;el.height=172;el.hidden=true;el.setAttribute('role','img');el.setAttribute('aria-label',label);el.setAttribute('data-registered-picture-view','shore-clothes');Object.assign(el.style,{width:w+'px',height:'86px'});document.body.append(el);return el;}
+  function anchor(id){const el=K.$('#'+id)||document.createElement('span');el.id=id;el.className='shore-anchor';el.setAttribute('aria-hidden','true');document.body.append(el);return el;}
+  function place(el,r){Object.assign(el.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',transform:'none'});}
+  function paint(el,draw){const c=el.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,el.width,el.height);c.setTransform(2,0,0,2,0,0);return draw(c,w,86);}
+  function complete(el){const r=el.getBoundingClientRect();return !el.hidden&&r.width===w&&r.height===86&&r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight;}
+  const api=setup({canvas,anchor,place,paint,complete,width:w});
+  let decoded=false,decodeError=null,ready=false,lastControls=[],world=null;
+  shoreDecode(api.images).then(()=>{decoded=true;}).catch(error=>{decodeError=error;});
+  const update=options.update,drawTop=options.drawTop;
+  options.update=function(game,dt){if(decodeError)throw decodeError;if(!decoded||!ready)return;return update?.call(this,game,dt);};
+  options.drawTop=function(game,c){
+    const board=K.stage().getBoundingClientRect(),scale=board.width/1280;
+    const controls=[...document.querySelectorAll('.arc-key')].map(el=>el.getBoundingClientRect()).filter(r=>r.width>0&&r.height>0).map(({left,top,right,bottom,width,height})=>({left,top,right,bottom,width,height}));
+    if(controls.length===(kind==='catch'?5:7))lastControls=controls;
+    const compact=innerWidth>=420&&innerHeight>=188&&scale<.36;
+    const layout=compact?shoreLayout(kind,board,innerWidth,innerHeight,lastControls):null;
+    ready=!compact||!!layout;
+    const clear=['#ready','#finish','#gcard'].every(id=>{const n=K.$(id);return !n||n.classList.contains('gone');});
+    const visible=compact&&!!layout&&decoded&&clear&&['play','between'].includes(game.state);
+    if(world!==game.data.w){world=game.data.w;api.reset();}
+    if(!compact)drawTop?.call(this,game,c);
+    api.draw(game,c,{visible,layout,board,scale,controls:lastControls});
+  };
+}
+
+function shoreDeliveryView(game,ownerTeaching=false,stationTeaching=false){
+  const {w,level}=game.data||{};if(!w||!level)return {station:null,carried:null,owners:false};
+  const teacher=game.auto&&game.level===0;
+  const order=level.orders[w.order];
+  const publicGoods=[...w.goods.entries()].sort((a,b)=>Math.abs(a[1]-w.col)-Math.abs(b[1]-w.col)||a[1]-b[1]);
+  const teacherGood=teacher&&order?{key:order[0],col:w.goods.get(order[0])}:null;
+  return {station:w.carried?null:(teacherGood||(w.row===4&&publicGoods[0]?{key:publicGoods[0][0],col:publicGoods[0][1]}:null)),carried:w.carried,owners:true,heading:w.heading};
+}
+shoreForeground('delivery',shoreOptions,({canvas,anchor,place,paint,complete})=>{
+  const images=shorePictures({under:'__IMG:shore-pick-under__',beside:'__IMG:shore-pick-beside__',navy:'__IMG:shore-navy-pair__',socks:'__IMG:shore-socks__',shorts:'__IMG:shore-teal-shorts__',leo:'__IMG:shore-leo__',nina:'__IMG:shore-nina__',van:'__IMG:shore-van__'});
+  const station=canvas('shore-delivery-station','当前车旁公开取货点的衣物和参照位置'),owners=canvas('shore-delivery-owners','两位公开收件人的照片'),carried=canvas('shore-delivery-carried','车上实际已经取到的衣物');
+  const nina=anchor('shore-nina-public'),pad=anchor('demo-deliver-pad');
+  let stationKey=null,carriedKey=null,ownerPainted=false,pointed=null;
+  return {images:Object.values(images),reset(){stationKey=null;carriedKey=null;ownerPainted=false;pointed=null;for(const el of [station,owners,carried,nina])el.classList.remove('teach-hl');},
+    draw(game,c,{visible,layout,board,scale,controls}){
+      const view=shoreDeliveryView(game,nina.classList.contains('teach-hl'),station.classList.contains('teach-hl'));
+      if(layout){place(station,layout.boxes[0]);place(owners,view.carried?layout.boxes[0]:layout.boxes[1]);place(carried,layout.boxes[1]);place(nina,{left:layout.left+49,top:(view.carried?4:102)+5,width:43,height:50});}
+      if(view.station&&stationKey!==view.station.key&&paint(station,c=>shoreFit(c,images[view.station.key],4,4,88,78)))stationKey=view.station.key;
+      if(!ownerPainted)ownerPainted=paint(owners,c=>shoreFit(c,images.leo,4,4,42,50)&&shoreFit(c,images.nina,49,4,42,50)&&shoreFit(c,images.van,29,59,38,22));
+      const key=view.carried?view.carried+':'+(view.heading==='left'):null;
+      if(key&&carriedKey!==key&&paint(carried,c=>{
+        const good=view.carried==='under'||view.carried==='beside'?images.shorts:images[view.carried];
+        c.strokeStyle='#2c7085';c.lineWidth=1.5;c.beginPath();c.moveTo(51,39);c.lineTo(56,39);c.lineTo(56,58);c.lineTo(70,58);c.stroke();
+        return shoreFit(c,good,3,7,48,66)&&shoreFit(c,images.van,54,12,38,60,view.heading==='left');
+      }))carriedKey=key;
+      station.hidden=!visible||!!view.carried||!view.station;owners.hidden=!visible||!ownerPainted;carried.hidden=!visible||!key||carriedKey!==key;
+      nina.hidden=owners.hidden;
+      const buttons=controls.slice(2);if(buttons.length){const l=Math.min(...buttons.map(r=>r.left)),t=Math.min(...buttons.map(r=>r.top)),r=Math.max(...buttons.map(r=>r.right)),b=Math.max(...buttons.map(r=>r.bottom));place(pad,{left:l,top:t,width:r-l,height:b-t});}
+      if(visible&&view.station){c.save();c.strokeStyle='#2c7085';c.lineWidth=2/scale;c.strokeRect(253+(view.station.col+.5)*86-38,149+4.5*86-39,76,78);c.restore();}
+      if(visible&&game.auto&&game.level===0&&game.state==='between'){
+        if(!view.carried||carriedKey!==key||!complete(carried)||shoreImageInk(carried,5,9,44,62)<256||shoreImageInk(carried,56,16,34,50)<128)throw new Error('真实载物图尚未完整绘出');
+        if(pointed!==game.data.w){K.highlight('#shore-delivery-carried');pointed=game.data.w;}
+      }
+    }};
+});
+
+K.game(shoreOptions);
+const shoreSetState=K.onState;
+K.onState=(state,content)=>{shoreSetState(state,content);if(state.pause===false||state.demo===false)for(const el of K.$$('.teach-hl'))el.classList.remove('teach-hl');};

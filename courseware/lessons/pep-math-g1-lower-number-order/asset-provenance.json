@@ -1,6 +1,6 @@
 {
   "schemaVersion": "mira.courseware.asset-provenance.v1",
-  "visualPhase": "exact_diagrams_complete_illustrated_game_art_pending_disk",
+  "visualPhase": "formal_illustrations_reviewed_at_640px_prevoice",
   "numberPlan": {
     "rows": 10,
     "columns": 10,
@@ -4522,6 +4522,159 @@
         "hidden": [],
         "route": []
       }
+    },
+    "ticket-hall": {
+      "path": "assets/ticket-hall.png",
+      "file": "assets/ticket-hall.png",
+      "kind": "codex-builtin-imagegen",
+      "source": "Codex built-in image_gen",
+      "sha256": "08e43dfac9cf1c385b5abd52ac0fe1128d904d60931ddc5b5bc5e619843927ee",
+      "generatedSource": "art-source/ticket-hall-imagegen.png",
+      "generatedSourceSha256": "20c773bb7cbe66e22e2ab743e2ec4aa441239bbfbf92e2aa92984e1583c35eec",
+      "prompt": "A wide simple detailed-enough 2D picture-book background for a first grade school math lesson, Chinese elementary exhibition hall ticket desk. Friendly small indoor museum exhibit lobby, low ticket counter on far right, a few blank cream tickets gently fluttering near the counter, simple backdrop of warm paper colored display shelves at right edge. Main center and left clear visually and light warm cream. Muted evergreen, wheat ochre, faded blue, warm cream palette. Dry watercolor and matte cut paper feel, crisp outlines, cheerful and genuinely quiet schoolbook aesthetics. Near-flat square-on side-view composition. Absolutely no lettering, symbols, numerals, grid, counters, arrows, digital UI or recognizable person. Wide landscape 3:2. Unique standalone art.",
+      "promptSha256": "fa5f4648e2098c9e110d17b4f09fe7bf586e2e9c70e9ebc0a4b89bc15e353d68",
+      "usedBy": [
+        "tickets-in-the-wind"
+      ],
+      "visualReview": "640px context verified; formal art legible, no crop or distortion of instructional diagrams",
+      "visualEvidence": [
+        "opening-unchanged-from-v3-native.png"
+      ]
+    },
+    "ticket-hop": {
+      "path": "assets/ticket-hop.png",
+      "file": "assets/ticket-hop.png",
+      "kind": "codex-builtin-imagegen",
+      "source": "Codex built-in image_gen",
+      "sha256": "20697c5cb62d46c4726cb47dbe11c0567558dc3c56f1392b171fac6d16917421",
+      "generatedSource": "art-source/ticket-hop-imagegen.png",
+      "generatedSourceSha256": "7024c3d41f34fe3d48bac709c4ff70cc2a46d1bd266c3fa6987f4d723ccc4282",
+      "prompt": "Wide 3:2 landscape game backdrop for Chinese grade-one illustrated math, tiny school exhibition gallery, muted evergreen wall trim and warm ivory walls, small quiet suggestion of a ticket kiosk far off at the left edge, light wooden floor strip at bottom, tiny amber hanging pendant along rightmost edge, open clear blank cream center for overlaid numeric platforms. Matte paper-cut children’s schoolbook illustration with restrained warm ochre and pine green. Strict straight-on stage view, soft visual hierarchy, no people, no text, numerals, logos, platforms, markings, shapes in the center, paths, or UI. Unique standalone image.",
+      "promptSha256": "f4f6217caf8c267d89ce828898a435d54eb0979a3b86674193434717dd51ec3f",
+      "usedBy": [
+        "counting-platforms"
+      ],
+      "visualReview": "640px context verified; formal art legible, no crop or distortion of instructional diagrams",
+      "sourceCrop": [
+        0,
+        80,
+        1536,
+        944
+      ],
+      "visualEvidence": [
+        "scene-counting-platforms-initial.png",
+        "scene-counting-platforms-demo.png",
+        "scene-counting-platforms-wrong.png",
+        "scene-counting-platforms-success.png"
+      ]
+    },
+    "ticket-drop": {
+      "path": "assets/ticket-drop.png",
+      "file": "assets/ticket-drop.png",
+      "kind": "codex-builtin-imagegen",
+      "source": "Codex built-in image_gen",
+      "sha256": "1c3c2fc712dd8f588733329b0dfb79d82acf7ff5f14929abcc7adb2a6f62c306",
+      "generatedSource": "art-source/ticket-drop-imagegen.png",
+      "generatedSourceSha256": "a011fd36055c4cb88deac9d80e9fdbacd1f2c2bc1eabc5645eeab46d185f5126",
+      "prompt": "Wide 3:2 landscape flat backdrop for a school museum's ticket sorting game for age six. Behind the game is a warmly lit illustrated ticket archive room: a quiet slightly desaturated ivory plaster wall, dark green narrow trim, illustrated softly lit display glass and ticket drawers at the far left and right edges only. Wide empty pale center for foreground tile UI, unobstructed. Paper-cut watercolor primary school book style, texture subtle, warm ochre, muted evergreen, cream. No people, no writing, no numerals, no grids, no floating objects, no UI or buttons. Unique image.",
+      "promptSha256": "8ab6e89abcf440bddbb8973db05277e82d5ab8550d61bfbcca8b653699662c83",
+      "usedBy": [
+        "match-the-next-floor"
+      ],
+      "visualReview": "640px context verified; formal art legible, no crop or distortion of instructional diagrams",
+      "sourceCrop": [
+        0,
+        80,
+        1536,
+        944
+      ],
+      "visualEvidence": [
+        "scene-match-the-next-floor-initial.png",
+        "scene-match-the-next-floor-demo.png",
+        "scene-match-the-next-floor-wrong.png",
+        "scene-match-the-next-floor-success.png"
+      ]
+    },
+    "ticket-robot-stand": {
+      "path": "assets/ticket-robot-stand.png",
+      "file": "assets/ticket-robot-stand.png",
+      "kind": "codex-builtin-imagegen",
+      "source": "Codex built-in image_gen",
+      "sha256": "3117962a8a89b8626c960c5cae9f874f821451349ee9c1489a2f935242fc206b",
+      "generatedSource": "art-source/ticket-robot-imagegen.png",
+      "generatedSourceSha256": "eb314bb3f7077cfc05999c752260cff0e7521de65fe6124dafa4f42b35bdb983",
+      "sourceCrop": [
+        161,
+        83,
+        574,
+        646
+      ],
+      "prompt": "Transparent-background 3-column one-row sprite sheet exactly three separated animation poses for the same small springy museum ticket robot in a warm Chinese first-grade math game. The robot is a tiny mint and dark pine-green metal ticket collector with ivory face, friendly dark eyes, two short boot feet and soft ochre trim. Identical body proportions and viewing angle, facing right. First pose standing, second pose taking a step, third pose leaping with both feet above ground. Each figure centered in own separate equal-width cell with copious completely transparent space between and around it. Flat matte gouache, subtle fine paper texture, crisply defined cut-paper edges, rich dark pine green and warm cream. No shadows, text, symbols, digits, ticket numerals, floor, pedestal, border, or background of any color. Wide landscape sheet.",
+      "promptSha256": "309169a5b7fcfeaa2d29f027e964797010f1899b86738cf089c156030ca647fa",
+      "usedBy": [
+        "counting-platforms"
+      ],
+      "visualReview": "640px context verified; formal art legible, no crop or distortion of instructional diagrams",
+      "visualEvidence": [
+        "scene-counting-platforms-initial.png",
+        "scene-counting-platforms-demo.png",
+        "scene-counting-platforms-wrong.png",
+        "scene-counting-platforms-success.png"
+      ]
+    },
+    "ticket-robot-step": {
+      "path": "assets/ticket-robot-step.png",
+      "file": "assets/ticket-robot-step.png",
+      "kind": "codex-builtin-imagegen",
+      "source": "Codex built-in image_gen",
+      "sha256": "43deb4489a04201e07956c6edf0698026ba375a153c05524a26fe048b1c9c54c",
+      "generatedSource": "art-source/ticket-robot-imagegen.png",
+      "generatedSourceSha256": "eb314bb3f7077cfc05999c752260cff0e7521de65fe6124dafa4f42b35bdb983",
+      "sourceCrop": [
+        880,
+        83,
+        1299,
+        645
+      ],
+      "prompt": "Transparent-background 3-column one-row sprite sheet exactly three separated animation poses for the same small springy museum ticket robot in a warm Chinese first-grade math game. The robot is a tiny mint and dark pine-green metal ticket collector with ivory face, friendly dark eyes, two short boot feet and soft ochre trim. Identical body proportions and viewing angle, facing right. First pose standing, second pose taking a step, third pose leaping with both feet above ground. Each figure centered in own separate equal-width cell with copious completely transparent space between and around it. Flat matte gouache, subtle fine paper texture, crisply defined cut-paper edges, rich dark pine green and warm cream. No shadows, text, symbols, digits, ticket numerals, floor, pedestal, border, or background of any color. Wide landscape sheet.",
+      "promptSha256": "309169a5b7fcfeaa2d29f027e964797010f1899b86738cf089c156030ca647fa",
+      "usedBy": [
+        "counting-platforms"
+      ],
+      "visualReview": "640px context verified; formal art legible, no crop or distortion of instructional diagrams",
+      "visualEvidence": [
+        "scene-counting-platforms-initial.png",
+        "scene-counting-platforms-demo.png",
+        "scene-counting-platforms-wrong.png",
+        "scene-counting-platforms-success.png"
+      ]
+    },
+    "ticket-robot-jump": {
+      "path": "assets/ticket-robot-jump.png",
+      "file": "assets/ticket-robot-jump.png",
+      "kind": "codex-builtin-imagegen",
+      "source": "Codex built-in image_gen",
+      "sha256": "aba04f986c08356436fce215e57b1102d6681f5d664d53556ae90e9fcdb66ac2",
+      "generatedSource": "art-source/ticket-robot-imagegen.png",
+      "generatedSourceSha256": "eb314bb3f7077cfc05999c752260cff0e7521de65fe6124dafa4f42b35bdb983",
+      "sourceCrop": [
+        1596,
+        57,
+        2033,
+        572
+      ],
+      "prompt": "Transparent-background 3-column one-row sprite sheet exactly three separated animation poses for the same small springy museum ticket robot in a warm Chinese first-grade math game. The robot is a tiny mint and dark pine-green metal ticket collector with ivory face, friendly dark eyes, two short boot feet and soft ochre trim. Identical body proportions and viewing angle, facing right. First pose standing, second pose taking a step, third pose leaping with both feet above ground. Each figure centered in own separate equal-width cell with copious completely transparent space between and around it. Flat matte gouache, subtle fine paper texture, crisply defined cut-paper edges, rich dark pine green and warm cream. No shadows, text, symbols, digits, ticket numerals, floor, pedestal, border, or background of any color. Wide landscape sheet.",
+      "promptSha256": "309169a5b7fcfeaa2d29f027e964797010f1899b86738cf089c156030ca647fa",
+      "usedBy": [
+        "counting-platforms"
+      ],
+      "visualReview": "640px context verified; formal art legible, no crop or distortion of instructional diagrams",
+      "visualEvidence": [
+        "scene-counting-platforms-initial.png",
+        "scene-counting-platforms-demo.png",
+        "scene-counting-platforms-wrong.png",
+        "scene-counting-platforms-success.png"
+      ]
     }
   }
 }

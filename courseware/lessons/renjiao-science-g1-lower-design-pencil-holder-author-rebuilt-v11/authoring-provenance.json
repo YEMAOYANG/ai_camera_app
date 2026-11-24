@@ -1,0 +1,1952 @@
+{
+  "schemaVersion": "mira.courseware.authoring-provenance.v1",
+  "lesson": "renjiao-science-g1-lower-design-pencil-holder-author-rebuilt-v11",
+  "binding": {
+    "editionId": "smartedu-science-six-year-g1-lower-e231dd57",
+    "revisionId": "directory-359f40a6afba915101f297d3",
+    "nodeId": "378d5ccc-d812-4305-9b52-e1fc3c728b99",
+    "unitId": "0d3a4b18-821e-4949-ae08-414e58db0e6d"
+  },
+  "frozenAt": "2026-11-21T21:14:28.764426+00:00",
+  "status": "frozen V11 conditional matching-rule explanation; no execution completion claimed by the changed line; no new TTS or pictures",
+  "historicalBaseline": {
+    "originalAuthorModels": [
+      "gpt-6.1-sol"
+    ],
+    "sourceRecord": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-production/production-run.json",
+      "jsonPointer": "/grade1Handoff20261110/parked/renjiao-science-g1-lower-design-pencil-holder/exactPrevoiceOfflineV2",
+      "snapshotCanonicalSha256": "8cdc96049aa73f52e1741462ed7c65beab7bdfdae06f5ec77cd43e495b61205e",
+      "snapshot": {
+        "checkedAt": "2026-11-11T03:17:57+08:00",
+        "workDirectory": "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/prevoice-offline-v2",
+        "sourceFileSha256": {
+          "brief.json": "fd2d406311eb14900eea7d0b8ef0e8fbb11c79f103dfaed1e3dd7f61ce55e9d3",
+          "official-notes.json": "7fa495c76049a1120dfbe315c1ab3be10e04d3639acfba44a17fbfd558fd8452",
+          "asset-sources.json": "0766448bd51a4fe45c2063b1a0da0d604847c1cfcb9dd0620be5830876f0fdf3",
+          "identity.json": "43496a4e5b5577abee33a17515bbca1805c1d94ee6986b764e552a5aa0b59f51",
+          "lesson.json": "7c6ee507d2a3661661de47ec6d1ad65176d31d99c8c22549676926b18f5a2ab0",
+          "diagrams/render.py": "76acafae7802cc78089ffd226bb276bec5de4331ba28595a8ed1582aaaca31f4",
+          "tests/game-config.test.mjs": "4554f1b67a32090ed032d8d64fc784c793d3325ffa8a7446687e8642a633dd5f",
+          "tests/test_diagrams.py": "64d9d2b05842dd0448fae1a86a94b66a1a9d4c30d95c02cae4da967cd9768afd",
+          "art-source/pencil-workbench-atlas.prompt.txt": "9533733b2360d78cc01b1155df8aa7b2e920978fbfa94b848166cdd8b9c7f4f4",
+          "art-source/pencil-workbench-atlas.png": "73317ad0c7194e88ea1c8d79946ea6f1a111fb04602701b8e41de592d73f9c4e",
+          "assets/q5-empty.png": "70d97443a44e8bb904299dbd8167a674366eaaaa04c564f5fcf1530fddb903f9",
+          "assets/q1-split.png": "a489d2c7d7da995b06965a15362d8079ea28b93ddd1f7a3c41eeb0dee4bf6ee9",
+          "assets/trial-3-side.png": "6f6dc0533564b01cd0ee74cc72e66703a347a46d016199d3a77d04ab43157b42",
+          "assets/trial-2-side.png": "3d7f012e535f1bbc23daa942e2e8d2aa4bb525feaf48d93e827762f87c05f15d",
+          "assets/family-check.png": "505c5e754ef4a1c750a080e7cef754bf05e1a353087aeb34638e8ff2a4911995",
+          "assets/q2-flat.png": "e25ca78a4f334478f3f8827d52b3a1a9e150b03a00cfae8bcb7f3eaef0ecb6e5",
+          "assets/use-tall.png": "9e6d6a587eeada53437db54de5d13a36810a79bbac710b9646a0bc22c741ec9a",
+          "assets/use-low.png": "619d79214b93f7f067dd130589457e06e1cbe471c2332c2d80f8428392ef9a11",
+          "assets/holder-front-study.png": "21c5e3dc6edda605a7ceb54c59d1c369bf583332f73acf3a707d89e04b840bbb",
+          "assets/q5-side.png": "2e5ea347c16d6331cb67242e4a78db587fd64b3db0ff9a90e579caef5116a355",
+          "assets/q1-tray.png": "84417a1303625cde1ecfa566788b563c1d650b981ac641abb2d10e15d0a6db2d",
+          "assets/use-divider.png": "adc7fb8e978c2acb9eb9ec1166214023d7ed5094c32ba0f2d4c1839bcb5021a8",
+          "assets/q5-top.png": "14c368f56a13eda04b3cbeb6999b2572f6a104903107e3c998f8fe6cf76713c2",
+          "assets/q1-single.png": "f12a579379e449833db0177b6356bbaed80fea7a906d73546c45572149038bc9",
+          "assets/part-tall.png": "3fc97aae180bc6c1f6f973a5b4adf9d2110c7567f378dac6c92b45255008070e",
+          "assets/photo-workbench.png": "ee7d7ac41976b03257e52af2c637f650724c495ef95e4d11df5d7ae1d952d54c",
+          "assets/sort-workbench.png": "96a11d17082ed6437d31c9395f62cda8ae5085f9909271c07c13aa122e1d0880",
+          "assets/q4-guess.png": "722e9ee206fedd6b49172350bc59772757c99817fe8920778550da12ce00ef05",
+          "assets/q3-complete.png": "bf5564795869164393b69801f9ca06cd92d7dedb8018c4b870bff9e50affee03",
+          "assets/green-mark.png": "112c4aad8a6babe6b1d09d36a6392c565d57f6a952ffec8e75fdedbd1bf235a8",
+          "assets/part-low.png": "b6fa10e740f94009847a8724ac38815d2a5d3c1d99ad207223834cb9bd4e141d",
+          "assets/parts-cart.png": "696cee807854506016c061ecc14f48c5feb083eedbd6a31cd903a9a7ed4830d9",
+          "assets/q4-child-tool.png": "7124aa68ef33aee70c972f5d83229e1ebc218a497c03c82413a561e9b9edac2e",
+          "assets/trial-1-top.png": "505c5e754ef4a1c750a080e7cef754bf05e1a353087aeb34638e8ff2a4911995",
+          "assets/part-divider.png": "402e0fd134c8294ae4741edc47b2ca7a1576ad623150c45d3d8760371187b370",
+          "assets/materials-kit.png": "ee736c01f04480b9ccc707a054bf8ef192180c28a5b6cb13a588b0ed1c181fcd",
+          "assets/use-base.png": "1b6b286847960d611527e62416bd45534f82f05c35a22e7e70a2f997988260e4",
+          "assets/q2-low.png": "8ed2d3ca3d71bec6068dd0e99fecd31e184c015b60691d7bf08b5bcb7d6ce631",
+          "assets/part-wall-study.png": "2d594f91d5c366b259e4843acff2259be8899b0001e723bb4b4cce8009fd5c4e",
+          "assets/design-plan.png": "cd618acaf4f982c7f69be99718b5fa0fe06896837233223dd7eccd49a14387cf",
+          "assets/q4-ask-adult.png": "49d7f458dc68f8d673d8c0be35ec6ad1d4d5e883cd587786e894ee6f092df2c0",
+          "assets/desk-scene.png": "7b60d94a53aa6eff6ce085b7e9e17d11e54b795f39df2ee967f5c30cb2e08a0c",
+          "assets/camera-badge.png": "b0fc0d186cde4117d90805f5dcc068638181860d39b77eaa51b34a5fd025e055",
+          "assets/part-tray.png": "cf664aa0b5e91e3549ed58336c7ed651b264985cd51f9368ed1ceea5cb3179c3",
+          "assets/material-bench.png": "ab259dbff7968e15c35296e772c15e363d15b245bcd3d678de4e78432d1c116e",
+          "assets/trial-1-side.png": "21c5e3dc6edda605a7ceb54c59d1c369bf583332f73acf3a707d89e04b840bbb",
+          "assets/assembled-empty.png": "f63fbefce6223506c227c654579f064b149a03baaa3f5ed4a7771d7c754412c7",
+          "assets/trial-2-top.png": "6c9a64898299fa090ddb73e52a8a7ba5c7ec349141f02963e615ee3641620bbd",
+          "assets/use-tray.png": "2d5a606cdac3a9a65214d485c130a04195f6ae525851cd6dedd9501ed3ff6d60",
+          "assets/part-base.png": "80f94e9d2555bfcf54bb56b48d717186cc26f4036c8aaf173e9fe3866a5bbc3a",
+          "assets/trial-3-top.png": "4eff0114279f56c08cca7a7b1a719463eed77a2b79c540e5fc8293f257c6fba2",
+          "assets/q3-both-low.png": "633fc7470d80945c72c3be77ac6fdf550a13c3a3c1fe95bc3080052032620d4d",
+          "assets/q2-high.png": "c2ffcc40bafa9a1a06e784ce9ca8e9c89c376d7f6355a7af665dd0e89de490ba",
+          "assets/q3-no-base.png": "fb3d6d43b144f0c39d2e0a1de2e86a8969b3f8f32f8a29190a850b30d5b34bf1",
+          "pages/take-two-views.html": "f9ba353d8e7838885e67d9327f1ad1c6c182b4c60d00337e58f60278d337abe6",
+          "pages/sort-parts.js": "a9142e863f93a7330e563a10505ca3a3a04b95710a2ac3da2641dcdac6e7e243",
+          "pages/take-two-views.js": "80c804735e0e047f7b0f6c34dd83b32dd820304f3d03217ba12fa379862d68da",
+          "pages/sort-parts.html": "e6986a10580be0b3021a928440516aa514090b65b5df8441a6ae8b1bd2dff56e"
+        },
+        "bodySha256": "faf10fdb07ecde05473bfc8dccd986f2d76cfb158c7ca1ae1fc8c0fd6157673c",
+        "g7InputSha256": "7049ce1151cfa501800da174b0dead69c2770472186b93b6999ce08587be5bd9",
+        "draft": {
+          "path": "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/prevoice-offline-v2/draft.json",
+          "sha256": "7f5ae35adef7c5d4c013d73c4b466bb8ba23a47d41c0d445aed9d06c5feb3f17"
+        },
+        "lines": {
+          "path": "output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/prevoice-offline-v2/lines.json",
+          "sha256": "ebc5f042c942508663fddc9681c0d1235ce94f3f0db5241bb94999c641ac41c8"
+        },
+        "authorModels": [
+          "gpt-6.1-sol"
+        ],
+        "registeredSourcePictures": 44,
+        "assetManifest": {
+          "path": "courseware/lessons/renjiao-science-g1-lower-design-pencil-holder/asset-sources.json",
+          "sha256": "0766448bd51a4fe45c2063b1a0da0d604847c1cfcb9dd0620be5830876f0fdf3"
+        },
+        "runtimeImages": 42,
+        "runtimeImageBytes": 2437817,
+        "scenes": 11,
+        "linesCount": 84,
+        "quizQuestions": 5,
+        "quizPictureCount": 15,
+        "quizPositions": [
+          "B",
+          "A",
+          "C",
+          "B",
+          "A"
+        ],
+        "g7Batches": 8,
+        "g7ImageAttachments": 30,
+        "g7TeachingItems": 6,
+        "g0Errors": 0,
+        "verifiedDiskFreeBytes": 10403840000,
+        "staticExpectedPrevoiceHolds": {
+          "game_audio_invalid": 1,
+          "speech_audio_missing": 84,
+          "quiz_questionAudioUrl_missing": 5
+        },
+        "officialCompanionPagesReviewed": 39,
+        "textbookPrintedPages": [
+          58,
+          59,
+          60,
+          61
+        ],
+        "afterBoundaryPrintedPage": 62,
+        "nonOverlappingApprovedTemplates": [
+          "sortingDepot@1",
+          "shutterScout@1"
+        ],
+        "observationOffline": {
+          "sameLoadPerPair": true,
+          "viewManifestMediaHashesMatched": 6,
+          "wrongAngleDoesNotProducePair": true,
+          "onlyFullPairsProject": true,
+          "wrongLevelReleaseAndSessionRejected": true,
+          "realChildCompletionAndParentReadbackPending": true,
+          "familyTaskStatus": "待观察"
+        },
+        "testing": {
+          "pythonDiagramTests": 3,
+          "nodeTemplateTests": 2
+        },
+        "ttsHistory": {
+          "exactClaims": 0,
+          "exactUnknown": 0,
+          "exactCaches": 0,
+          "claimsScanned": 12762,
+          "cachesScanned": 186,
+          "firstOnlySerena": 84
+        },
+        "newPgCheck": {
+          "checkedAt": "2026-11-11T03:02:43+08:00",
+          "editionRevisionsChecked": 2,
+          "builds": 0,
+          "aliases": 0
+        },
+        "browserNotRun": true,
+        "voicePosted": 0,
+        "g7Posted": false
+      }
+    },
+    "originalAuthorDeclaration": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/prevoice-offline-v4/source-before-capacity-stability/brief.json",
+      "sha256": "fd2d406311eb14900eea7d0b8ef0e8fbb11c79f103dfaed1e3dd7f61ce55e9d3"
+    },
+    "retainedLineCount": 72,
+    "retainedLines": [
+      {
+        "id": "find-a-need-2",
+        "text": "画材角刚用过，长尺、短笔和橡皮散在桌上。",
+        "voice": "Serena",
+        "originalV2Id": "find-a-need-2",
+        "recordedV5Id": "find-a-need-2"
+      },
+      {
+        "id": "find-a-need-4",
+        "text": "先别急着选筒。想一想，我们要收好哪几样？",
+        "voice": "Serena",
+        "originalV2Id": "find-a-need-4",
+        "recordedV5Id": "find-a-need-4"
+      },
+      {
+        "id": "find-a-need-6",
+        "text": "长尺高高的，要找能围住它下半截的地方。",
+        "voice": "Serena",
+        "originalV2Id": "find-a-need-6",
+        "recordedV5Id": "find-a-need-6"
+      },
+      {
+        "id": "find-a-need-8",
+        "text": "短笔放得太深，手指伸进去就不好抓。",
+        "voice": "Serena",
+        "originalV2Id": "find-a-need-8",
+        "recordedV5Id": "find-a-need-8"
+      },
+      {
+        "id": "find-a-need-10",
+        "text": "橡皮可以住在浅浅的小托里，一眼就能找到。",
+        "voice": "Serena",
+        "originalV2Id": "find-a-need-10",
+        "recordedV5Id": "find-a-need-10"
+      },
+      {
+        "id": "find-a-need-11",
+        "text": "还要想想每一格够不够用，筒放平后站不站得住。",
+        "voice": "Serena",
+        "originalV2Id": "find-a-need-11",
+        "recordedV5Id": "find-a-need-11"
+      },
+      {
+        "id": "look-at-parts-2",
+        "text": "这个笔筒像一座小站。我们看看它怎样收纳。",
+        "voice": "Serena",
+        "originalV2Id": "look-at-parts-2",
+        "recordedV5Id": "look-at-parts-2"
+      },
+      {
+        "id": "look-at-parts-4",
+        "text": "上面是开口，尺子从这里放进去。",
+        "voice": "Serena",
+        "originalV2Id": "look-at-parts-4",
+        "recordedV5Id": "look-at-parts-4"
+      },
+      {
+        "id": "look-at-parts-6",
+        "text": "四周的筒壁围着尺子，不让它往旁边滑出去。",
+        "voice": "Serena",
+        "originalV2Id": "look-at-parts-6",
+        "recordedV5Id": "look-at-parts-6"
+      },
+      {
+        "id": "look-at-parts-8",
+        "text": "筒口比长尺低，尺头露出来，手能捏住。",
+        "voice": "Serena",
+        "originalV2Id": "look-at-parts-8",
+        "recordedV5Id": "look-at-parts-8"
+      },
+      {
+        "id": "look-at-parts-10",
+        "text": "下面的底板托着各格，也让它们站在一块。",
+        "voice": "Serena",
+        "originalV2Id": "look-at-parts-10",
+        "recordedV5Id": "look-at-parts-10"
+      },
+      {
+        "id": "look-at-parts-12",
+        "text": "筒壁和浅托分出位置，短笔和橡皮不用挤在一起。",
+        "voice": "Serena",
+        "originalV2Id": "look-at-parts-12",
+        "recordedV5Id": "look-at-parts-12"
+      },
+      {
+        "id": "look-at-parts-14",
+        "text": "看清部件做什么，再给这几样文具找位置。",
+        "voice": "Serena",
+        "originalV2Id": "look-at-parts-14",
+        "recordedV5Id": "look-at-parts-14"
+      },
+      {
+        "id": "choose-materials-2",
+        "text": "找清洁、干燥的旧纸材，做我们这一个笔筒。",
+        "voice": "Serena",
+        "originalV2Id": "choose-materials-2",
+        "recordedV5Id": "choose-materials-2"
+      },
+      {
+        "id": "choose-materials-4",
+        "text": "图里这些都能挑。先看高低和用处，颜色可以换。",
+        "voice": "Serena",
+        "originalV2Id": "choose-materials-4",
+        "recordedV5Id": "choose-materials-4"
+      },
+      {
+        "id": "choose-materials-6",
+        "text": "高筒围住长尺，给它留一个能伸手的开口。",
+        "voice": "Serena",
+        "originalV2Id": "choose-materials-6",
+        "recordedV5Id": "choose-materials-6"
+      },
+      {
+        "id": "choose-materials-8",
+        "text": "平平的厚纸板放下面，可以托住几个小格。",
+        "voice": "Serena",
+        "originalV2Id": "choose-materials-8",
+        "recordedV5Id": "choose-materials-8"
+      },
+      {
+        "id": "choose-materials-10",
+        "text": "两件容易混在一起，就用隔片把它们分开。",
+        "voice": "Serena",
+        "originalV2Id": "choose-materials-10",
+        "recordedV5Id": "choose-materials-10"
+      },
+      {
+        "id": "choose-materials-11",
+        "text": "短笔别藏太深。选能让笔头露出来的格。",
+        "voice": "Serena",
+        "originalV2Id": "choose-materials-12",
+        "recordedV5Id": "choose-materials-12"
+      },
+      {
+        "id": "choose-materials-12",
+        "text": "每个部件都有自己的用处，等你来找。",
+        "voice": "Serena",
+        "originalV2Id": "choose-materials-15",
+        "recordedV5Id": "choose-materials-15"
+      },
+      {
+        "id": "sort-parts-3",
+        "text": "老师用这辆小车，把部件推到用途图。",
+        "voice": "Serena",
+        "originalV2Id": "sort-parts-3",
+        "recordedV5Id": "sort-parts-3"
+      },
+      {
+        "id": "sort-parts-5",
+        "text": "眼前是空高筒。它的筒壁能围住长尺。",
+        "voice": "Serena",
+        "originalV2Id": "sort-parts-5",
+        "recordedV5Id": "sort-parts-5"
+      },
+      {
+        "id": "sort-parts-7",
+        "text": "这张图里，长尺站在高筒里。我要往这边推。",
+        "voice": "Serena",
+        "originalV2Id": "sort-parts-7",
+        "recordedV5Id": "sort-parts-7"
+      },
+      {
+        "id": "sort-parts-8",
+        "text": "看高筒往哪里走。碰到用途图时，看看它停没停。",
+        "voice": "Serena",
+        "originalV2Id": "sort-parts-9",
+        "recordedV5Id": "sort-parts-9"
+      },
+      {
+        "id": "sort-parts-11",
+        "text": "轮到你。看图再推，推错了先重看用途。",
+        "voice": "Serena",
+        "originalV2Id": "sort-parts-11",
+        "recordedV5Id": "sort-parts-11"
+      },
+      {
+        "id": "sort-parts-13",
+        "text": "下一轮有浅托和矮筒。想想哪样更好拿橡皮。",
+        "voice": "Serena",
+        "originalV2Id": "choose-materials-11",
+        "recordedV5Id": "choose-materials-11"
+      },
+      {
+        "id": "sort-parts-14",
+        "text": "比比它是围住、托住，还是隔开，再推。",
+        "voice": "Serena",
+        "originalV2Id": "choose-materials-13",
+        "recordedV5Id": "choose-materials-13"
+      },
+      {
+        "id": "sort-parts-15",
+        "text": "绕到部件后面，往它的用途图那边推。",
+        "voice": "Serena",
+        "originalV2Id": "choose-materials-14",
+        "recordedV5Id": "choose-materials-14"
+      },
+      {
+        "id": "draw-plan-2",
+        "text": "部件选好，我们先画一张能看懂的设计图。",
+        "voice": "Serena",
+        "originalV2Id": "draw-plan-2",
+        "recordedV5Id": "draw-plan-2"
+      },
+      {
+        "id": "draw-plan-10",
+        "text": "再画个浅托放橡皮。拿橡皮时不用翻找笔。",
+        "voice": "Serena",
+        "originalV2Id": "draw-plan-10",
+        "recordedV5Id": "draw-plan-10"
+      },
+      {
+        "id": "prepare-to-make-2",
+        "text": "开始制作前，把图放在手边，对着图找材料。",
+        "voice": "Serena",
+        "originalV2Id": "prepare-to-make-2",
+        "recordedV5Id": "prepare-to-make-2"
+      },
+      {
+        "id": "prepare-to-make-6",
+        "text": "看看每一件是否干净，边沿有没有翘起。",
+        "voice": "Serena",
+        "originalV2Id": "prepare-to-make-6",
+        "recordedV5Id": "prepare-to-make-6"
+      },
+      {
+        "id": "prepare-to-make-8",
+        "text": "先在底板上空摆一次，留一点伸手的地方。",
+        "voice": "Serena",
+        "originalV2Id": "prepare-to-make-8",
+        "recordedV5Id": "prepare-to-make-8"
+      },
+      {
+        "id": "build-and-try-2",
+        "text": "在平桌上做。先摆底板，再按图摆好三个部件。",
+        "voice": "Serena",
+        "originalV2Id": "build-and-try-2",
+        "recordedV5Id": "build-and-try-2"
+      },
+      {
+        "id": "build-and-try-4",
+        "text": "先别急着粘，看看矮筒会不会挡住浅托。",
+        "voice": "Serena",
+        "originalV2Id": "build-and-try-4",
+        "recordedV5Id": "build-and-try-4"
+      },
+      {
+        "id": "build-and-try-6",
+        "text": "位置合适，再用纸胶带把部件固定在底板上。",
+        "voice": "Serena",
+        "originalV2Id": "build-and-try-6",
+        "recordedV5Id": "build-and-try-6"
+      },
+      {
+        "id": "build-and-try-8",
+        "text": "筒没有贴牢时，先放回桌面，请大人帮忙。",
+        "voice": "Serena",
+        "originalV2Id": "build-and-try-8",
+        "recordedV5Id": "build-and-try-8"
+      },
+      {
+        "id": "build-and-try-10",
+        "text": "现在开始试用。长尺放高筒，短笔放矮筒。",
+        "voice": "Serena",
+        "originalV2Id": "build-and-try-10",
+        "recordedV5Id": "build-and-try-10"
+      },
+      {
+        "id": "build-and-try-12",
+        "text": "橡皮放浅托。看看短笔有没有露出一截。",
+        "voice": "Serena",
+        "originalV2Id": "build-and-try-12",
+        "recordedV5Id": "build-and-try-12"
+      },
+      {
+        "id": "build-and-try-14",
+        "text": "一次摆好先别换位置。我们从两个方向看看。",
+        "voice": "Serena",
+        "originalV2Id": "build-and-try-14",
+        "recordedV5Id": "build-and-try-14"
+      },
+      {
+        "id": "build-and-try-16",
+        "text": "第一回是尺子、短笔和橡皮，各有自己的格。",
+        "voice": "Serena",
+        "originalV2Id": "build-and-try-15",
+        "recordedV5Id": "build-and-try-15"
+      },
+      {
+        "id": "take-two-views-3",
+        "text": "先看上方的小图。它告诉我这一张要从上面拍。",
+        "voice": "Serena",
+        "originalV2Id": "take-two-views-3",
+        "recordedV5Id": "take-two-views-3"
+      },
+      {
+        "id": "take-two-views-5",
+        "text": "画面换个角度，筒里的文具还在原来的格。",
+        "voice": "Serena",
+        "originalV2Id": "take-two-views-5",
+        "recordedV5Id": "take-two-views-5"
+      },
+      {
+        "id": "take-two-views-7",
+        "text": "虚线是取景框。用方向键移动框，对准笔筒。",
+        "voice": "Serena",
+        "originalV2Id": "take-two-views-7",
+        "recordedV5Id": "take-two-views-7"
+      },
+      {
+        "id": "take-two-views-9",
+        "text": "和小图同一角度时，按这个圆圆的快门。",
+        "voice": "Serena",
+        "originalV2Id": "take-two-views-9",
+        "recordedV5Id": "take-two-views-9"
+      },
+      {
+        "id": "take-two-views-10",
+        "text": "看镜头先追到哪里。等角度对上，再看有没有拍到。",
+        "voice": "Serena",
+        "originalV2Id": "take-two-views-11",
+        "recordedV5Id": "take-two-views-11"
+      },
+      {
+        "id": "take-two-views-12",
+        "text": "轮到你了。每一回要拍齐两种角度，画面才成一对。",
+        "voice": "Serena",
+        "originalV2Id": "take-two-views-12",
+        "recordedV5Id": "take-two-views-12"
+      },
+      {
+        "id": "take-two-views-14",
+        "text": "第二回短笔也放进高筒。看它还能不能露头。",
+        "voice": "Serena",
+        "originalV2Id": "build-and-try-16",
+        "recordedV5Id": "build-and-try-16"
+      },
+      {
+        "id": "take-two-views-15",
+        "text": "第三回多放了笔。看看哪一格放了两支。",
+        "voice": "Serena",
+        "originalV2Id": "build-and-try-17",
+        "recordedV5Id": "build-and-try-17"
+      },
+      {
+        "id": "take-two-views-16",
+        "text": "先认小图的角度，别把俯着看和侧着看弄反。",
+        "voice": "Serena",
+        "originalV2Id": "compare-photos-18",
+        "recordedV5Id": "compare-photos-18"
+      },
+      {
+        "id": "take-two-views-17",
+        "text": "等画面进了框、角度也对，再按快门。",
+        "voice": "Serena",
+        "originalV2Id": "compare-photos-19",
+        "recordedV5Id": "compare-photos-19"
+      },
+      {
+        "id": "compare-photos-2",
+        "text": "这里是第二回摆放的示例。左边和右边是同一次。",
+        "voice": "Serena",
+        "originalV2Id": "compare-photos-2",
+        "recordedV5Id": "compare-photos-2"
+      },
+      {
+        "id": "compare-photos-6",
+        "text": "从上方看进去，能找到每一格装了什么。",
+        "voice": "Serena",
+        "originalV2Id": "compare-photos-4",
+        "recordedV5Id": "compare-photos-4"
+      },
+      {
+        "id": "compare-photos-9",
+        "text": "高筒里有一把尺，还有一支短笔。",
+        "voice": "Serena",
+        "originalV2Id": "compare-photos-7",
+        "recordedV5Id": "compare-photos-7"
+      },
+      {
+        "id": "compare-photos-11",
+        "text": "矮筒空着。短笔是移进了高筒，不是消失了。",
+        "voice": "Serena",
+        "originalV2Id": "compare-photos-9",
+        "recordedV5Id": "compare-photos-9"
+      },
+      {
+        "id": "compare-photos-13",
+        "text": "从侧边看筒口，看看哪样东西露在边沿上面。",
+        "voice": "Serena",
+        "originalV2Id": "compare-photos-11",
+        "recordedV5Id": "compare-photos-11"
+      },
+      {
+        "id": "compare-photos-14",
+        "text": "侧着看边沿。找找哪样东西露了头。",
+        "voice": "Serena",
+        "originalV2Id": "compare-photos-12",
+        "recordedV5Id": "compare-photos-12"
+      },
+      {
+        "id": "compare-photos-16",
+        "text": "尺头露出来。短笔在里面，侧面看不见。",
+        "voice": "Serena",
+        "originalV2Id": "compare-photos-14",
+        "recordedV5Id": "compare-photos-14"
+      },
+      {
+        "id": "compare-photos-18",
+        "text": "要好拿短笔，试试把它放回矮筒，再看一眼。",
+        "voice": "Serena",
+        "originalV2Id": "compare-photos-16",
+        "recordedV5Id": "compare-photos-16"
+      },
+      {
+        "id": "compare-photos-19",
+        "text": "看清是不是同一回，再用两张图说一条发现。",
+        "voice": "Serena",
+        "originalV2Id": "compare-photos-17",
+        "recordedV5Id": "compare-photos-17"
+      },
+      {
+        "id": "compare-photos-20",
+        "text": "两个角度都取到了，才能放进同一份记录。",
+        "voice": "Serena",
+        "originalV2Id": "compare-photos-20",
+        "recordedV5Id": "compare-photos-20"
+      },
+      {
+        "id": "quiz_speech_1",
+        "text": "换一套文具和草图。听清要解决什么，再看图。",
+        "voice": "Serena",
+        "originalV2Id": "quiz_speech_1",
+        "recordedV5Id": "quiz_speech_1"
+      },
+      {
+        "id": "quiz_speech_2",
+        "text": "每一题选一幅。选完也说说你看到了哪一处。",
+        "voice": "Serena",
+        "originalV2Id": "quiz_speech_2",
+        "recordedV5Id": "quiz_speech_2"
+      },
+      {
+        "id": "quiz_speech_3",
+        "text": "长画笔和短粉笔要分开放。选哪种结构？",
+        "voice": "Serena",
+        "originalV2Id": "quiz_speech_3",
+        "recordedV5Id": "quiz_speech_3"
+      },
+      {
+        "id": "quiz_speech_4",
+        "text": "想把短蜡笔收进格里，手指又能捏到它。选哪张图？",
+        "voice": "Serena",
+        "originalV2Id": "quiz_speech_4",
+        "recordedV5Id": "quiz_speech_4"
+      },
+      {
+        "id": "quiz_speech_6",
+        "text": "这块硬材料剪不开。接下来怎么做？",
+        "voice": "Serena",
+        "originalV2Id": "quiz_speech_6",
+        "recordedV5Id": "quiz_speech_6"
+      },
+      {
+        "id": "family-observation-2",
+        "text": "今天先想收纳需要，再选部件和材料。",
+        "voice": "Serena",
+        "originalV2Id": "family-observation-2",
+        "recordedV5Id": "family-observation-2"
+      },
+      {
+        "id": "family-observation-4",
+        "text": "设计图能让别人知道，你打算怎样摆这些部件。",
+        "voice": "Serena",
+        "originalV2Id": "family-observation-4",
+        "recordedV5Id": "family-observation-4"
+      },
+      {
+        "id": "family-observation-6",
+        "text": "长短文具要好拿，也要给每样留够位置。",
+        "voice": "Serena",
+        "originalV2Id": "family-observation-6",
+        "recordedV5Id": "family-observation-6"
+      },
+      {
+        "id": "family-observation-8",
+        "text": "按图准备和制作。较硬材料交给大人处理。",
+        "voice": "Serena",
+        "originalV2Id": "family-observation-8",
+        "recordedV5Id": "family-observation-8"
+      },
+      {
+        "id": "family-observation-10",
+        "text": "用安全的文具试装。从上面和侧面都看一看。",
+        "voice": "Serena",
+        "originalV2Id": "family-observation-10",
+        "recordedV5Id": "family-observation-10"
+      },
+      {
+        "id": "family-observation-11",
+        "text": "家里能做时，和大人说一条实际看见的发现。",
+        "voice": "Serena",
+        "originalV2Id": "family-observation-11",
+        "recordedV5Id": "family-observation-11"
+      }
+    ],
+    "retainedCompleteQuestions": [
+      "separate-brush-and-chalk"
+    ],
+    "retainedPageSources": {
+      "pages/take-two-views.html": "f9ba353d8e7838885e67d9327f1ad1c6c182b4c60d00337e58f60278d337abe6",
+      "pages/sort-parts.html": "e6986a10580be0b3021a928440516aa514090b65b5df8441a6ae8b1bd2dff56e"
+    },
+    "retainedPngs": {
+      "assets/desk-scene.png": "7b60d94a53aa6eff6ce085b7e9e17d11e54b795f39df2ee967f5c30cb2e08a0c",
+      "assets/material-bench.png": "ab259dbff7968e15c35296e772c15e363d15b245bcd3d678de4e78432d1c116e",
+      "assets/sort-workbench.png": "96a11d17082ed6437d31c9395f62cda8ae5085f9909271c07c13aa122e1d0880",
+      "assets/photo-workbench.png": "ee7d7ac41976b03257e52af2c637f650724c495ef95e4d11df5d7ae1d952d54c",
+      "assets/part-wall-study.png": "2d594f91d5c366b259e4843acff2259be8899b0001e723bb4b4cce8009fd5c4e",
+      "assets/holder-front-study.png": "21c5e3dc6edda605a7ceb54c59d1c369bf583332f73acf3a707d89e04b840bbb",
+      "assets/assembled-empty.png": "f63fbefce6223506c227c654579f064b149a03baaa3f5ed4a7771d7c754412c7",
+      "assets/family-check.png": "505c5e754ef4a1c750a080e7cef754bf05e1a353087aeb34638e8ff2a4911995",
+      "assets/parts-cart.png": "696cee807854506016c061ecc14f48c5feb083eedbd6a31cd903a9a7ed4830d9",
+      "assets/camera-badge.png": "b0fc0d186cde4117d90805f5dcc068638181860d39b77eaa51b34a5fd025e055",
+      "assets/green-mark.png": "112c4aad8a6babe6b1d09d36a6392c565d57f6a952ffec8e75fdedbd1bf235a8",
+      "assets/part-tall.png": "3fc97aae180bc6c1f6f973a5b4adf9d2110c7567f378dac6c92b45255008070e",
+      "assets/part-low.png": "b6fa10e740f94009847a8724ac38815d2a5d3c1d99ad207223834cb9bd4e141d",
+      "assets/part-base.png": "80f94e9d2555bfcf54bb56b48d717186cc26f4036c8aaf173e9fe3866a5bbc3a",
+      "assets/part-divider.png": "402e0fd134c8294ae4741edc47b2ca7a1576ad623150c45d3d8760371187b370",
+      "assets/part-tray.png": "cf664aa0b5e91e3549ed58336c7ed651b264985cd51f9368ed1ceea5cb3179c3",
+      "assets/use-tall.png": "9e6d6a587eeada53437db54de5d13a36810a79bbac710b9646a0bc22c741ec9a",
+      "assets/use-low.png": "619d79214b93f7f067dd130589457e06e1cbe471c2332c2d80f8428392ef9a11",
+      "assets/use-base.png": "1b6b286847960d611527e62416bd45534f82f05c35a22e7e70a2f997988260e4",
+      "assets/use-divider.png": "adc7fb8e978c2acb9eb9ec1166214023d7ed5094c32ba0f2d4c1839bcb5021a8",
+      "assets/use-tray.png": "2d5a606cdac3a9a65214d485c130a04195f6ae525851cd6dedd9501ed3ff6d60",
+      "assets/trial-1-top.png": "505c5e754ef4a1c750a080e7cef754bf05e1a353087aeb34638e8ff2a4911995",
+      "assets/trial-1-side.png": "21c5e3dc6edda605a7ceb54c59d1c369bf583332f73acf3a707d89e04b840bbb",
+      "assets/trial-2-top.png": "6c9a64898299fa090ddb73e52a8a7ba5c7ec349141f02963e615ee3641620bbd",
+      "assets/trial-2-side.png": "3d7f012e535f1bbc23daa942e2e8d2aa4bb525feaf48d93e827762f87c05f15d",
+      "assets/trial-3-top.png": "4eff0114279f56c08cca7a7b1a719463eed77a2b79c540e5fc8293f257c6fba2",
+      "assets/trial-3-side.png": "6f6dc0533564b01cd0ee74cc72e66703a347a46d016199d3a77d04ab43157b42",
+      "assets/q1-single.png": "f12a579379e449833db0177b6356bbaed80fea7a906d73546c45572149038bc9",
+      "assets/q1-split.png": "a489d2c7d7da995b06965a15362d8079ea28b93ddd1f7a3c41eeb0dee4bf6ee9",
+      "assets/q1-tray.png": "84417a1303625cde1ecfa566788b563c1d650b981ac641abb2d10e15d0a6db2d",
+      "assets/q2-low.png": "8ed2d3ca3d71bec6068dd0e99fecd31e184c015b60691d7bf08b5bcb7d6ce631",
+      "assets/q2-high.png": "c2ffcc40bafa9a1a06e784ce9ca8e9c89c376d7f6355a7af665dd0e89de490ba",
+      "assets/q2-flat.png": "e25ca78a4f334478f3f8827d52b3a1a9e150b03a00cfae8bcb7f3eaef0ecb6e5",
+      "assets/q3-both-low.png": "633fc7470d80945c72c3be77ac6fdf550a13c3a3c1fe95bc3080052032620d4d",
+      "assets/q3-no-base.png": "fb3d6d43b144f0c39d2e0a1de2e86a8969b3f8f32f8a29190a850b30d5b34bf1",
+      "assets/q3-complete.png": "bf5564795869164393b69801f9ca06cd92d7dedb8018c4b870bff9e50affee03",
+      "assets/q5-top.png": "14c368f56a13eda04b3cbeb6999b2572f6a104903107e3c998f8fe6cf76713c2",
+      "assets/q5-side.png": "2e5ea347c16d6331cb67242e4a78db587fd64b3db0ff9a90e579caef5116a355",
+      "assets/q5-empty.png": "70d97443a44e8bb904299dbd8167a674366eaaaa04c564f5fcf1530fddb903f9"
+    },
+    "original100Pcm": "The voiced-owner-retry-v5 work and all its original paid receipts remain untouched. This revision has not copied, retried or replaced any of them.",
+    "originalPageBasesWithV8V9DisplayRepairs": {
+      "pages/sort-parts.js": "a9142e863f93a7330e563a10505ca3a3a04b95710a2ac3da2641dcdac6e7e243",
+      "pages/take-two-views.js": "80c804735e0e047f7b0f6c34dd83b32dd820304f3d03217ba12fa379862d68da"
+    }
+  },
+  "newAuthor": {
+    "agent": "/root/math_review_resume",
+    "actualModel": "gpt-6.1-sol",
+    "sessionPath": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-31-32-01a1fe17-2806-70f1-abc5-8ddc4049dac0.jsonl",
+    "actualWriteCalls": [
+      {
+        "line": 7361,
+        "callId": "call_20acdae25f80482db09383d3563245e5",
+        "rawLineSha256": "9553008800229a44f070d2eaedc724cb87f2118341b1c1a7f13ded5cc00c96ad",
+        "turnContext": {
+          "line": 6502,
+          "model": "gpt-6.1-sol",
+          "timestamp": "2026-11-21T20:38:54.600Z",
+          "turnId": "01a1ffb2-8fff-77d3-9e04-bae19f5039b5",
+          "rawLineSha256": "f710d8b986f33e707b9be99ecf285d80a1d3e88113ed40a00b6288c16712c866"
+        }
+      }
+    ],
+    "authoredLineCountThisRevision": 1,
+    "authoredLines": [
+      {
+        "id": "sort-parts-10",
+        "text": "高筒要送到长尺用途图旁，才能把部件和用处对起来。",
+        "voice": "Serena"
+      }
+    ],
+    "scope": "Genuinely replaces an unobserved completion assertion with the conditional matching rule. The prior explanation that a cylinder wall surrounds the ruler, the real demonstration command/wait and child handoff are retained unchanged.",
+    "sourceFile": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-design-pencil-holder-author-rebuilt-v11/lesson.json",
+      "sha256": "cff61bb93df95d5fedb81ce52a530b110cf77f108c870868d3e46de800c78233"
+    }
+  },
+  "sourceWordInventory": {
+    "count": 102,
+    "canonicalSha256": "18a7f816b572d43eb90adfc0cc388db535ba4dfadc18769fd5f95b3534168b28",
+    "inventory": [
+      {
+        "id": "find-a-need-2",
+        "text": "画材角刚用过，长尺、短笔和橡皮散在桌上。",
+        "voice": "Serena"
+      },
+      {
+        "id": "find-a-need-4",
+        "text": "先别急着选筒。想一想，我们要收好哪几样？",
+        "voice": "Serena"
+      },
+      {
+        "id": "find-a-need-6",
+        "text": "长尺高高的，要找能围住它下半截的地方。",
+        "voice": "Serena"
+      },
+      {
+        "id": "find-a-need-8",
+        "text": "短笔放得太深，手指伸进去就不好抓。",
+        "voice": "Serena"
+      },
+      {
+        "id": "find-a-need-10",
+        "text": "橡皮可以住在浅浅的小托里，一眼就能找到。",
+        "voice": "Serena"
+      },
+      {
+        "id": "find-a-need-11",
+        "text": "还要想想每一格够不够用，筒放平后站不站得住。",
+        "voice": "Serena"
+      },
+      {
+        "id": "look-at-parts-2",
+        "text": "这个笔筒像一座小站。我们看看它怎样收纳。",
+        "voice": "Serena"
+      },
+      {
+        "id": "look-at-parts-4",
+        "text": "上面是开口，尺子从这里放进去。",
+        "voice": "Serena"
+      },
+      {
+        "id": "look-at-parts-6",
+        "text": "四周的筒壁围着尺子，不让它往旁边滑出去。",
+        "voice": "Serena"
+      },
+      {
+        "id": "look-at-parts-8",
+        "text": "筒口比长尺低，尺头露出来，手能捏住。",
+        "voice": "Serena"
+      },
+      {
+        "id": "look-at-parts-10",
+        "text": "下面的底板托着各格，也让它们站在一块。",
+        "voice": "Serena"
+      },
+      {
+        "id": "look-at-parts-12",
+        "text": "筒壁和浅托分出位置，短笔和橡皮不用挤在一起。",
+        "voice": "Serena"
+      },
+      {
+        "id": "look-at-parts-14",
+        "text": "看清部件做什么，再给这几样文具找位置。",
+        "voice": "Serena"
+      },
+      {
+        "id": "choose-materials-2",
+        "text": "找清洁、干燥的旧纸材，做我们这一个笔筒。",
+        "voice": "Serena"
+      },
+      {
+        "id": "choose-materials-4",
+        "text": "图里这些都能挑。先看高低和用处，颜色可以换。",
+        "voice": "Serena"
+      },
+      {
+        "id": "choose-materials-6",
+        "text": "高筒围住长尺，给它留一个能伸手的开口。",
+        "voice": "Serena"
+      },
+      {
+        "id": "choose-materials-8",
+        "text": "平平的厚纸板放下面，可以托住几个小格。",
+        "voice": "Serena"
+      },
+      {
+        "id": "choose-materials-10",
+        "text": "两件容易混在一起，就用隔片把它们分开。",
+        "voice": "Serena"
+      },
+      {
+        "id": "choose-materials-11",
+        "text": "短笔别藏太深。选能让笔头露出来的格。",
+        "voice": "Serena"
+      },
+      {
+        "id": "choose-materials-12",
+        "text": "每个部件都有自己的用处，等你来找。",
+        "voice": "Serena"
+      },
+      {
+        "id": "sort-parts-3",
+        "text": "老师用这辆小车，把部件推到用途图。",
+        "voice": "Serena"
+      },
+      {
+        "id": "sort-parts-5",
+        "text": "眼前是空高筒。它的筒壁能围住长尺。",
+        "voice": "Serena"
+      },
+      {
+        "id": "sort-parts-7",
+        "text": "这张图里，长尺站在高筒里。我要往这边推。",
+        "voice": "Serena"
+      },
+      {
+        "id": "sort-parts-8",
+        "text": "看高筒往哪里走。碰到用途图时，看看它停没停。",
+        "voice": "Serena"
+      },
+      {
+        "id": "sort-parts-10",
+        "text": "高筒要送到长尺用途图旁，才能把部件和用处对起来。",
+        "voice": "Serena"
+      },
+      {
+        "id": "sort-parts-11",
+        "text": "轮到你。看图再推，推错了先重看用途。",
+        "voice": "Serena"
+      },
+      {
+        "id": "sort-parts-13",
+        "text": "下一轮有浅托和矮筒。想想哪样更好拿橡皮。",
+        "voice": "Serena"
+      },
+      {
+        "id": "sort-parts-14",
+        "text": "比比它是围住、托住，还是隔开，再推。",
+        "voice": "Serena"
+      },
+      {
+        "id": "sort-parts-15",
+        "text": "绕到部件后面，往它的用途图那边推。",
+        "voice": "Serena"
+      },
+      {
+        "id": "draw-plan-2",
+        "text": "部件选好，我们先画一张能看懂的设计图。",
+        "voice": "Serena"
+      },
+      {
+        "id": "draw-plan-4",
+        "text": "在图边画纸板和纸筒，再连到它们要去的地方。",
+        "voice": "Serena"
+      },
+      {
+        "id": "draw-plan-6",
+        "text": "先把底板画宽些，让三格都有地方站。做好还要试。",
+        "voice": "Serena"
+      },
+      {
+        "id": "draw-plan-8",
+        "text": "长尺用高格。矮格画两个空圈，留给两支短笔。",
+        "voice": "Serena"
+      },
+      {
+        "id": "draw-plan-10",
+        "text": "再画个浅托放橡皮。拿橡皮时不用翻找笔。",
+        "voice": "Serena"
+      },
+      {
+        "id": "draw-plan-11",
+        "text": "指着材料小图，按底板、纸筒和浅托来找纸件。",
+        "voice": "Serena"
+      },
+      {
+        "id": "prepare-to-make-2",
+        "text": "开始制作前，把图放在手边，对着图找材料。",
+        "voice": "Serena"
+      },
+      {
+        "id": "prepare-to-make-4",
+        "text": "笔用来给纸件作记号，胶带用来贴牢部件。",
+        "voice": "Serena"
+      },
+      {
+        "id": "prepare-to-make-6",
+        "text": "看看每一件是否干净，边沿有没有翘起。",
+        "voice": "Serena"
+      },
+      {
+        "id": "prepare-to-make-8",
+        "text": "先在底板上空摆一次，留一点伸手的地方。",
+        "voice": "Serena"
+      },
+      {
+        "id": "prepare-to-make-10",
+        "text": "如果想换纸筒，就在图上改好，再按新图备料。",
+        "voice": "Serena"
+      },
+      {
+        "id": "prepare-to-make-11",
+        "text": "剪不动的硬材料先放下，请大人来处理。",
+        "voice": "Serena"
+      },
+      {
+        "id": "build-and-try-2",
+        "text": "在平桌上做。先摆底板，再按图摆好三个部件。",
+        "voice": "Serena"
+      },
+      {
+        "id": "build-and-try-4",
+        "text": "先别急着粘，看看矮筒会不会挡住浅托。",
+        "voice": "Serena"
+      },
+      {
+        "id": "build-and-try-6",
+        "text": "位置合适，再用纸胶带把部件固定在底板上。",
+        "voice": "Serena"
+      },
+      {
+        "id": "build-and-try-8",
+        "text": "筒没有贴牢时，先放回桌面，请大人帮忙。",
+        "voice": "Serena"
+      },
+      {
+        "id": "build-and-try-10",
+        "text": "现在开始试用。长尺放高筒，短笔放矮筒。",
+        "voice": "Serena"
+      },
+      {
+        "id": "build-and-try-12",
+        "text": "橡皮放浅托。看看短笔有没有露出一截。",
+        "voice": "Serena"
+      },
+      {
+        "id": "build-and-try-14",
+        "text": "一次摆好先别换位置。我们从两个方向看看。",
+        "voice": "Serena"
+      },
+      {
+        "id": "build-and-try-15",
+        "text": "这张侧图看不进浅托底。橡皮被前边挡住了。",
+        "voice": "Serena"
+      },
+      {
+        "id": "build-and-try-16",
+        "text": "第一回是尺子、短笔和橡皮，各有自己的格。",
+        "voice": "Serena"
+      },
+      {
+        "id": "take-two-views-3",
+        "text": "先看上方的小图。它告诉我这一张要从上面拍。",
+        "voice": "Serena"
+      },
+      {
+        "id": "take-two-views-5",
+        "text": "画面换个角度，筒里的文具还在原来的格。",
+        "voice": "Serena"
+      },
+      {
+        "id": "take-two-views-7",
+        "text": "虚线是取景框。用方向键移动框，对准笔筒。",
+        "voice": "Serena"
+      },
+      {
+        "id": "take-two-views-9",
+        "text": "和小图同一角度时，按这个圆圆的快门。",
+        "voice": "Serena"
+      },
+      {
+        "id": "take-two-views-10",
+        "text": "看镜头先追到哪里。等角度对上，再看有没有拍到。",
+        "voice": "Serena"
+      },
+      {
+        "id": "take-two-views-12",
+        "text": "轮到你了。每一回要拍齐两种角度，画面才成一对。",
+        "voice": "Serena"
+      },
+      {
+        "id": "take-two-views-14",
+        "text": "第二回短笔也放进高筒。看它还能不能露头。",
+        "voice": "Serena"
+      },
+      {
+        "id": "take-two-views-15",
+        "text": "第三回多放了笔。看看哪一格放了两支。",
+        "voice": "Serena"
+      },
+      {
+        "id": "take-two-views-16",
+        "text": "先认小图的角度，别把俯着看和侧着看弄反。",
+        "voice": "Serena"
+      },
+      {
+        "id": "take-two-views-17",
+        "text": "等画面进了框、角度也对，再按快门。",
+        "voice": "Serena"
+      },
+      {
+        "id": "compare-photos-2",
+        "text": "这里是第二回摆放的示例。左边和右边是同一次。",
+        "voice": "Serena"
+      },
+      {
+        "id": "compare-photos-4",
+        "text": "浅托里的橡皮，在侧面被托边挡住了。",
+        "voice": "Serena"
+      },
+      {
+        "id": "compare-photos-6",
+        "text": "从上方看进去，能找到每一格装了什么。",
+        "voice": "Serena"
+      },
+      {
+        "id": "compare-photos-7",
+        "text": "从上面看两个圆口，找找里面各有什么。",
+        "voice": "Serena"
+      },
+      {
+        "id": "compare-photos-9",
+        "text": "高筒里有一把尺，还有一支短笔。",
+        "voice": "Serena"
+      },
+      {
+        "id": "compare-photos-11",
+        "text": "矮筒空着。短笔是移进了高筒，不是消失了。",
+        "voice": "Serena"
+      },
+      {
+        "id": "compare-photos-13",
+        "text": "从侧边看筒口，看看哪样东西露在边沿上面。",
+        "voice": "Serena"
+      },
+      {
+        "id": "compare-photos-14",
+        "text": "侧着看边沿。找找哪样东西露了头。",
+        "voice": "Serena"
+      },
+      {
+        "id": "compare-photos-16",
+        "text": "尺头露出来。短笔在里面，侧面看不见。",
+        "voice": "Serena"
+      },
+      {
+        "id": "compare-photos-18",
+        "text": "要好拿短笔，试试把它放回矮筒，再看一眼。",
+        "voice": "Serena"
+      },
+      {
+        "id": "compare-photos-19",
+        "text": "看清是不是同一回，再用两张图说一条发现。",
+        "voice": "Serena"
+      },
+      {
+        "id": "compare-photos-20",
+        "text": "两个角度都取到了，才能放进同一份记录。",
+        "voice": "Serena"
+      },
+      {
+        "id": "check-trial-capacity-2",
+        "text": "设计图留了两个笔位。试放时够用吗？",
+        "voice": "Serena"
+      },
+      {
+        "id": "check-trial-capacity-4",
+        "text": "先指左图。橙色矮格里画了两个空圈。",
+        "voice": "Serena"
+      },
+      {
+        "id": "check-trial-capacity-6",
+        "text": "一个圈留给一支笔。这时只是我们的打算。",
+        "voice": "Serena"
+      },
+      {
+        "id": "check-trial-capacity-8",
+        "text": "这两个圈记着我们的计划，接着要核对试放。",
+        "voice": "Serena"
+      },
+      {
+        "id": "check-trial-capacity-10",
+        "text": "右边是第三次试放的俯视示例，找找橙色格口。",
+        "voice": "Serena"
+      },
+      {
+        "id": "check-trial-capacity-12",
+        "text": "红笔头、黄笔头各一个，一共两支。",
+        "voice": "Serena"
+      },
+      {
+        "id": "check-trial-capacity-14",
+        "text": "对上左图的两个位置，这次两支都放下了，够装。",
+        "voice": "Serena"
+      },
+      {
+        "id": "check-trial-capacity-15",
+        "text": "家里做好后也按计划试放，再说够不够装。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-2",
+        "text": "蓝色高筒里是尺子。我们先看看底板。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-4",
+        "text": "文具和纸筒都一样。只比底板向两旁伸了多少。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-6",
+        "text": "左边底板贴着三格的边，向两旁伸得少。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-8",
+        "text": "尺子长，往边上歪一点，底下就需要地方撑住。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-10",
+        "text": "右边底板伸到两旁，底下能撑住的范围更宽。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-12",
+        "text": "这样不容易一偏就倒。我们先选宽底画进计划。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-14",
+        "text": "做成后，两种笔筒要放进同样的尺子、短笔和橡皮，再轻轻松手，比一比稳不稳。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-15",
+        "text": "图里比的是设计。实物没试的，留待观察。",
+        "voice": "Serena"
+      },
+      {
+        "id": "quiz_speech_1",
+        "text": "换一套文具和草图。听清要解决什么，再看图。",
+        "voice": "Serena"
+      },
+      {
+        "id": "quiz_speech_2",
+        "text": "每一题选一幅。选完也说说你看到了哪一处。",
+        "voice": "Serena"
+      },
+      {
+        "id": "quiz_speech_3",
+        "text": "长画笔和短粉笔要分开放。选哪种结构？",
+        "voice": "Serena"
+      },
+      {
+        "id": "quiz_speech_4",
+        "text": "想把短蜡笔收进格里，手指又能捏到它。选哪张图？",
+        "voice": "Serena"
+      },
+      {
+        "id": "quiz_speech_5",
+        "text": "这次计划要一块宽底板、一个高纸筒和一个矮纸筒。选哪套备料？",
+        "voice": "Serena"
+      },
+      {
+        "id": "quiz_speech_6",
+        "text": "这块硬材料剪不开。接下来怎么做？",
+        "voice": "Serena"
+      },
+      {
+        "id": "quiz_speech_7",
+        "text": "哪张记录能让你看到，两个格里都放了文具？",
+        "voice": "Serena"
+      },
+      {
+        "id": "family-observation-2",
+        "text": "今天先想收纳需要，再选部件和材料。",
+        "voice": "Serena"
+      },
+      {
+        "id": "family-observation-4",
+        "text": "设计图能让别人知道，你打算怎样摆这些部件。",
+        "voice": "Serena"
+      },
+      {
+        "id": "family-observation-6",
+        "text": "长短文具要好拿，也要给每样留够位置。",
+        "voice": "Serena"
+      },
+      {
+        "id": "family-observation-8",
+        "text": "按图准备和制作。较硬材料交给大人处理。",
+        "voice": "Serena"
+      },
+      {
+        "id": "family-observation-10",
+        "text": "用安全的文具试装。从上面和侧面都看一看。",
+        "voice": "Serena"
+      },
+      {
+        "id": "family-observation-11",
+        "text": "家里能做时，和大人说一条实际看见的发现。",
+        "voice": "Serena"
+      },
+      {
+        "id": "family-observation-12",
+        "text": "没做过的，就说还没有做；没看清的，就说还不知道。下回带着实物来讲。",
+        "voice": "Serena"
+      }
+    ]
+  },
+  "sourceFileSha256": {
+    "art-source/pencil-workbench-atlas.png": "73317ad0c7194e88ea1c8d79946ea6f1a111fb04602701b8e41de592d73f9c4e",
+    "art-source/pencil-workbench-atlas.prompt.txt": "9533733b2360d78cc01b1155df8aa7b2e920978fbfa94b848166cdd8b9c7f4f4",
+    "art-source/picture-plan.v6.json": "5c2c671294293574bb359abbd710982074f7c46760003242d10ad9bcf39f9279",
+    "art-source/picture-plan.v7.json": "362226fd452fcab63c78ba80867af7066a5c3a77a3a772d2b0b494f0fca1b92a",
+    "art-source/safety-help-sheet.v7.png": "2309785c7510cd6c9e8b9ef96c4fdb5532da0d98e248012463f27586a2e15816",
+    "art-source/safety-help-sheet.v7.prompt.txt": "bc6bba0332c7a8d0c8d641a560971a450086ba906713f7a640db9b695435f1fc",
+    "asset-sources.json": "b128909c55e0f9d2093897545f89d2a03d0cfb4748f05b272ad361749c2590c7",
+    "assets/assembled-empty.png": "f63fbefce6223506c227c654579f064b149a03baaa3f5ed4a7771d7c754412c7",
+    "assets/camera-badge.png": "b0fc0d186cde4117d90805f5dcc068638181860d39b77eaa51b34a5fd025e055",
+    "assets/desk-scene.png": "7b60d94a53aa6eff6ce085b7e9e17d11e54b795f39df2ee967f5c30cb2e08a0c",
+    "assets/family-check.png": "505c5e754ef4a1c750a080e7cef754bf05e1a353087aeb34638e8ff2a4911995",
+    "assets/green-mark.png": "112c4aad8a6babe6b1d09d36a6392c565d57f6a952ffec8e75fdedbd1bf235a8",
+    "assets/holder-front-study.png": "21c5e3dc6edda605a7ceb54c59d1c369bf583332f73acf3a707d89e04b840bbb",
+    "assets/material-bench.png": "ab259dbff7968e15c35296e772c15e363d15b245bcd3d678de4e78432d1c116e",
+    "assets/part-base.png": "80f94e9d2555bfcf54bb56b48d717186cc26f4036c8aaf173e9fe3866a5bbc3a",
+    "assets/part-divider.png": "402e0fd134c8294ae4741edc47b2ca7a1576ad623150c45d3d8760371187b370",
+    "assets/part-low.png": "b6fa10e740f94009847a8724ac38815d2a5d3c1d99ad207223834cb9bd4e141d",
+    "assets/part-tall.png": "3fc97aae180bc6c1f6f973a5b4adf9d2110c7567f378dac6c92b45255008070e",
+    "assets/part-tray.png": "cf664aa0b5e91e3549ed58336c7ed651b264985cd51f9368ed1ceea5cb3179c3",
+    "assets/part-wall-study.png": "2d594f91d5c366b259e4843acff2259be8899b0001e723bb4b4cce8009fd5c4e",
+    "assets/parts-cart.png": "696cee807854506016c061ecc14f48c5feb083eedbd6a31cd903a9a7ed4830d9",
+    "assets/photo-workbench.png": "ee7d7ac41976b03257e52af2c637f650724c495ef95e4d11df5d7ae1d952d54c",
+    "assets/q1-single.png": "f12a579379e449833db0177b6356bbaed80fea7a906d73546c45572149038bc9",
+    "assets/q1-split.png": "a489d2c7d7da995b06965a15362d8079ea28b93ddd1f7a3c41eeb0dee4bf6ee9",
+    "assets/q1-tray.png": "84417a1303625cde1ecfa566788b563c1d650b981ac641abb2d10e15d0a6db2d",
+    "assets/q2-flat.png": "e25ca78a4f334478f3f8827d52b3a1a9e150b03a00cfae8bcb7f3eaef0ecb6e5",
+    "assets/q2-high.png": "c2ffcc40bafa9a1a06e784ce9ca8e9c89c376d7f6355a7af665dd0e89de490ba",
+    "assets/q2-low.png": "8ed2d3ca3d71bec6068dd0e99fecd31e184c015b60691d7bf08b5bcb7d6ce631",
+    "assets/q3-both-low.png": "633fc7470d80945c72c3be77ac6fdf550a13c3a3c1fe95bc3080052032620d4d",
+    "assets/q3-complete.png": "bf5564795869164393b69801f9ca06cd92d7dedb8018c4b870bff9e50affee03",
+    "assets/q3-no-base.png": "fb3d6d43b144f0c39d2e0a1de2e86a8969b3f8f32f8a29190a850b30d5b34bf1",
+    "assets/q4-ask-adult.png": "49d7f458dc68f8d673d8c0be35ec6ad1d4d5e883cd587786e894ee6f092df2c0",
+    "assets/q4-child-tool.png": "7124aa68ef33aee70c972f5d83229e1ebc218a497c03c82413a561e9b9edac2e",
+    "assets/q4-guess.png": "722e9ee206fedd6b49172350bc59772757c99817fe8920778550da12ce00ef05",
+    "assets/q5-empty.png": "70d97443a44e8bb904299dbd8167a674366eaaaa04c564f5fcf1530fddb903f9",
+    "assets/q5-side.png": "2e5ea347c16d6331cb67242e4a78db587fd64b3db0ff9a90e579caef5116a355",
+    "assets/q5-top.png": "14c368f56a13eda04b3cbeb6999b2572f6a104903107e3c998f8fe6cf76713c2",
+    "assets/sort-workbench.png": "96a11d17082ed6437d31c9395f62cda8ae5085f9909271c07c13aa122e1d0880",
+    "assets/trial-1-side.png": "21c5e3dc6edda605a7ceb54c59d1c369bf583332f73acf3a707d89e04b840bbb",
+    "assets/trial-1-top.png": "505c5e754ef4a1c750a080e7cef754bf05e1a353087aeb34638e8ff2a4911995",
+    "assets/trial-2-side.png": "3d7f012e535f1bbc23daa942e2e8d2aa4bb525feaf48d93e827762f87c05f15d",
+    "assets/trial-2-top.png": "6c9a64898299fa090ddb73e52a8a7ba5c7ec349141f02963e615ee3641620bbd",
+    "assets/trial-3-side.png": "6f6dc0533564b01cd0ee74cc72e66703a347a46d016199d3a77d04ab43157b42",
+    "assets/trial-3-top.png": "4eff0114279f56c08cca7a7b1a719463eed77a2b79c540e5fc8293f257c6fba2",
+    "assets/use-base.png": "1b6b286847960d611527e62416bd45534f82f05c35a22e7e70a2f997988260e4",
+    "assets/use-divider.png": "adc7fb8e978c2acb9eb9ec1166214023d7ed5094c32ba0f2d4c1839bcb5021a8",
+    "assets/use-low.png": "619d79214b93f7f067dd130589457e06e1cbe471c2332c2d80f8428392ef9a11",
+    "assets/use-tall.png": "9e6d6a587eeada53437db54de5d13a36810a79bbac710b9646a0bc22c741ec9a",
+    "assets/use-tray.png": "2d5a606cdac3a9a65214d485c130a04195f6ae525851cd6dedd9501ed3ff6d60",
+    "assets/v7/design-plan.png": "4d3393b95751920798389e6f527e206c332b1778c03ad29b28ceea955fb4aa86",
+    "assets/v7/low-bin-plan-detail.png": "2ae880ce26685280bb49e1fdf90c978decea5f1b6eb3a697db2d0488b7764726",
+    "assets/v7/low-bin-trial-detail.png": "a326df3114f585dadcaea40b24f64418e6f57caa4acb85920214609aa04fc2b3",
+    "assets/v7/materials-kit.png": "062d9da4cdde2d39c9ed26e13b06c3c3d5de78ab5192f699e0d4c3a9d7216497",
+    "assets/v7/q4-ask-adult.png": "57f15a62e9abc0555ae743d3fc2071d29d805ed91644125f4d817d18e534f076",
+    "assets/v7/q4-child-tool.png": "a030eae883e65e3ab67f7992586295e90c0fe62438d8b4f7618e0422bc1ad78f",
+    "assets/v7/q4-guess.png": "aec8eaa9a92045c16abc738f17e08be5e3516e9f5734ed1d418197a3139faa0c",
+    "assets/v7/q4-material-problem.png": "884c108c9d34783c9b86844e49e6bc0c5582c3f5f47c2e425015dc6e5e0c15f2",
+    "assets/v7/same-load-narrow-base.png": "799dfba9023ab073a7c46b38628be0488f8b5471d9235e16d33793512468110f",
+    "assets/v7/same-load-wide-base.png": "9c72015b7523c48bab9394eed903465e17c4261c5ee8a990fff7a941bf305e13",
+    "brief.json": "5c2f33e3de998e4ccfd863cd258b7032dc27c94863dbe67db0dc01451a117d53",
+    "diagrams/rebuild.py": "26ec66c448073cdf3f5220bf95ee7bb74d9c0100401af01910ad7ce08dfa7ce9",
+    "diagrams/render.py": "3d5f7b385a2fda24e0b5f3d1dcbdbb73494899ef1c9ac25ec9403f89d137d0b1",
+    "identity.json": "435380f0af35a07c03f7749e745a53cbbf69f66b2ad6482669dd167af6882741",
+    "lesson.json": "cff61bb93df95d5fedb81ce52a530b110cf77f108c870868d3e46de800c78233",
+    "official-notes.json": "1cc03174dd4938cf643d83d9b05363fa1ebc5912a46b32eaf417fa6302aa9bd6",
+    "pages/sort-parts.html": "e6986a10580be0b3021a928440516aa514090b65b5df8441a6ae8b1bd2dff56e",
+    "pages/sort-parts.js": "035880b41625a3ad713befdffceb9d5516eed5c40c080cf73ef4927904e375af",
+    "pages/take-two-views.html": "f9ba353d8e7838885e67d9327f1ad1c6c182b4c60d00337e58f60278d337abe6",
+    "pages/take-two-views.js": "f1ca9a7a8d62b2063ed24b1f20f9ba6aa2235c649ec02af3562320c1f463f696",
+    "tests/game-config.test.mjs": "4554f1b67a32090ed032d8d64fc784c793d3325ffa8a7446687e8642a633dd5f",
+    "tests/public-pictures.test.mjs": "b7f9c520b4fc7cf30efd94093772cd1c6b1fa28741639980ab462d2b9ce81cdc",
+    "tests/test_diagrams.py": "513bcb28b06da472afbd50237ef25ba1bb797341fe11b4119e45a74990a2db56",
+    "tests/test_rebuild_plan.py": "0051e8bdbcc9f3b8ef13ae54d1e00abc3e6cd1d89df59355dbe139442eac2509"
+  },
+  "manifestExcludes": [
+    "authoring-provenance.json (this self-referential record)"
+  ],
+  "priorAuthenticReview": {
+    "receipt": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/author-rebuilt-v6-prevoice/verification.json",
+      "sha256": "ad48bb3041cee8b3881bdca64342b7985399f770612bb61da40706d185cc57bc"
+    },
+    "evidence": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/author-rebuilt-v6-prevoice/verification-evidence.json",
+      "sha256": "e39755c5ab240aa4a3b75a43fdac159cd90407ffd123f4e2f5170daccec58fba"
+    },
+    "model": "gpt-6.1-terra",
+    "effort": "high",
+    "speechContextVersion": 3,
+    "disagreements": 14,
+    "allOriginalFilesUnchanged": true,
+    "ownerDismissals": 0
+  },
+  "corrections": [
+    "The material plan now has visible cardboard, paper-cylinder and shallow-tray links.",
+    "The displayed top-view count is explicitly compared with the two planned positions and found sufficient for that illustrated load.",
+    "The static base comparison shows a matching depth footprint and a marked ruler; narration explains lateral support and still requires real physical testing.",
+    "Two new explanations preserve the true eraser occlusion; no hidden tool was fabricated as protruding.",
+    "The ambiguous grid cue now names the two circular openings; the picture quiz asks what the image can actually establish.",
+    "The safety question keeps its legal original stem and uses matched new pictures showing adult handling and child stopping.",
+    "V8 physically enlarges current public sorting parts/purpose pictures in measured blank zones, without reading categories or solution routes. Original first-dock anchor stays on the real board.",
+    "V8 copies only actual renderer photo drawImage calls into foreground pictures; saved copies appear only after the actual renderer painted a successful capture and disappear naturally on reset. No shots, hidden answer or world injection is read.",
+    "V8 moves only photo goal/target anchors onto their corresponding enlarged public pictures; reticle, shutter, board, input regions, timing and rules remain unchanged.",
+    "V9 locates each actual public sprite center from its canvas matrix relative to the frame starting transform; the original drawImage is always restored in finally.",
+    "V10 names the identical ruler, short pencil and eraser in the real stability comparison instruction.",
+    "V10 gives an explicit narrated materials plan instead of referring to an absent quiz drawing.",
+    "V10 asks for an honest not-done/not-known account without implying an unspecified writable field.",
+    "V11 explains the condition for a correct cylinder/use match instead of claiming that an unobserved automatic demonstration or original audio frame already completed it."
+  ],
+  "verificationAtFreeze": {
+    "gameDisplaySourceByteIdenticalV9": true,
+    "registeredImagesByteIdenticalV9": true,
+    "priorNodeTests": 7,
+    "prevoiceErrors": 0,
+    "prevoiceWarnings": 10,
+    "realNativeMinimum": false,
+    "formalVoicedG6": false,
+    "actualStudentAcceptance": false
+  },
+  "pending": {
+    "newVoiceTexts": 30,
+    "reuseOriginalPcm": 72,
+    "newTTSSubmitted": 0,
+    "newTTSUnknown": 0,
+    "newG7DeltaSubmitted": 0,
+    "runtimeSelections": [
+      {
+        "kind": "speech",
+        "id": "take-two-views-7",
+        "sceneId": "scene-take-two-views",
+        "phases": [
+          "player-initial",
+          "player-result"
+        ]
+      }
+    ],
+    "next": "Only the unchanged photo movement page needs a current-body stock trusted-input binding; then necessary strict delta and voice only after all findings resolve."
+  },
+  "priorSourceFreezeV7": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-design-pencil-holder-author-rebuilt-v7/authoring-provenance.json",
+    "sha256": "df4b1d5cf22c519fa0b2e02d163ebc521785633858f63f1618e2a90c6b99acd5"
+  },
+  "priorMinimumImageFailure": {
+    "receipt": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/author-rebuilt-v7-prevoice/native-0330-source-images/prevoice-native-images.json",
+      "sha256": "4968cda6b5f07d647dba510500e9cc6b9327e031ef574726c6f532e9a3dc9d6f"
+    },
+    "technicalProfilePassed": true,
+    "manualGameImageAdmission": false,
+    "reason": "At actual 212x119.25 board, sorting parts/purposes and top/side photos were not sufficiently distinguishable. All ten ordinary-page images were manually inspected in the same true Native chain. V8 does not relabel any V7 snapshot."
+  },
+  "priorSourceFreezeV8": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-design-pencil-holder-author-rebuilt-v8/authoring-provenance.json",
+    "sha256": "83f3fcb9daf3bedf102082fc5fe1e691a9106c023965758b664111a3c6be6c7c"
+  },
+  "priorPageDisplayAuthorV8": {
+    "agent": "/root/math_review_resume",
+    "actualModel": "gpt-6.1-sol",
+    "sessionPath": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-31-32-01a1fe17-2806-70f1-abc5-8ddc4049dac0.jsonl",
+    "actualWriteCalls": [
+      {
+        "line": 6454,
+        "callId": "call_4a2cf2d981104deb85750a81efffaba1",
+        "rawLineSha256": "6898d200db63db7a6b9b67e575eb361169296ab7cf051d0ddda7e4520fb9ce37",
+        "turnContext": {
+          "line": 6062,
+          "model": "gpt-6.1-sol",
+          "timestamp": "2026-11-21T20:00:54.838Z",
+          "turnId": "01a1ffb2-8fff-77d3-9e04-bae19f5039b5",
+          "rawLineSha256": "7d7ee50c843c4dc9cceef5a2cf62d5019b53b05f048c7d59f457c948ff07faa4"
+        }
+      },
+      {
+        "line": 6467,
+        "callId": "call_e1c9f81c7abb488dbef340854a23c04e",
+        "rawLineSha256": "3086d1de3f02b1007504bfb50ad4acc96711565db5b97db8aba8fc5c08f1164b",
+        "turnContext": {
+          "line": 6062,
+          "model": "gpt-6.1-sol",
+          "timestamp": "2026-11-21T20:00:54.838Z",
+          "turnId": "01a1ffb2-8fff-77d3-9e04-bae19f5039b5",
+          "rawLineSha256": "7d7ee50c843c4dc9cceef5a2cf62d5019b53b05f048c7d59f457c948ff07faa4"
+        }
+      },
+      {
+        "line": 6493,
+        "callId": "call_3b5e26180ea240bd9dad0abbd2cdae93",
+        "rawLineSha256": "fd99632ad580eb6279082267122191ce92b73763dfecd5e5f863d5649ac15556",
+        "turnContext": {
+          "line": 6062,
+          "model": "gpt-6.1-sol",
+          "timestamp": "2026-11-21T20:00:54.838Z",
+          "turnId": "01a1ffb2-8fff-77d3-9e04-bae19f5039b5",
+          "rawLineSha256": "7d7ee50c843c4dc9cceef5a2cf62d5019b53b05f048c7d59f457c948ff07faa4"
+        }
+      }
+    ],
+    "scope": "V8 display implementation retained except transform classification of actual photo paint. Sorting JavaScript remains byte-identical V8.",
+    "authoredLineCountThisRevision": 0,
+    "authoredLines": [],
+    "pageFiles": [
+      {
+        "path": "pages/sort-parts.js",
+        "sha256": "035880b41625a3ad713befdffceb9d5516eed5c40c080cf73ef4927904e375af",
+        "priorSha256": "a9142e863f93a7330e563a10505ca3a3a04b95710a2ac3da2641dcdac6e7e243"
+      },
+      {
+        "path": "pages/take-two-views.js",
+        "sha256": "0ebf01972ac8fe7ee8ab334649ce079dea26d0bfcfa0614d7f71e55e7765cce9",
+        "priorSha256": "80c804735e0e047f7b0f6c34dd83b32dd820304f3d03217ba12fa379862d68da"
+      }
+    ],
+    "testFile": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-design-pencil-holder-author-rebuilt-v8/tests/public-pictures.test.mjs",
+      "sha256": "25e51da5692edb5d74f6f8e4789a84c5eb4780bb2d77649bd670bbc1eb120ece"
+    }
+  },
+  "priorMinimumImageFailureV8": {
+    "receipt": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/author-rebuilt-v8-prevoice/native-0330-source-images/prevoice-native-images.json",
+      "sha256": "ebffb77fdfcb6b7b0057098f1706af314a4a7455588dd7c9c7bfe76fb1f3f121"
+    },
+    "technicalProfilePassed": true,
+    "manualPhotoImageAdmission": false,
+    "reason": "The approved sprite translates its context before drawImage. V8 classified only local draw rectangles, leaving live/saved foregrounds hidden. Raw and four PNGs retained unchanged. V9 uses actual transform matrices, without a world/answer read."
+  },
+  "priorSourceFreezeV9": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-design-pencil-holder-author-rebuilt-v9/authoring-provenance.json",
+    "sha256": "8cfce1cf314214babeaf42f029e37cc1c3a40d37e25386324e7b2e2d5c57d6c8"
+  },
+  "priorPageDisplayAuthorV9": {
+    "agent": "/root/math_review_resume",
+    "actualModel": "gpt-6.1-sol",
+    "sessionPath": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-31-32-01a1fe17-2806-70f1-abc5-8ddc4049dac0.jsonl",
+    "actualWriteCalls": [
+      {
+        "line": 6722,
+        "callId": "call_e28af48e96b7463c9fc2689b5d913e94",
+        "rawLineSha256": "1af5dcdd5939824739362f1ec0e4dd50657f8acb56a858b0ad05f4608a570c7c",
+        "turnContext": {
+          "line": 6502,
+          "model": "gpt-6.1-sol",
+          "timestamp": "2026-11-21T20:38:54.600Z",
+          "turnId": "01a1ffb2-8fff-77d3-9e04-bae19f5039b5",
+          "rawLineSha256": "f710d8b986f33e707b9be99ecf285d80a1d3e88113ed40a00b6288c16712c866"
+        }
+      },
+      {
+        "line": 6729,
+        "callId": "call_af0eeb64daa142168845e75386efe6b1",
+        "rawLineSha256": "4cd6d4548de894dc8fd1ddb45e2dd12ae9c60d9b9c9da94fd4965cbb4fdf70a0",
+        "turnContext": {
+          "line": 6502,
+          "model": "gpt-6.1-sol",
+          "timestamp": "2026-11-21T20:38:54.600Z",
+          "turnId": "01a1ffb2-8fff-77d3-9e04-bae19f5039b5",
+          "rawLineSha256": "f710d8b986f33e707b9be99ecf285d80a1d3e88113ed40a00b6288c16712c866"
+        }
+      }
+    ],
+    "scope": "Both V9 page JavaScript files, all image files and page HTML remain byte-identical in V10.",
+    "authoredLineCountThisRevision": 0,
+    "authoredLines": [],
+    "pageFiles": [
+      {
+        "path": "pages/take-two-views.js",
+        "sha256": "f1ca9a7a8d62b2063ed24b1f20f9ba6aa2235c649ec02af3562320c1f463f696",
+        "priorSha256": "0ebf01972ac8fe7ee8ab334649ce079dea26d0bfcfa0614d7f71e55e7765cce9"
+      }
+    ],
+    "testFile": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-design-pencil-holder-author-rebuilt-v9/tests/public-pictures.test.mjs",
+      "sha256": "b7f9c520b4fc7cf30efd94093772cd1c6b1fa28741639980ab462d2b9ce81cdc"
+    }
+  },
+  "priorAuthoredRevisionV7": {
+    "agent": "/root/math_review_resume",
+    "actualModel": "gpt-6.1-sol",
+    "sessionPath": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-31-32-01a1fe17-2806-70f1-abc5-8ddc4049dac0.jsonl",
+    "turnContext": {
+      "line": 5372,
+      "timestamp": "2026-11-21T18:55:37.191Z",
+      "turnId": "01a1ff76-c8bd-7d11-839e-13815cd89d31",
+      "rawLineSha256": "a0c6ffa2167090ca6f2735533b206b201ec4a30db3fbbb8c1c4fd119674027e4"
+    },
+    "actualWriteCalls": [
+      {
+        "line": 5802,
+        "callId": "call_54c95daaf8584a2389a2233809dec5da",
+        "timestamp": "2026-11-21T19:20:17.754Z",
+        "rawLineSha256": "5a1a55f31c74424c3c7626e812b79faec30b4cc795bfb6b6d17a2becead57101"
+      },
+      {
+        "line": 5821,
+        "callId": "call_18846ee4024148fb9e630899025d4942",
+        "timestamp": "2026-11-21T19:22:17.834Z",
+        "rawLineSha256": "8cbb6b753d919d3d9b2c12395d1342b38e80c3bc5b9dc84e4da2840b13b8e575"
+      },
+      {
+        "line": 5843,
+        "callId": "call_f3ba9c683a09433f8d36398fc110d069",
+        "timestamp": "2026-11-21T19:22:59.372Z",
+        "rawLineSha256": "3fca2c1df1fc80a6e0ae1f25692321fd413190c2d57316da13073452508e7506"
+      },
+      {
+        "line": 5855,
+        "callId": "call_a6fdbd6258af4daf8a136559e8f74f16",
+        "timestamp": "2026-11-21T19:24:22.892Z",
+        "rawLineSha256": "6acb6123224d84967f835425faab801228369b486e2730726a11011d7cf523a8"
+      },
+      {
+        "line": 5897,
+        "callId": "call_3f7eeb9720a945d680516bdf90fa2094",
+        "timestamp": "2026-11-21T19:27:51.832Z",
+        "rawLineSha256": "7438e03d189ed150a426bc85d22f7347f9060a7d8a84068fe77891110460de41"
+      }
+    ],
+    "authoredLineCountThisRevision": 15,
+    "authoredLines": [
+      {
+        "id": "draw-plan-11",
+        "text": "指着材料小图，按底板、纸筒和浅托来找纸件。",
+        "voice": "Serena"
+      },
+      {
+        "id": "build-and-try-15",
+        "text": "这张侧图看不进浅托底。橡皮被前边挡住了。",
+        "voice": "Serena"
+      },
+      {
+        "id": "compare-photos-4",
+        "text": "浅托里的橡皮，在侧面被托边挡住了。",
+        "voice": "Serena"
+      },
+      {
+        "id": "compare-photos-7",
+        "text": "从上面看两个圆口，找找里面各有什么。",
+        "voice": "Serena"
+      },
+      {
+        "id": "check-trial-capacity-12",
+        "text": "红笔头、黄笔头各一个，一共两支。",
+        "voice": "Serena"
+      },
+      {
+        "id": "check-trial-capacity-14",
+        "text": "对上左图的两个位置，这次两支都放下了，够装。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-2",
+        "text": "蓝色高筒里是尺子。我们先看看底板。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-4",
+        "text": "文具和纸筒都一样。只比底板向两旁伸了多少。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-6",
+        "text": "左边底板贴着三格的边，向两旁伸得少。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-8",
+        "text": "尺子长，往边上歪一点，底下就需要地方撑住。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-10",
+        "text": "右边底板伸到两旁，底下能撑住的范围更宽。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-12",
+        "text": "这样不容易一偏就倒。我们先选宽底画进计划。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-14",
+        "text": "做成后还要同样装笔，轻轻松手，看看是不是真稳。",
+        "voice": "Serena"
+      },
+      {
+        "id": "same-load-stability-15",
+        "text": "图里比的是设计。实物没试的，留待观察。",
+        "voice": "Serena"
+      },
+      {
+        "id": "quiz_speech_7",
+        "text": "哪张记录能让你看到，两个格里都放了文具？",
+        "voice": "Serena"
+      }
+    ],
+    "questionFields": {
+      "reachable-stub": "V6 authored analysis/labels retained; V2 legal stem retained",
+      "adult-hard-material": "V2 legal stem retained; V7 reference picture, three matched action pictures, analysis and alt text",
+      "see-inside-both": "V7 stem and analysis ask for visible occupancy, not unrecognizable identities"
+    },
+    "drawingSource": {
+      "path": "diagrams/rebuild.py",
+      "sha256": "26ec66c448073cdf3f5220bf95ee7bb74d9c0100401af01910ad7ce08dfa7ce9"
+    },
+    "imagegen": {
+      "tool": "Codex built-in image_gen",
+      "generationCalls": 1,
+      "generatorModelNotExposed": true,
+      "promptAuthorModel": "gpt-6.1-sol",
+      "prompt": "art-source/safety-help-sheet.v7.prompt.txt",
+      "promptSha256": "bc6bba0332c7a8d0c8d641a560971a450086ba906713f7a640db9b695435f1fc",
+      "atlas": "art-source/safety-help-sheet.v7.png",
+      "atlasSha256": "2309785c7510cd6c9e8b9ef96c4fdb5532da0d98e248012463f27586a2e15816",
+      "cropPixelsVerifiedExact": true
+    },
+    "sourceFreeze": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-design-pencil-holder-author-rebuilt-v7/authoring-provenance.json",
+      "sha256": "df4b1d5cf22c519fa0b2e02d163ebc521785633858f63f1618e2a90c6b99acd5"
+    },
+    "scope": "All V7 authored narration, question fields and image/drawing source remain byte-identical; no V8 reauthoring claim for those words or pictures.",
+    "retainedThisCandidateIds": [
+      "draw-plan-11",
+      "build-and-try-15",
+      "compare-photos-4",
+      "compare-photos-7",
+      "check-trial-capacity-12",
+      "check-trial-capacity-14",
+      "same-load-stability-2",
+      "same-load-stability-4",
+      "same-load-stability-6",
+      "same-load-stability-8",
+      "same-load-stability-10",
+      "same-load-stability-12",
+      "same-load-stability-15",
+      "quiz_speech_7"
+    ],
+    "supersededByV10": [
+      "same-load-stability-14"
+    ]
+  },
+  "retainedNarrationScope": {
+    "originalV2": 72,
+    "ownV6": 12,
+    "ownV7": 14,
+    "ownV10": 3,
+    "newV11": 1,
+    "total": 102
+  },
+  "priorAuthenticReviewV9": {
+    "receipt": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/author-rebuilt-v9-prevoice/verification.json",
+      "sha256": "1dc68fc823ccdc228397623c36d3b562ec21e7104e1bb6a9abc2e6e7603d80f7"
+    },
+    "evidence": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/author-rebuilt-v9-prevoice/verification-evidence.json",
+      "sha256": "0849055e8f7fd6dd989c04c3ebfc3804ec663fa4d10664a4613bca70d9f7a151"
+    },
+    "requests": 8,
+    "unknown": 0,
+    "unresolvedFindings": [
+      {
+        "kind": "speech",
+        "id": "sort-parts-10",
+        "issue": "第9步只写了启动演示并等待演示结果，提供的配置和原图不能证明高筒会停在长尺用途图旁，也不能确认匹配成功；第10步却直接断言了这一结果。"
+      },
+      {
+        "kind": "speech",
+        "id": "take-two-views-7",
+        "issue": "场景 8 的私有运行截图显示虚线框和方向按钮，但没有方向按钮输入前后的截图或可信操作轨迹，尚不能确定方向键移动的是取景框还是画面；这句操作说明的机制仍缺少证据。"
+      },
+      {
+        "kind": "speech",
+        "id": "same-load-stability-14",
+        "issue": "本页两幅设计图的蓝色高筒里是尺子，另两格也有物品；“同样装笔”没有说明是否要按图装入相同的尺子和其他文具，因此与前面强调的相同装载条件不明确。"
+      },
+      {
+        "kind": "speech",
+        "id": "quiz_speech_5",
+        "issue": "题目说“图上要”，但本题只提供三套备料选项，没有单独的设计图；前一页的图也有三个收纳部件。孩子无法明确知道这里所指的是哪张设计图。"
+      },
+      {
+        "kind": "speech",
+        "id": "family-observation-12",
+        "issue": "上一句要求向大人说出实际发现，本页画面也没有显示记录表或填写位置，因此“先留空”缺少明确对象；孩子不知道要把哪里留空。"
+      }
+    ],
+    "scope": "Complete 102 speech, 5 solve, 5 analysis and 6 teaching targets after strict replay; five speech findings preserved."
+  },
+  "priorSourceFreezeV10": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-design-pencil-holder-author-rebuilt-v10/authoring-provenance.json",
+    "sha256": "f6850339b1642391ef1ba97c262c7e2065a5a3096f7bdd6ac7522def4d127cd1"
+  },
+  "priorAuthoredRevisionV10": {
+    "agent": "/root/math_review_resume",
+    "actualModel": "gpt-6.1-sol",
+    "sessionPath": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-31-32-01a1fe17-2806-70f1-abc5-8ddc4049dac0.jsonl",
+    "actualWriteCalls": [
+      {
+        "line": 7081,
+        "callId": "call_e29709c7178d470ebe1673f6581ebb7f",
+        "rawLineSha256": "72606374103f20d82ae8f2b30e2eccddf1945f4894da824f4edd4c7b92a7ccf2",
+        "turnContext": {
+          "line": 6502,
+          "model": "gpt-6.1-sol",
+          "timestamp": "2026-11-21T20:38:54.600Z",
+          "turnId": "01a1ffb2-8fff-77d3-9e04-bae19f5039b5",
+          "rawLineSha256": "f710d8b986f33e707b9be99ecf285d80a1d3e88113ed40a00b6288c16712c866"
+        }
+      }
+    ],
+    "authoredLineCountThisRevision": 3,
+    "authoredLines": [
+      {
+        "id": "same-load-stability-14",
+        "text": "做成后，两种笔筒要放进同样的尺子、短笔和橡皮，再轻轻松手，比一比稳不稳。",
+        "voice": "Serena"
+      },
+      {
+        "id": "quiz_speech_5",
+        "text": "这次计划要一块宽底板、一个高纸筒和一个矮纸筒。选哪套备料？",
+        "voice": "Serena"
+      },
+      {
+        "id": "family-observation-12",
+        "text": "没做过的，就说还没有做；没看清的，就说还不知道。下回带着实物来讲。",
+        "voice": "Serena"
+      }
+    ],
+    "questionFields": {
+      "pieces-for-sketch.question": "Genuinely rewritten as an explicitly narrated material plan, with the same official preparation skill, three original pictures and unique answer; no absent design drawing is claimed."
+    },
+    "otherContentChanges": [
+      "The parent observation task now says to report not-yet-tried honestly instead of leaving an unspecified field blank."
+    ],
+    "sourceFile": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-design-pencil-holder-author-rebuilt-v10/lesson.json",
+      "sha256": "d2519d22f7b45c6d8e6f8c8386bed7e728cf729013ef797f0d7ac56540b60e8f"
+    },
+    "sourceFreeze": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-design-pencil-holder-author-rebuilt-v10/authoring-provenance.json",
+      "sha256": "f6850339b1642391ef1ba97c262c7e2065a5a3096f7bdd6ac7522def4d127cd1"
+    }
+  },
+  "priorAuthoredRevisionV6": {
+    "authorModel": "gpt-6.1-sol",
+    "agent": "/root/math_review_resume",
+    "sourceFreeze": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-design-pencil-holder-author-rebuilt-v6/authoring-provenance.json",
+      "sha256": "917aaecae9453f2e4ab0acb44fa716a3d5a075485609c74a32b06dfcff8641ac"
+    },
+    "lineCount": 13,
+    "lines": [
+      {
+        "id": "sort-parts-10",
+        "text": "高筒停在长尺的用途图旁。它们的用处对上了。",
+        "voice": "Serena",
+        "originalV6Id": "sort-parts-10"
+      },
+      {
+        "id": "draw-plan-4",
+        "text": "在图边画纸板和纸筒，再连到它们要去的地方。",
+        "voice": "Serena",
+        "originalV6Id": "draw-plan-4"
+      },
+      {
+        "id": "draw-plan-6",
+        "text": "先把底板画宽些，让三格都有地方站。做好还要试。",
+        "voice": "Serena",
+        "originalV6Id": "draw-plan-6"
+      },
+      {
+        "id": "draw-plan-8",
+        "text": "长尺用高格。矮格画两个空圈，留给两支短笔。",
+        "voice": "Serena",
+        "originalV6Id": "draw-plan-8"
+      },
+      {
+        "id": "prepare-to-make-4",
+        "text": "笔用来给纸件作记号，胶带用来贴牢部件。",
+        "voice": "Serena",
+        "originalV6Id": "prepare-to-make-4"
+      },
+      {
+        "id": "prepare-to-make-10",
+        "text": "如果想换纸筒，就在图上改好，再按新图备料。",
+        "voice": "Serena",
+        "originalV6Id": "prepare-to-make-10"
+      },
+      {
+        "id": "prepare-to-make-11",
+        "text": "剪不动的硬材料先放下，请大人来处理。",
+        "voice": "Serena",
+        "originalV6Id": "prepare-to-make-11"
+      },
+      {
+        "id": "check-trial-capacity-2",
+        "text": "设计图留了两个笔位。试放时够用吗？",
+        "voice": "Serena",
+        "originalV6Id": "check-trial-capacity-2"
+      },
+      {
+        "id": "check-trial-capacity-4",
+        "text": "先指左图。橙色矮格里画了两个空圈。",
+        "voice": "Serena",
+        "originalV6Id": "check-trial-capacity-4"
+      },
+      {
+        "id": "check-trial-capacity-6",
+        "text": "一个圈留给一支笔。这时只是我们的打算。",
+        "voice": "Serena",
+        "originalV6Id": "check-trial-capacity-6"
+      },
+      {
+        "id": "check-trial-capacity-8",
+        "text": "这两个圈记着我们的计划，接着要核对试放。",
+        "voice": "Serena",
+        "originalV6Id": "check-trial-capacity-8"
+      },
+      {
+        "id": "check-trial-capacity-10",
+        "text": "右边是第三次试放的俯视示例，找找橙色格口。",
+        "voice": "Serena",
+        "originalV6Id": "check-trial-capacity-10"
+      },
+      {
+        "id": "check-trial-capacity-15",
+        "text": "家里做好后也按计划试放，再说够不够装。",
+        "voice": "Serena",
+        "originalV6Id": "check-trial-capacity-15"
+      }
+    ],
+    "scope": "genuinely written in V6 by this agent; not relabelled as first authored in V7",
+    "retainedThisCandidateIds": [
+      "draw-plan-4",
+      "draw-plan-6",
+      "draw-plan-8",
+      "prepare-to-make-4",
+      "prepare-to-make-10",
+      "prepare-to-make-11",
+      "check-trial-capacity-2",
+      "check-trial-capacity-4",
+      "check-trial-capacity-6",
+      "check-trial-capacity-8",
+      "check-trial-capacity-10",
+      "check-trial-capacity-15"
+    ],
+    "supersededByV11": [
+      "sort-parts-10"
+    ]
+  },
+  "priorAuthenticReviewV10": {
+    "receipt": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/author-rebuilt-v10-prevoice/verification.json",
+      "sha256": "d8c57ef6591e4aa79e4f8dab127c2aea19eb73cdd41de6b7a4c7dada15646d62"
+    },
+    "evidence": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/renjiao-science-g1-lower-design-pencil-holder/author-rebuilt-v10-prevoice/verification-evidence.json",
+      "sha256": "ca0651a612938b2c1623f15fd82c1737ffc0a966e069b8d6bcbf837aa014fdb6"
+    },
+    "requests": 6,
+    "unknown": 0,
+    "unresolvedFindings": [
+      {
+        "kind": "speech",
+        "id": "sort-parts-10",
+        "issue": "第 9 项只是发出运行演示并等待结果的指令，现有证据不能确认该演示实际把高筒停在长尺用途图旁。补充截图显示的是操作员通过右方向按钮推进后进度变为 1，并非该段自动演示的结果，也没有原声音画同步证据；因此尚不能确认这句讲解播放时画面与其相符。"
+      }
+    ],
+    "scope": "Full strict replay 102/5/6, exactly one completion-assertion finding preserved; direction control, three clarifications, quiz and goals accepted."
+  }
+}

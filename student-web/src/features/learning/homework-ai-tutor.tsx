@@ -66,10 +66,11 @@ function TutorVisual({ step, stepIndex, submission, item, disabled, onAnswer }: 
   if (visual.kind === "choices" && page && visual.choices?.length && visual.choices.every(choice => !!choice.region || choice.count !== undefined)) return <div className="homework-tutor-picture-choices" role="group" aria-label="点原题图片，说出我的选择">{visual.choices.map((choice, index) => <button key={choice.id} className="homework-tutor-picture-choice" type="button" disabled={disabled} aria-label={`选择第 ${index + 1} 张原题图片`} onClick={() => onAnswer(`在第 ${stepIndex + 1} 步（${step.id}），我选择第 ${index + 1} 张图，选项 ${choice.label ?? choice.id}。`)}>{choice.region ? <HomeworkPaperImage submissionId={submission.id} page={page} region={choice.region} alt={`原题选项 ${choice.id}`} allowRetry={false} /> : <TutorQuantity count={choice.count!} />}<HomeworkMathText text={choice.label ?? choice.id} /></button>)}</div>;
   return page ? <HomeworkQuestionPicture submission={submission} item={item} region={visual.region} alt="老师正在讲解的原题图片" /> : <p className="homework-tutor-no-photo">原题照片暂时没打开，请先查看原作业</p>;
 }
-export function HomeworkAiTutor({ submission, item, onBack, onData, startOnOpen = false }: { submission: HomeworkSubmission; item: HomeworkItem; onBack: () => void; onData?: (value: HomeworkDetail) => void; startOnOpen?: boolean }) {
+export function HomeworkAiTutor({ submission, item, onBack, onData, onPractice, startOnOpen = false }: { submission: HomeworkSubmission; item: HomeworkItem; onBack: () => void; onData?: (value: HomeworkDetail) => void; onPractice?: () => void; startOnOpen?: boolean }) {
   const endpoint = `/api/learning/homework/${submission.id}/items/${item.id}/tutor`;
   const itemRevision = item.revision;
   const isEssay = submission.analysisKind === "essay";
+  const talHomework = item.assessmentMethod === "tal_answer_box.v1";
   const [data, setData] = useState<HomeworkTutorResponse["tutor"] | null>(null), [error, setError] = useState(""), [busy, setBusy] = useState(false), [uncertain, setUncertain] = useState(false), [message, setMessage] = useState("");
   const [stepIndexes, setStepIndexes] = useState<Record<string, number>>({});
   const [replyMode, setReplyMode] = useState<"followup" | "answer">("followup");
@@ -131,11 +132,11 @@ export function HomeworkAiTutor({ submission, item, onBack, onData, startOnOpen 
   const hasReadStatusAction = completedReview || !!outgoingReply || (!!turn && ["queued", "working", "unknown", "failed"].includes(turn.status));
   const reviewedTemplate = Boolean(turn?.teachingQuality?.status === "verified" && turn.teachingQuality.method === "operator_reviewed_order_reversal.v1");
   const explanationBlocked = !!turn && turn.reviewRetryAllowed !== true;
-  const limitReached = data?.remainingTurnsPerItem === 0 || data?.remainingCallsPerSubmission === 0;
+  const limitReached = data?.remainingTurnsPerItem === 0 || (!talHomework && data?.remainingCallsPerSubmission === 0);
   const unknownReceipt = data?.turns.some(saved => saved.status === "unknown") ?? false;
   const failedReceipt = turn?.status === "failed" || data?.turns.at(-1)?.status === "failed";
   const blocked = busy || preparing || uncertain || markLocked || !data?.enabled || unknownReceipt || failedReceipt || limitReached;
-  const replyBlocked = blocked || needsReview || (!!turn && legacyConfirmation(turn));
+  const replyBlocked = blocked || (talHomework && (data?.followupAvailable !== true || data?.remainingCallsPerSubmission === 0)) || needsReview || (!!turn && legacyConfirmation(turn));
   const chatVersion = conversationTurns.map(saved => `${saved.id}:${saved.status}:${saved.replyReady}:${saved.teacherText}:${saved.steps.map(step => step.text).join("|")}`).join(";") + `;${outgoingReply?.key}:${outgoingReply?.state}`;
   const scrollMessages = useCallback((behavior: ScrollBehavior = "auto") => {
     const log = chatLog.current;
@@ -256,7 +257,7 @@ export function HomeworkAiTutor({ submission, item, onBack, onData, startOnOpen 
   function childMessage(saved: Pick<TutorTurn, "mode" | "message">, key: string) {
     return <div key={key} className="homework-chat-message is-child" aria-label={saved.mode === "answer" ? "本次提交的答案" : "本次向老师提问"}><span className="homework-chat-avatar homework-chat-child-avatar" role="img" aria-label="我"><UserRound size={19} aria-hidden="true" /></span><div className="homework-chat-bubble"><strong>{saved.mode === "answer" ? "你的答案：" : "你问："}</strong><HomeworkMathText text={saved.message} /></div></div>;
   }
-  const showComposer = data?.enabled && (canReply || orderedTurns.some(saved => teacherTextReady(saved, item)));
+  const showComposer = (!talHomework || data?.followupAvailable === true) && data?.enabled && (canReply || orderedTurns.some(saved => teacherTextReady(saved, item)));
   const acceptedReplyReady = !!acceptedRequestKey && orderedTurns.some(saved => saved.mode !== "explain" && saved.requestKey === acceptedRequestKey && saved.status === "ready" && teacherTextReady(saved, item));
   const unreadReply = !chatOpen && acceptedReplyReady && acceptedRequestKey !== acknowledgedRequestKey;
   const chatId = `homework-tutor-chat-${item.id}`;
@@ -271,7 +272,7 @@ export function HomeworkAiTutor({ submission, item, onBack, onData, startOnOpen 
     if (acceptedReplyReady) setAcknowledgedRequestKey(acceptedRequestKey);
     setChatOpen(false);
   }
-  return <section ref={tutorRoot} className="homework-ai-tutor" aria-label={homeworkStudentCopy.tutorRegion} aria-busy={busy || preparing && !orderedTurns.some(saved => teacherTextReady(saved, item))}>
+  return <section ref={tutorRoot} className="homework-ai-tutor" aria-label={talHomework ? "老师讲原题" : homeworkStudentCopy.tutorRegion} aria-busy={busy || preparing && !orderedTurns.some(saved => teacherTextReady(saved, item))}>
     <Button variant="quiet" size="compact" disabled={busy} onClick={() => { voice.stop(); onBack(); }}><ArrowLeft />{completedReview ? "换一道题" : "回到原作业"}</Button>
     <div className={`homework-tutor-layout${chatOpen ? " is-chat-open" : " is-chat-closed"}`}><aside className={`homework-tutor-original${originalExpanded ? " is-expanded" : ""}`} aria-label="原题与订正操作">
       <div className="homework-tutor-study-scroll">
@@ -286,9 +287,10 @@ export function HomeworkAiTutor({ submission, item, onBack, onData, startOnOpen 
         </section>
       </div>
       <div className="homework-tutor-actions">
-        {(showComposer || !!conversationTurns.length) && <div className="homework-tutor-reply-mode" role="group" aria-label="提问或提交订正答案"><Button size="compact" variant={replyMode === "followup" ? "secondary" : "quiet"} disabled={composerLocked || chatOpen && replyBlocked} aria-pressed={replyMode === "followup"} aria-expanded={chatOpen} aria-controls={chatId} onClick={() => openChat("followup")}><MessageCircle />问老师</Button>{showComposer && <Button size="compact" variant={replyMode === "answer" ? "secondary" : "quiet"} disabled={composerLocked || chatOpen && replyBlocked} aria-pressed={replyMode === "answer"} aria-expanded={chatOpen} aria-controls={chatId} onClick={() => openChat("answer")}><Hand />提交订正答案</Button>}</div>}
+        {onPractice && <Button onClick={() => { voice.stop(); onPractice(); }}><Hand />我来订正第 {item.reviewContext?.answerIndex} 空</Button>}
+        {(showComposer || !!conversationTurns.length) && <div className="homework-tutor-reply-mode" role="group" aria-label={talHomework ? "向老师提问" : "提问或提交订正答案"}><Button size="compact" variant={replyMode === "followup" ? "secondary" : "quiet"} disabled={composerLocked || chatOpen && replyBlocked} aria-pressed={replyMode === "followup"} aria-expanded={chatOpen} aria-controls={chatId} onClick={() => openChat("followup")}><MessageCircle />问老师</Button>{showComposer && !talHomework && <Button size="compact" variant={replyMode === "answer" ? "secondary" : "quiet"} disabled={composerLocked || chatOpen && replyBlocked} aria-pressed={replyMode === "answer"} aria-expanded={chatOpen} aria-controls={chatId} onClick={() => openChat("answer")}><Hand />提交订正答案</Button>}</div>}
         {unreadReply && <p className="homework-tutor-unread" role="status"><MessageCircle aria-hidden="true" />老师回复了</p>}
-        {correction ? <HomeworkCorrectionStatus correction={correction} /> : turn && teacherTextReady(turn, item) && turn.assessment && <p className="homework-tutor-assessment"><BookOpen aria-hidden="true" />{turn.assessment.status === "needs_confirmation" ? "原题有些地方还没看清，老师会陪你看图，不直接判断对错" : "这次是老师的讲解，听过不等于已经独立订正"}</p>}
+        {talHomework && item.status === "correct" ? <p className="homework-tutor-assessment">这个空原来就答对了。</p> : correction ? <HomeworkCorrectionStatus correction={correction} /> : turn && teacherTextReady(turn, item) && turn.assessment && <p className="homework-tutor-assessment"><BookOpen aria-hidden="true" />{turn.assessment.status === "needs_confirmation" ? "原题有些地方还没看清，老师会陪你看图，不直接判断对错" : "这次是老师的讲解，听过不等于已经独立订正"}</p>}
         <HomeworkPaperCompletion key={`${item.id}:${item.revision}`} submission={submission} item={item} correction={correction} disabled={busy || composerLocked} onLockChange={setMarkLocked} onData={value => { const current = [...value.submission.items, ...value.submission.tutorItems, ...(value.submission.originalPaperItems ?? [])].find(saved => saved.id === item.id); if (current?.studentCorrection) setData(saved => saved ? { ...saved, correction: current.studentCorrection } : saved); onData?.(value); }} />
       </div>
     </aside><div id={chatId} className="homework-tutor-lesson homework-tutor-chat" hidden={!chatOpen}>

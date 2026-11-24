@@ -163,6 +163,62 @@ class StudentActivityControlsTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, error):
                     self.compile_source_proof()
 
+    def test_shadow_stage_source_proof_preserves_the_v1_delivery_contract(self):
+        self.use_older_source(template='shadowStage')
+        prepared = self.service.check(self.package())
+        self.assertTrue(prepared['ok'], prepared['errors'])
+        proof = prepared['prepared']['frozen'][FIELD]
+        release = prepared['prepared']['release']
+        self.assertEqual(proof['schemaVersion'], SOURCE_PROOF_SCHEMA)
+        self.assertEqual(proof['scenes'][0]['template'], 'shadowStage')
+        self.assertEqual(release[FIELD], {'schemaVersion': SCHEMA, 'scenes': [{
+            'sceneId': 'scene-play', 'template': 'shadowStage', 'version': 1,
+            'contentSha256': hashlib.sha256(release['classroom']['scenes'][1]['content']['html'].encode()).hexdigest(),
+        }]})
+        validate_release_controls(prepared['prepared']['frozen'], release)
+
+    def test_shadow_stage_requires_approved_version_and_exact_body_media(self):
+        self.use_older_source(template='shadowStage')
+        self.brief['pageSequence'][0]['game']['version'] = 2
+        write(self.lesson / 'brief.json', self.brief)
+        with self.assertRaisesRegex(ValueError, 'student_activity_controls_template_mismatch'):
+            self.compile_source_proof()
+        self.brief['pageSequence'][0]['game']['version'] = 1
+        write(self.lesson / 'brief.json', self.brief)
+        altered = deepcopy(self.body)
+        altered['scenes'][1]['content']['html'] += '<!-- unreviewed -->'
+        with self.assertRaisesRegex(ValueError, 'student_activity_controls_body_changed'):
+            self.compile_source_proof(body=altered)
+        media = {path.name: path.read_bytes() for path in (self.work / 'media').iterdir()}
+        name = next(name for name in media if name.endswith('.wav'))
+        media[name] += b'unreviewed'
+        with self.assertRaisesRegex(ValueError, 'student_activity_controls_media_changed'):
+            self.compile_source_proof(media=media)
+
+    def test_shape_bridge_source_proof_preserves_the_v1_delivery_contract(self):
+        self.use_older_source(template='shapeBridge')
+        result = self.service.check(self.package())
+        self.assertTrue(result['ok'], result['errors'])
+        prepared = result['prepared']
+        proof = prepared['frozen'][FIELD]
+        self.assertEqual(proof['schemaVersion'], SOURCE_PROOF_SCHEMA)
+        self.assertEqual(proof['scenes'][0]['template'], 'shapeBridge')
+        self.assertEqual(proof['scenes'][0]['version'], 1)
+        release = prepared['release']
+        html = release['classroom']['scenes'][1]['content']['html']
+        self.assertEqual(release[FIELD], {'schemaVersion': SCHEMA, 'scenes': [{
+            'sceneId': 'scene-play', 'template': 'shapeBridge', 'version': 1,
+            'contentSha256': hashlib.sha256(html.encode()).hexdigest(),
+        }]})
+        validate_release_controls(prepared['frozen'], release)
+
+    def test_shape_bridge_rejects_a_nonapproved_version(self):
+        self.use_older_source(template='shapeBridge')
+        self.brief['pageSequence'][0]['game']['version'] = 2
+        write(self.lesson / 'brief.json', self.brief)
+        with self.assertRaisesRegex(ValueError, 'student_activity_controls_template_mismatch'):
+            self.compile_source_proof()
+
     def test_older_source_proof_rejects_ambiguous_source_and_multiple_mechanics(self):
         self.use_older_source()
         duplicate = self.lesson.parent / 'other-source'
@@ -191,6 +247,41 @@ class StudentActivityControlsTests(unittest.TestCase):
         media['pic-' + hashlib.sha256(extra).hexdigest() + '.png'] = extra
         with self.assertRaisesRegex(ValueError, 'student_activity_controls_media_changed'):
             self.compile_source_proof(media=media)
+
+    def test_existing_stage_alias_uses_unique_new_brief_and_exact_media(self):
+        self.use_older_source(stage_id='stage-test', template='wordBubbles')
+        previous_source = self.lesson
+        self.lesson = previous_source.parent / 'next-teaching-revision'
+        shutil.copytree(previous_source, self.lesson)
+        previous_brief = {**self.brief, 'goals': ['旧版目标']}
+        write(previous_source / 'brief.json', previous_brief)
+        (previous_source / 'pages/play.js').write_text(
+            "K.game(K.gameTemplates.platformHop({}));\n", encoding='utf-8')
+
+        proof = self.compile_source_proof()
+        self.assertEqual(proof['sourceStageId'], 'stage-test')
+        self.assertEqual(proof['bodySha256'], digest(self.body))
+        self.assertEqual(proof['scenes'][0]['template'], 'wordBubbles')
+
+        write(previous_source / 'brief.json', {'schemaVersion': 'unsupported'})
+        with self.assertRaisesRegex(ValueError, 'student_activity_controls_brief_changed'):
+            self.compile_source_proof()
+        write(previous_source / 'brief.json', previous_brief)
+
+        altered = deepcopy(self.body)
+        altered['scenes'][1]['content']['html'] += '<!-- different body -->'
+        with self.assertRaisesRegex(ValueError, 'student_activity_controls_body_changed'):
+            self.compile_source_proof(body=altered)
+
+        media = {path.name: path.read_bytes() for path in (self.work / 'media').iterdir()}
+        name = next(name for name in media if name.endswith('.wav'))
+        media[name] += b'different media'
+        with self.assertRaisesRegex(ValueError, 'student_activity_controls_media_changed'):
+            self.compile_source_proof(media=media)
+
+        shutil.copytree(self.lesson, self.lesson.parent / 'duplicate-new-brief')
+        with self.assertRaisesRegex(ValueError, 'student_activity_controls_source_unavailable'):
+            self.compile_source_proof()
 
     def test_packages_cannot_supply_sidecar_proof_or_change_the_trusted_brief(self):
         folder = self.package()

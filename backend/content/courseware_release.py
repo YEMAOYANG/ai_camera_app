@@ -15,13 +15,16 @@ import re
 
 from content.textbook_catalog import canonical, digest, identifier, lesson_by_id, lesson_release_aliases
 from content.courseware_observation import scene_card
-from content import student_activity_controls
+from content import g7_owner_decisions, student_activity_controls
+from content.courseware_vendor_assets import without_registered_vendor_bodies
 from content.textbook_release import INPUT_SCHEMA, RELEASE_SCHEMA, MEDIA, check_questions, validate_release
 from content.textbook_release_media import media_mime_type
 from core.errors import ApiError
 
 LIGHT_SCHEMA = 'mira.courseware.light-release.v2'
 WAIVER_LIGHT_SCHEMA = 'mira.courseware.light-release.v3'
+ADJUDICATED_LIGHT_SCHEMA = 'mira.courseware.light-release.v4'
+OWNER_DECISION_EVIDENCE_KEYS = {'ownerDecisionsSha256', 'ownerDecisionsFileSha256'}
 # Namespace identifiers inside page scripts and inline SVG are not fetched media.
 NAMESPACE = re.compile(r'https?://www\.w3\.org/(?:2000/svg|1999/xlink|1999/xhtml)')
 GATES = tuple('G%d' % i for i in range(8))
@@ -114,14 +117,24 @@ def _evidence(inputs, speech, questions, confirmation):
     body_sha = digest(inputs['body'])
     verification_valid = (isinstance(verification, dict) and verification.get('bodySha256') == body_sha
         and verification.get('notesSha256') == digest(notes)
-        and verification.get('disagreements') == []
         and type(verification.get('speechChecked')) is int and verification['speechChecked'] >= len(speech)
         and type(verification.get('questionsChecked')) is int and verification['questionsChecked'] >= len(questions)
         and type(verification.get('goalsChecked')) is int
         and verification['goalsChecked'] >= sum(_text(goal) for goal in objectives)
             + sum(_text(notes.get(key)) for key in ('keyPoint', 'difficultPoint')))
     waiver = inputs.get('ownerWaiver')
-    if verification_valid:
+    adjudication = inputs.get('ownerAdjudication')
+    if adjudication is not None:
+        require(waiver is None, 'g7_owner_decisions_conflict_with_waiver')
+        require(isinstance(adjudication, g7_owner_decisions.OwnerAdjudication) and verification_valid
+                and g7_owner_decisions.SHA.fullmatch(adjudication.record_file_sha256), 'verification_invalid')
+        remaining = g7_owner_decisions.remaining_disagreements(adjudication.record, verification, inputs['identity'])
+        require(not remaining and not adjudication.remaining, 'g7_owner_disagreements_remain')
+        g7_owner_decisions.check_original_verification(adjudication.record, verification, adjudication.original_verification)
+        verifier_model = _independent_verifier(inputs['identity'].get('authorModels'), verification['verifier'])
+        verification_status = {'status': 'owner_adjudicated', 'verifierModel': verifier_model,
+                               'count': len(verification['disagreements'])}
+    elif verification_valid and verification.get('disagreements') == []:
         require(waiver is None, 'g7_owner_waiver_unnecessary')
         verifier_model = _independent_verifier(inputs['identity'].get('authorModels'), verification.get('verifier'))
         verification_status = {'status': 'passed', 'verifierModel': verifier_model}
@@ -164,6 +177,9 @@ def _evidence(inputs, speech, questions, confirmation):
         ('verificationSha256', 'verification'))}
     if verification_status['status'] == 'waived':
         evidence['waiverSha256'] = digest(waiver)
+    elif adjudication is not None:
+        evidence['ownerDecisionsSha256'] = digest(adjudication.record)
+        evidence['ownerDecisionsFileSha256'] = adjudication.record_file_sha256
     return evidence, verification_status
 
 
@@ -174,6 +190,13 @@ def _review(evidence, confirmation, author_models, verification_status):
             'action, question and teaching goal. Author models: %s; verifier model: %s. ' % (
                 evidence['verificationSha256'], canonical(author_models),
                 canonical(verification_status['verifierModel'])))
+    elif verification_status['status'] == 'owner_adjudicated':
+        reviewer = 'independent AI review + owner decisions + automated gates G0-G7'
+        verification_basis = ('Independent AI review covered every speech action, question and teaching goal. '
+            'The owner adjudicated all %d model findings. Release verification receipt sha256 %s. '
+            'Owner decisions file sha256 %s. Author models: %s. Verifier model: %s. ' % (
+                verification_status['count'], evidence['verificationSha256'], evidence['ownerDecisionsFileSha256'],
+                canonical(author_models), canonical(verification_status['verifierModel'])))
     else:
         waiver = verification_status['waiver']
         reviewer = 'owner-authorized G7 waiver + automated gates G0-G6'
@@ -257,7 +280,8 @@ def build_release(inputs):
             for match in MEDIA.finditer(value):
                 asset(match)
             require('/api/classroom-media/' not in MEDIA.sub('', value), 'media_reference_invalid')
-            require(not re.search(r'(?:https?://|data:|file:|blob:)', NAMESPACE.sub('', value)), 'external_media')
+            authored = without_registered_vendor_bodies(value)
+            require(not re.search(r'(?:https?://|data:|file:|blob:)', NAMESPACE.sub('', authored)), 'external_media')
     scan(body)
     require(referenced == set(assets), 'media_unreferenced')
     for url in [a.get('audioUrl') for a in speech] + [q.get('questionAudioUrl') for q in questions]:
@@ -268,24 +292,35 @@ def build_release(inputs):
         'partIndex': 1, 'teachingRevision': identity['teachingRevision']}
     gates = {gate: {'passed': True, 'warnings': sorted({issue['code'] for issue in inputs['gateIssues']
         if issue.get('gate') == gate and issue.get('severity') == 'warn'})} for gate in GATES}
+    light_schema = LIGHT_SCHEMA
     if verification_status['status'] == 'waived':
+        light_schema = WAIVER_LIGHT_SCHEMA
         gates['G7'] = {'passed': False, 'waived': True, 'waiverSha256': evidence['waiverSha256']}
+    elif verification_status['status'] == 'owner_adjudicated':
+        light_schema = ADJUDICATED_LIGHT_SCHEMA
+        gates['G7'].update(reviewMode='owner_adjudicated', modelDisagreements=verification_status['count'],
+                           ownerDecisions=verification_status['count'], unresolvedDisagreements=0)
     frozen = {'schemaVersion': INPUT_SCHEMA, 'textbookBinding': binding,
         'knowledgeBrief': deepcopy(node['brief']), 'gradeCode': manifest['gradeCode'], 'subject': manifest['subject'],
         'sourceSha256': digest(body), 'identity': {k: deepcopy(identity[k]) for k in (
             'editionId', 'revisionId', 'nodeId', 'teachingRevision', 'title', 'objective', 'teacherCode',
             'authorModels', 'estimatedMinutes')},
         **({'verifier': deepcopy(inputs['verification']['verifier'])}
-           if verification_status['status'] == 'passed'
+           if verification_status['status'] != 'waived'
            else {'verificationWaiver': deepcopy(verification_status['waiver'])}),
         'media': [{'sourceName': name, **entry} for name, entry in sorted(assets.items())],
         'rosterSha256': digest(inputs['roster']), 'authorAttestation': confirmation['authorAttestation'],
-        'coursewareLight': {'schemaVersion': (LIGHT_SCHEMA if verification_status['status'] == 'passed'
-                                                else WAIVER_LIGHT_SCHEMA),
+        'coursewareLight': {'schemaVersion': light_schema,
             'source': {'stageId': source_id, 'bodySha256': digest(body)},
             'gates': gates,
             'confirmation': {k: confirmation[k] for k in ('userQuote', 'confirmedAt', 'confirmedBy')},
             'evidence': evidence}}
+    if light_schema == ADJUDICATED_LIGHT_SCHEMA:
+        adjudication = inputs['ownerAdjudication']
+        bundle = {'decisions': deepcopy(adjudication.record), 'verification': deepcopy(inputs['verification'])}
+        if adjudication.original_verification is not None:
+            bundle['originalVerification'] = deepcopy(adjudication.original_verification)
+        frozen['verificationAdjudication'] = bundle
     if aliases:
         frozen['identity']['directoryAliasNodeIds'] = list(aliases)
     control_field = student_activity_controls.FIELD
@@ -353,6 +388,35 @@ def build_release(inputs):
     return prepared
 
 
+def validate_frozen_owner_adjudication(frozen):
+    """Validate the archived G7 disposition without the original local files."""
+    light = frozen['coursewareLight']
+    evidence, summary = light['evidence'], light['gates']['G7']
+    bundle = frozen.get('verificationAdjudication')
+    required = {'decisions', 'verification'}
+    require(light['schemaVersion'] == ADJUDICATED_LIGHT_SCHEMA and 'verificationWaiver' not in frozen
+            and isinstance(bundle, dict) and required <= bundle.keys() <= required | {'originalVerification'}
+            and set(light['gates']) == set(GATES)
+            and all(isinstance(gate, dict) and gate.get('passed') is True for gate in light['gates'].values()),
+            'release_invalid')
+    decisions, verification = bundle['decisions'], bundle['verification']
+    require(not g7_owner_decisions.remaining_disagreements(decisions, verification, frozen['identity']), 'release_invalid')
+    g7_owner_decisions.check_original_verification(decisions, verification, bundle.get('originalVerification'))
+    count = len(verification['disagreements'])
+    require(isinstance(summary, dict) and isinstance(summary.get('warnings'), list)
+            and all(type(summary.get(key)) is int for key in ('modelDisagreements', 'ownerDecisions', 'unresolvedDisagreements'))
+            and verification['bodySha256'] == light['source']['bodySha256'] == frozen['sourceSha256']
+            and verification['notesSha256'] == evidence['notesSha256'] and digest(verification) == evidence['verificationSha256']
+            and verification['verifier'] == frozen['verifier'] and digest(decisions) == evidence['ownerDecisionsSha256']
+            and all(type(verification.get(key)) is int and verification[key] >= 0
+                    for key in ('speechChecked', 'questionsChecked', 'goalsChecked'))
+            and summary == {'passed': True, 'reviewMode': 'owner_adjudicated', 'modelDisagreements': count,
+                            'ownerDecisions': count, 'unresolvedDisagreements': 0, 'warnings': summary['warnings']},
+            'release_invalid')
+    verifier_model = _independent_verifier(frozen['identity']['authorModels'], verification['verifier'])
+    return {'status': 'owner_adjudicated', 'verifierModel': verifier_model, 'count': count}
+
+
 def validate_light_release(prepared, manifest):
     """Use the unchanged student validator as the final release authority."""
     try:
@@ -360,11 +424,12 @@ def validate_light_release(prepared, manifest):
         light = frozen['coursewareLight']
         confirmation = _confirmation({**light['confirmation'], 'authorAttestation': frozen['authorAttestation']})
         schema = light['schemaVersion']
-        require(schema in (LIGHT_SCHEMA, WAIVER_LIGHT_SCHEMA) and set(light) == {
+        additional_evidence = {WAIVER_LIGHT_SCHEMA: {'waiverSha256'}, ADJUDICATED_LIGHT_SCHEMA: OWNER_DECISION_EVIDENCE_KEYS}
+        require(schema in (LIGHT_SCHEMA, WAIVER_LIGHT_SCHEMA, ADJUDICATED_LIGHT_SCHEMA) and set(light) == {
             'schemaVersion', 'source', 'gates', 'confirmation', 'evidence'}
             and set(light['confirmation']) == {'userQuote', 'confirmedAt', 'confirmedBy'}
             and set(light['evidence']) == ({'notesSha256', 'briefSha256', 'receiptSha256',
-                'playReceiptSha256', 'verificationSha256'} | ({'waiverSha256'} if schema == WAIVER_LIGHT_SCHEMA else set()))
+                'playReceiptSha256', 'verificationSha256'} | additional_evidence.get(schema, set()))
             and all(isinstance(sha, str) and re.fullmatch(r'[a-f0-9]{64}', sha) for sha in light['evidence'].values())
             and set(light['source']) == {'stageId', 'bodySha256'}
             and isinstance(light['source']['stageId'], str)
@@ -373,12 +438,15 @@ def validate_light_release(prepared, manifest):
             and light['source']['bodySha256'] == frozen['sourceSha256']
             and set(light['gates']) == set(GATES),
             'release_invalid')
+        require(schema == ADJUDICATED_LIGHT_SCHEMA or 'verificationAdjudication' not in frozen, 'release_invalid')
         if schema == LIGHT_SCHEMA:
             require('verificationWaiver' not in frozen, 'release_invalid')
             verifier_model = _independent_verifier(frozen['identity'].get('authorModels'), frozen.get('verifier'))
             require(all(isinstance(light['gates'][gate], dict)
                         and light['gates'][gate].get('passed') is True for gate in GATES), 'release_invalid')
             verification_status = {'status': 'passed', 'verifierModel': verifier_model}
+        elif schema == ADJUDICATED_LIGHT_SCHEMA:
+            verification_status = validate_frozen_owner_adjudication(frozen)
         else:
             waiver = frozen.get('verificationWaiver')
             require('verifier' not in frozen and isinstance(waiver, dict) and set(waiver) == {

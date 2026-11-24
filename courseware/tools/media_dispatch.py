@@ -695,10 +695,10 @@ def _bind_voice_wav(line, data, name, media_dir, cache_path, cache):
     voice._write_cache(cache_path, cache)
 
 
-def _dispatch_identical_voice(lines, recorded, endpoint, lines_sha256):
+def _dispatch_identical_voice(lines, recorded, endpoint, lines_sha256, *, allowed_unknown=(), first_post=None):
     """Bind exact duplicate requests from this work's own settled TTS receipts."""
     voice._validate_lines(lines, 1)
-    recorded._check_unresolved()
+    recorded._check_unresolved(allowed_unknown)
     url = endpoint.rstrip('/') + '/api/generate/tts'
     media_dir, cache_path = recorded.work / 'media', recorded.work / 'voice-cache.json'
     cache = _load(cache_path) if cache_path.exists() else {}
@@ -714,6 +714,21 @@ def _dispatch_identical_voice(lines, recorded, endpoint, lines_sha256):
             'payloadsSha256': hashlib.sha256(_json_bytes(list(payloads.values()))).hexdigest(), 'ttsUrl': url}
     if plan_exists and _load(plan_path) != plan:
         raise DispatchError('voice_dedupe_plan_mismatch', str(plan_path))
+    if allowed_unknown and not plan_exists:
+        raise DispatchError('voice_dedupe_plan_missing', str(plan_path))
+    blocked_texts = set()
+    if allowed_unknown:
+        # The frozen plan describes the entire run, not a selected subset.
+        # Validate all historical payloads before binding or sending anything.
+        for claim_path in recorded.requests.glob('*/claim.json'):
+            claim = _load(claim_path)
+            payload = claim['payload']
+            line_id = payload.get('audioId')
+            if (claim['url'] != url or line_id not in payloads
+                    or payload != payloads[line_id] or claim_path.parent.name != digests[line_id]):
+                raise DispatchError('voice_dedupe_history_mismatch', str(claim_path))
+            if str(claim_path) in allowed_unknown:
+                blocked_texts.add(payload['text'])
     groups, files, sources, reuse_records = {}, {}, {}, {}
     reuse_dir = recorded.directory / 'reused'
     wav_pattern = re.compile(r'tts-([A-Za-z0-9_-]+)-[0-9a-f]{64}\.wav')
@@ -731,6 +746,10 @@ def _dispatch_identical_voice(lines, recorded, endpoint, lines_sha256):
             files[line_id] = name
         base = recorded.requests / digest
         if base.exists():
+            if str(base / 'claim.json') in allowed_unknown:
+                if name or line_id in local_wavs or (reuse_dir / f'{line_id}.json').exists():
+                    raise DispatchError('voice_unknown_has_cached_audio', line_id)
+                continue
             attempt, _ = recorded._latest_attempt(base, url, payload, digest)
             data = _read_voice_wav(recorded, attempt, url, payload, digest)
             wav_sha = hashlib.sha256(data).hexdigest()
@@ -743,6 +762,12 @@ def _dispatch_identical_voice(lines, recorded, endpoint, lines_sha256):
 
     # Check all known local history before starting any new request.
     for members in groups.values():
+        if payloads[members[0]]['text'] in blocked_texts:
+            if (any(member in reuse_records for member in members)
+                    or any(member not in sources and (member in files or member in local_wavs
+                            or voice._cache_key(indexed[member]) in cache) for member in members)):
+                raise DispatchError('voice_unknown_group_has_alias', members[0])
+            continue
         for alias in members:
             if alias not in reuse_records:
                 continue
@@ -767,6 +792,8 @@ def _dispatch_identical_voice(lines, recorded, endpoint, lines_sha256):
         _atomic_record(plan_path, plan)
     reused, posted, aliased = len(files), 0, 0
     for members in groups.values():
+        if payloads[members[0]]['text'] in blocked_texts:
+            continue
         pending = [member for member in members if member not in files]
         if not pending:
             continue
@@ -774,7 +801,7 @@ def _dispatch_identical_voice(lines, recorded, endpoint, lines_sha256):
         clips = {}
         if representative not in sources:
             payload, digest = payloads[representative], digests[representative]
-            recorded(url, payload)
+            (first_post or recorded)(url, payload)
             posted += 1
             attempt = recorded.requests / digest
             data = _read_voice_wav(recorded, attempt, url, payload, digest)
@@ -803,7 +830,8 @@ def _dispatch_identical_voice(lines, recorded, endpoint, lines_sha256):
             _bind_voice_wav(indexed[member], clips[source], name, media_dir, cache_path, cache)
             files[member] = name
     return {'voiced': len(files) - reused, 'reused': reused, 'posted': posted, 'aliased': aliased,
-            'files': {line_id: files[line_id] for line_id in indexed}}
+            'files': {line_id: files[line_id] for line_id in indexed
+                      if not allowed_unknown or line_id in files}}
 
 
 def run_dispatch(lesson, work, *, steps=('pictures', 'voice'), jobs=2,
@@ -872,8 +900,7 @@ def run_unsubmitted_tts(lesson, work, pending, response_sha, lines_sha, *, addit
         raise DispatchError('continuation_hash_invalid', lesson)
     url = DEFAULT_ENDPOINT + '/api/generate/tts'
     with work_lock(work, lesson) as work:
-        if (work / VOICE_DEDUPE_PLAN).exists():
-            raise DispatchError('voice_dedupe_mode_required', str(work / VOICE_DEDUPE_PLAN))
+        dedupe = (work / VOICE_DEDUPE_PLAN).exists()
         recorded = RecordedPost(work, post=post or default_post, health_get=health_get, slots_dir=slots_dir)
         allowed, prior_payloads = set(), []
         for prior_sha, prior_response_sha in known.items():
@@ -948,9 +975,13 @@ def run_unsubmitted_tts(lesson, work, pending, response_sha, lines_sha, *, addit
                 rejected_response = (payload, result)
             return result
 
-        clips = voice.voice_lines(list(first.values()), work / 'media', post=send_first,
-                                  cache_path=work / 'voice-cache.json', endpoint=DEFAULT_ENDPOINT,
-                                  jobs=1, sleep=lambda _: None)
+        if dedupe:
+            clips = _dispatch_identical_voice(lines, recorded, DEFAULT_ENDPOINT, lines_sha,
+                                               allowed_unknown=allowed, first_post=send_first)
+        else:
+            clips = voice.voice_lines(list(first.values()), work / 'media', post=send_first,
+                                      cache_path=work / 'voice-cache.json', endpoint=DEFAULT_ENDPOINT,
+                                      jobs=1, sleep=lambda _: None)
         result = {'voice': clips, 'pending': {'payloadSha256': pending, 'outcome': 'unknown_upstream_outcome'}}
         if additional:
             result['additionalPending'] = [digest for digest in known if digest != pending]

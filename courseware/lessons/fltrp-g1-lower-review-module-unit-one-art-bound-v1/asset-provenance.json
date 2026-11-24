@@ -1,0 +1,1562 @@
+{
+  "schemaVersion": "mira.courseware.asset-provenance.v1",
+  "atlases": {
+    "community": {
+      "path": "art-source/community.png",
+      "sha256": "2ba94a3fc3d8634f05cd902c5c96f9a94959e3ceb38935dcc08f51ccff8e526a",
+      "promptPath": "art-source/community.prompt.txt",
+      "promptSha256": "82f64c06fc7a7f1056675d4bc4b676ba761cdc16774114cbd22648385c1ab679",
+      "tool": "codex_builtin_imagegen"
+    },
+    "quiz": {
+      "path": "art-source/quiz.png",
+      "sha256": "cfd4960128850e255b5cd8d9439f580c9c3df644df67614145f1374f713afcbf",
+      "promptPath": "art-source/quiz.prompt.txt",
+      "promptSha256": "0aaa6c4a72f80b0d7a24f50ea8390ef6fd73dedbefeb6690544bb8ed02e03811",
+      "tool": "codex_builtin_imagegen"
+    },
+    "parts": {
+      "path": "art-source/parts.png",
+      "sha256": "534415de0b1001be93fe663bbe8f3050e296af29b454f83529b8f19cd7cefe0c",
+      "promptPath": "art-source/parts.prompt.txt",
+      "promptSha256": "5a58e5fa381e826f3a58514eae0bb86a5279deb1faa4a5e0d7dfddb30d3417a7",
+      "tool": "codex_builtin_imagegen"
+    }
+  },
+  "assets": {
+    "animal-mime-dog": {
+      "path": "assets/animal-mime-dog.png",
+      "sha256": "99f0b5c8cab28049fa4e69974afbcc0c7843506525af905ab7bb0f553a4dd098",
+      "usedBy": [
+        "guess-the-animal"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            321,
+            933,
+            619
+          ]
+        }
+      ]
+    },
+    "animal-mime-duck": {
+      "path": "assets/animal-mime-duck.png",
+      "sha256": "3306b2ceaf0c6c8b7609b9d486e9031fee57a878b57598248efaa47d503a7b54",
+      "usedBy": [
+        "guess-the-animal"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            948,
+            321,
+            1246,
+            619
+          ]
+        }
+      ]
+    },
+    "check-1-card-1": {
+      "path": "assets/check-1-card-1.png",
+      "sha256": "8773551207442011d23d4072af5ef106419d3f7c7d1d57e6e528f84b8420de81",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            7,
+            7,
+            288,
+            288
+          ]
+        }
+      ]
+    },
+    "check-1-card-2": {
+      "path": "assets/check-1-card-2.png",
+      "sha256": "6f175a1079d4e40c4df419802301833be0ce4bcf63ab722eadd00809488cc623",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            303,
+            7,
+            584,
+            288
+          ]
+        }
+      ]
+    },
+    "check-1-card-3": {
+      "path": "assets/check-1-card-3.png",
+      "sha256": "b936733b5931ac12c083e9dcbc2e30500d126f07f185e37fbf15b66b66dff679",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            599,
+            7,
+            880,
+            288
+          ]
+        }
+      ]
+    },
+    "check-1-listen": {
+      "path": "assets/check-1-listen.png",
+      "sha256": "ace28d2a02254db392c78e3c8230473e4d20e8953e288eefade612c44d6f3ea1",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            635,
+            933,
+            933
+          ]
+        }
+      ]
+    },
+    "check-2-card-1": {
+      "path": "assets/check-2-card-1.png",
+      "sha256": "208c9d75cdf209431e1f9fd91a72ee219b0385b5c12df69ae38d96e12a4ea71a",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            894,
+            7,
+            1175,
+            288
+          ]
+        }
+      ]
+    },
+    "check-2-card-2": {
+      "path": "assets/check-2-card-2.png",
+      "sha256": "efc5edb887d18a7a1cc0e512610bce10dd22b5947ded3acb5ff5c4b4b597e88f",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            1190,
+            7,
+            1471,
+            288
+          ]
+        }
+      ]
+    },
+    "check-2-card-3": {
+      "path": "assets/check-2-card-3.png",
+      "sha256": "e6b5b408bbbd13da8f2c26b8585f5904ef77124757ade5a23f05498cc3431717",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            1486,
+            7,
+            1767,
+            288
+          ]
+        }
+      ]
+    },
+    "check-2-listen": {
+      "path": "assets/check-2-listen.png",
+      "sha256": "ace28d2a02254db392c78e3c8230473e4d20e8953e288eefade612c44d6f3ea1",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            635,
+            933,
+            933
+          ]
+        }
+      ]
+    },
+    "check-3-card-1": {
+      "path": "assets/check-3-card-1.png",
+      "sha256": "794750008f68c484970f279912544fb3353b0e62816be93e27df250140f608e8",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "exact_count_composition",
+      "part": "hand",
+      "count": 5,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            8,
+            933,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "check-3-card-2": {
+      "path": "assets/check-3-card-2.png",
+      "sha256": "a6c068c2955623da306dde40557652caad3c67cd636edc3254c66899ead241ef",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "exact_count_composition",
+      "part": "ear",
+      "count": 4,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            8,
+            8,
+            306,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "check-3-card-3": {
+      "path": "assets/check-3-card-3.png",
+      "sha256": "5116e317fac3667fe9ce501f7dabc0437d7cef6249a3ffdd1b7fc5795c83e26a",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "exact_count_composition",
+      "part": "ear",
+      "count": 5,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            8,
+            8,
+            306,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "check-3-listen": {
+      "path": "assets/check-3-listen.png",
+      "sha256": "ace28d2a02254db392c78e3c8230473e4d20e8953e288eefade612c44d6f3ea1",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            635,
+            933,
+            933
+          ]
+        }
+      ]
+    },
+    "check-4-card-1": {
+      "path": "assets/check-4-card-1.png",
+      "sha256": "cf05da01a0300e9233994ba6372f60077d661e250a94616ca2c411b5e0f902bb",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "exact_count_composition",
+      "part": "foot",
+      "count": 4,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            948,
+            8,
+            1246,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "check-4-card-2": {
+      "path": "assets/check-4-card-2.png",
+      "sha256": "0de04fa3ab0471551aa0e42a2f3ecb801ca55b7fa184872129a2782292b024b9",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "exact_count_composition",
+      "part": "hand",
+      "count": 4,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            8,
+            933,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "check-4-card-3": {
+      "path": "assets/check-4-card-3.png",
+      "sha256": "03f6075d4fa07102a871df519afd47259b8069d2f73e88cc716db6fcd917b4f0",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "exact_count_composition",
+      "part": "hand",
+      "count": 3,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            8,
+            933,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "check-4-listen": {
+      "path": "assets/check-4-listen.png",
+      "sha256": "ace28d2a02254db392c78e3c8230473e4d20e8953e288eefade612c44d6f3ea1",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            635,
+            933,
+            933
+          ]
+        }
+      ]
+    },
+    "check-5-card-1": {
+      "path": "assets/check-5-card-1.png",
+      "sha256": "68befbd70cbfbb4df24c012650af391101d41831023a88614cbaa9a8da8d2b9a",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            7,
+            303,
+            288,
+            584
+          ]
+        }
+      ]
+    },
+    "check-5-card-2": {
+      "path": "assets/check-5-card-2.png",
+      "sha256": "18d2fc0b6e4ee0c0e5750db51b0393209e3de09fb4e3597861ec8f61d45b709e",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            303,
+            303,
+            584,
+            584
+          ]
+        }
+      ]
+    },
+    "check-5-card-3": {
+      "path": "assets/check-5-card-3.png",
+      "sha256": "9075ef17a9df5969486ffb66e5b338c0f6f6ab0b1d68a0f0b33dfb2f8cd20747",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            599,
+            303,
+            880,
+            584
+          ]
+        }
+      ]
+    },
+    "check-5-listen": {
+      "path": "assets/check-5-listen.png",
+      "sha256": "ace28d2a02254db392c78e3c8230473e4d20e8953e288eefade612c44d6f3ea1",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            635,
+            933,
+            933
+          ]
+        }
+      ]
+    },
+    "check-6-card-1": {
+      "path": "assets/check-6-card-1.png",
+      "sha256": "3d33436b5c5fc6788e23fc7edb4e33fef99405d85f51bb25710cef500f9eae36",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            894,
+            303,
+            1175,
+            584
+          ]
+        }
+      ]
+    },
+    "check-6-card-2": {
+      "path": "assets/check-6-card-2.png",
+      "sha256": "2ddccd50b9c8ea146333e4c5108f88697896d6e0d33892fcdeac93a1c695a475",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            1190,
+            303,
+            1471,
+            584
+          ]
+        }
+      ]
+    },
+    "check-6-card-3": {
+      "path": "assets/check-6-card-3.png",
+      "sha256": "3917a48521ce479b32bf7999ef7231f271c218cdba9fc6603d2a376b995e1f81",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            1486,
+            303,
+            1767,
+            584
+          ]
+        }
+      ]
+    },
+    "check-6-listen": {
+      "path": "assets/check-6-listen.png",
+      "sha256": "ace28d2a02254db392c78e3c8230473e4d20e8953e288eefade612c44d6f3ea1",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            635,
+            933,
+            933
+          ]
+        }
+      ]
+    },
+    "check-7-card-1": {
+      "path": "assets/check-7-card-1.png",
+      "sha256": "1a5db1ff861b92a826bf318291149d5f524317193b4877f92debcca5ba11ef3c",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            7,
+            599,
+            288,
+            880
+          ]
+        }
+      ]
+    },
+    "check-7-card-2": {
+      "path": "assets/check-7-card-2.png",
+      "sha256": "354caf8b6a089eca73994f05ac8d117233609be4802caa9d689a4909d7e72640",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            303,
+            599,
+            584,
+            880
+          ]
+        }
+      ]
+    },
+    "check-7-card-3": {
+      "path": "assets/check-7-card-3.png",
+      "sha256": "fc414b2b4a765190ab5a3ae5327d24379db0200a8fccc8c4c3fe0a670ed341f8",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            599,
+            599,
+            880,
+            880
+          ]
+        }
+      ]
+    },
+    "check-7-listen": {
+      "path": "assets/check-7-listen.png",
+      "sha256": "ace28d2a02254db392c78e3c8230473e4d20e8953e288eefade612c44d6f3ea1",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            635,
+            933,
+            933
+          ]
+        }
+      ]
+    },
+    "check-8-card-1": {
+      "path": "assets/check-8-card-1.png",
+      "sha256": "ac46db38c2769666ea4103be321acca8498eb3b4aa806a80b9d2d89d67699394",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            894,
+            599,
+            1175,
+            880
+          ]
+        }
+      ]
+    },
+    "check-8-card-2": {
+      "path": "assets/check-8-card-2.png",
+      "sha256": "3e43800143a23bed7150e5a82130f8d623011f8a4eef6bc391b5d75997f5679c",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            1190,
+            599,
+            1471,
+            880
+          ]
+        }
+      ]
+    },
+    "check-8-card-3": {
+      "path": "assets/check-8-card-3.png",
+      "sha256": "e9ea32adb978358d563600182f7db412db69a8cb6db215c6b093d7c6eddc9507",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "quiz",
+          "crop": [
+            1486,
+            599,
+            1767,
+            880
+          ]
+        }
+      ]
+    },
+    "check-8-listen": {
+      "path": "assets/check-8-listen.png",
+      "sha256": "ace28d2a02254db392c78e3c8230473e4d20e8953e288eefade612c44d6f3ea1",
+      "usedBy": [
+        "review-picture-check"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            635,
+            933,
+            933
+          ]
+        }
+      ]
+    },
+    "community-cards": {
+      "path": "assets/community-cards.png",
+      "sha256": "4156d1b0210796fb94de9a53a654952478746a2ff280f24c97c0153fc280e885",
+      "usedBy": [
+        "listen-to-the-radio"
+      ],
+      "source": "codex_builtin_imagegen_composition",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            635,
+            8,
+            933,
+            306
+          ]
+        },
+        {
+          "atlas": "community",
+          "crop": [
+            948,
+            8,
+            1246,
+            306
+          ]
+        },
+        {
+          "atlas": "community",
+          "crop": [
+            635,
+            321,
+            933,
+            619
+          ]
+        },
+        {
+          "atlas": "community",
+          "crop": [
+            948,
+            321,
+            1246,
+            619
+          ]
+        }
+      ]
+    },
+    "community-cart": {
+      "path": "assets/community-cart.png",
+      "sha256": "ca7be3ee9bb5bdf5f7be74717573586e02c37f2908222519f1a3e0463177e835",
+      "usedBy": [
+        "send-the-job-cards"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            635,
+            635,
+            933,
+            933
+          ]
+        }
+      ]
+    },
+    "community-game-yard": {
+      "path": "assets/community-game-yard.png",
+      "sha256": "50366170fb4bcba0b6fb94e1b411a705ec2f7362006b95ffbfec0918a35e94c9",
+      "usedBy": [
+        "send-the-job-cards"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            321,
+            635,
+            619,
+            933
+          ]
+        }
+      ]
+    },
+    "community-marble": {
+      "path": "assets/community-marble.png",
+      "sha256": "774a3f631183e2339acdae8be95be2e02448099b0c12d53c4ffdd59ffc29ab37",
+      "usedBy": [
+        "send-the-body-marble"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            8,
+            948,
+            306,
+            1246
+          ]
+        }
+      ]
+    },
+    "community-marble-board": {
+      "path": "assets/community-marble-board.png",
+      "sha256": "50366170fb4bcba0b6fb94e1b411a705ec2f7362006b95ffbfec0918a35e94c9",
+      "usedBy": [
+        "send-the-body-marble"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            321,
+            635,
+            619,
+            933
+          ]
+        }
+      ]
+    },
+    "community-review-map": {
+      "path": "assets/community-review-map.png",
+      "sha256": "4e17ac4ca2b29db5d81f9917d36e6a352884ce995cff716b472cc1525651d109",
+      "usedBy": [
+        "tell-someone-at-home"
+      ],
+      "source": "codex_builtin_imagegen_composition",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            8,
+            8,
+            306,
+            306
+          ]
+        },
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            321,
+            933,
+            619
+          ]
+        },
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            8,
+            933,
+            306
+          ]
+        }
+      ]
+    },
+    "community-star": {
+      "path": "assets/community-star.png",
+      "sha256": "207ff396a0f79bbefda573df4373fe099f89bc167dd6fabef0072c276558780a",
+      "usedBy": [
+        "send-the-job-cards",
+        "send-the-body-marble"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            321,
+            948,
+            619,
+            1246
+          ]
+        }
+      ]
+    },
+    "community-traffic": {
+      "path": "assets/community-traffic.png",
+      "sha256": "595b591b76100dec4d9529985545ac9051fd4551c72d42e5fd0685936143d6cb",
+      "usedBy": [
+        "send-the-job-cards"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            948,
+            635,
+            1246,
+            933
+          ]
+        }
+      ]
+    },
+    "community-welcome": {
+      "path": "assets/community-welcome.png",
+      "sha256": "3462a0b3e691a181c88a7bd1063fb9edac69b2475df6980d36d5cdd8afe4e121",
+      "usedBy": [
+        "community-open-day"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            8,
+            635,
+            306,
+            933
+          ]
+        }
+      ]
+    },
+    "example-man-nurse": {
+      "path": "assets/example-man-nurse.png",
+      "sha256": "acebe670f85b168cda47415dbc0f4cf1a13a4dc41535c844d6b24cfaba1dae7d",
+      "usedBy": [
+        "say-the-job"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            321,
+            8,
+            619,
+            306
+          ]
+        }
+      ]
+    },
+    "example-woman-doctor": {
+      "path": "assets/example-woman-doctor.png",
+      "sha256": "96e88457a0de34069510f817135820c429e2d0eaa23b60106c014fecb1efa7f5",
+      "usedBy": [
+        "say-the-job"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            8,
+            8,
+            306,
+            306
+          ]
+        }
+      ]
+    },
+    "favourite-rabbit": {
+      "path": "assets/favourite-rabbit.png",
+      "sha256": "fd80bebfcebfb8f388f712b93a4c5d2daebe23f7995d7d6ee474bc976ff08665",
+      "usedBy": [
+        "say-what-you-like"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            948,
+            948,
+            1246,
+            1246
+          ]
+        }
+      ]
+    },
+    "four-robot-eyes": {
+      "path": "assets/four-robot-eyes.png",
+      "sha256": "8cc95f54ae4c470da7093850354e83490bea54d311373ea3fa1ad5a04d9a905c",
+      "usedBy": [
+        "send-the-body-marble"
+      ],
+      "source": "exact_count_composition",
+      "part": "eye",
+      "count": 4,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            321,
+            8,
+            619,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "four-robot-feet": {
+      "path": "assets/four-robot-feet.png",
+      "sha256": "cf05da01a0300e9233994ba6372f60077d661e250a94616ca2c411b5e0f902bb",
+      "usedBy": [
+        "send-the-body-marble"
+      ],
+      "source": "exact_count_composition",
+      "part": "foot",
+      "count": 4,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            948,
+            8,
+            1246,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "job-doctor": {
+      "path": "assets/job-doctor.png",
+      "sha256": "96e88457a0de34069510f817135820c429e2d0eaa23b60106c014fecb1efa7f5",
+      "usedBy": [
+        "send-the-job-cards"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            8,
+            8,
+            306,
+            306
+          ]
+        }
+      ]
+    },
+    "job-driver": {
+      "path": "assets/job-driver.png",
+      "sha256": "f983c95bb41cd3d93a71c7635fa49f5fc69a9f031c4b2880269afd0ccd0617c6",
+      "usedBy": [
+        "send-the-job-cards"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            635,
+            8,
+            933,
+            306
+          ]
+        }
+      ]
+    },
+    "job-nurse": {
+      "path": "assets/job-nurse.png",
+      "sha256": "acebe670f85b168cda47415dbc0f4cf1a13a4dc41535c844d6b24cfaba1dae7d",
+      "usedBy": [
+        "send-the-job-cards"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            321,
+            8,
+            619,
+            306
+          ]
+        }
+      ]
+    },
+    "job-teacher": {
+      "path": "assets/job-teacher.png",
+      "sha256": "1ea7d265caffa6ccf176dd43cb62725f470be9a041be205354eb1c35ae27c210",
+      "usedBy": [
+        "send-the-job-cards"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            948,
+            8,
+            1246,
+            306
+          ]
+        }
+      ]
+    },
+    "liking-dogs": {
+      "path": "assets/liking-dogs.png",
+      "sha256": "a5d54c4e80573194cc72577af277f071fb51c1e9230ee4fd95ae93a52dcc29f6",
+      "usedBy": [
+        "say-what-you-like"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            635,
+            948,
+            933,
+            1246
+          ]
+        }
+      ]
+    },
+    "one-robot-head": {
+      "path": "assets/one-robot-head.png",
+      "sha256": "7601b571991a9db3b047bf7579136d260806ff756a43f8f22149618433102507",
+      "usedBy": [
+        "name-the-parts"
+      ],
+      "source": "exact_count_composition",
+      "part": "head",
+      "count": 1,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            8,
+            321,
+            306,
+            619
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "paper-robot-many": {
+      "path": "assets/paper-robot-many.png",
+      "sha256": "1067a32a0bff4bbfa0c5cb50202b61e29d1f66b28227af6fb03c35724eac154c",
+      "usedBy": [
+        "count-just-one-kind"
+      ],
+      "source": "exact_count_robot",
+      "eyes": 3,
+      "hands": 2,
+      "feet": 2,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            321,
+            8,
+            619,
+            306
+          ]
+        },
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            8,
+            933,
+            306
+          ]
+        },
+        {
+          "atlas": "parts",
+          "crop": [
+            948,
+            8,
+            1246,
+            306
+          ]
+        },
+        {
+          "atlas": "parts",
+          "crop": [
+            321,
+            635,
+            619,
+            933
+          ]
+        },
+        {
+          "atlas": "parts",
+          "crop": [
+            8,
+            321,
+            306,
+            619
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "paper-robot-pair": {
+      "path": "assets/paper-robot-pair.png",
+      "sha256": "9a29af4713ab6e521ac4b7b1be599173ac751379485ea764746b48fcf8747901",
+      "usedBy": [
+        "count-just-one-kind"
+      ],
+      "source": "exact_count_robot",
+      "eyes": 2,
+      "hands": 2,
+      "feet": 2,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            321,
+            8,
+            619,
+            306
+          ]
+        },
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            8,
+            933,
+            306
+          ]
+        },
+        {
+          "atlas": "parts",
+          "crop": [
+            948,
+            8,
+            1246,
+            306
+          ]
+        },
+        {
+          "atlas": "parts",
+          "crop": [
+            321,
+            635,
+            619,
+            933
+          ]
+        },
+        {
+          "atlas": "parts",
+          "crop": [
+            8,
+            321,
+            306,
+            619
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "person-bo": {
+      "path": "assets/person-bo.png",
+      "sha256": "e68594a4ddf5c02cb9f5a7851d3a3a410b2bbc0f381c699a977bea077bfd2835",
+      "usedBy": [
+        "send-the-job-cards"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            948,
+            321,
+            1246,
+            619
+          ]
+        }
+      ]
+    },
+    "person-lin": {
+      "path": "assets/person-lin.png",
+      "sha256": "4f208979dba575fe3c65fb4e435b61e3c420a99e5f343ab6a9e72b26ea261f01",
+      "usedBy": [
+        "send-the-job-cards"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            635,
+            321,
+            933,
+            619
+          ]
+        }
+      ]
+    },
+    "person-ming": {
+      "path": "assets/person-ming.png",
+      "sha256": "2f052747e4147acca1d0960be79f45df947090cd6253451f8eb5e594bb6658ef",
+      "usedBy": [
+        "send-the-job-cards"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            321,
+            321,
+            619,
+            619
+          ]
+        }
+      ]
+    },
+    "person-nora": {
+      "path": "assets/person-nora.png",
+      "sha256": "3a7c905e916369ca892507a7148501f1cf679cdba2cc9b05b84a80a4091a913b",
+      "usedBy": [
+        "send-the-job-cards"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "atlas": "community",
+          "crop": [
+            8,
+            321,
+            306,
+            619
+          ]
+        }
+      ]
+    },
+    "three-robot-ears": {
+      "path": "assets/three-robot-ears.png",
+      "sha256": "b3cb0784743bb0b93068b37ea664071806f6746cbb16fd0b7e8bb74672e40988",
+      "usedBy": [
+        "send-the-body-marble"
+      ],
+      "source": "exact_count_composition",
+      "part": "ear",
+      "count": 3,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            8,
+            8,
+            306,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "three-robot-eyes": {
+      "path": "assets/three-robot-eyes.png",
+      "sha256": "817244b979f84a726bb63c92bfc0281ba8f00eb48c6bc00b8f5692b7f9fa241f",
+      "usedBy": [
+        "send-the-body-marble"
+      ],
+      "source": "exact_count_composition",
+      "part": "eye",
+      "count": 3,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            321,
+            8,
+            619,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "three-robot-hands": {
+      "path": "assets/three-robot-hands.png",
+      "sha256": "03f6075d4fa07102a871df519afd47259b8069d2f73e88cc716db6fcd917b4f0",
+      "usedBy": [
+        "send-the-body-marble"
+      ],
+      "source": "exact_count_composition",
+      "part": "hand",
+      "count": 3,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            8,
+            933,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "two-robot-ears": {
+      "path": "assets/two-robot-ears.png",
+      "sha256": "ceadd7131f7c89f30e96f54abd4188d6991449e8315b3b7f0dcbe18b1ae345e4",
+      "usedBy": [
+        "send-the-body-marble"
+      ],
+      "source": "exact_count_composition",
+      "part": "ear",
+      "count": 2,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            8,
+            8,
+            306,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "two-robot-eyes": {
+      "path": "assets/two-robot-eyes.png",
+      "sha256": "7aa72325c3fa5735e8ccb856766e8784ea671f213db9d473e1891f761597abbe",
+      "usedBy": [
+        "send-the-body-marble"
+      ],
+      "source": "exact_count_composition",
+      "part": "eye",
+      "count": 2,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            321,
+            8,
+            619,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "two-robot-feet": {
+      "path": "assets/two-robot-feet.png",
+      "sha256": "eb3625cddeb5542692b3df8298ca8ded762bb87f3703ed9625f63581ea534f70",
+      "usedBy": [
+        "name-the-parts",
+        "send-the-body-marble"
+      ],
+      "source": "exact_count_composition",
+      "part": "foot",
+      "count": 2,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            948,
+            8,
+            1246,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    },
+    "two-robot-hands": {
+      "path": "assets/two-robot-hands.png",
+      "sha256": "fdde6bc5e2f4fbc3062a68bb73dceac0dacf20dadff836a46b0534ceacf5ffaa",
+      "usedBy": [
+        "send-the-body-marble"
+      ],
+      "source": "exact_count_composition",
+      "part": "hand",
+      "count": 2,
+      "panels": [
+        {
+          "atlas": "parts",
+          "crop": [
+            635,
+            8,
+            933,
+            306
+          ]
+        }
+      ],
+      "renderSource": "art-source/count-diagrams.py",
+      "renderSourceSha256": "7c20284e55283be230a67068347055509c15407a7ea9412f1428b02067667dc3"
+    }
+  },
+  "components": {
+    "ear": {
+      "path": "assets/unit-ear.png",
+      "sha256": "df6e5beb8f793dfc274c887ca52bb47f94829fa3eeceb9c6763b9c532d9e6da5",
+      "atlas": "parts",
+      "crop": [
+        8,
+        8,
+        306,
+        306
+      ]
+    },
+    "eye": {
+      "path": "assets/unit-eye.png",
+      "sha256": "4fa4bddd0b3504208aa7f3f1e8cb139aa44f6f57dd75fa1b5d0885fa8127e609",
+      "atlas": "parts",
+      "crop": [
+        321,
+        8,
+        619,
+        306
+      ]
+    },
+    "hand": {
+      "path": "assets/unit-hand.png",
+      "sha256": "5f9608228956b9cf8f240875f55166d2785335ba5b5f9e9bac2b478eae415e80",
+      "atlas": "parts",
+      "crop": [
+        635,
+        8,
+        933,
+        306
+      ]
+    },
+    "foot": {
+      "path": "assets/unit-foot.png",
+      "sha256": "4c04be2fd00f1f1083fa66fb717cfc0b91827a32331c6aa063f685c6e7e136e1",
+      "atlas": "parts",
+      "crop": [
+        948,
+        8,
+        1246,
+        306
+      ]
+    },
+    "head": {
+      "path": "assets/unit-head.png",
+      "sha256": "0b5342ee46fa2b69f0e3dc22720183b6b11596ff58205bd7618ab067b57bb891",
+      "atlas": "parts",
+      "crop": [
+        8,
+        321,
+        306,
+        619
+      ]
+    },
+    "torso": {
+      "path": "assets/unit-torso.png",
+      "sha256": "22e175483f8280dd3a61226301064f35362055803c787354aa5817fb10e27fb5",
+      "atlas": "parts",
+      "crop": [
+        321,
+        635,
+        619,
+        933
+      ]
+    }
+  }
+}

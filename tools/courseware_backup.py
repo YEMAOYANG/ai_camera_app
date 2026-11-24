@@ -22,6 +22,7 @@ import sys
 import zipfile
 import zlib
 from dataclasses import dataclass
+from urllib.parse import parse_qs, urlsplit
 
 
 SCHEMA = "mira.courseware-backup.v1"
@@ -513,14 +514,60 @@ def _sidecar_path(base, relative):
     return path
 
 
-def _verify_remote_media_receipt(raw):
+def _receipt_strings(value):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for key, child in value.items():
+            yield key
+            yield from _receipt_strings(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _receipt_strings(child)
+
+
+def _expired_oss_download_url(value, now):
+    """Recognize only expired OSS V1 links, never infer expiry for other formats.
+
+    OSS defines Expires as an absolute Unix timestamp:
+    https://www.alibabacloud.com/help/en/oss/user-guide/0002-00000067
+    The five-minute margin keeps a clock difference from admitting a live link.
+    """
+    try:
+        url = urlsplit(value.decode("utf-8"))
+        query = parse_qs(url.query, keep_blank_values=True)
+        expires = query.get("Expires", [])
+        return (url.scheme == "https" and not url.username and not url.password
+                and (url.hostname or "").endswith(".aliyuncs.com")
+                and not url.fragment and url.port in (None, 443)
+                and len(query.get("OSSAccessKeyId", [])) == 1
+                and len(query.get("Signature", [])) == 1
+                and bool(query["OSSAccessKeyId"][0]) and bool(query["Signature"][0])
+                and len(expires) == 1 and re.fullmatch(r"[0-9]{1,20}", expires[0]) is not None
+                and 0 < int(expires[0]) < now - 300
+                and not any(key.lower().startswith(("x-amz-", "x-oss-")) for key in query))
+    except (UnicodeError, ValueError):
+        return False
+
+
+def _verify_remote_media_receipt(raw, *, now=None):
     try:
         receipt = json.loads(raw)
         body = receipt.get("bodyBase64") if isinstance(receipt, dict) else None
         decoded = base64.b64decode(body, validate=True) if isinstance(body, str) else b""
     except (ValueError, TypeError) as error:
         raise BackupError("invalid_remote_media_receipt") from error
+    now = datetime.datetime.now(datetime.timezone.utc).timestamp() if now is None else now
     for value in (raw, decoded):
+        try:
+            value = "\n".join(_receipt_strings(json.loads(value))).encode("utf-8")
+        except (ValueError, UnicodeError):
+            pass
+        # This changes only the validation view. Original receipt bytes and
+        # their hashes remain untouched in the recovery archive.
+        value = re.sub(rb"https?://[^\s<>\"'\\]+", lambda match:
+                       b"expired-oss-download" if _expired_oss_download_url(match[0], now)
+                       else match[0], value)
         if (re.search(rb"(?:OSSAccessKeyId|X-Amz-Credential|X-Oss-Credential)=", value, re.I)
                 and re.search(rb"(?:[?&]Signature|X-Amz-Signature|X-Oss-Signature)=", value, re.I)):
             raise BackupError("signed_provider_url_in_remote_receipt")

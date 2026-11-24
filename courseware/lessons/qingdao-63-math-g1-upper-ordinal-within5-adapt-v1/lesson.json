@@ -1,0 +1,992 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "5以内的序数的含义",
+  "description": "青岛六三制一年级上册。声音博物馆中区别几个与第几个，按起点方向定位，换端重数，并判断前后和之间。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "teacher-math",
+      "color": "#E8A22F",
+      "persona": "顺着图说清起点、方向和范围，完整示范为什么，再交给孩子。"
+    }
+  },
+  "images": {
+    "drum": {
+      "file": "assets/drum.png"
+    },
+    "trumpet": {
+      "file": "assets/trumpet.png"
+    },
+    "piano": {
+      "file": "assets/piano.png"
+    },
+    "harp": {
+      "file": "assets/harp.png"
+    },
+    "tambourine": {
+      "file": "assets/tambourine.png"
+    },
+    "rabbit": {
+      "file": "assets/rabbit.png"
+    },
+    "fox": {
+      "file": "assets/fox.png"
+    },
+    "panda": {
+      "file": "assets/panda.png"
+    },
+    "frog": {
+      "file": "assets/frog.png"
+    },
+    "cart-idle": {
+      "file": "assets/cart-idle.png"
+    },
+    "cart-parcel": {
+      "file": "assets/cart-parcel.png"
+    },
+    "traffic-van": {
+      "file": "assets/traffic-van.png"
+    },
+    "sound-museum-cover": {
+      "file": "assets/sound-museum-cover.png"
+    },
+    "sound-gallery-room": {
+      "file": "assets/sound-gallery-room.png"
+    },
+    "teach-quantity-ordinal": {
+      "file": "assets/teach-quantity-ordinal.png"
+    },
+    "teach-origin": {
+      "file": "assets/teach-origin.png"
+    },
+    "teach-reverse": {
+      "file": "assets/teach-reverse.png"
+    },
+    "teach-up-down": {
+      "file": "assets/teach-up-down.png"
+    },
+    "teach-front-back": {
+      "file": "assets/teach-front-back.png"
+    },
+    "teach-between": {
+      "file": "assets/teach-between.png"
+    },
+    "teach-summary": {
+      "file": "assets/teach-summary.png"
+    },
+    "quiz-1-reference": {
+      "file": "assets/quiz-1-reference.png"
+    },
+    "quiz-2-reference": {
+      "file": "assets/quiz-2-reference.png"
+    },
+    "quiz-3-reference": {
+      "file": "assets/quiz-3-reference.png"
+    },
+    "quiz-4-reference": {
+      "file": "assets/quiz-4-reference.png"
+    },
+    "quiz-5-reference": {
+      "file": "assets/quiz-5-reference.png"
+    },
+    "quiz-6-reference": {
+      "file": "assets/quiz-6-reference.png"
+    },
+    "dots-1": {
+      "file": "assets/dots-1.png"
+    },
+    "dots-2": {
+      "file": "assets/dots-2.png"
+    },
+    "dots-3": {
+      "file": "assets/dots-3.png"
+    },
+    "dots-4": {
+      "file": "assets/dots-4.png"
+    },
+    "dots-5": {
+      "file": "assets/dots-5.png"
+    },
+    "number-2": {
+      "file": "assets/number-2.png"
+    },
+    "number-3": {
+      "file": "assets/number-3.png"
+    },
+    "number-4": {
+      "file": "assets/number-4.png"
+    },
+    "color-blue": {
+      "file": "assets/color-blue.png"
+    },
+    "color-pink": {
+      "file": "assets/color-pink.png"
+    },
+    "color-teal": {
+      "file": "assets/color-teal.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "quantity",
+      "type": "slide",
+      "title": "几件和第几件",
+      "template": "title-picture",
+      "data": {
+        "title": "几件和第几件",
+        "picture": "teach-quantity-ordinal",
+        "caption": "几件看一组，第几件找一个位置"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "小朋友们，声音博物馆要开门啦。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这一整排有多少件乐器呢？"
+        },
+        {
+          "say": "我们从左边的大鼓开始，一件一件数。"
+        },
+        {
+          "say": "大鼓、小号、钢琴、竖琴、铃鼓，一共五件。"
+        },
+        {
+          "say": "青色大框把这一整排都圈进去了。"
+        },
+        {
+          "say": "五件说的是这一组有多少。"
+        },
+        {
+          "say": "再顺着箭头，从左边重新数到第五件。"
+        },
+        {
+          "say": "第五个位置是铃鼓，金框只圈这一个。"
+        },
+        {
+          "say": "同样说五，五件是一组，第五件是一个位置。"
+        }
+      ]
+    },
+    {
+      "key": "origin",
+      "type": "slide",
+      "title": "先找起点和方向",
+      "template": "title-picture",
+      "data": {
+        "title": "先找起点和方向",
+        "picture": "teach-origin",
+        "caption": "从箭头的尾巴开始，一个一个数"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "小号的展签掉了，它排第几呢？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "箭头的尾巴在左边，我们先从左端开始。"
+        },
+        {
+          "say": "大鼓最先数到，把它数作第一件。"
+        },
+        {
+          "say": "往右紧挨着大鼓，就是金框里的小号。"
+        },
+        {
+          "say": "从一接着数二，所以小号是第二件。"
+        },
+        {
+          "say": "不要把起点旁的物品漏掉，也不要数两次。"
+        },
+        {
+          "say": "如果从另一边开始，结果可能不同。"
+        },
+        {
+          "say": "所以报位置前，先说从哪边往哪边数。"
+        },
+        {
+          "say": "下一页要开小车找展窗，也用这个办法。"
+        }
+      ]
+    },
+    {
+      "key": "maze",
+      "type": "interactive",
+      "title": "展窗点灯小车",
+      "page": "maze",
+      "widgetType": "arcade-bubbleMaze",
+      "startImage": "sound-museum-cover",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "m11": "maze-19",
+        "m12": "maze-20",
+        "m13": "maze-21",
+        "m14": "maze-22",
+        "m15": "maze-23",
+        "m21": "maze-24",
+        "m22": "maze-25",
+        "m23": "maze-26",
+        "m24": "maze-27",
+        "m25": "maze-28",
+        "m31": "maze-29",
+        "m32": "maze-22",
+        "m33": "maze-30",
+        "m34": "maze-31",
+        "m35": "maze-32",
+        "exit": "maze-33",
+        "hint": "maze-34",
+        "hint2": "maze-35",
+        "praise": "maze-36"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "say": "五扇展窗等着点灯，小车要听顺序开过去。"
+        },
+        {
+          "highlight": "#museum-windows"
+        },
+        {
+          "say": "上面放大了五扇展窗，顺序和路边一样。"
+        },
+        {
+          "highlight": "#maze-direction"
+        },
+        {
+          "say": "这一关从左往右数，箭头尾巴是起点。"
+        },
+        {
+          "say": "先找第二扇。大鼓第一，小号第二。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向键开车，开到那扇窗前就能点亮。"
+        },
+        {
+          "highlight": "#maze-bubble"
+        },
+        {
+          "say": "遇到橙色小墙，面对它，再点泡泡按钮。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "第二扇展窗亮了，里面是小号。"
+        },
+        {
+          "say": "是按起点依次数到它，不是只看离车远近。"
+        },
+        {
+          "say": "每次再听下一站。点亮的窗仍留在原位置。"
+        },
+        {
+          "say": "五扇窗都亮后，再把小车开到出口。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你。可以用重听按钮再听当前任务。"
+        },
+        {
+          "say": "从左往右数，先到第二扇展窗。"
+        },
+        {
+          "say": "从左往右数，再到第四扇展窗。"
+        },
+        {
+          "say": "展窗位置不变，再到第一扇。"
+        },
+        {
+          "say": "从左往右数，接着到第五扇。"
+        },
+        {
+          "say": "最后点亮从左数第三扇展窗。"
+        },
+        {
+          "say": "换从右往左数，先到第二扇展窗。"
+        },
+        {
+          "say": "从右往左数，再到第四扇展窗。"
+        },
+        {
+          "say": "展窗位置不变，接着到第一扇。"
+        },
+        {
+          "say": "从右往左数，接着到第五扇。"
+        },
+        {
+          "say": "最后点亮从右数第三扇展窗。"
+        },
+        {
+          "say": "挑战关，从左往右先到第三扇。"
+        },
+        {
+          "say": "从左往右数，再到第二扇。"
+        },
+        {
+          "say": "从左往右数，再到第四扇。"
+        },
+        {
+          "say": "最后点亮从左数第一扇展窗。"
+        },
+        {
+          "say": "五扇展窗都亮了，开到旗子出口。"
+        },
+        {
+          "say": "先看箭头起点，再按当前口令从一数。"
+        },
+        {
+          "say": "看慢一点，一扇一扇数，亮起来的是下一站。"
+        },
+        {
+          "say": "这一轮点灯路线完成了。"
+        }
+      ]
+    },
+    {
+      "key": "reverse",
+      "type": "slide",
+      "title": "换一边，要重新数",
+      "template": "title-picture",
+      "data": {
+        "title": "换一边，要重新数",
+        "picture": "teach-reverse",
+        "caption": "物品没动，换端从一重新数"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "小号没有移动，换个方向会排第几呢？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先看上面的青色箭头，从左往右数。"
+        },
+        {
+          "say": "大鼓第一，金框里的小号第二。"
+        },
+        {
+          "say": "再看下面的橙色箭头，从右端重新数一。"
+        },
+        {
+          "say": "铃鼓第一，竖琴第二，钢琴第三，小号第四。"
+        },
+        {
+          "say": "还是同一件小号，这次是第四件。"
+        },
+        {
+          "say": "一共仍是五件，没有添，也没有拿走。"
+        },
+        {
+          "say": "再看正中间青框里的钢琴。"
+        },
+        {
+          "say": "从左数第三，从右数也第三。"
+        },
+        {
+          "say": "所以换端后位次可能变，不是每件都会变。"
+        }
+      ]
+    },
+    {
+      "key": "vertical",
+      "type": "slide",
+      "title": "上下也要先定起点",
+      "template": "title-picture",
+      "data": {
+        "title": "上下也要先定起点",
+        "picture": "teach-up-down",
+        "caption": "从上往下，与从下往上"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "展厅挂了五条彩带，粉红带排第几呢？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "箭头从上面往下，最上面的一条先数。"
+        },
+        {
+          "say": "绿色带第一，粉红带第二。"
+        },
+        {
+          "say": "每经过一条，只数一次，不跳过中间的带子。"
+        },
+        {
+          "say": "如果任务改成从最下面往上数呢？"
+        },
+        {
+          "say": "最下面的深绿色第一，杏色第二。"
+        },
+        {
+          "say": "起点换到下面，就必须从一重新数。"
+        },
+        {
+          "say": "所以说第二条，还要说清从哪头开始。"
+        },
+        {
+          "say": "看好方向，再伸手指着数，才不会找反。"
+        }
+      ]
+    },
+    {
+      "key": "front-back",
+      "type": "slide",
+      "title": "前面和后面数哪一段",
+      "template": "title-picture",
+      "data": {
+        "title": "前面和后面数哪一段",
+        "picture": "teach-front-back",
+        "caption": "参照物是界线，不算在自己的前后"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "乐器排队往左走，箭头指着队首方向。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看青框里的小号，它的前面有几件？"
+        },
+        {
+          "say": "前面是靠左边队首的这一段。"
+        },
+        {
+          "say": "这里只看到大鼓，所以前面有一件。"
+        },
+        {
+          "say": "小号自己是界线，不能算在自己的前面。"
+        },
+        {
+          "say": "再看小号的后面，也不把小号算进去。"
+        },
+        {
+          "say": "后面是钢琴、竖琴和铃鼓，一共三件。"
+        },
+        {
+          "say": "要先找准参照物，再看清题目要数哪一段。"
+        },
+        {
+          "say": "这和问小号排第二不同，问的是一段有几件。"
+        }
+      ]
+    },
+    {
+      "key": "between",
+      "type": "slide",
+      "title": "两件之间，不数两头",
+      "template": "title-picture",
+      "data": {
+        "title": "两件之间，不数两头",
+        "picture": "teach-between",
+        "caption": "先找两个界线，只数中间"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "大鼓和铃鼓之间放了几件乐器呢？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两只青框分别圈住大鼓和铃鼓。"
+        },
+        {
+          "say": "它们就是两头的界线，先不要把它们算进去。"
+        },
+        {
+          "say": "从大鼓旁边的小号开始看。"
+        },
+        {
+          "say": "中间依次是小号、钢琴、竖琴。"
+        },
+        {
+          "say": "一件、两件、三件，所以它们之间有三件。"
+        },
+        {
+          "say": "如果把两头也算上，就变成整排五件了。"
+        },
+        {
+          "say": "题目问之间，只数两个界线夹着的这一段。"
+        },
+        {
+          "say": "下面送门票时，也先听清是找位置还是数一组。"
+        }
+      ]
+    },
+    {
+      "key": "delivery",
+      "type": "interactive",
+      "title": "门票送给第几位",
+      "page": "delivery",
+      "widgetType": "arcade-listenDelivery",
+      "startImage": "sound-gallery-room",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "d11": "delivery-18",
+        "d12": "delivery-19",
+        "d21": "delivery-20",
+        "d22": "delivery-21",
+        "d23": "delivery-22",
+        "d24": "delivery-23",
+        "d31": "delivery-24",
+        "d32": "delivery-25",
+        "d33": "delivery-26",
+        "d34": "delivery-27",
+        "hint": "delivery-28",
+        "hint2": "delivery-29",
+        "praise": "delivery-30"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "say": "小观众来听音乐了，我们开车送门票。"
+        },
+        {
+          "highlight": "#ticket-row"
+        },
+        {
+          "say": "底排四张乐器门票，上排四位小观众。"
+        },
+        {
+          "say": "先听从哪边开始，再找第几张或第几位。"
+        },
+        {
+          "highlight": "#delivery-origin"
+        },
+        {
+          "say": "这次底排从左数，取第二张门票。"
+        },
+        {
+          "say": "大鼓第一，小号第二，所以要到小号票这里。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用箭头移动车，停好后点包裹按钮拿票。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "货格里出现了小号门票，刚才取票这一步完成了。"
+        },
+        {
+          "say": "接着要送给谁，得再听上排的位置口令。"
+        },
+        {
+          "say": "过车道先看空隙，也能在中间草地停一下。"
+        },
+        {
+          "say": "拿错或送错时，先重听，再从指定那边数。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "现在交给你。车和门票都回到起点，再听任务。"
+        },
+        {
+          "say": "底排从左往右数，取第二张门票。"
+        },
+        {
+          "say": "上排从右往左数，送给第二位观众。"
+        },
+        {
+          "say": "底排从右往左数，取第一张门票。"
+        },
+        {
+          "say": "上排从左往右数，送给第三位观众。"
+        },
+        {
+          "say": "底排从左往右数，取第三张门票。"
+        },
+        {
+          "say": "上排从右往左数，送给第四位观众。"
+        },
+        {
+          "say": "底排从右往左数，取第三张门票。"
+        },
+        {
+          "say": "上排从左往右数，送给第四位观众。"
+        },
+        {
+          "say": "底排从左往右数，取第一张门票。"
+        },
+        {
+          "say": "上排从右往左数，送给第三位观众。"
+        },
+        {
+          "say": "先重听，是取门票，还是找上排的观众？"
+        },
+        {
+          "say": "从口令指定那头重新数，路上的车也慢下来了。"
+        },
+        {
+          "say": "这一轮门票都按位置送到了。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "type": "quiz",
+      "title": "位置小检查",
+      "intro": [
+        "先听任务，再看图来选。",
+        "每题只有一张图合适。"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "青框里一共有几件乐器？选一样多的圆点。",
+          "skill": "区分数量与序位",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-1-reference",
+            "alt": "青框里依次有竖琴、大鼓、铃鼓和钢琴四件乐器。"
+          },
+          "options": {
+            "A": {
+              "label": "三颗点",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "三颗点"
+              }
+            },
+            "B": {
+              "label": "四颗点",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "四颗点"
+              }
+            },
+            "C": {
+              "label": "五颗点",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-5",
+                "alt": "五颗点"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "青框圈的是整组。竖琴、大鼓、铃鼓、钢琴，一共四件。"
+        },
+        {
+          "id": "q2",
+          "question": "从最左边往右数，第四件是哪件乐器？",
+          "skill": "按起点和方向找第几",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-2-reference",
+            "alt": "左到右为大鼓、钢琴、铃鼓、小号、竖琴，箭头朝右。"
+          },
+          "options": {
+            "A": {
+              "label": "竖琴",
+              "visual": {
+                "kind": "asset",
+                "image": "harp",
+                "alt": "竖琴"
+              }
+            },
+            "B": {
+              "label": "钢琴",
+              "visual": {
+                "kind": "asset",
+                "image": "piano",
+                "alt": "钢琴"
+              }
+            },
+            "C": {
+              "label": "小号",
+              "visual": {
+                "kind": "asset",
+                "image": "trumpet",
+                "alt": "小号"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "从左数，大鼓第一，钢琴第二，铃鼓第三，小号第四。"
+        },
+        {
+          "id": "q3",
+          "question": "从最右边往左数，第二件是哪件乐器？",
+          "skill": "按相反方向找第几",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-3-reference",
+            "alt": "左到右为铃鼓、大鼓、钢琴、竖琴，箭头朝左。"
+          },
+          "options": {
+            "A": {
+              "label": "钢琴",
+              "visual": {
+                "kind": "asset",
+                "image": "piano",
+                "alt": "钢琴"
+              }
+            },
+            "B": {
+              "label": "竖琴",
+              "visual": {
+                "kind": "asset",
+                "image": "harp",
+                "alt": "竖琴"
+              }
+            },
+            "C": {
+              "label": "大鼓",
+              "visual": {
+                "kind": "asset",
+                "image": "drum",
+                "alt": "大鼓"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "从右端开始，竖琴第一，钢琴第二。"
+        },
+        {
+          "id": "q4",
+          "question": "金框里的大鼓，从左数和从右数，都排第几？",
+          "skill": "换端重数同一对象",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-4-reference",
+            "alt": "左到右为小号、竖琴、金框大鼓、铃鼓、钢琴；上下箭头分别朝右、朝左。"
+          },
+          "options": {
+            "A": {
+              "label": "第二",
+              "visual": {
+                "kind": "asset",
+                "image": "number-2",
+                "alt": "第二"
+              }
+            },
+            "B": {
+              "label": "第三",
+              "visual": {
+                "kind": "asset",
+                "image": "number-3",
+                "alt": "第三"
+              }
+            },
+            "C": {
+              "label": "第四",
+              "visual": {
+                "kind": "asset",
+                "image": "number-4",
+                "alt": "第四"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "从左数小号、竖琴、大鼓，第三。从右数钢琴、铃鼓、大鼓，也第三。"
+        },
+        {
+          "id": "q5",
+          "question": "从最下面往上数，第二条是什么颜色？选一样的色卡。",
+          "skill": "竖排中的序位",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-5-reference",
+            "alt": "自上而下四条色带为青绿、粉红、蓝、杏色，箭头朝上。"
+          },
+          "options": {
+            "A": {
+              "label": "蓝色色卡",
+              "visual": {
+                "kind": "asset",
+                "image": "color-blue",
+                "alt": "蓝色色卡"
+              }
+            },
+            "B": {
+              "label": "粉红色卡",
+              "visual": {
+                "kind": "asset",
+                "image": "color-pink",
+                "alt": "粉红色卡"
+              }
+            },
+            "C": {
+              "label": "青绿色卡",
+              "visual": {
+                "kind": "asset",
+                "image": "color-teal",
+                "alt": "青绿色卡"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "从下面往上，杏色第一，蓝色第二。"
+        },
+        {
+          "id": "q6",
+          "question": "只数两个青框之间的乐器，有几件？选一样多的点。",
+          "skill": "界线之间的数量",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-6-reference",
+            "alt": "五件乐器左到右大鼓、青框钢琴、小号、竖琴、青框铃鼓。"
+          },
+          "options": {
+            "A": {
+              "label": "一颗点",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-1",
+                "alt": "一颗点"
+              }
+            },
+            "B": {
+              "label": "三颗点",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "三颗点"
+              }
+            },
+            "C": {
+              "label": "两颗点",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-2",
+                "alt": "两颗点"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "青框钢琴和铃鼓是界线，不算进去。中间是小号和竖琴，共两件。"
+        }
+      ]
+    },
+    {
+      "key": "summary",
+      "type": "slide",
+      "title": "把位置说清楚",
+      "template": "title-picture",
+      "data": {
+        "title": "把位置说清楚",
+        "picture": "teach-summary",
+        "caption": "起点、方向、第几；数量看范围"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "图里的五件乐器，各自占着一个位置。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "问有几件，要把指定的一组都数完。"
+        },
+        {
+          "say": "问第几件，先找起点和方向，再逐个数。"
+        },
+        {
+          "say": "看图，金框里的竖琴从左数是第四件。"
+        },
+        {
+          "say": "从另一头开始，要从一重新数。"
+        },
+        {
+          "say": "物品没移动，位次可能变，总数却不变。"
+        },
+        {
+          "say": "问前后或之间，先找界线，只数那一段。"
+        },
+        {
+          "say": "界线本身不算进它的前面、后面或之间。"
+        },
+        {
+          "say": "回家请大人和你摆四五张纸卡，轮流说位置。"
+        },
+        {
+          "say": "口头说得怎样，请大人听一听、看一看。"
+        }
+      ]
+    }
+  ]
+}

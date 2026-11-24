@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "mira.courseware.author-provenance.v1",
+  "recordedAt": "2026-11-20T12:36:37.279936+00:00",
+  "authorModels": [
+    "gpt-6.1-sol"
+  ],
+  "authorAgentPath": "/root/demo_negative_control",
+  "actualModelEvidence": {
+    "sessionFile": "/Users/sqcopenclaw/.codex/sessions/2026/11/20/rollout-2026-11-20T07-46-46-01a1f634-a066-7393-b227-d5bc00cd259c.jsonl",
+    "turnContextLine": 5299,
+    "turnContextAt": "2026-11-20T12:21:16.777Z",
+    "turnId": "01a1f8da-d3b9-7c11-992c-bb2375046104",
+    "model": "gpt-6.1-sol",
+    "actualSourceWriteCall": {
+      "line": 5526,
+      "callId": "call_38e5450bcbc54a3cbf8b43aed4f1f38e",
+      "at": "2026-11-20T12:30:18.294Z"
+    },
+    "actualDiagramWriteCall": {
+      "line": 5533,
+      "callId": "call_caa9cc3cf2ea46efa8ec57fecb5ea043",
+      "at": "2026-11-20T12:31:00.477Z"
+    }
+  },
+  "sourceFiles": {
+    "lesson.json": "70fa715a040b2a3e53725bd86f673cce0151d425db382e9a53d9fe6b680cafe9",
+    "official-notes.json": "cd18aa7b2406fbbb13bb42cc194bf41972b2cc3b5b61515ad25736c2152921c0",
+    "brief.json": "1b7a03690b4ef89dbca15123c206818c7e7a76f75342991ccfd9b91d0dcb681c",
+    "identity.json": "f2ad96d8403866f716d615dfc16fc357c9b294c4117e15fdfd0f5844d3d84693",
+    "asset-provenance.json": "55475d3e13964b26a14c41c36202483af5ce5941a206e893958f0d6c326c8255",
+    "art-source/display-progress-diagram.py": "f448059a60b6bb074d8595b2fe5c491f045508476f36858680373fa31f96dcd7",
+    "pages/match-the-remainder.js": "17cc25536cb42db770aa988cfbc90c1774ca879994dd6a933e25c753058aeece",
+    "pages/return-the-quantity.js": "ca64f0c2696917394582471dc8ac803d0f3395d949f963d22f6734a374e950ea",
+    "tests/test_display_progress.py": "606649fdb0215562adcaee7cbfad8814a51aa6297ca984fcad7a6896b744c99c"
+  },
+  "scope": "Current independently rewritten classroom scripts, same-page game cues, questions/analyses and teaching captions; exact new display-slot diagram. Retained official facts, arithmetic examples, approved game recipes and traceable picture assets are separately identified. No authorship claim for old frozen drafts or their unproven writer model.",
+  "previousCandidate": {
+    "source": "courseware/lessons/pep-math-g1-lower-subtract-nine-teaching-v4-quantity-steps",
+    "body": "output/courseware-lessons/pep-math-g1-lower-subtract-nine/teaching-v4-quantity-steps-candidate/body.json",
+    "bodyFileSha256": "5e9f690ee0a0a06ed8417123d0e8d9d6952958fe6cebb062e68ec13b00670ff5",
+    "oldEvidenceUnchanged": true
+  },
+  "currentSubstantiveRevision": 6,
+  "revision6ActualWrite": {
+    "line": 5616,
+    "callId": "call_5e91e1cc66584c7fa91542e98c4735dd",
+    "at": "2026-11-20T12:35:22.521Z",
+    "turnContextLine": 5299,
+    "actualModel": "gpt-6.1-sol",
+    "turnId": "01a1f8da-d3b9-7c11-992c-bb2375046104"
+  },
+  "revision6Scope": "One accepted independent-review issue: family manipulation now explicitly removes nine physical objects before putting the nine back."
+}

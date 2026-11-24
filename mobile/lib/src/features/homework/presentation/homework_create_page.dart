@@ -7,6 +7,7 @@ import 'package:warm_sight/src/shared/widgets/app_button.dart';
 import 'package:warm_sight/src/shared/widgets/app_screen.dart';
 import '../../learning_review/application/learning_review_repository.dart';
 import '../../learning_review/presentation/learning_support_widgets.dart';
+import '../../learning_review/presentation/learning_page_widgets.dart';
 import '../application/homework_repository.dart';
 
 class HomeworkCreatePage extends ConsumerStatefulWidget {
@@ -18,6 +19,7 @@ class HomeworkCreatePage extends ConsumerStatefulWidget {
 
 class _HomeworkCreatePageState extends ConsumerState<HomeworkCreatePage> {
   final title = TextEditingController();
+  final _scrollController = ScrollController();
   String subject = 'math';
   String analysisKind = 'questions';
   bool consent = false, busy = false;
@@ -26,6 +28,7 @@ class _HomeworkCreatePageState extends ConsumerState<HomeworkCreatePage> {
   @override
   void dispose() {
     title.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -64,7 +67,10 @@ class _HomeworkCreatePageState extends ConsumerState<HomeworkCreatePage> {
         );
       }
     } catch (e) {
-      if (mounted) setState(() => error = learningError(e));
+      if (mounted) {
+        setState(() => error = learningError(e));
+        if (_scrollController.hasClients) _scrollController.jumpTo(0);
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -72,55 +78,88 @@ class _HomeworkCreatePageState extends ConsumerState<HomeworkCreatePage> {
 
   @override
   Widget build(BuildContext context) => AppScreen(
+    compactHeader: true,
     title: '上传作业',
-    subtitle: '家长上传照片，孩子在学生端跟 AI 老师订正',
     reserveBottomNavigation: false,
+    avoidFooterOverlap: true,
+    scrollController: _scrollController,
     onBack: () => learningBack(context),
+    footer: AppPrimaryButton(
+      label: '创建并添加照片',
+      loading: busy,
+      onTap: !consent || busy ? null : create,
+    ),
     children: [
-      TextField(
-        controller: title,
-        maxLength: 80,
-        enabled: !busy,
-        decoration: const InputDecoration(
-          labelText: '作业名称',
-          hintText: '例如：周三数学练习',
+      if (error != null)
+        LearningNotice(
+          message: error!,
+          icon: Icons.error_outline,
+          color: AppColors.danger,
+          background: AppColors.dangerWash,
         ),
+      const LearningNotice(
+        title: '先选学科，再添加照片',
+        message: '家长上传照片，孩子在学生端跟 AI 老师订正',
+        icon: Icons.document_scanner_outlined,
       ),
-      const SizedBox(height: 16),
-      DropdownButtonFormField<String>(
-        initialValue: subject,
-        decoration: const InputDecoration(labelText: '学科'),
-        items: const [
-          DropdownMenuItem(value: 'math', child: Text('数学')),
-          DropdownMenuItem(value: 'chinese', child: Text('语文')),
-          DropdownMenuItem(value: 'english', child: Text('英语')),
-          DropdownMenuItem(value: 'science', child: Text('科学')),
-          DropdownMenuItem(value: 'other', child: Text('其他学科')),
-        ],
-        onChanged: busy
-            ? null
-            : (v) => setState(() {
-                subject = v!;
-                if (!{'chinese', 'english'}.contains(subject)) {
-                  analysisKind = 'questions';
-                }
-              }),
-      ),
-      if ({'chinese', 'english'}.contains(subject)) ...[
-        const SizedBox(height: 16),
-        DropdownButtonFormField<String>(
-          key: ValueKey(analysisKind),
-          initialValue: analysisKind,
-          decoration: const InputDecoration(labelText: '分析内容'),
-          items: const [
-            DropdownMenuItem(value: 'questions', child: Text('作业 / 试卷题目')),
-            DropdownMenuItem(value: 'essay', child: Text('作文修改建议')),
+      const LearningHeading('作业信息'),
+      LearningPaper(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextField(
+              controller: title,
+              maxLength: 80,
+              enabled: !busy,
+              decoration: const InputDecoration(
+                labelText: '作业名称',
+                hintText: '例如：周三数学练习',
+              ),
+            ),
+            const SizedBox(height: 16),
+            DropdownButtonFormField<String>(
+              initialValue: subject,
+              decoration: const InputDecoration(labelText: '学科'),
+              items: const [
+                DropdownMenuItem(value: 'math', child: Text('数学')),
+                DropdownMenuItem(value: 'chinese', child: Text('语文')),
+                DropdownMenuItem(value: 'english', child: Text('英语')),
+                DropdownMenuItem(value: 'science', child: Text('科学')),
+                DropdownMenuItem(value: 'other', child: Text('其他学科')),
+              ],
+              onChanged: busy
+                  ? null
+                  : (v) => setState(() {
+                      subject = v!;
+                      if (!{'chinese', 'english'}.contains(subject)) {
+                        analysisKind = 'questions';
+                      }
+                    }),
+            ),
+            if ({'chinese', 'english'}.contains(subject)) ...[
+              const SizedBox(height: 16),
+              DropdownButtonFormField<String>(
+                key: ValueKey(analysisKind),
+                initialValue: analysisKind,
+                decoration: const InputDecoration(labelText: '分析内容'),
+                items: const [
+                  DropdownMenuItem(
+                    value: 'questions',
+                    child: Text('作业 / 试卷题目'),
+                  ),
+                  DropdownMenuItem(value: 'essay', child: Text('作文修改建议')),
+                ],
+                onChanged: busy
+                    ? null
+                    : (v) => setState(() => analysisKind = v!),
+              ),
+            ],
           ],
-          onChanged: busy ? null : (v) => setState(() => analysisKind = v!),
         ),
-      ],
+      ),
+      const LearningHeading('上传后可以做什么'),
       Padding(
-        padding: EdgeInsets.symmetric(vertical: 20),
+        padding: const EdgeInsets.only(bottom: 16),
         child: Text(
           analysisKind == 'essay'
               ? '上传作文照片后，查看原句和修改建议。孩子也能在学生端请 AI 老师对照原作文讲解、用语音继续提问。\n\n作文建议不作为考试分数或独立掌握成绩；多页逐页分析，保留每页原图。'
@@ -129,7 +168,7 @@ class _HomeworkCreatePageState extends ConsumerState<HomeworkCreatePage> {
         ),
       ),
       Material(
-        color: AppColors.warningWash,
+        color: AppColors.surfaceTinted,
         borderRadius: BorderRadius.circular(AppRadii.cardMedium),
         clipBehavior: Clip.antiAlias,
         child: CheckboxListTile(
@@ -143,17 +182,6 @@ class _HomeworkCreatePageState extends ConsumerState<HomeworkCreatePage> {
           title: const Text('同意分析本次上传的照片'),
           subtitle: const Text('照片将提交给所配置的 AI 批改与讲解服务，分析记录仅本家庭可查看，可随时删除该份作业。'),
         ),
-      ),
-      if (error != null)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          child: Text(error!, style: const TextStyle(color: AppColors.danger)),
-        ),
-      const SizedBox(height: 16),
-      AppPrimaryButton(
-        label: '创建并添加照片',
-        loading: busy,
-        onTap: !consent || busy ? null : create,
       ),
     ],
   );

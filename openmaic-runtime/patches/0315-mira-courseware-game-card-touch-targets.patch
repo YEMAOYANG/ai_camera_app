@@ -1,0 +1,174 @@
+diff --git a/lib/ui/classroom-controls.ts b/lib/ui/classroom-controls.ts
+--- a/lib/ui/classroom-controls.ts
++++ b/lib/ui/classroom-controls.ts
+@@ -1,4 +1,23 @@
+ export const CLASSROOM_TOUCH_CONTROL_SIZE = 48;
++
++export const COURSEWARE_GAME_CARD_SCALE_MESSAGE = 'mira:courseware-game-card-scale';
++
++// A fixed iframe can be scaled by the classroom as well as by the courseware
++// kit itself (--k). Size the kit's existing buttons in rendered CSS pixels.
++export const coursewareGameCardControls = `<style data-mira-courseware-game-card-controls>
++  #cv > #gcard > .card > button.btn.xl:is(#g-next, #g-retry) {
++    --mira-game-card-target: calc(${CLASSROOM_TOUCH_CONTROL_SIZE}px / var(--k, 1) / var(--mira-widget-scale, 1));
++    min-width: var(--mira-game-card-target) !important;
++    min-height: var(--mira-game-card-target) !important;
++  }
++</style><script>
++  window.addEventListener('message', function(event) {
++    const data = event.data;
++    if (event.source !== window.parent || !event.isTrusted || data?.type !== ${JSON.stringify(COURSEWARE_GAME_CARD_SCALE_MESSAGE)}
++        || !Number.isFinite(data.scale) || data.scale <= 0) return;
++    document.documentElement.style.setProperty('--mira-widget-scale', String(data.scale));
++  });
++</script>`;
+ 
+ /** One presentation contract for native classroom utilities and isolated games.
+  * Picture answers, draggable objects and visibility remain author-owned. */
+diff --git a/lib/utils/iframe.ts b/lib/utils/iframe.ts
+--- a/lib/utils/iframe.ts
++++ b/lib/utils/iframe.ts
+@@ -1,4 +1,4 @@
+-import { classroomControlCss } from '@/lib/ui/classroom-controls';
++import { classroomControlCss, coursewareGameCardControls } from '@/lib/ui/classroom-controls';
+ import { STUDENT_INTERACTION_OBSERVER } from '@/lib/mira/student-interaction-bridge';
+ import { ACTIVITY_CHECKPOINT_SHIM } from '@/lib/mira/activity-checkpoint-bridge';
+ import { COURSE_OPERATION_SHIM } from '@/lib/mira/course-operation-bridge';
+@@ -345,7 +345,7 @@
+ 
+   const layoutRecovery = activityViewportMode(adaptedHtml) === 'responsive' ? RESPONSIVE_FRAME_LAYOUT_SHIM : '';
+   const injection = layoutRecovery +
+-    '\n' + ACTIVITY_INTENT_SHIM + '\n' + INTERACTIVE_AUDIO_CONTROL_SHIM + '\n' + STUDENT_INTERACTION_OBSERVER + '\n' + (checkpointSupported ? checkpointMarker + ACTIVITY_CHECKPOINT_SHIM + COURSE_OPERATION_SHIM + COURSE_OPERATION_ADAPTERS + MATH_COURSE_OPERATION_ADAPTERS + ENGLISH_CLASSROOM_OPERATION_ADAPTER + SPLIT_ADD_COURSE_OPERATION_ADAPTER + SCIENCE_SENSORY_OPERATION_ADAPTER + SCIENCE_FRUIT_OPERATION_ADAPTER + MATH_SUBTRACT_ZERO_COURSE_OPERATION_ADAPTER : '') + '\n' + ERROR_CAPTURE_SHIM + '\n' + ELEMENT_PICKER_SHIM + '\n' + STORAGE_SHIM + '\n' + iframeCss + '\n' + activityControlsCss;
++    '\n' + ACTIVITY_INTENT_SHIM + '\n' + INTERACTIVE_AUDIO_CONTROL_SHIM + '\n' + STUDENT_INTERACTION_OBSERVER + '\n' + (checkpointSupported ? checkpointMarker + ACTIVITY_CHECKPOINT_SHIM + COURSE_OPERATION_SHIM + COURSE_OPERATION_ADAPTERS + MATH_COURSE_OPERATION_ADAPTERS + ENGLISH_CLASSROOM_OPERATION_ADAPTER + SPLIT_ADD_COURSE_OPERATION_ADAPTER + SCIENCE_SENSORY_OPERATION_ADAPTER + SCIENCE_FRUIT_OPERATION_ADAPTER + MATH_SUBTRACT_ZERO_COURSE_OPERATION_ADAPTER : '') + '\n' + ERROR_CAPTURE_SHIM + '\n' + ELEMENT_PICKER_SHIM + '\n' + STORAGE_SHIM + '\n' + iframeCss + '\n' + activityControlsCss + '\n' + coursewareGameCardControls;
+ 
+   return injectIntoDocumentHead(adaptedHtml, injection);
+ }
+diff --git a/components/scene-renderers/InteractiveIframeHost.tsx b/components/scene-renderers/InteractiveIframeHost.tsx
+--- a/components/scene-renderers/InteractiveIframeHost.tsx
++++ b/components/scene-renderers/InteractiveIframeHost.tsx
+@@ -1,6 +1,6 @@
+ 'use client';
+ 
+-import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
++import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+ import { createPortal } from 'react-dom';
+ import { toast } from 'sonner';
+ import { supportsRecordedWidgetReadiness, useWidgetIframeStore, type ReadyWidgetIframe } from '@/lib/store/widget-iframe';
+@@ -15,6 +15,7 @@
+   fitGenUiViewport,
+ } from '@/lib/interactive/logical-viewport';
+ import { activityViewportMode } from '@/lib/interactive/activity-viewport';
++import { COURSEWARE_GAME_CARD_SCALE_MESSAGE } from '@/lib/ui/classroom-controls';
+ import {
+   compactActivityViewport,
+   planStudentActivityControls,
+@@ -431,6 +432,15 @@
+     visibleViewport.height > 0 &&
+     rect.width > 0 &&
+     rect.height > 0;
++  const widgetScale = viewport?.scale ?? 0;
++  const syncGameCardScale = useCallback(() => {
++    if (studentMode && shown && widgetScale > 0) {
++      iframeRef.current?.contentWindow?.postMessage({
++        type: COURSEWARE_GAME_CARD_SCALE_MESSAGE, scale: widgetScale,
++      }, '*');
++    }
++  }, [studentMode, shown, widgetScale]);
++  useLayoutEffect(syncGameCardScale, [syncGameCardScale]);
+   const shownRef = useRef(shown);
+   shownRef.current = shown;
+   const documentReady = !!source && loadedSource === source
+@@ -584,6 +594,7 @@
+         data-mira-student-page-ready={studentMode && shown && documentReady ? sceneId : undefined}
+         onLoad={() => {
+           setLoadedSource(source);
++          syncGameCardScale();
+           if (railKey) iframeRef.current?.contentWindow?.postMessage({
+             type: STUDENT_ACTIVITY_CONTROLS_MESSAGE, key: railKey, plan: controlsPlan,
+           }, '*');
+diff --git a/tests/scene-renderers/courseware-game-card-controls.browser.test.ts b/tests/scene-renderers/courseware-game-card-controls.browser.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/scene-renderers/courseware-game-card-controls.browser.test.ts
+@@ -0,0 +1,81 @@
++import { chromium } from 'playwright-core';
++import { describe, expect, it } from 'vitest';
++import { COURSEWARE_GAME_CARD_SCALE_MESSAGE } from '@/lib/ui/classroom-controls';
++import { patchHtmlForIframe } from '@/lib/utils/iframe';
++
++const card = `<!doctype html><html><head><style>
++  body { overflow: hidden; }
++  #cv { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px;
++    margin: -360px 0 0 -640px; transform: scale(var(--k)); overflow: hidden; }
++  #gcard { position: absolute; inset: 0; display: grid; place-items: center; }
++  .card { padding: 40px 70px; text-align: center; font-size: 38px; }
++  #cv #gcard .btn.xl { height: 96px; min-width: 236px; border-radius: 24px; }
++</style></head><body>
++  <div id="cv"><div id="gcard"><div class="card"><p>第 1 关</p>
++    <button class="btn xl" id="g-next">下一关</button>
++    <button class="btn xl" id="g-retry" hidden>再试一次</button>
++  </div></div></div>
++  <script>
++    function fit() {
++      const root = document.documentElement;
++      const scale = Math.min((root.clientWidth || innerWidth) / 1280, (root.clientHeight || innerHeight) / 720);
++      root.style.setProperty('--k', scale > 0 ? scale : 1);
++    }
++    window.addEventListener('resize', fit);
++    fit();
++    const next = document.querySelector('#g-next'), retry = document.querySelector('#g-retry');
++    next.onclick = () => { next.hidden = true; retry.hidden = false; };
++    retry.onclick = () => { retry.hidden = true; next.hidden = false; };
++  </script>
++</body></html>`;
++
++describe.skipIf(process.env.FORMAL_INSPECTION_BROWSER !== '1')('courseware game card touch targets', () => {
++  it.each([
++    { name: 'responsive', width: 623, height: 131, scale: 1 },
++    { name: 'fixed', width: 1280, height: 720, scale: 131 / 720 },
++  ])('keeps both controls tappable inside a 640 × 360 $name classroom', async ({ width, height, scale }) => {
++    const browser = await chromium.launch({
++      executablePath: process.env.MIRA_FORMAL_QA_BROWSER_PATH ||
++        (process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : undefined),
++    });
++    try {
++      const page = await browser.newPage({ viewport: { width: 640, height: 360 }, hasTouch: true });
++      page.setDefaultTimeout(5000);
++      await page.setContent('<main></main>');
++      await page.evaluate(({ html, type, width, height, scale }) => {
++        const frame = document.createElement('iframe');
++        frame.sandbox.add('allow-scripts');
++        frame.style.cssText = `position:absolute;left:8px;top:116px;border:0;width:${width}px;height:${height}px;
++          transform:scale(${scale});transform-origin:top left`;
++        frame.srcdoc = html;
++        frame.addEventListener('load', () => frame.contentWindow?.postMessage({ type, scale }, '*'));
++        document.querySelector('main')?.append(frame);
++      }, { html: patchHtmlForIframe(card), type: COURSEWARE_GAME_CARD_SCALE_MESSAGE, width, height, scale });
++
++      const frame = page.frameLocator('iframe');
++      const next = frame.getByRole('button', { name: '下一关' });
++      const retry = frame.getByRole('button', { name: '再试一次' });
++      await next.waitFor();
++      await frame.locator('html[style*="--mira-widget-scale"]').waitFor({ state: 'attached' });
++      const iframe = page.locator('iframe');
++      const bounds = await iframe.evaluate(element => ({
++        box: element.getBoundingClientRect().toJSON() as DOMRect, scale: element.getBoundingClientRect().width / element.offsetWidth,
++      }));
++      for (const target of [next, retry]) {
++        const inside = await target.evaluate(element => element.getBoundingClientRect().toJSON() as DOMRect);
++        expect(inside.width * bounds.scale).toBeGreaterThanOrEqual(44);
++        expect(inside.height * bounds.scale).toBeGreaterThanOrEqual(44);
++        // Exercise a point 20px from the centre. The undersized original
++        // cannot receive it, even though a normal centre tap would work.
++        await page.touchscreen.tap(
++          bounds.box.x + (inside.x + inside.width / 2) * bounds.scale,
++          bounds.box.y + (inside.y + inside.height / 2) * bounds.scale - 20,
++        );
++        await target.waitFor({ state: 'hidden' });
++      }
++      await next.waitFor();
++    } finally {
++      await browser.close();
++    }
++  }, 25000);
++});

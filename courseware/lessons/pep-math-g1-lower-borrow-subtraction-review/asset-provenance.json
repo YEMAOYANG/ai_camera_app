@@ -1878,24 +1878,25 @@
     },
     "q-plants-stem": {
       "path": "assets/q-plants-stem.png",
-      "sha256": "e036eeedf07f57502d603286db647743b33054c5d1221700104f7863089a3b2a",
+      "sha256": "b5543ae8d1eb421910fed59f420e35789ef5275f0cd6b5a12b7615d184f581d4",
       "source": "exact_lesson_quantity_render",
-      "renderSource": "art-source/review-diagrams.mjs",
-      "renderSourceSha256": "866ac62ac9a045eae8318340b5b0be9b17cda20db50f5e3c6ba857c02368067a",
+      "renderSource": "art-source/fourth-version-plants.mjs",
+      "renderSourceSha256": "9adf7697e7f38f54c1bfc6fd14fc9e5f3ed22147555d33f1e0d5f3e220494042",
       "usedBy": [
         "picture-check"
       ],
       "derivativeConsumers": [],
       "inputs": {
         "one-potted-plant": "c5ea7f13430f91f87bc7879b0d1b779fcf951f5516550fef580c7f97059d66bb",
-        "one-scissors": "15352a31775951eef1d09f50f16565cfe3cc43285f9e691f934d0aac99d608c7",
-        "greenhouse-context": "6f4fb1701152206ea8c7086bec9a23adf4ddcb50bd6aa4024a42f221610b2399"
+        "one-scissors": "15352a31775951eef1d09f50f16565cfe3cc43285f9e691f934d0aac99d608c7"
       },
       "quantity": {
         "total": 17,
         "known": 8,
         "irrelevant": 4,
-        "left": 9
+        "left": 9,
+        "actualVisiblePlants": 17,
+        "emptySlots": 0
       }
     },
     "q-row-a": {

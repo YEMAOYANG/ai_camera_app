@@ -105,17 +105,26 @@ class OpenAICompatibleVisionProvider:
         )
         if encoded is None:
             return None
+        content = [
+            {"type": "text", "text": user_prompt},
+            {"type": "image_url", "image_url": {"url": encoded}},
+        ]
+        return self._complete(system_prompt, content, max_tokens, temperature)
+
+    def analyze_text(
+        self, *, system_prompt: str, user_prompt: str, max_tokens: int = 360,
+        temperature: float = 1.0,
+    ) -> AiVisionResponse | None:
+        if not self.api_key or not self.base_url or not self.model_name:
+            return None
+        return self._complete(system_prompt, user_prompt, max_tokens, temperature)
+
+    def _complete(self, system_prompt, content, max_tokens, temperature):
         payload: dict = {
             "model": self.model_name,
             "messages": [
                 {"role": "system", "content": system_prompt},
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "text", "text": user_prompt},
-                        {"type": "image_url", "image_url": {"url": encoded}},
-                    ],
-                },
+                {"role": "user", "content": content},
             ],
             "temperature": float(temperature),
             "max_tokens": max(64, int(max_tokens)),

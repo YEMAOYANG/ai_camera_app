@@ -5,13 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 import 'package:warm_sight/src/shared/widgets/app_button.dart';
-import 'package:warm_sight/src/shared/widgets/app_list_row.dart';
-import 'package:warm_sight/src/shared/widgets/app_surface.dart';
 import 'package:warm_sight/src/shared/widgets/app_screen.dart';
 import 'package:warm_sight/src/shared/widgets/app_toast.dart';
 import '../../learning_review/application/learning_review_repository.dart';
 import '../../learning_review/domain/learning_review_models.dart';
 import '../../learning_review/presentation/learning_support_widgets.dart';
+import '../../learning_review/presentation/learning_page_widgets.dart';
 import '../application/homework_photo_picker.dart';
 import '../application/homework_repository.dart';
 import '../domain/homework_models.dart';
@@ -341,8 +340,8 @@ class _HomeworkDetailPageState extends ConsumerState<HomeworkDetailPage>
         .read(homeworkPhotoPickerProvider)
         .pending(widget.submissionId);
     return AppScreen(
+      compactHeader: true,
       title: s?.title ?? '作业详情',
-      subtitle: analysisSubmissionUnconfirmed ? '提交状态尚未确认' : s?.statusLabel,
       onBack: busy ? null : () => learningBack(context),
       reserveBottomNavigation: false,
       onRefresh: () async {
@@ -357,9 +356,11 @@ class _HomeworkDetailPageState extends ConsumerState<HomeworkDetailPage>
             ),
       children: [
         if (error != null) ...[
-          Text(
-            error!,
-            style: const TextStyle(color: AppColors.danger, height: 1.5),
+          LearningNotice(
+            message: error!,
+            icon: Icons.error_outline,
+            color: AppColors.danger,
+            background: AppColors.dangerWash,
           ),
           if (permissionError)
             TextButton(onPressed: openAppSettings, child: const Text('打开系统设置')),
@@ -373,11 +374,12 @@ class _HomeworkDetailPageState extends ConsumerState<HomeworkDetailPage>
           ),
         ],
         if (pending.isNotEmpty) ...[
-          AppListRow(
+          LearningNotice(
             icon: Icons.cloud_upload_outlined,
             title: '还有 ${pending.length} 张照片尚未上传',
-            subtitle: '请先继续上传或移除，再提交分析。',
-            tone: AppListRowTone.amber,
+            message: '请先继续上传或移除，再提交分析。',
+            background: AppColors.warningWash,
+            color: AppColors.warning,
           ),
           Wrap(
             spacing: 8,
@@ -433,12 +435,26 @@ class _HomeworkDetailPageState extends ConsumerState<HomeworkDetailPage>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 6, bottom: 18),
+          child: Row(
+            children: [
+              Expanded(
+                child: LearningStatus(
+                  analysisSubmissionUnconfirmed ? '提交状态尚未确认' : s.statusLabel,
+                ),
+              ),
+              Text('${s.pages.length} 页照片', style: AppTypography.caption),
+            ],
+          ),
+        ),
         if (analysisSubmissionUnconfirmed) ...[
-          const AppListRow(
+          const LearningNotice(
             icon: Icons.pending_outlined,
             title: '提交结果暂未确认，照片已保存。',
-            subtitle: '请先刷新确认状态，不要重复提交分析。',
-            tone: AppListRowTone.amber,
+            message: '请先刷新确认状态，不要重复提交分析。',
+            background: AppColors.warningWash,
+            color: AppColors.warning,
           ),
           const SizedBox(height: 12),
           AppSecondaryButton(
@@ -448,14 +464,17 @@ class _HomeworkDetailPageState extends ConsumerState<HomeworkDetailPage>
           ),
           const SizedBox(height: 12),
         ],
-        if (!s.analysisAvailable && !s.hasUnconfirmedProviderReceipt)
-          AppListRow(
+        if (!s.analysisAvailable &&
+            !s.hasUnconfirmedProviderReceipt &&
+            s.talGrading.isEmpty)
+          LearningNotice(
             icon: Icons.info_outline,
             title: s.pages.isEmpty ? 'AI 分析尚未启用' : '照片已保存 · AI 分析尚未启用',
-            subtitle: s.pages.isEmpty
+            message: s.pages.isEmpty
                 ? '可以先上传和整理照片，启用分析后再提交。'
                 : '可以继续整理照片。分析服务启用后需由你手动提交，当前不会自动分析。',
-            subtitleMaxLines: 4,
+            background: AppColors.warningWash,
+            color: AppColors.warning,
           ),
         if (s.active) ...[
           const LinearProgressIndicator(),
@@ -483,9 +502,10 @@ class _HomeworkDetailPageState extends ConsumerState<HomeworkDetailPage>
           ),
         if (s.hasUnconfirmedProviderReceipt ||
             (s.status == 'failed' && s.recognitionResultNeedsReview)) ...[
-          Text(
-            s.analysisIssueMessage!,
-            style: const TextStyle(color: AppColors.mutedStrong, height: 1.6),
+          LearningNotice(
+            message: s.analysisIssueMessage!,
+            color: AppColors.warning,
+            background: AppColors.warningWash,
           ),
           const SizedBox(height: 12),
           AppSecondaryButton(
@@ -503,37 +523,59 @@ class _HomeworkDetailPageState extends ConsumerState<HomeworkDetailPage>
         if (s.status == 'failed' &&
             !s.hasUnconfirmedProviderReceipt &&
             !s.recognitionResultNeedsReview)
-          Text(s.analysisIssueMessage!),
-        if (s.items.isNotEmpty) _StudentCorrectionSummary(submission: s),
+          LearningNotice(
+            message: s.analysisIssueMessage!,
+            color: AppColors.danger,
+            background: AppColors.dangerWash,
+          ),
         if (s.canUpload && !analysisSubmissionUnconfirmed)
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              OutlinedButton.icon(
-                onPressed: busy ? null : () => _add(s, true),
-                icon: const Icon(Icons.photo_camera_outlined),
-                label: const Text(
-                  '拍一页',
-                  style: TextStyle(fontFamily: AppTypography.systemFont),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: AppColors.surface,
+                    minimumSize: const Size(0, 52),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: busy ? null : () => _add(s, true),
+                  icon: const Icon(Icons.photo_camera_outlined),
+                  label: const Text(
+                    '拍一页',
+                    style: TextStyle(fontFamily: AppTypography.systemFont),
+                  ),
                 ),
-              ),
-              OutlinedButton.icon(
-                onPressed: busy ? null : () => _add(s, false),
-                icon: const Icon(Icons.photo_library_outlined),
-                label: const Text(
-                  '从相册选多页',
-                  style: TextStyle(fontFamily: AppTypography.systemFont),
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: AppColors.surface,
+                    minimumSize: const Size(0, 52),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                  ),
+                  onPressed: busy ? null : () => _add(s, false),
+                  icon: const Icon(Icons.photo_library_outlined),
+                  label: const Text(
+                    '从相册选多页',
+                    style: TextStyle(fontFamily: AppTypography.systemFont),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         if (s.pages.isEmpty)
-          const AppListRow(
+          const LearningNotice(
             icon: Icons.description_outlined,
             title: '还没有照片',
-            subtitle: '放平纸张、避开反光，拍下整页题目与答案。',
-            subtitleMaxLines: 3,
+            message: '放平纸张、避开反光，拍下整页题目与答案。',
+            background: AppColors.surfaceTinted,
           ),
         if (current != null) ...[
           const SizedBox(height: 12),
@@ -572,6 +614,13 @@ class _HomeworkDetailPageState extends ConsumerState<HomeworkDetailPage>
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Text(
                 const {
+                      'homework_tal_incomplete': '好未来未返回本页全部题目的最终结果。',
+                      'homework_tal_no_results': '好未来没有识别到可批改的整题。',
+                      'homework_tal_image_download': '好未来未能下载本页照片。',
+                      'homework_tal_image_invalid': '好未来未能处理本页图片，请检查清晰度和内容。',
+                      'homework_tal_rejected': '好未来未能完成本页批改。',
+                      'homework_tal_response_invalid': '本页批改回执需要核对。',
+                      'homework_provider_unknown': '本页批改结果尚未确认。',
                       'image_too_small': '照片分辨率不足，请移除此页后重新拍摄。',
                       'image_blank_or_unreadable': '照片过亮或内容不清楚，请避开反光后重新拍摄。',
                       'recognition_unreadable': '未能看清完整题目，请重新拍摄这一页。',
@@ -580,15 +629,15 @@ class _HomeworkDetailPageState extends ConsumerState<HomeworkDetailPage>
                 style: const TextStyle(color: AppColors.danger, height: 1.6),
               ),
             ),
-          AppSurface(
+          LearningPaper(
             color: AppColors.surfaceStrong,
-            borderColor: AppColors.shellRule,
-            radius: AppRadii.cardMedium,
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(12),
             child: _AnnotatedPage(
               submission: s,
               page: current,
-              items: items,
+              items: current.talGrading.isNotEmpty
+                  ? current.talQuestions
+                  : items,
               selectedId: selectedItem,
               onSelect: (id) => setState(() => selectedItem = id),
             ),
@@ -641,17 +690,19 @@ class _HomeworkDetailPageState extends ConsumerState<HomeworkDetailPage>
             ],
           ),
         ],
-        if (!s.analysisAvailable &&
+        if ((!s.analysisAvailable || s.talGrading.isNotEmpty) &&
             !s.active &&
             !s.hasUnconfirmedProviderReceipt &&
             !s.recognitionResultNeedsReview &&
             !analysisSubmissionUnconfirmed) ...[
           const SizedBox(height: 8),
           AppSecondaryButton(
-            label: '刷新分析状态',
+            label: s.talGrading.isEmpty ? '刷新分析状态' : '刷新订正进度',
             onTap: busy
                 ? null
-                : () => _run(() => _refresh(explainAvailability: true)),
+                : () => _run(
+                    () => _refresh(explainAvailability: s.talGrading.isEmpty),
+                  ),
             trailing: const Icon(Icons.refresh, size: 18),
           ),
           const SizedBox(height: 12),
@@ -680,33 +731,52 @@ class _HomeworkDetailPageState extends ConsumerState<HomeworkDetailPage>
           for (final suggestion in s.essaySuggestions)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (textValue(suggestion['origin']).isNotEmpty)
-                    Text('原句：${textValue(suggestion['origin'])}'),
-                  if (textValue(suggestion['replace']).isNotEmpty)
-                    Text('建议修改：${textValue(suggestion['replace'])}'),
-                  if (textValue(suggestion['message']).isNotEmpty)
-                    Text(
-                      textValue(suggestion['message']),
-                      style: const TextStyle(height: 1.6),
-                    ),
-                ],
+              child: LearningPaper(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (textValue(suggestion['origin']).isNotEmpty)
+                      Text('原句：${textValue(suggestion['origin'])}'),
+                    if (textValue(suggestion['replace']).isNotEmpty)
+                      Text('建议修改：${textValue(suggestion['replace'])}'),
+                    if (textValue(suggestion['message']).isNotEmpty)
+                      Text(
+                        textValue(suggestion['message']),
+                        style: const TextStyle(height: 1.6),
+                      ),
+                  ],
+                ),
               ),
             ),
           if (s.essaySuggestions.isEmpty && !s.active)
             const Text('服务未返回具体句子建议，可请学生端 AI 老师对照原作文讲解。'),
           const SizedBox(height: 16),
         ],
-        if (!s.isEssay && s.items.isNotEmpty) ...[
-          const LearningHeading('原卷批改结果'),
-          Text(
-            s.originalPaperSummary.isNotEmpty
-                ? '共 ${number(s.originalPaperSummary['total'])} 个作答位置 · 批改正确 ${number(s.originalPaperSummary['correct'])} · 建议订正 ${number(s.originalPaperSummary['incorrect'])}\n空白未作答 ${number(s.originalPaperSummary['blank'])} · 待核实 ${(number(s.originalPaperSummary['unknown']) - number(s.originalPaperSummary['blank'])).clamp(0, number(s.originalPaperSummary['unknown']))}'
-                : '共 ${number(s.summary['total'])} 题 · 正确 ${number(s.summary['correct'])} · 需学生订正 ${number(s.summary['incorrect'])}\n空白 ${number(s.summary['blank'])} · 待老师看原图 ${number(s.summary['pending'])} · 暂不支持 ${number(s.summary['unsupported'])}',
-            style: const TextStyle(height: 1.7),
+        if (s.items.isNotEmpty && s.talGrading.isEmpty)
+          _StudentCorrectionSummary(submission: s),
+        if (s.talGrading.isNotEmpty)
+          _TalPaperResults(
+            totals: s.talGrading,
+            page: current,
+            selectedId: selectedItem,
+            onSelect: (id) => setState(() => selectedItem = id),
           ),
+        if (!s.isEssay && s.talGrading.isEmpty && s.items.isNotEmpty) ...[
+          const LearningHeading('原卷批改结果'),
+          LearningPaper(
+            child: Text(
+              s.originalPaperSummary.isNotEmpty
+                  ? '共 ${number(s.originalPaperSummary['total'])} 个作答位置 · 批改正确 ${number(s.originalPaperSummary['correct'])} · 建议订正 ${number(s.originalPaperSummary['incorrect'])}\n空白未作答 ${number(s.originalPaperSummary['blank'])} · 待核实 ${(number(s.originalPaperSummary['unknown']) - number(s.originalPaperSummary['blank'])).clamp(0, number(s.originalPaperSummary['unknown']))}'
+                  : '共 ${number(s.summary['total'])} 题 · 正确 ${number(s.summary['correct'])} · 需学生订正 ${number(s.summary['incorrect'])}\n空白 ${number(s.summary['blank'])} · 待老师看原图 ${number(s.summary['pending'])} · 暂不支持 ${number(s.summary['unsupported'])}',
+              style: const TextStyle(
+                height: 1.8,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: AppColors.ink,
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
           if (s.provisionalPaperSummary.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
@@ -759,6 +829,114 @@ class _HomeworkDetailPageState extends ConsumerState<HomeworkDetailPage>
             ),
           ),
         ],
+      ],
+    );
+  }
+}
+
+class _TalPaperResults extends StatelessWidget {
+  const _TalPaperResults({
+    required this.totals,
+    required this.page,
+    required this.selectedId,
+    required this.onSelect,
+  });
+  final Json totals;
+  final HomeworkPage? page;
+  final String? selectedId;
+  final ValueChanged<String?> onSelect;
+
+  String counts(String unit, Json values) {
+    final parts = [
+      '$unit ${number(values['total'])}',
+      '正确 ${number(values['correct'])}',
+      '错误 ${number(values['incorrect'])}',
+      for (final state in ['unanswered', 'ungraded', 'unknown'])
+        if (number(values[state]) > 0)
+          '${talVerdictLabel(state)} ${number(values[state])}',
+    ];
+    return parts.join(' · ');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final questions = page?.talQuestions ?? [];
+    final multiplePages = number(totals['totalPages']) > 1;
+    final pageGrading = page?.talGrading ?? {};
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const LearningHeading('好未来批改初判'),
+        LearningPaper(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                '已完成 ${number(totals['completedPages'])} / ${number(totals['totalPages'])} 页',
+                style: AppTypography.sectionHeading,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                counts(
+                  multiplePages ? '全卷整题' : '整题',
+                  jsonMap(totals['questionSummary']),
+                ),
+              ),
+              Text(
+                counts(
+                  multiplePages ? '全卷作答框' : '作答框',
+                  jsonMap(totals['answerBoxSummary']),
+                ),
+              ),
+              if (totals.containsKey('correctedQuestions') &&
+                  number(jsonMap(totals['questionSummary'])['incorrect']) > 0)
+                Text(
+                  '孩子已订正 ${number(totals['correctedQuestions'])} / ${number(jsonMap(totals['questionSummary'])['incorrect'])} 道错题',
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              if (multiplePages && pageGrading.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(counts('本页整题', jsonMap(pageGrading['questionSummary']))),
+                Text(counts('本页作答框', jsonMap(pageGrading['answerBoxSummary']))),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        for (final (index, q) in questions.indexed)
+          LearningDisclosure(
+            key: ValueKey((page?.id, q.id, selectedId == q.id)),
+            leading: Icon(
+              q.displayPaperStatus == 'correct'
+                  ? Icons.check_circle_outline
+                  : Icons.edit_note_rounded,
+              color: q.displayPaperStatus == 'correct'
+                  ? AppColors.brandSage
+                  : AppColors.warning,
+              size: 22,
+            ),
+            initiallyExpanded: selectedId == q.id,
+            onExpansionChanged: (open) => onSelect(open ? q.id : null),
+            title: Text(
+              '第 ${textValue(q.data['label']).isEmpty ? index + 1 : q.data['label']} 题 · ${q.statusLabel}${q.data['correctionStatus'] == 'corrected' ? ' · 已订正' : ''}',
+            ),
+            children: [
+              if (q.prompt.isNotEmpty) ListTile(title: Text(q.prompt)),
+              for (final (i, box) in jsonList(q.data['answers']).indexed)
+                ListTile(
+                  title: Text(
+                    '作答框 ${box['answerIndex'] ?? i + 1} · ${talVerdictLabel(box['verdict'])}',
+                  ),
+                  subtitle: jsonMap(box['studentCorrection'])['correct'] == true
+                      ? Text(
+                          '原作答 ${textValue(box['text'])} → 订正为 ${textValue(jsonMap(box['studentCorrection'])['lastAnswer'])}',
+                        )
+                      : textValue(box['text']).isEmpty
+                      ? null
+                      : Text(textValue(box['text'])),
+                ),
+            ],
+          ),
       ],
     );
   }
@@ -876,14 +1054,28 @@ class _AnnotatedPage extends ConsumerWidget {
     if (crop.isNotEmpty) {
       ratio *= ((crop['width'] as num) / (crop['height'] as num));
     }
+    final frame = page.gradingFrame;
+    final hasFrame = number(frame['width']) > 0 && number(frame['height']) > 0;
+    String questionLabel(int index) {
+      final label = textValue(items[index].data['label']);
+      return label.isEmpty ? '${index + 1}' : label;
+    }
+
+    final imageProvider = hasFrame
+        ? homeworkGradingImageProvider((
+            submissionId: submission.id,
+            pageId: page.id,
+            revision: submission.revision,
+          ))
+        : homeworkImageProvider(key);
+    if (hasFrame) ratio = number(frame['width']) / number(frame['height']);
     return ref
-        .watch(homeworkImageProvider(key))
+        .watch(imageProvider)
         .when(
-          loading: () => const LearningLoading(),
-          error: (e, _) => LearningError(
-            e,
-            () => ref.invalidate(homeworkImageProvider(key)),
-          ),
+          loading: () =>
+              AspectRatio(aspectRatio: ratio, child: const LearningLoading()),
+          error: (e, _) =>
+              LearningError(e, () => ref.invalidate(imageProvider)),
           data: (bytes) => ClipRRect(
             borderRadius: BorderRadius.circular(AppRadii.card),
             child: AspectRatio(
@@ -894,8 +1086,10 @@ class _AnnotatedPage extends ConsumerWidget {
                   children: [
                     Image.memory(bytes, fit: BoxFit.fill),
                     for (var n = 0; n < items.length; n++)
-                      if (items[n].region.isNotEmpty)
+                      if (items[n].region.isNotEmpty &&
+                          (page.talGrading.isEmpty || hasFrame))
                         Positioned(
+                          key: ValueKey('paper-mark-${page.id}-${items[n].id}'),
                           left:
                               (items[n].region['x'] as num).toDouble() *
                               size.maxWidth,
@@ -910,7 +1104,8 @@ class _AnnotatedPage extends ConsumerWidget {
                               size.maxHeight,
                           child: Semantics(
                             button: true,
-                            label: '第 ${n + 1} 题，${items[n].statusLabel}',
+                            label:
+                                '第 ${questionLabel(n)} 题，${items[n].statusLabel}',
                             child: GestureDetector(
                               onTap: () => onSelect(items[n].id),
                               child: DecoratedBox(
@@ -939,13 +1134,13 @@ class _AnnotatedPage extends ConsumerWidget {
                                         vertical: 2,
                                       ),
                                       child: Text(
-                                        '${n + 1} ${items[n].hasProvisionalVerdict
+                                        '${questionLabel(n)} ${items[n].hasProvisionalVerdict
                                             ? items[n].displayPaperStatus == 'correct'
                                                   ? '✓ 初判'
                                                   : '? 再看'
-                                            : items[n].paperStatus == 'correct'
+                                            : items[n].displayPaperStatus == 'correct'
                                             ? '✓'
-                                            : items[n].paperStatus == 'incorrect'
+                                            : items[n].displayPaperStatus == 'incorrect'
                                             ? '×'
                                             : '?'}',
                                         style: const TextStyle(
@@ -960,6 +1155,35 @@ class _AnnotatedPage extends ConsumerWidget {
                             ),
                           ),
                         ),
+                    if (hasFrame)
+                      for (final item in items.where((q) => q.id == selectedId))
+                        for (final box in jsonList(item.data['answers']))
+                          if (jsonMap(box['region']) case {
+                            'x': num x,
+                            'y': num y,
+                            'width': num w,
+                            'height': num h,
+                          })
+                            Positioned(
+                              left: x * size.maxWidth,
+                              top: y * size.maxHeight,
+                              width: w * size.maxWidth,
+                              height: h * size.maxHeight,
+                              child: IgnorePointer(
+                                child: DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    border: Border.all(
+                                      color: switch (box['verdict']) {
+                                        'incorrect' => AppColors.danger,
+                                        'correct' => AppColors.success,
+                                        _ => AppColors.mutedStrong,
+                                      },
+                                      width: 2,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
                   ],
                 ),
               ),
@@ -1004,9 +1228,8 @@ class _ItemResult extends StatelessWidget {
     final guidance = item.latestTutorGuidance;
     final answerCount = number(hierarchy['answerCount']);
     final answerIndex = number(hierarchy['answerIndex']);
-    return ExpansionTile(
+    return LearningDisclosure(
       initiallyExpanded: expanded,
-      tilePadding: EdgeInsets.zero,
       title: Text('$ordinal. ${item.prompt}'),
       subtitle: Text(
         '${item.statusLabel}${item.status == 'incorrect' && correction.status == 'corrected'
@@ -1015,10 +1238,14 @@ class _ItemResult extends StatelessWidget {
             ? ' · 自行完成，未复测'
             : ''}',
       ),
-      expandedCrossAxisAlignment: CrossAxisAlignment.start,
-      childrenPadding: const EdgeInsets.only(bottom: 12),
       children: [
-        Text('孩子原作答：${item.answer.isEmpty ? '空白' : item.answer}'),
+        Text(
+          '孩子原作答：${item.answer.isEmpty ? '空白' : item.answer}',
+          style: const TextStyle(
+            fontWeight: FontWeight.w600,
+            color: AppColors.ink,
+          ),
+        ),
         if (item.hasProvisionalVerdict)
           const Text(
             '这是腾讯初判，尚未核验。请孩子在学生端跟老师看原图，家长无需填写正确答案。',

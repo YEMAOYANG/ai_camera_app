@@ -1,14 +1,18 @@
 """Static courseware release checks; browser and editorial audits use receipts."""
 import argparse
+from copy import deepcopy
 from datetime import datetime
 import hashlib
 import html
 import json
 import math
 import re
+import sys
 from pathlib import Path
 from urllib.parse import unquote
 
+from courseware.kit import contract
+from backend.content import g7_owner_decisions
 from courseware.tools import game_audio
 
 
@@ -175,7 +179,7 @@ def text_box(element):
 
 
 def check_classroom(body, media_dir=None, *, notes=None, roster=None, receipt=None, play_receipt=None,
-                    verification=None, grade=None, teaching=False, require_play=False):
+                    verification=None, grade=None, teaching=False, require_play=False, pending_audio=None):
     """All gates over a built classroom; teaching=True also requires enough spoken explanation on every slide and page,
     no pinyin letters in a spoken line and every numbered text of a slide lit in turn."""
     issues = []
@@ -183,8 +187,13 @@ def check_classroom(body, media_dir=None, *, notes=None, roster=None, receipt=No
     def add(gate, code, scene, detail, severity='error'):
         issues.append(dict(gate=gate, code=code, scene=scene, detail=detail, severity=severity))
 
+    game_only = set()
     try:
-        game_audio.verify_recordings(body)
+        if pending_audio is None:
+            game_audio.verify_recordings(body)
+        else:
+            game_audio.verify_recordings(deepcopy(body), before_voice=True)
+        game_only = game_audio.game_only_speech_ids(body)
     except ValueError as exc:
         add('G3', 'game_audio_invalid', None, str(exc))
 
@@ -226,14 +235,43 @@ def check_classroom(body, media_dir=None, *, notes=None, roster=None, receipt=No
     referenced = set()
     for index, scene in enumerate(scenes, 1):
         actions = scene.get('actions', [])
+        waits = [a for a in actions if 'waitForDemoResult' in a]
+        if waits:
+            html_source = scene.get('content', {}).get('html') or ''
+            supported = scene.get('type') == 'interactive' and contract.WIDGET_DEMO_RESULT in html_source \
+                and '<meta name="mira-activity-checkpoint" content="v1">' not in html_source
+            valid = len(waits) == 1 and all(
+                a.get('type') == 'widget_setState' and a['waitForDemoResult'] is True
+                and contract.valid_demo_result_state(a.get('state')) for a in waits)
+            if not supported or not valid:
+                add('G3', 'widget_demo_result_invalid', index,
+                    'Wait once for a supported kit game to start or release the first teacher demonstration')
+        for position, action in enumerate(actions):
+            if 'demoRecording' not in action:
+                continue
+            recording = action['demoRecording']
+            sha256 = recording.get('sha256') if isinstance(recording, dict) else None
+            stage_id = body.get('stage', {}).get('id')
+            if (len(waits) != 1 or action.get('type') != 'widget_setState'
+                    or action.get('waitForDemoResult') is not True
+                    or 'recording-ready' not in (scene.get('content', {}).get('html') or '')
+                    or not contract.valid_demo_recording_release(action.get('state'))
+                    or not contract.has_demo_recording_hold(actions[:position])
+                    or not isinstance(sha256, str) or not re.fullmatch('[a-f0-9]{64}', sha256)
+                    or not isinstance(stage_id, str) or not re.fullmatch('[A-Za-z0-9_-]+', stage_id)
+                    or set(recording) != {'audioUrl', 'sha256'}
+                    or recording['audioUrl'] != f'/api/classroom-media/{stage_id}/media/recording-{sha256}.wav'):
+                add('G3', 'widget_demo_recording_invalid', index,
+                    'Play a registered same-classroom WAV only before releasing the first held teacher demonstration')
         speeches = [a for a in actions if a.get('type') == 'speech']
+        teaching_speeches = [a for a in speeches if (scene.get('id'), a.get('id')) not in game_only]
         speech_count += len(speeches)
         if teaching and scene.get('type') in NARRATION_MINIMUM:
             lines, characters = NARRATION_MINIMUM[scene['type']]
-            spoken = sum(len(a.get('text', '')) for a in speeches)
-            if len(speeches) < lines or spoken < characters:
+            spoken = sum(len(a.get('text', '')) for a in teaching_speeches)
+            if len(teaching_speeches) < lines or spoken < characters:
                 add('G3', 'narration_thin', index, '%d lines and %d characters of speech; a %s needs at least %d lines and %d characters that explain the knowledge' % (
-                    len(speeches), spoken, scene['type'], lines, characters))
+                    len(teaching_speeches), spoken, scene['type'], lines, characters))
         if teaching:
             for action in speeches:
                 if TONE_MARKED.search(action.get('text', '')):
@@ -244,7 +282,8 @@ def check_classroom(body, media_dir=None, *, notes=None, roster=None, receipt=No
                 if lit != [name for name in numbered if name in lit] or len(lit) < len(numbered):
                     add('G3', 'spotlight_gap', index, 'lit in the order %s; the teacher must light every one of %s in that order' % (lit, numbered))
         for action in speeches:
-            if not action.get('audioUrl'):
+            if (not action.get('audioUrl') and not (pending_audio is not None
+                    and 'audioUrl' not in action and action.get('id') in pending_audio[0])):
                 add('G1', 'speech_audio_missing', index, str(action.get('id', 'speech')))
             text = action.get('text', '')
             if len(text) > 25:
@@ -284,7 +323,7 @@ def check_classroom(body, media_dir=None, *, notes=None, roster=None, receipt=No
             page = scene.get('content', {}).get('html', '')
             if len([a for a in actions if a.get('type') in OPERATIONS]) < 3:
                 add('G3', 'interactive_operations_missing', index, 'At least three page operations required')
-            if len(speeches) < 3:
+            if len(teaching_speeches) < 3:
                 add('G3', 'interactive_speech_missing', index, 'At least three speech actions required')
             if not re.search(r'#cv\s*\{[^}]*\bwidth\s*:\s*1280px\s*;[^}]*\bheight\s*:\s*720px\s*[;}]', page, re.I):
                 add('G3', 'interactive_stage_missing', index, 'Fixed 1280 x 720 #cv stage required')
@@ -319,6 +358,9 @@ def check_classroom(body, media_dir=None, *, notes=None, roster=None, receipt=No
                 else:
                     answers.append(answer[0])
                 for field in ('analysis', 'skill', 'questionAudioUrl'):
+                    if (field == 'questionAudioUrl' and pending_audio is not None
+                            and field not in question and question.get('id') in pending_audio[1]):
+                        continue
                     if not isinstance(question.get(field), str) or not question[field].strip():
                         add('G4', 'quiz_' + field + '_missing', index, name)
                 text = question.get('question', '')
@@ -419,26 +461,303 @@ def check_classroom(body, media_dir=None, *, notes=None, roster=None, receipt=No
     return issues
 
 
+def prevoice_completion_warnings(body):
+    """Find narrow, unconditional result claims in authored teaching speech.
+
+    This is a lexical warning, not a semantic verdict or runtime attestation.
+    Adjacent game pages and widget state commands cannot prove child completion.
+    Runtime-generated feedback is not inspected; only frozen speech actions are.
+    """
+    completed = r'(?:完成|做完|走完|通过|通关|配对|匹配|写齐|收齐|拍到|核对过|走到|到达|答对|选对|找到)'
+    explicit = re.compile(r'^(?P<actor>你们?|我们)(?P<prefix>[^，,。！？!?；;]{0,24}?)'
+                          + r'(?P<verb>' + completed + r')(?P<suffix>[^，,。！？!?；;]{0,16})')
+    passive = re.compile(r'^(?P<object>[^，,。！？!?；;]{1,16}?)(?:已经|都|按[^，,。！？!?；;]{1,8})?'
+                         r'(?:写齐|收齐|拍到|核对过)(?:了)?[。！!，,]?$')
+    task_object = re.compile(r'(?:[这本](?:一)?[关站轮]的[^，,。]{1,8}|'
+                             r'[^，,。]{0,10}(?:卡|位|片段|看法|照片|路线|线索|顺序|地标|图形|数字|任务|题目))$')
+    next_step = re.compile(r'^(?:请|再|现在|接着)?(?:把|沿|找出|继续|去|往|朝|这一[站关]通过)')
+    conditional = re.compile(r'(?:如果|假如|假设|要是|只要|当你|当我们|等你|等我们|做完后|完成后|'
+                             r'之后|以后|才能|才可以|再说|才说|假装|扮演|故事里|故事中)')
+    conditional_completion = re.compile(r'(?:完成|做完|配对|写齐|拍到)[^，,。！？]{0,12}后|'
+                                        r'(?:当|等)[^，,。！？]{1,16}(?:时|后)')
+    negative = re.compile(r'(?:还没|没有|并未|并非|不是|不能|不代表|不等于|不要说|别说|尚未)')
+    quotes = re.compile(r'“[^”]*”|「[^」]*」|『[^』]*』|"[^"]*"')
+    # A compiler-reused cue is still spoken in its original teaching scene.
+    # Reuse the existing manifest/text/speechId validator; neither a raw
+    # gameAudio-looking field nor a nearby interactive page proves a reference.
+    cue_references = {}
+    try:
+        for content, _clean, _urls in game_audio._recordings(body):
+            targets = [scene for scene in body.get('scenes', [])
+                       if scene.get('content') is content and content.get('type') == 'interactive']
+            if len(targets) != 1:
+                continue
+            manifest = json.loads(game_audio._MANIFEST.findall(content['html'])[0])
+            for cue in manifest['cues']:
+                cue_references.setdefault(cue['speechId'], []).append({
+                    'sceneId': targets[0]['id'], 'cueId': cue['id']})
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+        # Invalid narration retains its existing G3 game_audio_invalid check.
+        # Do not infer references from an unvalidated manifest.
+        pass
+    cue_object = r'(?:[这那](?:一)?|[一二三四两几])?(?:张|块|条|个|组)?(?:边|纸片|拼片|图形|空位|缺口)'
+    cue_result = re.compile(r'^' + cue_object + r'(?:把' + cue_object + r')?'
+                            r'(?:都|已经|已|正好|刚好|刚刚|刚|也){0,2}'
+                            r'(?:贴|对|补|填|拼)(?:齐|进|满|好)了(?P<after>[^，,。！？!?；;]{0,12})$')
+    warnings = []
+    digest = body_hash(body)
+    for number, scene in enumerate(body.get('scenes', []), 1):
+        if scene.get('type') not in ('slide', 'interactive'):
+            continue
+        for ordinal, action in enumerate(scene.get('actions', []), 1):
+            if action.get('type') != 'speech' or not isinstance(action.get('text'), str):
+                continue
+            text = action['text']
+            # Do not classify quoted characters' lines as classroom results.
+            unquoted = quotes.sub('', text)
+            sentences = re.findall(r'[^。！？!?；;]+[。！？!?；;]?', unquoted)
+            candidate = None
+            for sentence in sentences:
+                if ('?' in sentence or '？' in sentence or conditional.search(sentence)
+                        or conditional_completion.search(sentence)
+                        or negative.search(sentence)):
+                    continue
+                clauses = re.split(r'[，,：:]', sentence)
+                for clause in clauses:
+                    match = explicit.match(clause.strip())
+                    if not match:
+                        continue
+                    prefix, verb, suffix = match['prefix'], match['verb'], match['suffix']
+                    marked_before = bool(re.match(r'^(?:也|都|现在)?(?:已经|已|刚刚|刚才|刚)', prefix))
+                    marked_after = suffix.startswith('了') or suffix.endswith('了') or verb == '核对过'
+                    has_aspect = marked_before or marked_after
+                    modal = r'(?:要|可以|应该|试着|记得|请|先|再|想|准备|打算|需要)'
+                    intended = bool(re.match(modal, prefix) or re.search(modal + '$', prefix))
+                    sequence_condition = bool(re.match(r'^(?:了)?(?:就|后|才|再)', suffix))
+                    teacher_example = match['actor'] == '我们' and bool(re.search(r'示范|演示|讲解|例子|例题', match.group()))
+                    # 找到 is common in word explanations; require an explicit
+                    # prior time/aspect marker rather than infer achievement.
+                    definite_result = verb != '找到' or marked_before
+                    if has_aspect and definite_result and not (intended or sequence_condition or teacher_example):
+                        candidate = clause.strip()
+                        break
+                if candidate:
+                    break
+            if (candidate is None and not conditional.search(unquoted)
+                    and not conditional_completion.search(unquoted) and not negative.search(unquoted)):
+                # Elliptical result + immediate instruction/milestone, rather
+                # than a mere count, a named story actor or teacher modeling.
+                if not re.search(r'(?:我|老师)[^。！？]{0,12}(?:示范|演示|先来|先把)', unquoted):
+                    clauses = [part.strip() for part in re.findall(r'[^。！？!?；;，,]+[。！？!?；;，,]?', unquoted)]
+                    for clause, following in zip(clauses, clauses[1:]):
+                        if '?' in clause or '？' in clause:
+                            continue
+                        clause = clause.rstrip('。！!；;，,')
+                        match = passive.match(clause)
+                        if (match and task_object.fullmatch(match['object']) and next_step.match(following)
+                                and re.search(r'已经|了|过', clause)):
+                            candidate = clause
+                            break
+            references = cue_references.get(action.get('id'), [])
+            if (candidate is None and references and scene.get('type') == 'slide'
+                    and scene.get('content', {}).get('type') == 'slide'
+                    and not re.search(r'示范|演示|例子|例题|故事|图中|图里|图上', unquoted)):
+                # Narrow object-result wording only when a real game cue
+                # points back to this ordinary slide. Other cue instructions
+                # remain G7's contextual review, not completion warnings.
+                for sentence in sentences:
+                    if ('?' in sentence or '？' in sentence or conditional.search(sentence)
+                            or conditional_completion.search(sentence) or negative.search(sentence)
+                            or re.search(r'一旦|就能|就可以|才算', sentence)):
+                        continue
+                    for clause in re.split(r'[，,：:]', sentence):
+                        clause = clause.strip().rstrip('。！!；;')
+                        match = cue_result.fullmatch(clause)
+                        if match and not re.search(r'就|后|才|再|吗|呢', match['after']):
+                            candidate = clause
+                            break
+                    if candidate:
+                        break
+            if candidate is not None:
+                warnings.append(dict(gate='G3', code='unconditional_learner_completion', scene=number,
+                    severity='warn', detail=(f"actionId={action.get('id')} actionOrdinal={ordinal} "
+                        f"sceneType={scene.get('type')} bodySha256={digest} "
+                        f"textSha256={hashlib.sha256(text.encode('utf-8')).hexdigest()} "
+                        + (f"gameCueReferences={json.dumps(references, ensure_ascii=False, separators=(',', ':'))} "
+                           if references else '') +
+                        f"candidate={candidate!r}; authored speech does not prove child completion; "
+                        'check conditional/runtime evidence independently (this warning is not G7).')))
+    return warnings
+
+
+def prevoice_demo_contract_issues(body):
+    """New classic teacher sequences must use the existing ready/result protocol.
+
+    The unvoiced compiler entry point owns this check. Frozen legacy release
+    checks and their original evidence keep their previous contract.
+    """
+    issues = []
+    catalog = json.loads((Path(__file__).resolve().parents[1] / 'kit/game_templates/catalog.json').read_bytes())
+    entries = {version['entryPoint'] for template in catalog['templates'] for version in template['versions']
+               if version.get('configuration') == 'classic' and version.get('teacherDemo') == 'firstAction'}
+    entry_pattern = re.compile(r'\b(?:' + '|'.join(
+        r'\s*\.\s*'.join(re.escape(part) for part in entry.split('.')) for entry in sorted(entries)) + r')\s*\(')
+    for index, scene in enumerate(body.get('scenes', []), 1):
+        html_source = scene.get('content', {}).get('html') or ''
+        if scene.get('type') != 'interactive' or not entry_pattern.search(html_source):
+            continue
+        actions = scene.get('actions', [])
+        starts = [(position, action) for position, action in enumerate(actions)
+                  if action.get('type') == 'widget_setState'
+                  and isinstance(action.get('state'), dict) and action['state'].get('demo') is True]
+        valid = bool(starts) and contract.WIDGET_DEMO_RESULT in html_source
+        for position, action in starts:
+            if action.get('waitForDemoResult') is True and contract.valid_demo_result_state(action['state']):
+                continue
+            if not contract.has_demo_recording_hold([action]):
+                valid = False
+                break
+            # A wait after a reset, handoff or another round mutation cannot
+            # release this held demonstration. Speech/highlights may intervene.
+            release = next((later for later in actions[position + 1:]
+                            if later.get('type') == 'widget_setState'
+                            and isinstance(later.get('state'), dict)
+                            and later['state'].keys() & {'demo', 'pause', 'level', 'restart'}), None)
+            if not (release and release.get('waitForDemoResult') is True
+                    and contract.valid_demo_recording_release(release['state'])):
+                valid = False
+                break
+        if not valid:
+            issues.append(dict(gate='G3', code='prevoice_demo_contract_missing', scene=index,
+                               detail='A classic teacher game needs a supported first-demo start or held release '
+                                      'with waitForDemoResult before the player handoff', severity='error'))
+    return issues
+
+
+def check_prevoice(draft, notes, media_dir, *, grade=None):
+    """Check a build.prepare draft before sending it for review or recording."""
+    # The publishing module imports from the backend deployment's root.
+    backend = str(Path(__file__).resolve().parents[2] / 'backend')
+    sys.path.insert(0, backend)
+    try:
+        from content.courseware_release import _finding, _page_reference, _text
+    finally:
+        sys.path.remove(backend)
+
+    def issue(gate, code, detail):
+        return dict(gate=gate, code=code, scene=None, detail=detail, severity='error')
+
+    resources = notes.get('resources') if isinstance(notes, dict) else None
+    if not isinstance(resources, dict):
+        return [issue('G0', 'notes_incomplete', 'Official notes need a resources object')]
+    notes_issues = []
+    for name in ('teachingDesign', 'courseware', 'learningTaskSheet', 'afterClassExercise'):
+        item = resources.get(name)
+        if not isinstance(item, dict):
+            notes_issues.append(issue('G0', 'notes_incomplete', name + ' needs a resource object'))
+            continue
+        if item.get('status') == 'not_provided':
+            if not _text(item.get('evidence')):
+                notes_issues.append(issue('G0', 'notes_incomplete', name + ' not_provided requires evidence'))
+            continue
+        refs, findings = item.get('pageRefs'), item.get('findings')
+        if not isinstance(refs, list) or not refs or not isinstance(findings, list) or not findings:
+            notes_issues.append(issue('G0', 'notes_incomplete', name + ' requires findings and pageRefs'))
+            continue
+        for index, reference in enumerate(refs, 1):
+            if not _page_reference(reference):
+                notes_issues.append(issue('G0', 'page_reference_invalid', f'{name}.pageRefs[{index}]'))
+        for index, finding in enumerate(findings, 1):
+            if not _finding(finding, resource_name=name, resource_refs=refs):
+                notes_issues.append(issue('G0', 'finding_reference_invalid', f'{name}.findings[{index}]'))
+    if notes_issues:
+        return notes_issues
+
+    if (not isinstance(draft, dict) or not isinstance(draft.get('body'), dict)
+            or not isinstance(draft.get('lines'), list) or not isinstance(draft.get('questionAudio'), dict)):
+        raise ValueError('--prevoice requires a draft.json from build prepare')
+    body = draft['body']
+    scenes = body.get('scenes')
+    if not isinstance(scenes, list) or not scenes:
+        raise ValueError('--prevoice requires a draft with at least one scene')
+    if not all(isinstance(row, dict) and isinstance(row.get('id'), str)
+               and isinstance(row.get('text'), str) for row in draft['lines']):
+        raise ValueError('--prevoice requires compiler-generated recording lines')
+    lines = {row['id']: row['text'] for row in draft['lines']}
+    if len(lines) != len(draft['lines']):
+        raise ValueError('--prevoice found duplicate recording line IDs')
+    expected = set()
+    questions = set()
+    audio_issues = []
+    for scene in scenes:
+        scene_expected = set()
+        for action in scene.get('actions', []):
+            if action.get('type') != 'speech':
+                continue
+            ident = action.get('id')
+            if 'audioUrl' in action or 'audioId' in action:
+                audio_issues.append(issue('G1', 'prevoice_audio_already_bound', str(ident)))
+            elif ident in lines and action.get('text') == lines[ident]:
+                scene_expected.add(ident)
+        expected.update(scene_expected)
+        if scene.get('type') == 'quiz':
+            for question in scene.get('content', {}).get('questions', []):
+                ident = question.get('id')
+                if 'questionAudioUrl' in question:
+                    audio_issues.append(issue('G4', 'prevoice_audio_already_bound', str(ident)))
+                else:
+                    recording = draft['questionAudio'].get(ident)
+                    if isinstance(recording, str) and recording in scene_expected and lines[recording] == question.get('question'):
+                        questions.add(ident)
+    try:
+        cue_warnings = game_audio.authoring_warnings(body)
+    except (ValueError, KeyError, TypeError):
+        cue_warnings = []  # Invalid manifests retain the existing blocking game_audio_invalid finding.
+    return audio_issues + prevoice_demo_contract_issues(body) + prevoice_completion_warnings(body) + cue_warnings + check_classroom(body, media_dir, notes=notes, roster=draft.get('roster'),
+        grade=grade if grade is not None else draft.get('grade'), teaching=True, pending_audio=(expected, questions))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--body', required=True)
     parser.add_argument('--media-dir')
     for name in ('notes', 'roster', 'receipt', 'verification'):
         parser.add_argument('--' + name)
+    parser.add_argument('--g7-owner-decisions', help='separate record of the owner’s explicit decisions on individual review findings')
+    parser.add_argument('--identity', help='release identity, including the author models, for G7 owner decisions')
     parser.add_argument('--play-receipt')
     parser.add_argument('--grade', type=int)
-    parser.add_argument('--require-all', action='store_true')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--require-all', action='store_true')
+    mode.add_argument('--prevoice', action='store_true', help='validate an unvoiced build.prepare draft before review or recording')
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args()
+    if args.prevoice and (args.notes is None or any((args.roster, args.receipt, args.verification, args.play_receipt))):
+        parser.error('--prevoice requires --notes and uses the draft roster with no release receipts')
+    if args.g7_owner_decisions and (args.prevoice or not all((args.notes, args.verification, args.identity))):
+        parser.error('--g7-owner-decisions requires --notes, --verification and --identity for the reviewed build')
 
     def load(path):
         return json.loads(Path(path).read_text(encoding='utf-8')) if path else None
 
     try:
-        issues = check_classroom(load(args.body), args.media_dir, notes=load(args.notes), roster=load(args.roster),
-                                 receipt=load(args.receipt), play_receipt=load(args.play_receipt),
-                                 verification=load(args.verification), grade=args.grade,
-                                 require_play=args.require_all)
+        if args.prevoice:
+            issues = check_prevoice(load(args.body), load(args.notes), args.media_dir or Path(args.body).parent / 'media',
+                                    grade=args.grade)
+        elif args.g7_owner_decisions:
+            raw, values = g7_owner_decisions.read_inputs(body=args.body, notes=args.notes,
+                verification=args.verification, decisions=args.g7_owner_decisions)
+            media = args.media_dir or Path(args.body).parent / 'media'
+            decision = g7_owner_decisions.validate(raw, values, load(args.identity), media)
+            issues = check_classroom(values['body'], media, notes=values['notes'], roster=load(args.roster),
+                receipt=load(args.receipt), play_receipt=load(args.play_receipt), verification=values['verification'],
+                grade=args.grade, teaching=True, require_play=args.require_all)
+            issues = g7_owner_decisions.apply_to_issues(issues, decision)
+        else:
+            issues = check_classroom(load(args.body), args.media_dir, notes=load(args.notes), roster=load(args.roster),
+                                     receipt=load(args.receipt), play_receipt=load(args.play_receipt),
+                                     verification=load(args.verification), grade=args.grade,
+                                     require_play=args.require_all)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
     if args.require_all:

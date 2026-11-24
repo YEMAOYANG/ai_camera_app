@@ -1,4 +1,8 @@
 K.ready({title:'数牌小蛇',sub:'听清比较规则，开小蛇吃到符合关系的数牌。'});
+const readyCard=K.$('#ready');
+readyCard.style.backgroundImage='url("__IMG:workshop-opening__")';
+readyCard.style.backgroundSize='cover';
+readyCard.style.backgroundPosition='center';
 const opening=K.$('#ready .pic');
 opening.style.objectFit='contain';
 opening.addEventListener('error',()=>{opening.src='__IMG:abacus-51-47__';},{once:true});
@@ -24,7 +28,7 @@ function level(start,seconds,walls,rounds){
   return {start,seconds,walls,rounds,hints};
 }
 const options=K.gameTemplates.compareSnake({
-  art:{icons:values},voiceLead:true,stepVoiceLead:true,
+  art:{backdrop:'__IMG:snake-workshop__',icons:values},voiceLead:true,stepVoiceLead:true,
   cues:[{...cue,steps:['snake-46-gt']},{...cue,steps:['snake-62-lt','snake-58-eq']},
     {...cue,steps:['snake-76-gt','snake-79-lt','snake-73-eq']}],
   levels:[

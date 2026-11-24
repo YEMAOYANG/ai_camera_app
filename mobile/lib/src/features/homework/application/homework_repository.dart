@@ -144,6 +144,13 @@ final homeworkImageProvider = FutureProvider.autoDispose
           .image(key.submissionId, key.pageId, original: key.original),
     );
 
+final homeworkGradingImageProvider = FutureProvider.autoDispose
+    .family<Uint8List, ({String submissionId, String pageId, int revision})>(
+      (ref, key) => ref
+          .watch(homeworkRepositoryProvider)
+          .image(key.submissionId, key.pageId, grading: true),
+    );
+
 class HomeworkRepository {
   const HomeworkRepository(this.api);
   final ApiClient api;
@@ -234,10 +241,15 @@ class HomeworkRepository {
     String submissionId,
     String pageId, {
     bool original = false,
+    bool grading = false,
   }) async {
     final response = await api.get(
       '${_path(submissionId)}/pages/${Uri.encodeComponent(pageId)}/image',
-      queryParameters: original ? {'original': '1'} : null,
+      queryParameters: grading
+          ? {'grading': '1'}
+          : original
+          ? {'original': '1'}
+          : null,
       options: Options(
         responseType: ResponseType.bytes,
         followRedirects: false,

@@ -1,0 +1,333 @@
+diff --git a/lib/store/widget-iframe.ts b/lib/store/widget-iframe.ts
+--- a/lib/store/widget-iframe.ts
++++ b/lib/store/widget-iframe.ts
+@@ -6,6 +6,13 @@
+ 
+ import { create } from 'zustand';
+ import { studentActivityControlsKey } from '@/lib/interactive/student-activity-controls';
++import { ACTIVITY_CHECKPOINT_SHIM } from '@/lib/mira/activity-checkpoint-bridge';
++import {
++  COURSE_OPERATION_ADAPTERS, MATH_COURSE_OPERATION_ADAPTERS,
++  ENGLISH_CLASSROOM_OPERATION_ADAPTER, SPLIT_ADD_COURSE_OPERATION_ADAPTER, SCIENCE_SENSORY_OPERATION_ADAPTER,
++  SCIENCE_FRUIT_OPERATION_ADAPTER, MATH_SUBTRACT_ZERO_COURSE_OPERATION_ADAPTER,
++} from '@/lib/mira/course-operation-adapters';
++import { COURSE_OPERATION_SHIM } from '@/lib/mira/course-operation-bridge';
+ import type { Action, WidgetDemoRecording } from '@/lib/types/action';
+ import type { Scene, Stage } from '@/lib/types/stage';
+ import { patchHtmlForIframe } from '@/lib/utils/iframe';
+@@ -94,6 +101,67 @@
+ const WIDGET_READY_TIMEOUT_MS = 10_000;
+ const WIDGET_DEMO_TIMEOUT_MS = 10_000;
+ const WIDGET_DEMO_RESULT = 'mira:widget-demo-result';
++const CHECKPOINT_MARKER = '<meta name="mira-activity-checkpoint" content="v1">';
++
++// This observation-only API retains a completed simulation record; it does not
++// own the classic game's startup or world. Recognize its reviewed source shape
++// rather than enabling teacher mutations for arbitrary checkpoint programs.
++const OBSERVATION_CHECKPOINT = `(() => {
++  let lastObservation = null;
++  window.miraActivityCheckpoint = {
++    version: 1,
++    capture: () => lastObservation,
++    restore: (saved) => {
++      if (saved?.schemaVersion !== 'mira.game.observation.v1' ||
++          saved.kind !== 'simulation' || saved.sceneId !== SCENE_ID) return false;
++      lastObservation = saved;
++      return true;
++    },
++  };
++  window.addEventListener('mira-game-observation-ready', () => {
++    const record = window.K?.game?.observation?.();
++    if (record?.sceneId !== SCENE_ID || record.kind !== 'simulation') return;
++    lastObservation = record;
++    window.dispatchEvent(new Event('mira-activity-state-changed'));
++  });
++})();`;
++
++function hasCheckpoint(html: string): boolean {
++  return html.includes(CHECKPOINT_MARKER) || html.includes('miraActivityCheckpoint');
++}
++
++function observationDemoScene(html: string): string | undefined {
++  // The patcher adds dormant operation adapters which also contain checkpoint
++  // assignments. Exclude only those exact runtime-owned bytes, never a script
++  // merely carrying one of their attributes.
++  const authored = [ACTIVITY_CHECKPOINT_SHIM, COURSE_OPERATION_SHIM, COURSE_OPERATION_ADAPTERS,
++    MATH_COURSE_OPERATION_ADAPTERS, ENGLISH_CLASSROOM_OPERATION_ADAPTER, SPLIT_ADD_COURSE_OPERATION_ADAPTER,
++    SCIENCE_SENSORY_OPERATION_ADAPTER,
++    SCIENCE_FRUIT_OPERATION_ADAPTER, MATH_SUBTRACT_ZERO_COURSE_OPERATION_ADAPTER]
++    .reduce((source, shim) => source.replace(shim, ''), html);
++  const scripts = [...authored.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)];
++  // Any other authored reference can replace the API through dot, bracket,
++  // globalThis, Object.assign or defineProperty syntax. Do not bless it merely
++  // because the original stock assignment still appears elsewhere.
++  const checkpoints = scripts.filter(([, script]) => script.includes('miraActivityCheckpoint'));
++  if (checkpoints.length !== 1
++      || authored.replace(checkpoints[0][0], '').includes('miraActivityCheckpoint')
++      || [...html.matchAll(/<script type="application\/json" id="mira-observation-card">/g)].length !== 1) return;
++  const source = checkpoints[0][1].trim();
++  const scene = /saved\.sceneId\s*!==\s*("[A-Za-z0-9][A-Za-z0-9_-]{0,127}")/.exec(source)?.[1];
++  if (!scene || source.split(scene).join('SCENE_ID') !== OBSERVATION_CHECKPOINT) return;
++  // A marker alone cannot implement the private parent-to-document result port.
++  // The actual result still has to arrive on this attempt's transferred port.
++  if (!html.includes('data-courseware-reused-audio') || ![
++    'var acceptWidgetDemoResult;',
++    'if(wait&&(e.source!==W.parent||e.ports.length!==1))return;',
++    'if(accept&&accept===acceptWidgetDemoResult)accept(state,e.ports[0]);',
++    "port.postMessage({type:'mira:widget-demo-result',status:status,level:1});",
++    "if(releaseRecording)postDemoResult(port,'recording-ready',true);",
++    'acceptWidgetDemoResult=function(s,port,applyAfterRecording,recorded=false)',
++  ].every(signature => html.includes(signature))) return;
++  return JSON.parse(scene) as string;
++}
+ 
+ const demoUnavailable = (reason: string) => new Error(`Teacher demonstration result is unavailable (${reason})`);
+ 
+@@ -103,7 +171,7 @@
+ 
+ export function supportsWidgetDemoResult(html: string | undefined): boolean {
+   return !!html?.includes(WIDGET_DEMO_RESULT)
+-    && !html.includes('<meta name="mira-activity-checkpoint" content="v1">');
++    && (!hasCheckpoint(html) || observationDemoScene(html) !== undefined);
+ }
+ 
+ export function supportsWidgetDemoRecording(html: string | undefined): boolean {
+@@ -111,7 +179,7 @@
+ }
+ 
+ export function supportsRecordedWidgetReadiness(html: string | undefined, waitForDemo = false): boolean {
+-  return !!html && !html.includes('<meta name="mira-activity-checkpoint" content="v1">')
++  return !!html && (!hasCheckpoint(html) || waitForDemo && observationDemoScene(html) !== undefined)
+     && (html.includes('data-courseware-reused-audio') || (waitForDemo && supportsWidgetDemoResult(html)));
+ }
+ 
+@@ -123,19 +191,22 @@
+   if (!studentMode || scene.type !== 'interactive' || scene.content.type !== 'interactive'
+       || scene.miraActivity || !scene.actions?.some(action => action.type.startsWith('widget_'))) return false;
+   const html = scene.content.html;
++  if (!html) return false;
+   const waitsForDemo = requestsWidgetDemoResult(scene.actions);
+   if (!supportsRecordedWidgetReadiness(html, waitsForDemo)) return false;
+   const persistence = scene.miraActivityPersistence;
+-  if (!persistence) return true;
+-
+-  // Production lists snapshot identities for generic widgets too. Only the
+-  // supported checkpoint document owns restoration and its separate startup.
++  if (!persistence) return !hasCheckpoint(html);
++
++  // The host still hydrates a checkpoint before registering its ready lease.
++  // Only the known observation-only contract can share the classic demo gate;
++  // other checkpoint programs retain their separate startup/restoration path.
+   const controls = scene.miraStudentActivityControls;
+   return waitsForDemo && !!html && supportsWidgetDemoResult(html)
+     && persistence.schemaVersion === 'mira.textbook.activity-state.v1'
+     && !!controls && controls.releaseSha256 === persistence.releaseSha256
+     && controls.contentSha256 === persistence.contentSha256
+     && !!studentActivityControlsKey(studentMode, stage, scene)
++    && (!hasCheckpoint(html) || observationDemoScene(html) === scene.id)
+     && supportsRecordedWidgetReadiness(patchHtmlForIframe(html), true);
+ }
+ 
+diff --git a/tests/store/widget-observation-checkpoint-demo.test.ts b/tests/store/widget-observation-checkpoint-demo.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/store/widget-observation-checkpoint-demo.test.ts
+@@ -0,0 +1,198 @@
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import { useInteractiveIframePool } from '@/lib/store/interactive-iframe-pool';
++import {
++  createWidgetIframePlayback, supportsRecordedWidgetReadiness, supportsWidgetDemoRecording,
++  supportsWidgetDemoResult, usesRecordedWidgetPlayback, useWidgetIframeStore,
++} from '@/lib/store/widget-iframe';
++import type { Scene } from '@/lib/types/stage';
++import { patchHtmlForIframe } from '@/lib/utils/iframe';
++
++const checkpoint = `<script>
++(() => {
++  let lastObservation = null;
++  window.miraActivityCheckpoint = {
++    version: 1,
++    capture: () => lastObservation,
++    restore: (saved) => {
++      if (saved?.schemaVersion !== 'mira.game.observation.v1' ||
++          saved.kind !== 'simulation' || saved.sceneId !== "scene-game") return false;
++      lastObservation = saved;
++      return true;
++    },
++  };
++  window.addEventListener('mira-game-observation-ready', () => {
++    const record = window.K?.game?.observation?.();
++    if (record?.sceneId !== "scene-game" || record.kind !== 'simulation') return;
++    lastObservation = record;
++    window.dispatchEvent(new Event('mira-activity-state-changed'));
++  });
++})();
++</script>`;
++
++// Source signatures from the reviewed classic receiver and private result port.
++// These are capability fixtures, not a successful runtime observation.
++const protocol = `<script>
++var acceptWidgetDemoResult;
++if(wait&&(e.source!==W.parent||e.ports.length!==1))return;
++if(accept&&accept===acceptWidgetDemoResult)accept(state,e.ports[0]);
++port.postMessage({type:'mira:widget-demo-result',status:status,level:1});
++if(releaseRecording)postDemoResult(port,'recording-ready',true);
++acceptWidgetDemoResult=function(s,port,applyAfterRecording,recorded=false){};
++</script>`;
++const card = '<script type="application/json" id="mira-observation-card">{"title":"Compare","familyTask":"Observe","levels":[]}</script>';
++const audio = '<script data-courseware-reused-audio></script>';
++const html = `<html><head>${audio}</head><body class="classic-arcade">${protocol}${card}${checkpoint}</body></html>`;
++const marker = '<meta name="mira-activity-checkpoint" content="v1">';
++const stage = { id: 'tbpub_' + 'a'.repeat(24), fixedTextbook: true };
++const releaseSha256 = 'b'.repeat(64), contentSha256 = 'c'.repeat(64);
++
++function scene(content = html): Scene {
++  return {
++    id: 'scene-game', stageId: stage.id, order: 1, title: 'Observe', type: 'interactive',
++    content: { type: 'interactive', html: content },
++    actions: [{ id: 'release', type: 'widget_setState', state: { pause: false }, waitForDemoResult: true }],
++    miraActivityPersistence: { schemaVersion: 'mira.textbook.activity-state.v1', releaseSha256, contentSha256 },
++    miraStudentActivityControls: {
++      schemaVersion: 'mira.textbook.student-activity-controls.v1', template: 'shutterScout',
++      version: 1, releaseSha256, contentSha256,
++    },
++  };
++}
++
++describe('classic teacher demonstration beside an observation-only checkpoint', () => {
++  it('admits the stock observation contract before and after iframe patching', () => {
++    const patched = patchHtmlForIframe(html);
++    expect(patched).toContain(marker);
++    expect(patched).toContain(checkpoint);
++    expect(patched).toContain(card);
++    for (const document of [html, patched]) {
++      expect(supportsWidgetDemoResult(document), document === html ? 'authored' : 'patched').toBe(true);
++      expect(supportsWidgetDemoRecording(document)).toBe(true);
++      expect(supportsRecordedWidgetReadiness(document, true)).toBe(true);
++    }
++    expect(usesRecordedWidgetPlayback(true, stage, scene())).toBe(true);
++  });
++
++  it('keeps unknown checkpoint programs out even with the classic protocol and card markers', () => {
++    const assignments = [
++      'window.miraActivityCheckpoint', "window['miraActivityCheckpoint']", 'globalThis.miraActivityCheckpoint',
++    ];
++    for (const assignment of assignments) {
++      const unknown = html.replace(checkpoint,
++        `<script>${assignment} = {version:1,capture:()=>({draft:1}),restore:()=>true};</script>`);
++      for (const document of [unknown, patchHtmlForIframe(unknown)]) {
++        expect(supportsWidgetDemoResult(document)).toBe(false);
++        expect(supportsRecordedWidgetReadiness(document, true)).toBe(false);
++        expect(usesRecordedWidgetPlayback(true, stage, scene(document))).toBe(false);
++      }
++    }
++  });
++
++  it.each([
++    'var acceptWidgetDemoResult;',
++    'if(wait&&(e.source!==W.parent||e.ports.length!==1))return;',
++    'if(accept&&accept===acceptWidgetDemoResult)accept(state,e.ports[0]);',
++    "port.postMessage({type:'mira:widget-demo-result',status:status,level:1});",
++    "if(releaseRecording)postDemoResult(port,'recording-ready',true);",
++    'acceptWidgetDemoResult=function(s,port,applyAfterRecording,recorded=false)',
++  ])('refuses a checkpoint missing real classic protocol source: %s', signature => {
++    const partial = html.replace(signature, '');
++    expect(supportsWidgetDemoResult(patchHtmlForIframe(partial))).toBe(false);
++    expect(usesRecordedWidgetPlayback(true, stage, scene(partial))).toBe(false);
++  });
++
++  it('does not turn a checkpoint or a reused-audio marker alone into a demo protocol', () => {
++    for (const content of [checkpoint, audio + checkpoint, protocol + checkpoint,
++      html + '<script>window.miraActivityCheckpoint = otherApi;</script>',
++      html + "<script>window['miraActivityCheckpoint'] = otherApi;</script>",
++      html + '<script>globalThis.miraActivityCheckpoint = otherApi;</script>',
++      html + '<script>self.miraActivityCheckpoint = otherApi;</script>',
++      html + '<script>Object.assign(window, {miraActivityCheckpoint: otherApi});</script>',
++      html + '<script>Object.defineProperty(window, "miraActivityCheckpoint", {value: otherApi});</script>',
++      html + '<button onclick="globalThis.miraActivityCheckpoint = otherApi">Replace</button>',
++      html + '<script data-mira-science-sensory>window.miraActivityCheckpoint = otherApi;</script>',
++      html.replace('lastObservation = saved;', 'lastObservation = {};'),
++      html.replace("saved.kind !== 'simulation'", "saved.kind !== 'sim ulation'"),
++      html.replace('record?.sceneId !== "scene-game"', 'record?.sceneId !== "other-scene"')]) {
++      expect(usesRecordedWidgetPlayback(true, stage, scene(content))).toBe(false);
++    }
++  });
++
++  it('requires the same authenticated classic scene/release/content and an explicit demo wait', () => {
++    const game = scene();
++    expect(usesRecordedWidgetPlayback(false, stage, game)).toBe(false);
++    expect(usesRecordedWidgetPlayback(true, { id: stage.id }, game)).toBe(false);
++    expect(usesRecordedWidgetPlayback(true, { ...stage, id: 'other' }, game)).toBe(false);
++    for (const changed of [
++      { ...game, miraActivityPersistence: undefined },
++      { ...game, miraStudentActivityControls: undefined },
++      { ...game, stageId: 'other' },
++      { ...game, id: 'other-scene' },
++      { ...game, miraActivityPersistence: { ...game.miraActivityPersistence!, contentSha256: 'd'.repeat(64) } },
++      { ...game, actions: [{ id: 'state', type: 'widget_setState' as const, state: { pause: false } }] },
++    ]) expect(usesRecordedWidgetPlayback(true, stage, changed)).toBe(false);
++  });
++
++  it('preserves recorded widgets without checkpoints and rejects unrecognized legacy documents', () => {
++    const old = '<script>/* mira:widget-demo-result recording-ready */</script>';
++    expect(supportsWidgetDemoResult(old)).toBe(true);
++    expect(supportsRecordedWidgetReadiness(old, true)).toBe(true);
++    expect(usesRecordedWidgetPlayback(true, stage, scene(old))).toBe(true);
++    expect(supportsRecordedWidgetReadiness(audio)).toBe(true);
++    expect(supportsRecordedWidgetReadiness(marker + audio, true)).toBe(false);
++    expect(supportsRecordedWidgetReadiness(undefined)).toBe(false);
++  });
++});
++
++class Port {
++  onmessage: ((event: { data: unknown }) => void) | null = null;
++  peer?: Port;
++  closed = false;
++  postMessage(data: unknown) { if (!this.closed && !this.peer?.closed) this.peer?.onmessage?.({ data }); }
++  close() { this.closed = true; }
++}
++class Channel {
++  port1 = new Port(); port2 = new Port();
++  constructor() { this.port1.peer = this.port2; this.port2.peer = this.port1; }
++}
++
++describe('admitted observation widget keeps the current-document result port', () => {
++  const gates: ReturnType<typeof createWidgetIframePlayback>[] = [];
++  beforeEach(() => {
++    vi.useFakeTimers(); vi.stubGlobal('MessageChannel', Channel);
++    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => setTimeout(() => callback(0), 16));
++    vi.stubGlobal('cancelAnimationFrame', clearTimeout);
++    useInteractiveIframePool.getState().reset();
++    useWidgetIframeStore.setState({ readyByScene: {}, sendMessageByScene: {}, activeSceneId: null });
++  });
++  afterEach(() => { gates.splice(0).forEach(gate => gate.dispose()); vi.unstubAllGlobals(); vi.useRealTimers(); });
++
++  it('waits for the hydrated visible lease and releases only after its result and two host frames', async () => {
++    const game = scene();
++    expect(usesRecordedWidgetPlayback(true, stage, game)).toBe(true);
++    const pool = useInteractiveIframePool.getState(), store = useWidgetIframeStore.getState();
++    pool.configureClassroom(stage.id, []); pool.mount(game.id, { srcDoc: patchHtmlForIframe(html) });
++    const postMessage = vi.fn(), target = { postMessage } as unknown as Window;
++    const frame = { isConnected: true, inert: false, contentWindow: target } as HTMLIFrameElement;
++    const lease = { classroomId: stage.id, sceneId: game.id,
++      documentGeneration: useInteractiveIframePool.getState().entries[game.id].documentGeneration, frame, target };
++    const gate = createWidgetIframePlayback({ classroomId: stage.id, sceneId: game.id,
++      isCurrent: () => true, onWaiting: vi.fn(), onUnavailable: vi.fn() });
++    gates.push(gate);
++    const start = vi.fn(); gate.run(start, () => true);
++    expect(start).not.toHaveBeenCalled(); // Checkpoint hydration has not registered a ready lease.
++    store.registerReadyIframe(lease, false); expect(start).not.toHaveBeenCalled();
++    useWidgetIframeStore.getState().setReadyIframeVisible(lease, true);
++    expect(start).toHaveBeenCalledTimes(1);
++    const after = vi.fn(), pending = gate.waitForDemoResult({ state: { pause: false } }).then(after);
++    const [payload, origin, ports] = postMessage.mock.calls[0];
++    expect(payload).toEqual({ type: 'SET_WIDGET_STATE', state: { pause: false }, waitForDemoResult: true });
++    expect(origin).toBe('*'); expect(ports).toHaveLength(1); expect(frame.inert).toBe(true);
++    ports[0].postMessage({ type: 'mira:widget-demo-result', status: 'frame-rendered', level: 2 });
++    await vi.advanceTimersByTimeAsync(32); expect(after).not.toHaveBeenCalled();
++    ports[0].postMessage({ type: 'mira:widget-demo-result', status: 'frame-rendered', level: 1 });
++    await vi.advanceTimersByTimeAsync(31); expect(after).not.toHaveBeenCalled();
++    await vi.advanceTimersByTimeAsync(1); await pending;
++    expect(after).toHaveBeenCalledTimes(1); expect(frame.inert).toBe(false);
++  });
++});

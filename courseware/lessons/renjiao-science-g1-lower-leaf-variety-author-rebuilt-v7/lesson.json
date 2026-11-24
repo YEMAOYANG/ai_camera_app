@@ -1,0 +1,1462 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "各种各样的叶",
+  "description": "从眼前叶片的颜色、轮廓和可见部位出发，换角度记录、比较后归类，安全观察特殊叶；线上为模拟，家庭实物观察待记录。",
+  "grade": 1,
+  "roster": {
+    "science": {
+      "role": "teacher",
+      "name": "小科老师",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/teachers/mi-chinese-v1.png",
+      "color": "#3d6b50",
+      "persona": "按教师档案mira_science_inquiry，用当前可见的对象、完整示范和证据解释观察；未实测的感官与家庭活动保持待观察。"
+    }
+  },
+  "images": {
+    "barrel-cactus": {
+      "file": "assets/barrel-cactus.png"
+    },
+    "caddy-moving": {
+      "file": "assets/caddy-moving.png"
+    },
+    "caddy-still": {
+      "file": "assets/caddy-still.png"
+    },
+    "camera-start": {
+      "file": "assets/camera-start.png"
+    },
+    "camphor-side": {
+      "file": "assets/camphor-side.png"
+    },
+    "camphor-top": {
+      "file": "assets/camphor-top.png"
+    },
+    "fan-and-paper": {
+      "file": "assets/fan-and-paper.png"
+    },
+    "fan-palm": {
+      "file": "assets/fan-palm.png"
+    },
+    "ginkgo-view-side": {
+      "file": "assets/ginkgo-view-side.png"
+    },
+    "ginkgo-view-top": {
+      "file": "assets/ginkgo-view-top.png"
+    },
+    "gold-ginkgo": {
+      "file": "assets/gold-ginkgo.png"
+    },
+    "green-scallion": {
+      "file": "assets/green-scallion.png"
+    },
+    "leaf-camera": {
+      "file": "assets/leaf-camera.png"
+    },
+    "living-stones": {
+      "file": "assets/living-stones.png"
+    },
+    "long-and-ribbon": {
+      "file": "assets/long-and-ribbon.png"
+    },
+    "lotus-blade": {
+      "file": "assets/lotus-blade.png"
+    },
+    "maize-side": {
+      "file": "assets/maize-side.png"
+    },
+    "maize-top": {
+      "file": "assets/maize-top.png"
+    },
+    "maple-blade": {
+      "file": "assets/maple-blade.png"
+    },
+    "needles-and-pencil": {
+      "file": "assets/needles-and-pencil.png"
+    },
+    "pale-camphor": {
+      "file": "assets/pale-camphor.png"
+    },
+    "q1-a": {
+      "file": "assets/q1-a.png"
+    },
+    "q1-b": {
+      "file": "assets/q1-b.png"
+    },
+    "q1-c": {
+      "file": "assets/q1-c.png"
+    },
+    "q2-a": {
+      "file": "assets/q2-a.png"
+    },
+    "q2-b": {
+      "file": "assets/q2-b.png"
+    },
+    "q2-c": {
+      "file": "assets/q2-c.png"
+    },
+    "q3-a": {
+      "file": "assets/q3-a.png"
+    },
+    "q3-b": {
+      "file": "assets/q3-b.png"
+    },
+    "q3-c": {
+      "file": "assets/q3-c.png"
+    },
+    "q4-a": {
+      "file": "assets/q4-a.png"
+    },
+    "q4-b": {
+      "file": "assets/q4-b.png"
+    },
+    "q4-c": {
+      "file": "assets/q4-c.png"
+    },
+    "q5-a": {
+      "file": "assets/q5-a.png"
+    },
+    "q5-b": {
+      "file": "assets/q5-b.png"
+    },
+    "q5-c": {
+      "file": "assets/q5-c.png"
+    },
+    "recap-leaves": {
+      "file": "assets/recap-leaves.png"
+    },
+    "record-complete": {
+      "file": "assets/record-complete.png"
+    },
+    "round-and-plate": {
+      "file": "assets/round-and-plate.png"
+    },
+    "safe-distance": {
+      "file": "assets/safe-distance.png"
+    },
+    "safe-sample-actions": {
+      "file": "assets/safe-sample-actions.png"
+    },
+    "scallion-open-tip": {
+      "file": "assets/scallion-open-tip.png"
+    },
+    "sort-start": {
+      "file": "assets/sort-start.png"
+    },
+    "straw-maize": {
+      "file": "assets/straw-maize.png"
+    },
+    "victoria-float": {
+      "file": "assets/victoria-float.png"
+    },
+    "petiole-broad-focus": {
+      "file": "assets/petiole-broad-focus.png"
+    },
+    "petiole-maple-focus": {
+      "file": "assets/petiole-maple-focus.png"
+    },
+    "vein-broad-focus": {
+      "file": "assets/vein-broad-focus.png"
+    },
+    "vein-maple-focus": {
+      "file": "assets/vein-maple-focus.png"
+    },
+    "attached-broad-leaf-view": {
+      "file": "assets/attached-broad-leaf-view.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "same-green-different-outlines",
+      "type": "slide",
+      "title": "都是绿叶，哪里不同？",
+      "template": "two-columns",
+      "data": {
+        "title": "都是绿叶，哪里不同？",
+        "left": {
+          "heading": "向外展开",
+          "body": "说出看见的特点"
+        },
+        "right": {
+          "heading": "又长又窄",
+          "body": "不只说颜色"
+        },
+        "left_picture": "ginkgo-view-top",
+        "right_picture": "maize-top"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "两片叶都是绿的，能只用绿色介绍吗？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先看左边，从细柄向外展开了一大片。"
+        },
+        {
+          "say": "外边弯成扇面，中间还有一个小缺口。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边却又长又窄，末端慢慢变尖。"
+        },
+        {
+          "say": "绿色相近，外边的形状却很不一样。"
+        },
+        {
+          "say": "介绍一片叶，要说自己真的看到的特征。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "我会说，这片叶是绿色，展开的样子像扇子。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "你也选一片，指着外边，说说哪里不同。"
+        }
+      ]
+    },
+    {
+      "key": "a-safe-way-to-look-closely",
+      "type": "slide",
+      "title": "安全地多看一点",
+      "template": "two-columns",
+      "data": {
+        "title": "安全地多看一点",
+        "left": {
+          "heading": "成人确认的安全样本",
+          "body": "看、轻摸、扇闻都要先确认安全"
+        },
+        "right": {
+          "heading": "有刺，只站开看",
+          "body": "陌生植物不乱摸闻，植物不入口"
+        },
+        "left_picture": "safe-sample-actions",
+        "right_picture": "safe-distance"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "想多发现一点，马上把叶送到嘴边行吗？"
+        },
+        {
+          "say": "先让成人确认，这是可以安全观察的样本。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "用眼睛看，能发现颜色、外边和细细的纹路。"
+        },
+        {
+          "say": "安全样本可以轻轻摸，感受表面是什么样。"
+        },
+        {
+          "say": "想闻一闻，把气味轻轻扇过来。"
+        },
+        {
+          "say": "图上的气味和触感，我们隔着屏幕测不到。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "这盆仙人球带着刺，就保持距离用眼看。"
+        },
+        {
+          "say": "陌生植物不随便摸闻，所有植物都不入口。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "稍后画记录，只填亲自看到或实际查过的发现。"
+        }
+      ]
+    },
+    {
+      "key": "start-with-the-real-outline",
+      "type": "slide",
+      "title": "照着眼前这片叶画",
+      "template": "two-columns",
+      "data": {
+        "title": "照着眼前这片叶画",
+        "left": {
+          "heading": "先看实际的叶",
+          "body": "找外边、小柄、看得见的纹路"
+        },
+        "right": {
+          "heading": "再对照画记录",
+          "body": "未测的触感和气味留待观察"
+        },
+        "left_picture": "pale-camphor",
+        "right_picture": "record-complete"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这片叶要画进记录本，从哪里开始呢？"
+        },
+        {
+          "say": "先沿外边看一圈，找最宽处和尖尖的叶端。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "我照着这条边画，不能换成心里记的圆圈。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看叶片外伸出的小柄，把它接在原来的位置。"
+        },
+        {
+          "say": "里面还看到了纹路，我先画清楚的一条。"
+        },
+        {
+          "say": "再添两旁看得清的纹路，不把猜的线塞进去。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "颜色也照着这片叶，别因为喜欢就全涂红。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再对照原图，边、小柄和纹路都要检查。"
+        },
+        {
+          "say": "触感和气味没实测，先留作待观察。"
+        }
+      ]
+    },
+    {
+      "key": "keep-two-views-of-one-leaf",
+      "type": "interactive",
+      "title": "留下叶的两种观察角度",
+      "page": "viewpoints",
+      "widgetType": "game",
+      "startImage": "camera-start",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#leaf-current-goal"
+        },
+        {
+          "say": "这一次，用取景框留下叶的两种观察角度。"
+        },
+        {
+          "highlight": "#leaf-current-goal"
+        },
+        {
+          "say": "先看上方样图，这一步要从上面看清这片宽叶。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "视窗中的叶会移动，先用箭头把它放进框里。"
+        },
+        {
+          "highlight": "#leaf-live-view"
+        },
+        {
+          "say": "只对准位置还不够，还要看它是不是样图的角度。"
+        },
+        {
+          "say": "从上面看，叶片展开的轮廓和纹路比较清楚。"
+        },
+        {
+          "say": "我等两样都合适，再按一下快门。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#earned-first-photo"
+        },
+        {
+          "say": "这一张保留下来了，可以对照刚才的叶片。"
+        },
+        {
+          "say": "它只说明这一次拍到了上面的样子。"
+        },
+        {
+          "say": "侧面的样子还不同，要另外观察，不能用这张代替。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#leaf-current-goal"
+        },
+        {
+          "say": "现在清空老师的示范，从第一步交给你。"
+        },
+        {
+          "say": "先看当前样图，把宽叶的上面和侧面都留下。"
+        },
+        {
+          "say": "再看看框的位置和叶的角度，想好再按。"
+        },
+        {
+          "say": "现在更从容一些，比样图和视窗，再对准。"
+        },
+        {
+          "say": "这一关两种角度都有了，再换一片观察。"
+        },
+        {
+          "say": "这次换成长叶，先拍侧面，再补看全叶片的一张。"
+        },
+        {
+          "say": "先不急着按，看看位置和观察的角度。"
+        },
+        {
+          "say": "把当前样图和视窗对着看，再移动取景框。"
+        },
+        {
+          "say": "长叶的两种观察图留下了，再试扇形叶。"
+        },
+        {
+          "say": "扇叶移动更快，依当前样图，把两种角度看清。"
+        },
+        {
+          "say": "停一下，看看移动的叶和样图哪里不同。"
+        },
+        {
+          "say": "操作更宽容了，仍要把角度和位置一起看。"
+        },
+        {
+          "say": "模拟观察完成了，家里实物还待你去观察。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "camera-1-goal": "keep-two-views-of-one-leaf-20",
+        "camera-1-hint": "keep-two-views-of-one-leaf-21",
+        "camera-1-hint2": "keep-two-views-of-one-leaf-22",
+        "camera-1-praise": "keep-two-views-of-one-leaf-23",
+        "camera-2-goal": "keep-two-views-of-one-leaf-24",
+        "camera-2-hint": "keep-two-views-of-one-leaf-25",
+        "camera-2-hint2": "keep-two-views-of-one-leaf-26",
+        "camera-2-praise": "keep-two-views-of-one-leaf-27",
+        "camera-3-goal": "keep-two-views-of-one-leaf-28",
+        "camera-3-hint": "keep-two-views-of-one-leaf-29",
+        "camera-3-hint2": "keep-two-views-of-one-leaf-30",
+        "camera-3-praise": "keep-two-views-of-one-leaf-31"
+      },
+      "observationCard": {
+        "title": "叶片换角度的模拟记录",
+        "familyTask": "和成人找确认安全的落叶，换角度看并画记录；没实测的触感、气味和季节变化留待观察。",
+        "levels": [
+          {
+            "label": "宽叶",
+            "trials": [
+              {
+                "id": "leaf-viewpoints-v5",
+                "label": "同一示意叶的两种角度",
+                "top": {
+                  "camphor-top": {
+                    "label": "从上看",
+                    "image": "camphor-top"
+                  }
+                },
+                "side": {
+                  "camphor-side": {
+                    "label": "从侧面看",
+                    "image": "camphor-side"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "长叶",
+            "trials": [
+              {
+                "id": "leaf-viewpoints-v5",
+                "label": "同一示意叶的两种角度",
+                "top": {
+                  "maize-top": {
+                    "label": "从上看",
+                    "image": "maize-top"
+                  }
+                },
+                "side": {
+                  "maize-side": {
+                    "label": "从侧面看",
+                    "image": "maize-side"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "扇叶",
+            "trials": [
+              {
+                "id": "leaf-viewpoints-v5",
+                "label": "同一示意叶的两种角度",
+                "top": {
+                  "ginkgo-new-top": {
+                    "label": "从上看",
+                    "image": "ginkgo-view-top"
+                  }
+                },
+                "side": {
+                  "ginkgo-new-side": {
+                    "label": "从侧面看",
+                    "image": "ginkgo-view-side"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "one-angle-cannot-answer-everything",
+      "type": "slide",
+      "title": "同一对象，换个角度",
+      "template": "two-columns",
+      "data": {
+        "title": "同一对象，换个角度",
+        "left": {
+          "heading": "同一叶的俯视示意",
+          "body": "叶片的展开轮廓清楚"
+        },
+        "right": {
+          "heading": "同一叶的侧视示意",
+          "body": "薄边和弯曲更明显"
+        },
+        "left_picture": "ginkgo-view-top",
+        "right_picture": "ginkgo-view-side"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "只看这两张，为什么叶会一张宽、一张细？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边是从上面看，扇面向两边展开。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边是从侧面看，薄薄的边和一点弯曲更明显。"
+        },
+        {
+          "say": "这两幅图示意同一片银杏叶的不同角度。"
+        },
+        {
+          "say": "侧面显得细，不能据此说原来的叶只是一根针。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "想说外轮廓像什么，先看能看全叶片的角度。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "想看是不是弯了，再用侧面的图作补充。"
+        },
+        {
+          "say": "同样一个问题，可以换合适的角度再找证据。"
+        }
+      ]
+    },
+    {
+      "key": "a-fan-and-a-needle-remind-us",
+      "type": "slide",
+      "title": "说出相像的地方",
+      "template": "two-columns",
+      "data": {
+        "title": "说出相像的地方",
+        "left": {
+          "heading": "向外展开",
+          "body": "比的是外轮廓"
+        },
+        "right": {
+          "heading": "细而长",
+          "body": "不能凭相像认定植物种类"
+        },
+        "left_picture": "fan-and-paper",
+        "right_picture": "needles-and-pencil"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "银杏叶为什么会让人想到展开的小扇子？"
+        },
+        {
+          "say": "看小柄这一头窄，往外慢慢展开。"
+        },
+        {
+          "say": "小扇子也从握住的一头，向外打开。"
+        },
+        {
+          "say": "相像的是外轮廓，叶片可不是纸做的扇子。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看松树的叶，一根根又细又长。"
+        },
+        {
+          "say": "旁边的铅笔也细长，相像的是长长的轮廓。"
+        },
+        {
+          "say": "说出像哪里，联想才有看得见的理由。"
+        },
+        {
+          "say": "只因都绿色，就说两片叶形状一样，可不够。"
+        }
+      ]
+    },
+    {
+      "key": "a-ribbon-and-a-round-plate",
+      "type": "slide",
+      "title": "长条和近圆的叶",
+      "template": "two-columns",
+      "data": {
+        "title": "长条和近圆的叶",
+        "left": {
+          "heading": "长长一条",
+          "body": "玉米叶和展开的带子"
+        },
+        "right": {
+          "heading": "接近圆形",
+          "body": "荷叶和圆盘的联想"
+        },
+        "left_picture": "long-and-ribbon",
+        "right_picture": "round-and-plate"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "玉米叶和荷叶也都是绿的，像同一种东西吗？"
+        },
+        {
+          "say": "先看玉米叶，长长一条，右边慢慢变尖。"
+        },
+        {
+          "say": "一条展开的带子，能帮我们说出这种细长的样子。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "荷叶从上面看，外边围成近圆的一圈。"
+        },
+        {
+          "say": "它让人想到圆盘，不必每一处都像画出的圆。"
+        },
+        {
+          "say": "比较外轮廓，再说哪里像，而不是只报物品名字。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "相像只能帮忙描述，不能凭这点认定植物种类。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "你可以另想一个物品，并指明相像的地方。"
+        }
+      ]
+    },
+    {
+      "key": "compare-before-we-say-they-share-parts",
+      "type": "slide",
+      "title": "先在两片叶上找叶片",
+      "template": "two-columns",
+      "data": {
+        "title": "先在两片叶上找叶片",
+        "left": {
+          "heading": "展开的宽叶片",
+          "body": "先指出当前看见的部位"
+        },
+        "right": {
+          "heading": "分出尖角的叶片",
+          "body": "再对照另一个实际样本"
+        },
+        "left_picture": "attached-broad-leaf-view",
+        "right_picture": "maple-blade"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这两片边缘不同，展开的部分还能一起找吗？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先看左边，向外展开的一大片，叫叶片。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边虽然分出尖角，也能找到展开的一大片。"
+        },
+        {
+          "say": "我们把两片都检查过，再说它们都有叶片。"
+        },
+        {
+          "say": "形状不同，也能在具体观察后找出共同的部分。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "接着换近一点的图，看小柄到底接在哪里。"
+        }
+      ]
+    },
+    {
+      "key": "follow-the-petiole-to-its-ends",
+      "type": "slide",
+      "title": "叶柄连接到哪里？",
+      "template": "two-columns",
+      "data": {
+        "title": "叶柄连接到哪里？",
+        "left": {
+          "heading": "宽叶的叶柄与茎近图",
+          "body": "先指出当前看见的部位"
+        },
+        "right": {
+          "heading": "尖角叶的叶柄近图",
+          "body": "再对照另一个实际样本"
+        },
+        "left_picture": "petiole-broad-focus",
+        "right_picture": "petiole-maple-focus"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "展开的叶片外，这根细细的小柄在哪里？"
+        },
+        {
+          "say": "看左图，一头接叶片，另一头连着这段茎。"
+        },
+        {
+          "say": "连接的小柄叫叶柄，旁边粗直的茎要分开看。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图也有叶片外的小柄，这是它的叶柄。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "叶片里面的纹路，不能当成外面的小柄。"
+        },
+        {
+          "say": "有些叶没有明显叶柄，别把两例套给所有叶。"
+        }
+      ]
+    },
+    {
+      "key": "veins-stay-inside-the-blade",
+      "type": "slide",
+      "title": "叶片里面的纹路",
+      "template": "two-columns",
+      "data": {
+        "title": "叶片里面的纹路",
+        "left": {
+          "heading": "宽叶的内部近图",
+          "body": "先指出当前看见的部位"
+        },
+        "right": {
+          "heading": "尖角叶的内部近图",
+          "body": "再对照另一个实际样本"
+        },
+        "left_picture": "vein-broad-focus",
+        "right_picture": "vein-maple-focus"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "再换近一点的图，这两片叶里面有什么？"
+        },
+        {
+          "say": "先看左边，能找到一条清楚的纹路。"
+        },
+        {
+          "say": "沿着它看，两旁还分出细细的纹路。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边的尖角叶里，也有从中间分出的纹路。"
+        },
+        {
+          "say": "这些叫叶脉，它们就在叶片里，不是叶外的小柄。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "两种叶都找过，才说这两个样本有共同处。"
+        }
+      ]
+    },
+    {
+      "key": "move-leaves-by-outline",
+      "type": "interactive",
+      "title": "按外轮廓整理叶片",
+      "page": "outline-sort",
+      "widgetType": "game",
+      "startImage": "sort-start",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#current-leaf"
+        },
+        {
+          "say": "小车要整理叶片，这次按什么放到一起？"
+        },
+        {
+          "highlight": "#current-leaf"
+        },
+        {
+          "say": "看这片叶从小柄向外展开，先比它的外轮廓。"
+        },
+        {
+          "highlight": "#sample-dock"
+        },
+        {
+          "say": "样例托盘里也是扇形，颜色不同也能归到这一类。"
+        },
+        {
+          "say": "不能只跟着绿色走，绿色叶还可能又长又窄。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小车要到叶片背后，才能朝托盘方向推。"
+        },
+        {
+          "say": "我先站到背后，再沿着通道推过去。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#earned-leaf"
+        },
+        {
+          "say": "这片叶到了同类样例旁，外边的形状对得上。"
+        },
+        {
+          "highlight": "#current-leaf"
+        },
+        {
+          "say": "下一个物件要重新比较，不沿用刚才的答案。"
+        },
+        {
+          "highlight": "#leaf-undo-control"
+        },
+        {
+          "say": "卡住时按弯箭头，撤一步，再找能站的位置。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#current-leaf"
+        },
+        {
+          "say": "现在复位，轮到你按当前叶和样例来判断。"
+        },
+        {
+          "say": "这关比扇形和长条形，推到轮廓相近的样例旁。"
+        },
+        {
+          "say": "先停一下，看看小车、叶和托盘的位置。"
+        },
+        {
+          "say": "把没送到的叶和样例比较，找外边相像处。"
+        },
+        {
+          "say": "这一关整理好了，下一关还得重新比轮廓。"
+        },
+        {
+          "say": "叶变多了，先比外轮廓，还要给小车留一条路。"
+        },
+        {
+          "say": "想一想要从哪边推，别只跟着颜色走。"
+        },
+        {
+          "say": "把未送叶和样例逐个比较，再找可以站的位置。"
+        },
+        {
+          "say": "这一关找到三类叶，下一关再用轮廓作线索。"
+        },
+        {
+          "say": "颜色不同也可能同类，重新比较每片叶和样例。"
+        },
+        {
+          "say": "卡住先撤一步，重新看推送路线。"
+        },
+        {
+          "say": "看看未送叶的外边，再和各个样例比一比。"
+        },
+        {
+          "say": "三关按轮廓整理了，记住你用的比较线索。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "sort-1-goal": "move-leaves-by-outline-22",
+        "sort-1-hint": "move-leaves-by-outline-23",
+        "sort-1-hint2": "move-leaves-by-outline-24",
+        "sort-1-praise": "move-leaves-by-outline-25",
+        "sort-2-goal": "move-leaves-by-outline-26",
+        "sort-2-hint": "move-leaves-by-outline-27",
+        "sort-2-hint2": "move-leaves-by-outline-28",
+        "sort-2-praise": "move-leaves-by-outline-29",
+        "sort-3-goal": "move-leaves-by-outline-30",
+        "sort-3-hint": "move-leaves-by-outline-31",
+        "sort-3-hint2": "move-leaves-by-outline-32",
+        "sort-3-praise": "move-leaves-by-outline-33"
+      }
+    },
+    {
+      "key": "a-water-tray-and-a-large-fan",
+      "type": "slide",
+      "title": "一片像水盘，一片像大扇子",
+      "template": "two-columns",
+      "data": {
+        "title": "一片像水盘，一片像大扇子",
+        "left": {
+          "heading": "王莲",
+          "body": "叶浮在水面，边缘翻起"
+        },
+        "right": {
+          "heading": "蒲葵",
+          "body": "许多细长部分向外展开"
+        },
+        "left_picture": "victoria-float",
+        "right_picture": "fan-palm"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这两片叶很特别，你先看出了哪一点？"
+        },
+        {
+          "say": "左边是王莲的叶，叶片宽圆，浮在水面。"
+        },
+        {
+          "say": "再看外边，向上翻起来，像盘子的边。"
+        },
+        {
+          "say": "这是图里能指出的形状，不是拿它真的装东西。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边是蒲葵的叶，从柄的一头向四周展开。"
+        },
+        {
+          "say": "它分成许多细长片，整体像一把大扇子。"
+        },
+        {
+          "say": "两片都能让我们联想到生活用品，相像处却不同。"
+        },
+        {
+          "say": "观察特殊叶，也要先指清对象，再说明理由。"
+        }
+      ]
+    },
+    {
+      "key": "prickles-and-the-opening-of-a-tube",
+      "type": "slide",
+      "title": "尖刺和中空的管子",
+      "template": "two-columns",
+      "data": {
+        "title": "尖刺和中空的管子",
+        "left": {
+          "heading": "有刺，只远看",
+          "body": "细刺是变化的叶"
+        },
+        "right": {
+          "heading": "看图里的葱叶和切口",
+          "body": "切口只作图中观察，不动刀"
+        },
+        "left_picture": "barrel-cactus",
+        "right_picture": "green-scallion",
+        "right_picture_detail": "scallion-open-tip"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这盆仙人球，哪里还能找到叶的样子？"
+        },
+        {
+          "say": "它的叶变成了细刺，绿绿的胖身体不是普通宽叶片。"
+        },
+        {
+          "say": "尖刺会扎手，我们只远看，不伸手摸。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看这张葱的示意图，叶像一根根细管子。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "图中切口能看见中间空着，不是扁平的带子。"
+        },
+        {
+          "say": "这个切口是图里的观察线索，不让你拿刀去切植物。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "介绍葱叶时，也要把中间空着的特点说出来。"
+        },
+        {
+          "say": "比较清楚哪里相同、哪里不同，发现才更准确。"
+        }
+      ]
+    },
+    {
+      "key": "a-stone-like-leaf-still-needs-evidence",
+      "type": "slide",
+      "title": "像石头，也要用证据看",
+      "template": "two-columns",
+      "data": {
+        "title": "像石头，也要用证据看",
+        "left": {
+          "heading": "两片厚叶挨在一起",
+          "body": "生石花能生活在较干燥多石处"
+        },
+        "right": {
+          "heading": "宽叶浮在水面",
+          "body": "不凭一根刺猜所有植物的环境"
+        },
+        "left_picture": "living-stones",
+        "right_picture": "victoria-float"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这些小块像石头，真的只是石头吗？"
+        },
+        {
+          "say": "它们是生石花，像石块的部分是厚厚的叶。"
+        },
+        {
+          "say": "看每株中间的缝，两片厚叶挨在一起。"
+        },
+        {
+          "say": "生石花在较干燥、多石的地方也能生活。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "和它比较，王莲叶浮着的水面就很明显。"
+        },
+        {
+          "say": "环境不同，叶的样子也能有很大差别。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "前页仙人球的刺，不能证明所有仙人球都住沙漠。"
+        },
+        {
+          "say": "想知道别的植物住在哪里，和成人找可靠资料再记下。"
+        }
+      ]
+    },
+    {
+      "key": "leaf-picture-check",
+      "type": "quiz",
+      "title": "换新图再观察",
+      "intro": [
+        "下面换新的叶图和记录，老师读题，你对照图片选择。",
+        "先看清老师问的特点，不只跟着颜色来选择。"
+      ],
+      "questions": [
+        {
+          "id": "same-outline-new-colour",
+          "question": "哪一组叶外边的样子最相近？",
+          "skill": "听比较目标找图",
+          "answer": [
+            "b"
+          ],
+          "analysis": "只比较外轮廓，两片阔叶都有窄柄、较宽的中部和尖叶端；颜色深浅不是本题线索。",
+          "options": {
+            "a": {
+              "label": "扇形与细长",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-a",
+                "alt": "扇形与细长"
+              }
+            },
+            "b": {
+              "label": "两片阔叶",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-b",
+                "alt": "两片阔叶"
+              }
+            },
+            "c": {
+              "label": "细长与近圆",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-c",
+                "alt": "细长与近圆"
+              }
+            }
+          }
+        },
+        {
+          "id": "petiole-in-the-picture",
+          "question": "看这片宽叶，哪张图亮出的是叶柄？",
+          "skill": "定位叶柄",
+          "answer": [
+            "a"
+          ],
+          "analysis": "叶柄在叶片外，连着叶片与茎；叶内纹路是叶脉。",
+          "options": {
+            "a": {
+              "label": "亮出小柄",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-a",
+                "alt": "亮出小柄"
+              }
+            },
+            "b": {
+              "label": "亮出叶内纹路",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-b",
+                "alt": "亮出叶内纹路"
+              }
+            },
+            "c": {
+              "label": "亮出尖端",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-c",
+                "alt": "亮出尖端"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "pale-camphor",
+            "alt": "本题要找小柄的宽叶样本"
+          }
+        },
+        {
+          "id": "safe-observation-of-a-prickly-plant",
+          "question": "看到这盆带刺的植物，哪一种观察做法合适？",
+          "skill": "安全观察",
+          "answer": [
+            "c"
+          ],
+          "analysis": "带刺植物只站开观察，不把手或脸靠近。",
+          "options": {
+            "a": {
+              "label": "手靠近尖刺",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-a",
+                "alt": "手靠近尖刺"
+              }
+            },
+            "b": {
+              "label": "脸靠近尖刺",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-b",
+                "alt": "脸靠近尖刺"
+              }
+            },
+            "c": {
+              "label": "站开用眼看",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-c",
+                "alt": "站开用眼看"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "barrel-cactus",
+            "alt": "本题带刺的盆栽植物"
+          }
+        },
+        {
+          "id": "a-record-that-matches-the-sample",
+          "question": "对照这片叶，哪一张记录把看得见的特点留下了？",
+          "skill": "对照对象画记录",
+          "answer": [
+            "c"
+          ],
+          "analysis": "记录要与眼前对象对应，不能用喜欢的形状或颜色替代实际。",
+          "options": {
+            "a": {
+              "label": "换成圆轮廓",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-a",
+                "alt": "换成圆轮廓"
+              }
+            },
+            "b": {
+              "label": "只有涂色",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-b",
+                "alt": "只有涂色"
+              }
+            },
+            "c": {
+              "label": "对应的边柄和纹路",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-c",
+                "alt": "对应的边柄和纹路"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "maple-blade",
+            "alt": "本题要对照画记录的尖角叶"
+          }
+        },
+        {
+          "id": "choose-a-view-for-the-outline",
+          "question": "想看清整片叶的外轮廓，哪一张观察图更合适？",
+          "skill": "选择观察角度",
+          "answer": [
+            "b"
+          ],
+          "analysis": "能看全叶片展开轮廓的俯视较合适；侧面或局部给的是另一种信息。",
+          "options": {
+            "a": {
+              "label": "从侧面看",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-a",
+                "alt": "从侧面看"
+              }
+            },
+            "b": {
+              "label": "从上面看全叶",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-b",
+                "alt": "从上面看全叶"
+              }
+            },
+            "c": {
+              "label": "只看小柄局部",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-c",
+                "alt": "只看小柄局部"
+              }
+            }
+          }
+        },
+        {
+          "id": "a-strange-thick-leaf",
+          "question": "哪一种植物的叶厚厚的，样子像石头？",
+          "skill": "听特征辨认特殊叶",
+          "answer": [
+            "a"
+          ],
+          "analysis": "生石花的配对厚叶外表像石头，另两种图是扇叶和管状叶。",
+          "options": {
+            "a": {
+              "label": "生石花",
+              "visual": {
+                "kind": "asset",
+                "image": "living-stones",
+                "alt": "生石花"
+              }
+            },
+            "b": {
+              "label": "蒲葵",
+              "visual": {
+                "kind": "asset",
+                "image": "fan-palm",
+                "alt": "蒲葵"
+              }
+            },
+            "c": {
+              "label": "葱",
+              "visual": {
+                "kind": "asset",
+                "image": "green-scallion",
+                "alt": "葱"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "leave-a-real-observation-for-home",
+      "type": "slide",
+      "title": "把真实发现留在记录里",
+      "template": "two-columns",
+      "data": {
+        "title": "把真实发现留在记录里",
+        "left": {
+          "heading": "看见的才画下",
+          "body": "叶片、小柄和可见的纹路"
+        },
+        "right": {
+          "heading": "家里的观察待你去做",
+          "body": "模拟照片不代替触摸、闻味和长期观察"
+        },
+        "left_picture": "record-complete",
+        "right_picture": "recap-leaves"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "今天的叶片记录，哪些发现可以带回家再做？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看颜色和外边，能用相像的物品把形状说清。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "换合适的角度看，再画下叶片、小柄和可见纹路。"
+        },
+        {
+          "say": "比较几片都找到的部分，才说它们有什么共同处。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "和成人找一片确认安全的落叶，先看再画，不随便采摘。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "把没测过的触感和气味留作待观察，不把图上猜想当实测。"
+        },
+        {
+          "say": "还可以持续看看同一棵熟悉植物，记下叶子的变化。"
+        },
+        {
+          "say": "线上照片是模拟观察，家里的发现要由你和成人真的去做。"
+        },
+        {
+          "say": "愿意的话，用安全落叶做一张书签，讲讲你留下的线索。"
+        }
+      ]
+    }
+  ]
+}

@@ -45,7 +45,8 @@ class TencentPending(Exception):
 
 
 class HomeworkTencentGrading:
-    def __init__(self, homework):
+    def __init__(self, homework, provider=None):
+        self.provider = provider if provider is not None else homework.provider
         self.h = homework
         self.policy = {**POLICY, **homework.policy.get('tencentPolling', {})}
 
@@ -283,7 +284,7 @@ class HomeworkTencentGrading:
                     try:
                         with os.fdopen(fd, 'wb') as output:
                             output.write(image)
-                        submit = h.provider.submit_essay if kind == 'essay' else h.provider.submit_question
+                        submit = self.provider.submit_essay if kind == 'essay' else self.provider.submit_question
                         config_kw = {'essay_config': provider_config} if kind == 'essay' else {'question_config': provider_config}
                         response = submit(path, receipt_callback=self._callback(job, row, page, call, 'submit'), **config_kw)
                     finally:
@@ -597,7 +598,7 @@ class HomeworkTencentGrading:
                     responseJournalKey=h.store.response_key('homework-tencent:' + call['id'] + ':' + attempt))
                 conn.execute('UPDATE homework_provider_calls SET receipt_json=?,updated_at=? WHERE id=?', (canonical(receipt), h.clock(), call['id']))
             try:
-                query = h.provider.describe_essay if receipt['analysisKind'] == 'essay' else h.provider.describe_question
+                query = self.provider.describe_essay if receipt['analysisKind'] == 'essay' else self.provider.describe_question
                 response = query(job_id, receipt_callback=self._callback(job, row, page, call, attempt))
             except Exception as error:
                 if isinstance(error, ApiError) and error.code == 'homework_job_superseded':

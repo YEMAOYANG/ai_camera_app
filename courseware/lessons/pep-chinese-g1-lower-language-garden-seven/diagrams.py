@@ -1,7 +1,8 @@
 """Make exact paper-writing guides and the new outside-first picture choices."""
+import json
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 
 PAPER, GRID, INK, MARK = "#fff3dd", "#dbbc8b", "#25483c", "#ba502c"
@@ -111,5 +112,34 @@ def build(destination):
         quiz_card(key).save(destination/(key+".png"),optimize=True)
 
 
+def picture_board(tiles):
+    """Arrange already approved images in left-to-right reading order."""
+    columns = 2 if len(tiles) == 4 else 3
+    rows = (len(tiles) + columns - 1) // columns
+    cell_width, cell_height, gap = 224, 174, 12
+    width = columns * cell_width + (columns + 1) * gap
+    height = rows * cell_height + (rows + 1) * gap
+    board = Image.new("RGB", (width, height), PAPER)
+    for index, image in enumerate(tiles):
+        left = gap + (index % columns) * (cell_width + gap)
+        top = gap + (index // columns) * (cell_height + gap)
+        tile = ImageOps.contain(image.convert("RGB"), (cell_width, cell_height), Image.Resampling.LANCZOS)
+        board.paste(tile, (left + (cell_width - tile.width) // 2, top + (cell_height - tile.height) // 2))
+    return board
+
+
+def compose_art(destination, compositions):
+    for key, components in compositions.items():
+        tiles = []
+        for name in components:
+            with Image.open(destination / (name + ".png")) as image:
+                tiles.append(image.copy())
+        picture_board(tiles).save(destination / (key + ".png"), optimize=True)
+
+
 if __name__ == "__main__":
-    build(Path(__file__).with_name("assets"))
+    root = Path(__file__).parent
+    assets = root / "assets"
+    build(assets)
+    plan = json.loads((root / "imagegen-plan.json").read_text(encoding="utf-8"))
+    compose_art(assets, plan["compositions"])

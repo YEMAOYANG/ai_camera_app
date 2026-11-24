@@ -116,6 +116,7 @@ void main() {
         },
       );
       await tester.ensureVisible(find.byTooltip('删除这一页'));
+      await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('删除这一页'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('删除页面'));
@@ -174,6 +175,7 @@ void main() {
       expect(find.text('提交分析'), findsNothing);
       await captureParentTextbookPreview(tester, 'homework-analysis-paused');
       await tester.ensureVisible(find.text('刷新分析状态'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('刷新分析状态'));
       await tester.pumpAndSettle();
       expect(requests.map((r) => r.method), ['GET', 'GET']);
@@ -225,6 +227,7 @@ void main() {
       expect(find.text('孩子已订正 0 / 1 题'), findsOneWidget);
       expect(find.byType(TextField), findsNothing);
       await tester.ensureVisible(find.text('1. 1 + 2 = ?'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('1. 1 + 2 = ?'));
       await tester.pumpAndSettle();
       expect(find.text('孩子原作答：6'), findsOneWidget);
@@ -346,10 +349,12 @@ void main() {
       );
       await pump(tester, dio);
       await tester.ensureVisible(find.text('1. 1 + 2 = ?'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('1. 1 + 2 = ?'));
       await tester.pumpAndSettle();
       expect(find.text('这道题的图片和语音尚未准备好，准备好后孩子可在学生端订正。'), findsOneWidget);
       await tester.ensureVisible(find.text('2. 99 + 99 = ?'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('2. 99 + 99 = ?'));
       await tester.pumpAndSettle();
       expect(find.text('这道题暂不支持学生端自动讲解，已保留分析记录。'), findsOneWidget);

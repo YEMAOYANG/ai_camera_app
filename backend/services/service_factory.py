@@ -1418,10 +1418,38 @@ def homework_tutor_provider():
     return _homework_image_provider(settings)
 
 
-def homework_grading_provider():
-    provider = str(current_app.config.get("HOMEWORK_GRADING_PROVIDER") or "").strip().lower()
+def homework_tal_tutor_provider():
+    settings = current_app.config
+    key = settings.get("HOMEWORK_TAL_TUTOR_API_KEY") or ""
+    model = settings.get("HOMEWORK_TAL_TUTOR_MODEL") or ""
+    base = settings.get("HOMEWORK_TAL_TUTOR_BASE_URL") or ""
+    origin = urlparse(base)
+    hostname = origin.hostname or ""
+    if (not key or not model.startswith("deepseek-") or origin.scheme != "https"
+            or not hostname.endswith(".aliyuncs.com") or origin.username or origin.password
+            or origin.query or origin.fragment or origin.path.rstrip("/") != "/compatible-mode/v1"):
+        return None
+    return OpenAICompatibleVisionProvider(
+        provider_name="dashscope", api_key=key, base_url=base, model_name=model,
+        timeout_seconds=settings.get("HOMEWORK_VISION_TIMEOUT_SECONDS", 120),
+        max_bytes=settings.get("HOMEWORK_VISION_MAX_BYTES", 8388608),
+        max_image_dimension=settings.get("HOMEWORK_VISION_MAX_DIMENSION", 3200),
+        jpeg_quality=95, json_output=True, capture_received_response=True,
+    )
+
+
+def homework_grading_provider(provider=None):
+    if provider is None:
+        provider = str(current_app.config.get("HOMEWORK_GRADING_PROVIDER") or "").strip().lower()
     if provider in {"", "vision"}:
         return None
+    if provider == "tal":
+        from integrations.ai.tal_homework_provider import TalHomeworkProvider
+        try:
+            return TalHomeworkProvider(current_app.config.get("TAL_ACCESS_KEY_ID") or "",
+                current_app.config.get("TAL_ACCESS_KEY_SECRET") or "", current_app.config.get("HOMEWORK_TAL_PUBLIC_BASE_URL") or "")
+        except ValueError:
+            return UnavailableVisionProvider()
     if provider != "tencent":
         raise ApiError("homework_provider_unconfigured", "作业批改服务尚未配置", 503)
     from integrations.ai.tencent_homework_provider import TencentHomeworkProvider, TencentConfigurationError
@@ -1452,6 +1480,8 @@ def homework_service():
         database, profile_service=profile_service(), student_auth=student_auth_service(),
         asset_store=assets, prompt_registry=prompt_registry(), vision_provider=homework_vision_provider(),
         grading_provider=homework_grading_provider(), tutor_provider=homework_tutor_provider(),
+        tal_tutor_provider=homework_tal_tutor_provider(),
+        essay_grader_factory=lambda: homework_grading_provider("tencent"),
         source_review_provider=homework_vision_provider(),
         audio_service=audio, enabled=current_app.config.get("HOMEWORK_ANALYSIS_ENABLED", False),
         evidence_enabled=current_app.config.get("LEARNING_REVIEW_ENABLED", False),

@@ -2,6 +2,8 @@ import importlib.util
 import json
 from pathlib import Path
 import unittest
+from tempfile import TemporaryDirectory
+from PIL import Image
 
 
 ART = Path(__file__).resolve().parents[1] / 'art-source'
@@ -12,6 +14,16 @@ CARDS = json.loads((ART / 'garden8-glyph-cards.json').read_text(encoding='utf-8'
 
 
 class GlyphCardTests(unittest.TestCase):
+    def test_composition_preserves_row_order_and_subject_alpha(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name, color in [('first', '#ff0000'), ('second', '#0000ff')]:
+                Image.new('RGBA', (20, 20), color).save(root / f'garden8-{name}.png')
+            result = GLYPHS.compose(root, ['first', 'second'], [100, 50], 2)
+            self.assertEqual(result.getpixel((25, 25)), (255, 0, 0, 255))
+            self.assertEqual(result.getpixel((75, 25)), (0, 0, 255, 255))
+            self.assertEqual(result.size, (100, 50))
+
     def test_addition_and_subtraction_preserve_the_printed_parts(self):
         cells = CARDS['join-parts']['cells']
         self.assertEqual(''.join(cell['glyph'] for cell in cells), '口+少=吵王+见=现丁+页=顶月+半=胖')

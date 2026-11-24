@@ -1,0 +1,1485 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "棉花姑娘",
+  "description": "借纸偶和图序讲述棉花姑娘，学角色对话、字形和颜色短语。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8C",
+      "persona": "用清楚温和的短句带一年级孩子复述和看图读词。"
+    }
+  },
+  "images": {
+    "aphids-on-leaves": {
+      "file": "assets/aphids-on-leaves.png"
+    },
+    "cotton-cart": {
+      "file": "assets/cotton-cart.png"
+    },
+    "cotton-cart-move": {
+      "file": "assets/cotton-cart-move.png"
+    },
+    "cotton-child-jump": {
+      "file": "assets/cotton-child-jump.png"
+    },
+    "cotton-child-ready": {
+      "file": "assets/cotton-child-ready.png"
+    },
+    "cotton-child-run": {
+      "file": "assets/cotton-child-run.png"
+    },
+    "cotton-family": {
+      "file": "assets/cotton-family.png"
+    },
+    "cotton-opening": {
+      "file": "assets/cotton-opening.png"
+    },
+    "cotton-before-after": {
+      "file": "assets/cotton-before-after.png"
+    },
+    "cotton-sticker": {
+      "file": "assets/cotton-sticker.png"
+    },
+    "dock-leaf": {
+      "file": "assets/dock-leaf.png"
+    },
+    "dock-paddy": {
+      "file": "assets/dock-paddy.png"
+    },
+    "dock-sky": {
+      "file": "assets/dock-sky.png"
+    },
+    "dock-trunk": {
+      "file": "assets/dock-trunk.png"
+    },
+    "frog-paper-stage": {
+      "file": "assets/frog-paper-stage.png"
+    },
+    "hop-aphids": {
+      "file": "assets/hop-aphids.png"
+    },
+    "hop-backdrop": {
+      "file": "assets/hop-backdrop.png"
+    },
+    "hop-end": {
+      "file": "assets/hop-end.png"
+    },
+    "hop-frog": {
+      "file": "assets/hop-frog.png"
+    },
+    "hop-ladybug": {
+      "file": "assets/hop-ladybug.png"
+    },
+    "hop-spots": {
+      "file": "assets/hop-spots.png"
+    },
+    "hop-start": {
+      "file": "assets/hop-start.png"
+    },
+    "hop-swallow": {
+      "file": "assets/hop-swallow.png"
+    },
+    "hop-woodpecker": {
+      "file": "assets/hop-woodpecker.png"
+    },
+    "locations-board": {
+      "file": "assets/locations-board.png"
+    },
+    "new-colors-board": {
+      "file": "assets/new-colors-board.png"
+    },
+    "plot-cards": {
+      "file": "assets/plot-cards.png"
+    },
+    "puppet-frog": {
+      "file": "assets/puppet-frog.png"
+    },
+    "puppet-ladybug": {
+      "file": "assets/puppet-ladybug.png"
+    },
+    "puppet-swallow": {
+      "file": "assets/puppet-swallow.png"
+    },
+    "puppet-woodpecker": {
+      "file": "assets/puppet-woodpecker.png"
+    },
+    "quiz-1-a": {
+      "file": "assets/quiz-1-a.png"
+    },
+    "quiz-1-b": {
+      "file": "assets/quiz-1-b.png"
+    },
+    "quiz-1-c": {
+      "file": "assets/quiz-1-c.png"
+    },
+    "quiz-2-a": {
+      "file": "assets/quiz-2-a.png"
+    },
+    "quiz-2-b": {
+      "file": "assets/quiz-2-b.png"
+    },
+    "quiz-2-c": {
+      "file": "assets/quiz-2-c.png"
+    },
+    "quiz-3-a": {
+      "file": "assets/quiz-3-a.png"
+    },
+    "quiz-3-b": {
+      "file": "assets/quiz-3-b.png"
+    },
+    "quiz-3-c": {
+      "file": "assets/quiz-3-c.png"
+    },
+    "quiz-4-a": {
+      "file": "assets/quiz-4-a.png"
+    },
+    "quiz-4-b": {
+      "file": "assets/quiz-4-b.png"
+    },
+    "quiz-4-c": {
+      "file": "assets/quiz-4-c.png"
+    },
+    "quiz-5-a": {
+      "file": "assets/quiz-5-a.png"
+    },
+    "quiz-5-b": {
+      "file": "assets/quiz-5-b.png"
+    },
+    "quiz-5-c": {
+      "file": "assets/quiz-5-c.png"
+    },
+    "quiz-6-a": {
+      "file": "assets/quiz-6-a.png"
+    },
+    "quiz-6-b": {
+      "file": "assets/quiz-6-b.png"
+    },
+    "quiz-6-c": {
+      "file": "assets/quiz-6-c.png"
+    },
+    "quiz-7-a": {
+      "file": "assets/quiz-7-a.png"
+    },
+    "quiz-7-b": {
+      "file": "assets/quiz-7-b.png"
+    },
+    "quiz-7-c": {
+      "file": "assets/quiz-7-c.png"
+    },
+    "reader-voices": {
+      "file": "assets/reader-voices.png"
+    },
+    "scroll-cotton": {
+      "file": "assets/scroll-cotton.png"
+    },
+    "helper-leaf-and-spots": {
+      "file": "assets/helper-leaf-and-spots.png"
+    },
+    "sort-backdrop": {
+      "file": "assets/sort-backdrop.png"
+    },
+    "sort-start": {
+      "file": "assets/sort-start.png"
+    },
+    "swallow-paper-stage": {
+      "file": "assets/swallow-paper-stage.png"
+    },
+    "woodpecker-paper-stage": {
+      "file": "assets/woodpecker-paper-stage.png"
+    },
+    "write-hai-gan": {
+      "file": "assets/write-hai-gan.png"
+    },
+    "write-kong-xing": {
+      "file": "assets/write-kong-xing.png"
+    },
+    "write-shen": {
+      "file": "assets/write-shen.png"
+    },
+    "write-ta-jiu": {
+      "file": "assets/write-ta-jiu.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "looking-at-cotton",
+      "type": "slide",
+      "title": "纸偶小剧场来了谁",
+      "template": "picture-points",
+      "data": {
+        "title": "纸偶小剧场来了谁",
+        "picture": "cotton-opening",
+        "points": [
+          "棉 mián",
+          "姑 gū",
+          "娘 niáng",
+          "看看叶子"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左边的花抬着头，右边的棉花怎么低下头了？"
+        },
+        {
+          "say": "咱们先叫她的名字，再找找哪儿不对劲。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "棉花的棉，读第二声。左边有个木字旁。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "姑读第一声。左边的女字旁，和她字的一样。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "娘单读是第二声。连着叫姑娘，娘读轻些。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "右边叶上有小虫。她低头是在看这里吗？"
+        },
+        {
+          "say": "下一幕把叶子放大，咱们一起找找这些小虫。"
+        }
+      ]
+    },
+    {
+      "key": "who-can-help",
+      "type": "slide",
+      "title": "第一幕，叶子上发生了什么",
+      "template": "picture-points",
+      "data": {
+        "title": "第一幕，叶子上发生了什么",
+        "picture": "aphids-on-leaves",
+        "points": [
+          "叶上的蚜虫",
+          "病 bìng",
+          "她 tā",
+          "治病 zhì bìng"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看看放大的叶子。棉花姑娘为什么急着求助？"
+        },
+        {
+          "say": "可以伸手指指。叶子中间有一团浅黄的小点。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "这些叫蚜虫。它们都趴在棉花姑娘的叶子上。"
+        },
+        {
+          "say": "叶上挤着蚜虫，她不舒服，故事开头就说她病了。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "病是第四声。左上的笔画半包里面的丙，是病字头。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "她读第一声。故事里的她就是棉花姑娘。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "治读第四声，舌尖翘起来。捉掉蚜虫是在帮她治病。"
+        },
+        {
+          "say": "她盼了很久，就是很想有人来。听，谁飞近了？"
+        }
+      ]
+    },
+    {
+      "key": "swallow-in-the-sky",
+      "type": "slide",
+      "title": "先来的是燕子，能帮上忙吗",
+      "template": "picture-points",
+      "data": {
+        "title": "先来的是燕子，能帮上忙吗",
+        "picture": "swallow-paper-stage",
+        "points": [
+          "燕 yàn",
+          "帮 bāng",
+          "害 hài",
+          "别 bié"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "谁飞来了？它分开的尾巴像一把小剪刀。"
+        },
+        {
+          "say": "棉花姑娘想请它帮忙。得先让它听清虫在哪儿。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "燕读第四声。她问：能请你捉走我叶上的虫吗？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "燕子答：我在天空捉飞虫。请再问问别的伙伴吧。"
+        },
+        {
+          "say": "一个在天上飞，一个在叶上趴，地点对不上。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "帮读第一声。别人着急，你伸手帮一点，就是帮忙。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "害读第四声。蚜虫让她难受，故事里叫它们害虫。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "别读第二声。请别人来，就是再找一位伙伴。"
+        }
+      ]
+    },
+    {
+      "key": "woodpecker-in-the-trunk",
+      "type": "slide",
+      "title": "啄木鸟说的是树干里面",
+      "template": "picture-points",
+      "data": {
+        "title": "啄木鸟说的是树干里面",
+        "picture": "woodpecker-paper-stage",
+        "points": [
+          "第二位来客",
+          "树干 gàn",
+          "里和上"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "又来了一只鸟。它抓住的树上，哪儿有一条虫？"
+        },
+        {
+          "say": "虫在树里。右下角的棉花，才是叶上有虫的那株。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "棉花姑娘问：啄木鸟，愿意帮我捉掉叶上的虫吗？"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "啄木鸟脚下粗粗的一段是树干。干读第四声。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "它答：我捉的是躲在树干里的虫。你再请别人吧。"
+        },
+        {
+          "say": "叶上的虫在外面，树干里的虫藏在里面。"
+        },
+        {
+          "say": "它告诉她为什么这次帮不上，再请她找一位伙伴。"
+        }
+      ]
+    },
+    {
+      "key": "frog-in-the-field",
+      "type": "slide",
+      "title": "第三位来的是青蛙",
+      "template": "picture-points",
+      "data": {
+        "title": "第三位来的是青蛙",
+        "picture": "frog-paper-stage",
+        "points": [
+          "青蛙来了",
+          "水田里",
+          "说清原因"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "叶上的虫还没走。第三位来客跳到水田边了！"
+        },
+        {
+          "say": "青蛙后腿都伸开了。又来一位伙伴，她高兴吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "她问：青蛙，能请你到我这片叶子上捉虫吗？"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "青蛙答：我在水田里捉虫。你再请别的伙伴吧。"
+        },
+        {
+          "say": "水田是这片长着稻苗的浅水。棉花叶在另一边。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "虫为什么还在？青蛙说的水田和叶面是两处。"
+        },
+        {
+          "say": "三位各有本领。谁能到棉花姑娘的叶上来呢？"
+        }
+      ]
+    },
+    {
+      "key": "small-spotted-helper",
+      "type": "slide",
+      "title": "圆圆的小帮手是谁",
+      "template": "picture-points",
+      "data": {
+        "title": "圆圆的小帮手是谁",
+        "picture": "helper-leaf-and-spots",
+        "points": [
+          "到叶面",
+          "惊 jīng 奇 qí",
+          "斑点数一数"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看看左边的小客人。它的脚踩在什么地方？"
+        },
+        {
+          "say": "它在叶上，浅黄的蚜虫也在这片叶上。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "故事说小家伙们飞来，把蚜虫吃了。这回找对地方了。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "这么小的来客竟帮上了忙，她很意外。惊读第一声。"
+        },
+        {
+          "say": "突然知道一件意外的事，就会惊奇。奇读第二声。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "数右图：顶上一点，左边三点，右边三点。七点。"
+        },
+        {
+          "say": "这就是七星瓢虫。咱们翻到结尾，看叶子变没变。"
+        }
+      ]
+    },
+    {
+      "key": "green-and-white",
+      "type": "slide",
+      "title": "最后一幕，棉花长成什么样",
+      "template": "picture-points",
+      "data": {
+        "title": "最后一幕，棉花长成什么样",
+        "picture": "cotton-before-after",
+        "points": [
+          "碧绿的叶",
+          "雪白的棉",
+          "好起来",
+          "把先后接起来"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "故事的头尾放在一起。棉花姑娘哪儿变了？"
+        },
+        {
+          "say": "左边头和叶子都垂着，右边抬起头，叶子也张开了。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "右边的叶子绿得亮。说碧绿碧绿，就像这片叶。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "白棉像雪搬到枝头。试着读雪白雪白的棉花。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "七星瓢虫吃掉了蚜虫，棉花姑娘才慢慢好起来。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "两张画之间还有一段。谁让她从发愁变成了笑？"
+        },
+        {
+          "say": "讲这两张画，先说谁遇到麻烦，再说谁帮了她。"
+        }
+      ]
+    },
+    {
+      "key": "where-they-work",
+      "type": "slide",
+      "title": "帮忙的地点，哪一张对得上",
+      "template": "two-columns",
+      "data": {
+        "title": "帮忙的地点，哪一张对得上",
+        "left": {
+          "heading": "前三位在哪里捉虫",
+          "body": "空中、树干里、水田，和棉花叶上是不同的地方。"
+        },
+        "right": {
+          "heading": "瓢虫到了同一片叶上",
+          "body": "蚜虫在棉花叶上，七星瓢虫来到叶面。"
+        },
+        "left_picture": "locations-board",
+        "right_picture": "hop-ladybug"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "几张布景换了地方。先看看，每张画里的虫在哪儿。"
+        },
+        {
+          "say": "左上有飞虫，右上的一条躲在树干里。"
+        },
+        {
+          "say": "左下是水田，右下是棉花叶。它们是不同的地方。"
+        },
+        {
+          "say": "燕子说空中，啄木鸟说树干里，青蛙说水田。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "棉花姑娘要捉叶上的蚜虫。前三个地方都对不上。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边的瓢虫到了蚜虫旁边。故事说它们吃掉了虫。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "说说原因：麻烦在叶上，帮忙也得去那片叶上。"
+        }
+      ]
+    },
+    {
+      "key": "story-rehearsal",
+      "type": "slide",
+      "title": "用一句线索，接一张故事画",
+      "template": "picture-points",
+      "data": {
+        "title": "用一句线索，接一张故事画",
+        "picture": "plot-cards",
+        "points": [
+          "起因",
+          "来客",
+          "最后发生什么",
+          "为什么帮上了忙"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "你来当小导演，挑哪一张画做故事的第一幕？"
+        },
+        {
+          "say": "先找棉花姑娘遇到了什么麻烦，再找来客。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左上叶子垂下来，上边有蚜虫。事情从这里开始。"
+        },
+        {
+          "say": "她因为叶上那些蚜虫不舒服，接下来才求人捉虫。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "燕子先飞来，啄木鸟接着来，第三个是青蛙。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "小瓢虫到了棉花叶上，从这一幕起事情才变好了。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "最后绿叶伸开，她笑了。是瓢虫在那片叶上帮了她。"
+        }
+      ]
+    },
+    {
+      "key": "sort-the-stage",
+      "type": "interactive",
+      "title": "帮纸偶找到故事里的位置",
+      "page": "sort-the-stage",
+      "widgetType": "game",
+      "startImage": "sort-start",
+      "script": [
+        {
+          "say": "先听听角色在哪儿找虫，再把纸偶牌推到那个地方。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#cotton-first-card"
+        },
+        {
+          "say": "看这张燕子牌。它说去哪儿找飞来飞去的虫？"
+        },
+        {
+          "highlight": "#cotton-first-dock"
+        },
+        {
+          "say": "这蓝天托盘画着飞虫。燕子该去那里，我来送。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "车在燕子牌左边。按右箭头，车就顶着牌走。"
+        },
+        {
+          "say": "推偏了可以退一步，绕回牌后再试。看我推。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "燕子到蓝天找虫。等我把车和牌放回原位，换你来推。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "听：燕子找空中的虫，啄木鸟找树干里的虫。"
+        },
+        {
+          "say": "青蛙到水田找虫。请看看水和稻苗在哪张布景上。"
+        },
+        {
+          "say": "瓢虫在棉花叶上帮忙。先找叶子，再推它的牌。"
+        },
+        {
+          "say": "没送进去？看牌上是谁，想想它在故事里说的话。"
+        },
+        {
+          "say": "要往右推？先让车站到牌左边，再朝托盘推。"
+        },
+        {
+          "say": "纸偶都摆好啦。看看每个角色身边是什么布景。"
+        }
+      ],
+      "gameAudio": {
+        "stage-sort-first": "sort-the-stage-13",
+        "stage-sort-next": "sort-the-stage-14",
+        "stage-sort-last": "sort-the-stage-15",
+        "stage-sort-hint": "sort-the-stage-16",
+        "stage-sort-help": "sort-the-stage-17",
+        "stage-sort-praise": "sort-the-stage-18"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "jump-through-story",
+      "type": "interactive",
+      "title": "跳上下一张故事牌",
+      "page": "jump-through-story",
+      "widgetType": "game",
+      "startImage": "hop-start",
+      "script": [
+        {
+          "say": "故事牌散在几座台上。听清这一幕，再跑跳去接。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#cotton-hop-listen"
+        },
+        {
+          "say": "听开头：棉花叶上有蚜虫，还没有来帮忙的人。"
+        },
+        {
+          "highlight": "#cotton-first-platform"
+        },
+        {
+          "say": "看前面这张牌，浅黄色的蚜虫趴在棉花叶上。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我先往右跑到台边，离对面近一点，再按跳跃。"
+        },
+        {
+          "say": "先看准落脚的台子。接稳一张，再听下一幕。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "我接住了开场图。小演员回起点，换你接一回。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "故事开头她病了。找叶上有蚜虫、身边没来客的画。"
+        },
+        {
+          "say": "第一位朋友从天上飞来。接尾巴分开的燕子卡。"
+        },
+        {
+          "say": "找找有树干的那张，啄木鸟来到棉花姑娘身边。"
+        },
+        {
+          "say": "又来一位会跳的伙伴。接青蛙和稻田在一起的画。"
+        },
+        {
+          "say": "小帮手到了叶子上。找瓢虫在蚜虫旁边的画。"
+        },
+        {
+          "say": "听它介绍：背上有七个点。数对了，再往那儿跳。"
+        },
+        {
+          "say": "到结尾啦。找她笑了，枝上露出白棉的那张画。"
+        },
+        {
+          "say": "先按重听，想想刚才是哪一幕，听全再走。"
+        },
+        {
+          "say": "慢点到台边，找准亮起的台子，再朝那儿跳。"
+        },
+        {
+          "say": "故事牌接完啦。回头看看，能顺着它们讲一遍吗？"
+        }
+      ],
+      "gameAudio": {
+        "stage-hop-aphids": "jump-through-story-13",
+        "stage-hop-swallow": "jump-through-story-14",
+        "stage-hop-woodpecker": "jump-through-story-15",
+        "stage-hop-frog": "jump-through-story-16",
+        "stage-hop-ladybug": "jump-through-story-17",
+        "stage-hop-spots": "jump-through-story-18",
+        "stage-hop-end": "jump-through-story-19",
+        "stage-hop-hint": "jump-through-story-20",
+        "stage-hop-help": "jump-through-story-21",
+        "stage-hop-praise": "jump-through-story-22"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "read-with-feeling",
+      "type": "slide",
+      "title": "一句请求，怎么读给别人听",
+      "template": "picture-points",
+      "data": {
+        "title": "一句请求，怎么读给别人听",
+        "picture": "reader-voices",
+        "points": [
+          "请求",
+          "礼貌回答",
+          "惊奇",
+          "高兴"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "木铃不见了。怎么开口，才能请旁边的伙伴帮忙？"
+        },
+        {
+          "say": "看看她朝谁说话，听我把请求和回答各读一次。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "请你帮我找找木铃，好吗？说清楚，再等人回答。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "伙伴答：我得先收纸偶。你去问问门边的人，好吗？"
+        },
+        {
+          "say": "先听到理由，再知道该去找谁。这么答，听得明白。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "掀开蓝布。咦，木铃在这儿呀？声音稍稍抬起来。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "找到木铃啦！你看她把铃举起来，声音也轻快了。"
+        },
+        {
+          "say": "翻开纸书，请家人选个角色。试试换一换说话的语气。"
+        }
+      ]
+    },
+    {
+      "key": "repeat-the-colors",
+      "type": "slide",
+      "title": "把两个字再说一遍，颜色更鲜明",
+      "template": "picture-points",
+      "data": {
+        "title": "把两个字再说一遍，颜色更鲜明",
+        "picture": "new-colors-board",
+        "points": [
+          "碧绿碧绿",
+          "雪白雪白",
+          "火红火红",
+          "说给别人听"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "画里有纸、围巾、旗。怎样把颜色说得让人一下听懂？"
+        },
+        {
+          "say": "挑一件说。先说颜色，再把刚才两个字说一遍。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边的纸绿得亮。连着念，碧绿碧绿的纸。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "中间的围巾白得像雪。读雪白雪白的围巾。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "右边的旗红得亮。可以说火红火红的彩旗。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "这三次都是颜色说两遍，再说东西的名字。"
+        },
+        {
+          "say": "挑一件你眼前的东西。想好颜色，说给旁边的人听。"
+        },
+        {
+          "say": "看那面旗。旗还是一面，火红说两遍，红得更鲜明。"
+        }
+      ]
+    },
+    {
+      "key": "write-ta-and-jiu",
+      "type": "slide",
+      "title": "她和久，纸上怎么写",
+      "template": "picture-points",
+      "data": {
+        "title": "她和久，纸上怎么写",
+        "picture": "write-ta-jiu",
+        "points": [
+          "她 · 女左也右",
+          "久 · 最后是捺"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "她和久的开头都往左下写。它们的头一笔一样吗？"
+        },
+        {
+          "say": "大字旁排着小格。多写的那一笔，用红色画出来。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "她的左边先撇点，再撇，最后提。女字旁收窄些。"
+        },
+        {
+          "say": "右边是也。先横折钩，再竖，最后竖弯钩。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "久先撇，再横撇。末笔是捺，向右下舒展开。"
+        },
+        {
+          "say": "你来指着小格比画。真写时请大人看先后和方向。"
+        }
+      ]
+    },
+    {
+      "key": "write-hai-and-gan",
+      "type": "slide",
+      "title": "还和干，先后要写对",
+      "template": "picture-points",
+      "data": {
+        "title": "还和干，先后要写对",
+        "picture": "write-hai-gan",
+        "points": [
+          "还 · 先不后走之",
+          "干 · 中间最后竖"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "还里边有个不，外边有走之。要先写哪一部分？"
+        },
+        {
+          "say": "左边看整字。右边小格里，多写的那笔总用红色。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "还先写里面的不。一横、一撇、一竖，最后点。"
+        },
+        {
+          "say": "再写走之。先点，再横折折撇，最后平捺。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看干的三个小格。先写短横，下一横写长些。"
+        },
+        {
+          "say": "最后一竖从两横中间穿下来。树干的干读第四声。"
+        },
+        {
+          "say": "写一遍，请大人看走之的先后，和干的竖的位置。"
+        }
+      ]
+    },
+    {
+      "key": "write-kong-and-xing",
+      "type": "slide",
+      "title": "空和星，上下怎样摆",
+      "template": "picture-points",
+      "data": {
+        "title": "空和星，上下怎样摆",
+        "picture": "write-kong-xing",
+        "points": [
+          "空 · 穴在上",
+          "星 · 日上生下"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两个字都分上下。谁上头像屋顶，谁上头有个日？"
+        },
+        {
+          "say": "小格的红笔带你看先后。从第一格往右指。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "空先写穴字头：点、点、横钩、撇、点。"
+        },
+        {
+          "say": "屋顶下面托一个工。先横，再竖，底横摆稳。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "星上面先写日。竖、横折、横，再加下面一横。"
+        },
+        {
+          "say": "下面添生，顺着写撇、横、横、竖、横。"
+        },
+        {
+          "say": "两字都先写上面。请大人看你的上下有没有挤在一起。"
+        }
+      ]
+    },
+    {
+      "key": "write-shen",
+      "type": "slide",
+      "title": "身的长撇最后经过哪里",
+      "template": "picture-points",
+      "data": {
+        "title": "身的长撇最后经过哪里",
+        "picture": "write-shen",
+        "points": [
+          "撇、竖、横折钩",
+          "中间三横",
+          "末笔长撇"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "身的末笔是短横，还是往左下拉的长撇？"
+        },
+        {
+          "say": "看右边的小格。每格添的一笔画成红色。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先撇，再竖，再横折钩。三笔把两边立起来。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "往后写三横，横和横之间留一点空。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "最后才写长撇。从右上拉下来，落到左下方。"
+        },
+        {
+          "say": "用手顺着长撇比画。真写时请大人看撇落在哪儿。"
+        }
+      ]
+    },
+    {
+      "key": "picture-quiz",
+      "type": "quiz",
+      "title": "听一听，哪张画能说明",
+      "intro": [
+        "先听一题，再看这一题的画。想清楚就选一张。"
+      ],
+      "questions": [
+        {
+          "id": "why-ask-help",
+          "question": "导演想让观众一看图就知道她为何求助。开场该用哪张画？",
+          "skill": "story-cause",
+          "answer": [
+            "B"
+          ],
+          "analysis": "故事的麻烦出在棉花叶上。叶面聚着蚜虫的图才画出了她要请人帮忙的原因。",
+          "options": {
+            "A": {
+              "label": "飞虫在空中",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-a",
+                "alt": "远处空中几只飞虫，棉花叶面干净"
+              }
+            },
+            "B": {
+              "label": "叶面有蚜虫",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-b",
+                "alt": "从叶背斜看一组小蚜虫趴在棉花叶上"
+              }
+            },
+            "C": {
+              "label": "小虫在水田",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-c",
+                "alt": "稻苗和水面附近有小虫，画面没有棉花叶"
+              }
+            }
+          }
+        },
+        {
+          "id": "wood-inside",
+          "question": "画树干里面有虫的那一幕。请哪位来客站在这张布景前？",
+          "skill": "where-they-help",
+          "answer": [
+            "A"
+          ],
+          "analysis": "啄木鸟说它能找树干里面的虫。另两位提到的是空中和水田。",
+          "options": {
+            "A": {
+              "label": "树旁的啄木鸟",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-a",
+                "alt": "转头停在竖树干边的啄木鸟新姿态"
+              }
+            },
+            "B": {
+              "label": "天空中的燕子",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-b",
+                "alt": "燕子飞过画面，叉尾清楚"
+              }
+            },
+            "C": {
+              "label": "水边的青蛙",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-c",
+                "alt": "绿色青蛙站在水田的小泥坡"
+              }
+            }
+          }
+        },
+        {
+          "id": "count-seven",
+          "question": "小导演要挑一张七星瓢虫的纸牌。数一数，哪张合适？",
+          "skill": "spots",
+          "answer": [
+            "C"
+          ],
+          "analysis": "这只瓢虫的头不算。背上中间一颗、两边各三颗，总共七颗。",
+          "options": {
+            "A": {
+              "label": "背上六点",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-a",
+                "alt": "一只橙红纸瓢虫，两侧各三点"
+              }
+            },
+            "B": {
+              "label": "背上八点",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-b",
+                "alt": "一只橙红纸瓢虫，两侧各四点"
+              }
+            },
+            "C": {
+              "label": "背上七点",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-c",
+                "alt": "一只橙红纸瓢虫，两侧各三点，中间一颗"
+              }
+            }
+          }
+        },
+        {
+          "id": "ask-a-friend",
+          "question": "男孩想请同伴递纸船。哪幅画是他正开口请求的时候？",
+          "skill": "dialogue",
+          "answer": [
+            "B"
+          ],
+          "analysis": "图里男孩朝着同伴张嘴，还伸手指向桌上的纸船。纸船在盒子里和纸船已拿在手上的两张画都不合这个时候。",
+          "options": {
+            "A": {
+              "label": "纸船在打开的盒子里",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-a",
+                "alt": "男孩朝向打开的盒子，手伸进盒中，黄色纸船在盒内；女孩在一旁"
+              }
+            },
+            "B": {
+              "label": "纸船在桌上，男孩指给同伴看",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-b",
+                "alt": "男孩朝着女孩张嘴，一只手指向摆在桌面另一边的黄色纸船"
+              }
+            },
+            "C": {
+              "label": "纸船已经拿在手里",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-c",
+                "alt": "男孩笑着把黄色纸船捧在胸前；女孩面对他"
+              }
+            }
+          }
+        },
+        {
+          "id": "red-new-prop",
+          "question": "舞台要换一盏灯笼。听，火红火红的。请把它找出来。",
+          "skill": "color-words",
+          "answer": [
+            "A"
+          ],
+          "analysis": "三盏灯笼形状一样，颜色不一样。鲜亮的红才和火红火红对得上。",
+          "options": {
+            "A": {
+              "label": "亮红灯笼",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-a",
+                "alt": "同样形状的鲜红色布灯笼"
+              }
+            },
+            "B": {
+              "label": "松绿灯笼",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-b",
+                "alt": "同样形状的松绿色布灯笼"
+              }
+            },
+            "C": {
+              "label": "雪白灯笼",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-c",
+                "alt": "同样形状的雪白色布灯笼"
+              }
+            }
+          }
+        },
+        {
+          "id": "write-hai-first",
+          "question": "还在的还，只写开头四笔。哪一张字卡写对了？",
+          "skill": "writing-order",
+          "answer": [
+            "C"
+          ],
+          "analysis": "还先写里面的不。四笔写完停住，外面的走之还没开始写。",
+          "options": {
+            "A": {
+              "label": "只写外面的走之",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-a",
+                "alt": "相同田字格只画左下走之"
+              }
+            },
+            "B": {
+              "label": "不字少一笔，先添走之的点",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-b",
+                "alt": "相同田字格只有不的前三笔，加走之第一点"
+              }
+            },
+            "C": {
+              "label": "只写完整的不",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-c",
+                "alt": "相同田字格右上只有完整的不"
+              }
+            }
+          }
+        },
+        {
+          "id": "choose-ending",
+          "question": "结尾要换一张画。哪一幅能看出棉花姑娘的病好起来了？",
+          "skill": "story-ending",
+          "answer": [
+            "B"
+          ],
+          "analysis": "棉花姑娘笑着抬起了头，枝上露出白棉，叶子也绿了。这些变化一起说明故事到了病好以后的结尾。",
+          "options": {
+            "A": {
+              "label": "棉花低头，叶上还有虫",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-7-a",
+                "alt": "棉花姑娘低头，垂叶有小蚜虫"
+              }
+            },
+            "B": {
+              "label": "棉花笑了，绿叶旁长白棉",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-7-b",
+                "alt": "绿叶展开，枝头洁白棉花露出来，棉花姑娘笑"
+              }
+            },
+            "C": {
+              "label": "青蛙在稻田边",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-7-c",
+                "alt": "一个满是稻苗的水田，青蛙在水边，不出现棉花姑娘"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "closing",
+      "type": "slide",
+      "title": "把故事按先后讲给家人",
+      "template": "picture-points",
+      "data": {
+        "title": "把故事按先后讲给家人",
+        "picture": "cotton-family",
+        "points": [
+          "先三次求助",
+          "小瓢虫相帮",
+          "把话读出感情",
+          "说颜色、写好字"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "给家人讲这个故事，先说棉花姑娘为什么着急。"
+        },
+        {
+          "say": "从开头讲下去，先说棉花姑娘请过哪三位伙伴。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "它们说空中、树干里、水田里。麻烦却在叶面上。"
+        },
+        {
+          "say": "七星瓢虫到了叶上，吃掉蚜虫，她的病才好了。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "结尾的叶子碧绿碧绿，棉花雪白雪白，她笑了。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "试着和家人分角色读，求助读真诚，答复读清楚。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "挑一件新道具，说说它的颜色。再选一个字来写。"
+        },
+        {
+          "say": "请家人听一段故事，再看看你在纸上写的笔顺。"
+        }
+      ]
+    }
+  ]
+}

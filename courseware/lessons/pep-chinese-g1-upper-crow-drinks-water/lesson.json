@@ -149,9 +149,9 @@
         "title": "故事放映台",
         "picture": "opening-crow",
         "points": [
-          "乌鸦",
-          "找水",
-          "想办法"
+          "一只乌鸦",
+          "到处",
+          "找水"
         ]
       },
       "script": [
@@ -171,19 +171,25 @@
           "spotlight": "point-1"
         },
         {
-          "say": "这是一只乌鸦。深色的翅膀和尖尖的嘴都看得见。"
+          "say": "这是一只乌鸦。图里只有一只，我们用只来数鸟。"
         },
         {
           "spotlight": "point-2"
         },
         {
-          "say": "它口渴了，正想找水。假如你在这里，会往哪儿看？"
-        },
-        {
-          "say": "听，找。眼睛往周围看，要找到水。"
+          "say": "到处，就是这儿看看，那儿也看看。处在这里说的是地方。"
         },
         {
           "spotlight": "point-3"
+        },
+        {
+          "say": "乌鸦口渴了。它要找水，你能指给我看它在看哪里吗？"
+        },
+        {
+          "say": "找，是想把还没看见的东西寻到。这里找的是水。"
+        },
+        {
+          "say": "听，找。眼睛往周围看，要找到水。"
         },
         {
           "say": "找到水，能不能马上喝到？先把这个问题留在心里。"
@@ -202,9 +208,9 @@
         "title": "从三幕里认字",
         "picture": "steps-story",
         "points": [
-          "喝　只　处　找",
-          "着　许　石　出",
-          "法　放　进　高"
+          "喝不着",
+          "许多　石子　想出办法",
+          "放进　升高　喝水"
         ]
       },
       "script": [
@@ -224,31 +230,43 @@
           "spotlight": "point-1"
         },
         {
-          "say": "跟我读，喝水，一只，到处，寻找。"
-        },
-        {
-          "say": "喝水的喝有口字旁。嘴巴做的事，常能在字里找线索。"
+          "say": "左边，乌鸦的嘴碰不到水，就是喝不着。着在这里读第二声。"
         },
         {
           "spotlight": "point-2"
         },
         {
-          "say": "再读，喝不着，许多，石子，出来。"
-        },
-        {
-          "say": "喝不着，就是还喝不到。这里的着读第二声。"
+          "say": "再看第二张。石子就是地上那样硬硬的小石头。"
         },
         {
           "say": "听，石。找找哪幅画有小石子。"
         },
         {
+          "say": "纸书上说许多石子。许多是很多，不是只有一颗。"
+        },
+        {
+          "say": "刚才还不知道怎么办，现在有了主意，这叫想出办法。"
+        },
+        {
+          "say": "办法就是解决难题的做法。乌鸦想用小石子把水面抬高。"
+        },
+        {
           "spotlight": "point-3"
         },
         {
-          "say": "读一读，办法，放下，进去，升高。"
+          "say": "第三张图里的手示范放，把石子从手里松开。"
         },
         {
-          "say": "我读到哪个词，你就指给我看。找，放，石。"
+          "say": "顺箭头看，石子从瓶口外来到瓶里。往里去，就是进。"
+        },
+        {
+          "say": "比较第一张和最后一张，蓝色水面往上变高了。"
+        },
+        {
+          "say": "最后一张，水碰到嘴。把水送进嘴里，就是喝。"
+        },
+        {
+          "say": "喝的左边有个口，提醒我们用了嘴。再指图说说乌鸦什么时候喝到了水。"
         },
         {
           "say": "重听一句，再看图里在做什么。"
@@ -401,13 +419,13 @@
       "widgetType": "courseware_game",
       "startImage": "channel-backdrop",
       "gameAudio": {
-        "crow-word-search": "story-stage-9",
-        "crow-word-stone": "read-and-recognize-11",
+        "crow-word-search": "story-stage-12",
+        "crow-word-stone": "read-and-recognize-9",
         "crow-word-drop": "read-radical-15",
         "crow-word-take": "read-radical-16",
         "crow-word-high": "see-it-rise-13",
         "crow-word-low": "the-bottle-problem-8",
-        "crow-words-hint": "read-and-recognize-15",
+        "crow-words-hint": "read-and-recognize-19",
         "crow-words-help": "the-bottle-problem-16",
         "crow-words-praise": "look-around-9"
       },

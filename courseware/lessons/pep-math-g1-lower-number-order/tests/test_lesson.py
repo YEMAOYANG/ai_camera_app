@@ -69,14 +69,30 @@ class NumberOrderTest(unittest.TestCase):
                          [('platformHop', 1), ('fallingTiles', 1)])
         assets = read(LESSON / 'asset-provenance.json')['assets']
         self.assertEqual(set(assets), set(lesson['images']))
-        self.assertEqual(Counter(key for row in notes['factChecks'] for key in row['images']), Counter(assets.keys()))
+        diagrams = {key for key, row in assets.items() if row['source'] == 'exact_hundred_chart_render'}
+        self.assertEqual(Counter(key for row in notes['factChecks'] for key in row['images']), Counter(diagrams))
+        illustrated = {
+            'ticket-hall': 'tickets-in-the-wind',
+            'ticket-hop': 'counting-platforms',
+            'ticket-drop': 'match-the-next-floor',
+            'ticket-robot-stand': 'counting-platforms',
+            'ticket-robot-step': 'counting-platforms',
+            'ticket-robot-jump': 'counting-platforms',
+        }
+        self.assertEqual(set(assets) - diagrams, illustrated.keys())
         for row in notes['factChecks']:
             self.assertGreaterEqual(len({source['resource'] for source in row['sources']}), 2)
             for source in row['sources']:
                 self.assertLessEqual(set(source['pageRefs']), set(notes['resources'][source['resource']]['pageRefs']))
         for key, row in assets.items():
             self.assertEqual(digest(LESSON / row['path']), row['sha256'], key)
-            self.assertEqual(digest(LESSON / row['renderSource']), row['renderSourceSha256'], key)
+            if key in diagrams:
+                self.assertEqual(digest(LESSON / row['renderSource']), row['renderSourceSha256'], key)
+            else:
+                self.assertEqual(row['kind'], 'codex-builtin-imagegen', key)
+                self.assertEqual(digest(LESSON / row['generatedSource']), row['generatedSourceSha256'], key)
+                self.assertEqual(sha256(row['prompt'].encode()).hexdigest(), row['promptSha256'], key)
+                self.assertEqual(row['usedBy'], [illustrated[key]], key)
         quiz = next(row['questions'] for row in lesson['scenes'] if row['type'] == 'quiz')
         self.assertEqual(Counter(q['answer'][0] for q in quiz), {'a': 2, 'b': 2, 'c': 2})
         actual = [q['options'][q['answer'][0]]['visual']['image'] for q in quiz]

@@ -1,0 +1,1074 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "图形的拼组",
+  "description": "在纸花房里比边长、换摆法、检查外轮廓。用同样的纸片拼出不同图形。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "陪孩子看见边与接缝，给时间试摆，再说清外形为什么会变。"
+    }
+  },
+  "images": {
+    "bench-scene": {
+      "file": "assets/bench-scene.png"
+    },
+    "bridge-bank": {
+      "file": "assets/bridge-bank.png"
+    },
+    "bridge-preview": {
+      "file": "assets/bridge-preview.png"
+    },
+    "filled-diag": {
+      "file": "assets/filled-diag.png"
+    },
+    "filled-equi": {
+      "file": "assets/filled-equi.png"
+    },
+    "filled-narrow": {
+      "file": "assets/filled-narrow.png"
+    },
+    "filled-peaked": {
+      "file": "assets/filled-peaked.png"
+    },
+    "filled-slant": {
+      "file": "assets/filled-slant.png"
+    },
+    "filled-small": {
+      "file": "assets/filled-small.png"
+    },
+    "filled-wide": {
+      "file": "assets/filled-wide.png"
+    },
+    "fold-diagonal": {
+      "file": "assets/fold-diagonal.png"
+    },
+    "fold-middle": {
+      "file": "assets/fold-middle.png"
+    },
+    "gap-diag": {
+      "file": "assets/gap-diag.png"
+    },
+    "gap-equi": {
+      "file": "assets/gap-equi.png"
+    },
+    "gap-narrow": {
+      "file": "assets/gap-narrow.png"
+    },
+    "gap-peaked": {
+      "file": "assets/gap-peaked.png"
+    },
+    "gap-slant": {
+      "file": "assets/gap-slant.png"
+    },
+    "gap-small": {
+      "file": "assets/gap-small.png"
+    },
+    "gap-wide": {
+      "file": "assets/gap-wide.png"
+    },
+    "marble-preview": {
+      "file": "assets/marble-preview.png"
+    },
+    "mosaic-scene": {
+      "file": "assets/mosaic-scene.png"
+    },
+    "paper-table": {
+      "file": "assets/paper-table.png"
+    },
+    "petal-sticker": {
+      "file": "assets/petal-sticker.png"
+    },
+    "piece-diag": {
+      "file": "assets/piece-diag.png"
+    },
+    "piece-equi": {
+      "file": "assets/piece-equi.png"
+    },
+    "piece-narrow": {
+      "file": "assets/piece-narrow.png"
+    },
+    "piece-peaked": {
+      "file": "assets/piece-peaked.png"
+    },
+    "piece-slant": {
+      "file": "assets/piece-slant.png"
+    },
+    "piece-small": {
+      "file": "assets/piece-small.png"
+    },
+    "piece-wide": {
+      "file": "assets/piece-wide.png"
+    },
+    "triangles-slanted": {
+      "file": "assets/triangles-slanted.png"
+    },
+    "triangles-two-ways": {
+      "file": "assets/triangles-two-ways.png"
+    },
+    "record-corner-design": {
+      "file": "assets/record-corner-design.png"
+    },
+    "record-row-design": {
+      "file": "assets/record-row-design.png"
+    },
+    "rect-short-result": {
+      "file": "assets/rect-short-result.png"
+    },
+    "rect-long-result": {
+      "file": "assets/rect-long-result.png"
+    },
+    "rect-other-result": {
+      "file": "assets/rect-other-result.png"
+    },
+    "v5-edge-corner": {
+      "file": "assets/v5-edge-corner.png"
+    },
+    "v5-edge-seam": {
+      "file": "assets/v5-edge-seam.png"
+    },
+    "v5-edge-overlap": {
+      "file": "assets/v5-edge-overlap.png"
+    },
+    "v5-rect-five": {
+      "file": "assets/v5-rect-five.png"
+    },
+    "v5-rect-six": {
+      "file": "assets/v5-rect-six.png"
+    },
+    "v5-rect-four": {
+      "file": "assets/v5-rect-four.png"
+    },
+    "v5-corner-fit": {
+      "file": "assets/v5-corner-fit.png"
+    },
+    "v5-corner-small": {
+      "file": "assets/v5-corner-small.png"
+    },
+    "v5-corner-narrow": {
+      "file": "assets/v5-corner-narrow.png"
+    },
+    "v5-corner-plan": {
+      "file": "assets/v5-corner-plan.png"
+    },
+    "v5-window-square": {
+      "file": "assets/v5-window-square.png"
+    },
+    "v5-window-fit": {
+      "file": "assets/v5-window-fit.png"
+    },
+    "v5-window-zigzag": {
+      "file": "assets/v5-window-zigzag.png"
+    },
+    "v5-window-outline": {
+      "file": "assets/v5-window-outline.png"
+    },
+    "v5-fold-corners": {
+      "file": "assets/v5-fold-corners.png"
+    },
+    "v5-fold-midline": {
+      "file": "assets/v5-fold-midline.png"
+    },
+    "v5-fold-other": {
+      "file": "assets/v5-fold-other.png"
+    },
+    "v5-fold-pieces": {
+      "file": "assets/v5-fold-pieces.png"
+    },
+    "v5-round-small": {
+      "file": "assets/v5-round-small.png"
+    },
+    "v5-round-point": {
+      "file": "assets/v5-round-point.png"
+    },
+    "v5-round-fit": {
+      "file": "assets/v5-round-fit.png"
+    },
+    "v5-round-plan": {
+      "file": "assets/v5-round-plan.png"
+    },
+    "four-row-view": {
+      "file": "assets/four-row-view.png"
+    },
+    "four-square-view": {
+      "file": "assets/four-square-view.png"
+    },
+    "many-triangles-view": {
+      "file": "assets/many-triangles-view.png"
+    },
+    "many-squares-view": {
+      "file": "assets/many-squares-view.png"
+    },
+    "bench-square-borders": {
+      "file": "assets/bench-square-borders.png"
+    },
+    "rabbit-ready-cutout": {
+      "file": "assets/rabbit-ready-cutout.png"
+    },
+    "rabbit-hop-cutout": {
+      "file": "assets/rabbit-hop-cutout.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "workbench",
+      "type": "slide",
+      "title": "两张纸片怎样贴在一起",
+      "template": "two-columns",
+      "data": {
+        "title": "两张纸片怎样贴在一起",
+        "left": {
+          "heading": "纸花房开工",
+          "body": "帮小禾和小满拼一块窗贴。"
+        },
+        "right": {
+          "heading": "三种摆法",
+          "body": "顺着外边走一圈。"
+        },
+        "left_picture": "bench-scene",
+        "right_picture": "bench-square-borders"
+      },
+      "script": [
+        {
+          "say": "小禾想贴一条长窗贴。我们拿两张一样大的方片试试。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "想一想，怎么摆才能让两张纸贴得紧紧的？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "先看左边。两张只挨着一个角，边还分开呢。"
+        },
+        {
+          "say": "中间这组压在一起了。外边凸出来一块。"
+        },
+        {
+          "say": "再看右边。两条整边挨紧了，纸片也没有压住对方。"
+        },
+        {
+          "say": "沿外边走一圈。横着两片，竖着一片，是长方形。"
+        },
+        {
+          "say": "里面这条接缝先不数。外面一圈才是窗贴的边。"
+        },
+        {
+          "say": "我们试试换一组纸片。还是先找能贴紧的边。"
+        }
+      ]
+    },
+    {
+      "key": "rectangle-pairs",
+      "type": "slide",
+      "title": "同样的长方形换摆法",
+      "template": "two-columns",
+      "data": {
+        "title": "同样的长方形换摆法",
+        "left": {
+          "heading": "短边贴短边",
+          "body": "先看横竖各有多长。"
+        },
+        "right": {
+          "heading": "长边贴长边",
+          "body": "再比另外一对。"
+        },
+        "left_picture": "rect-short-result",
+        "right_picture": "rect-long-result",
+        "right_picture_detail": "rect-other-result"
+      },
+      "script": [
+        {
+          "say": "小禾换成长方形纸片。换一条边来贴，会变成什么样？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图是短边相贴。两张接成长条，侧面还是一格宽。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "上面这幅换成长边相贴。先数上边，两格长。"
+        },
+        {
+          "say": "再数左边。每张一格宽，两张上下挨着，也是两格。"
+        },
+        {
+          "say": "横竖一样长，外面四个角也方方的，这回拼成正方形。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "另一对每片三格长、一格宽。长边贴上一边仍三格。"
+        },
+        {
+          "say": "另一边只有两格，还是长方形。用手比四条边。"
+        },
+        {
+          "say": "同样是贴长边，也要看看两片接起来有多宽。"
+        }
+      ]
+    },
+    {
+      "key": "replace-the-tile",
+      "type": "interactive",
+      "title": "拼好纸花桥的空位",
+      "widgetType": "courseware_game",
+      "page": "replace-the-tile",
+      "startImage": "bridge-preview",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "say": "小兔走到纸花桥前。桥上有两个空位，我先补一块。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "看上方这块，横着占两格。记住它朝哪边伸。"
+        },
+        {
+          "highlight": "#bridge-demo-slot"
+        },
+        {
+          "say": "下面这个空位也横着占两格，两头都能贴紧。"
+        },
+        {
+          "highlight": "#bridge-right"
+        },
+        {
+          "say": "用右箭头把纸片往右挪。它本来就横着，这一次不用转。"
+        },
+        {
+          "highlight": "#bridge-drop"
+        },
+        {
+          "say": "等纸片对上空位，再按落下。我做一次给你看。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#bridge-demo-slot"
+        },
+        {
+          "say": "看看两个浅格。补对时，两格都盖住，边角也贴齐。"
+        },
+        {
+          "say": "轮到你。换了纸片，先看空位的形状，再决定转不转。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "看看空位占几格。先对好方向，再把纸片放进去。"
+        },
+        {
+          "say": "先数空位的格子，再看看手里的纸片。"
+        },
+        {
+          "say": "比一比纸片和空位。转过来能对上，就按转动键。"
+        },
+        {
+          "say": "这一关的空位都补好了。看看纸片怎样贴着空位的边。"
+        }
+      ],
+      "gameAudio": {
+        "bridge-goal": "replace-the-tile-16",
+        "bridge-hint": "replace-the-tile-17",
+        "bridge-help": "replace-the-tile-18",
+        "bridge-praise": "replace-the-tile-19"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "triangle-seams",
+      "type": "slide",
+      "title": "三角纸片也能换一条边",
+      "template": "two-columns",
+      "data": {
+        "title": "三角纸片也能换一条边",
+        "left": {
+          "heading": "同一对两种摆法",
+          "body": "贴斜边，或者贴一条直角边。"
+        },
+        "right": {
+          "heading": "另两张同样的纸片",
+          "body": "换一下朝向，贴好一样长的边。"
+        },
+        "left_picture": "triangles-two-ways",
+        "right_picture": "triangles-slanted"
+      },
+      "script": [
+        {
+          "say": "换两张一样大的三角纸。你想先拿哪两条边来贴？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边第一幅，两条最长的斜边贴紧了。请沿外面走一圈。"
+        },
+        {
+          "say": "外面四条边一样长，四个角也和方片一样。"
+        },
+        {
+          "say": "旁边的大三角换了贴法。接缝在中间，两条短边贴紧了。"
+        },
+        {
+          "say": "沿外边看整体。中间那条是接缝，不算外形的边。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看右图。两张纸斜着的长边在中间贴到了一起。"
+        },
+        {
+          "say": "沿上边伸手，再沿下边伸手。它们朝同一个方向。"
+        },
+        {
+          "say": "左右那一对也这样。两对边都平行，就叫平行四边形。"
+        },
+        {
+          "say": "先想接哪条边。拼完再看外形，可能和想的不一样。"
+        }
+      ]
+    },
+    {
+      "key": "four-pieces",
+      "type": "slide",
+      "title": "还是这四张，换个排法",
+      "template": "two-columns",
+      "data": {
+        "title": "还是这四张，换个排法",
+        "left": {
+          "heading": "摆成一排",
+          "body": "把四张都用上。"
+        },
+        "right": {
+          "heading": "换个摆法",
+          "body": "比较两个外形。"
+        },
+        "left_picture": "four-row-view",
+        "right_picture": "four-square-view"
+      },
+      "script": [
+        {
+          "say": "桌上只给你四张方片。摆成一条以后，还能怎么摆？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先一张挨一张，边贴边。数一数，一共用了四张。"
+        },
+        {
+          "say": "上边走四格，侧边只走一格。外面像一根长长的带子。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看右边。两张在上，两张在下，排得一样齐。"
+        },
+        {
+          "say": "上边两格，左边也两格。这回外面成了正方形。"
+        },
+        {
+          "say": "摆法换了，纸片还是那四张。外面一圈和刚才不一样。"
+        }
+      ]
+    },
+    {
+      "key": "many-paper-pieces",
+      "type": "slide",
+      "title": "把同样的纸片摆出新图",
+      "template": "two-columns",
+      "data": {
+        "title": "把同样的纸片摆出新图",
+        "left": {
+          "heading": "三角片",
+          "body": "中间用的是哪块？"
+        },
+        "right": {
+          "heading": "方纸片",
+          "body": "上下一共用几块？"
+        },
+        "left_picture": "many-triangles-view",
+        "right_picture": "many-squares-view"
+      },
+      "script": [
+        {
+          "say": "现在多给你几张小三角片。能不能拼成一个大的？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图，下边有两张，上面有一张。中间也藏着一张。"
+        },
+        {
+          "say": "中间那张尖朝下。三条边贴住旁边三张，空处就填满了。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看右图。上面三张方片，下面三张，贴得一样齐。"
+        },
+        {
+          "say": "想想看，如果这六张排成一长排，外边会变得更长。"
+        },
+        {
+          "say": "再试一种摆法，先数用掉几张，再看看哪条外边变了。"
+        }
+      ]
+    },
+    {
+      "key": "fold-and-check",
+      "type": "slide",
+      "title": "猜一猜，剪开是两块什么",
+      "template": "two-columns",
+      "data": {
+        "title": "猜一猜，剪开是两块什么",
+        "left": {
+          "heading": "从边中间折",
+          "body": "两条对边的中点连起来。"
+        },
+        "right": {
+          "heading": "从两个角折",
+          "body": "连到对面的那个角。"
+        },
+        "left_picture": "fold-middle",
+        "right_picture": "fold-diagonal"
+      },
+      "script": [
+        {
+          "say": "小禾想把一张正方形纸，分成两张大小一样的纸片。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图。把左右边合上，折痕就落在上边和下边的正中。"
+        },
+        {
+          "say": "沿折痕分开，是两个同样的长方形。叠起来边重合。"
+        },
+        {
+          "say": "换一种折法，剪出的还会是长方形吗？先猜一猜。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图的虚线从一个角走到斜对面的角。看看箭头后面。"
+        },
+        {
+          "say": "每片都有三条边。这次得到两张一样大的三角片。"
+        },
+        {
+          "say": "还可以把两片叠起来。三个角都能对上，就一样大。"
+        },
+        {
+          "say": "再把长斜边贴回去，刚好拼回原来那张正方形。"
+        },
+        {
+          "say": "在家请大人沿折痕剪。再摆一摆，是否拼回方形？"
+        }
+      ]
+    },
+    {
+      "key": "matching-missing-piece",
+      "type": "interactive",
+      "title": "弹珠送纸片补图",
+      "widgetType": "courseware_game",
+      "page": "matching-missing-piece",
+      "startImage": "marble-preview",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "say": "小禾拿了张短纸条，要补窗贴上的空位。你来帮她看看。"
+        },
+        {
+          "highlight": "#marble-piece-view"
+        },
+        {
+          "say": "左下这块是长方形。认准它长长的边和短短的边。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "左边亮起的虚线空位，长边和短边都跟纸条一样。"
+        },
+        {
+          "say": "右边的空位更长。这张短纸条放过去，会剩下一小段。"
+        },
+        {
+          "highlight": "#marble-aim-left"
+        },
+        {
+          "say": "现在看左箭头。按住它，瞄准的点线就能往左转。"
+        },
+        {
+          "highlight": "#marble-launch"
+        },
+        {
+          "say": "点线朝着缺口时，再按发射。老师先给你看一回。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#marble-finished-view"
+        },
+        {
+          "say": "看右下刚留下的图。短纸条贴到了边，整个空位补齐了。"
+        },
+        {
+          "say": "沿外面看一圈，补好的这张图没有少个角。"
+        },
+        {
+          "say": "换你来试。先找边能贴紧的空位，瞄好了再发射。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先别急着发射。看手里的纸片，再去比虚线空位。"
+        },
+        {
+          "say": "一条条比纸片和空位的边。长短和朝向都对，再发射。"
+        },
+        {
+          "say": "这一关的缺口都补齐了。右下留着刚补好的那张。"
+        },
+        {
+          "say": "这张纸条短一些。找和它一样长、一样宽的空位。"
+        },
+        {
+          "say": "换了一张长纸条。先认准它的两条边，再瞄准。"
+        },
+        {
+          "say": "手上是大三角片。找一找哪条虚线和它的长边同样长。"
+        },
+        {
+          "say": "这次三角片小一些。比一比边长，也看看尖角朝哪儿。"
+        },
+        {
+          "say": "试着补出一个大三角。看看这块的角能接到哪里。"
+        },
+        {
+          "say": "拿这条斜着的长边去比。两端要能同时对上。"
+        },
+        {
+          "say": "尖角朝下。先找能接住这个尖角的空位，再比大小。"
+        }
+      ],
+      "gameAudio": {
+        "marble-hint": "matching-missing-piece-18",
+        "marble-help": "matching-missing-piece-19",
+        "marble-praise": "matching-missing-piece-20",
+        "width-one": "matching-missing-piece-21",
+        "width-two": "matching-missing-piece-22",
+        "half-large": "matching-missing-piece-23",
+        "half-small": "matching-missing-piece-24",
+        "peak": "matching-missing-piece-25",
+        "slope": "matching-missing-piece-26",
+        "center": "matching-missing-piece-27"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "听一听，选拼法",
+      "intro": [
+        "小禾还有几张窗贴没选好。听题，看图，想一想再选。",
+        "选好以后，可以听一听这张图为什么合适。"
+      ],
+      "questions": [
+        {
+          "id": "align-triangle-edges",
+          "skill": "整条边贴合与外形",
+          "options": {
+            "a": {
+              "label": "尖角相碰的两张三角片",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-edge-corner",
+                "alt": "尖角相碰的两张三角片"
+              }
+            },
+            "b": {
+              "label": "一绿一橙两张三角片组成的四边图",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-edge-seam",
+                "alt": "一绿一橙两张三角片组成的四边图"
+              }
+            },
+            "c": {
+              "label": "彼此盖住一小块的两张三角片",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-edge-overlap",
+                "alt": "彼此盖住一小块的两张三角片"
+              }
+            }
+          },
+          "answer": [
+            "b"
+          ],
+          "question": "两张三角片一样大。哪幅图让两条整边紧贴着？",
+          "analysis": "这两张纸的长边从头到尾都贴住了。另两组有一组只碰到角，还有一组压在一起。"
+        },
+        {
+          "id": "choose-rectangle-pair",
+          "skill": "长方形拼出正方形",
+          "options": {
+            "a": {
+              "label": "每张五格长、两格宽的一对纸片",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-rect-five",
+                "alt": "每张五格长、两格宽的一对纸片"
+              }
+            },
+            "b": {
+              "label": "每张六格长、两格宽的一对纸片",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-rect-six",
+                "alt": "每张六格长、两格宽的一对纸片"
+              }
+            },
+            "c": {
+              "label": "每张四格长、两格宽的一对纸片",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-rect-four",
+                "alt": "每张四格长、两格宽的一对纸片"
+              }
+            }
+          },
+          "answer": [
+            "c"
+          ],
+          "question": "都沿长边贴。哪一组拼起来会是正方形？",
+          "analysis": "四格长、两格宽的这一组，两张的短边接起来有四格，正好和长边一样长。"
+        },
+        {
+          "id": "match-corner-piece",
+          "skill": "按图框大小找合适的零件",
+          "options": {
+            "a": {
+              "label": "一张大三角片，直角在右下",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-corner-fit",
+                "alt": "一张大三角片，直角在右下"
+              }
+            },
+            "b": {
+              "label": "一张小三角片，直角在右下",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-corner-small",
+                "alt": "一张小三角片，直角在右下"
+              }
+            },
+            "c": {
+              "label": "一张较窄的三角片，直角在右下",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-corner-narrow",
+                "alt": "一张较窄的三角片，直角在右下"
+              }
+            }
+          },
+          "answer": [
+            "a"
+          ],
+          "question": "窗贴的虚线框里少了一块。哪张三角纸片刚好补上？",
+          "analysis": "补上的那张，直角能贴在窗贴的角上，三条边也刚好贴住缺口。",
+          "visual": {
+            "kind": "asset",
+            "image": "v5-corner-plan",
+            "alt": "长方形窗贴右下留着三角形空位"
+          }
+        },
+        {
+          "id": "fill-window-outline",
+          "skill": "同样四张换摆法",
+          "options": {
+            "a": {
+              "label": "两排，每排两张方片",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-window-square",
+                "alt": "两排，每排两张方片"
+              }
+            },
+            "b": {
+              "label": "下面三张方片，左端上面一张",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-window-fit",
+                "alt": "下面三张方片，左端上面一张"
+              }
+            },
+            "c": {
+              "label": "上下两排错开，每排两张方片",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-window-zigzag",
+                "alt": "上下两排错开，每排两张方片"
+              }
+            }
+          },
+          "answer": [
+            "b"
+          ],
+          "question": "把这四张小方片都用上。哪一种摆法能把这个窗框填满？",
+          "analysis": "窗框下面是一排三格，左边上面还多一格。这幅正好把四格填满。",
+          "visual": {
+            "kind": "asset",
+            "image": "v5-window-outline",
+            "alt": "下面三格、左端上面一格的窗框"
+          }
+        },
+        {
+          "id": "work-back-to-fold",
+          "skill": "剪开再拼回正方形",
+          "options": {
+            "a": {
+              "label": "正方形里连着两个对角的虚线",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-fold-corners",
+                "alt": "正方形里连着两个对角的虚线"
+              }
+            },
+            "b": {
+              "label": "正方形里竖直穿过中间的虚线",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-fold-midline",
+                "alt": "正方形里竖直穿过中间的虚线"
+              }
+            },
+            "c": {
+              "label": "正方形里从上边中间连到左下角的虚线",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-fold-other",
+                "alt": "正方形里从上边中间连到左下角的虚线"
+              }
+            }
+          },
+          "answer": [
+            "a"
+          ],
+          "question": "从正方形剪出这两片，应该沿哪条线剪？",
+          "analysis": "两张三角片把长斜边贴在一起，接缝就连着正方形的两个对角。",
+          "visual": {
+            "kind": "asset",
+            "image": "v5-fold-pieces",
+            "alt": "两张同样大的直角三角纸片"
+          }
+        },
+        {
+          "id": "repair-round-window",
+          "skill": "看完整轮廓反找零件",
+          "options": {
+            "a": {
+              "label": "带弯边的一张小纸片",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-round-small",
+                "alt": "带弯边的一张小纸片"
+              }
+            },
+            "b": {
+              "label": "直角三角形纸片",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-round-point",
+                "alt": "直角三角形纸片"
+              }
+            },
+            "c": {
+              "label": "两条直边和一条弯边围成的一张大纸片",
+              "visual": {
+                "kind": "asset",
+                "image": "v5-round-fit",
+                "alt": "两条直边和一条弯边围成的一张大纸片"
+              }
+            }
+          },
+          "answer": [
+            "c"
+          ],
+          "question": "花房的圆窗缺了一块。选哪张纸片，能把外面一圈补圆？",
+          "analysis": "合适的纸片两条直边贴住里面的缺口，弯边也和外圈接上。",
+          "visual": {
+            "kind": "asset",
+            "image": "v5-round-plan",
+            "alt": "圆窗留了一个缺口，外边有虚线"
+          }
+        }
+      ]
+    },
+    {
+      "key": "draw-the-two-designs",
+      "type": "slide",
+      "title": "把两种拼法画下来",
+      "template": "two-columns",
+      "data": {
+        "title": "同样三张，留两份拼法",
+        "left": {
+          "heading": "折角形窗贴",
+          "body": "方格里面也保留接缝。"
+        },
+        "right": {
+          "heading": "再拼成长条",
+          "body": "还是原来的三张。"
+        },
+        "left_picture": "record-corner-design",
+        "right_picture": "record-row-design"
+      },
+      "script": [
+        {
+          "say": "我想做一块折角形窗贴。这次选三张一样大的方纸片。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图的彩色纸片。下面两张，左边上面再放一张。"
+        },
+        {
+          "say": "看左图箭头后的简图。先画下面并排的两个方格。"
+        },
+        {
+          "say": "再在左边方格的上面，画一个同样大的方格。"
+        },
+        {
+          "say": "两个方格中间的线不擦掉。短线记下两张纸片相接的边。"
+        },
+        {
+          "say": "沿最外边走，右上角空着。这张简图能告诉别人怎样摆。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "还是这三张，把上面那张搬到下面两张的右端。"
+        },
+        {
+          "say": "这次画一排三个一样大的方格，两条里面的接缝也留下。"
+        },
+        {
+          "say": "原来用了三张，现在还是三张。外面却变成了长方形。"
+        },
+        {
+          "say": "每张的位置和相接的边都记清，就能照图重新拼。"
+        }
+      ]
+    },
+    {
+      "key": "make-your-mosaic",
+      "type": "slide",
+      "title": "带着纸片做自己的拼贴",
+      "template": "picture-points",
+      "data": {
+        "title": "带着纸片做自己的拼贴",
+        "picture": "mosaic-scene",
+        "points": [
+          "先找同长的边",
+          "再换个摆法",
+          "沿外边检查"
+        ]
+      },
+      "script": [
+        {
+          "say": "自己的窗贴想拼成什么样？你可以选几张纸片试试。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先挑两张一样大的。找两条一样长的边，把整条边贴好。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先看纸片中间有没有压住或漏空。再沿外边走一圈。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "换条边或换个方向再试，也能加到四张或更多。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "换了拼法，外边也可能变。画清接缝，别人就能照着摆。"
+        },
+        {
+          "say": "画下两种摆法。请家人听你说，哪两条边接上了。"
+        },
+        {
+          "say": "想做剪纸，就取一张正方形纸，请家人沿折痕剪开。"
+        },
+        {
+          "say": "把剪下来的两片叠一叠，再试着拼回原来的正方形。"
+        }
+      ]
+    }
+  ]
+}

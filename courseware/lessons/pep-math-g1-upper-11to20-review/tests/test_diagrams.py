@@ -58,6 +58,17 @@ class DiagramTests(unittest.TestCase):
         assert [im.getpixel((x, 143))[:3] for x in centers] == [orange, green, green, green, green, orange]
 
 
+    def test_finish_map_links_card_count_addition_and_last_slot(self):
+        with patch.object(diagrams, 'tile') as tile, patch.object(diagrams, 'word') as word:
+            diagrams.map_icons()
+        positions = [call.args[2] for call in tile.call_args_list]
+        assert sum(y < 120 and x < 164 for x, y in positions) == 10
+        assert sum(y < 120 and x > 169 for x, y in positions) == 6
+        assert sum(152 < y < 268 for _, y in positions) == 2
+        assert [x for x, y in positions if y > 299] == [300, 476]
+        assert [call.args[1] for call in word.call_args_list] == ['10＋6＝16', '16＋2＝18', 16, 17, 18]
+
+
     def test_visual_registry_is_complete_and_approved_answers_are_balanced(self):
         manifest = json.loads((LESSON / 'asset-sources.json').read_text())['assets']
         lesson = json.loads((LESSON / 'lesson.json').read_text())

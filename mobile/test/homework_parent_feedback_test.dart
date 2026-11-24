@@ -81,8 +81,9 @@ void main() {
   Future<void> open(
     WidgetTester tester,
     Map<String, dynamic> submission,
-    List<String> requests,
-  ) async {
+    List<String> requests, {
+    List<Uri>? imageRequests,
+  }) async {
     tester.view.physicalSize = const Size(390, 844);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -95,6 +96,7 @@ void main() {
       InterceptorsWrapper(
         onRequest: (request, handler) {
           if (request.responseType == ResponseType.bytes) {
+            imageRequests?.add(request.uri);
             handler.resolve(Response(requestOptions: request, data: png));
           } else {
             requests.add(request.method);
@@ -128,6 +130,156 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
+
+  testWidgets(
+    'TAL shows separate totals and opens the answer boxes on its corrected photo',
+    (tester) async {
+      final images = <Uri>[];
+      await open(
+        tester,
+        {
+          ...parentSubmission([]),
+          'talGrading': {
+            'completedPages': 1,
+            'totalPages': 1,
+            'questionSummary': {'total': 1, 'correct': 0, 'incorrect': 1},
+            'answerBoxSummary': {
+              'total': 2,
+              'correct': 1,
+              'incorrect': 0,
+              'unanswered': 1,
+            },
+          },
+          'pages': [
+            {
+              'id': 'page_1',
+              'width': 400,
+              'height': 200,
+              'talGrading': {
+                'frame': {'width': 200, 'height': 100},
+                'questions': [
+                  {
+                    'id': 'q1',
+                    'label': '3',
+                    'verdict': 'incorrect',
+                    'text': '填空',
+                    'region': {'x': 0.1, 'y': 0.1, 'width': 0.6, 'height': 0.5},
+                    'answers': [
+                      {'id': 'a1', 'verdict': 'correct', 'text': '7'},
+                      {'id': 'a2', 'verdict': 'unanswered'},
+                    ],
+                  },
+                ],
+              },
+            },
+          ],
+        },
+        [],
+        imageRequests: images,
+      );
+      expect(
+        images.any(
+          (u) =>
+              u.path.endsWith('/pages/page_1/image') &&
+              u.queryParameters['grading'] == '1',
+        ),
+        isTrue,
+      );
+      expect(find.text('整题 1 · 正确 0 · 错误 1'), findsOneWidget);
+      expect(find.text('作答框 2 · 正确 1 · 错误 0 · 未作答 1'), findsOneWidget);
+      final marker = find.byKey(const ValueKey('paper-mark-page_1-q1'));
+      await tester.ensureVisible(marker);
+      await tester.tap(marker);
+      await tester.pumpAndSettle();
+      expect(find.text('作答框 1 · 正确'), findsOneWidget);
+      expect(find.text('作答框 2 · 未作答'), findsOneWidget);
+      expect(find.text('7'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'TAL keeps original marks and shows the checked new answer on the same question',
+    (tester) async {
+      final requests = <String>[];
+      await open(tester, {
+        ...parentSubmission([]),
+        'talGrading': {
+          'completedPages': 1,
+          'totalPages': 1,
+          'correctedQuestions': 1,
+          'questionSummary': {'total': 1, 'incorrect': 1},
+          'answerBoxSummary': {'total': 2, 'correct': 1, 'incorrect': 1},
+        },
+        'pages': [
+          {
+            'id': 'page_1',
+            'width': 400,
+            'height': 200,
+            'talGrading': {
+              'frame': {'width': 400, 'height': 200},
+              'questions': [
+                {
+                  'id': 'q1',
+                  'label': '1',
+                  'verdict': 'incorrect',
+                  'correctionStatus': 'corrected',
+                  'answers': [
+                    {'answerIndex': 2, 'verdict': 'correct', 'text': '5'},
+                    {
+                      'answerIndex': 1,
+                      'verdict': 'incorrect',
+                      'text': '5',
+                      'studentCorrection': {'correct': true, 'lastAnswer': '3'},
+                    },
+                  ],
+                },
+              ],
+            },
+          },
+        ],
+      }, requests);
+      final question = find.text('第 1 题 · 错误 · 已订正');
+      await tester.ensureVisible(question);
+      await tester.tap(question);
+      await tester.pumpAndSettle();
+      expect(find.text('孩子已订正 1 / 1 道错题'), findsOneWidget);
+      expect(find.text('原作答 5 → 订正为 3'), findsOneWidget);
+      expect(find.text('作答框 2 · 正确'), findsOneWidget);
+      expect(requests, everyElement('GET'));
+    },
+  );
+
+  testWidgets(
+    'changing pages selects its counts while the paper total stays visible',
+    (tester) async {
+      Map<String, dynamic> page(String id, int questions, int answers) => {
+        'id': id,
+        'width': 400,
+        'height': 200,
+        'talGrading': {
+          'questionSummary': {'total': questions, 'correct': questions},
+          'answerBoxSummary': {'total': answers, 'correct': answers},
+        },
+      };
+      await open(tester, {
+        ...parentSubmission([]),
+        'pages': [page('first', 5, 24), page('second', 2, 44)],
+        'talGrading': {
+          'completedPages': 2,
+          'totalPages': 2,
+          'questionSummary': {'total': 7, 'correct': 7},
+          'answerBoxSummary': {'total': 68, 'correct': 68},
+        },
+      }, []);
+      expect(find.textContaining('本页作答框 24'), findsOneWidget);
+      await tester.ensureVisible(find.byTooltip('下一页'));
+      await tester.tap(find.byTooltip('下一页'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('本页作答框 44'), findsOneWidget);
+      expect(find.textContaining('本页整题 2'), findsOneWidget);
+      expect(find.textContaining('全卷作答框 68'), findsOneWidget);
+    },
+  );
 
   Future<void> expand(WidgetTester tester) async {
     await tester.ensureVisible(find.text('1. 观察第2棵树'));

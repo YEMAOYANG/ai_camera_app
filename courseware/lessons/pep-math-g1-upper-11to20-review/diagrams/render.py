@@ -1,5 +1,6 @@
 """Render this exhibition lesson's exact quantities and record image provenance."""
 
+from argparse import ArgumentParser
 from functools import lru_cache
 from hashlib import sha256
 import json
@@ -232,16 +233,31 @@ def opening_clues():
 
 
 def map_icons():
-    image, draw = board((600,380))
-    slots = [(92,148),(300,148),(508,148)]
-    for first, second in zip(slots, slots[1:]):
-        x = second[0]-77
-        draw.line((first[0]+72,148,x,148),fill=GREEN,width=8)
-        draw.polygon([(x+12,148),(x-12,133),(x-12,163)],fill=GREEN)
-    for key, point in zip(('blank-label','wood-badge','exhibit-flag'),slots):
-        tile(image,key,point,112)
-    for mark, (x,_) in zip(('16','＋2','18'),slots):
-        word(draw,mark,x,257,66,chinese=True)
+    image, draw = board((600, 425))
+    for top, bottom in ((3, 123), (152, 268), (299, 422)):
+        draw.rounded_rectangle((8, top, 591, bottom), radius=18,
+                               fill='#fff9ec', outline=GREEN, width=4)
+    for top in (124, 269):
+        draw.line((300, top, 300, top + 17), fill=GREEN, width=6)
+        draw.polygon([(289, top + 16), (311, top + 16), (300, top + 27)], fill=GREEN)
+    draw.rounded_rectangle((33, 18, 163, 108), radius=12, fill=MINT)
+    draw.rounded_rectangle((170, 18, 262, 108), radius=12, fill=PEACH)
+    for position in matrix(10, 48, 47, 25):
+        tile(image, 'blank-label', position, 22)
+    for position in matrix(6, 185, 47, 25, 3):
+        tile(image, 'blank-label', position, 22)
+    word(draw, '10＋6＝16', 410, 61, 54, chinese=True)
+    word(draw, '16＋2＝18', 268, 213, 64, chinese=True)
+    for x in (486, 541):
+        draw.ellipse((x - 22, 191, x + 22, 235), fill=PEACH, outline=ORANGE, width=3)
+        tile(image, 'blank-label', (x, 213), 37)
+    draw.line((124, 350, 476, 350), fill=GREEN, width=6)
+    for x, value in ((124, 16), (300, 17), (476, 18)):
+        color = ORANGE if value == 17 else GREEN
+        draw.ellipse((x - 16, 334, x + 16, 366), fill=color)
+        word(draw, value, x, 393, 48, fill=color)
+    for x in (300, 476):
+        tile(image, 'blank-label', (x, 325), 37)
     return image
 
 
@@ -270,7 +286,7 @@ def art():
     yield 'interior-five', strip(11,17,flags=(11,17),highlighted=range(12,17),show=range(11,18)), ['between-stops'], ['exhibit-flag']
     yield 'same-15', equations(('11＋4＝15','18－3＝15')), ['equal-result'], []
     yield 'fill-15', equations(('11＋□＝15','15－11＝4')), ['equal-result'], []
-    yield 'finish-diagram', map_icons(), ['finish-map'], ['blank-label', 'wood-badge', 'exhibit-flag']
+    yield 'finish-diagram', map_icons(), ['finish-map'], ['blank-label']
 
     for value in (14,15):
         yield f'depot-number-{value}', number_card(value,compact=True), ['depot'], []
@@ -307,11 +323,16 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def render():
+def render(only=()):
+    manifest_path = LESSON / 'asset-sources.json'
     receipt = json.loads((LESSON/'art-source'/'museum-atlas.receipt.json').read_text())
     sources = {row['assetKey']: {**row, 'file':row['path'], 'kind':'codex-builtin-imagegen'}
                for row in receipt['assets']}
+    if only:
+        sources.update(json.loads(manifest_path.read_text())['assets'])
     for key, picture, uses, parents in art():
+        if only and key not in only:
+            continue
         path = ASSETS / f'{key}.png'
         picture.save(path, optimize=True)
         sources[key] = {
@@ -321,8 +342,11 @@ def render():
             'sourceAssets': {p: sources[p]['sha256'] for p in parents},
         }
     manifest = {'schemaVersion':'mira.courseware.asset-sources.v1','assets':sources}
-    (LESSON/'asset-sources.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+    manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 
 
 if __name__ == '__main__':
-    render()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('--only', choices=['finish-diagram'], action='append', default=[],
+                        help='render the revised diagram and preserve earlier registered assets')
+    render(parser.parse_args().only)

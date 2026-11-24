@@ -1,0 +1,467 @@
+{
+  "schemaVersion": "mira.courseware.adaptation-authorship.v1",
+  "targetIdentity": {
+    "editionId": "pep-54-chinese-g1-lower-2022-standard",
+    "revisionId": "directory-f86410d4c55a777d77e310cc",
+    "nodeId": "98a24ffb-bda3-431b-9a46-e7cd765df523",
+    "unitId": "ddcac322-28ac-4353-aede-935434475bba",
+    "classHours": []
+  },
+  "sourceIdentity": {
+    "path": "courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/identity.json",
+    "sha256": "490895732a49885fc0670cae6562f95f192d04c03080b8e6437a3b65523db3c5"
+  },
+  "sourceLesson": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/lesson.json",
+    "sha256": "78966a8e9bd749b3809f7ac0b19d0163a2b277c5576633df9bc055ce992e6fd0",
+    "bytes": 45106
+  },
+  "sourceAuthorRecord": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/teaching-authorship.json",
+    "sha256": "f438806d4522eab22aead8df84290242484d7e0b5d5f0b6b1920caefa70a321b",
+    "bytes": 55076
+  },
+  "sourcePackageIdentity": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/pep-chinese-g1-lower-one-minute/release-package-v9-retelling-final/identity.json",
+    "sha256": "6f13ce9e32932e6c9aad58aca8de500d1aaa424f61ca225c3ce07b3d5939a151",
+    "bytes": 2340
+  },
+  "sourcePackageBody": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/pep-chinese-g1-lower-one-minute/release-package-v9-retelling-final/body.json",
+    "sha256": "45ec9aac1899a53eedba280a202345c264db011665bfc51cda7773ce4071fa04",
+    "bytes": 299966
+  },
+  "authors": [
+    "gpt-6.1-sol"
+  ],
+  "adapter": {
+    "agent": "/root/math_nine_resume",
+    "model": "gpt-6.1-sol",
+    "scope": "target metadata and one causal teaching sentence; source V1 and original V9 frozen; games/art/question text unchanged",
+    "actualTurnContext": {
+      "path": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-32-26-01a1fe17-fa40-7123-821c-9709a897a246.jsonl",
+      "line": 17603,
+      "rawLineSha256": "fb212557c5bed3758ca600b4c2ac48aecb7a3f50c20da174f485238e5beb3939",
+      "model": "gpt-6.1-sol",
+      "turnId": "01a207ea-f0dd-78d3-807c-d7222f9b10bc"
+    }
+  },
+  "retainedSpeechCount": 182,
+  "retainedQuestionCount": 6,
+  "retainedAssetCount": 75,
+  "contentAndGameRulesChanged": {
+    "teachingText": true,
+    "gameRules": false
+  },
+  "targetSourceLesson": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-one-minute-teaching-v2/lesson.json",
+    "sha256": "2f36d53e640331edf856f36d39311d8cb051ac9bd98ebdb754763420886118cf",
+    "bytes": 45139
+  },
+  "targetNotes": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-one-minute-teaching-v2/official-notes.json",
+    "sha256": "73183bb0828b68b90b13c353822ae9be537a8334b4f85f96c6bcce8983606447",
+    "bytes": 32912
+  },
+  "newG7Required": true,
+  "sourceOwnerFactualDecisionsReused": false,
+  "sourceAssets": [
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/alarm-bed.png",
+      "sha256": "9d4493beb5b98ec953e0fe656db6203966bcc4906286f1665ce6ce2f49fb38b0",
+      "bytes": 199159
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/sit-up.png",
+      "sha256": "fdf054082d2e6417c4022461bcb930a333a78090658ad8827c0bf90929acf9fb",
+      "bytes": 192403
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/wash-face.png",
+      "sha256": "9ef6cf676653eb2afd25dc5e8a5c3df9a67215004c79addc7796596b7cd841d2",
+      "bytes": 196321
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/eat-breakfast.png",
+      "sha256": "d11e582665a1a740e863346888d457e1178bf8e33d2f57397355115fb1b23910",
+      "bytes": 189170
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/leave-home.png",
+      "sha256": "ad8a904e851f96ea938c563d60cb8e32b31618a767baba205dded8816a01e169",
+      "bytes": 197699
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/wait-curb.png",
+      "sha256": "84039d3a86f695e151b0a851c6ed4b20697a1befff5c47cecf29b63758f4776e",
+      "bytes": 190199
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/cross-green.png",
+      "sha256": "3dbaa3bb2c7b749ec1dea9dfeba2334877d202bc1d01a7243f8c07f96c22eed4",
+      "bytes": 187993
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/miss-bus.png",
+      "sha256": "7e02d66f7bd885b1d293f251de017e7799f994bae400e9fa4038916c495ebc7a",
+      "bytes": 191745
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/empty-stop.png",
+      "sha256": "7cdfc248e76c9670c7875e41f92b80527c9db2c831a752043cdd0fa34346b4ec",
+      "bytes": 195781
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/walk-sidewalk.png",
+      "sha256": "0a8a783790f7766d8de265ae9f2ce5a13cce0f3c1308bf2974b84af47d8f59ab",
+      "bytes": 206782
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/class-door.png",
+      "sha256": "84c586cdf6099531b501abcfaae7d2ed6509848e348956e23ddfe136828f3f25",
+      "bytes": 187604
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/sorry-in-class.png",
+      "sha256": "af1a38e87cab67fbb62250317479e09a863100e1d59d0dd622f9fdbb8753472a",
+      "bytes": 191703
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/prepare-ahead.png",
+      "sha256": "3d5f46b4b4ca3976ee447cccc9125a8df3395cdd5c846ae7d350388b677ad360",
+      "bytes": 200241
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/family-minute.png",
+      "sha256": "0179ce4837e915d7965b005d14cfe723fff9c1af94ae18c251a3e6e6827a804f",
+      "bytes": 194658
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/minute-sticker.png",
+      "sha256": "b12c3ef814ac603ae67d451d323f53cc7cccc6175c648d45390d387efb2bc88f",
+      "bytes": 197860
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/morning-kit.png",
+      "sha256": "36a571d18032764b323536d3d781155e3bc97fbc413eb30f319bf394339a18d5",
+      "bytes": 195837
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/alarm-word.png",
+      "sha256": "ddb0bcc99ebf1887b5c5513f4f13c7bba7b0ace28e30cf0868ff793758e31456",
+      "bytes": 130326
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/watch-word.png",
+      "sha256": "c99ea5c6f7a9e2c3ea6e407445570eb6ff0243a9dd7debbe023db2227077e233",
+      "bytes": 123371
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/sit-word.png",
+      "sha256": "c80852d4e167b20205a7b5dc78745e784d4204da90fe3b7ce745124aa4cfad1a",
+      "bytes": 134345
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/wait-word.png",
+      "sha256": "605fffaaba8df7fa6358bea012b19b2823f887080a9413a7cf54643bc0e9fe57",
+      "bytes": 130589
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/back-carry.png",
+      "sha256": "0de79daa8c80734432d0332278f1ace0b0720637cab05a53eeb1eebae1b56c94",
+      "bytes": 132666
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/back-point.png",
+      "sha256": "aa9ceb984470ba8f57923b3cdb9d4bb198f3f00fc337953e616ec8b292a1e904",
+      "bytes": 121150
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/front-carry.png",
+      "sha256": "e572ea7c84d3f26e532a1ffc7e3438317215398c5c668bcf26fbadcc3317c968",
+      "bytes": 130208
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/empty-chair.png",
+      "sha256": "6850354d62a68624fda314678d9d45ae858c459fad9c15f95581b22fd74ae960",
+      "bytes": 109825
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/adult-timer.png",
+      "sha256": "d9890ec32e3b7a4a385392e9200e2cdea3c29b6c66f3abf7e1c296fdcdc7dc61",
+      "bytes": 136331
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/route-rover.png",
+      "sha256": "246ba888e71a9817b0a0c1fc5c51477e2f3c2956f6ea0db8b991b3ddc6528dbd",
+      "bytes": 75782
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/route-rover-pop.png",
+      "sha256": "bfeb02ecf02d27eb675337bd6fb35598981593677fa4e2890221d7f81ef2e0e3",
+      "bytes": 59460
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/word-boat.png",
+      "sha256": "81e7e51bde2ecfe6dc484fe5c6b870edd2ffd21b968fb0f433c82ec56cb6725c",
+      "bytes": 67641
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/word-boat-pop.png",
+      "sha256": "9636304cffa77e069824c04d823c01675584df0e412dee094205c72fa6870c65",
+      "bytes": 53041
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/bus-icon.png",
+      "sha256": "9a56eae7191765df90f57f2c08a19e5e9670eb90551566c0f165158f080d7252",
+      "bytes": 70151
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/route-alarm-icon.png",
+      "sha256": "5ff387a4adc0a5b17fc39de2e53b892861e5ad443f143fd0030c3876126c411e",
+      "bytes": 99287
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/bubble-effect.png",
+      "sha256": "aefe7c0539ba058f0580206280bf120a461781d165f2abcefdd7415dddf052d5",
+      "bytes": 96099
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/route-backdrop.png",
+      "sha256": "d11edbb4dc5aa60a2247c78e1178f6dd714fcb07ede510e470ed013fa7a363a2",
+      "bytes": 197925
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/word-backdrop.png",
+      "sha256": "9bce3ccf54eadff18de88e4d92edabebdde2ffedf240d8fb25601ceea0b93303",
+      "bytes": 181355
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-1-a.png",
+      "sha256": "b73ff0270e571db6869f57070731cd0385e0bc9f7ef88ec71b6e4d4430560629",
+      "bytes": 268471
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-1-b.png",
+      "sha256": "fa0ba854449ed3460deac915df15230660611c4c2132ec0da57e6e778cace517",
+      "bytes": 262473
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-1-c.png",
+      "sha256": "9e200770b0d14b2384d977a960e9ff6e252020f017d5a5b7fc6c9960e9c1cb0b",
+      "bytes": 262739
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-2-a.png",
+      "sha256": "56e5df46983071ef0751b19bf2360de38757431ad1e110487907095b4c51750a",
+      "bytes": 248963
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-2-b.png",
+      "sha256": "e6fa28b6293b212b56c1716113b4f86f5aee49ded317b1a3769e3a55bf618ab7",
+      "bytes": 252792
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-2-c.png",
+      "sha256": "e13a8cff470f11c7aa5537fc9d4968979ea97132b62f88c2166ff0e0931ddb0a",
+      "bytes": 258855
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-4-a.png",
+      "sha256": "cc53dfa8de2f742fc6316ae3d95e749de02930cff1b2b912b82bbded01bdaa07",
+      "bytes": 269426
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-4-b.png",
+      "sha256": "2a3853c64d77f231d3f4b457563ffd4f350b8c38b19848fcfa5a46aac053e05e",
+      "bytes": 258892
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-4-c.png",
+      "sha256": "ccf930648062d860f8e5db613cb2f297f4da1175f43e0c1bcaac00f4723f9a84",
+      "bytes": 266398
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-6-a.png",
+      "sha256": "9a45b1ba57ffa1651c8c52bbd97ac58b96d9521b4423eda8a624bc23ddda5bf1",
+      "bytes": 265219
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-6-b.png",
+      "sha256": "62c3cacc0d386659c2f781dbf806d0e91784d67210c81c2790eec1006f7d3253",
+      "bytes": 179051
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-6-c.png",
+      "sha256": "ee02532416082388b9866609af34c7517f3622881f49b24e564c35daeb2d7907",
+      "bytes": 272479
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/route-rise-icon.png",
+      "sha256": "93a506df309b2aad14cf3e34ab12d0c8a890858bcf2916bd8d0f5f63eda73f3a",
+      "bytes": 134306
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/route-bag-icon.png",
+      "sha256": "ff18d0eb01441a72b53447809d19a871396de5e35b0577131f8446f81981daa7",
+      "bytes": 92131
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/route-curb-icon.png",
+      "sha256": "e32b1aee1401ab9b8c6e092d1c2c6598bcee0a54ed3d28ce460b2c7acc3b7fb7",
+      "bytes": 113009
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/route-cross-icon.png",
+      "sha256": "a9bfb1b2e77edb3724ec270e200b8bc70d26ccb518e56988ded25da88fd3fa10",
+      "bytes": 102979
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/route-bus-icon.png",
+      "sha256": "954c12077bd9f9959c15b5efd5e39067560eba7f222fd41d5d8023ed246e4f6a",
+      "bytes": 95593
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/route-wait-icon.png",
+      "sha256": "61bec0df9030cd669f7f0dc9af7a87f0dc1715ba748c45f11fb2f0a31700b339",
+      "bytes": 129781
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/route-walk-icon.png",
+      "sha256": "5938a7ef2a7af993692431d0e695084460a276dbb03e863a6c11f364d57bf8ea",
+      "bytes": 98270
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/route-class-icon.png",
+      "sha256": "c5d3f8a4138abd9d9cec2ac14415a2f90956efe49301f0b32b641fb156aa16d7",
+      "bytes": 118576
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/alarm-and-bed-board.png",
+      "sha256": "f7e9922e7799496cd24d404a9aaa55748a1bb60a34885d513b4460bdc434c1d2",
+      "bytes": 184825
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/morning-routine-board.png",
+      "sha256": "19bdc9fccdab2706a75b644652a1a5a178227e40b6584e70f289cb99fb3aa095",
+      "bytes": 277376
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/crossing-board.png",
+      "sha256": "8b73d97649fc41c63c881ee316f96485648831c21a6fec18cb19c965937c524d",
+      "bytes": 121895
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/bus-walking-board.png",
+      "sha256": "0537eb06b043c80a859ec632b5e00668af73aae3a41653826eeaadb004d98ab6",
+      "bytes": 193493
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/route-rehearsal-board.png",
+      "sha256": "bb957b4808489ff7d3f65e176ec3694db0c91b0622361d332a10fc7d8d095f20",
+      "bytes": 378798
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/if-earlier-board.png",
+      "sha256": "d2cf4235ca7f1ad6334a6aa56d06b042daa2b61510f594d711e34e50224e0622",
+      "bytes": 289131
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/listening-words-board.png",
+      "sha256": "cb6211282f408dfa5a4248cd34e48b589e80bada0de1d6542eeb92b9c818aff4",
+      "bytes": 472397
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/minute-experiment-board.png",
+      "sha256": "d72cead7753f5d9250493d17ba35deab4716723d2f2fa286e52c6fb1392487f4",
+      "bytes": 119119
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/arriving-board.png",
+      "sha256": "451556d44ae3a3d44afefd5cb7e90b1e17dd88f011b77a237ef7ae115f4533e1",
+      "bytes": 147781
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/route-start.png",
+      "sha256": "5f2353bc46e7d69ee26032e0f229c7710c5791d063d6e5e938c5f4c23d3dd3ad",
+      "bytes": 97527
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/words-start.png",
+      "sha256": "604fe6e8ecd824e515f610827b4641b8159d4d65bfaddabb53462625dc736e41",
+      "bytes": 89084
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/write-yuan-che-board.png",
+      "sha256": "f6d2a7163f42c722a2e80dad352bc182439951f593f1ef2e869f44515264e5b5",
+      "bytes": 4905
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/write-deng-zhan-board.png",
+      "sha256": "1b4d8022a2c317e872a05b87cb959bf17cf59a8b6cec8029abe328722c552949",
+      "bytes": 7119
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/write-zuo-board.png",
+      "sha256": "484d0fda264ab0f22636d40ece3186a95d80486db9fdf074346ed18b046f354a",
+      "bytes": 3506
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/write-lao-shi-board.png",
+      "sha256": "271c9b3f5fd1ee48eeb31c543d04e8a783fe97ba8064bb23d076a836667f9727",
+      "bytes": 6586
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-3-a.png",
+      "sha256": "238ad819be85be002f522b576f5c8f7bf2d1251462f41e9b32e51d2c3a97ae79",
+      "bytes": 1544
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-3-b.png",
+      "sha256": "371f5164b56ddccd634547072a69b0d07dd6e164ec4e4bb3faf2e459d91eba37",
+      "bytes": 1534
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-3-c.png",
+      "sha256": "8e429979c5b66280963f488440d7437b0ea75c2acabf4471da4c49cb0e0fa2b9",
+      "bytes": 1560
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-5-a.png",
+      "sha256": "772475761eac064aee9da3cf0ea0a80e2f8ee0bdda3bc1cc51a43a169f510cdf",
+      "bytes": 1452
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-5-b.png",
+      "sha256": "821c9beadc541a2891880fdcefa1f19a073f16ad9d183c088e364f9c6692663d",
+      "bytes": 1347
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v9/assets/quiz-5-c.png",
+      "sha256": "86983afbeb45deeaeb6d674adb2bf711e42fb70174be4c8aec544d98f201e86a",
+      "bytes": 1361
+    }
+  ],
+  "priorTargetSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-one-minute-teaching-v1/lesson.json",
+    "sha256": "78966a8e9bd749b3809f7ac0b19d0163a2b277c5576633df9bc055ce992e6fd0",
+    "bytes": 45106
+  },
+  "teachingChanges": [
+    {
+      "speechId": "why-one-minute-matters-10",
+      "oldText": "赶不上车，他改成走路，路上又用了更多时间。",
+      "newText": "他等了又等，还是等不到下一班车，才决定走路；路上又用了更多时间。",
+      "reason": "include the exact textbook waiting interval before deciding to walk",
+      "authorModel": "gpt-6.1-sol",
+      "authorAgent": "/root/math_nine_resume",
+      "actualTurnContext": {
+        "path": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-32-26-01a1fe17-fa40-7123-821c-9709a897a246.jsonl",
+        "line": 18065,
+        "rawLineSha256": "5d729276d43b64e1fe54b5705de9d4914626a05ca7ac00275c47a5d6ffbdfffc",
+        "model": "gpt-6.1-sol",
+        "turnId": "01a207ea-f0dd-78d3-807c-d7222f9b10bc"
+      }
+    }
+  ]
+}

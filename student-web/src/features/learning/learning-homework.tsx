@@ -12,9 +12,9 @@ import type { Student } from "@/lib/contracts/student-session";
 import { homeworkAudioPath, homeworkDetailSchema, homeworkListSchema, type HomeworkDetail, type HomeworkItem, type HomeworkSubmission, captureTaskSchema } from "@/lib/contracts/homework";
 import { SubjectPicture } from "./learning-picture-navigation";
 import { useReviewVoice } from "./learning-reviews";
-import { HomeworkCollection, HomeworkPaperOverview, HomeworkOriginalQuestion, homeworkTutorQuestions } from "./homework-paper-overview";
+import { HomeworkCollection, HomeworkPaperOverview, HomeworkOriginalQuestion, homeworkTutorQuestions, practiceReady } from "./homework-paper-overview";
 import { HomeworkAiTutor } from "./homework-ai-tutor";
-import { homeworkAvailability, homeworkAvailabilityLabels, homeworkProcessing } from "./homework-availability";
+import { hasPracticePicture, homeworkAvailability, homeworkAvailabilityLabels, homeworkProcessing } from "./homework-availability";
 import { teacherForSubject } from "./teacher-registry";
 import { HomeworkMathText } from "./homework-math-text";
 import { homeworkStudentCopy } from "./homework-student-copy";
@@ -108,14 +108,22 @@ export function HomeworkWorkspace({ id }: { id: string }) {
   }, [activeItemId, tutorItemId, load, processing, receive]);
   function openTutor(itemId: string) {
     window.dispatchEvent(new Event("mira:learner-narration"));
+    setActiveItemId(null);
     setTutorItemId(itemId);
   }
+  function startPractice(itemId: string) {
+    setTutorItemId(null);
+    setData(value => value ? { ...value, feedback: undefined } : value);
+    setActiveItemId(itemId);
+  }
   const tutorItem = data && homeworkTutorQuestions(data.submission).find(item => item.id === tutorItemId && item.tutorAvailable);
-  if (activeItemId && data) return <HomeworkActivity id={id} initialData={data} initialItemId={activeItemId} onBackToOverview={() => { setActiveItemId(null); setData(value => value ? { ...value, feedback: undefined } : value); }} onData={receive} onTutor={itemId => { setActiveItemId(null); setTutorItemId(itemId); }} />;
+  if (activeItemId && data) return <HomeworkActivity id={id} initialData={data} initialItemId={activeItemId} onBackToOverview={() => { setActiveItemId(null); setData(value => value ? { ...value, feedback: undefined } : value); }} onData={receive} onTutor={openTutor} />;
   return <><section className="homework-workspace" hidden={!!tutorItem}>
     {error && <p role="alert" className="learning-review-error">{error}<Button size="compact" variant="quiet" onClick={() => void refresh()}><RefreshCw />再试一次</Button></p>}
-    {!data ? !error && <p role="status">正在整理原作业…</p> : <HomeworkPaperOverview key={`${id}:${data.submission.revision}`} submission={data.submission} onData={receive} onStart={itemId => { setData(value => value ? { ...value, feedback: undefined } : value); setActiveItemId(itemId); }} onTutor={openTutor} onRefresh={() => void refresh()} />}
-  </section>{data && tutorItem && <HomeworkAiTutor key={`${id}:${tutorItem.id}:${tutorItem.revision}`} submission={data.submission} item={tutorItem} startOnOpen onData={receive} onBack={() => { setTutorItemId(null); void refresh(); }} />}</>;
+    {!data ? !error && <p role="status">正在整理原作业…</p> : <HomeworkPaperOverview key={`${id}:${data.submission.revision}`} submission={data.submission} onData={receive} onStart={startPractice} onTutor={openTutor} onRefresh={() => void refresh()} />}
+  </section>{data && tutorItem && <HomeworkAiTutor key={`${id}:${tutorItem.id}:${tutorItem.revision}`} submission={data.submission} item={tutorItem} startOnOpen onData={receive}
+    onPractice={tutorItem.answerMode === "paper_box" && practiceReady(data.submission, tutorItem) ? () => startPractice(tutorItem.id) : undefined}
+    onBack={() => { setTutorItemId(null); void refresh(); }} />}</>;
 }
 
 export function HomeworkActivity({ id, initialData, initialItemId, onBackToOverview, onData, onTutor }: { id: string; initialData?: HomeworkDetail; initialItemId?: string; onBackToOverview?: () => void; onData?: (value: HomeworkDetail) => void; onTutor?: (itemId: string) => void }) {
@@ -149,7 +157,7 @@ export function HomeworkActivity({ id, initialData, initialItemId, onBackToOverv
 
   const submission = data?.submission;
   const lowReading = ["primary_1", "primary_2"].includes(submission?.gradeCode ?? "primary_1");
-  const canPractice = (item: HomeworkItem) => item.readyForStudent && (!lowReading || !!item.picture);
+  const canPractice = (item: HomeworkItem) => !!submission && item.readyForStudent && hasPracticePicture(submission, item);
   const question = submission?.items.find(item => item.id === currentId && (canPractice(item) || item.correctionStatus === "corrected"))
     ?? submission?.items.find(item => !homeworkCorrectionWorkflowDone(item.studentCorrection) && item.correctionStatus !== "corrected" && canPractice(item))
     ?? submission?.items.find(item => !homeworkCorrectionWorkflowDone(item.studentCorrection) && item.correctionStatus !== "corrected");
@@ -167,7 +175,7 @@ export function HomeworkActivity({ id, initialData, initialItemId, onBackToOverv
       if (result.status === 409) { await refresh(); throw new Error("题目已更新，请再看看当前这道题"); }
       const value = homeworkDetailSchema.parse(await read(result)); receive(value); pending.current = null;
       const item = value.submission.items.find(item => item.id === question.id);
-      if (item) play(item, operation === "answers" ? value.feedback?.audioKind ?? "retry" : response === "explanation" ? "explanation" : "hint");
+      if (item && item.answerMode !== "paper_box") play(item, operation === "answers" ? value.feedback?.audioKind ?? "retry" : response === "explanation" ? "explanation" : "hint");
     } catch (e) { setError(e instanceof Error ? e.message : "答案还没保存，请再试一次"); }
     finally { busyRef.current = false; setBusy(false); }
   }
@@ -180,7 +188,7 @@ export function HomeworkActivity({ id, initialData, initialItemId, onBackToOverv
     else setCurrentId(null);
   }
   const showingSavedAnswer = question?.correctionStatus === "corrected" && !!data?.feedback;
-  const ready = (availability === "ready" || showingSavedAnswer) && question?.readyForStudent && (!lowReading || !!question.picture);
+  const ready = (availability === "ready" || showingSavedAnswer) && question && canPractice(question);
   const teacher = teacherForSubject(null, submission?.subject ?? "math");
   const demonstrationCount = question?.explanationViewed && question.expectedAnswer !== undefined ? Number(question.expectedAnswer) : null;
   const showDemonstration = question?.picture && demonstrationCount !== null && Number.isInteger(demonstrationCount) && demonstrationCount >= 0 && demonstrationCount <= 20;
@@ -193,7 +201,21 @@ export function HomeworkActivity({ id, initialData, initialItemId, onBackToOverv
       : availability === "completed_partial" && !showingSavedAnswer ? <div className="learning-review-rest"><Check className="learning-review-state-icon" /><h2>可订正的 {submission.summary.corrected} 道题完成啦</h2><p>另外 {(submission.originalSummary?.unsupported ?? 0) + (submission.studentSummary?.unsupportedCorrection ?? 0)} 道题的原题讲解尚未准备好，尚未计作订正或全对。</p><p>你和老师一起完成的记录已保存，家长也能看到。</p><Button asChild><Link href="/learning"><Backpack />回到书包</Link></Button></div>
       : availability === "completed" && !showingSavedAnswer ? <div className="learning-review-rest"><Check className="learning-review-state-icon" /><h2>这次订正完成啦</h2><p>你和老师一起完成的记录已保存，家长也能看到。</p><Button asChild><Link href="/learning"><Backpack />回到书包</Link></Button></div>
       : !question || !ready ? <div className="learning-review-rest"><SubjectPicture subject="math" /><h2>{homeworkAvailabilityLabels[availability ?? "unavailable"]}</h2><p>{availability === "needs_check" ? "原作业已保存。可以回到原作业，选择原题请老师讲解。" : processing ? "照片已收到，老师准备好后，会在这里陪你讲解和作答。" : availability === "unsupported" ? "原作业已保存，这道原题的讲解还没准备好。" : "这份作业的图片或声音尚未准备好，再看看准备情况。"}</p><div className="learning-review-actions">{onBackToOverview && <Button size="compact" variant="secondary" onClick={onBackToOverview}><ArrowLeft />看原作业</Button>}<Button onClick={() => void refresh()}><RefreshCw />再看看</Button><Button asChild variant="secondary"><Link href="/learning"><Backpack />回到书包</Link></Button></div></div>
-      : <><div className="learning-review-progress"><span>{submission.title}</span><progress max={Math.max(1, submission.items.length)} value={submission.summary.corrected} aria-label="订正进度" /><span>{submission.summary.corrected} / {submission.items.length}</span></div>
+      : question.answerMode === "paper_box" ? <>
+        <HomeworkOriginalQuestion submission={submission} item={question} />
+        {question.tutorAvailable && onTutor && <Button size="compact" variant="secondary" disabled={busy} onClick={() => { voice.stop(); onTutor(question.id); }}><Volume2 />听原题讲解</Button>}
+        <form className="homework-answer-form" onSubmit={event => { event.preventDefault(); void send("answers", answer); }}>
+          <label htmlFor="homework-answer">第 {question.reviewContext?.answerIndex} 空的新答案</label>
+          <input id="homework-answer" value={answer} onChange={event => setAnswer(event.target.value)} inputMode={question.numericEntry ? "numeric" : "text"} maxLength={120} autoComplete="off" disabled={busy || showingSavedAnswer} />
+          {lowReading && question.numericEntry && !showingSavedAnswer && <div className="homework-digit-choices" role="group" aria-label="点数字填写答案">
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map(digit => <Button key={digit} type="button" variant="secondary" disabled={busy} aria-label={`数字 ${digit}`} onClick={() => setAnswer(value => (value + digit).slice(0, 120))}>{digit}</Button>)}
+            <Button type="button" variant="quiet" disabled={busy || !answer} onClick={() => setAnswer(value => value.slice(0, -1))}>退一格</Button>
+          </div>}
+          {!showingSavedAnswer && <Button type="submit" disabled={busy || !answer.trim()}><Check />提交订正</Button>}
+        </form>
+        {data?.feedback && <p role="status">{data.feedback.correct ? "这个空改对了，订正已保存。" : "再看看框出的位置，试一个新答案。"}</p>}
+        {showingSavedAnswer && <Button onClick={next}>继续<ArrowRight /></Button>}
+      </> : <><div className="learning-review-progress"><span>{submission.title}</span><progress max={Math.max(1, submission.items.length)} value={submission.summary.corrected} aria-label="订正进度" /><span>{submission.summary.corrected} / {submission.items.length}</span></div>
         <HomeworkOriginalQuestion submission={submission} item={question} />
         {question.tutorAvailable && onTutor && <Button size="compact" variant="secondary" onClick={() => { voice.stop(); onTutor(question.id); }}><Volume2 />{homeworkStudentCopy.originalQuestionLecture}</Button>}
         <div className="homework-teacher" aria-label={homeworkStudentCopy.correctionRegion}><Image src={teacher.avatarPath} width={76} height={76} alt={homeworkStudentCopy.teacherAlt} /><div><p>用圆片想一想原作业这道题</p><h2>{question.explanationViewed ? "听完讲解，自己再试试" : "老师陪你把这道题弄明白"}</h2><div className="homework-teacher-steps" aria-label="看题、听老师讲解、自己作答"><span><Hand />看题</span><ArrowRight /><span><Volume2 />听讲解</span><ArrowRight /><span><Check />再试试</span></div></div><Button variant="secondary" size="compact" disabled={busy || question.correctionStatus === "corrected"} onClick={() => { if (question.explanationViewed) play(question, "explanation"); else void send("actions", "explanation"); }}><Volume2 />{question.explanationViewed ? "再听老师讲" : homeworkStudentCopy.title}</Button></div>

@@ -1,0 +1,960 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "There are two footballs under my desk.",
+  "grade": 1,
+  "description": "听清球类、数量和相对位置，用图说出同伴能找到的地点。",
+  "roster": {
+    "mia": {
+      "name": "Mia 老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Jennifer",
+      "avatar": "/teachers/coco-english-v1.png",
+      "color": "#526d6d",
+      "persona": "用短口令和清楚图片，让孩子找到参照物，再自己数和说。"
+    }
+  },
+  "images": {
+    "at-bottom": {
+      "file": "assets/at-bottom.png"
+    },
+    "at-top": {
+      "file": "assets/at-top.png"
+    },
+    "ball-types": {
+      "file": "assets/ball-types.png"
+    },
+    "below-chair": {
+      "file": "assets/below-chair.png"
+    },
+    "boat": {
+      "file": "assets/boat.png"
+    },
+    "bubble-five-ping-pong-in-box": {
+      "file": "assets/bubble-five-ping-pong-in-box.png"
+    },
+    "bubble-one-basketball-on-chair": {
+      "file": "assets/bubble-one-basketball-on-chair.png"
+    },
+    "bubble-one-basketball-under-chair": {
+      "file": "assets/bubble-one-basketball-under-chair.png"
+    },
+    "bubble-one-football-under-chair": {
+      "file": "assets/bubble-one-football-under-chair.png"
+    },
+    "bubble-one-football-under-desk": {
+      "file": "assets/bubble-one-football-under-desk.png"
+    },
+    "bubble-three-ping-pong-in-box": {
+      "file": "assets/bubble-three-ping-pong-in-box.png"
+    },
+    "bubble-three-ping-pong-on-desk": {
+      "file": "assets/bubble-three-ping-pong-on-desk.png"
+    },
+    "bubble-two-basketballs-on-desk": {
+      "file": "assets/bubble-two-basketballs-on-desk.png"
+    },
+    "bubble-two-basketballs-under-desk": {
+      "file": "assets/bubble-two-basketballs-under-desk.png"
+    },
+    "bubble-two-footballs-on-desk": {
+      "file": "assets/bubble-two-footballs-on-desk.png"
+    },
+    "bubble-two-footballs-under-desk": {
+      "file": "assets/bubble-two-footballs-under-desk.png"
+    },
+    "cart": {
+      "file": "assets/cart.png"
+    },
+    "child-hat": {
+      "file": "assets/child-hat.png"
+    },
+    "child-no-hat": {
+      "file": "assets/child-no-hat.png"
+    },
+    "equipment-corner": {
+      "file": "assets/equipment-corner.png"
+    },
+    "inside-box": {
+      "file": "assets/inside-box.png"
+    },
+    "load-basketball-1": {
+      "file": "assets/load-basketball-1.png"
+    },
+    "load-basketball-2": {
+      "file": "assets/load-basketball-2.png"
+    },
+    "load-basketball-3": {
+      "file": "assets/load-basketball-3.png"
+    },
+    "load-football-1": {
+      "file": "assets/load-football-1.png"
+    },
+    "load-football-2": {
+      "file": "assets/load-football-2.png"
+    },
+    "load-football-3": {
+      "file": "assets/load-football-3.png"
+    },
+    "load-ping-pong-2": {
+      "file": "assets/load-ping-pong-2.png"
+    },
+    "load-ping-pong-3": {
+      "file": "assets/load-ping-pong-3.png"
+    },
+    "load-ping-pong-4": {
+      "file": "assets/load-ping-pong-4.png"
+    },
+    "one-basketball-on-chair": {
+      "file": "assets/one-basketball-on-chair.png"
+    },
+    "one-basketball-under-chair": {
+      "file": "assets/one-basketball-under-chair.png"
+    },
+    "opening-corner": {
+      "file": "assets/opening-corner.png"
+    },
+    "quiz-basketball": {
+      "file": "assets/quiz-basketball.png"
+    },
+    "quiz-five-pings-in-box": {
+      "file": "assets/quiz-five-pings-in-box.png"
+    },
+    "quiz-football": {
+      "file": "assets/quiz-football.png"
+    },
+    "quiz-four-pings-in-box": {
+      "file": "assets/quiz-four-pings-in-box.png"
+    },
+    "quiz-four-pings-on-desk": {
+      "file": "assets/quiz-four-pings-on-desk.png"
+    },
+    "quiz-one-basket-in-box": {
+      "file": "assets/quiz-one-basket-in-box.png"
+    },
+    "quiz-one-basket-on-desk": {
+      "file": "assets/quiz-one-basket-on-desk.png"
+    },
+    "quiz-one-foot-on-chair": {
+      "file": "assets/quiz-one-foot-on-chair.png"
+    },
+    "quiz-one-foot-under-chair": {
+      "file": "assets/quiz-one-foot-under-chair.png"
+    },
+    "quiz-ping-pong": {
+      "file": "assets/quiz-ping-pong.png"
+    },
+    "quiz-three-baskets-on-desk": {
+      "file": "assets/quiz-three-baskets-on-desk.png"
+    },
+    "quiz-three-baskets-under-desk": {
+      "file": "assets/quiz-three-baskets-under-desk.png"
+    },
+    "quiz-two-baskets-in-box": {
+      "file": "assets/quiz-two-baskets-in-box.png"
+    },
+    "quiz-two-baskets-on-desk": {
+      "file": "assets/quiz-two-baskets-on-desk.png"
+    },
+    "quiz-two-baskets-under-chair": {
+      "file": "assets/quiz-two-baskets-under-chair.png"
+    },
+    "quiz-two-footballs-on-chair": {
+      "file": "assets/quiz-two-footballs-on-chair.png"
+    },
+    "quiz-two-footballs-under-chair": {
+      "file": "assets/quiz-two-footballs-under-chair.png"
+    },
+    "quiz-two-footballs-under-desk": {
+      "file": "assets/quiz-two-footballs-under-desk.png"
+    },
+    "star": {
+      "file": "assets/star.png"
+    },
+    "three-ping-pong-in-box": {
+      "file": "assets/three-ping-pong-in-box.png"
+    },
+    "three-ping-pong-on-desk": {
+      "file": "assets/three-ping-pong-on-desk.png"
+    },
+    "two-basketballs-under-chair": {
+      "file": "assets/two-basketballs-under-chair.png"
+    },
+    "two-basketballs-under-desk": {
+      "file": "assets/two-basketballs-under-desk.png"
+    },
+    "two-footballs-on-desk": {
+      "file": "assets/two-footballs-on-desk.png"
+    },
+    "two-footballs-under-desk": {
+      "file": "assets/two-footballs-under-desk.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "a-ball-rolled-away",
+      "title": "球滚到哪儿了",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "球滚到哪儿了",
+        "picture": "opening-corner",
+        "caption": "Where are the balls?"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "体育角里有球不见了。你先找小课桌，球会在桌面上吗？"
+        },
+        {
+          "laser": "picture"
+        },
+        {
+          "say": "桌面空空的。顺着绿桌腿往下，能看见黑白球。"
+        },
+        {
+          "say": "球在课桌下面。听听老师怎么说。"
+        },
+        {
+          "say": "The footballs are under the desk."
+        },
+        {
+          "say": "如果只说那里，同伴还得猜。说出桌子，他就知道去哪儿找。"
+        },
+        {
+          "say": "你还可以告诉同伴是什么球、有几个。我们先来认球。"
+        }
+      ]
+    },
+    {
+      "key": "recognize-the-balls",
+      "title": "听球名，找哪一只",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "听球名，找哪一只",
+        "picture": "ball-types",
+        "points": [
+          "Football",
+          "Basketball",
+          "Ping-pong ball"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "你看到哪只是黑白相间的？用手指找一找。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边这只黑白相间，我们在球场上踢它。"
+        },
+        {
+          "say": "听到 football，就找图上有黑白块的球。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "中间橙色球上有弯弯的黑线。"
+        },
+        {
+          "say": "basketball 就是这只橙球。指给我看。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "右边这只小小的，表面是黄色的。"
+        },
+        {
+          "say": "这只小球叫 ping-pong ball。"
+        },
+        {
+          "say": "听到球名时，先看花纹和大小。找对了球，再数几只。"
+        }
+      ]
+    },
+    {
+      "key": "compare-the-tabletop",
+      "title": "两只球，位置变了",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "两只球，位置变了",
+        "left": {
+          "heading": "桌面上的球",
+          "body": "on the desk"
+        },
+        "left_picture": "two-footballs-on-desk",
+        "right": {
+          "heading": "桌子下的球",
+          "body": "under the desk"
+        },
+        "right_picture": "two-footballs-under-desk"
+      },
+      "script": [
+        {
+          "say": "两张图都是两只足球。哪张图的球碰着桌面？先看看。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图，桌面托着足球。这就叫 on the desk。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图里，桌面在球上方，球在两条桌腿之间。"
+        },
+        {
+          "say": "这就叫 under the desk。假如这是我的桌子，我会这样说。"
+        },
+        {
+          "say": "There are two footballs under my desk."
+        },
+        {
+          "say": "两只球的数量没变。你听见 on 还是 under，决定该看哪张。"
+        }
+      ]
+    },
+    {
+      "key": "one-chair-two-counts",
+      "title": "同一把椅子，数出几只",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "同一把椅子，数出几只",
+        "left": {
+          "heading": "椅子下一只",
+          "body": "There is"
+        },
+        "left_picture": "one-basketball-under-chair",
+        "right": {
+          "heading": "椅子下两只",
+          "body": "There are"
+        },
+        "right_picture": "two-basketballs-under-chair"
+      },
+      "script": [
+        {
+          "say": "两组球都在椅子下。说给同伴听时，哪一个词要跟着数量变？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图一只橙球，指一下就数完了。开头用 There is。"
+        },
+        {
+          "say": "There's one basketball under the chair."
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看右图，一只、两只。这里有两只橙球，开头就用 There are。"
+        },
+        {
+          "say": "两只都在椅子下，开头换成 There are。"
+        },
+        {
+          "say": "There are two basketballs under it."
+        },
+        {
+          "say": "把地点也接在后面，同伴就知道该数椅子下的球。"
+        }
+      ]
+    },
+    {
+      "key": "box-or-desktop",
+      "title": "三个小黄球在哪儿",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "三个小黄球在哪儿",
+        "left": {
+          "heading": "开口箱里",
+          "body": "in the box"
+        },
+        "left_picture": "three-ping-pong-in-box",
+        "right": {
+          "heading": "课桌面上",
+          "body": "on the desk"
+        },
+        "right_picture": "three-ping-pong-on-desk"
+      },
+      "script": [
+        {
+          "say": "两边都是三个小黄球。哪一组被箱沿挡住了一点？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边，三个球挨着排在箱子里面。箱沿在它们前面。"
+        },
+        {
+          "say": "Three ping-pong balls are in the box."
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边的三个球由桌面托住。它们也在一起，可位置变了。"
+        },
+        {
+          "say": "Three ping-pong balls are on the desk."
+        },
+        {
+          "say": "只听到 three 还不能选。接着听，是箱子里，还是桌子上？"
+        }
+      ]
+    },
+    {
+      "key": "aim-at-the-picture",
+      "title": "听清楚，吹泡泡",
+      "type": "interactive",
+      "page": "aim-at-the-picture",
+      "widgetType": "game",
+      "startImage": "equipment-corner",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "两张图都画篮球。先别吹泡泡，听一听球在哪里。"
+        },
+        {
+          "say": "Basketball under the chair."
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "看这张图，球在椅面下。另一张的球在椅面上。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "先把小船开到这张图下方，再按泡泡键。看泡泡往上飞。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "泡泡要飞一小会儿。小船对着那张图，泡泡才能碰到它。"
+        },
+        {
+          "say": "轮到你啦。听清是什么球、有几个、在哪儿，再开小船。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "A basketball under the chair."
+        },
+        {
+          "say": "A basketball on the chair."
+        },
+        {
+          "say": "Find three ping-pong balls in the box."
+        },
+        {
+          "say": "Two basketballs are under the desk."
+        },
+        {
+          "say": "Find a football under the chair."
+        },
+        {
+          "say": "Find three ping-pong balls on the desk."
+        },
+        {
+          "say": "A football under the desk."
+        },
+        {
+          "say": "Five ping-pong balls are in the box."
+        },
+        {
+          "say": "Find two footballs on the desk."
+        },
+        {
+          "say": "再听一遍。先认球，再听它在哪儿。"
+        },
+        {
+          "say": "看看亮起的图。对准它再吹泡泡。"
+        },
+        {
+          "say": "这一关的泡泡都碰到了相符的图。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hear-below-chair": "aim-at-the-picture-13",
+        "hear-on-chair": "aim-at-the-picture-14",
+        "hear-three-in-box": "aim-at-the-picture-15",
+        "hear-two-below-desk": "aim-at-the-picture-16",
+        "hear-foot-below-chair": "aim-at-the-picture-17",
+        "hear-three-on-desk": "aim-at-the-picture-18",
+        "hear-one-below-desk": "aim-at-the-picture-19",
+        "hear-five-in-box": "aim-at-the-picture-20",
+        "hear-two-on-desk": "aim-at-the-picture-21",
+        "hear-again": "aim-at-the-picture-22",
+        "hear-compare": "aim-at-the-picture-23",
+        "hear-win": "aim-at-the-picture-24"
+      }
+    },
+    {
+      "key": "put-on-the-hat",
+      "title": "听到口令，做哪个动作",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "听到口令，做哪个动作",
+        "left": {
+          "heading": "先听",
+          "body": "Listen"
+        },
+        "left_picture": "child-no-hat",
+        "right": {
+          "heading": "戴到头上",
+          "body": "Put on the hat."
+        },
+        "right_picture": "child-hat"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "她还没戴帽子。听到口令，你猜手要拿什么？"
+        },
+        {
+          "say": "Put on the hat."
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图，帽子现在在她头上。Put on 是把衣物穿戴到身上。"
+        },
+        {
+          "say": "听到 hat，就知道是帽子。只把帽子拿在手里，还没有戴上。"
+        },
+        {
+          "say": "你可以把手轻轻放到头顶，假装戴帽子。动作做慢一点。"
+        },
+        {
+          "say": "家里有帽子时，可以请大人说口令给你听，你再做给大人看。"
+        }
+      ]
+    },
+    {
+      "key": "bring-the-balls",
+      "title": "听口令，开车送球",
+      "type": "interactive",
+      "page": "bring-the-balls",
+      "widgetType": "game",
+      "startImage": "equipment-corner",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "送球车在下面等。先听要拿什么，再听要放在哪里。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这次要拿 two basketballs。右边这格有两只橙球。"
+        },
+        {
+          "say": "开到这格，再按包裹键。车要在格子里才能拿到球。"
+        },
+        {
+          "highlight": "#ball-load-view"
+        },
+        {
+          "say": "拿到球以后，右上角的小框会有图。用它核对拿对没有。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "我先演示到这里。你从拿球开始，再听地点口令送球。"
+        },
+        {
+          "say": "轮到你啦。先听，再决定车往哪边开。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "Find two basketballs. Take them."
+        },
+        {
+          "say": "Where next? Put them under the desk."
+        },
+        {
+          "say": "Find three ping-pong balls. Take them."
+        },
+        {
+          "say": "Where next? Put them in the box."
+        },
+        {
+          "say": "Find three footballs. Take them."
+        },
+        {
+          "say": "Where next? Put them under the chair."
+        },
+        {
+          "say": "Pick up three basketballs."
+        },
+        {
+          "say": "Where next? Put them on the desk."
+        },
+        {
+          "say": "Pick up a football."
+        },
+        {
+          "say": "Put it under the desk."
+        },
+        {
+          "say": "Find four ping-pong balls. Take them."
+        },
+        {
+          "say": "先停一停，再听是拿球还是送球。"
+        },
+        {
+          "say": "找亮起来的图标，开到那格再按包裹键。"
+        },
+        {
+          "say": "这一关的球都送到了指定位置。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "take-two-baskets": "bring-the-balls-13",
+        "place-desk-under": "bring-the-balls-14",
+        "take-three-pings": "bring-the-balls-15",
+        "place-box-in": "bring-the-balls-16",
+        "take-three-foots": "bring-the-balls-17",
+        "place-chair-under": "bring-the-balls-18",
+        "take-three-baskets": "bring-the-balls-19",
+        "place-desk-top": "bring-the-balls-20",
+        "take-a-foot": "bring-the-balls-21",
+        "place-one-desk-under": "bring-the-balls-22",
+        "take-four-pings": "bring-the-balls-23",
+        "drive-again": "bring-the-balls-24",
+        "drive-find": "bring-the-balls-25",
+        "drive-win": "bring-the-balls-26"
+      }
+    },
+    {
+      "key": "six-new-pictures",
+      "title": "听一句，找一张图",
+      "type": "quiz",
+      "intro": [
+        "看一看三张图，再听我说。选出和口令相符的那张。"
+      ],
+      "questions": [
+        {
+          "id": "pick-small-ball",
+          "question": "Point to the ping-pong ball.",
+          "options": {
+            "A": {
+              "label": "黑白足球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-football",
+                "alt": "黑白足球"
+              }
+            },
+            "B": {
+              "label": "橙色篮球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-basketball",
+                "alt": "橙色篮球"
+              }
+            },
+            "C": {
+              "label": "黄色乒乓球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-ping-pong",
+                "alt": "黄色乒乓球"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "Ping-pong ball 指小小的乒乓球。黄球没有另外两幅图的深色花纹。",
+          "skill": "认球名"
+        },
+        {
+          "id": "three-where",
+          "question": "Three basketballs on the desk.",
+          "options": {
+            "A": {
+              "label": "桌面上三只篮球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-three-baskets-on-desk",
+                "alt": "桌面上三只篮球"
+              }
+            },
+            "B": {
+              "label": "桌子下三只篮球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-three-baskets-under-desk",
+                "alt": "桌子下三只篮球"
+              }
+            },
+            "C": {
+              "label": "桌面上两只篮球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-two-baskets-on-desk",
+                "alt": "桌面上两只篮球"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "听到 three 先找三只。on the desk 指桌面托住球的那组，不选桌腿之间那组。",
+          "skill": "同时核对数量和桌面位置"
+        },
+        {
+          "id": "one-on-seat",
+          "question": "There is a football on the chair.",
+          "options": {
+            "A": {
+              "label": "椅子下的一只足球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-one-foot-under-chair",
+                "alt": "椅子下的一只足球"
+              }
+            },
+            "B": {
+              "label": "椅面上的一只足球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-one-foot-on-chair",
+                "alt": "椅面上的一只足球"
+              }
+            },
+            "C": {
+              "label": "椅面上的两只足球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-two-footballs-on-chair",
+                "alt": "椅面上的两只足球"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "There is a football 只说一只黑白球，再用 on the chair 找球放在椅面上的图。",
+          "skill": "听出一只和椅面"
+        },
+        {
+          "id": "four-inside",
+          "question": "Which box has four ping-pong balls?",
+          "options": {
+            "A": {
+              "label": "红箱里五只乒乓球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-five-pings-in-box",
+                "alt": "红箱里五只乒乓球"
+              }
+            },
+            "B": {
+              "label": "桌面上四只乒乓球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-four-pings-on-desk",
+                "alt": "桌面上四只乒乓球"
+              }
+            },
+            "C": {
+              "label": "红箱里四只乒乓球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-four-pings-in-box",
+                "alt": "红箱里四只乒乓球"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "要找 four，一、二、三、四。in the box 说明四只都在箱子里，不在桌面上。",
+          "skill": "听出箱内和数量"
+        },
+        {
+          "id": "two-below-seat",
+          "question": "Two footballs under the chair.",
+          "options": {
+            "A": {
+              "label": "椅子下两只足球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-two-footballs-under-chair",
+                "alt": "椅子下两只足球"
+              }
+            },
+            "B": {
+              "label": "课桌下两只足球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-two-footballs-under-desk",
+                "alt": "课桌下两只足球"
+              }
+            },
+            "C": {
+              "label": "椅子下两只篮球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-two-baskets-under-chair",
+                "alt": "椅子下两只篮球"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "先找两只黑白足球。under the chair 要用椅子做参照，球在椅面下面。",
+          "skill": "听清球类和参照物"
+        },
+        {
+          "id": "one-in-the-box",
+          "question": "There is a basketball in the box.",
+          "options": {
+            "A": {
+              "label": "红箱里两只篮球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-two-baskets-in-box",
+                "alt": "红箱里两只篮球"
+              }
+            },
+            "B": {
+              "label": "红箱里一只篮球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-one-basket-in-box",
+                "alt": "红箱里一只篮球"
+              }
+            },
+            "C": {
+              "label": "桌面上一只篮球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-one-basket-on-desk",
+                "alt": "桌面上一只篮球"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "a basketball 是一只橙色篮球。in the box 还说明这只球放在箱子里面。",
+          "skill": "辨单数和位置"
+        }
+      ]
+    },
+    {
+      "key": "give-someone-directions",
+      "title": "自己摆，说给家人听",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "自己摆，说给家人听",
+        "left": {
+          "heading": "椅面上",
+          "body": "on the chair"
+        },
+        "left_picture": "one-basketball-on-chair",
+        "right": {
+          "heading": "课桌下",
+          "body": "under the desk"
+        },
+        "right_picture": "two-basketballs-under-desk"
+      },
+      "script": [
+        {
+          "say": "家人闭上眼，你能用一句话告诉他球在哪儿吗？先练一遍。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这只篮球在椅面上。只有一只，用 There is。"
+        },
+        {
+          "say": "On the chair, there's one basketball."
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "那一组有两只篮球。先数两只，用 There are，再告诉同伴是桌下。"
+        },
+        {
+          "say": "There are two balls under the desk."
+        },
+        {
+          "say": "在家可以用纸球摆一摆。家人只听你的话，试着指给你看。"
+        },
+        {
+          "say": "他要是指偏了，就再补一句：球跟哪件东西挨着，放在什么地方。"
+        }
+      ]
+    }
+  ]
+}

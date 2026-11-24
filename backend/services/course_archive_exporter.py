@@ -21,6 +21,8 @@ import uuid
 import zipfile
 
 from content.textbook_review_evidence import restore_review_text
+from content.courseware_release import (ADJUDICATED_LIGHT_SCHEMA, OWNER_DECISION_EVIDENCE_KEYS,
+                                        validate_frozen_owner_adjudication)
 from scripts import course_storage_releases as releases
 from services.course_media_object_store import CourseMediaObjectStore
 from services.course_file_store import (CourseFileStore, CourseFileStorageError, course_bytes, course_exists,
@@ -1340,7 +1342,7 @@ class CourseArchiveExporter:
             "schemaVersion", "source", "gates", "confirmation", "evidence"}
             and light.get("schemaVersion") in {
                 "mira.courseware.light-release.v1", "mira.courseware.light-release.v2",
-                "mira.courseware.light-release.v3"},
+                "mira.courseware.light-release.v3", ADJUDICATED_LIGHT_SCHEMA},
             "light_release_schema_invalid")
         source = light.get("source")
         _require(isinstance(source, dict) and set(source) == {"stageId", "bodySha256"}
@@ -1357,13 +1359,20 @@ class CourseArchiveExporter:
         evidence = light.get("evidence")
         evidence_keys = {"notesSha256", "briefSha256", "receiptSha256", "verificationSha256"}
         if light["schemaVersion"] in {
-                "mira.courseware.light-release.v2", "mira.courseware.light-release.v3"}:
+                "mira.courseware.light-release.v2", "mira.courseware.light-release.v3", ADJUDICATED_LIGHT_SCHEMA}:
             evidence_keys.add("playReceiptSha256")
         if light["schemaVersion"] == "mira.courseware.light-release.v3":
             evidence_keys.add("waiverSha256")
+        elif light["schemaVersion"] == ADJUDICATED_LIGHT_SCHEMA:
+            evidence_keys.update(OWNER_DECISION_EVIDENCE_KEYS)
         _require(isinstance(evidence, dict) and set(evidence) == evidence_keys
             and all(isinstance(value, str) and re.fullmatch(r"[a-f0-9]{64}", value)
                     for value in evidence.values()), "light_release_evidence_invalid")
+        if light["schemaVersion"] == ADJUDICATED_LIGHT_SCHEMA:
+            try:
+                validate_frozen_owner_adjudication(frozen)
+            except (KeyError, TypeError, ValueError) as exc:
+                raise CourseArchiveError("light_release_owner_decisions_invalid") from exc
 
     def _textbook_snapshot(self, conn, key):
         build, course, release, manifest = releases._validated_release(conn, key)

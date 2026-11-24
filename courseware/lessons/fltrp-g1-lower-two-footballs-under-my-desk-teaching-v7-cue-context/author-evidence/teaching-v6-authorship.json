@@ -1,0 +1,835 @@
+{
+  "schemaVersion": "mira.courseware.scoped-authorship.v1",
+  "identity": {
+    "editionId": "smartedu-english-six-year-g1-lower-sync-c8ae9406",
+    "revisionId": "directory-057e330e9b4c19ff0e6ab21e",
+    "nodeId": "450ced2f-2bc4-3baf-8521-07ad0e231720",
+    "teachingRevision": "3"
+  },
+  "authoredAt": "2026-11-21T19:18:53.268717+00:00",
+  "method": "independent_direct_authoring_from_official_context_and_current_pictures",
+  "newAuthor": {
+    "model": "gpt-6.1-sol",
+    "sessionArtifact": {
+      "sessionId": "01a1fe16-cf59-7c91-8a62-335d2ce9af2d",
+      "turnId": "01a1ff3a-849b-7320-8ff1-576265a66765",
+      "turnContextLine": 4845,
+      "turnContextSha256": "9e3684bb01b4e57fde5b666f1ac7f0e39d688cf78405a6c3feacb165d947e775",
+      "turnContextRawLineSha256IncludingLF": "1a52a4d6d98da9d6d4b893c79c453ded4bdb77878782079b34f07547ae0433bd",
+      "recordedAt": "2026-11-21T18:17:48.506Z",
+      "evidenceFile": "author-evidence/teaching-v5-turn-context.json"
+    },
+    "scope": [
+      {
+        "speechId": "a-ball-rolled-away-6",
+        "priorTextSha256": "2920e3d6e5001033c91c7e444156d6135f6c5ec2699973ac65d24203daf08cfa",
+        "newTextSha256": "3436575aa38846fa4a2bf149e1f80e0c2f6744cad15913ea2b6859dbd9f336f9",
+        "newText": "The footballs are under the desk.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "recognize-the-balls-5",
+        "priorTextSha256": "d8704e47a3a641a34e03f186018a368bb6a96829738dfe8e2d2489cf4ff5f9e7",
+        "newTextSha256": "fb7460f980d4b9d3f8727c67d5c9ac2b1dbca32c7cf4dbf892ec24786a3ca5bf",
+        "newText": "听到 football，就找图上有黑白块的球。",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "recognize-the-balls-8",
+        "priorTextSha256": "97a80f52f3036492be74d74cbb11e356d2c1e544ab15f8a5009c528c751350a6",
+        "newTextSha256": "018c120dd47d4b0fda06cb608f9de29aa321b13254ff26988b073cd413548b55",
+        "newText": "basketball 就是这只橙球。指给我看。",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "recognize-the-balls-11",
+        "priorTextSha256": "d6871e6b18de502cca401a5354ac7d61d3aab96ee2a2d6c4ee0796a203d7c0cc",
+        "newTextSha256": "7ce9d9c12858710e84bfefd3b30f5522a2190e11dc021ac7e599af043c715316",
+        "newText": "这只小球叫 ping-pong ball。",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "one-chair-two-counts-4",
+        "priorTextSha256": "24eca38c35297b321a8900ad57431d90843181bc7062164e0a667358238b2794",
+        "newTextSha256": "636c97c9efdb9118d8d0489979b547fcc723ec60ada2c9c671e22ae7ba397e96",
+        "newText": "There's one basketball under the chair.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "one-chair-two-counts-7",
+        "priorTextSha256": "01bee9127a4e250e46b3f5f15af8dd5a7a102e19dfdace7d0b751861134ae628",
+        "newTextSha256": "ef8615a10e65452293fb46923709a3897c57f5b9caf87d79e9f0f9dc81ef8bc3",
+        "newText": "两只都在椅子下，开头换成 There are。",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "one-chair-two-counts-8",
+        "priorTextSha256": "d39ee011eeb176468387c808b9611018bb2ad457fb9dec332f4c2b8ec6426735",
+        "newTextSha256": "0ac13e0dadfd2a393a600d2d4728837b5cac66b11d7fc959c40fcd88d6ae3db7",
+        "newText": "There are two basketballs under it.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "box-or-desktop-4",
+        "priorTextSha256": "3beacea75744c6dcaa40f363019dee0d3ba7de2fbcbf25f6ac2af7fe84cd519a",
+        "newTextSha256": "cce83b624bcded316f5aaea3dd6acd52994aa6861003f5932acec5e904ee827e",
+        "newText": "Three ping-pong balls are in the box.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "box-or-desktop-7",
+        "priorTextSha256": "61eea4bb07592735105154fc8018c7767967e03a3e6f28e6a206c1dde41abec1",
+        "newTextSha256": "eb3f0535085d4ca5138a15a26f30427fe2120f9ad3225d06da07a62d9cca4c9d",
+        "newText": "Three ping-pong balls are on the desk.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "aim-at-the-picture-16",
+        "priorTextSha256": "5b393cb1c95390c9c2fd054ac9f4f6ecaa6d3b4713dc7ba1d6999687c11f4ba6",
+        "newTextSha256": "400f7e4b6c66b9ed0bfb274bf1119a3dc5ff5cae3005e0bdfb7b1ed5514ff84f",
+        "newText": "Two basketballs are under the desk.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "aim-at-the-picture-20",
+        "priorTextSha256": "0586c21db40d0f4af1914f4d5e9ded805c53768a03ba7aa1783206883b120df9",
+        "newTextSha256": "9064e6133643ed652150d737939c87180a95a25c19672b630d7940a6ff64f7cf",
+        "newText": "Five ping-pong balls are in the box.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "bring-the-balls-13",
+        "priorTextSha256": "5c7d59cd83304a5243d180084a9aca29304e1403e733c301bf5d7a7a6e2a9b26",
+        "newTextSha256": "62fb6a297e86c78295c3d18d746b101e945af0cfa4bb992aacfe9430118917a8",
+        "newText": "Find two basketballs. Take them.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "bring-the-balls-14",
+        "priorTextSha256": "04fbe01b123ae000ee6da8efa5108a6aab98695c13a9dcaf5b077db21dcd6d93",
+        "newTextSha256": "331a1dce81e589b4a65dc85315219ded9440e76cde92e7a8892417339c018177",
+        "newText": "Where next? Put them under the desk.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "bring-the-balls-15",
+        "priorTextSha256": "8fef6f8322bbbf5145eac4b5fa1ec08bf06fd6336f9b67e3cb50c1c5ff445ccc",
+        "newTextSha256": "3947bc1ae8b59d4d7301518dc89ce1ffec7d0a4ba538e2a95ad285e437f6c4a9",
+        "newText": "Find three ping-pong balls. Take them.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "bring-the-balls-16",
+        "priorTextSha256": "a5aeef4e8d442aeb87ba2ae841b449211e543108a4eeb90cd0548291430714d4",
+        "newTextSha256": "679b9cd3cf5d26689217af2e3d6b4d915ba1afd2dffbbfbfc415079866000508",
+        "newText": "Where next? Put them in the box.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "bring-the-balls-17",
+        "priorTextSha256": "f916eda32444f3fa5a89b591c767ee91963aadb61bc2c960a80cdd382b13eaa4",
+        "newTextSha256": "dbe74e679472b9e732cf68ee9cd7c487c1aed742d72a4e165471da793af487ed",
+        "newText": "Find three footballs. Take them.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "bring-the-balls-18",
+        "priorTextSha256": "87d7e5148a41ed432bcdcc1ddb31028dfa4d570003b2c2393ad442bfdc98d8a9",
+        "newTextSha256": "29fe3f59cb2eeb5cff5b59c6d6d2cfc00978d02c557a04055cabc48a585a6fb9",
+        "newText": "Where next? Put them under the chair.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "bring-the-balls-20",
+        "priorTextSha256": "b7685bbeb448f4ec33eb26df1a4b19ac72a0d4677af415b9410c843a1a92925f",
+        "newTextSha256": "0f9ecfa418a8d611917d5e80091ee875c074ae0e0fa47e315f758356012d4f0c",
+        "newText": "Where next? Put them on the desk.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "bring-the-balls-23",
+        "priorTextSha256": "38f0ee6ff75088c244698224228e17ecc5f8c41a2754f3aa095ce7b53dfcf67c",
+        "newTextSha256": "fdbeb45e17408c7d783e42755cac053d7aedd2c9ba8cebb254fb499ddbe37481",
+        "newText": "Find four ping-pong balls. Take them.",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "quiz_speech_5",
+        "priorTextSha256": "61bbb985cf5c616713c2a9f9684c47de91246c3dd854e8d969058bb168b36fa4",
+        "newTextSha256": "7b496de5e6f41eb8b384dc46735d94b34a597f7f4212f759ddc155aae22e8ccd",
+        "newText": "Which box has four ping-pong balls?",
+        "authorModel": "gpt-6.1-sol"
+      },
+      {
+        "speechId": "give-someone-directions-4",
+        "priorTextSha256": "21eba9c53215c379787c46d7f107337180259effc1b74f30e9acb7c7ee285c0c",
+        "newTextSha256": "9ccc77535487490932d72b6f2feb3e3bc845c925b216d67d6714786f4f8bf174",
+        "newText": "On the chair, there's one basketball.",
+        "authorModel": "gpt-6.1-sol"
+      }
+    ]
+  },
+  "retainedAuthor": {
+    "model": "gpt-6.2-sol",
+    "sessionArtifact": {
+      "sessionId": "01a1f3b1-283f-78a3-8046-a0777a664b9d",
+      "turnId": "01a1f3f9-2525-76f1-9b44-3b43da9423e9",
+      "turnContextLine": 1602,
+      "turnContextSha256": "ffee1d6c384322a5d9388d83ab212eacc589bbda828225afcbdfe63b9e6a59af",
+      "recordedAt": "2026-11-19T13:22:33.942Z"
+    },
+    "scope": [
+      {
+        "speechId": "a-ball-rolled-away-2",
+        "textSha256": "c41ae10868ebe647c879d72e0117ca2fee782f8d75c0b13ecb76d1b0ae8f03cc",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "a-ball-rolled-away-4",
+        "textSha256": "8c48a96ec4ac4d8e2b7e3dc822fd0ffefc51059d51d00096ad768314def34fd6",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "a-ball-rolled-away-5",
+        "textSha256": "c5eba6e7a3266138761d1317d68925779bb003af0cda71b085e5952a776fe923",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "a-ball-rolled-away-7",
+        "textSha256": "5bd6e8fc9b9b92d6b1f49c41acd12c57d880ee11682b56aeb8275e2ccc1cfab4",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "a-ball-rolled-away-8",
+        "textSha256": "216a798d0f28db197bfead8ebecdbfbe2f6574c29e5c160c63451e1585b83d4a",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "recognize-the-balls-2",
+        "textSha256": "a88374181323e45e2a933eba354151ebf0632f467f9f2af839e55f935158aa37",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "recognize-the-balls-4",
+        "textSha256": "e4cbbd4bbeb517a9d4f1cf64d7c0157f8482b16a248a88060442afe74e4a1628",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "recognize-the-balls-7",
+        "textSha256": "a9bb7fd1413cf27ee1ad10185c916d162c3d7e5b14557505ac9f7735c66278c2",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "recognize-the-balls-10",
+        "textSha256": "3a5e9de616c8662b8bad20586b58bfd73036fc6ad9d987726caa065ab0a63028",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "recognize-the-balls-12",
+        "textSha256": "2e9fbbbc2fef97069dee7c2ce7feb566a3325b030d0455957faf9f241ff380b0",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "compare-the-tabletop-1",
+        "textSha256": "ce610eac83c06107f512bfca1e7937e5f5208e3987f5716e99fee494ab6f1fbc",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "compare-the-tabletop-3",
+        "textSha256": "ab0d2afe0add79e4f75549e2e81d8404671fcb7dac60caae71e3f4bca2551c24",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "compare-the-tabletop-5",
+        "textSha256": "e68448e6569f6611de1f2ce3c503e18590feb0fd5c31afe0714c506411990027",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "compare-the-tabletop-6",
+        "textSha256": "9c0576eddbc0a7b3c19ab8d62b5fcda9b86d0087897942526b8f738f231701c2",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "compare-the-tabletop-7",
+        "textSha256": "b4bc147b37ee557fe7cd00ce09f46c8c6f2819bc27ab5eaa5eccc6d19bdbd23d",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "compare-the-tabletop-8",
+        "textSha256": "4dc231c29ef4f11eaca8f3d185441bce43e0b03f768273a49de1941b1f4e8519",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "one-chair-two-counts-1",
+        "textSha256": "54676deeaf7790ad4505328924f2330fee6b0c73a5b314ed0b5231e112cc9492",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "one-chair-two-counts-3",
+        "textSha256": "71c5999a96d94795151af2d4105df77d9ad09dfa80c043c8ffc8f2a8f7e3b8c1",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "one-chair-two-counts-6",
+        "textSha256": "2ce9c2fa9e2e7f7da3be9c9155a39d1b583cd498b0c0dde56182b7d7fc2896f8",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "one-chair-two-counts-9",
+        "textSha256": "329c4e7c713daa33e06d78583e4f31e28d3dbfb03d3b538dbd4ffc7ef1aee9fd",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "box-or-desktop-1",
+        "textSha256": "c446080f66ae9acbe56c07bbc3b84816f0fc2e6db550189df337ba6626b757f6",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "box-or-desktop-3",
+        "textSha256": "c80361fbaa4e65d3a67a769548b8275be63497fc326c0e293a99fb975806a15e",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "box-or-desktop-6",
+        "textSha256": "6f18098cf581e5d96a83a55d456af632481b866c6d1cf0abe12bb8b612b267f4",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "box-or-desktop-8",
+        "textSha256": "b418ad5503ab7464f978df1bf0308cf8cf30ac2a7cd6f0d48d5888a26b49f802",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-3",
+        "textSha256": "fbd7d49e2b01f6bcf98ce952f329285910d8eab02f63f81d5e7a56d7f2913101",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-4",
+        "textSha256": "d10edb682ab317cee152197bed3f09fc5d103e774bc28d70768b694dea38045b",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-6",
+        "textSha256": "6ae684fcc455675fcfe5c4cb7720ea3635328ed45f7a0d4c5132ee8ad5ebd095",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-8",
+        "textSha256": "bc73d067a62a0ec204f4035f6c07a37a38b06a42d1cb4a8d4ce4d96b91c338a6",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-10",
+        "textSha256": "32bb249b209f64f3ec3d2d44b956fea8092ca9936d8e5c34d6b19d537e6179fb",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-11",
+        "textSha256": "cd7c2b6af00433f352264eaea8a1fcb51e4880b3a849f6b4d302e6ec33544b5b",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-13",
+        "textSha256": "a01c0f15c7abad61b711245c132f31fe3a5567e2362a635c22c4560ddd5c7b7e",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-14",
+        "textSha256": "c6254959f5d6dc9fa291556d7efb7bfd2d196f26350988f9d8d942aa2d19aa2b",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-15",
+        "textSha256": "239eed3f01139e20382c06e3716e12d0e155d0b392218621c1fbad67c3f54dfa",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-17",
+        "textSha256": "61f106bf08494660d11f6d9fb524e7c617549acf16e8b4a5c8ff41477d52d313",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-18",
+        "textSha256": "f028f1e72cf9e56773cedef2b1e81d7efefcb822681c28bfea735646870ca7eb",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-19",
+        "textSha256": "b4a0c199b1c06e3e122371a0a3d988e2c9b79779a93d62d63a2ae0bb806d66be",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-21",
+        "textSha256": "5ea3a70c7b386a58d10e6705cfcfeb2d5a474d7203ed278ef1bf92feec4af13a",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-22",
+        "textSha256": "fd01866015744e7d33dccb2a4e21b6563a67a37baa03dc50291b5afb5c0cffad",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-23",
+        "textSha256": "35b39c7d67330f378aea5a5c5a5747d3969ce5163af6db80bdc7aa86096adc56",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "aim-at-the-picture-24",
+        "textSha256": "95ca86e45d91a094da2e49d7f9555c11003a097bf31ef7dd51149aaeb685f0dd",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "put-on-the-hat-2",
+        "textSha256": "c3646711463a8310d11492686d849ba930df0a6cf624a1169e77d0e6613fe091",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "put-on-the-hat-3",
+        "textSha256": "b836a2e5de1a4932bb677732c5002bd0556bbadef29334951738cb4418b7cb95",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "put-on-the-hat-5",
+        "textSha256": "da1947ba2b30ca50231286c6dbc87c226185dbf7ddb2d11e9b53cb92ed3a7dca",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "put-on-the-hat-6",
+        "textSha256": "36659e6165e4aa9659fad68c064ccbf6d94fbffdba0b02d849ec182b530026b8",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "put-on-the-hat-7",
+        "textSha256": "26fc673012251c80fe042ec39a84507c58a0557c9a33ac8e7862b882929be271",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "put-on-the-hat-8",
+        "textSha256": "ffb8b1aa5e8a34c2039f1db666e4b8881c78d34f365353350aa9918c95ab3afd",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "bring-the-balls-3",
+        "textSha256": "bc4183cda9758783f5e16136d193113c25900ba16d08191f5d4804dbe869604b",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "bring-the-balls-5",
+        "textSha256": "d8a5d9e7829aaf004049f18ed96a81b5a3dcfbd4c9df415287236ac6407b9743",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "bring-the-balls-6",
+        "textSha256": "64383738eb858ba4b1a0faa9a8456a14161f879b69efb4c5fa278c13b8c8a6bc",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "bring-the-balls-8",
+        "textSha256": "8246cb1bfd031eaad576263e4fd4e885634d884d97016ff2ceb197ce32eb09fe",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "bring-the-balls-10",
+        "textSha256": "93c56eebc2c5a6cb993d2f76a72662bfb698f975c81a0a3473ef02859e36f57b",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "bring-the-balls-11",
+        "textSha256": "77b37001563c65ec72853d6f8683de7b80261f44cd8bb51a0872188712cadb8d",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "bring-the-balls-19",
+        "textSha256": "094a18ffe9ac2732590bdd3faf476b7cc68e769edb68ec8448b5bc0191edff87",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "bring-the-balls-21",
+        "textSha256": "3312ad927af7b84b9571c55e0cc1300b659e3744a7d739fd4ff996bd11e6c629",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "bring-the-balls-22",
+        "textSha256": "56a681e117282d03dd952e7ac24d387a5ee656f5817051cc064dc4c0e82537df",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "bring-the-balls-24",
+        "textSha256": "d74e92c3450ed562ba0d250212772bfd05de82329c1d3dc4760d7cc8e080045c",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "bring-the-balls-25",
+        "textSha256": "90f5daf14481166533ed48a31afee8c4f524f31b3f6019ab5e93273ba8d658fc",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "bring-the-balls-26",
+        "textSha256": "42d71b1ad874859ff521a4af8fdaf4817b48eb56b04f68ebd8636b0d1ad4c880",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "quiz_speech_1",
+        "textSha256": "13424202789542e4fd90afc7decac3f95752ec8f82acbae6df25eee93ca6411d",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "quiz_speech_2",
+        "textSha256": "095be43ef105e28b599942148bd54e759fc55b29a92c88e724126f3952246434",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "quiz_speech_3",
+        "textSha256": "d1c2da2949f4e9a268c2aa8f01b755530163d880fb48f992b10ad294bbb1407e",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "quiz_speech_4",
+        "textSha256": "8d9334f71844ccf17dc2e4b9b2746278fa1e6e9452c089971f6fa3357263d1c7",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "quiz_speech_6",
+        "textSha256": "15822f5f29ee8ad7ab21dae867b0054b79b6a423532a647261d5c6d1cff961f7",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "quiz_speech_7",
+        "textSha256": "332b9afbe602eec7aac34ba290f661c07669b5232d587abe7905a6fba394aff9",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "give-someone-directions-1",
+        "textSha256": "d4357ea0aef4874dce754517b13d00c9e3260636df63e83184baff49150dfaea",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "give-someone-directions-3",
+        "textSha256": "cf7a19c31958ff2769f75b0ea30cce77cb758e78ed6cf9da99af54541a4e1a08",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "give-someone-directions-6",
+        "textSha256": "3e8de80fc2c5d9adeb01345f085b4385199a99777d4dc7977346f4d30652cef1",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "give-someone-directions-7",
+        "textSha256": "be585dc0b6b49f08236bfcc746bfd28dbc01e8db4cc8a9aed72a9cb37b879c46",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "give-someone-directions-8",
+        "textSha256": "e8c7fcc4af98b8c2902cc16cde19d12b06d6841afde3ca4eb21e6a72ce2fda63",
+        "voice": "Jennifer"
+      },
+      {
+        "speechId": "give-someone-directions-9",
+        "textSha256": "67aaa9ef88dd235751c1b55ec750cf69976f3805d215c8aad9df279f75da22ce",
+        "voice": "Jennifer"
+      }
+    ],
+    "evidence": {
+      "teaching-v4-lines.json": "662dc0bc76f98dcd43b1854548267de5604f78db81f2425cad967ea7df2c4a01",
+      "teaching-v4-turn-context.json": "4f5644e72500ef82885d5d1e9440c877d729cf85bc7ec076781af34b3063a0ee",
+      "teaching-v4-lesson.json": "40ae50dba567a6d3f78c70fcea5d62394eb9c8d9b7704af9f0f7df411f7bf061",
+      "teaching-v4-draft.json": "f2f90b34bec21291673a7a638102f01510cae1e7be65ff570a7755535ab13b60",
+      "teaching-v4-brief.json": "532f62242556e41598325bfae94e545cf7884ff0404f8e0b8a3e31373226c584"
+    }
+  },
+  "officialContext": {
+    "notesSha256": "6ae987754bf5cb222b1cfab0590f28b88736863dde4e855ddf9d5dfde85110f7",
+    "textbookPrintedPages": [
+      47,
+      48,
+      49
+    ],
+    "publisherDesign": {
+      "resource": "218255",
+      "rereadPages": [
+        5,
+        6,
+        7
+      ]
+    },
+    "publisherCourseware": {
+      "resource": "218247",
+      "rereadPages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    "publisherExercise": {
+      "resource": "218231",
+      "rereadPages": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "unchangedOriginalResources": "official-notes.json及原indexed-source-acquisition.json的已审读哈希沿用，未重新取得资料。"
+  },
+  "assetsAndPages": {
+    "retainedFromRevision": "teaching-v4",
+    "newIllustrationGenerated": false,
+    "changedPageCode": true,
+    "files": {
+      "asset-sources.json": "9a80fd8f8286709471b8f95f609fc61593a88bf8387104b61c975faf27801a91",
+      "diagrams/quiz_layout.py": "4d6df66755783c5dc273b0c07eac0eae8ce75bc8ac375c0a8716ed90c5eb8d41",
+      "art-source/equipment-corner.png": "b7f70c3af8d5f16d11f2ffd78b7fa40a3f463879632578c8def5a09fc4e78341",
+      "art-source/classroom-tools.png": "59906cc228183a716b42e719a0e893e1f9b812f0d20fe95b986ea7adb276c3d1",
+      "art-source/helpers.png": "950dff845b78cdd89ceaa4fbbe7e1611870846721760d19b35a9ca8530f77dc5",
+      "art-source/practice-tools.png": "848597aef4370d31f3eb709dee016ed85fa07c02f327df2477804d9eb34d28e2",
+      "assets/quiz-box.png": "6f521930f908a458bdaac4991d22730cdec289b011ea015639d9209dbcefc474",
+      "assets/bubble-one-football-under-chair.png": "959c565fd3397a3b8a3a97e54ec6ee9e696116613e2ec35cb4fc52202f54b3ee",
+      "assets/quiz-four-pings-in-box.png": "924fb9188944ea52d0dc61eb9ce10bfb2e1acb2b498c31937e23208b3cf538be",
+      "assets/load-football-1.png": "f37634550f8fdc72f5b55f174b8001dcf3d08b77ebd509c3830916701dff325b",
+      "assets/boat.png": "f87102dc12b8963805adf99f839f765754a3de03e86f9c42a38dc6865a0e0428",
+      "assets/ping-pong.png": "d52574bd78bf5b4e13912ff2eeb73535e17b8bc7224f1197d06ea1cbabc30461",
+      "assets/load-football-3.png": "1d8ef8a6bc4cff91420d52355489d17b9f020ad7dafc9b91da135cd7128d10c2",
+      "assets/load-football-2.png": "39257aa10694e8baa0e996bcbb7e28a32855d94d4e236cf34e2ec14f061d02f2",
+      "assets/quiz-one-basket-on-desk.png": "e877fcb2a92a96342174b7b73ba65ab76a4f9702d2cde44bacb6572089619b47",
+      "assets/child-hat.png": "a2f5617fae1b2d058fb4f9dd145cafb381f6bad883631ee0d64bbd1821f0476d",
+      "assets/two-basketballs-under-desk.png": "d1b963753f9240cce628c344c1f78376b61c51b4dac2189772071a12e080b133",
+      "assets/cart.png": "1bfb69ce1a548b27e46023fff1a71ca3c1f689d89ebd6e326f0d242c80a8387c",
+      "assets/quiz-three-baskets-under-desk.png": "97ac6657daa6b89adf7f3523d64c159550d7e6d499e610873e864922db73622b",
+      "assets/bubble-one-basketball-on-chair.png": "eaa2419543bc6e94b86205ebac87b1bb28adf7168a86e540123a2fee74d15e04",
+      "assets/quiz-two-footballs-under-desk.png": "7f9fcb999e52f9e5bcc9bd96291e3e8599ecb3f4807448b51bed2ad30e12f920",
+      "assets/quiz-four-pings-on-desk.png": "f16a640a2fb39d8ace3b0f3b08df36c2f03f0b6ba9006db11c54126957ab54e8",
+      "assets/quiz-one-foot-on-chair.png": "f568a46386a4579cbdad7d664c33999445dd466ce4228a3fb69cb6388d5dc46a",
+      "assets/quiz-two-footballs-under-chair.png": "dbc66018c01aeaf91a2a4beb7cab2db893f955af590a8ef18ea2f0b022f816f2",
+      "assets/quiz-two-baskets-in-box.png": "71b9e98e9693cff0a5a6034bc786be37da08ced13017859120424313b801fce2",
+      "assets/two-basketballs-under-chair.png": "d79fd6e4addbee766766dcb028e7794c6d067e36587ab18c755f3673779e712c",
+      "assets/one-football-under-chair.png": "27ac6541926a1b7bac237cf1b18e7fb4f8f56b616e991f8da5ae0317a3401779",
+      "assets/show-two-on-chair.png": "bc8d1120b4eaeb30769185785a91a40cb4332bb8e6b9833d6a86a08f5fe88875",
+      "assets/below-chair.png": "289039df55a0ff92b8e8f340fdfa6ee3b0aabc31d9dd84ea765ed95a8a77d0f2",
+      "assets/bubble-three-ping-pong-on-desk.png": "ae0b544c8ec76b401afa33512895379144cd9e798090eec9546db23f88fe1f1b",
+      "assets/five-ping-pong-in-box.png": "e54a380e26b5f2d2d6d239b39609b596e5d1a267e754781ef2914b9792cb9db5",
+      "assets/bubble-one-basketball-under-chair.png": "2d8c9d76b3b1f40330eb1163ddafd48d7d814a7a9217a54243f13fb4f10c6448",
+      "assets/one-football-under-desk.png": "b525b1aaef667bab0d0b4912169c0b9a18f5ea75b9737420f3bfc7b181c034a9",
+      "assets/at-top.png": "7b98621b1e1932085071625b45e36f0389157a45d477bd8b22964ef16d40c19b",
+      "assets/quiz-three-baskets-on-desk.png": "9889fd3823d00e7bfe8861180d15e81005913c095ca70621b80cca4829d5f7cf",
+      "assets/bubble-two-basketballs-on-desk.png": "1ae9a5ba515cc788c517ccbe86d01a5f436d85da274d4219d341eb5bc657415f",
+      "assets/equipment-corner.png": "a49462bbf6ec7042abc40050302501a21cf0871b47a2f5e629bf66cf78a4d068",
+      "assets/child-no-hat.png": "6973d7d944cd788a4d6fc49ea2e35b1f52590b74c9d434cdd631c48376c99af2",
+      "assets/bubble-five-ping-pong-in-box.png": "2536ad9d37b62fc45c4a0cfb749597eb7d9bbdb289c9e5e881fb39eca518a3a9",
+      "assets/quiz-basketball.png": "cbe6b36d9422213574ad8a1ab3d979f95645a9ecad2c796a446da26563958282",
+      "assets/two-footballs-under-desk.png": "109d8902b461a96eb8fcb993b242479052df80c95c307c13ce6b349067022bce",
+      "assets/show-three-on-desk.png": "5dd8aa9fa49b22a31dafc901baee242c896c6480b893dc8ffdc75cb20b654cb4",
+      "assets/bubble-two-footballs-on-desk.png": "daf109da392d8d7d986a63aa0111a0546fb9331a3af053e96840f2e458f0d11c",
+      "assets/opening-corner.png": "02054360e405a0d01e0d49eb80f993cd42d01b8c5cf1f93e6fa40e830432ce82",
+      "assets/quiz-two-baskets-under-chair.png": "30ca0ed0ae8d60ac159e303a63969e53700542970cd9e197ddb24ffa879b8f25",
+      "assets/three-ping-pong-on-desk.png": "d97f8aa2bbf47503fb6ef2ddf19677b8f723de98854e130378cb74a288682faa",
+      "assets/at-bottom.png": "b0c19a657370b0df58eaf8b506267ddd109a1264917d437d005f1b1624cef5e3",
+      "assets/quiz-football.png": "6c17b10b950dc17b7062a5765d11faee726c4b71de08ca8d56607e4a52bc3f49",
+      "assets/two-footballs-on-desk.png": "0105040e10b8039f9cf3971da4a234db1a2a840d31edc26c48919581a4102b5d",
+      "assets/bubble-two-basketballs-under-desk.png": "77efbbbb18dc9da8e2669bfbb4d8e5ce23f012c3149405418c66c1410de07bd9",
+      "assets/bubble-one-football-under-desk.png": "ed1d4f5d357f548f5d69bba91f54dbb8d58a0dcaba5a362d60368238ed51ac5a",
+      "assets/quiz-desk.png": "0c41c64a435d84c7f096ece0e65d24dc9ff6c83b92b9c22a9fea0a2a2f21ee93",
+      "assets/football.png": "f87c4a0042a3593e75e1abf444bc15306cbb404bf5498d9413226426aba470d5",
+      "assets/inside-box.png": "d20dc58b41eb071a0646a768ea78378b11fdef2b03c59aa4dc7ce22c2525488e",
+      "assets/two-basketballs-on-desk.png": "4df6c27767e502dc459e777a509d32f5960ebc696f2e19f968a909a2afab2cbe",
+      "assets/basketball.png": "dd5a596677dfb825f7fc9e989050b41fea561f6b1b07508a4028805e1f7214a3",
+      "assets/quiz-five-pings-in-box.png": "6a4f4e06e15948ccdf090e529e8af572b663d0c24865c0a37c6f7e7da995c2a8",
+      "assets/load-basketball-1.png": "d52dbab2bd8af991fb9d4740809553f846766c37c3cd88c5902129c2d0c3e5c3",
+      "assets/quiz-chair.png": "2d0ee00a71d4e9d9a3e0927e69a084190017f9f4be56f9815287f34970eba60a",
+      "assets/bubble-three-ping-pong-in-box.png": "44ee8eb52fc81dd6d307a327286abfa0c1fea279251ce1f0f20606015fc421ca",
+      "assets/star.png": "fdcf65d28482ac652a32caecc330e78cc71250cc1021a5defa9dc1d2c0bd6206",
+      "assets/load-ping-pong-2.png": "effdcac179f95ec6d1afd7a7a8a98abef89dbcbec9db45bf8f9904b94ad5e5e1",
+      "assets/bubble-two-footballs-under-desk.png": "bc635dfe421f77d187cc97a5d65a18686343523dd3072aab841c9ccb49d4f002",
+      "assets/quiz-two-footballs-on-chair.png": "5a62fb00a2bcb58cb562a4b91550f2589010e873845545f3a6cda219f24b6818",
+      "assets/load-basketball-3.png": "d0572a2ad8bb1a29c32007cbc855c7e0ad7b31569ba85551b1b81b77115aa22c",
+      "assets/load-basketball-2.png": "7f29be6c3130bb14a2f4c833212036c018f0b1225ad9d4b79a002e531d1da8a1",
+      "assets/quiz-ping-pong.png": "b2f715835fbb6fdf679b0f657bd86558dfadc51726ecf6db4833cb68e5baa16a",
+      "assets/load-ping-pong-3.png": "bba71939ce9726a39d7e6e677b7f86b35bd6a2a45d20ecb71ab981c52ad85cb0",
+      "assets/quiz-two-baskets-on-desk.png": "0e92512e4194ceeac3ef295da88e1b5ec1ed30ff9f2ba75cb751d3bed7310f90",
+      "assets/one-basketball-under-chair.png": "94e88abf338dc0322abebe0cb4f9941864c09935bd2395b34573932ea8562b1f",
+      "assets/quiz-one-foot-under-chair.png": "13ea7ed67b4fd76148713707a29343a2a4b52ea9ccc22690956f13397590eb99",
+      "assets/load-ping-pong-4.png": "77d3a586a13eb56ca4a2526055c3a55b4a9d702c816eb8b90bb2e78272b49f29",
+      "assets/sun-hat.png": "5575a949496baf4fc5c92fd0d4f06d817aad6ac23b84c36fb9b9df6929fce0b5",
+      "assets/three-ping-pong-in-box.png": "54c9cd5dafa182c036e396b97838b251921aabec6a8671187750dc5a3614ffea",
+      "assets/one-basketball-on-chair.png": "091d6edfccce417fcac9098eb36982d4b7af4bc71dd76b40e1c11563ed7c8974",
+      "assets/ball-types.png": "28f18721139a2e283e0360735cb9dedf13f1795668d38a7ac478e105eaa24d35",
+      "assets/quiz-one-basket-in-box.png": "bf8180b5ac874b816b4acb3b7b0dea422cc9c0ba78eadd787a168494f6c4813f"
+    }
+  },
+  "priorUnresolvedReview": [
+    {
+      "speechId": "bring-the-balls-8",
+      "status": "unresolved_runtime_evidence_required"
+    },
+    {
+      "speechId": "bring-the-balls-10",
+      "status": "unresolved_runtime_evidence_required"
+    }
+  ],
+  "priorMediaAndReceipts": "原112条PCM、旧unknown/授权0002成功链、V4的91句和G7原票不变；本候选未提交任何付费请求。",
+  "currentSourceFiles": {
+    "lesson.json": "9211481b86494e72385fe01575085df2ea95c71de171c2165cef04d8ac895ff0",
+    "brief.json": "82b8df2e7eb45123f5b390ed4eec8d0229332e549d517e93118f4f7765be7b2e",
+    "identity.json": "0ec680f146b07b08a4a8e352f144e07fea82b6768ea9c36fd69073be1e19d443",
+    "official-notes.json": "6ae987754bf5cb222b1cfab0590f28b88736863dde4e855ddf9d5dfde85110f7"
+  },
+  "presentationRevision": {
+    "revision": "teaching-v6-public-figures",
+    "authorModel": "gpt-6.1-sol",
+    "sessionArtifact": {
+      "sessionId": "01a1fe16-cf59-7c91-8a62-335d2ce9af2d",
+      "turnId": "01a1ff3a-849b-7320-8ff1-576265a66765",
+      "turnContextLine": 4845,
+      "turnContextSha256": "9e3684bb01b4e57fde5b666f1ac7f0e39d688cf78405a6c3feacb165d947e775",
+      "turnContextRawLineSha256IncludingLF": "1a52a4d6d98da9d6d4b893c79c453ded4bdb77878782079b34f07547ae0433bd",
+      "recordedAt": "2026-11-21T18:17:48.506Z",
+      "evidenceFile": "author-evidence/teaching-v5-turn-context.json"
+    },
+    "baseSourceRevision": "teaching-v5-scoped-reauthoring",
+    "wordsUnchanged": true,
+    "rulesChanged": false,
+    "showAllCurrentChoices": true,
+    "carriedAndEarnedReadFromActualWorld": true,
+    "sourceFiles": {
+      "pages/bring-the-balls.css": "e57994f3bb357e07c75242612a7a2edee2353051316a8f05acbdda522a0ce86a",
+      "pages/aim-at-the-picture.js": "02c615d75a305cbe0f19f30ed12e0fccd5e69dee2e42e8b07f8a3b38a8f33e2d",
+      "pages/aim-at-the-picture.css": "e57994f3bb357e07c75242612a7a2edee2353051316a8f05acbdda522a0ce86a",
+      "pages/bring-the-balls.js": "ab6a40e14b9f831adb4ca2efbba45d1c8fbe7095f27735da6e8ccbbf6266294c"
+    },
+    "baseSourceEvidence": {
+      "author-evidence/teaching-v5-pages/aim-at-the-picture.js": "5cd78141c6179b841658e0f5cbee5fdbd347fa2a01650657dae3b8df261f5ccf",
+      "author-evidence/teaching-v5-pages/bring-the-balls.js": "f1878ad287a63bc5b81e01bd771f70d506059dd034c26c47aedb9a76e8af4279",
+      "author-evidence/teaching-v5-pages/aim-at-the-picture.html": "3c4c9febe230b95072720dfbbc8705974e50daeda2f0cf19c489d626abccd943",
+      "author-evidence/teaching-v5-pages/bring-the-balls.html": "87d137a647bfec6cf9e323dcf8edac1d2de84931f0fae3fff402ca4c7b9e3709",
+      "author-evidence/teaching-v5-brief.json": "543d6ddd8b7b6bb8705e85fbef6c838084f3738bfd882d40df3ee079356094c1",
+      "author-evidence/teaching-v5-authorship.json": "4888e63cde19a8955f79a5583a96e8ef39f62c5a72166c25175815af162eb773"
+    },
+    "visualReview": {
+      "reviewerModel": "gpt-6.1-sol",
+      "sessionArtifact": {
+        "sessionId": "01a1fe16-cf59-7c91-8a62-335d2ce9af2d",
+        "turnId": "01a1ff3a-849b-7320-8ff1-576265a66765",
+        "turnContextLine": 6854,
+        "turnContextSha256": "86f6772c17faf37b0edf252c2c581f044b46df11ae3780cd2818913c94c91a7d",
+        "rawLineSha256IncludingLF": "edff7b478201035deb9351ff3ea6eb74e64ce96ab9fa57caed3355150ea9811a",
+        "evidenceFile": "author-evidence/teaching-v6-visual-review-turn-context.json"
+      },
+      "receiptFile": "output/courseware-lessons/fltrp-g1-lower-two-footballs-under-my-desk/prevoice-teaching-v6-public-figures/acceptance/prevoice-v6-before-critical-baselines/prevoice-native-images.json",
+      "receiptSha256": "f09f249d4d368a22faf7b9428da61e4f786e57ebf9546a83ba1099ae7034484a",
+      "capturedDraftSha256": "6e008131d3403f38e914c9ac693d832071676ff7c46503c85a88f2dd4d7526fd",
+      "scope": "Two observed initial/first-result private silent Native views; all alternatives and actual caught/carried figures. Not voiced G6, child acceptance, later levels or mastery.",
+      "baselineOrigin": "Crops of original 640x360 private silent initial PNGs. The handoff label selects the future real handoff check, not the origin phase.",
+      "checks": [
+        {
+          "checkId": "bubble-chair-ball-core",
+          "sceneId": "scene-aim-at-the-picture",
+          "observedPhase": "initial",
+          "targetId": "football-choice-0",
+          "roi": [
+            0.4,
+            0.63,
+            0.2,
+            0.32
+          ],
+          "outerPixelCrop": [
+            170,
+            150,
+            189,
+            165
+          ],
+          "baselinePath": "visual-baselines/bubble-chair-basketball.png",
+          "baselineSha256": "a1a02157bd17b6b03c6ad0851165518797a35e5d47275aae1cc2edc002e58808",
+          "originalPngFile": "output/courseware-lessons/fltrp-g1-lower-two-footballs-under-my-desk/prevoice-teaching-v6-public-figures/acceptance/prevoice-v6-before-critical-baselines/scene-aim-at-the-picture-initial.png",
+          "originalPngSha256": "db1741667c929551c8e09b0aff38b4f09c3d14536563c8368585420700b038ee"
+        },
+        {
+          "checkId": "delivery-single-ball-core",
+          "sceneId": "scene-bring-the-balls",
+          "observedPhase": "initial",
+          "targetId": "football-choice-0",
+          "roi": [
+            0.32,
+            0.27,
+            0.35,
+            0.4
+          ],
+          "outerPixelCrop": [
+            151,
+            131,
+            173,
+            151
+          ],
+          "baselinePath": "visual-baselines/delivery-single-basketball.png",
+          "baselineSha256": "70676464609c5ddfeec6092fdfd5845f40114e389d02b48747deb7e66a5810c3",
+          "originalPngFile": "output/courseware-lessons/fltrp-g1-lower-two-footballs-under-my-desk/prevoice-teaching-v6-public-figures/acceptance/prevoice-v6-before-critical-baselines/scene-bring-the-balls-initial.png",
+          "originalPngSha256": "b812e39413df26d925aac873b3edb6ea2646a02ca9803fde4688458d77217fd6"
+        },
+        {
+          "checkId": "delivery-pair-ball-core",
+          "sceneId": "scene-bring-the-balls",
+          "observedPhase": "initial",
+          "targetId": "football-choice-2",
+          "roi": [
+            0.25,
+            0.27,
+            0.35,
+            0.4
+          ],
+          "outerPixelCrop": [
+            286,
+            131,
+            308,
+            151
+          ],
+          "baselinePath": "visual-baselines/delivery-two-basketballs.png",
+          "baselineSha256": "a2984e3c087d514005109400bc4a695b7e74b98fc8bbc4a31a36bc4accf1248f",
+          "originalPngFile": "output/courseware-lessons/fltrp-g1-lower-two-footballs-under-my-desk/prevoice-teaching-v6-public-figures/acceptance/prevoice-v6-before-critical-baselines/scene-bring-the-balls-initial.png",
+          "originalPngSha256": "b812e39413df26d925aac873b3edb6ea2646a02ca9803fde4688458d77217fd6"
+        },
+        {
+          "checkId": "delivery-empty-load-frame",
+          "sceneId": "scene-bring-the-balls",
+          "observedPhase": "initial",
+          "targetId": "ball-load-view",
+          "roi": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "outerPixelCrop": [
+            299,
+            177,
+            344,
+            226
+          ],
+          "baselinePath": "visual-baselines/delivery-load-frame.png",
+          "baselineSha256": "4e1ecc15d2b296df5412a3bf56424a35bf96ed04cee409b27912845fec640846",
+          "originalPngFile": "output/courseware-lessons/fltrp-g1-lower-two-footballs-under-my-desk/prevoice-teaching-v6-public-figures/acceptance/prevoice-v6-before-critical-baselines/scene-bring-the-balls-initial.png",
+          "originalPngSha256": "b812e39413df26d925aac873b3edb6ea2646a02ca9803fde4688458d77217fd6"
+        }
+      ],
+      "capturedDraftFile": "output/courseware-lessons/fltrp-g1-lower-two-footballs-under-my-desk/prevoice-teaching-v6-public-figures/acceptance/prevoice-v6-final-bound/draft-r6-before-stable-stage.json"
+    },
+    "criticalCheckLimits": "Connected color cores protect already inspected figure size; empty load-frame check protects only the frame size. Counts, position semantics and carried-result meaning still require human inspection and voiced handoff/result acceptance.",
+    "stableStageBinding": {
+      "method": "stock build.prepare current source with original logical stage/time",
+      "stageId": "fltrp-g1-lower-two-footballs-under-my-desk-r4",
+      "createdAt": 1795095522509,
+      "priorPreparedDraft": "output/courseware-lessons/fltrp-g1-lower-two-footballs-under-my-desk/prevoice-teaching-v6-public-figures/acceptance/prevoice-v6-final-bound/draft-r6-before-stable-stage.json",
+      "priorPreparedDraftSha256": "6e008131d3403f38e914c9ac693d832071676ff7c46503c85a88f2dd4d7526fd",
+      "reason": "Avoid unchanged scene narration being re-reviewed only because media URL namespaces differ. Speech, voices, images and gameplay remain current V6."
+    }
+  }
+}

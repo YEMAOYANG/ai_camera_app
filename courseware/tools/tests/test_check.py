@@ -136,6 +136,35 @@ class CheckTests(unittest.TestCase):
         scene['actions'][0]['text'] = 'x' * 26
         self.assertEqual('warn', next(i['severity'] for i in check_classroom(self.body) if i['code'] == 'speech_too_long'))
 
+    def test_wait_for_first_demo_needs_a_compatible_game_and_a_teacher_state(self):
+        scene = self.body['scenes'][1]
+        action = {'type': 'widget_setState', 'state': {'pause': False}, 'waitForDemoResult': True}
+        scene['actions'].append(action)
+        self.assertIn('widget_demo_result_invalid', codes(check_classroom(self.body)))
+        scene['content']['html'] += "<script>const portMessage = 'mira:widget-demo-result';</script>"
+        self.assertNotIn('widget_demo_result_invalid', codes(check_classroom(self.body)))
+        action['state'] = {'demo': False, 'level': 1}
+        self.assertIn('widget_demo_result_invalid', codes(check_classroom(self.body)))
+
+    def test_held_demo_recording_cannot_reference_another_stage_or_hash(self):
+        scene = self.body['scenes'][1]
+        sha256 = 'a' * 64
+        stage_id = self.body['stage']['id']
+        url = f'/api/classroom-media/{stage_id}/media/recording-{sha256}.wav'
+        hold = {'type': 'widget_setState', 'state': {'demo': True, 'pause': True}}
+        action = {'type': 'widget_setState', 'state': {'pause': False}, 'waitForDemoResult': True,
+                  'demoRecording': {'sha256': sha256, 'audioUrl': url}}
+        scene['actions'] += [hold, action]
+        scene['content']['html'] += "<script>const port = 'mira:widget-demo-result recording-ready';</script>"
+        self.assertNotIn('widget_demo_recording_invalid', codes(check_classroom(self.body)))
+        for wrong in (f'/api/classroom-media/some-other-stage/media/recording-{sha256}.wav',
+                      url.replace(sha256, 'b' * 64)):
+            action['demoRecording']['audioUrl'] = wrong
+            self.assertIn('widget_demo_recording_invalid', codes(check_classroom(self.body)))
+        action['demoRecording']['audioUrl'] = url
+        hold['state']['pause'] = False
+        self.assertIn('widget_demo_recording_invalid', codes(check_classroom(self.body)))
+
     def test_interactive_quoted_targets(self):
         scene = self.body['scenes'][1]
         scene['actions'].extend([

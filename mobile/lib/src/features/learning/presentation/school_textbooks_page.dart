@@ -13,6 +13,7 @@ import 'package:warm_sight/src/shared/widgets/app_button.dart';
 import 'package:warm_sight/src/shared/widgets/app_screen.dart';
 import 'package:warm_sight/src/shared/widgets/app_state_view.dart';
 import 'package:warm_sight/src/shared/widgets/app_toast.dart';
+import 'package:warm_sight/src/features/learning_review/presentation/learning_page_widgets.dart';
 
 const _subjects = [
   ('chinese', '语文', '文'),
@@ -59,6 +60,7 @@ class SchoolTextbooksPage extends ConsumerWidget {
     }
     if (state != null) {
       return AppScreen(
+        compactHeader: true,
         title: '学校教材',
         fixedHeader: true,
         reserveBottomNavigation: false,
@@ -111,10 +113,17 @@ class _TextbookChoices extends ConsumerStatefulWidget {
 
 class _TextbookChoicesState extends ConsumerState<_TextbookChoices> {
   final _drafts = <String, SchoolTextbook>{};
+  final _scrollController = ScrollController();
   bool _saving = false;
   bool _allowExit = false;
   bool _failed = false;
   String? _message;
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -220,11 +229,12 @@ class _TextbookChoicesState extends ConsumerState<_TextbookChoices> {
         /* Leave the original input intact. */
       }
       if (!saved && mounted) {
-        setState(
-          () => _message = error is TextbookException
+        setState(() {
+          _message = error is TextbookException
               ? error.message
-              : '设置未能确认，请刷新后重试',
-        );
+              : '设置未能确认，请刷新后重试';
+          _failed = true;
+        });
       }
     } finally {
       if (mounted) {
@@ -233,6 +243,9 @@ class _TextbookChoicesState extends ConsumerState<_TextbookChoices> {
           if (saved) _drafts.clear();
         });
         if (saved) ref.invalidate(schoolTextbooksProvider(widget.child.id));
+        if (_message != null && _scrollController.hasClients) {
+          _scrollController.jumpTo(0);
+        }
       }
     }
     return saved;
@@ -335,7 +348,12 @@ class _TextbookChoicesState extends ConsumerState<_TextbookChoices> {
         showAppToast(context, _message!, tone: AppToastTone.danger);
       }
     } finally {
-      if (mounted) setState(() => _saving = false);
+      if (mounted) {
+        setState(() => _saving = false);
+        if (_message != null && _scrollController.hasClients) {
+          _scrollController.jumpTo(0);
+        }
+      }
     }
   }
 
@@ -355,17 +373,11 @@ class _TextbookChoicesState extends ConsumerState<_TextbookChoices> {
         if (!didPop) _leave(catalog);
       },
       child: AppScreen(
+        compactHeader: true,
         plainBackground: true,
+        scrollController: _scrollController,
         avoidFooterOverlap: true,
-        pinnedHeaderHeight: 56,
-        headerContent: const Text(
-          '教材设置',
-          style: TextStyle(
-            fontSize: 17,
-            fontWeight: FontWeight.w600,
-            color: AppColors.ink,
-          ),
-        ),
+        headerContent: const Text('教材设置', style: AppTypography.navigationTitle),
         title: '学校教材',
         fixedHeader: true,
         reserveBottomNavigation: false,
@@ -399,6 +411,17 @@ class _TextbookChoicesState extends ConsumerState<_TextbookChoices> {
                     : null,
               ),
         children: [
+          if (_message != null)
+            Semantics(
+              liveRegion: true,
+              child: LearningNotice(
+                message: _message!,
+                color: _failed ? AppColors.danger : AppColors.brandDeep,
+                background: _failed
+                    ? AppColors.dangerWash
+                    : AppColors.brandSageWash,
+              ),
+            ),
           Text(
             widget.setupMode ? '和学校用同一套课本' : '$nickname的学校课本',
             style: const TextStyle(
@@ -409,15 +432,12 @@ class _TextbookChoicesState extends ConsumerState<_TextbookChoices> {
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
-            '按学校课本选择版本，不确定的可以稍后补充。',
-            style: TextStyle(
-              color: AppColors.mutedStrong,
-              fontSize: 13,
-              height: 1.6,
-            ),
+          const LearningNotice(
+            message: '按学校课本选择版本，不确定的可以稍后补充。',
+            icon: Icons.auto_stories_outlined,
+            background: AppColors.surfaceTinted,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: 12),
           books.when(
             skipLoadingOnRefresh: false,
             loading: () => const _LoadingBooks(),
@@ -467,7 +487,10 @@ class _TextbookChoicesState extends ConsumerState<_TextbookChoices> {
                   const SizedBox(height: 10),
                   Material(
                     color: AppColors.surfaceElevated,
-                    borderRadius: BorderRadius.circular(AppRadii.cardMedium),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(AppRadii.cardMedium),
+                      side: const BorderSide(color: AppColors.borderSoft),
+                    ),
                     clipBehavior: Clip.antiAlias,
                     child: Column(
                       children: [
@@ -525,9 +548,7 @@ class _TextbookChoicesState extends ConsumerState<_TextbookChoices> {
                     data: Theme.of(
                       context,
                     ).copyWith(dividerColor: Colors.transparent),
-                    child: ExpansionTile(
-                      tilePadding: const EdgeInsets.symmetric(horizontal: 2),
-                      childrenPadding: const EdgeInsets.fromLTRB(2, 0, 2, 12),
+                    child: LearningDisclosure(
                       leading: const Icon(
                         Icons.help_outline,
                         size: 19,
@@ -577,21 +598,6 @@ class _TextbookChoicesState extends ConsumerState<_TextbookChoices> {
               );
             },
           ),
-          if (_message != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 14),
-              child: Semantics(
-                liveRegion: true,
-                child: Text(
-                  _message!,
-                  style: TextStyle(
-                    color: _failed ? AppColors.danger : AppColors.brandDeep,
-                    fontSize: 14,
-                    height: 1.6,
-                  ),
-                ),
-              ),
-            ),
         ],
       ),
     );
@@ -692,7 +698,7 @@ class _SubjectRow extends StatelessWidget {
                 subject: subject.$1,
                 volumeLabel: book?.volumeLabel,
                 placeholder: book == null,
-                width: 46,
+                width: 52,
               ),
               const SizedBox(width: 16),
               Expanded(
@@ -707,7 +713,7 @@ class _SubjectRow extends StatelessWidget {
                         Text(
                           subject.$2,
                           style: const TextStyle(
-                            fontSize: 15,
+                            fontSize: 17,
                             fontWeight: FontWeight.w600,
                             color: AppColors.ink,
                           ),
@@ -716,7 +722,7 @@ class _SubjectRow extends StatelessWidget {
                           Text(
                             status,
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 12,
                               color: changed
                                   ? AppColors.brandDeep
                                   : AppColors.mutedStrong,
@@ -729,7 +735,7 @@ class _SubjectRow extends StatelessWidget {
                       book?.versionLabel ??
                           (available ? '与学校发的课本保持一致' : '本年级教材暂未收录'),
                       style: const TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         color: AppColors.mutedStrong,
                         height: 1.5,
                       ),
@@ -999,7 +1005,7 @@ class _BookPickerState extends State<_BookPicker> {
                         ScrollViewKeyboardDismissBehavior.onDrag,
                     padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
                     itemCount: books.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 8),
+                    separatorBuilder: (_, _) => const SizedBox(height: 10),
                     itemBuilder: (context, index) => _VersionOption(
                       book: books[index],
                       selected: books[index].key == widget.selectedKey,
@@ -1042,7 +1048,7 @@ class _VersionOption extends StatelessWidget {
     child: Material(
       color: selected ? AppColors.brandWash : AppColors.surfaceElevated,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadii.card),
+        borderRadius: BorderRadius.circular(AppRadii.cardMedium),
         side: BorderSide(
           color: selected ? AppColors.brandDeep : AppColors.borderSoft,
         ),
@@ -1052,13 +1058,13 @@ class _VersionOption extends StatelessWidget {
         key: ValueKey('textbookOption_${book.key}'),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(16),
           child: Row(
             children: [
               TextbookCover(
                 subject: book.subject,
                 volumeLabel: book.volumeLabel,
-                width: 42,
+                width: 46,
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -1068,7 +1074,7 @@ class _VersionOption extends StatelessWidget {
                     Text(
                       book.versionLabel,
                       style: const TextStyle(
-                        fontSize: 14,
+                        fontSize: 15,
                         fontWeight: FontWeight.w600,
                         height: 1.45,
                         color: AppColors.ink,

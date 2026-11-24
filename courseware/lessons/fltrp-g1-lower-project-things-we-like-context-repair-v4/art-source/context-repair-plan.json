@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "mira.courseware.image-edit-plan.v1",
+  "modelOfPromptAuthor": "gpt-6.1-sol",
+  "tool": "Codex built-in imagegen",
+  "providerCalls": 1,
+  "status": "round_1_generated_pending_native_image_admission",
+  "historicalSource": "courseware/lessons/fltrp-g1-lower-project-things-we-like-teaching-v4",
+  "requests": [
+    {
+      "assetKey": "sort-the-pictures-board",
+      "editTarget": "assets/sort-the-pictures-board.png",
+      "editTargetSha256": "7825a1305f23f6ed42535e08c21d9db7e57383b56e290e339eb67a4bdd897b51",
+      "plannedOutput": "assets/sort-the-pictures-board-context-v4.png",
+      "prompt": "Use case: precise-object-edit. Asset type: original first-grade English picture-book teaching board. The referenced local PNG is the edit target. Preserve the existing fine paper texture, matte gouache, clean cut-paper shapes, pine green, cream and warm apricot palette, and the original nonbranded child identities. This is an original illustration, not a textbook reproduction. Important pictured actions must remain distinguishable at a small approximately 90 by 50 CSS pixel display. Keep subjects large and remove unnecessary empty space. No logos or watermark. Keep the exact four-panel catalogue arrangement and all four categories. Keep the child kicking the football, the wooden block-and-train toys, the long-eared rabbit and duck, and the same solid colour papers. Change only the animal panel by adding an unmistakable small blue pond directly beside the duck, with the duck visibly standing on its grassy bank and its yellow bill and webbed feet still clear. Preserve all other objects and poses. The water must read as water at thumbnail size. No text or numerals.",
+      "transparentBackground": false,
+      "status": "round_1_generated_pending_native_image_admission",
+      "roundsUsed": 1
+    },
+    {
+      "assetKey": "my-likes-board",
+      "editTarget": "assets/my-likes-board.png",
+      "editTargetSha256": "d1e42ecb3e77af88cab63e9aff7b5a74d18399213a72a4eb476cf31ab36721bf",
+      "plannedOutput": "assets/my-likes-board-context-v4.png",
+      "prompt": "Use case: precise-object-edit. Asset type: original first-grade English picture-book teaching board. The referenced local PNG is the edit target. Preserve the existing fine paper texture, matte gouache, clean cut-paper shapes, pine green, cream and warm apricot palette, and the original nonbranded child identities. This is an original illustration, not a textbook reproduction. Important pictured actions must remain distinguishable at a small approximately 90 by 50 CSS pixel display. Keep subjects large and remove unnecessary empty space. No logos or watermark. Recompose the two existing kite-holding children as two clear sequential close-up vignettes, left to right, in one wide board. First vignette: the curly dark-haired girl in mint and apricot points to her own white picture showing her red and yellow kites and speaks with an open mouth. Second vignette: the brown-haired boy in pine green points to his own picture showing his purple and green kites and speaks with an open mouth. A broad simple arrow communicates the left-to-right sequence. The pictures are two separate individual statements that will be heard in that order before the recorded We example. Each speaker is the only child in that vignette. Omit the third child and robot, because no individual robot preference is established by the recording. Crop closely enough that the fingers, faces and kite drawings are visible. No written words or numerals.",
+      "transparentBackground": false,
+      "status": "round_1_generated_pending_native_image_admission",
+      "roundsUsed": 1
+    },
+    {
+      "assetKey": "listen-to-the-reply-board",
+      "editTarget": "assets/listen-to-the-reply-board.png",
+      "editTargetSha256": "c29ab37bd248c69ef9deca2632260cb09fe316085c12b3f75c9dec5f1f9d0d83",
+      "plannedOutput": "assets/listen-to-the-reply-board-context-v4.png",
+      "prompt": "Use case: precise-object-edit. Asset type: original first-grade English picture-book teaching board. The referenced local PNG is the edit target. Preserve the existing fine paper texture, matte gouache, clean cut-paper shapes, pine green, cream and warm apricot palette, and the original nonbranded child identities. This is an original illustration, not a textbook reproduction. Important pictured actions must remain distinguishable at a small approximately 90 by 50 CSS pixel display. Keep subjects large and remove unnecessary empty space. No logos or watermark. Keep the same four cards on the left (swimming child, two diamond kites, striped tiger, solid green) and the two vote boxes on the right (plain coral heart and coral heart with a dark diagonal slash). Edit only the kite card: make two paper kites visibly attached to straight dark flying strings held by a clearly visible child hand at the lower edge of that card. Preserve their separate coloured decorative tails so those tails are not mistaken for the strings. Keep the kites and hand large and the strings thick enough to distinguish at thumbnail size. Keep every other card and vote-box symbol semantically unchanged. No text or numerals.",
+      "transparentBackground": false,
+      "status": "round_1_generated_pending_native_image_admission",
+      "roundsUsed": 1
+    },
+    {
+      "assetKey": "show-the-drawing-board",
+      "editTarget": "assets/show-the-drawing-board.png",
+      "editTargetSha256": "21681ff4a2987568599cd1fefac2905ec5c971de0170278c9f36c76abf941fc8",
+      "plannedOutput": "assets/show-the-drawing-board-context-v4.png",
+      "prompt": "Use case: precise-object-edit. Asset type: original first-grade English picture-book teaching board. The referenced local PNG is the edit target. Preserve the existing fine paper texture, matte gouache, clean cut-paper shapes, pine green, cream and warm apricot palette, and the original nonbranded child identities. This is an original illustration, not a textbook reproduction. Important pictured actions must remain distinguishable at a small approximately 90 by 50 CSS pixel display. Keep subjects large and remove unnecessary empty space. No logos or watermark. Make one wide two-frame left-to-right instructional close-up with the exact same curly-haired child in mint and apricot and the same white sheet bearing exactly one large red diamond kite. In the first frame she raises the sheet with one hand and points with the index finger of her other hand to the outer edge of the whole sheet, clearly indicating the whole picture. In the second frame she keeps holding that same sheet and moves that index fingertip visibly onto the red kite itself. A broad simple arrow between the frames shows the real change of gesture. Crop to her torso, expressive face, hands and large paper, with little background; the extended finger and its different contact points must remain clear when the whole board is small. Keep the red kite red; do not add another kite or change her identity. No text or numerals.",
+      "transparentBackground": false,
+      "status": "round_1_generated_pending_native_image_admission",
+      "roundsUsed": 1
+    }
+  ],
+  "batch": {
+    "atlas": "art-source/context-repair-atlas-v1.png",
+    "layout": "2x2_equal_tiles; top-right and bottom-right each have two equal horizontal half-frames",
+    "prompt": "Use case: precise-object-edit; original children's educational illustration. Create ONE square 2048 x 2048 production atlas, a STRICT 2 by 2 grid of FOUR equal square tiles, with the dividing lines exactly at the halves. Only a narrow cream gutter on the center axes, no printed border or cell labels. Each tile will be cropped independently; keep every important object inside its own tile with small safe margins. Match the four supplied edit-target images: fine paper texture, matte gouache, clean cut-paper silhouettes, dark pine, warm cream, apricot and persimmon accents, the same nonbranded East Asian children and clothing. Keep important hands, objects and symbols large enough for a small teaching display. No text, numerals, logos or watermark anywhere. Do not repeat or merge tiles.\nTOP LEFT (edit Image 1): preserve its four-category catalogue: football-playing child, wooden blocks and toy train, long-eared rabbit with duck, and distinct solid coloured papers. Add a clearly blue pond beside the duck in the animal quadrant, with the duck standing on the grassy pond bank. The pond is visibly water, the duck's bill and webbed feet remain clear. Preserve the other three quadrants and do not introduce new categories.\nTOP RIGHT (edit Image 2): TWO wide close-up vignettes STACKED VERTICALLY inside this tile, one occupying its top half and the other its bottom half, separated exactly at mid-height by a slim cream gutter. Upper vignette: only the curly-haired girl in mint shirt and apricot overalls, face at left and her own large white picture at right showing exactly a red and a yellow diamond kite; she points with an extended index finger to her picture and has a natural speaking expression. Lower vignette: only the brown-haired boy in pine-green sweater, face at left and his own large white picture at right showing exactly purple and green diamond kites; he also points to his own picture with a natural speaking expression. These two illustrated viewpoints will be separately narrated by the SAME teacher as a demonstration, not recordings of two children. Remove the third child and robot. Use close crops, large paper, fingers and faces; no extra companions, symbols, speech text or arrows. Each half must be independently usable as a wide image.\nBOTTOM LEFT (edit Image 3): preserve four distinct cards at left (child swimming in water, two diamond paper kites, orange striped tiger, solid green swatch), and two vote boxes at right (a plain coral heart, a coral heart with one clear dark diagonal slash). Edit the kite card to show two clearly visible dark straight flying strings attached to the two kites and held by a visible child's hand near the lower edge of that card. Keep coloured tail ribbons separate from the flying strings. Keep the cards and vote symbols large and preserve all other meanings.\nBOTTOM RIGHT (edit Image 4): TWO wide instructional close-up vignettes STACKED VERTICALLY inside this tile, upper and lower halves separated exactly at mid-height by a slim cream gutter. Both show only the SAME curly-haired mint-and-apricot girl holding the SAME large white sheet with EXACTLY ONE red diamond kite. Crop closely to her face, torso, hands and the paper, with minimal background. Upper vignette: one hand holds the raised paper; the other hand has one extended index fingertip touching the OUTER EDGE of the white sheet, clearly indicating the whole picture. Lower vignette: she still holds that same paper; her extended index fingertip now touches the CENTER OF THE RED KITE itself, clearly indicating the object inside the drawing. The different fingertip contacts must be unambiguous and hands anatomically sensible. Keep the red kite red, no new object or writing. Each half must be independently usable as a wide image.",
+    "references": [
+      "assets/sort-the-pictures-board.png",
+      "assets/my-likes-board.png",
+      "assets/listen-to-the-reply-board.png",
+      "assets/show-the-drawing-board.png"
+    ],
+    "maximumTotalRoundsPerTarget": 2,
+    "status": "round_1_generated_pending_native_image_admission",
+    "generatedArtifact": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e6a86c73-fa59-42c5-acae-b1f560ff5848.png",
+    "atlasSha256": "313849780bbe7bd7c3687f8eb2f50fad35e7a241b1b9050f9813d101ef854cb4",
+    "actualDimensions": [
+      1254,
+      1254
+    ],
+    "actualCropXYWH": {
+      "sort-the-pictures-board-context-v4": [
+        0,
+        0,
+        625,
+        597
+      ],
+      "my-likes-board-context-v4": [
+        634,
+        0,
+        620,
+        597
+      ],
+      "listen-to-the-reply-board-context-v4": [
+        0,
+        606,
+        625,
+        648
+      ],
+      "show-the-drawing-board-context-v4": [
+        634,
+        606,
+        620,
+        648
+      ],
+      "my-likes-speaker-one-context-v4": [
+        634,
+        0,
+        620,
+        287
+      ],
+      "my-likes-speaker-two-context-v4": [
+        634,
+        295,
+        620,
+        302
+      ],
+      "show-the-drawing-whole-context-v4": [
+        634,
+        606,
+        620,
+        299
+      ],
+      "show-the-drawing-kite-context-v4": [
+        634,
+        913,
+        620,
+        341
+      ],
+      "listen-cards-context-v4": [
+        16,
+        684,
+        389,
+        490
+      ],
+      "listen-yes-context-v4": [
+        413,
+        696,
+        210,
+        227
+      ],
+      "listen-no-context-v4": [
+        413,
+        928,
+        210,
+        250
+      ]
+    }
+  }
+}

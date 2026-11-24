@@ -1,0 +1,43 @@
+#cv.classic-arcade #ready .pic {
+  object-fit: contain;
+}
+
+#shadow-delivery-detail {
+  position: fixed;
+  left: 6px;
+  top: 24px;
+  z-index: 5;
+  pointer-events: none;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+#shadow-delivery-detail[hidden] { display: none; }
+.shadow-direction-cards {
+  display: grid;
+  grid-template-columns: repeat(2, var(--shadow-card-size));
+  gap: 4px;
+}
+.shadow-direction-cards img {
+  display: block;
+  width: var(--shadow-card-size);
+  height: var(--shadow-card-size);
+  object-fit: contain;
+  border: 3px solid;
+  border-radius: 8px;
+}
+#shadow-delivery-receipt {
+  height: var(--shadow-receipt-size);
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+#shadow-delivery-receipt img {
+  width: calc(var(--shadow-receipt-size) - 4px);
+  height: calc(var(--shadow-receipt-size) - 4px);
+  object-fit: contain;
+  padding: 2px;
+  border: 2px solid #d9aa69;
+  border-radius: 8px;
+  background: #fff3d9;
+}

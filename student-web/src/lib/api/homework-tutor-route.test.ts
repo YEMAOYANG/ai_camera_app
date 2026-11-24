@@ -61,6 +61,13 @@ describe("private student tutor BFF", () => {
     backend.mockResolvedValue({ payload }); expect((await homeworkTutorAudioRoute(post({ itemRevision: 1, idempotencyKey: "one" }), { ...p, turnId })).status).toBe(202);
     expect(backend.mock.calls[0][1]).toBe(`/api/v2/student/learning/homework/${p.submissionId}/items/${p.itemId}/tutor/${turnId}/audio`);
   });
+  it("preserves the playable file length for the student's audio player", async () => {
+    const bytes = new Uint8Array(100);
+    raw.mockResolvedValue({ response: new Response(bytes, { headers: { "Content-Type": "audio/wav", "Content-Length": "100" } }) });
+    const result = await homeworkTutorAudioRoute(new NextRequest("http://localhost/api/x"), { ...p, turnId });
+    expect(result.headers.get("content-length")).toBe("100");
+    expect((await result.arrayBuffer()).byteLength).toBe(100);
+  });
   it("uses scoped GET transcription reconciliation and rejects extra query parameters", async () => {
     const transcription = { ok: true, transcription: { id: `hwtr_${"e".repeat(56)}`, status: "ready", transcript: "这道题为什么", errorCode: null } };
     backend.mockResolvedValue({ payload: transcription });

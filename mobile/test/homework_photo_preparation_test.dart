@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -60,6 +61,19 @@ void main() {
     expect(photo.bytes, same(original));
     expect(photo.format, HomeworkPhotoFormat.jpeg);
     expect((photo.width, photo.height), (960, 1280));
+  });
+
+  test('reads JPEG dimensions from browser-selected bytes', () async {
+    // An in-memory 19 × 13 JPEG also runs in Chrome without a local file.
+    final bytes = base64Decode(
+      '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsL'
+      'DBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/'
+      'wAALCAANABMBAREA/8QAFQABAQAAAAAAAAAAAAAAAAAAAAj/xAAUEAEAAAAAAA'
+      'AAAAAAAAAAAAAA/9oACAEBAAA/AJ/AB//Z',
+    );
+    final photo = await picker.prepareBytes(bytes);
+    expect((photo.width, photo.height), (19, 13));
+    expect(photo.bytes, same(bytes));
   });
 
   test(

@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "雨点儿",
+  "binding": {
+    "editionId": "pep-chinese-g1-upper-2022-standard",
+    "revisionId": "20260924-directory-3",
+    "unitId": "unit-8-reading",
+    "nodeId": "u8-l3"
+  },
+  "scenario": "先看图听懂雨点的问答，再跟着老师辨字、比较雨前雨后，到纸书里换角色读。",
+  "goals": [
+    "在雨点、颜色、位置和问答语境认读12字，认识两个偏旁和横钩，观察并纸笔练写来、半、你、有。",
+    "听辨“数”和“长”在词里的读音、“不”的两种读法，跟着录音练儿化和适当停顿。",
+    "分清大小雨点谁先问、分别去哪里，能从故事前后图说出两处不同变化。",
+    "用原创对话先练问答和语气，再和家人使用纸书做分角色朗读。"
+  ],
+  "pageSequence": [
+    {
+      "key": "cloud-radio",
+      "kind": "teaching",
+      "plan": "看一大片云下落的大小雨点，先辨角色和落下动作，再听题名及儿化。"
+    },
+    {
+      "key": "words-above",
+      "kind": "teaching",
+      "plan": "点、数、彩、半、空、方的语境和四点底、穴字头。"
+    },
+    {
+      "key": "words-in-talk",
+      "kind": "teaching",
+      "plan": "问、回、答、久、更、长的语境和长的两种读音。"
+    },
+    {
+      "key": "listen-to-pauses",
+      "kind": "teaching",
+      "plan": "用原创成对词或原书指定短词听“不”的不同读法。示范长句按画面意义分组停顿，留跟读时间。"
+    },
+    {
+      "key": "listen-for-a-scene",
+      "kind": "interactive",
+      "plan": "听目标短词或一句原创提示，在摇动图卡间移动瞄准，击中相符的数数、长出、问或答的场景。"
+    },
+    {
+      "key": "first-writing",
+      "kind": "teaching",
+      "plan": "示范来、半的田字格字形及关键笔画，留纸笔练习，第一课时收束到听说。"
+    },
+    {
+      "key": "two-rain-voices",
+      "kind": "teaching",
+      "plan": "第二课时听两位雨点的原创对话，依次点亮问、回答并反问和另一方回答，用两处图标说目的地。"
+    },
+    {
+      "key": "deliver-a-role",
+      "kind": "interactive",
+      "plan": "接听指令先取对应大或小雨点角色牌，再沿开放道路送到听到的目的地。后期交换左右位置。"
+    },
+    {
+      "key": "two-endings",
+      "kind": "teaching",
+      "plan": "并列两处各自的前后状态。同样出现花草，但一处原先就有，另一处到结尾才出现。先猜再揭开，并用自己的话说。"
+    },
+    {
+      "key": "second-writing",
+      "kind": "teaching",
+      "plan": "原创田字格示范你、有，突出你的横钩和有的关键占位，留纸笔观察时间。"
+    },
+    {
+      "key": "role-rehearsal",
+      "kind": "teaching",
+      "plan": "老师用原创简短对话示范问答、语气、停顿和角色交接。孩子可选角色跟读，再回合法纸书与家人读原文。"
+    },
+    {
+      "key": "picture-check",
+      "kind": "quiz",
+      "plan": "六道原创图题听教师和角色音，检验语境字词、人物地点、变化和听辨停顿。真实朗读及纸笔另记。"
+    },
+    {
+      "key": "closing",
+      "kind": "teaching",
+      "plan": "回看两个角色、两处前后图和问答动作，安排家人共读与书写。"
+    }
+  ],
+  "games": [
+    {
+      "page": "listen-for-a-scene",
+      "template": "wordBubbles",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.wordBubbles",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "listen_match",
+      "selection": "每轮录音只描述一个可观察语义，孩子驾船吹泡泡击中正确图卡。数的动作、长出的过程、问答用语境和动作绘制；不依赖读标签。",
+      "levels": [
+        "用数灯笼和长出叶的两图练两个慢速动作。",
+        "同一组语义在更快的三幅图中改位置，加上提问。",
+        "四轮中加入回答的反应，图卡加快且第二次失误才降速高亮。"
+      ],
+      "demo": "点亮听声、首张卡与船，只示范首关首次正确命中；真正命中后解释对齐要领，重置归还控制。"
+    },
+    {
+      "page": "deliver-a-role",
+      "template": "listenDelivery",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.listenDelivery",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "listen_pick_deliver",
+      "selection": "一个订单需要听对角色并送到正确的地点。大、小体形可以辅助辨认，地点用原先有花草或无花草的图。站点换位置，必须先听清目标再驾驶。",
+      "levels": [
+        "一单、短地图、无花和有花草的站图明显分开。",
+        "两单，角色牌取货点和站点左右对调。",
+        "三单换新画法，加一条安全可避让路线，需连续听角色和地点。"
+      ],
+      "demo": "点亮首个角色、两处候选落点和车，只示范第一次接人；实际接人后解释两步，重置归还控制。"
+    }
+  ],
+  "quizPlan": [
+    {
+      "skill": "words-and-sounds",
+      "prompt": "橙色这条比绿色这条长。哪张图配得上这句话？",
+      "answer": "橙色长",
+      "position": 2,
+      "rationale": "两条丝带从同一条线开始。橙色伸得更远，所以橙色这条长。这个“长”说的是长短。"
+    },
+    {
+      "skill": "words-and-sounds",
+      "prompt": "听：草旁长出一朵花。哪组图和这句话一样？",
+      "answer": "多了一朵花",
+      "position": 3,
+      "rationale": "从左往右看，原来的那丛草还在，它旁边新出现的是一朵花。"
+    },
+    {
+      "skill": "who-goes-where",
+      "prompt": "小雨点要去的地方，雨前已经有什么？",
+      "answer": "红花和绿草",
+      "position": 3,
+      "rationale": "小雨点选择原来就有花和草的地方。红花旁还有独立的一丛草，两样在下雨前都已经有。"
+    },
+    {
+      "skill": "before-and-after",
+      "prompt": "大雨点落下后，哪处从泥土变得有花也有草？",
+      "answer": "泥土变成有花有草",
+      "position": 1,
+      "rationale": "沿箭头从左往右看。左图只有土，右图同时出现花和独立的一丛草，才是两样都从没有变成有。"
+    },
+    {
+      "skill": "before-and-after",
+      "prompt": "听：草更绿了。哪组图能配上这句话？",
+      "answer": "同一丛草更绿",
+      "position": 2,
+      "rationale": "左图里已经有草，右图还是这一丛草。它的颜色比左边绿。"
+    },
+    {
+      "skill": "read-in-roles",
+      "prompt": "戴叶帽的朋友，伞找到了吗？找到了。话筒先给谁，再给谁？",
+      "answer": "围巾先说，叶帽后说",
+      "position": 1,
+      "rationale": "叶帽雨点是先听见问题的人，所以开口问的是围巾雨点。“找到了”才是叶帽雨点答的话。"
+    },
+    {
+      "skill": "pause-in-reading",
+      "prompt": "雨棚下的灯笼轻轻摇起来。在哪儿停一下合适？",
+      "answer": "读法一",
+      "position": 1,
+      "rationale": "雨棚下的灯笼是完整的一组，轻轻摇起来是另一组。可以在灯笼之后轻轻停一下；不能把灯笼或摇起来拆开。"
+    }
+  ],
+  "afterClass": {
+    "familyTask": "与家人打开纸书分角色读，交换角色再读一次。家人听语气、儿化、读音和停顿，另用田字格核看来、半、你、有。",
+    "weeklyQuestionSource": [
+      "语境中辨读数和长及“不”的读音",
+      "听辨角色与去处",
+      "比较两处故事的前后",
+      "问答角色、停顿与纸书朗读"
+    ],
+    "evidence": "线上记录图题和游戏动作。实际朗读、停顿、角色表达和书写待观察。"
+  },
+  "artAndLanguage": "沿用有出处的云间广播、两位雨点和前后场景。丝带长度和花坛选项由代码绘制。遮住非目标文字以后仍能听句子选图、操控船车，朗读和书写由家人实际听看。",
+  "goalDetails": [
+    {
+      "skill": "words-and-sounds",
+      "target": "借图认字，分辨“数”和“长”在具体词里的读音及“不”的变读，留纸笔练四字。",
+      "source": "原书印100、第一课时课件3～23、第二课时课件2～4及14～16"
+    },
+    {
+      "skill": "who-goes-where",
+      "target": "区分问答者，听清大小雨点各去哪里。",
+      "source": "原书印99第二至四段、第二课时课件5～10"
+    },
+    {
+      "skill": "before-and-after",
+      "target": "对照两处故事画面，辨认已经有花草与后来才有花草的不同变化。",
+      "source": "原书印99第五段、第二课时课件11～13"
+    },
+    {
+      "skill": "read-in-roles",
+      "target": "从停顿、疑问语气和角色切换练有声对话，在纸书做分角色朗读。",
+      "source": "原书印100三项练习、第二课时教案与练习1页"
+    }
+  ]
+}

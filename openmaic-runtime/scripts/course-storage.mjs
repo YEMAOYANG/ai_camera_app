@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import https from 'node:https';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
@@ -53,11 +54,13 @@ export function readConfig(filename = path.join(ROOT, 'backend/.env'), namespace
       endpoint.hostname!==`cos.${config.region}.myqcloud.com` || !/^[a-z0-9][a-z0-9.-]{1,48}-[1-9][0-9]{4,}$/.test(config.bucket))) throw Error('Invalid Tencent COS configuration');
   return config;
 }
-export function clientFor(c, {maxAttempts=3}={}) {
+export function clientFor(c, {maxAttempts=3, localAddress}={}) {
   return new S3Client({ endpoint:c.endpoint,region:c.region,
     forcePathStyle:(c.addressingStyle ?? (c.provider==='tencent-cos'?'virtual':'path'))==='path',
     credentials:{accessKeyId:c.accessKeyId,secretAccessKey:c.secretAccessKey},maxAttempts,
-    requestChecksumCalculation:'WHEN_REQUIRED',responseChecksumValidation:'WHEN_REQUIRED' });
+    requestChecksumCalculation:'WHEN_REQUIRED',responseChecksumValidation:'WHEN_REQUIRED',
+    ...(localAddress ? {requestHandler: {httpsAgent: new https.Agent({localAddress, keepAlive: true, maxSockets: 8}),
+      connectionTimeout: 10000}} : {}) });
 }
 export function safePath(relative) {
   if (typeof relative !== 'string' || !relative || relative.includes('\\') || relative.includes('\0') || path.posix.isAbsolute(relative) || relative.split('/').some(x => x === '..' || x === '.')) throw Error('Invalid source path');

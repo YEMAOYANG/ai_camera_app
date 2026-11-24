@@ -103,11 +103,26 @@ test('maze turns the reference figure, checks spoken directions and plays every 
       assert.match(beats[beat - 1].say, new RegExp(words[direction]));
     });
     if (index === 0) {
-      for (let i = 0; i < 6; i++) play.move('right');
+      for (const key of ['right','right','right','right','up','right','right','down']) play.move(key);
+      assert.deepEqual([play.world.x, play.world.y, play.world.i], [7, 5, 0]);
       assert.deepEqual(play.evidence, {awards: 0, misses: 1});
       assert.equal(play.world.help, false);
     }
     assert.ok(play.complete() < 30);
     assert.equal(play.world.i, level.route.length + 1);
+  }
+});
+
+
+test('the bounded layout keeps every original route and the pilot finishes twice without a locked-exit mistake', () => {
+  const game = loadGame('bubbleMaze', 'sound-route');
+  const expected = [['C','A'], ['C','B','D'], ['D','C','A','B']];
+  assert.deepEqual(JSON.parse(JSON.stringify(game.config.levels.map(level => level.route))), expected);
+  for (let pass = 0; pass < 2; pass++) {
+    for (const [index, level] of game.config.levels.entries()) {
+      const play = playLevel(game, index);
+      play.complete();
+      assert.deepEqual(play.evidence, {awards: level.route.length + 1, misses: 0});
+    }
   }
 });

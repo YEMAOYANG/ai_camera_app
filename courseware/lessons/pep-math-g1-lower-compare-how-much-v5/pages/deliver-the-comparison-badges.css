@@ -1,0 +1,12 @@
+.comparison-panel {
+  position: fixed;
+  z-index: 8;
+  pointer-events: none;
+  border: 1px solid #826747;
+  border-radius: 7px;
+  background: #fff6de;
+}
+.comparison-panel svg { display: block; width: 100%; height: 100%; }
+.comparison-panel[data-placed='true'] { border: 2px solid #37835f; background: #e7efd8; }
+.compared-token { border: 7px solid #fff8dc; outline: 7px solid #a55b38; border-radius: 12px; }
+.compared-token[data-placed='true'] { outline-color: #306c4d; }

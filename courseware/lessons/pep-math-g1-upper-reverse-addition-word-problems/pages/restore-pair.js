@@ -41,12 +41,14 @@ const proof = K.$('#tile-proof');
 const picture = K.$('#tile-proof-picture');
 const result = K.$('#tile-proof-result');
 K.stage().appendChild(proof);
+K.stage().appendChild(result);
 const draw = arcade.draw;
 arcade.draw = (g,canvas) => {
   draw(g,canvas);
   const progress = g.data.progress;
   const pieces = g.data.level?.pieces;
   proof.hidden = !pieces || g.state==='ready' || g.state==='done';
+  result.hidden = proof.hidden || !progress;
   const completed = pieces ? pieces.slice(0,progress).map(key=>sum(problems[key].parts)).join(' · ') : '';
   if (g.state==='done' && completed) {
     const replay = K.$('#btn-again');
@@ -57,11 +59,14 @@ arcade.draw = (g,canvas) => {
     }
   }
   if (proof.hidden) return;
-  const current = problems[pieces[Math.min(progress,pieces.length-1)]];
+  const lastSolved = problems[pieces[progress-1]];
+  const showingDemoResult = g.autoLoop && g.state === 'between' && lastSolved;
+  const current = showingDemoResult ? lastSolved : problems[pieces[Math.min(progress,pieces.length-1)]];
   if (picture.getAttribute('src')!==current.picture) {
     picture.src = current.picture;
     picture.alt = '送走'+current.parts[0]+'盆，剩下'+current.parts[1]+'盆';
   }
-  if (result.textContent!==completed) result.textContent = completed;
+  const equation = lastSolved ? lastSolved.parts.join(' + ') + ' = ' + sum(lastSolved.parts) : '';
+  if (result.textContent!==equation) result.textContent = equation;
 };
 K.game(arcade);

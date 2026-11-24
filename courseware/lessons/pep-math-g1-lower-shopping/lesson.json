@@ -1,0 +1,895 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "买卖我做主",
+  "description": "在模拟手作摊位分清价格、实付、找零，按预算选两件，并解释买卖记录。",
+  "grade": 1,
+  "roster": {
+    "math": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/teachers/ashu-math-v1.png",
+      "color": "#53726a",
+      "persona": "带孩子看价格、付款方向和记录字段，先算再操作。"
+    }
+  },
+  "scenes": [
+    {
+      "key": "prepare-the-class-stall",
+      "type": "slide",
+      "title": "谁来买，谁来卖",
+      "template": "picture-points",
+      "data": {
+        "title": "谁来买，谁来卖",
+        "picture": "market-welcome",
+        "points": [
+          "摆好标价",
+          "准备零钱",
+          "轮流记录"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "班级手作展今天开一个模拟小摊。你想当买家，还是卖家？"
+        },
+        {
+          "say": "卖家把手作放稳，标清价格，也备一些零钱。通道要留出来。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "买家先看价格，想好要买哪件，再看看自己的教学钱牌够不够。"
+        },
+        {
+          "say": "钱不够时，可以好好商量，或者换一件。卖家零钱不足，可以先到兑换处换开。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "两人先分工，一个买，一个卖。交换角色后，每人都练买两件、卖两件。"
+        },
+        {
+          "say": "今天屏幕里用模拟钱牌。买了什么、标价、实付、找零，都要分开记。"
+        }
+      ]
+    },
+    {
+      "key": "pay-the-exact-price",
+      "type": "slide",
+      "title": "正好付款，找零为零",
+      "template": "picture-points",
+      "data": {
+        "title": "正好付款，找零为零",
+        "picture": "exact-pay",
+        "points": [
+          "4元6角",
+          "付4元6角",
+          "找零0"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看这枚木夹。价格牌写四元六角，不是四十六元。"
+        },
+        {
+          "say": "先摆四张一元教学牌，共四元。元的部分够了，再看角。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "一枚五角和一枚一角合起来是六角，正好接在四元后面。"
+        },
+        {
+          "say": "付出四元六角，等于标价，卖家不用找零。零钱盘里是空的。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "买入单的物品画木夹，价格记四元六角，付款也记四元六角。"
+        },
+        {
+          "say": "最后一格找零记零。零不是忘记填，是这次真的没有钱找回来。"
+        }
+      ]
+    },
+    {
+      "key": "make-change-as-the-seller",
+      "type": "slide",
+      "title": "找零从实付里拿回来",
+      "template": "picture-points",
+      "data": {
+        "title": "找零从实付里拿回来",
+        "picture": "change-proof",
+        "points": [
+          "价格7元",
+          "收到10元",
+          "找回3元"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "换我做卖家。这枚花徽章标七元，买家递来十元。"
+        },
+        {
+          "say": "十元是实际收到的，七元才是徽章的价格。它们不是同一格。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "从收到的十元里留下七元，余下的三元要交回买家。"
+        },
+        {
+          "say": "十减七得三，所以找零三元。再用七加三得十回查一次。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "卖出单依次画徽章，填价格七元、付款十元、找零三元。"
+        },
+        {
+          "say": "买家最后少了七元，实际花七元。不能把交出的十元全记成支出。"
+        },
+        {
+          "say": "商品六元，买家付十元。先算应找多少。"
+        },
+        {
+          "say": "商品十一元，买家付二十元。先算找零。"
+        },
+        {
+          "say": "商品五元，买家正好付五元。想想要找多少。"
+        },
+        {
+          "say": "商品十三元，买家付二十元。选应找的钱袋。"
+        },
+        {
+          "say": "商品十七元，买家付二十元。先算再拿。"
+        },
+        {
+          "say": "把袋子送给橙衣买家。"
+        },
+        {
+          "say": "把袋子送给绿衣买家。"
+        },
+        {
+          "say": "先看实付，再减去价格。"
+        },
+        {
+          "say": "看亮起的钱袋，停稳再拿取。"
+        },
+        {
+          "say": "找零送对了，账也对上了。"
+        }
+      ]
+    },
+    {
+      "key": "deliver-the-change",
+      "type": "interactive",
+      "title": "挑出找零送给买家",
+      "page": "deliver-the-change",
+      "widgetType": "learning-arcade",
+      "startImage": "market-game-yard",
+      "script": [
+        {
+          "say": "右上小卡，上面是价格，下面是实付。车里要装的是找零。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#market-order"
+        },
+        {
+          "say": "我先在脑中算实付减价格，再找对应金额的钱袋。"
+        },
+        {
+          "highlight": "#market-bag"
+        },
+        {
+          "say": "上下左右开车，停在钱袋前，再按拿取。过道里的车来了就等。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "拿好后看买家图，送到相同头像的站点，再按一次交付。"
+        },
+        {
+          "setState": {
+            "pause": false
+          }
+        },
+        {
+          "say": "我演示第一下拿袋就停住，接下来画面会清空。"
+        },
+        {
+          "say": "你从第一关独立开始。听清每笔交易，算好找零再拿，最后送对买家。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        }
+      ],
+      "gameAudio": {
+        "change-6": "make-change-as-the-seller-10",
+        "change-11": "make-change-as-the-seller-11",
+        "change-5": "make-change-as-the-seller-12",
+        "change-13": "make-change-as-the-seller-13",
+        "change-17": "make-change-as-the-seller-14",
+        "buyer-orange": "make-change-as-the-seller-15",
+        "buyer-green": "make-change-as-the-seller-16",
+        "delivery-hint": "make-change-as-the-seller-17",
+        "delivery-help": "make-change-as-the-seller-18",
+        "delivery-praise": "make-change-as-the-seller-19"
+      }
+    },
+    {
+      "key": "add-prices-on-the-record",
+      "type": "slide",
+      "title": "算一共花多少，看价格栏",
+      "template": "picture-points",
+      "data": {
+        "title": "算一共花多少，看价格栏",
+        "picture": "add-price-proof",
+        "points": [
+          "6元3角",
+          "5元2角",
+          "合计11元5角"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "买入单上有纸风车和彩纸盒。我们要求两件一共花多少。"
+        },
+        {
+          "say": "纸风车价格六元三角，彩纸盒价格五元二角。先找对价格栏。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "元和元相加，六加五得十一元。角和角相加，三加二得五角。"
+        },
+        {
+          "say": "十一元和五角合起来，是十一元五角。这就是两件的总支出。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "付款栏写的是递出去的钱。有找零时，这个数可能比价格大。"
+        },
+        {
+          "say": "算实际花的钱，可以把两项价格相加，不能随便把付款栏加起来。"
+        }
+      ]
+    },
+    {
+      "key": "two-items-fit-the-budget",
+      "type": "slide",
+      "title": "选两件，正好十四元",
+      "template": "picture-points",
+      "data": {
+        "title": "选两件，正好十四元",
+        "picture": "budget-proof",
+        "points": [
+          "先固定一件",
+          "逐个试配",
+          "4+10，6+8"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "准备十四元，四件手作分别四元、六元、八元、十元。每次只选两件。"
+        },
+        {
+          "say": "先固定四元的纸风车，依次试另外三件，不用乱猜。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "四加六得十，四加八得十二，都没到十四。四加十正好十四。"
+        },
+        {
+          "say": "再固定六元的，六加八也等于十四。六加十超过十四。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "八元和十元合起来十八元，也不符合。已经试过的两件交换位置不算新配法。"
+        },
+        {
+          "say": "所以四元配十元，六元配八元，两组都可以。看清本题要求正好，不能只选便宜的。"
+        },
+        {
+          "say": "预算十二元。找两件价格合起来正好的。"
+        },
+        {
+          "say": "预算十八元。先算，再给下落的卡选邻居。"
+        },
+        {
+          "say": "预算二十一元。两件价格合起来要等于预算。"
+        },
+        {
+          "say": "先看预算，再把相邻的两件价格相加。"
+        },
+        {
+          "say": "慢一点，看亮起的位置能配成多少。"
+        },
+        {
+          "say": "两件合计正好，预算核对了。"
+        }
+      ]
+    },
+    {
+      "key": "fit-two-on-the-budget",
+      "type": "interactive",
+      "title": "让两件手作凑够预算",
+      "page": "fit-two-on-the-budget",
+      "widgetType": "learning-arcade",
+      "startImage": "market-game-yard",
+      "script": [
+        {
+          "say": "商品卡要落下来了。先看预算，旁边的两件能凑够吗？"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#market-budget"
+        },
+        {
+          "say": "我先指预算，再看看下落的商品价格，心里想一个合适的同伴。"
+        },
+        {
+          "highlight": "#market-tile"
+        },
+        {
+          "say": "左右移动选位置，下键能慢慢加速。快速落下要等看准以后再按。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "两件横着相邻，价格相加正好等于预算，才会收成一组。"
+        },
+        {
+          "setState": {
+            "pause": false
+          }
+        },
+        {
+          "say": "我完成第一组就停，演示的分数和落块进度都会清空。"
+        },
+        {
+          "say": "你从第一关重新接手。每张卡都先算后落，落错了可以放慢，再找新位置。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        }
+      ],
+      "gameAudio": {
+        "budget-12": "two-items-fit-the-budget-10",
+        "budget-18": "two-items-fit-the-budget-11",
+        "budget-21": "two-items-fit-the-budget-12",
+        "tiles-hint": "two-items-fit-the-budget-13",
+        "tiles-help": "two-items-fit-the-budget-14",
+        "tiles-praise": "two-items-fit-the-budget-15"
+      }
+    },
+    {
+      "key": "picture-quiz-1",
+      "type": "quiz",
+      "title": "手作摊位小检查",
+      "intro": [
+        "先听题，再看图选择。",
+        "没听清可以重听老师。"
+      ],
+      "questions": [
+        {
+          "id": "shopping-q1",
+          "question": "纸扇标价4元3角。哪一盘的钱正好够付？",
+          "skill": "pay-and-make-change",
+          "answer": [
+            "B"
+          ],
+          "analysis": "四张1元共4元，三枚1角共3角，合为4元3角。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-1-task",
+            "alt": "商品价格和本次任务图"
+          },
+          "options": {
+            "A": {
+              "label": "图卡1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-a",
+                "alt": "四张1元加两枚1角"
+              }
+            },
+            "B": {
+              "label": "图卡2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-b",
+                "alt": "四张1元加三枚1角"
+              }
+            },
+            "C": {
+              "label": "图卡3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-c",
+                "alt": "四张1元加一枚5角"
+              }
+            }
+          }
+        },
+        {
+          "id": "shopping-q2",
+          "question": "手工船卖14元，买家付20元。卖家应找回多少钱？",
+          "skill": "pay-and-make-change",
+          "answer": [
+            "C"
+          ],
+          "analysis": "20减14得6元，14元和6元正好合成20元。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-2-task",
+            "alt": "商品价格和本次任务图"
+          },
+          "options": {
+            "A": {
+              "label": "图卡1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-a",
+                "alt": "4元的一袋"
+              }
+            },
+            "B": {
+              "label": "图卡2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-b",
+                "alt": "14元的一袋"
+              }
+            },
+            "C": {
+              "label": "图卡3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-c",
+                "alt": "6元的一袋"
+              }
+            }
+          }
+        },
+        {
+          "id": "shopping-q3",
+          "question": "贺卡七元五角，付十元找回二元五角。哪格是实际花的钱？",
+          "skill": "read-a-market-record",
+          "answer": [
+            "A"
+          ],
+          "analysis": "实际支出等于价格，10元减去找回的2元5角也是7元5角。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-3-task",
+            "alt": "商品价格和本次任务图"
+          },
+          "options": {
+            "A": {
+              "label": "图卡1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-a",
+                "alt": "标价牌配7元5角的格"
+              }
+            },
+            "B": {
+              "label": "图卡2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-b",
+                "alt": "买家交给摊主10元的格"
+              }
+            },
+            "C": {
+              "label": "图卡3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-c",
+                "alt": "摊主交回2元5角的格"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "picture-quiz-2",
+      "type": "quiz",
+      "title": "手作摊位小检查",
+      "intro": [
+        "先听题，再看图选择。",
+        "没听清可以重听老师。"
+      ],
+      "questions": [
+        {
+          "id": "shopping-q4",
+          "question": "一枚布贴4元4角，一张贺卡3元2角，两件一共花多少？",
+          "skill": "combine-and-budget",
+          "answer": [
+            "B"
+          ],
+          "analysis": "元部分4加3得7元，角部分4加2得6角，合为7元6角。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-4-task",
+            "alt": "商品价格和本次任务图"
+          },
+          "options": {
+            "A": {
+              "label": "图卡1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-a",
+                "alt": "6元7角的合计框"
+              }
+            },
+            "B": {
+              "label": "图卡2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-b",
+                "alt": "7元6角的合计框"
+              }
+            },
+            "C": {
+              "label": "图卡3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-c",
+                "alt": "7元2角的合计框"
+              }
+            }
+          }
+        },
+        {
+          "id": "shopping-q5",
+          "question": "四件标价五、六、十、十一元。哪张图的两组搭配都正好十六元？",
+          "skill": "combine-and-budget",
+          "answer": [
+            "C"
+          ],
+          "analysis": "5加11与6加10都等于16，5加10为15，6加11为17。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-5-task",
+            "alt": "商品价格和本次任务图"
+          },
+          "options": {
+            "A": {
+              "label": "图卡1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-a",
+                "alt": "一组5和10，另一组6和11"
+              }
+            },
+            "B": {
+              "label": "图卡2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-b",
+                "alt": "一组5和11，另一组5和10"
+              }
+            },
+            "C": {
+              "label": "图卡3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-c",
+                "alt": "一组5和11，另一组6和10"
+              }
+            }
+          }
+        },
+        {
+          "id": "shopping-q6",
+          "question": "小灯笼标9元，买家付9元。选符合这次卖出情况的记录图。",
+          "skill": "explain-a-market-record",
+          "answer": [
+            "A"
+          ],
+          "analysis": "付款与价格同为9元，找零为0元。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-6-task",
+            "alt": "商品价格和本次任务图"
+          },
+          "options": {
+            "A": {
+              "label": "图卡1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-a",
+                "alt": "小灯笼标价9元、实付9元、零钱盘为空"
+              }
+            },
+            "B": {
+              "label": "图卡2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-b",
+                "alt": "小灯笼标价9元、实付9元、找回1元"
+              }
+            },
+            "C": {
+              "label": "图卡3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-c",
+                "alt": "小灯笼标价9元、实付10元、零钱盘为空"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "say-what-happened",
+      "type": "slide",
+      "title": "看记录，讲一次买卖",
+      "template": "picture-points",
+      "data": {
+        "title": "看记录，讲一次买卖",
+        "picture": "change-proof",
+        "points": [
+          "买入和卖出分开",
+          "价格、付款、找零",
+          "实际生活待观察"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "现在看徽章的卖出记录。我做卖家，物品就是这枚花徽章。"
+        },
+        {
+          "say": "价格七元，买家交十元，我找回三元。七加三等于十，账能对上。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "如果我换成买家，买入单也记同样四格，但要说明我是买进这枚徽章。"
+        },
+        {
+          "say": "纸上轮换角色，每人至少买两件、卖两件，逐笔记清后再讲给家人听。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "屏幕只记录你这次模拟选钱、找零和配对的结果。真实付款和口头说明请家人观察。"
+        },
+        {
+          "say": "家里原本需要购物时，可以由大人陪着看一件商品的价格、付款和找零，再画一张记录单。"
+        }
+      ]
+    }
+  ],
+  "images": {
+    "market-welcome": {
+      "file": "assets/market-welcome.png"
+    },
+    "market-game-yard": {
+      "file": "assets/market-game-yard.png"
+    },
+    "exact-pay": {
+      "file": "assets/exact-pay.png"
+    },
+    "change-proof": {
+      "file": "assets/change-proof.png"
+    },
+    "add-price-proof": {
+      "file": "assets/add-price-proof.png"
+    },
+    "budget-proof": {
+      "file": "assets/budget-proof.png"
+    },
+    "seller": {
+      "file": "assets/seller.png"
+    },
+    "buyer-orange": {
+      "file": "assets/buyer-orange.png"
+    },
+    "buyer-green": {
+      "file": "assets/buyer-green.png"
+    },
+    "market-cart": {
+      "file": "assets/market-cart.png"
+    },
+    "market-bag": {
+      "file": "assets/market-bag.png"
+    },
+    "market-sticker": {
+      "file": "assets/market-sticker.png"
+    },
+    "change-0": {
+      "file": "assets/change-0.png"
+    },
+    "change-3": {
+      "file": "assets/change-3.png"
+    },
+    "change-4": {
+      "file": "assets/change-4.png"
+    },
+    "change-5": {
+      "file": "assets/change-5.png"
+    },
+    "change-6": {
+      "file": "assets/change-6.png"
+    },
+    "change-7": {
+      "file": "assets/change-7.png"
+    },
+    "change-9": {
+      "file": "assets/change-9.png"
+    },
+    "change-13": {
+      "file": "assets/change-13.png"
+    },
+    "change-17": {
+      "file": "assets/change-17.png"
+    },
+    "price-4": {
+      "file": "assets/price-4.png"
+    },
+    "price-5": {
+      "file": "assets/price-5.png"
+    },
+    "price-6": {
+      "file": "assets/price-6.png"
+    },
+    "price-7": {
+      "file": "assets/price-7.png"
+    },
+    "price-8": {
+      "file": "assets/price-8.png"
+    },
+    "price-9": {
+      "file": "assets/price-9.png"
+    },
+    "price-10": {
+      "file": "assets/price-10.png"
+    },
+    "price-11": {
+      "file": "assets/price-11.png"
+    },
+    "price-12": {
+      "file": "assets/price-12.png"
+    },
+    "price-13": {
+      "file": "assets/price-13.png"
+    },
+    "price-15": {
+      "file": "assets/price-15.png"
+    },
+    "quiz-1-task": {
+      "file": "assets/quiz-1-task.png"
+    },
+    "quiz-1-a": {
+      "file": "assets/quiz-1-a.png"
+    },
+    "quiz-1-b": {
+      "file": "assets/quiz-1-b.png"
+    },
+    "quiz-1-c": {
+      "file": "assets/quiz-1-c.png"
+    },
+    "quiz-2-task": {
+      "file": "assets/quiz-2-task.png"
+    },
+    "quiz-2-a": {
+      "file": "assets/quiz-2-a.png"
+    },
+    "quiz-2-b": {
+      "file": "assets/quiz-2-b.png"
+    },
+    "quiz-2-c": {
+      "file": "assets/quiz-2-c.png"
+    },
+    "quiz-3-task": {
+      "file": "assets/quiz-3-task.png"
+    },
+    "quiz-3-a": {
+      "file": "assets/quiz-3-a.png"
+    },
+    "quiz-3-b": {
+      "file": "assets/quiz-3-b.png"
+    },
+    "quiz-3-c": {
+      "file": "assets/quiz-3-c.png"
+    },
+    "quiz-4-task": {
+      "file": "assets/quiz-4-task.png"
+    },
+    "quiz-4-a": {
+      "file": "assets/quiz-4-a.png"
+    },
+    "quiz-4-b": {
+      "file": "assets/quiz-4-b.png"
+    },
+    "quiz-4-c": {
+      "file": "assets/quiz-4-c.png"
+    },
+    "quiz-5-task": {
+      "file": "assets/quiz-5-task.png"
+    },
+    "quiz-5-a": {
+      "file": "assets/quiz-5-a.png"
+    },
+    "quiz-5-b": {
+      "file": "assets/quiz-5-b.png"
+    },
+    "quiz-5-c": {
+      "file": "assets/quiz-5-c.png"
+    },
+    "quiz-6-task": {
+      "file": "assets/quiz-6-task.png"
+    },
+    "quiz-6-a": {
+      "file": "assets/quiz-6-a.png"
+    },
+    "quiz-6-b": {
+      "file": "assets/quiz-6-b.png"
+    },
+    "quiz-6-c": {
+      "file": "assets/quiz-6-c.png"
+    }
+  }
+}

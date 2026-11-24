@@ -2286,6 +2286,44 @@ build_generation_package() {
   probe_generation_package
 }
 
+build_renderer_package() {
+  local workspace_dir renderer_dir installed_renderer_dir node_bin
+  workspace_dir="$(cd "${SOURCE_DIR}" && pwd -P)" || return 1
+  renderer_dir="${workspace_dir}/packages/@openmaic/renderer"
+  installed_renderer_dir="$(cd "${workspace_dir}/node_modules/@openmaic/renderer" 2>/dev/null && pwd -P)" || installed_renderer_dir=""
+  if [[ "${installed_renderer_dir}" != "${renderer_dir}" || ! -f "${renderer_dir}/package.json" ]]; then
+    echo "OpenMAIC renderer dependency must resolve to this source checkout's workspace package." >&2
+    return 1
+  fi
+  node_bin="$(command -v node)" || return 1
+  (
+    cd "${renderer_dir}" || return 1
+    env -i PATH="${PATH}" HOME="${HOME}" TMPDIR="${TMPDIR:-/tmp}" \
+      LANG="${LANG:-en_US.UTF-8}" NODE_ENV=production \
+      npm --offline --no-update-notifier --logs-max=0 \
+      --userconfig=/dev/null --globalconfig=/dev/null/mira-openmaic run build
+  ) || return 1
+  (
+    cd "${workspace_dir}" || return 1
+    env -i PATH="${PATH}" HOME="${HOME}" TMPDIR="${TMPDIR:-/tmp}" \
+      LANG="${LANG:-en_US.UTF-8}" NODE_ENV=production \
+      "${node_bin}" --input-type=module <<'JS'
+import { realpathSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const entry = fileURLToPath(import.meta.resolve('@openmaic/renderer'));
+const dist = join(process.cwd(), 'packages/@openmaic/renderer/dist');
+const expectedEntry = join(dist, 'index.js');
+const types = join(dist, 'index.d.ts');
+if (entry !== expectedEntry || realpathSync(entry) !== expectedEntry || realpathSync(types) !== types
+    || !statSync(entry).isFile() || !statSync(types).isFile()) {
+  throw new Error('OpenMAIC renderer must use its compiled local JavaScript and declarations.');
+}
+JS
+  )
+}
+
 # Build in a clean environment so a Provider credential or an unrelated
 # NEXT_PUBLIC value inherited from the operator shell cannot be persisted in
 # .next or exposed by build output. Only validated public origins, fixed public
@@ -2295,6 +2333,7 @@ build_openmaic_production() {
   reject_openmaic_build_dotenv_files || return 1
   require_openmaic_dependencies || return 1
   build_generation_package || return 1
+  build_renderer_package || return 1
   load_runtime_origin_env || return 1
 
   local node_bin node_major node_options openmaic_version

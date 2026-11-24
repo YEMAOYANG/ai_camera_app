@@ -126,10 +126,14 @@ def known_observation():
     return im
 
 
-def outline(im,key,center,box,mode):
+def outline(im,key,center,box,mode,*,color=None):
     pic=sprite(key,box)
     mask=pic.getchannel('A').point(lambda a:255 if a>80 else 0)
     x,y=center; x0,y0=x-pic.width//2,y-pic.height//2
+    if color:
+        pigment=Image.new('RGBA',mask.size,color)
+        pigment.putalpha(mask.point(lambda value:value*2//3))
+        im.alpha_composite(pigment,(x0,y0))
     if mode in ('outline','full'):
         pad=Image.new('L',(pic.width+8,pic.height+8),0)
         pad.paste(mask,(4,4))
@@ -146,10 +150,22 @@ def outline(im,key,center,box,mode):
         line([(.19,.52),(.34,.64),(.5,.76),(.64,.79),(.73,.75)])
 
 
-def note_page(mode='full',key='pale-camphor'):
+def note_page(mode='full',key='pale-camphor',*,color=None):
     im,d=board()
     place(im,'leaf-notebook',(332,207),(643,393))
-    outline(im,key,(328,211),(442,190),mode)
+    outline(im,key,(328,211),(442,190),mode,color=color)
+    place(im,'green-pencil',(503,355),(211,34),-12)
+    return im
+
+
+def waterlily_rim_note():
+    im,d=board()
+    place(im,'leaf-notebook',(332,207),(643,393))
+    # Show the oval seen at an angle and the raised rim at its near edge.
+    d.ellipse((147,132,508,260),fill='#a7bd76',outline=INK,width=7)
+    d.arc((147,143,508,284),0,180,fill=INK,width=7)
+    d.line((147,196,147,213),fill=INK,width=7)
+    d.line((508,196,508,213),fill=INK,width=7)
     place(im,'green-pencil',(503,355),(211,34),-12)
     return im
 
@@ -221,6 +237,8 @@ def visuals():
     yield 'four-samples',sample_grid([(key,0) for key in samples]),['which-leaf-came-to-the-table'],samples
     yield 'safe-known-sample',known_observation(),['safe-observation-and-drawing'],['pale-camphor','waft-child','careful-hand']
     yield 'known-leaf-note',note_page(key='camphor-top'),['draw-what-you-see'],['camphor-top','leaf-notebook','green-pencil']
+    yield 'colored-leaf-note',note_page(key='camphor-top',color='#9aaa63'),['draw-what-you-see'],['camphor-top','leaf-notebook','green-pencil']
+    yield 'waterlily-rim-note',waterlily_rim_note(),['record-a-strange-leaf'],['victoria-float','leaf-notebook','green-pencil']
     yield 'observe-backdrop',background('oak-worktable'),['paired-leaf-observations'],['oak-worktable']
     yield 'sort-backdrop',background('leaf-courtyard'),['sort-by-visible-leaf-shape'],['leaf-courtyard']
     yield 'same-leaf-cover',paired_cover(),['paired-leaf-observations'],[*VIEWS['fan'],'leaf-camera']

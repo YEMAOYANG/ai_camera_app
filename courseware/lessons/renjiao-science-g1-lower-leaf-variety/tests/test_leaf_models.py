@@ -3,8 +3,10 @@ from pathlib import Path
 import sys
 import unittest
 
+from PIL import ImageColor
+
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'diagrams'))
-from render import EXAMPLES, VIEWS, art, neutral_shape, note_page, picture_options
+from render import EXAMPLES, INK, VIEWS, art, neutral_shape, note_page, picture_options, waterlily_rim_note
 
 
 class LeafModels(unittest.TestCase):
@@ -32,6 +34,19 @@ class LeafModels(unittest.TestCase):
         self.assertNotEqual(results[0].tobytes(),results[1].tobytes())
         answers={name:im.tobytes() for name,im,_ in picture_options() if name.startswith('q5-')}
         self.assertEqual(len(set(answers.values())),4)
+
+    def test_colored_record_retains_the_outline_and_visible_veins(self):
+        outline = note_page(key='camphor-top')
+        colored = note_page(key='camphor-top', color='#9aaa63')
+        self.assertNotEqual(outline.getpixel((347,245)),colored.getpixel((347,245)))
+        self.assertEqual(outline.getpixel((340,206)),colored.getpixel((340,206)))
+
+    def test_waterlily_record_draws_a_raised_rim_below_the_front_edge(self):
+        image = waterlily_rim_note()
+        ink = ImageColor.getcolor(INK,'RGBA')
+        self.assertEqual(image.getpixel((327,259)),ink)
+        self.assertEqual(image.getpixel((327,282)),ink)
+        self.assertNotEqual(image.getpixel((327,265)),image.getpixel((327,282)))
 
 
 if __name__=='__main__':

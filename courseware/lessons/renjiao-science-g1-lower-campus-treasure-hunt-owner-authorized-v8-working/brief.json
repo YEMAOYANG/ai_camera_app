@@ -1,0 +1,233 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "校园“寻宝”",
+  "binding": {
+    "editionId": "smartedu-science-six-year-g1-lower-e231dd57",
+    "revisionId": "directory-359f40a6afba915101f297d3",
+    "nodeId": "8270c23c-2a60-4cd3-9258-b7e81d88cc4f",
+    "unitId": "133c2c07-4952-4ded-962b-03d98fd0358b"
+  },
+  "scenario": "原创小校园要办纸盒寻宝。先把听到的地标画成路线，找到宝物后替另一组改写线索。",
+  "goals": [
+    "能从口头寻宝提示找出出发点、场地方向、相对方位、步数或地标。",
+    "能先用方向标校对方向，按提示在平面图上画路线、依次经过地标到达目标。",
+    "能说明找到了哪里、怎么找到；发现漏掉朝向或参照时，给同伴补全可执行的提示。",
+    "能区分有方向标示的工具与情境性自然线索，用安全方式相互核对。"
+  ],
+  "goalSources": [
+    {
+      "skill": "listen-to-clue",
+      "target": "能从口头寻宝提示找出出发点、场地方向、相对方位、步数或地标。",
+      "source": "印9、课件6～8"
+    },
+    {
+      "skill": "draw-then-navigate",
+      "target": "能先用方向标校对方向，按提示在平面图上画路线、依次经过地标到达目标。",
+      "source": "印10、任务单1～2"
+    },
+    {
+      "skill": "test-and-revise",
+      "target": "能说明找到了哪里、怎么找到；发现漏掉朝向或参照时，给同伴补全可执行的提示。",
+      "source": "印10～11、课件10～13"
+    },
+    {
+      "skill": "compare-tools",
+      "target": "能区分有方向标示的工具与情境性自然线索，用安全方式相互核对。",
+      "source": "印12、课件14～16"
+    }
+  ],
+  "pageSequence": [
+    {
+      "key": "one-clue-two-possibilities",
+      "kind": "teaching",
+      "plan": "同一虚构校园里，两个小队听到一句漏了起点或朝向的线索，老师用脚印和人物图指出哪里还没说清。"
+    },
+    {
+      "key": "mark-the-route-first",
+      "kind": "teaching",
+      "plan": "先听独立练习例图的提示卡，逐个找起点、步数、长凳及绘本门的图样。"
+    },
+    {
+      "key": "check-the-drawn-map",
+      "kind": "teaching",
+      "plan": "只讲独立练习图。花盆向东三格到长凳，再往北两格到画有书的格子，每段从上一站重新数。"
+    },
+    {
+      "key": "turn-in-the-same-place",
+      "kind": "teaching",
+      "plan": "固定书北、风铃东、鼓南和红圈站位；先朝北比右手向东，再原地面朝东比右手向南，逐幅聚光并明确地图不动。"
+    },
+    {
+      "key": "draw-then-drive",
+      "kind": "game",
+      "plan": "第一关只示范到蓝桶，之后由孩子听当前步的口令实时操控。后续两个独立关卡的路线只在游戏内逐段播。"
+    },
+    {
+      "key": "retrace-and-fix",
+      "kind": "teaching",
+      "plan": "两张练习图并排，核对相同的第一段，再找从长凳误向南到蓝桶的问题。"
+    },
+    {
+      "key": "verify-the-door",
+      "kind": "game",
+      "plan": "用首关的一张俯看示范，按小图认门口、移取景框再按快门，把其余照片交给孩子自己拍。"
+    },
+    {
+      "key": "compare-checkpoint",
+      "kind": "teaching",
+      "plan": "用门框上对应的鼓牌和旁边的盆栽核对不同视角的同一扇门。"
+    },
+    {
+      "key": "tell-a-partner",
+      "kind": "teaching",
+      "plan": "向同伴示范先报绘本门的地点，再说完整走法和停下前怎么认地标，补足原句省去的参照及朝向。"
+    },
+    {
+      "key": "five-direction-clues",
+      "kind": "teaching",
+      "plan": "画路牌和方向图、指南针，再示意苔藓、成熟向日葵、坡面融雪三种情境的观察。区分观察线索和可互证方向工具。"
+    },
+    {
+      "key": "picture-quiz",
+      "kind": "quiz",
+      "plan": "六道图题，教师读口令和反馈，三处正确位置各两次。"
+    },
+    {
+      "key": "make-your-own-clue",
+      "kind": "teaching",
+      "plan": "把起点、方向、路线、参照物整理成四张概念图卡。成人陪着做纸图或安全小组实地实践，孩子给同伴一句可验证的提示。"
+    }
+  ],
+  "games": [
+    {
+      "page": "draw-then-drive",
+      "template": "bubbleMaze",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.bubbleMaze",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "listen_order",
+      "selection": "原创校园鸟瞰用明确方向标、起点箭头与地标图。先停在教师逐段亮起点与转折的画线页，再进实时游戏听口令开车。目标按路线上可达顺序，所说的方向和步数经地图节点复核；需要严格步数时用独立走廊锁定该段。出站或经过错误岔路不能取宝。",
+      "levels": [
+        "花盆向东4格到蓝桶，向北2格到鼓牌，向东2格到出口。",
+        "绘本标记向西4格到长凳，按刚才的身体朝向右转即北，北4格到风铃，再东4格。",
+        "长凳向东5格到调色板，北3格到铜盒，西4格到公告牌，南2格到出口。"
+      ],
+      "demo": "在首关亮方向标、花盆起点和目标蓝桶，只演示首段的第一个成功动作，到蓝桶即停。重置后由孩子继续听口令。",
+      "teacherAnchors": [
+        "hunt-compass",
+        "game-player",
+        "game-target"
+      ]
+    },
+    {
+      "page": "verify-the-door",
+      "template": "shutterScout",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.shutterScout",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "observe_state",
+      "selection": "以已批准快门侦探替换风翼邮差。核心是按路线到站后，用俯视布局和走廊正面共同确认同一地标；模板按角度和取景判定实际抓拍，并能导出本次成对观察。",
+      "levels": [
+        "绘本门俯视和正面",
+        "小鼓门正面、俯视、正面",
+        "画室门俯视和正面交替"
+      ],
+      "demo": "教师亮首张小图、取景框和目标，实际拍第一张并重置。",
+      "teacherAnchors": [
+        "door-preview",
+        "game-player",
+        "game-target"
+      ],
+      "observationPlan": {
+        "sceneId": "scene-verify-the-door",
+        "trialId": "one-door-two-views",
+        "levels": [
+          "reading",
+          "music",
+          "studio"
+        ],
+        "complete": "仅正常输入完成整轮才保存对应三组模拟图片。家庭安全实地观察待观察。"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "id": "correct-start",
+      "skill": "确定起点和面向",
+      "prompt": "从公告牌下面一格出发，面朝西。哪张图对？",
+      "answer": "在公告牌下面，箭头向西",
+      "position": 2,
+      "rationale": "先找公告牌下面一格。北朝上，西在图的左边，所以人偶箭头朝左。"
+    },
+    {
+      "id": "first-turn",
+      "skill": "把方向连成路线",
+      "prompt": "从红旗向北到风铃，再向东到公告牌。选对的路线。",
+      "answer": "向上到风铃，再右转到公告牌",
+      "position": 1,
+      "rationale": "先从红旗向上到风铃，再从风铃向右到公告牌。两段的起点不同。"
+    },
+    {
+      "id": "right-while-facing-west",
+      "skill": "身体朝向和左右",
+      "prompt": "黄帽面朝西。哪个标记在他右手方向？",
+      "answer": "木调色板",
+      "position": 3,
+      "rationale": "面朝西时，身子的右手方向是北。方向标的北朝上，调色板在那边。"
+    },
+    {
+      "id": "fix-one-clue",
+      "skill": "发现遗漏信息",
+      "prompt": "哪张提示图把出发点和身体朝向都说清了？",
+      "answer": "绿帽站在红色出发圈内，朝向箭头指北",
+      "position": 2,
+      "rationale": "红圈与绿帽同心；旁边指北标与人物朝向箭头一致。"
+    },
+    {
+      "id": "beside-a-landmark",
+      "skill": "用参照物确定终点",
+      "prompt": "铜盒在垫子靠花盆的一边。哪张图对？",
+      "answer": "铜盒在垫子靠近右边花盆的一侧",
+      "position": 3,
+      "rationale": "先找共同参照花盆。铜盒在垫子上离花盆最近的一边。"
+    },
+    {
+      "id": "check-nature-clue",
+      "skill": "核实自然线索",
+      "prompt": "看到树上有苔藓。哪组工具能用来核对方向？",
+      "answer": "指南针与有方向标的折叠地图",
+      "position": 1,
+      "rationale": "先认指南针标出的北，再和方向图核对。苔藓和雪痕只能提供线索。"
+    }
+  ],
+  "afterClass": {
+    "familyTask": "成人在家用虚构纸图，或在安全的熟悉场地一起从固定站点出发。孩子画路线、读提示、同行找一张安全纸卡，再交换写线索。只在平地慢走，避开交通、攀爬和隐私地标。",
+    "weeklyQuestionSource": [
+      "从口令取起点与方向",
+      "按顺序走并找参照",
+      "比较相对方向与固定方向",
+      "选可核对的辨向线索"
+    ],
+    "evidence": "线上只记录图题与游戏操作；实地同行、画图及口头说明由成人观察，无需上传位置数据。"
+  },
+  "artAndLanguage": "统一固定北向、地标、路径及人物鼻尖或朝向箭头，几何用核过的矢量叠层。课件原图不用作学生端美术，非目标文本遮住后仍可听口令、看图完成。",
+  "revisionScope": "完成已授权的第八稿。保留原两款已批准模板，将关卡口令绑定为同页专用录音，采用独立练习地图和一处首关示范，澄清门牌及同伴寻宝报告。",
+  "authoring": {
+    "sourceMode": "direct",
+    "authorModels": [
+      "gpt-6.1-sol",
+      "gpt-6.2-sol"
+    ],
+    "sourceRevision": "owner-authorized-v8",
+    "priorFrozenWork": "output/courseware-lessons/renjiao-science-g1-lower-campus-treasure-hunt/owner-authorized-v7",
+    "priorEditingSource": "courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8",
+    "priorEditingSourceSha256": {
+      "lesson.json": "f446f402c4eb55eed4dbf545121990c231f74e5cee29a1576a1be43c875e0221",
+      "brief.json": "46b563945cad3474309bdd5392b7d61509742ce9028ba966bf6fcffb6e484801",
+      "official-notes.json": "fe54e0c3d3ec8db94f01ff3f68f6cc242f539f945a151cad6b73fe6ed0073503",
+      "identity.json": "d9a7ea6e4cd17b0f4ff424680dd2db73a7632434eb32964a9cb8b08aac7d9fef",
+      "asset-sources.json": "c8dbb156f92433c2087119c62811b8073cc8481f66816fe53de57e3fd60a3f76"
+    }
+  },
+  "officialNotesSha256": "4dbb5380eba06c5e185c88104c1fbd283d7cae7d3e6707bed47674ba77d96351"
+}

@@ -1,0 +1,27 @@
+.marble-geometry-view,
+.marble-preview-anchor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.marble-geometry-view {
+  background: #fcf0d3;
+  border: 1px solid #846748;
+  border-radius: 8px;
+  box-sizing: content-box;
+}
+
+#marble-piece-view {
+  border-color: #31574a;
+}
+
+.marble-preview-anchor {
+  z-index: 6;
+  border-radius: 10px;
+}
+
+.marble-geometry-view[hidden],
+.marble-preview-anchor[hidden] {
+  display: none;
+}

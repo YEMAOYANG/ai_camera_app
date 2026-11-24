@@ -253,6 +253,22 @@ class HomeworkTest(unittest.TestCase):
         self.raw.update(prompt='150/2',studentAnswer='74');s=self.ready()
         self.assertFalse(s['readyForStudent']);self.assertEqual(self.transport.call_count,0)
 
+    def test_streamed_wav_uses_the_actual_samples_for_playback_and_duration(self):
+        paper=self.ready()
+        def streamed(payload,headers):
+            reply=wav_response(payload,headers)
+            data=bytearray(base64.b64decode(reply['base64']))
+            data[4:8]=(0x7fffffbf).to_bytes(4,'little')
+            data[40:44]=(0x7fffff9b).to_bytes(4,'little')
+            return {**reply,'base64':base64.b64encode(data).decode()}
+        self.transport.side_effect=streamed
+        media=self.audio.ensure(request_id='streamed-test',text='按顺序数一数。',subject='math',
+            submission_id=paper['id'],item_id=paper['items'][0]['id'],revision=1)
+        self.assertEqual(media['durationMs'],100)
+        with wave.open(io.BytesIO(self.store.read(media['storageKey']))) as playable:
+            self.assertEqual(playable.getnframes(),1600)
+            self.assertEqual(len(playable.readframes(1600)),3200)
+
     def test_audio_unknown_does_not_repeat_or_fake_ready(self):
         self.transport.side_effect=TimeoutError();s=self.upload(self.create())
         self.service.analyze('parent-a',s['id'],{'revision':s['revision']});self.assertEqual(self.service.process_next()['error'],'homework_audio_unknown')

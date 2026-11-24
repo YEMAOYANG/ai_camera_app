@@ -76,6 +76,7 @@
 .homework-teacher-demonstration > svg[role="img"] { width: 180px; height: auto; }
 .homework-teacher-demonstration > span { font-size: 22px; }
 .homework-answer-form { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-block: 40px; }
+.homework-digit-choices { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; flex-basis: 100%; max-width: 360px; }
 .homework-answer-form input { border: 1px solid var(--mira-border); border-radius: 8px; background: var(--mira-surface); color: var(--mira-ink); padding: 12px; max-width: 180px; min-height: 48px; }
 .learning-review-rest > .learning-subject-picture { width: 200px; height: 180px; }
 @media (max-width: 760px) {

@@ -44,6 +44,24 @@ def render(card, font):
     return image
 
 
+def compose(assets, names, canvas, columns):
+    image = Image.new('RGBA', tuple(canvas), BACKGROUND)
+    rows = (len(names) + columns - 1) // columns
+    cell_width, cell_height = canvas[0] // columns, canvas[1] // rows
+    for index, name in enumerate(names):
+        with Image.open(assets / f'garden8-{name}.png') as opened:
+            tile = opened.convert('RGBA')
+        if tile.getextrema()[3][0] == 0:
+            bounds = tile.getchannel('A').point(lambda value: 255 if value >= 24 else 0).getbbox()
+            if bounds:
+                tile = tile.crop(bounds)
+        tile.thumbnail((cell_width - 18, cell_height - 18), Image.Resampling.LANCZOS)
+        x = (index % columns) * cell_width + (cell_width - tile.width) // 2
+        y = (index // columns) * cell_height + (cell_height - tile.height) // 2
+        image.alpha_composite(tile, (x, y))
+    return image
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--font', type=Path, required=True)
@@ -63,6 +81,11 @@ def main():
 
     for key, card in data['cards'].items():
         render(card, font).save(assets / f'garden8-{key}.png', optimize=True)
+    plan = json.loads((HERE / 'garden8-art-plan.json').read_text(encoding='utf-8'))
+    for key, composition in plan['compositions'].items():
+        _, columns = composition['layout']
+        compose(assets, composition['sources'], composition['canvas'], columns).save(
+            assets / f'garden8-{key}.png', optimize=True)
 
 
 if __name__ == '__main__':

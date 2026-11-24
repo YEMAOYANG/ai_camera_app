@@ -1,0 +1,480 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "Things We Like",
+  "binding": {
+    "schemaVersion": "mira.courseware.lesson-identity.v1",
+    "slug": "fltrp-g1-lower-project-things-we-like",
+    "title": "Things We Like",
+    "lessonTitle": "Things We Like",
+    "unitTitle": "Project",
+    "editionId": "smartedu-english-six-year-g1-lower-sync-c8ae9406",
+    "revisionId": "directory-057e330e9b4c19ff0e6ab21e",
+    "nodeId": "74597c41-10ea-3899-a1be-501346a720a5",
+    "unitId": "c4f3ac2e-8e24-3fc1-87f6-afc726881f2c",
+    "gradeCode": "primary_1",
+    "subject": "english",
+    "volume": "lower",
+    "schoolSystem": "six_year",
+    "publisher": "外语教学与研究出版社",
+    "teachingRevision": "1",
+    "classHours": [
+      "lesson_1"
+    ],
+    "officialActivityId": "8aee80bf-6a1e-61f9-016a-1f42e51305d5",
+    "officialMaterialId": "c8ae9406-6280-bd3e-0444-3227ae2dab7a",
+    "officialChapterId": "74597c41-10ea-3899-a1be-501346a720a5",
+    "printedPages": [
+      74,
+      75
+    ],
+    "digitalPageImages": [
+      79,
+      80
+    ],
+    "textbookSource": {
+      "resourceId": "a32f0b46-96e7-46cc-8b44-50ad329cb9c2",
+      "assetRevision": "1664448282748",
+      "pageUrlTemplate": "https://r3-ndr.ykt.cbern.com.cn/edu_product/esp/assets_document/a32f0b46-96e7-46cc-8b44-50ad329cb9c2.t/zh-CN/1664448282748/transcode/image/{page}.jpg",
+      "editionProof": [
+        {
+          "path": "output/courseware-lessons/fltrp-g1-lower-i-like-football/official/textbook-01.jpg",
+          "sha256": "75ffec455b52138282dffcbdda356ad091636b178f5f68ced47e8290832be72b"
+        },
+        {
+          "path": "output/courseware-lessons/fltrp-g1-lower-i-like-football/official/textbook-03.jpg",
+          "sha256": "2271891a3fe5b0f03ca9c95f72fd46994d4c0da627f1a84f0d29498372995d6d"
+        },
+        {
+          "path": "output/courseware-lessons/fltrp-g1-lower-i-like-football/official/textbook-04.jpg",
+          "sha256": "579707cead676e40eb17b86500c1ae1409e6b5dcbbd71c007d33ace650762bce"
+        },
+        {
+          "path": "output/courseware-lessons/fltrp-g1-lower-i-like-football/official/textbook-05.jpg",
+          "sha256": "1bf9ed8d0c51926bd74cbc5a718db39b88952b56fce2f67f095856a6c11cf43f"
+        },
+        {
+          "path": "output/courseware-lessons/fltrp-g1-lower-i-like-football/official/textbook-06.jpg",
+          "sha256": "1bb760caed2e8e0dfdce5986e2a3342d71ab8eae872507d04bee8bf63d35a7e8"
+        }
+      ]
+    },
+    "sourceIdentityEvidence": [
+      "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/official/registry/prepare-detail-8aee80bf-6a1e-61f9-016a-1f42e51305d5.json",
+      "output/courseware-lessons/fltrp-g1-lower-i-like-football/official/registry/prepare-part_100.json",
+      "output/courseware-lessons/fltrp-g1-lower-i-like-football/official/textbook-review-v2.json",
+      "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/official/project-book-e78-e80-receipt.json",
+      "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/official/project-book-e81-receipt.json",
+      "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/official/project-static-exact49-receipt.json"
+    ]
+  },
+  "authorship": {
+    "model": "gpt-6.1-sol",
+    "method": "direct_original_offline_authoring"
+  },
+  "scenario": "同一张画从插画摊带到采访台再带到小展板。先分类选图，再问清喜好并听答案，最后用图和口语展示。",
+  "goals": [
+    "从图片和听到的词区分已学运动、玩具、动物、颜色；用图画选出自己喜欢的事物。",
+    "用 I like … 表达个人喜好，听懂 We like … 是本组共同的喜好。",
+    "按图问 Do you like …? 并理解或回应 Yes, I do. / No, I don’t.，不从外表或自己喜好猜别人的答案。",
+    "向同伴或家人展示作品，依次指图说出物品、颜色和最喜欢的颜色；知道颜色描述与最喜欢的颜色是两件事。",
+    "跟家人或同伴做一小次调查，按亲耳听到的回答留下纸面记号。"
+  ],
+  "goalSources": [
+    [
+      "印74",
+      "教案p2–4",
+      "PPT p6–8、21–22"
+    ],
+    [
+      "印75",
+      "教案p2、5",
+      "PPT p34–35、39"
+    ],
+    [
+      "印75",
+      "教案p2–5",
+      "PPT p9–16、24–25"
+    ],
+    [
+      "印75",
+      "教案p4–5",
+      "PPT p27–33"
+    ],
+    [
+      "教案p5–6",
+      "PPT p37、41"
+    ]
+  ],
+  "pageSequence": [
+    {
+      "key": "make-a-picture",
+      "kind": "slide",
+      "aim": "指原书的绘画任务，预告原创项目三步。"
+    },
+    {
+      "key": "sort-the-pictures",
+      "kind": "slide",
+      "aim": "运动、玩具、动物、颜色看图辨义。"
+    },
+    {
+      "key": "sort-the-stalls",
+      "kind": "game",
+      "aim": "用实际分类把图卡推入同类展台。"
+    },
+    {
+      "key": "my-likes",
+      "kind": "slide",
+      "aim": "用 I like 表达自己的喜好，听懂共享才说 We like。"
+    },
+    {
+      "key": "ask-a-friend",
+      "kind": "slide",
+      "aim": "认清谁问、问什么，听肯定和否定。"
+    },
+    {
+      "key": "listen-to-the-reply",
+      "kind": "slide",
+      "aim": "把问题所指与回答方向分别听清。"
+    },
+    {
+      "key": "deliver-the-survey",
+      "kind": "game",
+      "aim": "听问句取物品图片，听答句送到肯定或否定的票箱。"
+    },
+    {
+      "key": "show-the-drawing",
+      "kind": "slide",
+      "aim": "按图展示从作品到具体物品和颜色。"
+    },
+    {
+      "key": "favourite-colour",
+      "kind": "slide",
+      "aim": "区分画中颜色、喜欢的颜色与最喜欢的一种。"
+    },
+    {
+      "key": "project-sequence",
+      "kind": "slide",
+      "aim": "回看先画、互问、展示，把调查记录当作家庭迁移。"
+    },
+    {
+      "key": "project-picture-check",
+      "kind": "quiz",
+      "aim": "听图选择迁移验证，避免复用练过的整组场景。"
+    },
+    {
+      "key": "show-it-at-home",
+      "kind": "slide",
+      "aim": "家庭画图、开口、真实访谈及纸面记录。"
+    }
+  ],
+  "games": [
+    {
+      "page": "sort-the-stalls",
+      "template": "sortingDepot",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "knowledgeRule": "classification",
+      "controls": "推卡至有图示的同类托盘。二组直推、三组换位、四组绕一角。首错不算分，第二错亮正确托盘。"
+    },
+    {
+      "page": "deliver-the-survey",
+      "template": "listenDelivery",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.listenDelivery",
+      "knowledgeRule": "listen_pick_deliver",
+      "controls": "先听有具体名词的英文问句，取目标图；再听肯/否原句，将物品图送到相应票箱。三关一、二、三单，真正两个动作。"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "sort-picture",
+      "skill": "visual-category",
+      "evidence": "按新图认出玩具和运动区别。"
+    },
+    {
+      "id": "hear-my-choice",
+      "skill": "personal-preference",
+      "evidence": "听新发言对应个人喜好。"
+    },
+    {
+      "id": "find-the-question",
+      "skill": "ask-and-answer",
+      "evidence": "听问句认出新对象。"
+    },
+    {
+      "id": "hear-the-no",
+      "skill": "ask-and-answer",
+      "evidence": "听新答案确认否定。"
+    },
+    {
+      "id": "find-favourite",
+      "skill": "describe-project",
+      "evidence": "区别图中颜色和最喜欢的颜色。"
+    },
+    {
+      "id": "project-order",
+      "skill": "project-sequence",
+      "evidence": "辨认项目三步图序。"
+    }
+  ],
+  "afterClass": {
+    "activity": "画一张个人喜好图，问家人一道真实喜好问题，听后画小记号，再指自己的图展示。纸书印74–75及教案p6、课件p41。",
+    "weeklySource": "目标与小检查技能留作周测原创变式，暂无单独周测。",
+    "report": "课堂可记录答题和游戏；真实画图、说话与调查待观察。"
+  },
+  "artAndLanguage": "细纸纹、哑光水粉、剪纸轮廓、松绿奶油和杏橙。保留可核原 imagegen 图；本次统一一张 atlas 修四处图义并裁切，精确红黄喜欢卡由登记源码绘制。英语采用 favourite 和 colour；两次 I like 由 Mia 老师分别示范图中两人。111 句中107段原PCM已核，4句必要首配待独审通过。",
+  "officialNotesSha256": "b7a822c2440898ce0c1d4adb67eb69582bfa2dd90e324822c79f20f508be3dc8",
+  "identitySha256": "a32d9cb6abe1af32916f578d290238f720c2f50f481256c5500b4bc07ab069df",
+  "revisionAuthorship": {
+    "model": "gpt-6.2-sol",
+    "method": "reordered verified recorded speech, separated game cues, and drew the exact survey mark",
+    "parentSourceSha256": "35cc014abe22b043c2ce3d33a566c4c4143ecae6aced811590aa5fb3c800c99f"
+  },
+  "contextRepair": {
+    "status": "round4_frozen_waiting_current_body_stock_runtime",
+    "parentSource": "courseware/lessons/fltrp-g1-lower-project-things-we-like-teaching-v4/lesson.json",
+    "parentSourceSha256": "c116afe9c884002ad32816e09272c7062ffeae39b884248db64bb8844af89f21",
+    "retainedHistoricalModels": [
+      "gpt-6.1-sol",
+      "gpt-6.2-sol"
+    ],
+    "newSpeechTextCount": 4,
+    "plannedVoiceBindings": 111,
+    "providerCalls": 0,
+    "baselineNative": {
+      "report": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/baseline-native-report.json",
+      "sha256": "f5f9e3f74817878c4212e731f0ef10a5824503105ee75d249479bfd7fd57cf9b",
+      "sceneCount": 11,
+      "framesActuallyViewed": 13,
+      "allSourceFilesUnchangedDuringBaseline": true,
+      "scope": "Silent private Native image baseline only; not G7, voiced G6 or a real learner acceptance."
+    },
+    "pendingPictureRepairs": [],
+    "plannedGamePresentation": "Public nearby card/station views, actual carried/parked/delivered result; earned gold only after two real misses. Approved rules/geometry unchanged; explicit teacher swimming/yes and child kites/no first order.",
+    "forbiddenBeforeMathBatchEvent": [
+      "new_browser",
+      "G7",
+      "TTS",
+      "formal_publication"
+    ],
+    "baselineVisualDecisions": {
+      "subjectCanBeReused": [
+        "make-a-picture",
+        "ask-a-friend",
+        "favourite-colour",
+        "project-sequence",
+        "show-it-at-home"
+      ],
+      "meaningNeedsRepair": {
+        "sort-the-pictures": "The recording names a pond not shown in the existing animal panel.",
+        "my-likes": "Two recorded I examples need two explicit pictured speakers before We; unsupported robot preference removed.",
+        "listen-to-the-reply": "Distinguish a held kite line from decorative tail ribbons.",
+        "show-the-drawing": "Depict the same child pointing to the whole sheet and then to the pictured kite."
+      },
+      "gamePictureViewsPending": [
+        "sort-the-stalls",
+        "deliver-the-survey"
+      ],
+      "acceptanceLimit": "Existing baseline only; all revised pictures and game views still need real Native image admission after the math batch event."
+    },
+    "imageEditPlan": {
+      "path": "art-source/context-repair-plan.json",
+      "sha256": "1ad323d11734bb6e8ff057eaa01bca72ff6f93188e11202c31499848b5fff961",
+      "status": "round1_imagegen_all_four_targets_accepted_native"
+    },
+    "teacherRoleplay": {
+      "speaker": "Mia teacher",
+      "voice": "Jennifer",
+      "sameOriginalRecordingRepeated": true,
+      "representedPictures": "girl first, boy second, both kites before We",
+      "actualChildRecordingsClaimed": false
+    },
+    "round1SourceCopy": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/g7-round1-reviewed-source",
+    "round1Review": {
+      "report": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/voiced/verification.json",
+      "reportSha256": "3f407c7e822c219381f3d029bc72307d41e1b2dc9e38c2612893b91f6c05cf89",
+      "evidence": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/voiced/verification-evidence.json",
+      "evidenceSha256": "a283c066284128ce5be6ef4e659c0e9b76c3f6df17afe024795947c8ee49a433",
+      "disagreements": 5,
+      "originalTenDisagreementsResolved": true
+    },
+    "round1NativeAdmissionRetained": {
+      "report": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/native-image-admission-round1.json",
+      "sha256": "f0d3d81ddcd46777f39076823ab7847c26915a49d661eaf7765fbffd96cf28f6",
+      "framesActuallyViewed": 8,
+      "imagegenRoundsUsedPerTarget": 1,
+      "accepted": true,
+      "privateMinimumViewport": [
+        640,
+        360
+      ],
+      "nativeViewport": [
+        640,
+        300
+      ],
+      "fourOrdinaryScenes": [
+        "sort-the-pictures",
+        "my-likes",
+        "listen-to-the-reply",
+        "show-the-drawing"
+      ],
+      "twoGameInitialAndFirstResult": true,
+      "controlsNotObscured": true,
+      "actualPublicStateDriven": true,
+      "actualLearnerClaimed": false,
+      "scope": "Retained only for unchanged four edited illustration families and the original public picture-view layout; round2 colours, earned hint and order handoff still need fresh Native checks."
+    },
+    "retainedOriginalRecordings": 107,
+    "necessaryFirstVoiceTexts": [
+      "兔子图已经进了同类托盘。",
+      "游泳图已经放到了小车上。",
+      "I like red.",
+      "红色和黄色她都喜欢。最喜欢的，要再听她选。"
+    ],
+    "necessaryFirstVoiceCalls": 0,
+    "teacherChildFirstOrder": {
+      "teacher": [
+        "swimming",
+        "yes"
+      ],
+      "child": [
+        "kites",
+        "no"
+      ],
+      "sameApprovedTemplate": "listenDelivery v1",
+      "switchBeforeCoreNativeReset": true
+    },
+    "earnedHint": "Only after two actual rejected pushes and the stock world help flag; matches the approved template gold-dock hint, grants no score.",
+    "mathBatchEvent": "parent authorized Things production after math exact apply59",
+    "round2NativeAdmission": {
+      "report": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/native-image-admission-round2.json",
+      "sha256": "850f494847cef82ed5db0bb927a7c934ea42afbd1fca761d197bca1a889767eb",
+      "framesActuallyViewed": 5,
+      "accepted": true,
+      "scenes": [
+        "scene-favourite-colour",
+        "scene-sort-the-stalls",
+        "scene-deliver-the-survey"
+      ],
+      "scope": "Silent private actual Native minimum image inspection only; no recorded audio or learner acceptance claimed."
+    },
+    "round2EarnedHintAndHandoff": {
+      "report": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/native-earned-handoff-round2.json",
+      "sha256": "6a20a2296a0b87436a103e49410f66524a32c28ef34a5ee06b8bd4acf1df8ac0",
+      "framesActuallyViewed": 3,
+      "actualTrustedTouchInputs": 20,
+      "firstMissHasNoGold": true,
+      "secondMissGoldWithScoreAndProgressZero": true,
+      "teacherOrder": [
+        "swimming",
+        "yes"
+      ],
+      "childOrder": [
+        "kites",
+        "no"
+      ],
+      "childCleared": true,
+      "scope": "Silent source Native public state and real controls only; recorded demo playback and learner acceptance still required."
+    },
+    "round2SourceCopy": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/g7-round2-reviewed-source",
+    "round2Review": {
+      "report": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/g7-round2-report.json",
+      "reportSha256": "e44c717d4eaefb0fc0b5fbeb951a7956676b71ddb5344d7a74842fb9cca85123",
+      "evidence": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/g7-round2-evidence.json",
+      "evidenceSha256": "0587e37f52edc0ee43275c2aecc979da70353006675501db5edecbb958801d1c",
+      "disagreements": 2
+    },
+    "round3MinimalContentChange": {
+      "removedRedundantPausedMovementClaim": "看小车靠近兔子图。图卡进同类托盘才算放对。",
+      "keptCompleteArrowAndPushInstruction": "按箭头沿格走。我把这一张推到托盘就停下来。",
+      "sortHelpNowSpeechId": "sort-the-stalls-17",
+      "rulesAndGeometryAndImagesChanged": false,
+      "ownerAdjudicationClaimed": false
+    },
+    "firstVoicePlan": {
+      "path": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/first-voice-plan-round4.json",
+      "sha256": "9432bfcdce0d81dcdfaddb19cc1687ace2a29b14c7c2e0a40a37eacfef7f5c74",
+      "claims": 0,
+      "providerCalls": 0,
+      "requiresCurrentG7Acceptance": true
+    },
+    "round3SourceCopy": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/g7-round3-reviewed-source",
+    "round3Review": {
+      "report": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/g7-round3-report.json",
+      "reportSha256": "5031c499f7de08f6ef1ea1fdb4674d47f146982f7a4d62ded1d3e22056082781",
+      "evidence": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/g7-round3-evidence.json",
+      "evidenceSha256": "6cc36283b0da6f88d82bcd08540136693625cc76b43e27277ac9498dfe3ca687",
+      "disagreements": 1,
+      "sortHelpVerifiedWithNewBoundRuntime": true
+    },
+    "round4MinimalContentChange": {
+      "removedUnboundOptionalPointingPrompt": "轮到你时，指一指自己要画的东西，用 I like 开头试一试。",
+      "retainedMyLikesSpokenExamples": 8,
+      "bothIExamplesAndSharedWeStillPresent": true,
+      "gameSourceAndImagesChanged": false,
+      "historicalRuntimeBundleRetained": "output/courseware-lessons/fltrp-g1-lower-project-things-we-like/context-repair-v4/runtime-sort-help-v1",
+      "historicalRuntimeBundleReboundAsCurrent": false
+    }
+  },
+  "contextRepairAuthorship": {
+    "model": "gpt-6.1-sol",
+    "scope": "Only the explicit context repair changes in this fork; historical authorship declarations are retained.",
+    "actualModelEvidence": {
+      "model": "gpt-6.1-sol",
+      "path": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 2820,
+      "turnId": "01a1feac-2d2c-7a92-90a0-6c3d40d301d6",
+      "rawLineSha256": "23ed67d957bfae903325c5ca2b9f85000e57ec4e42ee0ecffde9ae6cca56f987"
+    },
+    "writtenFiles": [
+      {
+        "path": "courseware/lessons/fltrp-g1-lower-project-things-we-like-context-repair-v4/lesson.json",
+        "sha256": "c281b291eb1007e94f55c5d2fb8985157f1a23bfcde4fde59c4955a1d49fa8f7"
+      },
+      {
+        "path": "courseware/lessons/fltrp-g1-lower-project-things-we-like-context-repair-v4/asset-sources.json",
+        "sha256": "095e8adc7ca93b452c5a5ab6d68ad20c8237673fff802bf6b30e2a728933a0b0"
+      },
+      {
+        "path": "courseware/lessons/fltrp-g1-lower-project-things-we-like-context-repair-v4/art-source/context-repair-plan.json",
+        "sha256": "1ad323d11734bb6e8ff057eaa01bca72ff6f93188e11202c31499848b5fff961"
+      },
+      {
+        "path": "courseware/lessons/fltrp-g1-lower-project-things-we-like-context-repair-v4/pages/sort-the-stalls.js",
+        "sha256": "4daa79acf842f8b8bfd445aecc79a96525c759326da0cf0cfc1ec8e32e68482f"
+      },
+      {
+        "path": "courseware/lessons/fltrp-g1-lower-project-things-we-like-context-repair-v4/pages/deliver-the-survey.js",
+        "sha256": "7e451501fce31ea413958e02d4affd69a76ce7384f3c7923c371e98f5432820c"
+      },
+      {
+        "path": "courseware/lessons/fltrp-g1-lower-project-things-we-like-context-repair-v4/tests/test_context_atlas.py",
+        "sha256": "8652a49bb6ef4b196a050bc93f15f4867c3678b4c289e54ddf8a388b1fa74b1b"
+      },
+      {
+        "path": "courseware/lessons/fltrp-g1-lower-project-things-we-like-context-repair-v4/tests/test_context_repair.py",
+        "sha256": "5385fac170ef53025d45abb8090268cdf09cad19e325ee916b1701078aad253e"
+      },
+      {
+        "path": "courseware/lessons/fltrp-g1-lower-project-things-we-like-context-repair-v4/tests/public_picture_views.test.cjs",
+        "sha256": "aff282b122dcbefdb360431e351e7fc0a42b897d35b3c3f4deb89714baa3c825"
+      },
+      {
+        "path": "courseware/lessons/fltrp-g1-lower-project-things-we-like-context-repair-v4/tests/game_rules.test.cjs",
+        "sha256": "bdab78e76702967eb89f2719a1d6cb28877f9964e794749eb453269f3375c926"
+      },
+      {
+        "path": "courseware/lessons/fltrp-g1-lower-project-things-we-like-context-repair-v4/art-source/visual-symbols.py",
+        "sha256": "691ebe80338c338e9f47ddb165f1c40b3848211e03d3ef09928ab5dbe23e4a94"
+      },
+      {
+        "path": "courseware/lessons/fltrp-g1-lower-project-things-we-like-context-repair-v4/assets/likes-red-card.png",
+        "sha256": "1ac55f9342560aa0dd52946b7361f41cd332d8fc8db615da05f52ab534123fbb"
+      },
+      {
+        "path": "courseware/lessons/fltrp-g1-lower-project-things-we-like-context-repair-v4/assets/likes-yellow-card.png",
+        "sha256": "b76f33bf984cbc4e523bfe704c5f1861f5d91e0738fbdccc8946cdf90ecdcdd1"
+      }
+    ]
+  }
+}

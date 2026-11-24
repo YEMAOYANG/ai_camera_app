@@ -1,0 +1,1305 @@
+{
+  "schemaVersion": "mira.courseware.teaching-authorship.v1",
+  "lesson": "pep-chinese-g1-lower-one-minute",
+  "recordedAt": "2026-11-20T10:45:52.791381+00:00",
+  "currentAuthorMetadata": {
+    "agentPath": "/root/shadow_release",
+    "model": "gpt-6.1-sol",
+    "basis": "Actual parent turn model and the no-override inherited spawn; not inferred from the old art-review label.",
+    "parentSessionId": "01a1f382-4926-7260-83af-aea463145632",
+    "sessionFile": "/Users/sqcopenclaw/.codex/sessions/2026/11/19/rollout-2026-11-19T19-12-44-01a1f382-4926-7260-83af-aea463145632.jsonl",
+    "modelContextLine": 10126,
+    "modelContextRecordSha256": "03d0ee896496863da5100e8ce7538ec46057282636834db625356b49dd9b411b",
+    "spawnLine": 11899,
+    "spawnCallId": "call_7d658981fa7e4ab7830aa2d93d793856",
+    "spawnRecordSha256": "3195e0e6b1ba99217ff60cd7b949c9ac34df3307e522dfb3be624351643adbc5",
+    "spawnedAt": "2026-11-20T07:46:04.441Z",
+    "forkTurns": "none",
+    "modelOverride": false
+  },
+  "source": {
+    "path": "courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v6/lesson.json",
+    "sha256": "f15602006baa3f492a3cfa7e725ae1d45e726c2ec8a37ae24dc27abbd46049b5"
+  },
+  "sourceIdentity": {
+    "path": "courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v6/identity.json",
+    "sha256": "490895732a49885fc0670cae6562f95f192d04c03080b8e6437a3b65523db3c5"
+  },
+  "officialNotes": {
+    "path": "courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v6/official-notes.json",
+    "sha256": "f8b62d8d6766070dc02c57c4aabbc7a5f3fc95c6a15291599ec0a271ce135a3e"
+  },
+  "frozenDraft": {
+    "path": "output/courseware-lessons/pep-chinese-g1-lower-one-minute/retelling-v6-context/draft.json",
+    "sha256": "3acc1b3bbe4f7f4d99f9945c73b283b8efb7bb6454929c1f361f2d4fabcefb48"
+  },
+  "frozenLines": {
+    "path": "output/courseware-lessons/pep-chinese-g1-lower-one-minute/retelling-v6-context/lines.json",
+    "sha256": "a0c196de4b67b98d61311e21099c8311d498cb49ac01c2b731ff22304b9b5f8f"
+  },
+  "logicalStageId": "pep-chinese-g1-lower-one-minute-v5",
+  "retainedAuthorMetadata": {
+    "model": "gpt-6.1-sol",
+    "agent": "/root/math_reverse_addition",
+    "actualParentSpawnSession": "01a1e1d7-ec35-73f0-abf1-e4ea98c3b408",
+    "actualParentSpawnLine": 480,
+    "actualParentSpawnCallId": "call_4e1cf61c4ee94638949450650674fd21",
+    "deliveredV5At": "2026-11-18T10:17:05.107Z",
+    "deliveryRecordLine": 21369,
+    "retainedLaterChanges": [
+      "carry-the-bag-9",
+      "recognize-alarm-and-back-5",
+      "all 9 lines of why-one-minute-matters"
+    ],
+    "retainedSource": {
+      "path": "output/courseware-lessons/pep-chinese-g1-lower-one-minute/authorized-extra-1-picture-meaning/source-extra-1/lesson.json",
+      "sha256": "e5876c44d7e58c8ea6481e09bca48ad7c46b59a3bea727e08a9549d9eb776de7"
+    },
+    "retainedDraft": {
+      "path": "output/courseware-lessons/pep-chinese-g1-lower-one-minute/authorized-extra-1-picture-meaning/draft.json",
+      "sha256": "81e946985171e43f4e7308630a54791a6c95af332ee9f48b7fa7d079e2f37b11"
+    },
+    "sessionFile": "/Users/sqcopenclaw/.codex/sessions/2026/11/16/rollout-2026-11-16T08-53-06-01a1e1d7-ec35-73f0-abf1-e4ea98c3b408.jsonl",
+    "spawnRecordSha256": "3ff49044214a4fe0ca56d5dee9a4b89e1eb24defc0e637d34def7e684c426562",
+    "deliveryRecordSha256": "42f517b3070412bf8df0787a37b29d18804c2c04a5161cb09d30d48224957d28"
+  },
+  "excludedUnprovenOriginalAuthor": {
+    "oldRootSessionId": "01a1c43c-47a9-7782-89a3-8b7d6e1017a2",
+    "boundedLookupResult": "Original root writer log unavailable locally and via read_thread. Later retained writer metadata is proved separately. Current reviewer labels were not treated as original authorship.",
+    "originalDraft": {
+      "path": "output/courseware-lessons/pep-chinese-g1-lower-one-minute/authorized-extra-1-picture-meaning/draft.json",
+      "sha256": "81e946985171e43f4e7308630a54791a6c95af332ee9f48b7fa7d079e2f37b11"
+    },
+    "originalVerification": {
+      "path": "output/courseware-lessons/pep-chinese-g1-lower-one-minute/authorized-extra-1-picture-meaning/verification-prevoice.json",
+      "sha256": "6145af7df1882e2877900a9c2f63d2210c7a6b5a88b4fb76c2c6b4dae4404a5b"
+    },
+    "originalEvidence": {
+      "path": "output/courseware-lessons/pep-chinese-g1-lower-one-minute/authorized-extra-1-picture-meaning/verification-evidence.json",
+      "sha256": "d704e6eb25e048c8e144a21123b919a923b172c50425dad67a8240ffbd44ca70"
+    },
+    "originalLines": {
+      "path": "output/courseware-lessons/pep-chinese-g1-lower-one-minute/authorized-extra-1-picture-meaning/lines.json",
+      "sha256": "7e1ff0d1307b3e041a9a4aa423a1d22e2d2415586b338ebfef7d0719b821a212"
+    },
+    "originalVoiceCache": {
+      "path": "output/courseware-lessons/pep-chinese-g1-lower-one-minute/authorized-extra-1-picture-meaning/voice-cache.json",
+      "sha256": "7a7e26042a0775e78cda9051d6c5bf845ba27d2d1e0183d1ba7f6142d94c597d"
+    },
+    "historicalSuccessfulOriginalWavs": 174,
+    "historicalUnresolvedOriginalRequests": 2,
+    "oldFrozenFilesModified": false
+  },
+  "officialReview": {
+    "actualCompanionPagesRead": 63,
+    "actualTextbookPrintedPagesRead": [
+      81,
+      82,
+      83
+    ],
+    "allCompanionAssetHashesVerified": 63,
+    "textbookIdentityAndBoundaryProofHashesVerified": 9,
+    "allCurrentCoursePicturesActuallyViewed": 56,
+    "video": "waived by existing owner authorization in standard 1",
+    "textbookDifference": "Current printed83 writes 元, not the supplementary lesson1 课. Both official sets were read; current exact textbook controls writing targets."
+  },
+  "teachingSpeech": [
+    {
+      "id": "the-clock-and-the-seat-1",
+      "textSha256": "85e6d452196a421c99c5ef518d7493b68010bb64a8d3cd02636003871595fa54",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-clock-and-the-seat-3",
+      "textSha256": "c3710a27dc217dd02c62a46c9e0c1e365c842fd3c5a568e0b0fb33c03fee8cf3",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-clock-and-the-seat-4",
+      "textSha256": "1a4337ac99ffcde727b3b7f8cf68f804fb2f35f9853e61e06c4c008549392c6a",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-clock-and-the-seat-6",
+      "textSha256": "02c182487e5373365dae5341e23ea63a9b862a0b7d957448edf09e7942dc9ca9",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-clock-and-the-seat-7",
+      "textSha256": "5a87ed4c4d713aa405a17384d18b5e9d47a03642735f05e87be46627aca6f306",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-clock-and-the-seat-9",
+      "textSha256": "ebf40e63f4e161bb4be0236709e495fc70420e715215776573915fe6b8a99cce",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-clock-and-the-seat-10",
+      "textSha256": "fcae5973ba3161574f9c875c694a2ac84badaad8b0e51e448a444fe32ae195c1",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "carry-the-bag-1",
+      "textSha256": "fe9ab6fe024c157d565d75495c176404462bb022991d9efd0b8982bb3cb02b42",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "carry-the-bag-3",
+      "textSha256": "ade271a41b9b161d3cd8b44f34461881a13be01765bd87b2db3994ee6a3aa3ae",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "carry-the-bag-4",
+      "textSha256": "4687b23e2148d40828d4913a214d77d88482b6def7b500c1f158e6e38eeb3b00",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "carry-the-bag-6",
+      "textSha256": "0bb61cba12218a510d8ce4a5cb84ce8f6fc63b053f1ca11c3f09fc7fc88a81ab",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "carry-the-bag-7",
+      "textSha256": "8b0161563197fe129bba130387a83dfb395da007a4882a19f54ea046df1e3834",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "carry-the-bag-9",
+      "textSha256": "deaeeda5fcbbfbb96fd229dd40c2014e6a8ad849e33667342f7c1ac9c58c2ca0",
+      "model": "gpt-6.1-sol",
+      "mode": "exact_retained_attested_v5"
+    },
+    {
+      "id": "carry-the-bag-10",
+      "textSha256": "35fe533e15d53a145418e494c7ff9d1f65d9efb44f94e1b295b9c73ae5abdea0",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-alarm-and-back-1",
+      "textSha256": "e62dd5999834fabe97f5efb44388f61678ca1bc946c4d2e8e7a6ab00239607a9",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-alarm-and-back-3",
+      "textSha256": "a2059b743a5528dee2f64a08b8944813f13d9d9e9f6b6a706ad4feda56ef6a2b",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-alarm-and-back-4",
+      "textSha256": "58aa49d18d0afdcca0e883383367a89c45df2bee602659cc1dc5a82f9ba3ba72",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-alarm-and-back-5",
+      "textSha256": "c913fce67634e4326d50c208b3498452c6ecb089a508856898d960c7e38988d8",
+      "model": "gpt-6.1-sol",
+      "mode": "exact_retained_attested_v5"
+    },
+    {
+      "id": "recognize-alarm-and-back-7",
+      "textSha256": "f79309b42b1f2cb755bf4b3f4e7b3e9041f58f38c3ce7c8fa16b50487a2a23a0",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-alarm-and-back-8",
+      "textSha256": "af993bd36233edd7c34d4465bc0dc522a76ea720c38d5864c33eee18621c93b3",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "wait-at-the-crossing-1",
+      "textSha256": "7a1659f17940382d508afe8bf2ed987dea73507d1d3e7af73c36384f050352cf",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "wait-at-the-crossing-3",
+      "textSha256": "f58af3bcfacea405ef1732c541eb87f599f70869fd4b08a29bea7fb80714e827",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "wait-at-the-crossing-4",
+      "textSha256": "2209594234bfc8baa08f51b6473117942cca9cf16c2564cbed838d001133103e",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "wait-at-the-crossing-6",
+      "textSha256": "0203ee481ce4538c8db45510ecd7e2f4948b7a3673c6e15070d288cbfb855333",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "wait-at-the-crossing-7",
+      "textSha256": "e9f9dcb59cb03f2567588d3e93a792f36cfd3481357fe2c071ef96bb73c01574",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "wait-at-the-crossing-9",
+      "textSha256": "1aa9c21c4bc6f22a52cacbec47ed38bf99889629a4e5f15b813dab93d5be9841",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "wait-at-the-crossing-10",
+      "textSha256": "60ca261d0f0c0284ed16e26a13b1e9eee2bd9fca18d52c729399eb6863d0227c",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "wait-at-the-crossing-12",
+      "textSha256": "281b46a653175276c8ffab2379510a4ea7cfbd6538f3ae040598882f2b6a88e9",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "wait-at-the-crossing-13",
+      "textSha256": "6cce8e804b54b8ad0321dd4c9430c9174ac6bc60dd2a148eb81b37b0565c7079",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "wait-at-the-crossing-14",
+      "textSha256": "f2ce209f8df678b27f5df35dab6d642323957df54487b8c23fe2ba0986642fbe",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-light-and-wait-1",
+      "textSha256": "41f43b849505f1459627c69c42c0ab92b81170aa7e2728bf3dc4bf5cb10c3d60",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-light-and-wait-3",
+      "textSha256": "ada2a78e69555592705b9fd0d895d5ba2a51bc5e23d9991ccb1ae6c6da4d3311",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-light-and-wait-4",
+      "textSha256": "b82d2df1281cd4a8d75206943360b7aff6662e702a7eb828db0ec7b8af74c467",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-light-and-wait-5",
+      "textSha256": "156e1b424f2ea82a2a9694798bffca4ca12d2e270940a8d9d30da8a51c22c9b3",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-light-and-wait-7",
+      "textSha256": "94323e2acb9766119a881fe3279a697d4827dd36880b016cf482b22a52233a49",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-light-and-wait-8",
+      "textSha256": "458ac85c01decd1e49a942f756cbf52f1f11f8b178b592fde180acb59b06781d",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "bus-then-walking-1",
+      "textSha256": "7053cdf1314353d4ea23ac69df5cb0bf0a4985486c7234c5511c6e257e3aa423",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "bus-then-walking-3",
+      "textSha256": "5981ffb16c9ed2d2a3bf8479c5a00ebc5ba1188fdfad9d1397d3ffe18a20f7cc",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "bus-then-walking-4",
+      "textSha256": "63410db5c7a891aa38c6455f8afe7807fe5666d84024334a59e95184adea8e54",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "bus-then-walking-6",
+      "textSha256": "54c5095015aa3ad113c6c181ec8b28a898c24bdb4b906aedfc1fad9614588b16",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "bus-then-walking-7",
+      "textSha256": "bc7488f9c387fc5ad04ced2136c86ceb1930f4cda995a8aa9370695f5dc0e719",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "bus-then-walking-9",
+      "textSha256": "8109aa5ce213f77f3f2bfcc0122a77df078756cb184c682e34614001de54de14",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "bus-then-walking-10",
+      "textSha256": "3dd850c06c2ffbcb040d742c5fe67e0175c2eda1ddd2c390184e968106ee53ef",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "bus-then-walking-11",
+      "textSha256": "da500ba2587d690c5871d64c4a0909d854e2fbdc4ad7fe3e250a685bfdaf9ad2",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "bus-then-walking-12",
+      "textSha256": "27d0a2a28a6e5e512835c3ad597457911b599449ed451d9b9a1e91b6defe9a52",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-bus-words-1",
+      "textSha256": "12f2b9468522170798b871b910eec8780910fc531ea0379ffccc427402f96792",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-bus-words-3",
+      "textSha256": "8b46c19fe7e3f4e90235cf265a382f2b9f35a911fcc691cab2cb9254cad71ad0",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-bus-words-4",
+      "textSha256": "625e1e52d4411d2d0951330aa3f6c8e8f006afbd0516e3046804ac1d56842ad5",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-bus-words-5",
+      "textSha256": "685b25ae8ea0b513c99e2c8067e1f9bbaf9dcfb57738a5ef76aec1c52aa1be5e",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-bus-words-7",
+      "textSha256": "89039c73e28dfb69478874fa6fe4f8711a837451f6a2c151136573a7ccd4b0bd",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-bus-words-8",
+      "textSha256": "b84f123d73dc2063e8a3fe7dc179de1c1a0434799205e4a0782dce82bdb47164",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-classroom-clock-1",
+      "textSha256": "a385d8281b2e9a6880912d8c3fe8502592f3ee0c0aeef013e1d17865b9c33b6f",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-classroom-clock-3",
+      "textSha256": "3616fbfd93b424415634d56c18afe673cda73e1908f85e2af32c58c525a7e101",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-classroom-clock-4",
+      "textSha256": "cf4754d31d78b161b5a96702626001748dda85b7af78170979785f2672890f90",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-classroom-clock-5",
+      "textSha256": "b76feb3677014b7c57db23a597845c1c028fb37e11999798be3dd9b3649b371f",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-classroom-clock-7",
+      "textSha256": "3388d1cfb31f42fd63f20a3782c7681ccb0522833dabdb21f4802c39b773f9e1",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-classroom-clock-8",
+      "textSha256": "6139d1b7a2f192a3b65aee140bd698e4cc377f82c1a3d2a795f6c6b72147dacc",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-classroom-clock-10",
+      "textSha256": "c86552bdb56bf93d9f1592d4a5aee6c93d68373828d186c35493625aed39742e",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-classroom-clock-11",
+      "textSha256": "08008ec6696c3b69c029475acbd70ce1cfc0020466033f020e6746c0a51c82ac",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-classroom-clock-13",
+      "textSha256": "2d208cda26238c8b62b6e30945d2804845f39826ff227b63c684f1b4326020ce",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-classroom-clock-14",
+      "textSha256": "888eab6e873c27f38ea4253f91ee17ab7d48bb2148bc12dfed317cd7ca603916",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-classroom-clock-15",
+      "textSha256": "0a1dcb9f1393ebe85a639841d98dded80385d8a2ac1982e585be201178253e52",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "the-classroom-clock-16",
+      "textSha256": "4e3db47dad95a132a364cd89a99726f609e2d2d947cf2445702f6c5451fa0c48",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-arrival-words-1",
+      "textSha256": "82f25449e91aa445299b0dccbe7deee9af3c17453b3325724b9752f5bc313967",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-arrival-words-3",
+      "textSha256": "39b28b9a56f116e7319bd21a8bf869ac30f628792e78a1d9b178f59cc257452c",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-arrival-words-4",
+      "textSha256": "638c34026299c64bd67845a8b7b31f7099c1a5b42bc1df4c3bb3949790ff1aee",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-arrival-words-5",
+      "textSha256": "a2065c6c1c137c77c271d01b924b83459d7d3cce11146b82684475cd82213f1d",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-arrival-words-7",
+      "textSha256": "4c6061279a9e1a6911e2993ce6bbdc313ca8ebc7f971616e226b5dd50bff161b",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-arrival-words-8",
+      "textSha256": "88907c7c561112485310533e342c747f117eb57d82375189dc8b8960ba002f2e",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-already-1",
+      "textSha256": "ab6a563a5c845e5bafe663fc97918fc8cc95fc82be0985f1d4270db221b77215",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-already-3",
+      "textSha256": "175fd1383b30416a9553f1b66837911e73ba992484bd5b38223719a715f7f299",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-already-4",
+      "textSha256": "cde18d2bc075333e8ded8df6948e3f43039a816e30a31a51e55e6cbbf653a469",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-already-5",
+      "textSha256": "3fc887903d67e741565a158322ebc1ef71b04806d4d07e1f2d1d5f72bcb9ee0a",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-already-7",
+      "textSha256": "61d495c500549dde07a9b872f4aa6aaea8726f5e773031299e857b73a9720782",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-already-8",
+      "textSha256": "82785501fb0e3cc5f2e7b0a074e61a44040648f6504674950073bbe817d1d3e5",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "recognize-already-9",
+      "textSha256": "3af9d017095d83cb2c08e1248f6e31ca476624fe6c94b4a02f59e4a9f5d63236",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "why-one-minute-matters-1",
+      "textSha256": "87e3204b579c69df1a12e516c12c46000002526ef5139a88a4537ce188842981",
+      "model": "gpt-6.1-sol",
+      "mode": "exact_retained_attested_v5"
+    },
+    {
+      "id": "why-one-minute-matters-3",
+      "textSha256": "3aef0409caedd2f1fbbec1aba48e42c196732e6856b1707b0233f5c60b85d12e",
+      "model": "gpt-6.1-sol",
+      "mode": "exact_retained_attested_v5"
+    },
+    {
+      "id": "why-one-minute-matters-4",
+      "textSha256": "4d13c6cdfc4bdc48ac3ee77d86321b5d6f9721077fec9af7b944a7c9412ce7f9",
+      "model": "gpt-6.1-sol",
+      "mode": "exact_retained_attested_v5"
+    },
+    {
+      "id": "why-one-minute-matters-5",
+      "textSha256": "094215535f813f76e91115f970365bc7201111df894757c764f60f8a3778d607",
+      "model": "gpt-6.1-sol",
+      "mode": "exact_retained_attested_v5"
+    },
+    {
+      "id": "why-one-minute-matters-7",
+      "textSha256": "bad2f6256ccea527790f70a11f06fe780d57aec4b02775f422ace54c1e99f5bb",
+      "model": "gpt-6.1-sol",
+      "mode": "exact_retained_attested_v5"
+    },
+    {
+      "id": "why-one-minute-matters-8",
+      "textSha256": "5f7fc32d2449abab86d6a05bc0823aa3c665f4e8729a3e6d0b1a241373691f1f",
+      "model": "gpt-6.1-sol",
+      "mode": "exact_retained_attested_v5"
+    },
+    {
+      "id": "why-one-minute-matters-10",
+      "textSha256": "f3486c916b256eee75bf2a148cac94d84ea81e4d3234cc0f916acf6c38ba60bd",
+      "model": "gpt-6.1-sol",
+      "mode": "exact_retained_attested_v5"
+    },
+    {
+      "id": "why-one-minute-matters-11",
+      "textSha256": "35e72b0a718eeec78721ee5f7f4ede454479bc7fc3641baa8bacd31e7d0195f1",
+      "model": "gpt-6.1-sol",
+      "mode": "exact_retained_attested_v5"
+    },
+    {
+      "id": "why-one-minute-matters-12",
+      "textSha256": "953df289e1b39c1e56092cac02b6f3145f510977fcee6d69665299f16f5d15c4",
+      "model": "gpt-6.1-sol",
+      "mode": "exact_retained_attested_v5"
+    },
+    {
+      "id": "put-the-pictures-in-order-1",
+      "textSha256": "f01aca3cf5bbc2ece96a53bdc148b85f456856094b57d2316029995815937522",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "put-the-pictures-in-order-3",
+      "textSha256": "b563852208e017370a5fda40b8a5ee2f2a5fa9dcbbdcdba39c6485a48a874b52",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "put-the-pictures-in-order-4",
+      "textSha256": "4cb489a9a5bd04015a606e9c42404200e66f972ae2af0e5c63c82d20fd37ca66",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "put-the-pictures-in-order-6",
+      "textSha256": "f0acf9d90438267044eafa7a45fcd5398667b9662f5bf14c826a970c2f7e0335",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "put-the-pictures-in-order-7",
+      "textSha256": "dbb2e89b4f764b83491cc0eb702b32f39fb92328b52914675990cc391dcf1af2",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "put-the-pictures-in-order-8",
+      "textSha256": "060040b54907a460780054e68b77a686ab37166bc46cde13091b6a0c625ecc03",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "put-the-pictures-in-order-10",
+      "textSha256": "4105e654795d3d8efe1e607a275c2ef966cef66572c2886a3b102b65254be98e",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "put-the-pictures-in-order-11",
+      "textSha256": "024973ebb83ee18faa35623b62c4b9bcf74d946514a5460dbb9568f0a2b95480",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "story-board-route-1",
+      "textSha256": "05df5dfc9784818f42c07ff7fe4805bc1b60d705a7a01e3453882fa5dd2eee3a",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "story-board-route-4",
+      "textSha256": "e191997ba93d4f9edcb2240e623c3a9c044cefb0f4e7622c9d407904932ae95a",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "story-board-route-6",
+      "textSha256": "386128cc82a3d8abefef3dca521ac6ec8c761f2281ac109d0d88a99d554beb7e",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "story-board-route-8",
+      "textSha256": "0eb910f808c03465046a6794a0455523005c5d47f297b010e7fe8764c3ef4787",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "story-board-route-9",
+      "textSha256": "ac3c112683519cd5e0d949d0eaadc56cf3d444011dee4f72b03d7de54c2bb1da",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "story-board-route-11",
+      "textSha256": "45a92eb3f5036685503dc47d856ab9eeb6b9932099af33553b90d841f5f49f08",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "story-board-route-13",
+      "textSha256": "974bf46d987552b1426f4452fc0d0553db9bb69371487329ced99e16f4a10aed",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "story-board-route-14",
+      "textSha256": "4f0d606d95856f967fb343d59f831579264ea2daa5d134e979d8cc9a61b0adf0",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "story-board-route-15",
+      "textSha256": "7aac5cc6934ecf56f06811872aadfae6d5a52e1a7ec9f034040a2cd7bcfbfe54",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "story-board-route-16",
+      "textSha256": "bdd27cd6ef9d3a7e1c0a64847bf8285eaae5c82e028735684f7e8ac1f407a83e",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "if-another-minute-1",
+      "textSha256": "a6d091607b043c3aabcd21cc240aa5b55ba424b5e3c600efe325d175a81da3ce",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "if-another-minute-3",
+      "textSha256": "634113458c3d70b14dd1de8201315a5643497897be83dfaeb318a4b42838f7a1",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "if-another-minute-4",
+      "textSha256": "a3c3dd9e590382a5eab8ab27824159d9f5c8cf1fa6728284624734d2ab53265e",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "if-another-minute-6",
+      "textSha256": "857d531cdc1f5db606eb1823e02e27e8544d88aadfa52bcedd14c654b121c188",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "if-another-minute-7",
+      "textSha256": "3726ceec3768722980b80cd0af28570963d724d38e97bd1303a3d961bb522176",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "if-another-minute-9",
+      "textSha256": "57e044f822e52aba755c467386fada4b8b49713b0cd17be9075e4d034ae2a5a8",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "if-another-minute-10",
+      "textSha256": "fcf9c41ae52b6a497268bcc38654c0d4e75751359dcf3e0bf1495feecff1f702",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "if-another-minute-12",
+      "textSha256": "3c61296f7820bf6b10f5550a032066ccbf0c83d057fcb1439758efbee9b3142a",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "if-another-minute-13",
+      "textSha256": "d5d7d7315a8bc2030ba0ae087b4f246fb15510a93f478a3206af47dd0dc83233",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "hear-the-picture-cue-1",
+      "textSha256": "75423df23beb8baea08838fc25c106919b0d1b59b53d6dae9c5297630cb3bbed",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "hear-the-picture-cue-3",
+      "textSha256": "5cde08e12b860fb838cb9828077027dca4a32aa2ddf1bf5867f439d09516971d",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "hear-the-picture-cue-4",
+      "textSha256": "737f03a79c556071f68fe4fbeeea4712ac9b712c65f9812342b00c0457d3dba1",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "hear-the-picture-cue-6",
+      "textSha256": "8262b1091876074faee3eefea3a5e7afb1a34d16bc3b0751b423b75830c7b8d5",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "hear-the-picture-cue-7",
+      "textSha256": "72a1b9a407c1a79d09dac54fc62bc2b90406b368bfa608a456eb793f80341233",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "hear-the-picture-cue-9",
+      "textSha256": "ee18d93e4a74b1d145d85efbbb9d8a36a9338b16317ffb7f626b10dbc6b8ddaf",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "hear-the-picture-cue-10",
+      "textSha256": "e1a4092fabc72d2a3fe1f0bb3e6ab14e73d80dbd71d3489ece366b34a7e0203c",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "hear-the-picture-cue-11",
+      "textSha256": "96848448513bd805efad27eaa961549d27270c778fc46ae59171743bd433064b",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "hear-the-picture-cue-13",
+      "textSha256": "91e6a5deb73eb2e6c58b31c2a575b4e21ba109ef9fd8a7b120c502551df78e3b",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "hear-the-picture-cue-14",
+      "textSha256": "deab9d014f5f62d40647cda63961d32b43f1988d3a5596f870bd602c08950fe6",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "hear-the-picture-cue-15",
+      "textSha256": "96d813b2a961a3b0d67c559be59236bae0f95622d4f846181046dde808e40b7a",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "catch-the-meaning-1",
+      "textSha256": "d8d36692a23d4a4b1b0e9bb70d21ec45863ce9e9d4a40c75ad33433319eb06c6",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "catch-the-meaning-4",
+      "textSha256": "b664380ec12974782847c4f64638a84411df1039b5e7cd0f39a2c794fa9e6a1c",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "catch-the-meaning-6",
+      "textSha256": "3d7a6397b5deacb230cc472d4292859090b1754ba93a70a231c4f892a0e76f3b",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "catch-the-meaning-8",
+      "textSha256": "e5d340a566f63c5fe200fe9d51d41ed0b2d927f7d9b66f07fe8b465dc006e1f3",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "catch-the-meaning-9",
+      "textSha256": "b2bcedeefb2e66bc9a2379721a51ac210c30137799dd6ad5d7a9b816fe308fce",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "catch-the-meaning-11",
+      "textSha256": "d28233c8854f3550d4373f08b111515ad702962e6b8e14071699e556ac0ee5ab",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "catch-the-meaning-13",
+      "textSha256": "07c8ed0d2d93edbb25fb9bd93e42278f8d87b3a34051fc1f358eb1d27f3481a0",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "catch-the-meaning-14",
+      "textSha256": "caa25cf622eb206a7415adeeff531da8d70f8f2a8946cdfb7a664063789168f3",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "catch-the-meaning-15",
+      "textSha256": "cf655a6286bbf8de8c59fa4b4116df7feb0ba111e15bf4b1403b7875e0f427bd",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-yuan-che-1",
+      "textSha256": "809ddabb125640c7adc8b859cb0bf2087636a3a790c477c986e73a3cd54213e7",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-yuan-che-3",
+      "textSha256": "7c6103328b3559624dd8c0124ddd9ab560dc42fd37ccd8f4e0c64db25226d564",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-yuan-che-4",
+      "textSha256": "15558fc2038904548024991329fc85d0eec917baa5a3d53021963c4137acf6cb",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-yuan-che-6",
+      "textSha256": "861a7cbc6162f73b4d446a14ab62e72f08e62660f883c301fea09056d156cf9d",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-yuan-che-7",
+      "textSha256": "5f65ff3919489086e36350e9be81a0824fac4ae1660ac5c4a048d0c8a3e78043",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-yuan-che-9",
+      "textSha256": "c01a409135152e0bd53c626122a65a79499752785b4abdf224e9894fba7b0ea6",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-yuan-che-10",
+      "textSha256": "ec27b31fd3822287bac85c048cc112dd43f7cfa5a7f272698e654f45e1a341b2",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-deng-zhan-1",
+      "textSha256": "6ac33a5a556a2d922fe902e09979687b05522b98ea52bbaa45a768c7bf9367ca",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-deng-zhan-3",
+      "textSha256": "59e72a8b5cd4015ec8c2b72e130bbf72eb1c134c4932dbef7f25f381c3e8ba51",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-deng-zhan-4",
+      "textSha256": "2b456495934b56b175654b821aba2a70652f80053116087d47a0bfa5e9dfe965",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-deng-zhan-6",
+      "textSha256": "7ee1b65f539e0478eed929f89a4def0dea07d713faad0da4134250ec53c58937",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-deng-zhan-7",
+      "textSha256": "575cd60dcaf4803999e9e8c09f43ef44feb59c47816f577751e7c5517fa0225c",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-deng-zhan-9",
+      "textSha256": "4c92b68d35abe1f98406adce3b9b1b95ebac1c6664e6972512b1fa1cbe93a056",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-deng-zhan-10",
+      "textSha256": "c07392765e985fa318363edbda549988eae290f07beb8be6c2a8105b93144376",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-zuo-1",
+      "textSha256": "c16f8fabbc40aaf78cb3e9f556d3c8085904ba9001d54b47770406cc3093fba6",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-zuo-3",
+      "textSha256": "661faded09923b7fbc05bdb9fdb917ad8d881079f03f6ef60d6669a4b1629cfa",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-zuo-4",
+      "textSha256": "d6184db644d40d01dc156e708a97c1e2b885ad3e1cde7fbfc673ef74472021a7",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-zuo-6",
+      "textSha256": "79f49905341e6cd08b4fe5d9daf3c89536c952c2b2d5a470d64e583463df030c",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-zuo-7",
+      "textSha256": "1e382d1b09bfc80cb9a56ee4f7a2ca9158dc4573e2215a27fe80127b22df3833",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-zuo-9",
+      "textSha256": "b3eec2bb047021bf42aa8f3ae88762e4c6c817ed491c32903c860fa7b55cc036",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-zuo-10",
+      "textSha256": "f07cf2c0a8c52b216124c5618b5d0d32e8e5cf6a4a8eabbf93a5a19adc8684ce",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-lao-shi-1",
+      "textSha256": "59f5741a2bd667e305a870bb480dc8d2238408987c482911428d474dcb10a79a",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-lao-shi-3",
+      "textSha256": "da27cb9f1588fe89e978158f7b60bdc98152ff1e407f397530dc7e5dc1e95aef",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-lao-shi-4",
+      "textSha256": "95691267fdf56e78a2841edafbabc36a403fff817146287a3b0e341c376c634a",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-lao-shi-6",
+      "textSha256": "6b1a46ac2f1f00dba0629f0fd15e9f03d288a38bd155aa4fa24a5f5bf6f0f85a",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-lao-shi-7",
+      "textSha256": "e5ee1371241bfa7e6937cdb19db6c491b4572065eae67feb1ccccebf537a0784",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-lao-shi-9",
+      "textSha256": "05bc02f38912d3b9bc00a5a32d58e1c4f1ed23eaca0ec2a707ef681301b71495",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "write-lao-shi-10",
+      "textSha256": "67bb7d5af18dae9b6b94c78aefff6b99ea576d9bdc11073eb2b982ad36892f9b",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-a-real-minute-1",
+      "textSha256": "404ce46ee547584fe748766b7c389b72688ee2034c37704becf937f2d05177e1",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-a-real-minute-3",
+      "textSha256": "98f16f8d4fb4ea83d3690a0c22dd3b018b69a6452d75afd4b4842bb4a224e327",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-a-real-minute-4",
+      "textSha256": "8ac5cf4260eb411c08368e4cfb951a4d4dba92c6d6665ca4f8131939f6486632",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-a-real-minute-6",
+      "textSha256": "6b64e9b402761a406c8f87ac70bbf0fe87c7c3df4f5e5fdb1dd0b6ab823c760d",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-a-real-minute-7",
+      "textSha256": "66f821eaa19ce20b9db6f7a8c0eb9911bf2ad170b4bbf999b8896f5aa554048c",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-a-real-minute-9",
+      "textSha256": "f90cfd0534c572541930147d7bc6d95e349aba111d16202dbb34ea5287e86409",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-a-real-minute-10",
+      "textSha256": "8cb25c836129c0cd9481d07b18c08afab7a7b1ead9f8b79bf104a88994f78934",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-a-real-minute-12",
+      "textSha256": "052d3ec86c4a3dddc79f73c5a3ed3af9bc490a290acb29d95acb688d327ed878",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-a-real-minute-13",
+      "textSha256": "ce81ec591a2be3178795a6397d2fff7d95139d736bf0780ce15b197306b7bebc",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "quiz_speech_1",
+      "textSha256": "fdc1e42d2174e9947d69be7db2753299d63b0ba39278b6c2f13f842a62d6d5a4",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "quiz_speech_2",
+      "textSha256": "841f31de1276be26f4af79b802174509edc008aab4577ebc57d2039988426a85",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "quiz_speech_3",
+      "textSha256": "1d36a0262f8c5468a4def70a32a5d4b9f090a57cc53032e9b9ff5cf124bb4735",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "quiz_speech_4",
+      "textSha256": "a14b3dad8ab02ab934e8f3fb6250ce87cf47c03bb0965188ac6a5388f4c7abb3",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "quiz_speech_5",
+      "textSha256": "4ecbe48ff8b6226d05ded0450b1c66fd067b823d4ebb238f4aff42ef2d382ddc",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "quiz_speech_6",
+      "textSha256": "7082bfcb9ce6461b04eee9e92e6139eff393e6802890ec95ff2f4f92564b2216",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "quiz_speech_7",
+      "textSha256": "1234d705b949a004d101412c75ca0ceacf76622c500b8583b692e449bc9e9a89",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-it-at-home-1",
+      "textSha256": "5a7ab6c5f6a66c20fec3bded71ceb8ea1baa9b2cafd5d8da0102f44756b98fbc",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-it-at-home-3",
+      "textSha256": "85ed3e0c2dbdfa2f03dfada392b85fda9def417aaec5f66cea228f075254a3ca",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-it-at-home-4",
+      "textSha256": "905b2fe6111f04ce8c4b357d3414faf7524e3d53b6f78ff013cfb77a4e66b6d0",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-it-at-home-6",
+      "textSha256": "6d95b1a7cc5e64d8fbb2319361a2433dd34c29da60f3b2aa686ba16ea18a5661",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-it-at-home-7",
+      "textSha256": "09db201e8b65ebf0e7947b7b0d1cf7398ac4c67472026d14c26b16ce86444afc",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-it-at-home-9",
+      "textSha256": "4f1344e866ffa8b6b27b4adf6719eb1ec32ded8959230bcad81a143cc8e1385e",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    },
+    {
+      "id": "try-it-at-home-10",
+      "textSha256": "8efbc5e1a2e962e601a460d46e7af9888f63f952320286de20573f9e4e02188d",
+      "model": "gpt-6.1-sol",
+      "mode": "direct_new_composition"
+    }
+  ],
+  "originalQuestions": [
+    {
+      "id": "cause-before-result",
+      "model": "gpt-6.1-sol",
+      "mode": "freshly_composed_and_solved_against_actual_registered_pictures",
+      "questionContentSha256": "83253de5ae2c0efdbd0b77d01f49214ae736858677f9d250c6fc8afa4acf0a19",
+      "solved": [
+        "B"
+      ]
+    },
+    {
+      "id": "listen-to-the-word",
+      "model": "gpt-6.1-sol",
+      "mode": "freshly_composed_and_solved_against_actual_registered_pictures",
+      "questionContentSha256": "1104d65fe8478a51d105c480e4781c765d473f32efed74a72d62f43118d18e06",
+      "solved": [
+        "A"
+      ]
+    },
+    {
+      "id": "which-already",
+      "model": "gpt-6.1-sol",
+      "mode": "freshly_composed_and_solved_against_actual_registered_pictures",
+      "questionContentSha256": "da340ce57d0178bc330aae5e068f7856054493387c012fc32b7ade75015466e7",
+      "solved": [
+        "C"
+      ]
+    },
+    {
+      "id": "fresh-if-then",
+      "model": "gpt-6.1-sol",
+      "mode": "freshly_composed_and_solved_against_actual_registered_pictures",
+      "questionContentSha256": "11a755eeff7b05084430f9b7fb90df604d9714a07f68ae82aba2b228d2c7aff4",
+      "solved": [
+        "B"
+      ]
+    },
+    {
+      "id": "first-strokes",
+      "model": "gpt-6.1-sol",
+      "mode": "freshly_composed_and_solved_against_actual_registered_pictures",
+      "questionContentSha256": "78f5dd3b9d50b68425816995758babcad7c1f2e84a4c846e10c976f47c053ff4",
+      "solved": [
+        "C"
+      ]
+    },
+    {
+      "id": "one-minute-trial",
+      "model": "gpt-6.1-sol",
+      "mode": "freshly_composed_and_solved_against_actual_registered_pictures",
+      "questionContentSha256": "dc427a344f99edc8abe2908a5918989c619d173dfd4c12412603e1cf63bcd0ed",
+      "solved": [
+        "A"
+      ]
+    }
+  ],
+  "visualRevision": {
+    "scope": "Only lesson-owned real map/current round enlargement and matching color frames, derived during actual draw calls. No answer-order list, target-only reveal or preset result. Existing game rules and all56 PNG bytes retained.",
+    "files": [
+      {
+        "path": "courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v6/pages/catch-the-meaning.css",
+        "sha256": "690238bc75e925b4c2a33d70bd23f63a4eb10ff2f8aa38477471bf692e091166"
+      },
+      {
+        "path": "courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v6/pages/catch-the-meaning.html",
+        "sha256": "a4b36c253363181c93f1845d44c781d5af0cac3a423e8a49e2e754b01e5ba135"
+      },
+      {
+        "path": "courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v6/pages/catch-the-meaning.js",
+        "sha256": "ac8558d3fffdfd1ab504486a96cf453d935d877be45bc9c68d4a9b3e870bd723"
+      },
+      {
+        "path": "courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v6/pages/story-board-route.css",
+        "sha256": "f775f352887ca4e902dda2eb27eb3446e31b6100d133102aa3fc894bd85f3cdb"
+      },
+      {
+        "path": "courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v6/pages/story-board-route.html",
+        "sha256": "b29db53d6338dc977002e6f76d17aa618e7c3c7823d6c0c26e32937c0ea7221b"
+      },
+      {
+        "path": "courseware/lessons/pep-chinese-g1-lower-one-minute-retelling-v6/pages/story-board-route.js",
+        "sha256": "73e449489c695f3570fc4a4fca9af0d2e404dc2d75eb94fc2372890390b1bd1e"
+      }
+    ]
+  },
+  "reviewPolicy": "New full speech-context-v3 independent review is required; old context-v1 receipt is retained as history and is not relabeled.",
+  "historicalQuestion6COnlyRevision": {
+    "writer": "/root/english_how_old",
+    "model": "gpt-6.1-sol",
+    "modelSpawn": {
+      "timestamp": "2026-11-16T01:19:23.110Z",
+      "rawRecordSha256": "9931d9dc5a8edc12783e4e1a7f858e95d7bab0be93ed6ee37d14680508b227e7"
+    },
+    "actualDelivery": {
+      "timestamp": "2026-11-18T13:02:58.274Z",
+      "rawRecordSha256": "c869404a330862af2d5989797b920333aa4a9fffef49054209c8a10af280476c"
+    },
+    "scope": "Historical label/analysis fix only; not evidence that this writer created the original six questions. Current six questions were freshly composed and solved."
+  }
+}

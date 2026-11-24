@@ -1,0 +1,58 @@
+{
+  "method": "Pillow: verify hashes, crop to alpha bounds, ImageOps.contain with Lanczos, bottom-center in each box, alpha_composite over original, export RGB PNG",
+  "background": {
+    "key": "swap-booth",
+    "file": "assets/swap-booth.png",
+    "sha256": "9c981362d1f38a4604555dfecd5e66cafcbdb2fffafb8eb201847281d4170275",
+    "source": "art-source/swap-environments-original.png",
+    "sourceSha256": "69434d9a0dee20a8b254501d26782253de35ecab9ffceecf2001820731107634"
+  },
+  "canvas": [
+    725,
+    479
+  ],
+  "objects": [
+    {
+      "key": "green-dog",
+      "file": "assets/green-dog.png",
+      "sha256": "01eab007172b146b2ce77d5918c22c24d2884588f8799adbc45a2291b9d31b8b",
+      "imagegenSource": "art-source/listening-toys-original.png",
+      "imagegenSourceSha256": "fc6655ba6d7510f478108b2a593934cb46c0a22b1d77968e3a47b73ceecaad38",
+      "box": [
+        225,
+        161,
+        140,
+        136
+      ]
+    },
+    {
+      "key": "schoolbag",
+      "file": "assets/schoolbag.png",
+      "sha256": "900134b095a72595842749b2d9a4ea7702261363347fb67606317d45f1820b19",
+      "imagegenSource": "art-source/workshop-props-original.png",
+      "imagegenSourceSha256": "c4da411605d68c59b899e7e846ccec4f596288c3422e627f9a0ea4ad5d166c9a",
+      "box": [
+        441,
+        166,
+        127,
+        132
+      ]
+    },
+    {
+      "key": "pencil",
+      "file": "assets/pencil.png",
+      "sha256": "0f8f5008f5b8188a2290c4b2c102eaaf29876b40fd6898dfd3ba23a034ec4ff8",
+      "imagegenSource": "art-source/workshop-props-original.png",
+      "imagegenSourceSha256": "c4da411605d68c59b899e7e846ccec4f596288c3422e627f9a0ea4ad5d166c9a",
+      "box": [
+        355,
+        171,
+        111,
+        126
+      ]
+    }
+  ],
+  "uses": [
+    "swap-meet 认识摊上的一个玩具、一个书包和一支铅笔"
+  ]
+}

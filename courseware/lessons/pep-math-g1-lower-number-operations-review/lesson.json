@@ -1,0 +1,1101 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "数与运算",
+  "grade": 1,
+  "description": "用数轴、十条散块和计数架，把百以内的数与运算连在一起。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/teachers/ashu-math-v1.png",
+      "color": "#437763",
+      "persona": "指着同一数量的两种表示，逐步换单位并核对。"
+    }
+  },
+  "images": {
+    "add-24-53": {
+      "file": "assets/add-24-53.png"
+    },
+    "blocks-66": {
+      "file": "assets/blocks-66.png"
+    },
+    "blocks-68": {
+      "file": "assets/blocks-68.png"
+    },
+    "borrow-72-35": {
+      "file": "assets/borrow-72-35.png"
+    },
+    "borrow-result": {
+      "file": "assets/borrow-result.png"
+    },
+    "card-100": {
+      "file": "assets/card-100.png"
+    },
+    "card-23": {
+      "file": "assets/card-23.png"
+    },
+    "card-47": {
+      "file": "assets/card-47.png"
+    },
+    "card-52": {
+      "file": "assets/card-52.png"
+    },
+    "card-53": {
+      "file": "assets/card-53.png"
+    },
+    "card-57": {
+      "file": "assets/card-57.png"
+    },
+    "card-58": {
+      "file": "assets/card-58.png"
+    },
+    "card-61": {
+      "file": "assets/card-61.png"
+    },
+    "card-62": {
+      "file": "assets/card-62.png"
+    },
+    "card-63": {
+      "file": "assets/card-63.png"
+    },
+    "card-64": {
+      "file": "assets/card-64.png"
+    },
+    "card-65": {
+      "file": "assets/card-65.png"
+    },
+    "card-66": {
+      "file": "assets/card-66.png"
+    },
+    "card-69": {
+      "file": "assets/card-69.png"
+    },
+    "card-70": {
+      "file": "assets/card-70.png"
+    },
+    "card-71": {
+      "file": "assets/card-71.png"
+    },
+    "card-74": {
+      "file": "assets/card-74.png"
+    },
+    "card-76": {
+      "file": "assets/card-76.png"
+    },
+    "card-79": {
+      "file": "assets/card-79.png"
+    },
+    "card-81": {
+      "file": "assets/card-81.png"
+    },
+    "card-89": {
+      "file": "assets/card-89.png"
+    },
+    "card-97": {
+      "file": "assets/card-97.png"
+    },
+    "card-99": {
+      "file": "assets/card-99.png"
+    },
+    "carry-35-27": {
+      "file": "assets/carry-35-27.png"
+    },
+    "carry-36-24": {
+      "file": "assets/carry-36-24.png"
+    },
+    "counter-100": {
+      "file": "assets/counter-100.png"
+    },
+    "counter-64": {
+      "file": "assets/counter-64.png"
+    },
+    "counter-83": {
+      "file": "assets/counter-83.png"
+    },
+    "cover": {
+      "file": "assets/cover.png"
+    },
+    "cube": {
+      "file": "assets/cube.png"
+    },
+    "family": {
+      "file": "assets/family.png"
+    },
+    "hop-backdrop": {
+      "file": "assets/hop-backdrop.png"
+    },
+    "hundred": {
+      "file": "assets/hundred.png"
+    },
+    "line-23": {
+      "file": "assets/line-23.png"
+    },
+    "line-56": {
+      "file": "assets/line-56.png"
+    },
+    "line-76": {
+      "file": "assets/line-76.png"
+    },
+    "marble-backdrop": {
+      "file": "assets/marble-backdrop.png"
+    },
+    "number-map": {
+      "file": "assets/number-map.png"
+    },
+    "op-27-16": {
+      "file": "assets/op-27-16.png"
+    },
+    "op-38-20": {
+      "file": "assets/op-38-20.png"
+    },
+    "op-49-21": {
+      "file": "assets/op-49-21.png"
+    },
+    "op-52-30": {
+      "file": "assets/op-52-30.png"
+    },
+    "op-64-7": {
+      "file": "assets/op-64-7.png"
+    },
+    "op-67-4": {
+      "file": "assets/op-67-4.png"
+    },
+    "op-85-37": {
+      "file": "assets/op-85-37.png"
+    },
+    "q-add": {
+      "file": "assets/q-add.png"
+    },
+    "q-borrow": {
+      "file": "assets/q-borrow.png"
+    },
+    "robot-jump": {
+      "file": "assets/robot-jump.png"
+    },
+    "robot-stand": {
+      "file": "assets/robot-stand.png"
+    },
+    "robot-step": {
+      "file": "assets/robot-step.png"
+    },
+    "sticker": {
+      "file": "assets/sticker.png"
+    },
+    "subtract-68-20": {
+      "file": "assets/subtract-68-20.png"
+    },
+    "value-23": {
+      "file": "assets/value-23.png"
+    },
+    "value-32": {
+      "file": "assets/value-32.png"
+    },
+    "value-38": {
+      "file": "assets/value-38.png"
+    },
+    "value-43": {
+      "file": "assets/value-43.png"
+    },
+    "value-44": {
+      "file": "assets/value-44.png"
+    },
+    "value-46": {
+      "file": "assets/value-46.png"
+    },
+    "value-47": {
+      "file": "assets/value-47.png"
+    },
+    "value-48": {
+      "file": "assets/value-48.png"
+    },
+    "value-52": {
+      "file": "assets/value-52.png"
+    },
+    "value-53": {
+      "file": "assets/value-53.png"
+    },
+    "value-56": {
+      "file": "assets/value-56.png"
+    },
+    "value-57": {
+      "file": "assets/value-57.png"
+    },
+    "value-58": {
+      "file": "assets/value-58.png"
+    },
+    "value-60": {
+      "file": "assets/value-60.png"
+    },
+    "value-63": {
+      "file": "assets/value-63.png"
+    },
+    "value-65": {
+      "file": "assets/value-65.png"
+    },
+    "value-67": {
+      "file": "assets/value-67.png"
+    },
+    "value-68": {
+      "file": "assets/value-68.png"
+    },
+    "value-69": {
+      "file": "assets/value-69.png"
+    },
+    "value-70": {
+      "file": "assets/value-70.png"
+    },
+    "value-74": {
+      "file": "assets/value-74.png"
+    },
+    "value-81": {
+      "file": "assets/value-81.png"
+    },
+    "value-82": {
+      "file": "assets/value-82.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "follow-and-compare-counts",
+      "type": "slide",
+      "title": "从数轴上找数的顺序",
+      "template": "two-columns",
+      "data": {
+        "title": "从数轴上找数的顺序",
+        "left": {
+          "heading": "看这一幅",
+          "body": "跟着老师指一指。"
+        },
+        "right": {
+          "heading": "再核对这一幅",
+          "body": "说说图里有什么。"
+        },
+        "left_picture": "cover",
+        "right_picture": "line-56"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "教具整理站开工啦。把读数和算数的方法接起来。"
+        },
+        {
+          "say": "先用数轴找顺序。图里的每一格一样长。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "找到五十六。向右一格是五十七，再一格是五十八。"
+        },
+        {
+          "say": "逐个数，每走一格就多一。向左一格就少一。"
+        },
+        {
+          "say": "五十六和六十二比，先看十位。六个十大于五个十。"
+        },
+        {
+          "say": "五十六和五十九的十位相同，再比个位。"
+        },
+        {
+          "say": "六个一比九个一少，所以五十六小于五十九。"
+        },
+        {
+          "say": "数轴上，较大的数在较小的数右边。"
+        }
+      ]
+    },
+    {
+      "key": "ten-tens-make-a-hundred",
+      "type": "slide",
+      "title": "十个十合成一个百",
+      "template": "two-columns",
+      "data": {
+        "title": "十个十合成一个百",
+        "left": {
+          "heading": "看这一幅",
+          "body": "跟着老师指一指。"
+        },
+        "right": {
+          "heading": "再核对这一幅",
+          "body": "说说图里有什么。"
+        },
+        "left_picture": "hundred",
+        "right_picture": "counter-100"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "一条十格有十个一。指着一列十格从上往下数。"
+        },
+        {
+          "say": "现在把十条并排。十、二十、三十，一直数到一百。"
+        },
+        {
+          "say": "十个十合成一个百。每个小格还表示一个一。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "换到计数架。左边百位的一颗珠表示一个百。"
+        },
+        {
+          "say": "百位右边是十位，最右边是个位。"
+        },
+        {
+          "say": "写一百，百位写一，十位和个位写零。"
+        },
+        {
+          "say": "两个零占好位置，表示没有散着的十和一。"
+        },
+        {
+          "say": "所以一百写作一、零、零，读一百。"
+        },
+        {
+          "say": "从六十二出发，每次多一，找下一张数字台。"
+        },
+        {
+          "say": "从四十七出发，每次多五。先加五再找下一台。"
+        },
+        {
+          "say": "从六十九起，每次多十。到九十九后，只添一。"
+        },
+        {
+          "say": "从现在站的数，照这关的步长数下一张。"
+        },
+        {
+          "say": "看看相邻数字，别把添几个当成最后的数。"
+        },
+        {
+          "say": "数数路线走对了，继续照步长找下一台。"
+        }
+      ]
+    },
+    {
+      "key": "hop-along-counting-patterns",
+      "title": "沿着数数的路线跳",
+      "type": "interactive",
+      "page": "hop-along-counting-patterns",
+      "widgetType": "simulation",
+      "startImage": "card-62",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小机器人站在六十二上。先看脚下，再看右边。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这一关每次多一。六十二下一张是六十三。"
+        },
+        {
+          "say": "看我按右箭头，再按跳，让它落到六十三。"
+        },
+        {
+          "setState": {
+            "pause": false
+          }
+        },
+        {
+          "say": "落稳以后再想下一张。跳错台就回到站稳的地方。"
+        },
+        {
+          "say": "轮到你啦。左右箭头移动，右下角按钮跳跃。"
+        },
+        {
+          "say": "后面每次添的数会换。先听口令再动。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        }
+      ],
+      "gameAudio": {
+        "hop-one": "ten-tens-make-a-hundred-11",
+        "hop-five": "ten-tens-make-a-hundred-12",
+        "hop-ten": "ten-tens-make-a-hundred-13",
+        "hop-hint": "ten-tens-make-a-hundred-14",
+        "hop-help": "ten-tens-make-a-hundred-15",
+        "hop-praise": "ten-tens-make-a-hundred-16"
+      }
+    },
+    {
+      "key": "compare-digits-in-places",
+      "type": "slide",
+      "title": "相同数字换位置，表示多少",
+      "template": "two-columns",
+      "data": {
+        "title": "相同数字换位置，表示多少",
+        "left": {
+          "heading": "看这一幅",
+          "body": "跟着老师指一指。"
+        },
+        "right": {
+          "heading": "再核对这一幅",
+          "body": "说说图里有什么。"
+        },
+        "left_picture": "blocks-66",
+        "right_picture": "counter-64"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看六十六的图。左边六条，每条十格，是六个十。"
+        },
+        {
+          "say": "右边六块散块，每块表示一个一，是六个一。"
+        },
+        {
+          "say": "写的都是六。在十位表示六十，在个位只表示六。"
+        },
+        {
+          "say": "同一个数字换了位置，数的单位也换了。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看计数架。十位六颗、个位四颗，是六十四。"
+        },
+        {
+          "say": "个位在最右边，十位紧挨在它左边。"
+        },
+        {
+          "say": "从十位先读六十，再读四，合起来读六十四。"
+        },
+        {
+          "say": "写六十四，十位写六，个位写四。别把两位换过来。"
+        }
+      ]
+    },
+    {
+      "key": "build-a-number-map",
+      "type": "slide",
+      "title": "给六十八画几条联系",
+      "template": "two-columns",
+      "data": {
+        "title": "给六十八画几条联系",
+        "left": {
+          "heading": "看这一幅",
+          "body": "跟着老师指一指。"
+        },
+        "right": {
+          "heading": "再核对这一幅",
+          "body": "说说图里有什么。"
+        },
+        "left_picture": "blocks-68",
+        "right_picture": "number-map"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "我们选六十八做知识图。先数六条和八块散块。"
+        },
+        {
+          "say": "六个十和八个一合起来是六十八。先写六，再写八。"
+        },
+        {
+          "say": "读六十八。说的是同一幅数量图。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "顺序这条枝接上六十七、六十八、六十九。"
+        },
+        {
+          "say": "六十八比六十七多一，比六十九少一。"
+        },
+        {
+          "say": "组成这条枝写六十加八等于六十八。"
+        },
+        {
+          "say": "运算这条枝写六十八减二十等于四十八。"
+        },
+        {
+          "say": "用同一个六十八，把组成、读写、顺序和计算连起来。"
+        }
+      ]
+    },
+    {
+      "key": "add-and-subtract-in-place",
+      "type": "slide",
+      "title": "一和一算，十和十算",
+      "template": "two-columns",
+      "data": {
+        "title": "一和一算，十和十算",
+        "left": {
+          "heading": "看这一幅",
+          "body": "跟着老师指一指。"
+        },
+        "right": {
+          "heading": "再核对这一幅",
+          "body": "说说图里有什么。"
+        },
+        "left_picture": "add-24-53",
+        "right_picture": "subtract-68-20"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "算二十四加五十三。先看两边的个位。"
+        },
+        {
+          "say": "四个一加三个一是七个一。"
+        },
+        {
+          "say": "再把两个十和五个十合起来，是七个十。"
+        },
+        {
+          "say": "七个十和七个一合成七十七。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "六十八减二十，只拿走两条，也就是两个十。"
+        },
+        {
+          "say": "六个十减两个十，剩四个十。八个一没有拿走。"
+        },
+        {
+          "say": "四个十和八个一是四十八。"
+        },
+        {
+          "say": "不管加减，都把一和一、十和十分别对应。"
+        }
+      ]
+    },
+    {
+      "key": "make-a-new-ten",
+      "type": "slide",
+      "title": "个位满十，换出一个十",
+      "template": "two-columns",
+      "data": {
+        "title": "个位满十，换出一个十",
+        "left": {
+          "heading": "看这一幅",
+          "body": "跟着老师指一指。"
+        },
+        "right": {
+          "heading": "再核对这一幅",
+          "body": "说说图里有什么。"
+        },
+        "left_picture": "carry-36-24",
+        "right_picture": "carry-35-27"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "三十六加二十四。先把六个一和四个一合起来。"
+        },
+        {
+          "say": "十个一刚好换成一条。个位没有散块，就写零。"
+        },
+        {
+          "say": "原来三个十加两个十，再添新换的一条，共六个十。"
+        },
+        {
+          "say": "六个十和零个一是六十。十位算时别漏掉新的一条。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "三十五加二十七，五个一和七个一合成十二个一。"
+        },
+        {
+          "say": "把其中十个一换成一条，个位还剩两个一。"
+        },
+        {
+          "say": "十位原有五条，再加新换的一条，是六条。"
+        },
+        {
+          "say": "六个十和两个一是六十二。满十以后也可能有剩余。"
+        }
+      ]
+    },
+    {
+      "key": "open-a-ten-for-subtraction",
+      "type": "slide",
+      "title": "个位不够，打开一个十",
+      "template": "two-columns",
+      "data": {
+        "title": "个位不够，打开一个十",
+        "left": {
+          "heading": "看这一幅",
+          "body": "跟着老师指一指。"
+        },
+        "right": {
+          "heading": "再核对这一幅",
+          "body": "说说图里有什么。"
+        },
+        "left_picture": "borrow-72-35",
+        "right_picture": "borrow-result"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "七十二减三十五。两个一不够拿走五个一。"
+        },
+        {
+          "say": "先拿一条十格拆开，换成十个一。"
+        },
+        {
+          "say": "七个十变六个十。个位两块添上十块，变十二块。"
+        },
+        {
+          "say": "数量没变，只是七十二换成六个十和十二个一。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "十二个一拿走五个一，剩七个一。"
+        },
+        {
+          "say": "六个十拿走三个十，剩三个十。"
+        },
+        {
+          "say": "三个十和七个一是三十七。先换单位，再减。"
+        },
+        {
+          "say": "核对一下。三十七加三十五，七和五换出一条。"
+        },
+        {
+          "say": "十位三加三再加一是七，个位剩二，回到七十二。"
+        },
+        {
+          "say": "算五十二加三十。瞄准相同数量的结果图。"
+        },
+        {
+          "say": "接着算六十七减四。先看拿走的是哪种单位。"
+        },
+        {
+          "say": "算二十七加十六。满十就换一条。"
+        },
+        {
+          "say": "接着算六十四减七。先看散块够不够。"
+        },
+        {
+          "say": "算四十九加二十一。刚好换十，个位要占好位置。"
+        },
+        {
+          "say": "接着算八十五减三十七。先换一条，再按位减。"
+        },
+        {
+          "say": "先看算式，两边相同的单位才能合起来或拿走。"
+        },
+        {
+          "say": "把十条与散块分开算。换十以后再核对数量。"
+        },
+        {
+          "say": "结果图配对成功。下一题先听清再计算。"
+        },
+        {
+          "say": "老师示范三十八加二十。你玩的时候会换题。"
+        }
+      ]
+    },
+    {
+      "key": "aim-at-the-correct-result",
+      "title": "算出结果，再瞄准图靶",
+      "type": "interactive",
+      "page": "aim-at-the-correct-result",
+      "widgetType": "simulation",
+      "startImage": "op-52-30",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#operation-picture"
+        },
+        {
+          "say": "先看老师的示范题，三十八加二十。你玩时会换题。"
+        },
+        {
+          "highlight": "#result-pictures"
+        },
+        {
+          "say": "示范里三条添两条成五条，八块不动，得到五十八。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "看我左右转发射器，再发射，配到示范的结果图。"
+        },
+        {
+          "setState": {
+            "pause": false
+          }
+        },
+        {
+          "say": "这是老师完成的一次示范。接下来换新的算式。"
+        },
+        {
+          "say": "轮到你。新题五十二加三十，自己算出数量再瞄准。"
+        },
+        {
+          "say": "左右转向，右下角按钮发射。听提示还能重试。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        }
+      ],
+      "gameAudio": {
+        "marble-one": "open-a-ten-for-subtraction-12",
+        "marble-two": "open-a-ten-for-subtraction-13",
+        "marble-three": "open-a-ten-for-subtraction-14",
+        "marble-four": "open-a-ten-for-subtraction-15",
+        "marble-five": "open-a-ten-for-subtraction-16",
+        "marble-six": "open-a-ten-for-subtraction-17",
+        "marble-hint": "open-a-ten-for-subtraction-18",
+        "marble-help": "open-a-ten-for-subtraction-19",
+        "marble-praise": "open-a-ten-for-subtraction-20",
+        "marble-demo": "open-a-ten-for-subtraction-21"
+      }
+    },
+    {
+      "key": "picture-quiz",
+      "type": "quiz",
+      "title": "用六张图核对数与运算",
+      "script": [
+        {
+          "say": "听老师读题，先看数量、数位和箭头，再选一张图。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "right-of-76",
+          "skill": "count-and-compare",
+          "question": "哪张数字卡该放在七十六的右边？",
+          "analysis": "八十一比七十六大，应该在右边。七十一在左边，七十六在原处。",
+          "answer": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "label": "71",
+              "visual": {
+                "kind": "asset",
+                "image": "card-71",
+                "alt": "71"
+              }
+            },
+            "B": {
+              "label": "81",
+              "visual": {
+                "kind": "asset",
+                "image": "card-81",
+                "alt": "81"
+              }
+            },
+            "C": {
+              "label": "76",
+              "visual": {
+                "kind": "asset",
+                "image": "card-76",
+                "alt": "76"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "line-76",
+            "alt": "同样大小的刻度，七十六已标出。"
+          }
+        },
+        {
+          "id": "read-74",
+          "skill": "read-place-value",
+          "question": "七条十格和四块散块，该选哪张数字卡？",
+          "analysis": "七个十和四个一合起来是七十四，先写七，再写四。",
+          "answer": [
+            "C"
+          ],
+          "options": {
+            "A": {
+              "label": "47",
+              "visual": {
+                "kind": "asset",
+                "image": "card-47",
+                "alt": "47"
+              }
+            },
+            "B": {
+              "label": "70",
+              "visual": {
+                "kind": "asset",
+                "image": "card-70",
+                "alt": "70"
+              }
+            },
+            "C": {
+              "label": "74",
+              "visual": {
+                "kind": "asset",
+                "image": "card-74",
+                "alt": "74"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "value-74",
+            "alt": "七条，每条十格，另有四块散块。"
+          }
+        },
+        {
+          "id": "composition-23",
+          "skill": "connect-the-number-ideas",
+          "question": "二十三的组成，该接哪一幅图？",
+          "analysis": "二十三由两个十和三个一组成。三条两块是三十二，数轴表示顺序。",
+          "answer": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "label": "两条十格和三块散块",
+              "visual": {
+                "kind": "asset",
+                "image": "value-23",
+                "alt": "两条十格和三块散块"
+              }
+            },
+            "B": {
+              "label": "三条十格和两块散块",
+              "visual": {
+                "kind": "asset",
+                "image": "value-32",
+                "alt": "三条十格和两块散块"
+              }
+            },
+            "C": {
+              "label": "标出二十三位置的数轴",
+              "visual": {
+                "kind": "asset",
+                "image": "line-23",
+                "alt": "标出二十三位置的数轴"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "card-23",
+            "alt": "知识图中央的数是23。"
+          }
+        },
+        {
+          "id": "remove-two-tens",
+          "skill": "same-place-add-subtract",
+          "question": "八十三拿走两个十。哪张图表示剩下的数？",
+          "analysis": "八个十拿走两个十剩六个十，个位仍是三，得到六十三。",
+          "answer": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "label": "八条一块",
+              "visual": {
+                "kind": "asset",
+                "image": "value-81",
+                "alt": "八条一块"
+              }
+            },
+            "B": {
+              "label": "六条三块",
+              "visual": {
+                "kind": "asset",
+                "image": "value-63",
+                "alt": "六条三块"
+              }
+            },
+            "C": {
+              "label": "六条五块",
+              "visual": {
+                "kind": "asset",
+                "image": "value-65",
+                "alt": "六条五块"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "counter-83",
+            "alt": "百位空着，十位八珠，个位三珠。"
+          }
+        },
+        {
+          "id": "exact-ten-70",
+          "skill": "same-place-add-subtract",
+          "question": "五十四加十六，哪张结果图对？",
+          "analysis": "四加六刚好换出一个十，加上原有六个十共七个十，个位零。",
+          "answer": [
+            "C"
+          ],
+          "options": {
+            "A": {
+              "label": "六条，个位空",
+              "visual": {
+                "kind": "asset",
+                "image": "value-60",
+                "alt": "六条，个位空"
+              }
+            },
+            "B": {
+              "label": "六条九块",
+              "visual": {
+                "kind": "asset",
+                "image": "value-69",
+                "alt": "六条九块"
+              }
+            },
+            "C": {
+              "label": "七条，个位空",
+              "visual": {
+                "kind": "asset",
+                "image": "value-70",
+                "alt": "七条，个位空"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "q-add",
+            "alt": "五十四和十六的十条散块图。"
+          }
+        },
+        {
+          "id": "borrow-46",
+          "skill": "same-place-add-subtract",
+          "question": "七十二减二十六。哪张图是结果？",
+          "analysis": "七十二换成六个十和十二个一。十二减六得六，六个十减两个十得四个十。",
+          "answer": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "label": "四条六块",
+              "visual": {
+                "kind": "asset",
+                "image": "value-46",
+                "alt": "四条六块"
+              }
+            },
+            "B": {
+              "label": "五条六块",
+              "visual": {
+                "kind": "asset",
+                "image": "value-56",
+                "alt": "五条六块"
+              }
+            },
+            "C": {
+              "label": "四条四块",
+              "visual": {
+                "kind": "asset",
+                "image": "value-44",
+                "alt": "四条四块"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "q-borrow",
+            "alt": "七十二减二十六，散块不够拿走。"
+          }
+        }
+      ],
+      "intro": [
+        "先看数量、数位和箭头，听清老师的问题。"
+      ]
+    },
+    {
+      "key": "explain-the-link-at-home",
+      "type": "slide",
+      "title": "指着一张图，讲一个联系",
+      "template": "two-columns",
+      "data": {
+        "title": "指着一张图，讲一个联系",
+        "left": {
+          "heading": "看这一幅",
+          "body": "跟着老师指一指。"
+        },
+        "right": {
+          "heading": "再核对这一幅",
+          "body": "说说图里有什么。"
+        },
+        "left_picture": "number-map",
+        "right_picture": "family"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "回到六十八知识图。选组成、顺序或运算的一条枝。"
+        },
+        {
+          "say": "比如指着六十加八，说六个十和八个一是六十八。"
+        },
+        {
+          "say": "再到数轴那条枝核对，它在六十七和六十九之间。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "和家人选一个两位数，先画十条和散块。"
+        },
+        {
+          "say": "读出它，写数字卡，再找比它大一和小一的数。"
+        },
+        {
+          "say": "每次指着同一个数，把两种表示连起来讲。"
+        },
+        {
+          "say": "把图留在纸上。家人听你讲，再选一处一起核对。"
+        }
+      ]
+    }
+  ]
+}

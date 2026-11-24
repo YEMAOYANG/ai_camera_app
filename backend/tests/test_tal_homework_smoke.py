@@ -52,7 +52,7 @@ class TalSmokeTest(unittest.TestCase):
                  "signature_nonce": "00000000-0000-4000-8000-000000000000"}
         body = b'{"image_url_list":[{"image_url":"https://example.org/test.jpg"}]}'
         self.assertEqual(smoke.signature(query, body, "fixture-secret"), "G4shO/GwqFmuJflgeITlKVWwcXM=")
-        code, result, _, _ = self.run_main(replies=[(200, event("end", {"execute_result": 0, "results": [{"index": 0, "correct_result": 1}]}))])
+        code, result, _, _ = self.run_main(replies=[(200, event("end", {"execute_result": 0, "is_image_finish": 1, "results": [{"index": 0, "is_finish": 1, "correct_result": 1}]}))])
         self.assertEqual(code, 0)
         path, headers, sent, timeout = self.calls[0]
         parsed = parse_qs(urlsplit(path).query)
@@ -75,11 +75,11 @@ class TalSmokeTest(unittest.TestCase):
         self.assertEqual((self.folder / "state.json").stat().st_mode & 0o777, 0o600)
 
     def test_stream_durable_before_parse_and_final_results_merge_without_double_count(self):
-        first = event("data", {"results": [{"uuid": "q1", "index": 0, "bbox": [1, 2, 3, 4], "correct_result": 2,
+        first = event("data", {"results": [{"uuid": "q1", "index": 0, "bbox": [1, 2, 3, 2, 3, 4, 1, 4], "correct_result": 2,
                                               "answers": [{"uuid": "a1", "correct_result": 0, "text": "PRIVATE CHILD TEXT"}]}]})
-        last = event("data", {"results": [{"uuid": "q1", "correct_result": 1,
+        last = event("data", {"is_image_finish": 1, "results": [{"uuid": "q1", "is_finish": 1, "correct_result": 1,
                                              "answers": [{"uuid": "a1", "correct_result": 1}, {"index": 1, "correct_result": 2}]},
-                                            {"index": 2, "correct_result": 3}]})
+                                            {"index": 2, "is_finish": 1, "correct_result": 3}]})
         raw = first + last + event("end", {"execute_result": 0})
         original = smoke.Events.feed
         def check_saved(events, chunk):
@@ -91,7 +91,8 @@ class TalSmokeTest(unittest.TestCase):
         summary = result["summary"]
         self.assertEqual(summary["questionCount"], 2)
         self.assertEqual(summary["answerCount"], 2)
-        self.assertEqual([summary[k] for k in ("correctCount", "incorrectCount", "unansweredCount")], [1, 1, 1])
+        self.assertEqual([summary["questionSummary"][k] for k in ("correct", "incorrect", "unanswered")], [1, 0, 1])
+        self.assertEqual([summary["answerBoxSummary"][k] for k in ("correct", "incorrect", "unanswered")], [1, 1, 0])
         self.assertTrue(summary["coordinatesPresent"])
         self.assertNotIn("PRIVATE CHILD TEXT", json.dumps(result) + errors)
         self.assertEqual((self.folder / "response.sse").read_bytes(), raw)
@@ -120,8 +121,8 @@ class TalSmokeTest(unittest.TestCase):
         final = [{"uuid": f"answer-{index}", "correct_result": 1 if index < 5 else 2} for index in range(12)]
         reducer.feed(event("end", {"results": [{"uuid": "question-1", "is_finish": 1, "answers": final}]}))
         summary = reducer.summary()
-        self.assertEqual([summary[key] for key in ("questionCount", "answerCount", "correctCount", "incorrectCount", "ungradedCount")],
-                         [1, 12, 5, 7, 0])
+        self.assertEqual((summary["questionCount"], summary["answerCount"]), (1, 12))
+        self.assertEqual([summary["answerBoxSummary"][k] for k in ("correct", "incorrect", "ungraded")], [5, 7, 0])
         self.assertTrue(reducer.ended)
 
     def test_finished_snapshot_keeps_genuinely_ungraded_answer(self):
@@ -132,7 +133,8 @@ class TalSmokeTest(unittest.TestCase):
                                                  "answers": [{"uuid": "final-ungraded", "correct_result": 0},
                                                              {"uuid": "final-correct", "correct_result": 1}]}]}))
         summary = reducer.summary()
-        self.assertEqual([summary[key] for key in ("questionCount", "answerCount", "ungradedCount", "correctCount")], [1, 2, 1, 1])
+        self.assertEqual((summary["questionCount"], summary["answerCount"]), (1, 2))
+        self.assertEqual((summary["answerBoxSummary"]["ungraded"], summary["answerBoxSummary"]["correct"]), (1, 1))
 
     def test_partial_timeout_is_preserved_and_never_replayed_after_restart(self):
         raw = event("data", {"execute_result": 0})

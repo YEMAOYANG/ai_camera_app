@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "mira.courseware.verification.v1",
+  "bodySha256": "1eba8c2d33924cdbc790bb87f149db7cee19228dc2c25df5f4a858f3a7d75558",
+  "notesSha256": "4bf1ae94cdebd08f017aa64ff491909e257772a5134166c213d6e4ce2441ea4f",
+  "speechChecked": 91,
+  "questionsChecked": 6,
+  "goalsChecked": 6,
+  "disagreements": [
+    {
+      "kind": "speech",
+      "id": "bring-the-balls-5",
+      "issue": "第 5 个动作说“这次听见 two basketballs”，但此前普通讲解顺序没有这条口令；对应口令是游戏专用录音，配置中的语音提示也不能证明它已在此时播放。缺少该口令先于这句话出现的证据。"
+    },
+    {
+      "kind": "speech",
+      "id": "bring-the-balls-8",
+      "issue": "该项补充截图仅显示初始状态下的空框，不能证明拿球后框内会显示所拿球的图片。原始配置与高亮命令也不能证明这一机制；需要拿球后的对应证据。"
+    }
+  ],
+  "verifier": {
+    "model": "gpt-6.1-terra",
+    "effort": "low",
+    "ranAt": "2026-11-21T20:57:29.528418+00:00"
+  },
+  "reusedEvidence": {
+    "schemaVersion": "mira.courseware.verification-delta-evidence.v1",
+    "sha256": "3d48d6ba3648f3e1a9bb95a0531b4bd753501c4b7ec65a5f77e35d2fc1416ff4",
+    "inputSha256": "85522f14adae13aa224bf154f45a783b586286ca5d9d6a5fe14d80fb82ee53e9",
+    "reviewedBodySha256": "1eba8c2d33924cdbc790bb87f149db7cee19228dc2c25df5f4a858f3a7d75558"
+  }
+}

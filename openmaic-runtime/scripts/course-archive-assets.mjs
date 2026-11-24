@@ -9,6 +9,7 @@ import {lookup as dnsLookup} from 'node:dns';
 import {isIP} from 'node:net';
 import {createRequire} from 'node:module';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {withoutRegisteredVendorBodies} from './courseware-vendor-assets.mjs';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const NATIVE=path.join(ROOT,'openmaic-runtime/.runtime/OpenMAIC');
@@ -439,6 +440,10 @@ function htmlReferences(html){
 
 export function enumerateSnapshotAssets(snapshot){
  if(!snapshot || !snapshot.stage || !Array.isArray(snapshot.scenes))throw Error('archive_asset_snapshot_invalid');
+ // The authenticated/archived snapshot remains unchanged. Library fallback
+ // textures, GLSL strings and documentation links are not lesson dependencies.
+ snapshot={...snapshot,scenes:snapshot.scenes.map(scene=>typeof scene.content?.html==='string'
+  ? {...scene,content:{...scene.content,html:withoutRegisteredVendorBodies(scene.content.html)}} : scene)};
  const bridges=new Map();
  for(const scene of snapshot.scenes)for(const action of scene.actions || []){
   if(action.type==='speech' && plain(action.audioId) && (classroom(action.audioUrl)||inline(action.audioUrl))){

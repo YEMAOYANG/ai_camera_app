@@ -8,22 +8,31 @@ const no = () => {};
 const bot = (...keys) => ({press:key=>keys.includes(key),held:key=>keys.includes(key)});
 
 function load(page,template) {
-  let options,rules;
+  let options,rules,arcade;
+  const elements=new Map();
+  const element=(selector)=>{
+    if(!elements.has(selector)){
+      elements.set(selector,{textContent:'',getAttribute(name){return this[name];}});
+    }
+    return elements.get(selector);
+  };
   const context=vm.createContext({
-    K:{gameTemplates:{},ready:no,game:no,$:()=>({}),stage:()=>({appendChild:no})},
+    K:{gameTemplates:{},ready:no,game:no,$:element,stage:()=>({appendChild:no})},
     Classic:{
       bot,
       ease:(_,value)=>value,
       validToken:token=>typeof token==='string'&&/^[a-z0-9-]+$/.test(token),
       match:(a,b,l)=>l.pairs.some(([first,second])=>first===a&&second===b),
       create(config,mechanic){
-        options=config;rules=mechanic;options.levels.forEach(rules.validate);return {draw:no};
+        options=config;rules=mechanic;options.levels.forEach(rules.validate);
+        arcade={draw:no};
+        return arcade;
       },
     },
   });
   vm.runInContext(read(`../../../kit/game_templates/${template}.js`),context);
   vm.runInContext(read(`../pages/${page}.js`),context);
-  return {options,rules};
+  return {options,rules,arcade,element};
 }
 
 function drive(game,level,input,frames=9000) {
@@ -82,4 +91,23 @@ test('tile match requires both the sum and a before-action card',()=>{
   },34);
   assert.equal(wrong.state.firstMissAwarded,1);
   assert.equal(wrong.state.awards,1);
+});
+
+test('tile demonstration retains the solved pair and play separates its equation from the next pair',()=>{
+  const {options,arcade,element}=load('restore-pair','fallingTiles');
+  const data={level:options.levels[0],progress:1};
+  const picture=element('#tile-proof-picture');
+  const result=element('#tile-proof-result');
+
+  arcade.draw({data,state:'between',autoLoop:true});
+  assert.equal(picture.src,'__IMG:workcard-3-8__');
+  assert.equal(result.textContent,'3 + 8 = 11');
+
+  arcade.draw({data,state:'play',autoLoop:false});
+  assert.equal(picture.src,'__IMG:workcard-4-9__');
+  assert.equal(result.textContent,'3 + 8 = 11');
+
+  arcade.draw({data:{...data,progress:0},state:'play',autoLoop:false});
+  assert.equal(picture.src,'__IMG:workcard-3-8__');
+  assert.equal(result.textContent,'');
 });

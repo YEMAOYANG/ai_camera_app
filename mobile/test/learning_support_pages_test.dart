@@ -78,6 +78,77 @@ void main() {
     },
   );
   testWidgets(
+    'returning to the foreground recovers reviews, weaknesses and homework after server failure',
+    (tester) async {
+      var available = false;
+      final reads = <String, int>{};
+      final dio = Dio(BaseOptions(baseUrl: 'https://unit-test.invalid/api'));
+      dio.interceptors.add(
+        InterceptorsWrapper(
+          onRequest: (request, handler) {
+            expectSync(request.method, 'GET');
+            reads.update(request.path, (count) => count + 1, ifAbsent: () => 1);
+            if (!available) {
+              handler.reject(
+                DioException(
+                  requestOptions: request,
+                  response: Response(requestOptions: request, statusCode: 500),
+                ),
+              );
+              return;
+            }
+            handler.resolve(
+              Response(
+                requestOptions: request,
+                data: {
+                  'reviews': [
+                    {
+                      'id': 'review-restored',
+                      'title': '恢复后的复习安排',
+                      'status': 'scheduled',
+                    },
+                  ],
+                  'weaknesses': [
+                    {'label': '恢复后的学习记录', 'status': 'observing'},
+                  ],
+                  'submissions': [
+                    {
+                      'id': 'homework-restored',
+                      'childId': 'child_1',
+                      'title': '恢复后的作业',
+                      'status': 'ready',
+                      'pages': [],
+                      'items': [],
+                    },
+                  ],
+                },
+              ),
+            );
+          },
+        ),
+      );
+      await pump(tester, const LearningCenterPage(childId: 'child_1'), dio);
+      await tester.pumpAndSettle();
+      expect(find.text('学习服务暂时不可用，请稍后重新加载。'), findsNWidgets(3));
+      expect(reads.length, 3);
+      final readsBeforeResume = Map<String, int>.of(reads);
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      available = true;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpAndSettle();
+      expect(find.text('恢复后的复习安排'), findsOneWidget);
+      expect(find.text('恢复后的学习记录'), findsOneWidget);
+      expect(find.text('恢复后的作业'), findsOneWidget);
+      for (final entry in readsBeforeResume.entries) {
+        expect(reads[entry.key], entry.value + 1);
+      }
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
     'upload requires explicit consent before creating server record',
     (tester) async {
       var creates = 0;

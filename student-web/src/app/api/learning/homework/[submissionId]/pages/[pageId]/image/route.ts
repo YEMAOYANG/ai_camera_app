@@ -9,13 +9,15 @@ const imageTypes = new Set(["image/png", "image/jpeg", "image/webp"]);
 
 export async function GET(request: NextRequest, context: { params: Promise<{ submissionId: string; pageId: string }> }) {
   const params = await context.params;
-  if (request.nextUrl.searchParams.size || !homeworkIdSchema.safeParse(params.submissionId).success || !homeworkPageIdSchema.safeParse(params.pageId).success) {
+  const query = request.nextUrl.searchParams;
+  const grading = query.size === 1 && query.get("grading") === "1";
+  if ((query.size && !grading) || !homeworkIdSchema.safeParse(params.submissionId).success || !homeworkPageIdSchema.safeParse(params.pageId).success) {
     return new NextResponse(null, { status: 400, headers: privateHeaders });
   }
   try {
     const { response, refreshed } = await studentBackendRawRequest(
       request,
-      `/api/v2/student/learning/homework/${params.submissionId}/pages/${params.pageId}/image`,
+      `/api/v2/student/learning/homework/${params.submissionId}/pages/${params.pageId}/image${grading ? "?grading=1" : ""}`,
       { cache: "no-store" },
     );
     const contentType = response.headers.get("content-type") || "";

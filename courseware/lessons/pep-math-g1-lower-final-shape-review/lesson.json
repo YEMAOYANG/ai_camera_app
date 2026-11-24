@@ -1,0 +1,1085 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "图形的认识",
+  "grade": 1,
+  "description": "从物体的面认轮廓，按边界分类，用相等边拼组，给原创纸剧场分组清点图块。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用能看见的数量解释算式，陪孩子比较和验算。"
+    }
+  },
+  "images": {
+    "circle": {
+      "file": "assets/circle.png"
+    },
+    "count-picture": {
+      "file": "assets/count-picture.png"
+    },
+    "faces-to-shapes": {
+      "file": "assets/faces-to-shapes.png"
+    },
+    "isosceles-joins": {
+      "file": "assets/isosceles-joins.png"
+    },
+    "missing-circles": {
+      "file": "assets/missing-circles.png"
+    },
+    "parallelogram-joins": {
+      "file": "assets/parallelogram-joins.png"
+    },
+    "quiz-count-a": {
+      "file": "assets/quiz-count-a.png"
+    },
+    "quiz-count-b": {
+      "file": "assets/quiz-count-b.png"
+    },
+    "quiz-count-c": {
+      "file": "assets/quiz-count-c.png"
+    },
+    "quiz-count": {
+      "file": "assets/quiz-count.png"
+    },
+    "quiz-five": {
+      "file": "assets/quiz-five.png"
+    },
+    "quiz-four": {
+      "file": "assets/quiz-four.png"
+    },
+    "quiz-grid-a": {
+      "file": "assets/quiz-grid-a.png"
+    },
+    "quiz-grid-b": {
+      "file": "assets/quiz-grid-b.png"
+    },
+    "quiz-grid-c": {
+      "file": "assets/quiz-grid-c.png"
+    },
+    "quiz-group-a": {
+      "file": "assets/quiz-group-a.png"
+    },
+    "quiz-group-b": {
+      "file": "assets/quiz-group-b.png"
+    },
+    "quiz-group-c": {
+      "file": "assets/quiz-group-c.png"
+    },
+    "quiz-join-a": {
+      "file": "assets/quiz-join-a.png"
+    },
+    "quiz-join-b": {
+      "file": "assets/quiz-join-b.png"
+    },
+    "quiz-join-c": {
+      "file": "assets/quiz-join-c.png"
+    },
+    "quiz-need": {
+      "file": "assets/quiz-need.png"
+    },
+    "quiz-nine": {
+      "file": "assets/quiz-nine.png"
+    },
+    "rectangle": {
+      "file": "assets/rectangle.png"
+    },
+    "shape-row": {
+      "file": "assets/shape-row.png"
+    },
+    "square-rearrange": {
+      "file": "assets/square-rearrange.png"
+    },
+    "square": {
+      "file": "assets/square.png"
+    },
+    "token-circle": {
+      "file": "assets/token-circle.png"
+    },
+    "token-parallelogram-turned": {
+      "file": "assets/token-parallelogram-turned.png"
+    },
+    "token-parallelogram": {
+      "file": "assets/token-parallelogram.png"
+    },
+    "token-rectangle-turned": {
+      "file": "assets/token-rectangle-turned.png"
+    },
+    "token-rectangle": {
+      "file": "assets/token-rectangle.png"
+    },
+    "token-square-turned": {
+      "file": "assets/token-square-turned.png"
+    },
+    "token-square": {
+      "file": "assets/token-square.png"
+    },
+    "token-triangle-turned": {
+      "file": "assets/token-triangle-turned.png"
+    },
+    "token-triangle": {
+      "file": "assets/token-triangle.png"
+    },
+    "triangle-joins": {
+      "file": "assets/triangle-joins.png"
+    },
+    "workshop-backdrop": {
+      "file": "assets/workshop-backdrop.png"
+    },
+    "workshop-cart-move": {
+      "file": "assets/workshop-cart-move.png"
+    },
+    "workshop-cart": {
+      "file": "assets/workshop-cart.png"
+    },
+    "workshop-sticker": {
+      "file": "assets/workshop-sticker.png"
+    },
+    "quiz-bamboo": {
+      "file": "assets/quiz-bamboo.png"
+    },
+    "quiz-six-squares": {
+      "file": "assets/quiz-six-squares.png"
+    },
+    "quiz-two-triangles": {
+      "file": "assets/quiz-two-triangles.png"
+    },
+    "edges-and-corners": {
+      "file": "assets/edges-and-corners.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "trace-a-face",
+      "type": "slide",
+      "title": "从一个面找出轮廓",
+      "template": "picture-points",
+      "data": {
+        "title": "从一个面找出轮廓",
+        "picture": "faces-to-shapes",
+        "points": [
+          "方木块、盒子，找正面。",
+          "三角木、圆盖，正对要找的面。",
+          "斜纸卡，留住四条外边。"
+        ]
+      },
+      "script": [
+        {
+          "say": "纸偶剧场要做标牌。你能从这些东西上找到图形吗？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先选一个面，想象正对着它看，沿外边描一圈。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "木块的正面描成正方形。盒子宽宽的正面描成长方形。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "橙色木块的端面是三角形。绿盖子正对着看是圆。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "黄纸卡的轮廓是平行四边形。要把整圈外边看清。"
+        },
+        {
+          "say": "图下方画的是描下来的形状，只有一个平面的轮廓。"
+        },
+        {
+          "say": "转着看物体，看到的面会变化。我们得先说清找哪个面。"
+        },
+        {
+          "say": "用手在空中描一遍。剧场的标牌就从这些轮廓里选。"
+        }
+      ]
+    },
+    {
+      "key": "what-do-these-shapes-share",
+      "type": "slide",
+      "title": "颜色不同，也能找共同特点",
+      "template": "picture-points",
+      "data": {
+        "title": "颜色不同，也能找共同特点",
+        "picture": "edges-and-corners",
+        "points": [
+          "先分直边与曲线。",
+          "三角形有三条直边。",
+          "三种四边形都有四条直边。",
+          "两条直边相接，形成角。"
+        ]
+      },
+      "script": [
+        {
+          "say": "纸片颜色好多，怎样把有共同特点的放在一起呢？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先用手指沿图的外边走。边弯不弯，是一个线索。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "圆的边是一圈曲线。其余四种图，都由直边围成。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "三角形的边数是一、二、三。它有三条直边。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "长方形、正方形、平行四边形，各有四条直边。"
+        },
+        {
+          "say": "四条边的图可以先放一组，再仔细分成不同的形状。"
+        },
+        {
+          "say": "正方形的四边一样长。图中的长方形有两条边较长。"
+        },
+        {
+          "say": "平行四边形两组对边方向相同，像两条斜着的轨道。"
+        },
+        {
+          "say": "改变颜色或转一下纸片，边数不变，形状类别也不变。"
+        },
+        {
+          "say": "这一关按直边和曲线分。先观察三角片和圆片的边界。"
+        },
+        {
+          "say": "这一关分三条边、四条边和曲线。转过的图也要看边。"
+        },
+        {
+          "say": "继续按边界分类。四条边的不同图形可去四边样图托盘。"
+        },
+        {
+          "say": "先沿纸片外边看一圈，再比较托盘。"
+        },
+        {
+          "say": "要推就站到纸片背后。走错了可按回转键撤一步。"
+        },
+        {
+          "say": "共同特点看对了，纸片送到同组托盘。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "再看红色的两条边。用两根手指，沿着它们走到相接的点。"
+        },
+        {
+          "say": "在相接的点停住。这个拐弯处就是图形的角。"
+        },
+        {
+          "say": "比一比，三角形这个角尖些，正方形的角像书本角。"
+        },
+        {
+          "say": "圆的轮廓一直弯着走，没有两条直边相接的角。"
+        }
+      ]
+    },
+    {
+      "key": "sort-shape-pieces",
+      "type": "interactive",
+      "title": "按边的特点送图块",
+      "page": "sort-shape-pieces",
+      "widgetType": "game",
+      "startImage": "workshop-backdrop",
+      "script": [
+        {
+          "say": "纸片要送进样图托盘。先看老师推第一片，等我停下。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "这一关分直边和曲线。三角片的三条边都是直的。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "三角样图所在托盘，接收直边图形。圆片去圆样图托盘。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小车站在三角片左边，朝右推，就能向托盘靠近。"
+        },
+        {
+          "highlight": "#shape-controls"
+        },
+        {
+          "say": "按右箭头推第一片。先看清它去哪一盘，再动小车。"
+        },
+        {
+          "setState": {
+            "pause": false
+          }
+        },
+        {
+          "say": "三角片进了直边托盘。边界特点相同，才能停进去。"
+        },
+        {
+          "say": "现在轮到你。先选托盘，再绕到图块背后推动。"
+        },
+        {
+          "say": "后面要按边数分。三条、四条和曲线，先数清再送。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        }
+      ],
+      "gameAudio": {
+        "depot-1": "what-do-these-shapes-share-14",
+        "depot-2": "what-do-these-shapes-share-15",
+        "depot-3": "what-do-these-shapes-share-16",
+        "depot-hint": "what-do-these-shapes-share-17",
+        "depot-help": "what-do-these-shapes-share-18",
+        "depot-good": "what-do-these-shapes-share-19"
+      }
+    },
+    {
+      "key": "rearrange-the-same-square-pieces",
+      "type": "slide",
+      "title": "四块方片换两种拼法",
+      "template": "picture-points",
+      "data": {
+        "title": "四块方片换两种拼法",
+        "picture": "square-rearrange",
+        "points": [
+          "四块排一行。",
+          "两行，每行两块。",
+          "外轮廓变，方片数没变。"
+        ]
+      },
+      "script": [
+        {
+          "say": "剧场要做一条横牌和一张方牌。四块方片够用吗？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先数清两边各有四块一样大的正方形。我们换拼法。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边让四块并排。每条相接边贴齐，排成一个长方形。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右边排两行，每行两块。四块连起来是一个大正方形。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "看看红色外框。左边两条边较长，右边四条外边一样长。"
+        },
+        {
+          "say": "拼时不能留空，也不能把纸片叠起来遮住一部分。"
+        },
+        {
+          "say": "外面的轮廓变了，里面还是原来的四块，数目没变。"
+        },
+        {
+          "say": "你想做横牌，就排一行。想做方牌，就换成两行两列。"
+        }
+      ]
+    },
+    {
+      "key": "match-two-triangle-edges",
+      "type": "slide",
+      "title": "换接合边，外框会改变",
+      "template": "picture-points",
+      "data": {
+        "title": "换接合边，外框会改变",
+        "picture": "triangle-joins",
+        "points": [
+          "斜边相接，拼成长方形。",
+          "较长直角边相接。",
+          "较短直角边相接。"
+        ]
+      },
+      "script": [
+        {
+          "say": "这对三角片一样大。沿哪条边拼，才能做成长方形呢？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "每幅图都是相同的两片。红线是两片贴在一起的边。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左上把两条最长的斜边贴齐，四条外边围成长方形。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右边改用较长的直角边贴齐，得到一个平行四边形。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "下边用较短的直角边贴齐，也成了平行四边形。"
+        },
+        {
+          "say": "外框不同，是因为换了接合的边，也换了纸片的方向。"
+        },
+        {
+          "say": "每次要让两条一样长的边全贴齐，中间没有空隙。"
+        },
+        {
+          "say": "请你隔空指一指红线。想拼长方形，就选斜边相接。"
+        }
+      ]
+    },
+    {
+      "key": "join-other-pairs",
+      "type": "slide",
+      "title": "先比边，再试另一种拼法",
+      "template": "picture-points",
+      "data": {
+        "title": "先比边，再试另一种拼法",
+        "picture": "parallelogram-joins",
+        "points": [
+          "斜边贴齐，图形变长。",
+          "长边贴齐，图形变高。",
+          "相同材料可以有多种拼法。"
+        ]
+      },
+      "script": [
+        {
+          "say": "两张斜斜的纸卡，能给剧场做两种不同的背景牌吗？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两幅图各用两张相同的平行四边形。先看红色接缝。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边用两条一样长的斜边贴齐。外面的图形向两旁伸长。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右边改用两条一样长的横边贴齐，整个轮廓向上长高。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "两幅外框都是平行四边形，横边和斜边的长度不同。"
+        },
+        {
+          "say": "要比较外框，就沿着最外面走，不把里面接缝算进去。"
+        },
+        {
+          "say": "先比边的长度，再移动、转动，才能拼得严丝合缝。"
+        },
+        {
+          "say": "纸卡没有变多。改变拼法，就能给舞台换个样子。"
+        },
+        {
+          "say": "让圆配圆，三角形配三角形。它们必须左右挨着。"
+        },
+        {
+          "say": "正方形与长方形要分清。转了方向，也要看边的长短。"
+        },
+        {
+          "say": "找平行四边形、长方形和三角形的同类，移到它旁边。"
+        },
+        {
+          "say": "先看下面的样图，再找相同形状。"
+        },
+        {
+          "say": "看淡影的落点，要左右挨着，不能压在样图上面。"
+        },
+        {
+          "say": "颜色或方向改变了，你仍找到了同类。"
+        }
+      ]
+    },
+    {
+      "key": "two-triangles-one-triangle",
+      "type": "slide",
+      "title": "两片也能拼成更大的三角形",
+      "template": "picture-points",
+      "data": {
+        "title": "两片也能拼成更大的三角形",
+        "picture": "isosceles-joins",
+        "points": [
+          "每片两条直角边一样长。",
+          "让相等的直角边贴齐。",
+          "沿外边走，仍然只有三条边。"
+        ]
+      },
+      "script": [
+        {
+          "say": "做屋顶还缺一块大三角形。两块小三角片能帮忙吗？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这次每块的两条直角边一样长，和刚才的三角片不同。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看两块的小直角。每片的两条直角边都一样长。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "把一条直角边贴到另一片一样长的边上，红线处贴齐。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "两条下边连成一条直线。沿外面走一圈，只有三条边。"
+        },
+        {
+          "say": "所以两块合起来是一个更大的三角形，屋顶能补齐。"
+        },
+        {
+          "say": "里面的红线是接缝，它不属于整个图形的外边界。"
+        },
+        {
+          "say": "用同样的纸片试拼时，先看边是否一样长，再看外框。"
+        }
+      ]
+    },
+    {
+      "key": "match-turned-shapes",
+      "type": "interactive",
+      "title": "让同类形状落在一起",
+      "page": "match-turned-shapes",
+      "widgetType": "game",
+      "startImage": "workshop-backdrop",
+      "script": [
+        {
+          "say": "图块慢慢落下来。我们要让同类形状在底排挨着。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "第一关看轮廓，圆配圆，三角形配三角形。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先看下面的圆。空位在它旁边，不能压在圆的上面。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "上方圆块正对右边空位。淡影能看出落点，先别急着落下。"
+        },
+        {
+          "highlight": "#shape-controls"
+        },
+        {
+          "say": "按下落键，让它直直落下。只有同类挨着，才会得分。"
+        },
+        {
+          "setState": {
+            "pause": false
+          }
+        },
+        {
+          "say": "两个圆配成一对了。圆的颜色变了，边界仍然是曲线。"
+        },
+        {
+          "say": "现在轮到你。看清下面的形状，先左右移动再让它落下。"
+        },
+        {
+          "say": "三角片转个方向，还是三角形。要看边界，别只看颜色。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        }
+      ],
+      "gameAudio": {
+        "fall-1": "join-other-pairs-13",
+        "fall-2": "join-other-pairs-14",
+        "fall-3": "join-other-pairs-15",
+        "fall-hint": "join-other-pairs-16",
+        "fall-help": "join-other-pairs-17",
+        "fall-good": "join-other-pairs-18"
+      }
+    },
+    {
+      "key": "two-ways-to-count-a-picture",
+      "type": "slide",
+      "title": "换一种分组，数目相同",
+      "template": "picture-points",
+      "data": {
+        "title": "换一种分组，数目相同",
+        "picture": "count-picture",
+        "points": [
+          "先按形状种类数。",
+          "再按纸船、信号塔数。",
+          "每块只数一次。"
+        ]
+      },
+      "script": [
+        {
+          "say": "剧场的纸船和信号塔做好了。一共用了几块图形呢？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先找每一块的边界。连成一幅图，也要分开数小纸片。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "三角形有四块，其余四种各一块，合起来有八块。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "换一种数法：船有四块，塔有四块，四加四也得八。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "一块片只能登记一次。按种类数时，别再把整座塔加进去。"
+        },
+        {
+          "say": "船上有三个三角形和一个平行四边形，先指清各自的位置。"
+        },
+        {
+          "say": "塔上圆、三角形、正方形、长方形各一块，正好四块。"
+        },
+        {
+          "say": "两种分法算出的总数相同，可以帮助我们检查有没有漏数。"
+        }
+      ]
+    },
+    {
+      "key": "find-the-missing-pieces",
+      "type": "slide",
+      "title": "先数一共要多少，再找还差多少",
+      "template": "picture-points",
+      "data": {
+        "title": "先数一共要多少，再找还差多少",
+        "picture": "missing-circles",
+        "points": [
+          "五套，每套两个圆。",
+          "一共要十个圆。",
+          "已有六个，还差四个。"
+        ]
+      },
+      "script": [
+        {
+          "say": "五套风向牌都要装圆片，每套两片。桌上六片够吗？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先别急着减。看看五张牌，一张里面有两个圆的位置。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "一套两个，再添两个，数到十。五套一共要十片。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "先用手在空中把六片放入位置，十个位置还没有全满。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "十片减去已有的六片，还差四片，才能装满五套。"
+        },
+        {
+          "say": "图上的空心圆表示要放的位置，下面实心圆才是已有纸片。"
+        },
+        {
+          "say": "不能把空位置当成现有纸片再数一遍，要分清它们的意思。"
+        },
+        {
+          "say": "做多套图案时，先看每套要几片，再算总量和还缺的量。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "看新图，检查图形办法",
+      "intro": [
+        "先听清要找哪种图形，再看完整的边界。",
+        "拼图题要看接缝，数图题每块只计一次。"
+      ],
+      "questions": [
+        {
+          "id": "shape-check-1",
+          "question": "正对图中竹筒的开口看，沿它的外边描下来，轮廓是哪张？",
+          "skill": "identify-flat-faces",
+          "answer": [
+            "B"
+          ],
+          "analysis": "正对竹筒开口看，外边是一圈圆形轮廓。圆没有直边，也没有角。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-bamboo",
+            "alt": "直接从上方看竹筒圆形开口"
+          },
+          "options": {
+            "A": {
+              "label": "四边一样长的方形",
+              "visual": {
+                "kind": "asset",
+                "image": "square",
+                "alt": "四边一样长的方形"
+              }
+            },
+            "B": {
+              "label": "圆形轮廓",
+              "visual": {
+                "kind": "asset",
+                "image": "circle",
+                "alt": "圆形轮廓"
+              }
+            },
+            "C": {
+              "label": "长方形轮廓",
+              "visual": {
+                "kind": "asset",
+                "image": "rectangle",
+                "alt": "长方形轮廓"
+              }
+            }
+          }
+        },
+        {
+          "id": "shape-check-2",
+          "question": "要找每一块都由四条直边围成的一组，选哪盘？",
+          "skill": "sort-by-shape-features",
+          "answer": [
+            "C"
+          ],
+          "analysis": "正确组里的三块各有四条直边。三角形只有三条直边，圆的轮廓是曲线。",
+          "visual": {
+            "kind": "asset",
+            "image": "shape-row",
+            "alt": "要找每一块都由四条直边围成的一组，选哪盘？"
+          },
+          "options": {
+            "A": {
+              "label": "一个三角形与一个长方形",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-group-a",
+                "alt": "一个三角形与一个长方形"
+              }
+            },
+            "B": {
+              "label": "一个圆与一个正方形",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-group-b",
+                "alt": "一个圆与一个正方形"
+              }
+            },
+            "C": {
+              "label": "一个长方形、一个转过的正方形和一个平行四边形",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-group-c",
+                "alt": "一个长方形、一个转过的正方形和一个平行四边形"
+              }
+            }
+          }
+        },
+        {
+          "id": "shape-check-3",
+          "question": "六块同样的方片，要拼成两行，每行三块。哪一幅拼图符合？",
+          "skill": "compose-shapes",
+          "answer": [
+            "A"
+          ],
+          "analysis": "两行各三块共六块。另两幅分别改变了外轮廓或行列方向。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-six-squares",
+            "alt": "六张分开的相同正方形纸片"
+          },
+          "options": {
+            "A": {
+              "label": "两行三列的实心长方形",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-grid-a",
+                "alt": "两行三列的实心长方形"
+              }
+            },
+            "B": {
+              "label": "有一角凸起的六格拼图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-grid-b",
+                "alt": "有一角凸起的六格拼图"
+              }
+            },
+            "C": {
+              "label": "三行两列的实心长方形",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-grid-c",
+                "alt": "三行两列的实心长方形"
+              }
+            }
+          }
+        },
+        {
+          "id": "shape-check-4",
+          "question": "用两块相同直角三角形拼一块长方形标牌。哪张图沿一条边贴齐，外轮廓完整？",
+          "skill": "compose-shapes",
+          "answer": [
+            "B"
+          ],
+          "analysis": "这两块直角三角形沿斜边对齐，四条外边组成长方形，接合处没有空隙。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-two-triangles",
+            "alt": "两张一样大的直角三角形，直角边长短不同"
+          },
+          "options": {
+            "A": {
+              "label": "两块仅在一个顶点碰到的图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-join-a",
+                "alt": "两块仅在一个顶点碰到的图"
+              }
+            },
+            "B": {
+              "label": "沿斜边完全贴合成新比例长方形的图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-join-b",
+                "alt": "沿斜边完全贴合成新比例长方形的图"
+              }
+            },
+            "C": {
+              "label": "沿直角边拼成平行四边形",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-join-c",
+                "alt": "沿直角边拼成平行四边形"
+              }
+            }
+          }
+        },
+        {
+          "id": "shape-check-5",
+          "question": "纸舞台图案里有4块圆片、2块三角片、3块方片。只数圆片和三角片，一共有多少块？",
+          "skill": "count-pieces-by-kind",
+          "answer": [
+            "C"
+          ],
+          "analysis": "题目指定圆片和三角片，两类各计一次，4加2得6块。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-count",
+            "alt": "纸舞台图案里有4块圆片、2块三角片、3块方片。只数圆片和三角片，一共有多少块？"
+          },
+          "options": {
+            "A": {
+              "label": "4块圆和3块方片组成的一组",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-count-a",
+                "alt": "4块圆和3块方片组成的一组"
+              }
+            },
+            "B": {
+              "label": "2块三角和3块方片组成的一组",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-count-b",
+                "alt": "2块三角和3块方片组成的一组"
+              }
+            },
+            "C": {
+              "label": "4块圆和2块三角组成的一组",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-count-c",
+                "alt": "4块圆和2块三角组成的一组"
+              }
+            }
+          }
+        },
+        {
+          "id": "shape-check-6",
+          "question": "每幅新图案需要三块三角片。要拼三幅，已有四块，还缺几块？",
+          "skill": "count-pieces-by-kind",
+          "answer": [
+            "A"
+          ],
+          "analysis": "三幅共需3加3加3等于9块，减去已有4块还缺5块。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-need",
+            "alt": "每幅风车图需要3块三角片。要拼3幅，手里已有4块，还缺几块？"
+          },
+          "options": {
+            "A": {
+              "label": "5块三角片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-five",
+                "alt": "5块三角片"
+              }
+            },
+            "B": {
+              "label": "4块三角片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-four",
+                "alt": "4块三角片"
+              }
+            },
+            "C": {
+              "label": "9块三角片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-nine",
+                "alt": "9块三角片"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "show-a-new-picture",
+      "type": "slide",
+      "title": "回到剧场，换一幅自己的拼图",
+      "template": "picture-points",
+      "data": {
+        "title": "回到剧场，换一幅自己的拼图",
+        "picture": "shape-row",
+        "points": [
+          "选一个面，看外轮廓。",
+          "比边、拼接、按类数。",
+          "纸片拼组和口头说明待观察。"
+        ]
+      },
+      "script": [
+        {
+          "say": "剧场准备好了。再换一张纸卡，你会怎样找它的形状？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先说明看哪个面，沿它的外边看一圈，认出平面图形。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "圆是一圈曲线。三角形有三条直边，四边形有四条直边。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "拼图先比接合边是否一样长，再移动或转动，让边贴齐。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "数材料时按形状或图案分组，每片只数一次，再核对总数。"
+        },
+        {
+          "say": "和家人用四张同样的方片，拼两个不同轮廓，指一条接缝。"
+        },
+        {
+          "say": "还可以用七巧板拼自选剪影，沿最外面的边走一圈。"
+        },
+        {
+          "say": "课堂留下的是选图记录。真实拼组和口头说明，请大人观察。"
+        }
+      ]
+    }
+  ]
+}

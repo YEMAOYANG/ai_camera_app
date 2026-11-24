@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { homeworkDetailSchema, type HomeworkDetail, type HomeworkItem, type HomeworkPage } from "@/lib/contracts/homework";
 import { HomeworkWorkspace } from "./learning-homework";
+import { homeworkAvailability } from "./homework-availability";
 import { HomeworkCollection, HomeworkGradingDetails, HomeworkOriginalQuestion, HomeworkPaperImage, HomeworkPaperOverview, HomeworkQuestionPicture, homeworkPaperJudgment, homeworkPaperDisplayJudgment, practiceReady } from "./homework-paper-overview";
 import { homeworkPaperStructureFixture } from "@/test/fixtures/homework-paper-structure";
 
@@ -34,6 +35,23 @@ function snapshot(): HomeworkDetail {
   } });
 }
 const json = (value: unknown) => new Response(JSON.stringify(value), { headers: { "Content-Type": "application/json" } });
+
+it("opens a photographed first-grade blank only on the matching grading frame", async () => {
+  const wrong: HomeworkItem = { ...first, picture: null, voice: {}, answerMode: "paper_box", assessmentMethod: "tal_answer_box.v1",
+    reviewContext: { ...first.reviewContext!, answerIndex: 1, answerCount: 2, answerRegion: { x: .15, y: .13, width: .05, height: .04 } } };
+  const source = snapshot().submission;
+  expect(practiceReady(source, wrong)).toBe(false);
+  const framed = { ...source, pages: source.pages.map(p => ({ ...p, assetUrl: p.assetUrl + "?grading=1" })) };
+  expect(practiceReady(framed, wrong)).toBe(true);
+  expect(practiceReady(framed, { ...wrong, reviewContext: { ...wrong.reviewContext!, answerRegion: null } })).toBe(false);
+  const { container } = render(<HomeworkQuestionPicture submission={framed} item={wrong} />);
+  const photo = screen.getByRole("img");
+  const url = new URL((photo as HTMLImageElement).src, window.location.href);
+  expect(url.pathname + url.search).toBe(`/api/learning/homework/${id}/pages/${pageId}/image?grading=1`);
+  fireEvent.load(photo);
+  await waitFor(() => expect(container.querySelector(".homework-answer-focus")).toBeVisible());
+  cleanup();
+});
 function expectPhotoPath(image: HTMLElement, identity: string) {
   const url = new URL(image.getAttribute("src")!, window.location.origin);
   expect(url.origin).toBe(window.location.origin);
@@ -44,6 +62,25 @@ function expectPhotoPath(image: HTMLElement, identity: string) {
 describe("original homework before teacher correction", () => {
   beforeEach(() => vi.stubGlobal("Audio", vi.fn(function () { return { play: vi.fn().mockResolvedValue(undefined), pause: vi.fn(), removeAttribute: vi.fn() }; })));
   afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+  it("opens a saved grading lesson again after the wrong blank has been corrected", () => {
+    const wrong: HomeworkItem = { ...first, tutorAvailable: true, assessmentMethod: "tal_answer_box.v1", answerMode: "paper_box",
+      correctionStatus: "corrected", reviewContext: { ...first.reviewContext!, answerIndex: 1, answerCount: 2 } };
+    const right: HomeworkItem = { ...wrong, id: seventh.id, status: "correct", correctionStatus: "pending", readyForStudent: false,
+      answerMode: null, reviewContext: { ...wrong.reviewContext!, answerIndex: 2 } };
+    const submission = homeworkDetailSchema.parse({ ok: true, submission: { ...snapshot().submission, items: [wrong], tutorItems: [wrong, right], originalPaperItems: [wrong, right],
+      summary: { total: 1, corrected: 1, incorrect: 1 }, originalSummary: { total: 2, correct: 1, incorrect: 1, pending: 0, blank: 0, unsupported: 0 },
+      studentSummary: { ready: 0, awaitingMedia: 0, unsupportedCorrection: 0, corrected: 1 } } }).submission;
+    const tutor = vi.fn(), start = vi.fn();
+    expect(homeworkAvailability(submission)).toBe("completed");
+    render(<HomeworkPaperOverview submission={submission} onTutor={tutor} onStart={start} onRefresh={vi.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: "全部原题 2" }));
+    fireEvent.click(screen.getByRole("button", { name: "看看原题 3 · 第 1 个答案" }));
+    fireEvent.click(screen.getByRole("button", { name: "听原题讲解" }));
+    expect(tutor).toHaveBeenCalledWith(wrong.id);
+    expect(screen.queryByRole("button", { name: "订正这个空" })).not.toBeInTheDocument();
+    expect(start).not.toHaveBeenCalled();
+  });
 
   it("excludes paper acknowledgements from pending work without changing original wrong marks or verified correction", () => {
     const correction = { status: "self_reported" as const, answerEvaluationAllowed: true, lastAnswer: "", attempts: 0, correct: null, updatedAt: 1, hintViewed: false, explanationViewed: false, tutorViewed: false, independent: null, scope: "same_question_correction" as const, countsForAbility: false as const, lastAnswerTurnId: null, correctedAt: null, selfReportedCompleted: true, selfReportedCompletedAt: 2 };

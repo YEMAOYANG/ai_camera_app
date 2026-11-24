@@ -1,0 +1,390 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "认识人民币·认一认、换一换",
+  "binding": {
+    "editionId": "pep-math-g1-lower-2022-standard",
+    "revisionId": "directory-6205d2037284e91f10b25edd",
+    "unitId": "fdc950af-3aa4-4c77-a95f-fe523b226262",
+    "nodeId": "2a535411-8f67-4b89-abe2-626d93b3bb5a",
+    "classHours": [
+      "lesson_1"
+    ],
+    "teachingRevision": "5"
+  },
+  "scenario": "图书角分零钱的工作台。孩子分别担任分类员、点数员和换零钱的人。",
+  "goals": [
+    "看着钱币说明写出的数字和单位，能认出教材里的元、角、分及纸币、硬币。",
+    "按单位把金额分别加起来，能读出一袋钱合起来是多少。",
+    "用两幅前后图核对同单位的等额换法，能说出张数改变时两边的钱数。",
+    "能借成组图解释一元和十角、一角和十分的关系，并向两个方向兑换。"
+  ],
+  "goalEvidence": {
+    "find-two-yuan-units": "教材印78与教学设计第3至4页，注意同数字不同单位及纸币硬币。",
+    "read-a-different-pocket": "教材印79与课件第17页，元角分开数。",
+    "read-the-tiny-pocket": "教材印79与课件第17页，角分分开数。",
+    "keep-forty-yuan": "教材印79与任务单第2页，用不同组合换成同金额。",
+    "four-five-fen-in-jiao": "教材印79与课件第20至21页，十分能换一角。",
+    "three-yuan-in-fives": "教材印79与课件第18至19页，十角能换一元。"
+  },
+  "pageSequence": [
+    {
+      "key": "read-the-whole-money-label",
+      "title": "同样写一，钱数一样吗",
+      "kind": "slide"
+    },
+    {
+      "key": "meet-more-denominations",
+      "title": "元、角、分都读得出",
+      "kind": "slide"
+    },
+    {
+      "key": "sort-the-envelopes",
+      "title": "给零钱送对地方",
+      "kind": "interactive"
+    },
+    {
+      "key": "add-money-by-unit",
+      "title": "先数元，再数角",
+      "kind": "slide"
+    },
+    {
+      "key": "follow-the-same-ten-yuan",
+      "title": "换了张数，钱还是十元",
+      "kind": "slide"
+    },
+    {
+      "key": "trade-yuan-for-ten-jiao",
+      "title": "一元怎样换成角",
+      "kind": "slide"
+    },
+    {
+      "key": "trade-jiao-for-ten-fen",
+      "title": "一角怎样换成分",
+      "kind": "slide"
+    },
+    {
+      "key": "aim-at-the-exchange",
+      "title": "给等额的零钱击个掌",
+      "kind": "interactive"
+    },
+    {
+      "key": "separate-and-count-check",
+      "title": "看看钱袋里有多少",
+      "kind": "quiz"
+    },
+    {
+      "key": "same-money-check",
+      "title": "哪些钱能换成一样多",
+      "kind": "quiz"
+    },
+    {
+      "key": "pack-up-with-the-family",
+      "title": "把零钱办法带回家",
+      "kind": "slide"
+    }
+  ],
+  "games": [
+    {
+      "page": "sort-the-envelopes",
+      "template": "sortingDepot",
+      "version": 1,
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "classification",
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "reason": "车要从钱牌背后往单位相同的盒子推。位置和形状不能代替单位判断。",
+      "levels": [
+        "开阔场地练角与元，五角纸币配一角硬币样图。",
+        "添上分的盒子，并要绕挡板。",
+        "四件钱币分入四盒，元有两个同类位置，需排顺序。"
+      ]
+    },
+    {
+      "page": "aim-at-the-exchange",
+      "template": "magnetMarbles",
+      "version": 1,
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "pair_match",
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "reason": "听清目标金额和兑换单位，弹珠击中符合两项条件的靶才算成功。",
+      "levels": [
+        "六元、十二元，同为元找等额组合；首个六元在右侧，老师实际向右瞄准并发射后停住。",
+        "一元换角、一角换分，靶位慢移。",
+        "二十角和三十分分别换回元、角，用两种单位的近似靶辨别。"
+      ]
+    }
+  ],
+  "quizPlan": [
+    {
+      "id": "find-two-yuan-units",
+      "skill": "按数字和单位识别人民币",
+      "prompt": "reading-fair-cover",
+      "optionOrder": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "read-a-different-pocket",
+      "skill": "同单位累计元和角",
+      "prompt": "quiz-yuan-pocket",
+      "optionOrder": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "read-the-tiny-pocket",
+      "skill": "同单位累计角和分",
+      "prompt": "quiz-jiao-pocket",
+      "optionOrder": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "keep-forty-yuan",
+      "skill": "核对同单位等额兑换",
+      "prompt": "quiz-double-twenty",
+      "optionOrder": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "three-yuan-in-fives",
+      "skill": "从元换成等额的角",
+      "prompt": "quiz-three-yuan-start",
+      "optionOrder": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "id": "four-five-fen-in-jiao",
+      "skill": "从分换成等额的角",
+      "prompt": "quiz-fen-start",
+      "optionOrder": [
+        "A",
+        "B",
+        "C"
+      ]
+    }
+  ],
+  "afterClass": {
+    "familyTask": "摆一元和一组十角，交换后按单位数。再用一角和十个一分换回来，并说怎么核对。",
+    "weeklyQuestionSource": [
+      "认读钱牌",
+      "元和角、角和分分别合计",
+      "同单位换币",
+      "相邻单位两个方向兑换"
+    ],
+    "evidence": "线上记录图题及操作，家庭摆牌和口语理由待观察。"
+  },
+  "authoring": {
+    "method": "direct_authoring",
+    "substantiveRevision": 4,
+    "authorModels": [
+      "gpt-6.2-sol"
+    ],
+    "actor": "/root/lower_number_order",
+    "authorThreadId": "01a1f38f-56cf-73d2-a658-340c5c0546f7",
+    "authorTurnId": "01a1f3e8-519c-7801-8201-309369bb0979",
+    "scope": "第四版重新写作全部讲解、角色对话、游戏口令、六道题与解析、课内游戏配置和代码画面。沿用同课官方资料笔记、登记的场景与角色图和公开批准的公共模板。",
+    "presentationRevision": 5,
+    "presentationRevisions": [
+      {
+        "revision": 5,
+        "model": "gpt-6.1-sol",
+        "actor": "/root/math_compare_resume",
+        "threadId": "01a1fe15-7f9c-7972-9277-75df909c9fae",
+        "recordedAt": "2026-11-21T13:26:23.727550+00:00",
+        "scope": "仅本课游戏短token别名、首演靶位、等待首结果及小屏面额读数与锚点。V4的84句正式台词、六题题干和解析逐字保留，作者仍为gpt-6.2-sol；原图和官方材料沿用。",
+        "priorSource": "courseware/lessons/pep-math-g1-lower-recognize-renminbi-teaching-v4",
+        "priorLessonFileSha256": "d1f59907e12ad82717167200b272cd90aff344d97a243bfd90fe4d5955ad9f0a"
+      }
+    ]
+  },
+  "criticalVisualChecks": [
+    {
+      "id": "money-sorting-current-money",
+      "sceneId": "scene-sort-the-envelopes",
+      "phase": "handoff",
+      "targetId": "sorting-current-money",
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          58,
+          51
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 15,
+        "height": 17,
+        "area": 116
+      },
+      "baseline": {
+        "path": "visual-baselines/sorting-current-money.png",
+        "sha256": "2aa2e257a0c4e555cb3ba1f821cfcc30ed6f8dd563efaf9a79772d3a1b947909",
+        "approved": true,
+        "reviewedBy": "/root/math_compare_resume",
+        "sourceScreenshotSha256": "ea7855edd35312e45d8731ab736479e259987c5a01086f55d922466a75f4c079",
+        "cropPixels": [
+          148,
+          7,
+          55,
+          23
+        ],
+        "observedColorCore": {
+          "width": 16,
+          "height": 18,
+          "area": 129
+        }
+      },
+      "scope": "Existing actual 448x192 component handoff ROI, unscaled pixels; geometry and connected color core only. Currency labels and amounts were visually read in the original 12 frames."
+    },
+    {
+      "id": "money-sorting-dock-money",
+      "sceneId": "scene-sort-the-envelopes",
+      "phase": "handoff",
+      "targetId": "sorting-dock-money",
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          58,
+          51
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 15,
+        "height": 17,
+        "area": 109
+      },
+      "baseline": {
+        "path": "visual-baselines/sorting-dock-money.png",
+        "sha256": "4751b180a68a39e82881a9e82b1d68d133c2fc6450dbfb5f341f33f9600d36c0",
+        "approved": true,
+        "reviewedBy": "/root/math_compare_resume",
+        "sourceScreenshotSha256": "ea7855edd35312e45d8731ab736479e259987c5a01086f55d922466a75f4c079",
+        "cropPixels": [
+          245,
+          7,
+          55,
+          23
+        ],
+        "observedColorCore": {
+          "width": 16,
+          "height": 18,
+          "area": 122
+        }
+      },
+      "scope": "Existing actual 448x192 component handoff ROI, unscaled pixels; geometry and connected color core only. Currency labels and amounts were visually read in the original 12 frames."
+    },
+    {
+      "id": "money-exchange-request-money",
+      "sceneId": "scene-aim-at-the-exchange",
+      "phase": "handoff",
+      "targetId": "exchange-request-money",
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          58,
+          51
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 8,
+        "height": 11,
+        "area": 45
+      },
+      "baseline": {
+        "path": "visual-baselines/exchange-request-money.png",
+        "sha256": "2a0535cb7e91b26c7f24efc7695f2c65bf7ee0d31a94973d3a8543982a56541a",
+        "approved": true,
+        "reviewedBy": "/root/math_compare_resume",
+        "sourceScreenshotSha256": "f709081809722f7b1f8b573f4b3a6d30d6621652605ec866f8169401db451dcc",
+        "cropPixels": [
+          66,
+          8,
+          32,
+          21
+        ],
+        "observedColorCore": {
+          "width": 9,
+          "height": 12,
+          "area": 51
+        }
+      },
+      "scope": "Existing actual 448x192 component handoff ROI, unscaled pixels; geometry and connected color core only. Currency labels and amounts were visually read in the original 12 frames."
+    },
+    {
+      "id": "money-exchange-target-copy",
+      "sceneId": "scene-aim-at-the-exchange",
+      "phase": "handoff",
+      "targetId": "exchange-target-copy",
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          58,
+          51
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 8,
+        "height": 10,
+        "area": 36
+      },
+      "baseline": {
+        "path": "visual-baselines/exchange-target-copy.png",
+        "sha256": "fa2a8577e3fc24b894a25c772912cf67719b5bfd0a9c74c2ac863dc9066b22cd",
+        "approved": true,
+        "reviewedBy": "/root/math_compare_resume",
+        "sourceScreenshotSha256": "f709081809722f7b1f8b573f4b3a6d30d6621652605ec866f8169401db451dcc",
+        "cropPixels": [
+          56,
+          50,
+          56,
+          54
+        ],
+        "observedColorCore": {
+          "width": 9,
+          "height": 11,
+          "area": 40
+        }
+      },
+      "scope": "Existing actual 448x192 component handoff ROI, unscaled pixels; geometry and connected color core only. Currency labels and amounts were visually read in the original 12 frames."
+    }
+  ]
+}

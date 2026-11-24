@@ -1,6 +1,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from copy import deepcopy
 from unittest.mock import Mock
 
 from courseware.tools import post_publish
@@ -80,6 +81,77 @@ class PostPublishDeliveryResumeTest(unittest.TestCase):
                     post_publish.delivery_checkpoint(path, self.expected, self.scope, self.inventory, lambda: proof,
                                                      directory_identity=self.identity)
                 self.assertFalse(path.exists())
+
+    def published_delivery(self):
+        identity = {**self.identity, 'unitId': 'unit'}
+        key = self.expected['contentKey']
+        route = '/learning/textbooks/courses/' + key
+        proof = deepcopy(self.proof)
+        proof['studentPlayback'].update(
+            directoryAccessPolicyVersion=2,
+            directoryIdentity={**identity, 'selected': False, 'accessMode': 'published', 'contentKey': key,
+                               'entry': identity['nodeId']},
+            directoryHref=route + '?entry=node',
+            launchBinding={field: identity[field] for field in ('editionId', 'revisionId', 'unitId')},
+            classroomPath='/classroom/' + self.expected['classroomId'],
+        )
+        proof['studentPlayback']['launchBinding'].update(
+            contentKey=key, entry='node', path='/api' + route + '/launch', method='POST', httpStatus=200)
+        return proof, identity
+
+    def test_unselected_published_delivery_requires_opt_in_and_resumes_without_playback(self):
+        proof, identity = self.published_delivery()
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'delivery.json'
+            collect = Mock(return_value=proof)
+            first = post_publish.delivery_checkpoint(path, self.expected, self.scope, self.inventory, collect,
+                directory_identity=identity, directory_access_policy_version=2)
+            original = path.read_bytes()
+            reused = post_publish.delivery_checkpoint(path, self.expected, self.scope, self.inventory, collect,
+                directory_identity=identity, directory_access_policy_version=2)
+            self.assertEqual(first, reused)
+            self.assertEqual(original, path.read_bytes())
+            self.assertIs(first['studentPlayback']['directoryIdentity']['selected'], False)
+            self.assertEqual(first['studentPlayback']['directoryIdentity']['accessMode'], 'published')
+            with self.assertRaisesRegex(ValueError, 'policy version'):
+                post_publish.delivery_checkpoint(path, self.expected, self.scope, self.inventory, collect,
+                    directory_identity=identity)
+            self.assertEqual(original, path.read_bytes())
+            collect.assert_called_once()
+
+    def test_unselected_published_delivery_rejects_mismatched_modes_and_bindings(self):
+        proof, identity = self.published_delivery()
+        mismatches = {
+            'metadata': [({'directoryAccessPolicyVersion': None}, 'policy version'),
+                         ({'directoryAccessPolicyVersion': '2'}, 'policy version'),
+                         ({'directoryAccessPolicyVersion': 1}, 'policy version'),
+                         ({'directoryHref': '/different-course'}, 'link does not match'),
+                         ({'classroomPath': '/classroom/sibling'}, 'frame does not match'),
+                         ({'mode': 'student-chrome-preview'}, 'recorded clip'),
+                         ({'audioBytes': 121}, 'recorded clip'),
+                         ({'audioSha256': 'other'}, 'recorded clip')],
+            'directoryIdentity': [({'selected': True}, 'unselected published'), ({'selected': None}, 'unselected published'),
+                                 ({'accessMode': None}, 'unselected published'), ({'accessMode': 'public'}, 'unselected published'),
+                                 ({'editionId': 'wrong'}, 'unselected published'), ({'revisionId': 'wrong'}, 'unselected published'),
+                                 ({'unitId': 'wrong'}, 'unselected published'), ({'nodeId': 'wrong'}, 'unselected published'),
+                                 ({'contentKey': 'wrong'}, 'unselected published'), ({'entry': 'sibling'}, 'entry does not match')],
+            'launchBinding': [({'httpStatus': 404}, 'Student launch'), ({'method': 'GET'}, 'Student launch'),
+                              ({'editionId': 'wrong'}, 'Student launch'), ({'revisionId': 'wrong'}, 'Student launch'),
+                              ({'unitId': 'wrong'}, 'Student launch'), ({'contentKey': 'wrong'}, 'Student launch'),
+                              ({'entry': 'sibling'}, 'Student launch'), ({'path': '/preview'}, 'Student launch')],
+        }
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'delivery.json'
+            for name, variants in mismatches.items():
+                for change, error in variants:
+                    with self.subTest(section=name, change=change):
+                        changed = deepcopy(proof)
+                        student = changed['studentPlayback']
+                        (student if name == 'metadata' else student[name]).update(change)
+                        with self.assertRaisesRegex(ValueError, error):
+                            post_publish.delivery_checkpoint(path, self.expected, self.scope, self.inventory,
+                                lambda: changed, directory_identity=identity, directory_access_policy_version=2)
+                        self.assertFalse(path.exists())
 
     def test_completion_retry_preserves_cleanup_already_verified_for_that_release(self):
         identity = {'editionId': 'edition', 'revisionId': 'revision', 'nodeId': 'node'}

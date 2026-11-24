@@ -1,0 +1,273 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lesson": {
+    "editionId": "smartedu-science-six-year-g1-lower-e231dd57",
+    "revisionId": "directory-359f40a6afba915101f297d3",
+    "nodeId": "8270c23c-2a60-4cd3-9258-b7e81d88cc4f",
+    "unitId": "133c2c07-4952-4ded-962b-03d98fd0358b",
+    "lessonTitle": "校园寻宝",
+    "subject": "science",
+    "gradeCode": "primary_1",
+    "volume": "lower",
+    "schoolSystem": "six_year"
+  },
+  "teacher": {
+    "code": "mira_science_inquiry",
+    "voice": "Serena",
+    "gender": "female"
+  },
+  "goals": [
+    "结合参照物和身体朝向解释前后左右，区分不随转身改变的东南西北。",
+    "用早晨太阳升起的一侧确定东，再按顺时针说出东、南、西、北并对应图上的方向标。",
+    "从寻宝提示找出起点、方向、先后地标，先画路线，再按顺序执行并核对终点。",
+    "对照同一地点的俯视图和正面图，用门牌及旁侧地标核实位置；只记录实际完成的模拟照片。",
+    "认识地图、路牌和指南针的核对作用，说明苔藓、成熟向日葵及融雪只能在合适条件下提供辅助线索。",
+    "回看走错的具体一步，补全含糊条件；由成人带领安全实践并口头说明理由，实物与口语结果待观察。"
+  ],
+  "keyPoint": "先找起点、辨清方向，再按地标顺序行动，最后用可见证据核对地点。",
+  "difficultPoint": "把随身体朝向变化的左右与固定方位分开；由太阳确定一向推其余方向；自然线索必须考虑条件而非一条定论。",
+  "authoring": {
+    "method": "independent_rebuild",
+    "authorModels": [
+      "gpt-6.1-sol"
+    ],
+    "sourceRevision": "author-rebuilt-v9",
+    "nativeGenerationSubmitted": false,
+    "reusedContent": [
+      "unchanged official notes/fact-check references",
+      "registered original PNG bytes",
+      "approved kit and templates"
+    ],
+    "rebuiltContent": [
+      "all speech and quiz text/analysis",
+      "page sequence",
+      "two editable JS/HTML pages and tests"
+    ],
+    "gameTemplates": [
+      {
+        "id": "bubbleMaze",
+        "version": 1,
+        "knowledgeRule": "ordered_route",
+        "page": "follow-the-route",
+        "levels": 3,
+        "progression": "先两段直角地标路线，再换起点与方向，最后加入第三地标；到旗子前必须依次找到全部地标。",
+        "demoHandoff": "首关只到第一个蓝桶，真实进度和放大结果图同步；交接从起点清零。",
+        "gameAudioVersion": 2
+      },
+      {
+        "id": "shutterScout",
+        "version": 1,
+        "knowledgeRule": "observe_state",
+        "page": "check-the-place",
+        "levels": 3,
+        "progression": "三处不同门牌/旁侧地标；每关两种角度、只保存实际拍到的配对。",
+        "demoHandoff": "只示范首张俯视照片，不声称完成两图比较；交接清照片与进度，由孩子完成一对。",
+        "gameAudioVersion": 2
+      }
+    ],
+    "minimumViewportStatus": "pending: no browser requested in this drafting stage",
+    "paidCalls": 0
+  },
+  "pageSequence": [
+    {
+      "page": 1,
+      "sceneId": "a-clue-that-others-can-follow",
+      "title": "先别急着找",
+      "type": "slide",
+      "play": "老师先聚光再解说，依据可见图具体说明理由。"
+    },
+    {
+      "page": 2,
+      "sceneId": "turning-changes-right",
+      "title": "转身后，哪边变了",
+      "type": "slide",
+      "play": "老师先聚光再解说，依据可见图具体说明理由。"
+    },
+    {
+      "page": 3,
+      "sceneId": "one-direction-gives-four",
+      "title": "先定一向，再找四向",
+      "type": "slide",
+      "play": "老师先聚光再解说，依据可见图具体说明理由。"
+    },
+    {
+      "page": 4,
+      "sceneId": "draw-before-walking",
+      "title": "先把路线说清楚",
+      "type": "slide",
+      "play": "老师先聚光再解说，依据可见图具体说明理由。"
+    },
+    {
+      "page": 5,
+      "sceneId": "follow-the-route",
+      "title": "沿着线索走",
+      "type": "interactive",
+      "play": "真实方向键推进，同序地标决定得分和出口；喷泡泡为已批准外壳控件。"
+    },
+    {
+      "page": 6,
+      "sceneId": "which-turn-caused-the-error",
+      "title": "走到了不同地方",
+      "type": "slide",
+      "play": "老师先聚光再解说，依据可见图具体说明理由。"
+    },
+    {
+      "page": 7,
+      "sceneId": "two-real-frontages",
+      "title": "看两处，别只凭相像",
+      "type": "slide",
+      "play": "老师先聚光再解说，依据可见图具体说明理由。"
+    },
+    {
+      "page": 8,
+      "sceneId": "check-the-place",
+      "title": "拍全两个角度",
+      "type": "interactive",
+      "play": "方向键移动取景框；需要的角度与瞄准共同决定拍照成功。"
+    },
+    {
+      "page": 9,
+      "sceneId": "check-with-a-tool",
+      "title": "方向不确定，先核对",
+      "type": "slide",
+      "play": "老师先聚光再解说，依据可见图具体说明理由。"
+    },
+    {
+      "page": 10,
+      "sceneId": "natural-clues-have-conditions",
+      "title": "自然线索，要看条件",
+      "type": "slide",
+      "play": "老师先聚光再解说，依据可见图具体说明理由。"
+    },
+    {
+      "page": 11,
+      "sceneId": "compare-snow-in-like-conditions",
+      "title": "为什么这面先露出地面",
+      "type": "slide",
+      "play": "老师先聚光再解说，依据可见图具体说明理由。"
+    },
+    {
+      "page": 12,
+      "sceneId": "new-clue-picture-check",
+      "title": "换一条线索，再想一想",
+      "type": "quiz",
+      "play": "老师先聚光再解说，依据可见图具体说明理由。"
+    },
+    {
+      "page": 13,
+      "sceneId": "explain-a-safe-real-route",
+      "title": "带着理由去实践",
+      "type": "slide",
+      "play": "老师先聚光再解说，依据可见图具体说明理由。"
+    }
+  ],
+  "quiz": {
+    "questions": 6,
+    "originalWording": true,
+    "skills": [
+      "转身与固定方向",
+      "起点、方向与地标顺序",
+      "身体朝向与相对方位",
+      "补全含糊的提示",
+      "借旁侧参照核对终点",
+      "自然线索的条件与交叉核对"
+    ],
+    "answersSpread": {
+      "a": 2,
+      "b": 2,
+      "c": 2
+    }
+  },
+  "afterClass": {
+    "source": "learningTaskSheet:2; teachingDesign:3–4; textbook:9–12",
+    "task": "成人带领安全短程，口头说明起点、方向、地标及找到/未找到的理由。",
+    "realObservationStatus": "pending",
+    "weeklyQuestionSource": "以上六目标及六题skill；太阳辨向和融雪条件可作新情境变式，不另造周测。"
+  },
+  "goalEvidence": [
+    {
+      "goal": 1,
+      "scenes": [
+        "turning-changes-right",
+        "new-clue-picture-check"
+      ],
+      "officialPages": [
+        "textbook:11",
+        "courseware:12–13"
+      ]
+    },
+    {
+      "goal": 2,
+      "scenes": [
+        "one-direction-gives-four"
+      ],
+      "officialPages": [
+        "teachingDesign:1",
+        "courseware:3,11"
+      ]
+    },
+    {
+      "goal": 3,
+      "scenes": [
+        "draw-before-walking",
+        "follow-the-route",
+        "which-turn-caused-the-error"
+      ],
+      "officialPages": [
+        "textbook:9–10",
+        "courseware:5–10"
+      ]
+    },
+    {
+      "goal": 4,
+      "scenes": [
+        "two-real-frontages",
+        "check-the-place"
+      ],
+      "officialPages": [
+        "textbook:11",
+        "learningTaskSheet:2"
+      ]
+    },
+    {
+      "goal": 5,
+      "scenes": [
+        "check-with-a-tool",
+        "natural-clues-have-conditions",
+        "compare-snow-in-like-conditions"
+      ],
+      "officialPages": [
+        "textbook:12",
+        "courseware:14–16"
+      ]
+    },
+    {
+      "goal": 6,
+      "scenes": [
+        "which-turn-caused-the-error",
+        "explain-a-safe-real-route"
+      ],
+      "officialPages": [
+        "textbook:9–11",
+        "learningTaskSheet:2"
+      ]
+    }
+  ],
+  "knownPriorIssuesDisposition": [
+    {
+      "issue": "两个游戏控件是否实际执行",
+      "design": "锚点跟随实际模板按钮，语音描述与输入含义一致；新增状态测试。",
+      "status": "runtime trusted-input proof pending; no old verdict reused"
+    },
+    {
+      "issue": "只展示一例却说比较两例",
+      "design": "普通页同时展示阅读门和音乐门；游戏首demo只说实际一张，完成两张后才称可比较。",
+      "status": "new script/scene design; actual viewport pending"
+    },
+    {
+      "issue": "融雪条件与目标薄",
+      "design": "独立页逐条说明同日相近条件、受光原因、遮挡/风例外，再工具核对。",
+      "status": "new original teaching; independent v3 review pending"
+    }
+  ]
+}

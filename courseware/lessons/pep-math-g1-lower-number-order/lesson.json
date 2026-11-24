@@ -296,9 +296,60 @@
     },
     "zoom-four-pattern": {
       "file": "assets/zoom-four-pattern.png"
+    },
+    "ticket-hall": {
+      "file": "assets/ticket-hall.png"
+    },
+    "ticket-hop": {
+      "file": "assets/ticket-hop.png"
+    },
+    "ticket-drop": {
+      "file": "assets/ticket-drop.png"
+    },
+    "ticket-robot-stand": {
+      "file": "assets/ticket-robot-stand.png"
+    },
+    "ticket-robot-step": {
+      "file": "assets/ticket-robot-step.png"
+    },
+    "ticket-robot-jump": {
+      "file": "assets/ticket-robot-jump.png"
     }
   },
   "scenes": [
+    {
+      "key": "tickets-in-the-wind",
+      "type": "slide",
+      "title": "展馆的门票吹乱了",
+      "template": "title-picture",
+      "data": {
+        "title": "展馆的门票吹乱了",
+        "picture": "ticket-hall"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "小展馆的门票被风吹乱了。我们来把票放回架上。"
+        },
+        {
+          "say": "票号有先后。要找一号，先看最上层的第一格。"
+        },
+        {
+          "say": "手指在票架上走。放好一号，往右挪一格放二号。"
+        },
+        {
+          "say": "再往右一格放三号。每次只挪一格，票号就多一。"
+        },
+        {
+          "say": "一层只有十格。十号把这一层放满了，右边没有空格。"
+        },
+        {
+          "say": "接下来是十一号。要回到下一层最左边，从那儿继续数。"
+        }
+      ]
+    },
     {
       "key": "rack-of-hundred-tickets",
       "type": "slide",
@@ -322,7 +373,7 @@
           "spotlight": "left-picture"
         },
         {
-          "say": "小展馆的门票被风吹乱了。我们来把票放回架上。"
+          "say": "请看左边的图。票架从上到下，一层一层排。"
         },
         {
           "say": "最上层第一格放一号。指着一号往右接着数。"
@@ -605,7 +656,13 @@
           "say": "两位数的两个数字相同，用三角记。四十四也有。"
         },
         {
-          "say": "四十四能留下三个记号。说说每个记号记什么。"
+          "say": "看四十四。左边的四在十位，所以画短横。"
+        },
+        {
+          "say": "右边的四在个位，所以再加一个圆点。"
+        },
+        {
+          "say": "它是两位数，两个数字都是四，所以也画三角。"
         },
         {
           "spotlight": "left-picture"
@@ -614,7 +671,16 @@
           "say": "第一行的一到九，只写个位。它们都是一位数。"
         },
         {
-          "say": "一百有三位。它末尾两个零，不算两位数的双号。"
+          "say": "找第十行的最右格。九十九再加一，就到一百。"
+        },
+        {
+          "say": "一百左边的一在百位，表示一个百。"
+        },
+        {
+          "say": "它的十位和个位都写零。它是三位数。"
+        },
+        {
+          "say": "末尾两个零一样，但一百不是两个数字相同的两位数。"
         }
       ]
     },

@@ -1,0 +1,1306 @@
+{
+  "schemaVersion": "mira.courseware.asset-sources.v1",
+  "assets": {
+    "blue-book": {
+      "assetKey": "blue-book",
+      "path": "assets/blue-book.png",
+      "sha256": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+      "width": 405,
+      "height": 229,
+      "source": "Codex built-in image_gen",
+      "generatedSource": "art-source/campus-atlas.png",
+      "generatedSourceSha256": "f9ff15c0d01aeccd7cb28a77de3f06130a91d170a81820e2e42c7992db36c348",
+      "prompt": "A pixel-clean 3×3 sprite atlas as actual alpha PNG. All nine tiles isolated, matte paper artwork for a first grade original school route game. Each subject must be wholly within a 340×280 area of its own large cell leaving 60 pixels absolutely blank alpha (0) on every edge. Equal 512×341 cells in a 1536×1024 canvas, exact centers, no cropping. No colored matte, no ambient shadows, no translucent glow, no textured background outside the objects. Warm cream, pine-green, ochre, a little blue and plum. Top row: small original rectangular illustration of a school walkway with three doors at a distance; isolated plain rectangular parchment tile texture with thin unobtrusive floor joints; isolated blank cork paper rectangle with pine-green trim. Middle row: one isolated small navy open book with ivory pages; one isolated small plum drum with gold rim; one isolated compact oval wooden paint palette and a short attached brush at its side. Bottom row: one low school bench in gold ochre; one small rounded terra-cotta potted leafy plant; one little copper treasure tin with mint body and a tiny brass latch. No writing or number anywhere. The outside of every individual silhouette must be fully clear and cleanly separated. Keep room between all assets.\n",
+      "promptSha256": "315846fb503079d143f98ee5c118ab5eccad807a834d79402ff9620880722bb9",
+      "sourceCrop": [
+        63,
+        421,
+        468,
+        650
+      ],
+      "usedBy": [
+        "follow-the-route"
+      ],
+      "visualReview": "pending_new_candidate_native",
+      "file": "assets/blue-book.png",
+      "kind": "codex-builtin-imagegen",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/blue-book.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "verify-the-door"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending."
+    },
+    "blue-bucket": {
+      "assetKey": "blue-bucket",
+      "path": "assets/blue-bucket.png",
+      "sha256": "981722814d7722d302dc5e80b6ba6d1343c91d407b0d356407bd74f15914017f",
+      "width": 307,
+      "height": 296,
+      "source": "Codex built-in image_gen",
+      "generatedSource": "art-source/clues-atlas.png",
+      "generatedSourceSha256": "25c17a1943b4f505fb14de575398f1ba22d1d54335d3c1479393a23a45622f50",
+      "prompt": "Create one carefully arranged 3×3 original illustrated game atlas, nine assets with transparent alpha outside each asset, broad gutters, empty border, no cell touching. Same gentle grade-one Chinese science art style: matte gouache, fine paper grain, warm ivory, pine green, muted ochre, crisp silhouette. No words, letters, numbers, arrows, labels, captions or brands. Row 1 left: close-up of a short rough brown tree trunk base with one irregular, visible soft patch of green moss on the bark, ground and trunk limited to a small cropped vignette shape (no whole tree). Row1 center: two visible mature sunflower heads with heavy brown seed disks and warm yellow petals facing roughly the same way, grown outdoors, small isolated natural vignette, no sun. Row1 right: small twin slope winter study vignette, one grassy brown slope with small snow scraps, opposite shaded blue-toned slope with thicker white snow, no arrows, no directions, simply a comparison. Row2 left: small round blank cream and copper physical compass body with clear empty cream dial and small carrying ring, no printed ticks, marks or needle because exact marks will be drawn later. Row2 middle: isolated classroom blue bucket with curved brass handle. Row2 right: isolated copper school corridor wind chime with green tubes and hanging ring. Row3 left: a red route flag on warm wooden stand, upright pennant, no symbols. Row3 middle: one little pine green camera icon with mustard lens casing, compact. Row3 right: simple small ochre school notice-board easel with blue rectangular face blank and a sturdy stand. Wide transparent border around each object; avoid background apart from the specified natural vignettes.\n",
+      "promptSha256": "4b15e225bdb02b2ae2e47b92f9e0f5823d0540b417e2791df76e528aae580d06",
+      "sourceCrop": [
+        605,
+        380,
+        912,
+        676
+      ],
+      "usedBy": [
+        "follow-the-route"
+      ],
+      "visualReview": "pending_new_candidate_native",
+      "file": "assets/blue-bucket.png",
+      "kind": "codex-builtin-imagegen",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/blue-bucket.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "draw-then-drive"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending."
+    },
+    "camera-background": {
+      "file": "assets/camera-background.png",
+      "sha256": "d8b5b20d2f3d43593c665982a029eaa2bae5b8b852e3fcfc61a4fff0f73f01c1",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "check-the-place"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "cork-backdrop": "e5dbfd4f96cdf8c1c0e2dd801875c609ece33ff564f5a3e23da102c2cfd0bd6f"
+      },
+      "path": "assets/camera-background.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/camera-background.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "verify-the-door"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "campus-camera": {
+      "assetKey": "campus-camera",
+      "path": "assets/campus-camera.png",
+      "sha256": "60e4f8955082cce3903db55dcd1a94c05158d97e4cbc3a62ad061cfcbd0820c9",
+      "width": 383,
+      "height": 259,
+      "source": "Codex built-in image_gen",
+      "generatedSource": "art-source/clues-atlas.png",
+      "generatedSourceSha256": "25c17a1943b4f505fb14de575398f1ba22d1d54335d3c1479393a23a45622f50",
+      "prompt": "Create one carefully arranged 3×3 original illustrated game atlas, nine assets with transparent alpha outside each asset, broad gutters, empty border, no cell touching. Same gentle grade-one Chinese science art style: matte gouache, fine paper grain, warm ivory, pine green, muted ochre, crisp silhouette. No words, letters, numbers, arrows, labels, captions or brands. Row 1 left: close-up of a short rough brown tree trunk base with one irregular, visible soft patch of green moss on the bark, ground and trunk limited to a small cropped vignette shape (no whole tree). Row1 center: two visible mature sunflower heads with heavy brown seed disks and warm yellow petals facing roughly the same way, grown outdoors, small isolated natural vignette, no sun. Row1 right: small twin slope winter study vignette, one grassy brown slope with small snow scraps, opposite shaded blue-toned slope with thicker white snow, no arrows, no directions, simply a comparison. Row2 left: small round blank cream and copper physical compass body with clear empty cream dial and small carrying ring, no printed ticks, marks or needle because exact marks will be drawn later. Row2 middle: isolated classroom blue bucket with curved brass handle. Row2 right: isolated copper school corridor wind chime with green tubes and hanging ring. Row3 left: a red route flag on warm wooden stand, upright pennant, no symbols. Row3 middle: one little pine green camera icon with mustard lens casing, compact. Row3 right: simple small ochre school notice-board easel with blue rectangular face blank and a sturdy stand. Wide transparent border around each object; avoid background apart from the specified natural vignettes.\n",
+      "promptSha256": "4b15e225bdb02b2ae2e47b92f9e0f5823d0540b417e2791df76e528aae580d06",
+      "sourceCrop": [
+        558,
+        723,
+        941,
+        982
+      ],
+      "usedBy": [
+        "check-the-place"
+      ],
+      "visualReview": "pending_new_candidate_native",
+      "file": "assets/campus-camera.png",
+      "kind": "codex-builtin-imagegen",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/campus-camera.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "verify-the-door"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending."
+    },
+    "campus-opening": {
+      "file": "assets/campus-opening.png",
+      "sha256": "41254a47c73e9ff4f3ebc35b87ffc71f2ac432ea8b7cac508c419b7a7d4845e6",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "a-clue-that-others-can-follow"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "school-walkway": "c867e03e09ef6b29c03724b6e57c850b84a02d9f57104e62d64425d044a87dd0"
+      },
+      "path": "assets/campus-opening.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/campus-opening.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "one-clue-two-possibilities"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "checkpoint-front-music": {
+      "assetKey": "checkpoint-front-music",
+      "file": "assets/minimum/checkpoint-front-music.png",
+      "path": "assets/minimum/checkpoint-front-music.png",
+      "sha256": "c781472d7dcb9ae25e893126b219a6bc8d5300cf4fe60d0d73f98913698d5c78",
+      "kind": "deterministic-lesson-diagram",
+      "source": "diagrams/layout.py",
+      "sourceSha256": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+      "sourceAssets": {
+        "checkpoint-front-music": "c8bebd1792463f21f10f48449ed2cca4a344829fd07308e8ca39b126f4c4cc52",
+        "plum-drum": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505"
+      },
+      "semantics": "Original view context above; its two public landmarks enlarged below. Not a real-campus photograph.",
+      "visualReview": "pending-real-minimum",
+      "newProviderCall": false
+    },
+    "checkpoint-front-reading": {
+      "assetKey": "checkpoint-front-reading",
+      "file": "assets/minimum/checkpoint-front-reading.png",
+      "path": "assets/minimum/checkpoint-front-reading.png",
+      "sha256": "8de75eff9457fc5bb52ce5478d3316960a4ee9d568f5086b02491585b1189ee2",
+      "kind": "deterministic-lesson-diagram",
+      "source": "diagrams/layout.py",
+      "sourceSha256": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+      "sourceAssets": {
+        "checkpoint-front-reading": "28b35907aecb771d042b304a388bcacadfb1c8691bcb35d990ed7e78e0833f41",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "ochre-bench": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f"
+      },
+      "semantics": "Original view context above; its two public landmarks enlarged below. Not a real-campus photograph.",
+      "visualReview": "pending-real-minimum",
+      "newProviderCall": false
+    },
+    "checkpoint-front-studio": {
+      "assetKey": "checkpoint-front-studio",
+      "file": "assets/minimum/checkpoint-front-studio.png",
+      "path": "assets/minimum/checkpoint-front-studio.png",
+      "sha256": "8f52e361ad7b7a44beb0a8a5feb39d84f1285580b56fdc5dafbd9658b260de2e",
+      "kind": "deterministic-lesson-diagram",
+      "source": "diagrams/layout.py",
+      "sourceSha256": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+      "sourceAssets": {
+        "checkpoint-front-studio": "3bf53063ead4a0d7ee6360260caa9f912162f6413dc55a594fb2d55089d5e4af",
+        "wood-palette": "aebd9ee253efe35540fd5547bf416d4c6ec540e0cb4b9c434c32fae842b6be6d"
+      },
+      "semantics": "Original view context above; its two public landmarks enlarged below. Not a real-campus photograph.",
+      "visualReview": "pending-real-minimum",
+      "newProviderCall": false
+    },
+    "checkpoint-top-music": {
+      "assetKey": "checkpoint-top-music",
+      "file": "assets/minimum/checkpoint-top-music.png",
+      "path": "assets/minimum/checkpoint-top-music.png",
+      "sha256": "ff426bc9ccc0e01f17e6710da9d8bef97db4f8c03d9f4a62523b74e373472972",
+      "kind": "deterministic-lesson-diagram",
+      "source": "diagrams/layout.py",
+      "sourceSha256": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+      "sourceAssets": {
+        "checkpoint-top-music": "65056145734252febb2778e637744cbaa79451cf8bf111774c52033b3d3a58e9",
+        "plum-drum": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505"
+      },
+      "semantics": "Original view context above; its two public landmarks enlarged below. Not a real-campus photograph.",
+      "visualReview": "pending-real-minimum",
+      "newProviderCall": false
+    },
+    "checkpoint-top-reading": {
+      "assetKey": "checkpoint-top-reading",
+      "file": "assets/minimum/checkpoint-top-reading.png",
+      "path": "assets/minimum/checkpoint-top-reading.png",
+      "sha256": "aa83a231ccb949c44e76ec663aee30e8330aaa33453e89b30ed9e80231494249",
+      "kind": "deterministic-lesson-diagram",
+      "source": "diagrams/layout.py",
+      "sourceSha256": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+      "sourceAssets": {
+        "checkpoint-top-reading": "5f1107d775207d908c385caa7126124be171435c64bd112773c2923d841f2da9",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "ochre-bench": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f"
+      },
+      "semantics": "Original view context above; its two public landmarks enlarged below. Not a real-campus photograph.",
+      "visualReview": "pending-real-minimum",
+      "newProviderCall": false
+    },
+    "checkpoint-top-studio": {
+      "assetKey": "checkpoint-top-studio",
+      "file": "assets/minimum/checkpoint-top-studio.png",
+      "path": "assets/minimum/checkpoint-top-studio.png",
+      "sha256": "4cab1cbd0b5f2a40c4b641b66f0292eb81fbb0447114cbdd0ec8b46270a20587",
+      "kind": "deterministic-lesson-diagram",
+      "source": "diagrams/layout.py",
+      "sourceSha256": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+      "sourceAssets": {
+        "checkpoint-top-studio": "36c9a9f1aca61d57c7b47aeedaade3656ae0970536884b7786b06980f1456b3a",
+        "wood-palette": "aebd9ee253efe35540fd5547bf416d4c6ec540e0cb4b9c434c32fae842b6be6d"
+      },
+      "semantics": "Original view context above; its two public landmarks enlarged below. Not a real-campus photograph.",
+      "visualReview": "pending-real-minimum",
+      "newProviderCall": false
+    },
+    "direction-tools": {
+      "file": "assets/direction-tools.png",
+      "sha256": "592af919a0836a62a9d44ac4272b2afb238752c89746889a13a6179d9d3caffd",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "check-with-a-tool"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "brass-compass": "06b21f690f3f4fecd4005706e333794e99e137da382e69ed0e0dbaa47a917850",
+        "folded-plan": "4dcfc125cf0944475d5cfa903be170c8b7ee5fc28cb0f440168401637e630335"
+      },
+      "path": "assets/direction-tools.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/direction-tools.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "five-direction-clues"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "face-east-same-map": {
+      "file": "assets/face-east-same-map.png",
+      "sha256": "b9ad5efd14020ed2a254d4e07e212afe734d6c8eea35898d027cd76f9d7a2dd0",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "turning-changes-right"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "green-child": "b8f27694cc2eae3a1680cc572fe45246f6795fab6cd70a2a9899ebcccc40e19c",
+        "plum-drum": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+        "wind-chime": "4e06b2a8d56ec05882b0f2932caea49af9e2788b08a1c91929242d22b10a8f45"
+      },
+      "path": "assets/face-east-same-map.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/face-east-same-map.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "turn-in-the-same-place"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "face-north-same-map": {
+      "file": "assets/face-north-same-map.png",
+      "sha256": "be8f6f7b00515b166fef69efbef0b27f5ea1c087dd636e634bdea264ebe48082",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "turning-changes-right"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "green-child": "b8f27694cc2eae3a1680cc572fe45246f6795fab6cd70a2a9899ebcccc40e19c",
+        "plum-drum": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+        "wind-chime": "4e06b2a8d56ec05882b0f2932caea49af9e2788b08a1c91929242d22b10a8f45"
+      },
+      "path": "assets/face-north-same-map.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/face-north-same-map.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "turn-in-the-same-place"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "family-map": {
+      "assetKey": "family-map",
+      "file": "assets/minimum/family-map.png",
+      "path": "assets/minimum/family-map.png",
+      "sha256": "673c51100a16a7122f1abdc76c6ff34daa84ee48f63ed520b0e44d73f3d25920",
+      "kind": "deterministic-lesson-diagram",
+      "source": "diagrams/layout.py",
+      "sourceSha256": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+      "sourceAssets": {
+        "q2-stimulus": "c615759a1fc4a5044fd7fd350f59fc4255c84b8fb5cd63343cf346b1dbf77aef",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505",
+        "treasure-tin": "06caf9dded2b8fefc6904cfc0213ec83de975b6257a42ff9b6bc96a1006b3c02",
+        "maze-compass": "ba12dfcdc69a3623b220f824329b6d6c6282e77faf96c1fa0e34dc08e59b1932"
+      },
+      "semantics": "Flag to plant north; plant to treasure east; no distances asserted.",
+      "visualReview": "pending-real-minimum",
+      "newProviderCall": false
+    },
+    "maze-background": {
+      "file": "assets/maze-background.png",
+      "sha256": "5798ed2c603913d24b8b12d3814e8e632b1a115f69cb2e50b50320c41ede815b",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "follow-the-route"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "tile-backdrop": "904cbcbb8924304e795293894f74dc9401954dccdf9f30caab645878999a9b8a"
+      },
+      "path": "assets/maze-background.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/maze-background.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "draw-then-drive"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "maze-compass": {
+      "file": "assets/maze-compass.png",
+      "sha256": "ba12dfcdc69a3623b220f824329b6d6c6282e77faf96c1fa0e34dc08e59b1932",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "one-direction-gives-four",
+        "follow-the-route"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {},
+      "path": "assets/maze-compass.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/maze-compass.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "draw-then-drive"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "natural-clues": {
+      "file": "assets/natural-clues.png",
+      "sha256": "8c932fd14d71f1f594227818e018109bae4eac8277540cefbfbf39b517c5b7ff",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "natural-clues-have-conditions"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "moss-trunk": "61732f88b288cc1c342f9caff666f057c7f6e024ba6c388d827488a0231b0a20",
+        "snow-slopes": "1ac590be031fc9ea9de70f5c284615da66815c06e5fcb1dd0a9b4f995559a41c",
+        "sunflower-heads": "5750bd67df7ba5f96377120b661b166da12ca312cf33a649711a9832ca0dcbe8"
+      },
+      "path": "assets/natural-clues.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/natural-clues.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "five-direction-clues"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "ochre-bench": {
+      "assetKey": "ochre-bench",
+      "path": "assets/ochre-bench.png",
+      "sha256": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f",
+      "width": 426,
+      "height": 185,
+      "source": "Codex built-in image_gen",
+      "generatedSource": "art-source/campus-atlas.png",
+      "generatedSourceSha256": "f9ff15c0d01aeccd7cb28a77de3f06130a91d170a81820e2e42c7992db36c348",
+      "prompt": "A pixel-clean 3×3 sprite atlas as actual alpha PNG. All nine tiles isolated, matte paper artwork for a first grade original school route game. Each subject must be wholly within a 340×280 area of its own large cell leaving 60 pixels absolutely blank alpha (0) on every edge. Equal 512×341 cells in a 1536×1024 canvas, exact centers, no cropping. No colored matte, no ambient shadows, no translucent glow, no textured background outside the objects. Warm cream, pine-green, ochre, a little blue and plum. Top row: small original rectangular illustration of a school walkway with three doors at a distance; isolated plain rectangular parchment tile texture with thin unobtrusive floor joints; isolated blank cork paper rectangle with pine-green trim. Middle row: one isolated small navy open book with ivory pages; one isolated small plum drum with gold rim; one isolated compact oval wooden paint palette and a short attached brush at its side. Bottom row: one low school bench in gold ochre; one small rounded terra-cotta potted leafy plant; one little copper treasure tin with mint body and a tiny brass latch. No writing or number anywhere. The outside of every individual silhouette must be fully clear and cleanly separated. Keep room between all assets.\n",
+      "promptSha256": "315846fb503079d143f98ee5c118ab5eccad807a834d79402ff9620880722bb9",
+      "sourceCrop": [
+        52,
+        770,
+        478,
+        955
+      ],
+      "usedBy": [
+        "follow-the-route"
+      ],
+      "visualReview": "pending_new_candidate_native",
+      "file": "assets/ochre-bench.png",
+      "kind": "codex-builtin-imagegen",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/ochre-bench.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "mark-the-route-first"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending."
+    },
+    "plum-drum": {
+      "assetKey": "plum-drum",
+      "path": "assets/plum-drum.png",
+      "sha256": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+      "width": 288,
+      "height": 254,
+      "source": "Codex built-in image_gen",
+      "generatedSource": "art-source/campus-atlas.png",
+      "generatedSourceSha256": "f9ff15c0d01aeccd7cb28a77de3f06130a91d170a81820e2e42c7992db36c348",
+      "prompt": "A pixel-clean 3×3 sprite atlas as actual alpha PNG. All nine tiles isolated, matte paper artwork for a first grade original school route game. Each subject must be wholly within a 340×280 area of its own large cell leaving 60 pixels absolutely blank alpha (0) on every edge. Equal 512×341 cells in a 1536×1024 canvas, exact centers, no cropping. No colored matte, no ambient shadows, no translucent glow, no textured background outside the objects. Warm cream, pine-green, ochre, a little blue and plum. Top row: small original rectangular illustration of a school walkway with three doors at a distance; isolated plain rectangular parchment tile texture with thin unobtrusive floor joints; isolated blank cork paper rectangle with pine-green trim. Middle row: one isolated small navy open book with ivory pages; one isolated small plum drum with gold rim; one isolated compact oval wooden paint palette and a short attached brush at its side. Bottom row: one low school bench in gold ochre; one small rounded terra-cotta potted leafy plant; one little copper treasure tin with mint body and a tiny brass latch. No writing or number anywhere. The outside of every individual silhouette must be fully clear and cleanly separated. Keep room between all assets.\n",
+      "promptSha256": "315846fb503079d143f98ee5c118ab5eccad807a834d79402ff9620880722bb9",
+      "sourceCrop": [
+        625,
+        404,
+        913,
+        658
+      ],
+      "usedBy": [
+        "follow-the-route"
+      ],
+      "visualReview": "pending_new_candidate_native",
+      "file": "assets/plum-drum.png",
+      "kind": "codex-builtin-imagegen",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/plum-drum.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "verify-the-door"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending."
+    },
+    "pot-plant": {
+      "assetKey": "pot-plant",
+      "path": "assets/pot-plant.png",
+      "sha256": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505",
+      "width": 289,
+      "height": 283,
+      "source": "Codex built-in image_gen",
+      "generatedSource": "art-source/campus-atlas.png",
+      "generatedSourceSha256": "f9ff15c0d01aeccd7cb28a77de3f06130a91d170a81820e2e42c7992db36c348",
+      "prompt": "A pixel-clean 3×3 sprite atlas as actual alpha PNG. All nine tiles isolated, matte paper artwork for a first grade original school route game. Each subject must be wholly within a 340×280 area of its own large cell leaving 60 pixels absolutely blank alpha (0) on every edge. Equal 512×341 cells in a 1536×1024 canvas, exact centers, no cropping. No colored matte, no ambient shadows, no translucent glow, no textured background outside the objects. Warm cream, pine-green, ochre, a little blue and plum. Top row: small original rectangular illustration of a school walkway with three doors at a distance; isolated plain rectangular parchment tile texture with thin unobtrusive floor joints; isolated blank cork paper rectangle with pine-green trim. Middle row: one isolated small navy open book with ivory pages; one isolated small plum drum with gold rim; one isolated compact oval wooden paint palette and a short attached brush at its side. Bottom row: one low school bench in gold ochre; one small rounded terra-cotta potted leafy plant; one little copper treasure tin with mint body and a tiny brass latch. No writing or number anywhere. The outside of every individual silhouette must be fully clear and cleanly separated. Keep room between all assets.\n",
+      "promptSha256": "315846fb503079d143f98ee5c118ab5eccad807a834d79402ff9620880722bb9",
+      "sourceCrop": [
+        621,
+        705,
+        910,
+        988
+      ],
+      "usedBy": [
+        "follow-the-route"
+      ],
+      "visualReview": "pending_new_candidate_native",
+      "file": "assets/pot-plant.png",
+      "kind": "codex-builtin-imagegen",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/pot-plant.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "draw-then-drive"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending."
+    },
+    "q1-a": {
+      "file": "assets/q1-a.png",
+      "sha256": "5ed4a2924372d8a4982582e8b0e44dd4b58db8670cd7bbfdf205e2bcb10cb161",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "green-child": "b8f27694cc2eae3a1680cc572fe45246f6795fab6cd70a2a9899ebcccc40e19c",
+        "notice-board": "914d459f2f0fff9dd591b985c0d529941d8a48ed74aafc7880ae5891f48f0bee",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505"
+      },
+      "path": "assets/q1-a.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q1-a.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q1-b": {
+      "file": "assets/q1-b.png",
+      "sha256": "0d935b59234806e0e8a8aa4a2a64632c76bba7700ebb651de7fae4f89532e11a",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "green-child": "b8f27694cc2eae3a1680cc572fe45246f6795fab6cd70a2a9899ebcccc40e19c",
+        "notice-board": "914d459f2f0fff9dd591b985c0d529941d8a48ed74aafc7880ae5891f48f0bee",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505"
+      },
+      "path": "assets/q1-b.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q1-b.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q1-c": {
+      "file": "assets/q1-c.png",
+      "sha256": "68cf9b5ea098f1e77bde5618b466e00c3af9c20be3f5ed38cd054b5ac767e860",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "green-child": "b8f27694cc2eae3a1680cc572fe45246f6795fab6cd70a2a9899ebcccc40e19c",
+        "notice-board": "914d459f2f0fff9dd591b985c0d529941d8a48ed74aafc7880ae5891f48f0bee",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505"
+      },
+      "path": "assets/q1-c.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q1-c.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q2-a": {
+      "file": "assets/q2-a.png",
+      "sha256": "92d64c3945a915e0014d41211c72467664cad00888b0beec55341b2a501a1397",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "campus-flag": "1473a7a2bfbc3a8a76e34bad087f95c23084b21b6fe7f64ea59b20f80dd6a9c7",
+        "notice-board": "914d459f2f0fff9dd591b985c0d529941d8a48ed74aafc7880ae5891f48f0bee",
+        "plum-drum": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+        "wind-chime": "4e06b2a8d56ec05882b0f2932caea49af9e2788b08a1c91929242d22b10a8f45"
+      },
+      "path": "assets/q2-a.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q2-a.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q2-b": {
+      "file": "assets/q2-b.png",
+      "sha256": "59e40c929d61d82a41f4521bd47ac8f7f31584bdece251a77d6871e3393e094b",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "campus-flag": "1473a7a2bfbc3a8a76e34bad087f95c23084b21b6fe7f64ea59b20f80dd6a9c7",
+        "notice-board": "914d459f2f0fff9dd591b985c0d529941d8a48ed74aafc7880ae5891f48f0bee",
+        "plum-drum": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+        "wind-chime": "4e06b2a8d56ec05882b0f2932caea49af9e2788b08a1c91929242d22b10a8f45"
+      },
+      "path": "assets/q2-b.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q2-b.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q2-c": {
+      "file": "assets/q2-c.png",
+      "sha256": "3a41fac26e9606a66d30ade470322417eb355640180d9ee3499851c684e9b874",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "campus-flag": "1473a7a2bfbc3a8a76e34bad087f95c23084b21b6fe7f64ea59b20f80dd6a9c7",
+        "notice-board": "914d459f2f0fff9dd591b985c0d529941d8a48ed74aafc7880ae5891f48f0bee",
+        "plum-drum": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+        "wind-chime": "4e06b2a8d56ec05882b0f2932caea49af9e2788b08a1c91929242d22b10a8f45"
+      },
+      "path": "assets/q2-c.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q2-c.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q2-stimulus": {
+      "file": "assets/q2-stimulus.png",
+      "sha256": "c615759a1fc4a5044fd7fd350f59fc4255c84b8fb5cd63343cf346b1dbf77aef",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "campus-flag": "1473a7a2bfbc3a8a76e34bad087f95c23084b21b6fe7f64ea59b20f80dd6a9c7",
+        "notice-board": "914d459f2f0fff9dd591b985c0d529941d8a48ed74aafc7880ae5891f48f0bee",
+        "plum-drum": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+        "wind-chime": "4e06b2a8d56ec05882b0f2932caea49af9e2788b08a1c91929242d22b10a8f45"
+      },
+      "path": "assets/q2-stimulus.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q2-stimulus.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q3-a": {
+      "file": "assets/q3-a.png",
+      "sha256": "f31e40de968d5d294a1a4d7b517efeb54706c72bb7d406d576033a2b393b9d08",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "blue-bucket": "981722814d7722d302dc5e80b6ba6d1343c91d407b0d356407bd74f15914017f"
+      },
+      "path": "assets/q3-a.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q3-a.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q3-b": {
+      "file": "assets/q3-b.png",
+      "sha256": "a437bc95930c774a78d3b0c8bfa34a532ddfc4a577e93d2e441c1bc6717717a4",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "wind-chime": "4e06b2a8d56ec05882b0f2932caea49af9e2788b08a1c91929242d22b10a8f45"
+      },
+      "path": "assets/q3-b.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q3-b.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q3-c": {
+      "file": "assets/q3-c.png",
+      "sha256": "e2ca51053784bb16e842b4cdc53b5e78f40a6ec720fd7f2e9ccd6f07d1b94a91",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "wood-palette": "aebd9ee253efe35540fd5547bf416d4c6ec540e0cb4b9c434c32fae842b6be6d"
+      },
+      "path": "assets/q3-c.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q3-c.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q3-stimulus": {
+      "file": "assets/q3-stimulus.png",
+      "sha256": "b4df5ef1677b7728f3b26240c72db1181dd7cd169c293da4350225f1dfe726e4",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "blue-bucket": "981722814d7722d302dc5e80b6ba6d1343c91d407b0d356407bd74f15914017f",
+        "gold-child": "e821247e93b8ce574a9c1450fae9245b8f318f6285f3e33c17240801470bab94",
+        "wind-chime": "4e06b2a8d56ec05882b0f2932caea49af9e2788b08a1c91929242d22b10a8f45",
+        "wood-palette": "aebd9ee253efe35540fd5547bf416d4c6ec540e0cb4b9c434c32fae842b6be6d"
+      },
+      "path": "assets/q3-stimulus.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q3-stimulus.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q4-a": {
+      "file": "assets/q4-a.png",
+      "sha256": "49caa7f9732b004534ebb25b3e073cd0dcac3acb5be03402de11c25a2a2b9ffd",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {},
+      "path": "assets/q4-a.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q4-a.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q4-b": {
+      "file": "assets/q4-b.png",
+      "sha256": "eb8c4a89faf45d75702220d67a80090142dcc5670dae235860d4543fbc008882",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "green-child": "b8f27694cc2eae3a1680cc572fe45246f6795fab6cd70a2a9899ebcccc40e19c"
+      },
+      "path": "assets/q4-b.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q4-b.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q4-c": {
+      "file": "assets/q4-c.png",
+      "sha256": "05edcd0f877aba7700352135eefd8c57305000d4c6514740c6f267e267168100",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "gold-child": "e821247e93b8ce574a9c1450fae9245b8f318f6285f3e33c17240801470bab94",
+        "green-child": "b8f27694cc2eae3a1680cc572fe45246f6795fab6cd70a2a9899ebcccc40e19c"
+      },
+      "path": "assets/q4-c.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q4-c.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q5-a": {
+      "file": "assets/q5-a.png",
+      "sha256": "10b1f154c8668833a15da6926ab1da72da95c455ca4973916f723fc558ec965b",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505",
+        "treasure-tin": "06caf9dded2b8fefc6904cfc0213ec83de975b6257a42ff9b6bc96a1006b3c02"
+      },
+      "path": "assets/q5-a.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q5-a.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q5-b": {
+      "file": "assets/q5-b.png",
+      "sha256": "096a71c5b058d89a446735bea1b5016bfef4ecfb133d9b17dfb375ced040f404",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505",
+        "treasure-tin": "06caf9dded2b8fefc6904cfc0213ec83de975b6257a42ff9b6bc96a1006b3c02"
+      },
+      "path": "assets/q5-b.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q5-b.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q5-c": {
+      "file": "assets/q5-c.png",
+      "sha256": "b0659156aa9a8415a78f9c2819fc0932eb56f23fb9ef538ca6f0fb96e62a906c",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505",
+        "treasure-tin": "06caf9dded2b8fefc6904cfc0213ec83de975b6257a42ff9b6bc96a1006b3c02"
+      },
+      "path": "assets/q5-c.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q5-c.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q6-a": {
+      "file": "assets/q6-a.png",
+      "sha256": "592af919a0836a62a9d44ac4272b2afb238752c89746889a13a6179d9d3caffd",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "brass-compass": "06b21f690f3f4fecd4005706e333794e99e137da382e69ed0e0dbaa47a917850",
+        "folded-plan": "4dcfc125cf0944475d5cfa903be170c8b7ee5fc28cb0f440168401637e630335"
+      },
+      "path": "assets/q6-a.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q6-a.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q6-b": {
+      "file": "assets/q6-b.png",
+      "sha256": "51f160d39e5a8b995c4d294c6cc9d7c9e4154677c31236785f1563dab10f3457",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "moss-trunk": "61732f88b288cc1c342f9caff666f057c7f6e024ba6c388d827488a0231b0a20"
+      },
+      "path": "assets/q6-b.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q6-b.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "q6-c": {
+      "file": "assets/q6-c.png",
+      "sha256": "64d551c54298eea81d3391a6586be6d6049153daf6ec081d945e58569d221475",
+      "kind": "deterministic-lesson-diagram",
+      "usedBy": [
+        "compare-snow-in-like-conditions",
+        "new-clue-picture-check"
+      ],
+      "source": "diagrams/render.py",
+      "sourceSha256": "30e28db3500fe96ef3de8bad9894a0238e89ce80c183c4759ae13fe51ba2807c",
+      "sourceAssets": {
+        "snow-slopes": "1ac590be031fc9ea9de70f5c284615da66815c06e5fcb1dd0a9b4f995559a41c"
+      },
+      "path": "assets/q6-c.png",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/q6-c.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "picture-quiz"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending.",
+      "visualReview": "pending_new_candidate_native"
+    },
+    "scout-idle": {
+      "assetKey": "scout-idle",
+      "path": "assets/scout-idle.png",
+      "sha256": "bcfa069e75b79f084e4679db17451b24602020fdadaf7e16d24e17b7371fd786",
+      "width": 435,
+      "height": 255,
+      "source": "Codex built-in image_gen",
+      "generatedSource": "art-source/corridor-atlas.png",
+      "generatedSourceSha256": "e80c155f5546fbe07b03fa6a8aab6ec3fb3a505f8f231a3616a52b34e7138eb0",
+      "prompt": "A single original 3×3 asset sheet of nine individually isolated sprites with transparent alpha around each asset, large clear 50px gutters and margins, no strokes crossing cells. For a first-grade Chinese illustrated lesson about route clues in a fictional north school building. Fine paper grain, matte gouache cut-paper silhouette, warm ivory and ochre, deep pine, muted blue and accents of plum. No readable lettering, numerals, arrows, logos, badges with text or attached titles. Row 1 left: one same-scene pine green arched wooden school door viewed exactly front, ochre stone frame, one window in upper portion, blank area above for a plaque; middle: one front-view pale gold door under same style arch, amber wood frame, one small window in upper portion; right: one front-view terracotta door under same style arch, maroon frame, one small upper window. Row 2 left: flat overhead view of small child paper figurine in green cap, cream jacket, amber shoes, head visor clearly toward TOP edge, shoes toward same front, no turned profile; middle: flat overhead matching child silhouette in ochre cap, lilac shirt, blue trousers, visor clearly toward TOP edge; right: simple blank ivory rectangular route-clue clipboard with muted green edge and ochre clip, exact front view, no markings. Row 3 left: cute orange seed-shaped scouting car seen directly from overhead, front headlamp points to image RIGHT, thick simple silhouette; middle: same car, same size, same direction, a second pose with turning wheels but no outside streak; right: isolated ivory and pine green folded park plan seen overhead with blank cream paper surface for code overlays, no arrows, text or drawing. All art stands alone, transparent background outside assets.\n",
+      "promptSha256": "91c5fa7ec36fb3c99dd691e5afdfcf51b35a747da82de3e4b51899393e0adb55",
+      "sourceCrop": [
+        31,
+        730,
+        466,
+        985
+      ],
+      "usedBy": [
+        "follow-the-route"
+      ],
+      "visualReview": "pending_new_candidate_native",
+      "file": "assets/scout-idle.png",
+      "kind": "codex-builtin-imagegen",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/scout-idle.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "draw-then-drive"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending."
+    },
+    "scout-move": {
+      "assetKey": "scout-move",
+      "path": "assets/scout-move.png",
+      "sha256": "697fc57fba3d1a3d912fdaf1fa6207dc42f01847063ebd9763240dcfc519a92d",
+      "width": 433,
+      "height": 261,
+      "source": "Codex built-in image_gen",
+      "generatedSource": "art-source/corridor-atlas.png",
+      "generatedSourceSha256": "e80c155f5546fbe07b03fa6a8aab6ec3fb3a505f8f231a3616a52b34e7138eb0",
+      "prompt": "A single original 3×3 asset sheet of nine individually isolated sprites with transparent alpha around each asset, large clear 50px gutters and margins, no strokes crossing cells. For a first-grade Chinese illustrated lesson about route clues in a fictional north school building. Fine paper grain, matte gouache cut-paper silhouette, warm ivory and ochre, deep pine, muted blue and accents of plum. No readable lettering, numerals, arrows, logos, badges with text or attached titles. Row 1 left: one same-scene pine green arched wooden school door viewed exactly front, ochre stone frame, one window in upper portion, blank area above for a plaque; middle: one front-view pale gold door under same style arch, amber wood frame, one small window in upper portion; right: one front-view terracotta door under same style arch, maroon frame, one small upper window. Row 2 left: flat overhead view of small child paper figurine in green cap, cream jacket, amber shoes, head visor clearly toward TOP edge, shoes toward same front, no turned profile; middle: flat overhead matching child silhouette in ochre cap, lilac shirt, blue trousers, visor clearly toward TOP edge; right: simple blank ivory rectangular route-clue clipboard with muted green edge and ochre clip, exact front view, no markings. Row 3 left: cute orange seed-shaped scouting car seen directly from overhead, front headlamp points to image RIGHT, thick simple silhouette; middle: same car, same size, same direction, a second pose with turning wheels but no outside streak; right: isolated ivory and pine green folded park plan seen overhead with blank cream paper surface for code overlays, no arrows, text or drawing. All art stands alone, transparent background outside assets.\n",
+      "promptSha256": "91c5fa7ec36fb3c99dd691e5afdfcf51b35a747da82de3e4b51899393e0adb55",
+      "sourceCrop": [
+        545,
+        726,
+        978,
+        987
+      ],
+      "usedBy": [
+        "follow-the-route"
+      ],
+      "visualReview": "pending_new_candidate_native",
+      "file": "assets/scout-move.png",
+      "kind": "codex-builtin-imagegen",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/scout-move.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "draw-then-drive"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending."
+    },
+    "teaching-map": {
+      "assetKey": "teaching-map",
+      "file": "assets/minimum/teaching-map.png",
+      "path": "assets/minimum/teaching-map.png",
+      "sha256": "23c10db96b7d9ba8240f48da962267354be7cda53d9f87997a06d0777ef04d23",
+      "kind": "deterministic-lesson-diagram",
+      "source": "diagrams/layout.py",
+      "sourceSha256": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+      "sourceAssets": {
+        "maze-compass": "ba12dfcdc69a3623b220f824329b6d6c6282e77faf96c1fa0e34dc08e59b1932",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505",
+        "ochre-bench": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "blue-bucket": "981722814d7722d302dc5e80b6ba6d1343c91d407b0d356407bd74f15914017f"
+      },
+      "semantics": "Same east-then-north route; exact code geometry, larger original landmarks.",
+      "visualReview": "pending-real-minimum",
+      "newProviderCall": false
+    },
+    "treasure-tin": {
+      "assetKey": "treasure-tin",
+      "path": "assets/treasure-tin.png",
+      "sha256": "06caf9dded2b8fefc6904cfc0213ec83de975b6257a42ff9b6bc96a1006b3c02",
+      "width": 348,
+      "height": 207,
+      "source": "Codex built-in image_gen",
+      "generatedSource": "art-source/campus-atlas.png",
+      "generatedSourceSha256": "f9ff15c0d01aeccd7cb28a77de3f06130a91d170a81820e2e42c7992db36c348",
+      "prompt": "A pixel-clean 3×3 sprite atlas as actual alpha PNG. All nine tiles isolated, matte paper artwork for a first grade original school route game. Each subject must be wholly within a 340×280 area of its own large cell leaving 60 pixels absolutely blank alpha (0) on every edge. Equal 512×341 cells in a 1536×1024 canvas, exact centers, no cropping. No colored matte, no ambient shadows, no translucent glow, no textured background outside the objects. Warm cream, pine-green, ochre, a little blue and plum. Top row: small original rectangular illustration of a school walkway with three doors at a distance; isolated plain rectangular parchment tile texture with thin unobtrusive floor joints; isolated blank cork paper rectangle with pine-green trim. Middle row: one isolated small navy open book with ivory pages; one isolated small plum drum with gold rim; one isolated compact oval wooden paint palette and a short attached brush at its side. Bottom row: one low school bench in gold ochre; one small rounded terra-cotta potted leafy plant; one little copper treasure tin with mint body and a tiny brass latch. No writing or number anywhere. The outside of every individual silhouette must be fully clear and cleanly separated. Keep room between all assets.\n",
+      "promptSha256": "315846fb503079d143f98ee5c118ab5eccad807a834d79402ff9620880722bb9",
+      "sourceCrop": [
+        1095,
+        750,
+        1443,
+        957
+      ],
+      "usedBy": [
+        "follow-the-route"
+      ],
+      "visualReview": "pending_new_candidate_native",
+      "file": "assets/treasure-tin.png",
+      "kind": "codex-builtin-imagegen",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/treasure-tin.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "make-your-own-clue"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending."
+    },
+    "wind-chime": {
+      "assetKey": "wind-chime",
+      "path": "assets/wind-chime.png",
+      "sha256": "4e06b2a8d56ec05882b0f2932caea49af9e2788b08a1c91929242d22b10a8f45",
+      "width": 175,
+      "height": 343,
+      "source": "Codex built-in image_gen",
+      "generatedSource": "art-source/clues-atlas.png",
+      "generatedSourceSha256": "25c17a1943b4f505fb14de575398f1ba22d1d54335d3c1479393a23a45622f50",
+      "prompt": "Create one carefully arranged 3×3 original illustrated game atlas, nine assets with transparent alpha outside each asset, broad gutters, empty border, no cell touching. Same gentle grade-one Chinese science art style: matte gouache, fine paper grain, warm ivory, pine green, muted ochre, crisp silhouette. No words, letters, numbers, arrows, labels, captions or brands. Row 1 left: close-up of a short rough brown tree trunk base with one irregular, visible soft patch of green moss on the bark, ground and trunk limited to a small cropped vignette shape (no whole tree). Row1 center: two visible mature sunflower heads with heavy brown seed disks and warm yellow petals facing roughly the same way, grown outdoors, small isolated natural vignette, no sun. Row1 right: small twin slope winter study vignette, one grassy brown slope with small snow scraps, opposite shaded blue-toned slope with thicker white snow, no arrows, no directions, simply a comparison. Row2 left: small round blank cream and copper physical compass body with clear empty cream dial and small carrying ring, no printed ticks, marks or needle because exact marks will be drawn later. Row2 middle: isolated classroom blue bucket with curved brass handle. Row2 right: isolated copper school corridor wind chime with green tubes and hanging ring. Row3 left: a red route flag on warm wooden stand, upright pennant, no symbols. Row3 middle: one little pine green camera icon with mustard lens casing, compact. Row3 right: simple small ochre school notice-board easel with blue rectangular face blank and a sturdy stand. Wide transparent border around each object; avoid background apart from the specified natural vignettes.\n",
+      "promptSha256": "4b15e225bdb02b2ae2e47b92f9e0f5823d0540b417e2791df76e528aae580d06",
+      "sourceCrop": [
+        1144,
+        335,
+        1319,
+        678
+      ],
+      "usedBy": [
+        "follow-the-route"
+      ],
+      "visualReview": "pending_new_candidate_native",
+      "file": "assets/wind-chime.png",
+      "kind": "codex-builtin-imagegen",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/wind-chime.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "draw-then-drive"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending."
+    },
+    "wood-palette": {
+      "assetKey": "wood-palette",
+      "path": "assets/wood-palette.png",
+      "sha256": "aebd9ee253efe35540fd5547bf416d4c6ec540e0cb4b9c434c32fae842b6be6d",
+      "width": 328,
+      "height": 286,
+      "source": "Codex built-in image_gen",
+      "generatedSource": "art-source/campus-atlas.png",
+      "generatedSourceSha256": "f9ff15c0d01aeccd7cb28a77de3f06130a91d170a81820e2e42c7992db36c348",
+      "prompt": "A pixel-clean 3×3 sprite atlas as actual alpha PNG. All nine tiles isolated, matte paper artwork for a first grade original school route game. Each subject must be wholly within a 340×280 area of its own large cell leaving 60 pixels absolutely blank alpha (0) on every edge. Equal 512×341 cells in a 1536×1024 canvas, exact centers, no cropping. No colored matte, no ambient shadows, no translucent glow, no textured background outside the objects. Warm cream, pine-green, ochre, a little blue and plum. Top row: small original rectangular illustration of a school walkway with three doors at a distance; isolated plain rectangular parchment tile texture with thin unobtrusive floor joints; isolated blank cork paper rectangle with pine-green trim. Middle row: one isolated small navy open book with ivory pages; one isolated small plum drum with gold rim; one isolated compact oval wooden paint palette and a short attached brush at its side. Bottom row: one low school bench in gold ochre; one small rounded terra-cotta potted leafy plant; one little copper treasure tin with mint body and a tiny brass latch. No writing or number anywhere. The outside of every individual silhouette must be fully clear and cleanly separated. Keep room between all assets.\n",
+      "promptSha256": "315846fb503079d143f98ee5c118ab5eccad807a834d79402ff9620880722bb9",
+      "sourceCrop": [
+        1088,
+        385,
+        1416,
+        671
+      ],
+      "usedBy": [
+        "follow-the-route"
+      ],
+      "visualReview": "pending_new_candidate_native",
+      "file": "assets/wood-palette.png",
+      "kind": "codex-builtin-imagegen",
+      "reuseEvidence": {
+        "sourcePath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/assets/wood-palette.png",
+        "sourceManifest": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/renjiao-science-g1-lower-campus-treasure-hunt-owner-authorized-v8-working/asset-sources.json",
+        "sourceManifestSha256": "3bd3662c2b8027df0941b4fd5358af0e7af50cfa835455585f3948e1df1a92ca",
+        "originalUsedBy": [
+          "verify-the-door"
+        ]
+      },
+      "currentCandidateReview": "SHA verified against the existing registered PNG; selected map, scene and quiz pictures visually inspected; new Native minimum readability pending."
+    },
+    "wrong-map": {
+      "assetKey": "wrong-map",
+      "file": "assets/minimum/wrong-map.png",
+      "path": "assets/minimum/wrong-map.png",
+      "sha256": "72b85a0d3586c8692fd5002973bfb513b61b6102ccd1e3727914bbf159ba867f",
+      "kind": "deterministic-lesson-diagram",
+      "source": "diagrams/layout.py",
+      "sourceSha256": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+      "sourceAssets": {
+        "maze-compass": "ba12dfcdc69a3623b220f824329b6d6c6282e77faf96c1fa0e34dc08e59b1932",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505",
+        "ochre-bench": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "blue-bucket": "981722814d7722d302dc5e80b6ba6d1343c91d407b0d356407bd74f15914017f"
+      },
+      "semantics": "The second leg goes south instead of north; other landmark positions are identical.",
+      "visualReview": "pending-real-minimum",
+      "newProviderCall": false
+    },
+    "route-comparison": {
+      "assetKey": "route-comparison",
+      "file": "assets/minimum/route-comparison.png",
+      "path": "assets/minimum/route-comparison.png",
+      "sha256": "64a9698125452725751eaaa756fa842d7035ec673da73942f1fdca4a240e97de",
+      "kind": "deterministic-lesson-diagram",
+      "source": "diagrams/layout.py",
+      "sourceSha256": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+      "sourceAssets": {
+        "maze-compass": "ba12dfcdc69a3623b220f824329b6d6c6282e77faf96c1fa0e34dc08e59b1932",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505",
+        "ochre-bench": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "blue-bucket": "981722814d7722d302dc5e80b6ba6d1343c91d407b0d356407bd74f15914017f"
+      },
+      "semantics": "Both complete examples are simultaneously present.",
+      "visualReview": "pending-real-minimum",
+      "newProviderCall": false
+    },
+    "facing-comparison": {
+      "assetKey": "facing-comparison",
+      "file": "assets/minimum/facing-comparison.png",
+      "path": "assets/minimum/facing-comparison.png",
+      "sha256": "a2775fafcfc44f513682f410c784daa8b076004f46cdcd98bdfdf397ada44d2a",
+      "kind": "deterministic-lesson-diagram",
+      "source": "diagrams/layout.py",
+      "sourceSha256": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+      "sourceAssets": {
+        "face-north-same-map": "be8f6f7b00515b166fef69efbef0b27f5ea1c087dd636e634bdea264ebe48082",
+        "face-east-same-map": "b9ad5efd14020ed2a254d4e07e212afe734d6c8eea35898d027cd76f9d7a2dd0",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "plum-drum": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+        "wind-chime": "4e06b2a8d56ec05882b0f2932caea49af9e2788b08a1c91929242d22b10a8f45",
+        "maze-compass": "ba12dfcdc69a3623b220f824329b6d6c6282e77faf96c1fa0e34dc08e59b1932"
+      },
+      "semantics": "Same landmark positions, heading changes, red heading and blue right-hand direction.",
+      "visualReview": "pending-real-minimum",
+      "newProviderCall": false
+    },
+    "two-frontages": {
+      "assetKey": "two-frontages",
+      "file": "assets/minimum/two-frontages.png",
+      "path": "assets/minimum/two-frontages.png",
+      "sha256": "547f606a0d77f236214d378ff625a485e022a9df2ab2e900609fc5697d2feaa5",
+      "kind": "deterministic-lesson-diagram",
+      "source": "diagrams/layout.py",
+      "sourceSha256": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+      "sourceAssets": {
+        "checkpoint-front-reading": "28b35907aecb771d042b304a388bcacadfb1c8691bcb35d990ed7e78e0833f41",
+        "checkpoint-front-music": "c8bebd1792463f21f10f48449ed2cca4a344829fd07308e8ca39b126f4c4cc52",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "ochre-bench": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f",
+        "plum-drum": "9fe0085e50c45ea9d6d37b146ef2e28c4db2e5510d94fabe248a44e1cb2404c0",
+        "pot-plant": "752ce6d55f4e6f6a048cc8fc75e7ab0b3e017e0f3ea63966185b2617df89f505"
+      },
+      "semantics": "Two different frontages, both actually present.",
+      "visualReview": "pending-real-minimum",
+      "newProviderCall": false
+    },
+    "same-place-pair": {
+      "assetKey": "same-place-pair",
+      "file": "assets/minimum/same-place-pair.png",
+      "path": "assets/minimum/same-place-pair.png",
+      "sha256": "62eae06709d07bf8974102568d937f27ebfe16d6d06effcc5405f20acfbae225",
+      "kind": "deterministic-lesson-diagram",
+      "source": "diagrams/layout.py",
+      "sourceSha256": "58aa61733c5b742410641563a18c63768e8f81818b5777ffea86e8ad482760e7",
+      "sourceAssets": {
+        "checkpoint-top-reading": "5f1107d775207d908c385caa7126124be171435c64bd112773c2923d841f2da9",
+        "checkpoint-front-reading": "28b35907aecb771d042b304a388bcacadfb1c8691bcb35d990ed7e78e0833f41",
+        "blue-book": "fbc1aaf88d8da43efa45531cd7bc5b1674347f128ddc4887083d0367960a8219",
+        "ochre-bench": "53b09eb4fdd9d8586bba3fb93c580e8d72d2d57e9554648b120be148fe768b6f"
+      },
+      "semantics": "Two actual views of the same reading place, including the same book and bench details.",
+      "visualReview": "pending-real-minimum",
+      "newProviderCall": false
+    }
+  }
+}

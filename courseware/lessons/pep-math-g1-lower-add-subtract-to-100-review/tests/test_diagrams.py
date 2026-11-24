@@ -52,6 +52,15 @@ class ReviewDiagramsTest(unittest.TestCase):
         self.assertEqual((rods.call_count, squares.call_count), (5, 14))
         self.assertEqual(sum(call.kwargs.get("fill") == "#9d372b" for call in strokes.call_args_list), 7)
 
+    def test_all_trip_options_account_for_the_same_boxes(self):
+        box, cart = Image.new("RGBA", (8, 8)), Image.new("RGBA", (8, 8))
+        for count in diagrams.CHECK_TRIPS:
+            with patch.object(diagrams, "paste_sprite") as paste:
+                diagrams.trips(box, cart, 28, 7, count, conserve_total=True)
+            sprites = [call.args[1] for call in paste.call_args_list[2:]]
+            self.assertEqual(sum(sprite is box for sprite in sprites), 28)
+            self.assertEqual(sum(sprite is cart for sprite in sprites), count)
+
     def test_pictures_match_registered_hash_and_dimensions(self):
         manifest = json.loads((LESSON / "asset-sources.json").read_text())
         for asset in [*manifest["plates"].values(), *manifest["assets"].values()]:

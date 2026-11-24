@@ -10,7 +10,7 @@ const fallback={loose2:"2",loose3:"3",loose4:"4",loose6:"6",loose7:"7",
 const hints=["先看它是成条，还是散的。","看托盘图，从卡后面推。"];
 const cues=(goal)=>({goal,hint:"sort-hint",hint2:"sort-help",praise:"sort-praise"});
 
-K.ready({title:"整条散贴分开送",sub:"先看是一条条还是一枚枚。从图卡背后推，送到同类托盘。"});
+K.ready({title:"整条散贴分开送",sub:"先看是一条条还是一枚枚。从图卡背后推，送到同类托盘。",img:"__IMG:sort-yard__"});
 
 const levels=[
   {

@@ -1,0 +1,1494 @@
+{
+  "schemaVersion": "mira.courseware.pending-art-plan.v1",
+  "lesson": "pep-math-g1-lower-subtract-no-regrouping",
+  "status": "waiting_for_disk_and_imagegen",
+  "countDefinition": "每整盘恰有十个清楚盆位，散盆逐个排列；代码生成整盘和散盆的数量，不依赖模型计数。",
+  "plannedImages": [
+    {
+      "key": "seedling-station-welcome",
+      "uses": [
+        "seedling-station"
+      ],
+      "semantics": {
+        "originalImagegen": "种苗站的工作台和两位孩子，不出现确定数量；前景用代码精确摆种苗",
+        "before": {
+          "value": 57,
+          "tens": 5,
+          "ones": 7
+        },
+        "removed": {
+          "value": 4,
+          "tens": 0,
+          "ones": 4
+        },
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "model-10",
+      "uses": [
+        "read-the-trays"
+      ],
+      "semantics": {
+        "value": 10,
+        "tens": 1,
+        "ones": 0
+      }
+    },
+    {
+      "key": "model-57",
+      "uses": [
+        "read-the-trays",
+        "take-away-ones",
+        "take-away-tens",
+        "take-both-units"
+      ],
+      "semantics": {
+        "value": 57,
+        "tens": 5,
+        "ones": 7
+      }
+    },
+    {
+      "key": "step-57-minus-4",
+      "uses": [
+        "take-away-ones"
+      ],
+      "semantics": {
+        "kind": "subtraction-sequence",
+        "before": {
+          "value": 57,
+          "tens": 5,
+          "ones": 7
+        },
+        "removed": {
+          "value": 4,
+          "tens": 0,
+          "ones": 4
+        },
+        "left": {
+          "value": 53,
+          "tens": 5,
+          "ones": 3
+        },
+        "representation": "取走份由箭头移出，原有、取走、剩余分画；不在原有份上重复加画。"
+      }
+    },
+    {
+      "key": "step-57-minus-40",
+      "uses": [
+        "take-away-tens"
+      ],
+      "semantics": {
+        "kind": "subtraction-sequence",
+        "before": {
+          "value": 57,
+          "tens": 5,
+          "ones": 7
+        },
+        "removed": {
+          "value": 40,
+          "tens": 4,
+          "ones": 0
+        },
+        "left": {
+          "value": 17,
+          "tens": 1,
+          "ones": 7
+        },
+        "representation": "取走份由箭头移出，原有、取走、剩余分画；不在原有份上重复加画。"
+      }
+    },
+    {
+      "key": "step-57-minus-24",
+      "uses": [
+        "take-both-units"
+      ],
+      "semantics": {
+        "kind": "subtraction-sequence",
+        "before": {
+          "value": 57,
+          "tens": 5,
+          "ones": 7
+        },
+        "removed": {
+          "value": 24,
+          "tens": 2,
+          "ones": 4
+        },
+        "left": {
+          "value": 33,
+          "tens": 3,
+          "ones": 3
+        },
+        "representation": "取走份由箭头移出，原有、取走、剩余分画；不在原有份上重复加画。"
+      }
+    },
+    {
+      "key": "before-46",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 46,
+        "tens": 4,
+        "ones": 6,
+        "role": "订单开始时原有量"
+      }
+    },
+    {
+      "key": "before-58",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 58,
+        "tens": 5,
+        "ones": 8,
+        "role": "订单开始时原有量"
+      }
+    },
+    {
+      "key": "before-65",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 65,
+        "tens": 6,
+        "ones": 5,
+        "role": "订单开始时原有量"
+      }
+    },
+    {
+      "key": "before-68",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 68,
+        "tens": 6,
+        "ones": 8,
+        "role": "订单开始时原有量"
+      }
+    },
+    {
+      "key": "before-76",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 76,
+        "tens": 7,
+        "ones": 6,
+        "role": "订单开始时原有量"
+      }
+    },
+    {
+      "key": "before-82",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 82,
+        "tens": 8,
+        "ones": 2,
+        "role": "订单开始时原有量"
+      }
+    },
+    {
+      "key": "before-97",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 97,
+        "tens": 9,
+        "ones": 7,
+        "role": "订单开始时原有量"
+      }
+    },
+    {
+      "key": "quantity-2",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 2,
+        "tens": 0,
+        "ones": 2,
+        "role": "从货架里取走的量"
+      }
+    },
+    {
+      "key": "quantity-20",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 20,
+        "tens": 2,
+        "ones": 0,
+        "role": "从货架里取走的量"
+      }
+    },
+    {
+      "key": "quantity-25",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 25,
+        "tens": 2,
+        "ones": 5,
+        "role": "从货架里取走的量"
+      }
+    },
+    {
+      "key": "quantity-3",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 3,
+        "tens": 0,
+        "ones": 3,
+        "role": "从货架里取走的量"
+      }
+    },
+    {
+      "key": "quantity-30",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 30,
+        "tens": 3,
+        "ones": 0,
+        "role": "从货架里取走的量"
+      }
+    },
+    {
+      "key": "quantity-34",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 34,
+        "tens": 3,
+        "ones": 4,
+        "role": "从货架里取走的量"
+      }
+    },
+    {
+      "key": "quantity-4",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 4,
+        "tens": 0,
+        "ones": 4,
+        "role": "从货架里取走的量"
+      }
+    },
+    {
+      "key": "quantity-40",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 40,
+        "tens": 4,
+        "ones": 0,
+        "role": "从货架里取走的量"
+      }
+    },
+    {
+      "key": "quantity-43",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 43,
+        "tens": 4,
+        "ones": 3,
+        "role": "从货架里取走的量"
+      }
+    },
+    {
+      "key": "quantity-52",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 52,
+        "tens": 5,
+        "ones": 2,
+        "role": "从货架里取走的量"
+      }
+    },
+    {
+      "key": "quantity-6",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 6,
+        "tens": 0,
+        "ones": 6,
+        "role": "从货架里取走的量"
+      }
+    },
+    {
+      "key": "remaining-35",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 35,
+        "tens": 3,
+        "ones": 5,
+        "role": "完成上一单的架上余量，绿色角章"
+      }
+    },
+    {
+      "key": "remaining-42",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 42,
+        "tens": 4,
+        "ones": 2,
+        "role": "完成上一单的架上余量，绿色角章"
+      }
+    },
+    {
+      "key": "remaining-43",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 43,
+        "tens": 4,
+        "ones": 3,
+        "role": "完成上一单的架上余量，绿色角章"
+      }
+    },
+    {
+      "key": "remaining-44",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 44,
+        "tens": 4,
+        "ones": 4,
+        "role": "完成上一单的架上余量，绿色角章"
+      }
+    },
+    {
+      "key": "remaining-52",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 52,
+        "tens": 5,
+        "ones": 2,
+        "role": "完成上一单的架上余量，绿色角章"
+      }
+    },
+    {
+      "key": "remaining-54",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "value": 54,
+        "tens": 5,
+        "ones": 4,
+        "role": "完成上一单的架上余量，绿色角章"
+      }
+    },
+    {
+      "key": "seedling-badge",
+      "uses": [
+        "deliver-the-removed-share",
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      }
+    },
+    {
+      "key": "seedling-cart",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      }
+    },
+    {
+      "key": "seedling-delivery-yard",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      }
+    },
+    {
+      "key": "seedling-traffic",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      }
+    },
+    {
+      "key": "station-flower",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      }
+    },
+    {
+      "key": "station-leaf",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      }
+    },
+    {
+      "key": "station-sun",
+      "uses": [
+        "deliver-the-removed-share"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      }
+    },
+    {
+      "key": "step-68-minus-8",
+      "uses": [
+        "zero-in-one-place"
+      ],
+      "semantics": {
+        "kind": "subtraction-sequence",
+        "before": {
+          "value": 68,
+          "tens": 6,
+          "ones": 8
+        },
+        "removed": {
+          "value": 8,
+          "tens": 0,
+          "ones": 8
+        },
+        "left": {
+          "value": 60,
+          "tens": 6,
+          "ones": 0
+        },
+        "representation": "取走份由箭头移出，原有、取走、剩余分画；不在原有份上重复加画。"
+      }
+    },
+    {
+      "key": "step-68-minus-60",
+      "uses": [
+        "zero-in-one-place"
+      ],
+      "semantics": {
+        "kind": "subtraction-sequence",
+        "before": {
+          "value": 68,
+          "tens": 6,
+          "ones": 8
+        },
+        "removed": {
+          "value": 60,
+          "tens": 6,
+          "ones": 0
+        },
+        "left": {
+          "value": 8,
+          "tens": 0,
+          "ones": 8
+        },
+        "representation": "取走份由箭头移出，原有、取走、剩余分画；不在原有份上重复加画。"
+      }
+    },
+    {
+      "key": "problem-39-minus-3",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 39,
+          "tens": 3,
+          "ones": 9
+        },
+        "removed": {
+          "value": 3,
+          "tens": 0,
+          "ones": 3
+        },
+        "format": "problem",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "problem-46-minus-30",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 46,
+          "tens": 4,
+          "ones": 6
+        },
+        "removed": {
+          "value": 30,
+          "tens": 3,
+          "ones": 0
+        },
+        "format": "problem",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "problem-66-minus-6",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 66,
+          "tens": 6,
+          "ones": 6
+        },
+        "removed": {
+          "value": 6,
+          "tens": 0,
+          "ones": 6
+        },
+        "format": "problem",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "problem-66-minus-60",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 66,
+          "tens": 6,
+          "ones": 6
+        },
+        "removed": {
+          "value": 60,
+          "tens": 6,
+          "ones": 0
+        },
+        "format": "problem",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "problem-68-minus-23",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 68,
+          "tens": 6,
+          "ones": 8
+        },
+        "removed": {
+          "value": 23,
+          "tens": 2,
+          "ones": 3
+        },
+        "format": "problem",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "problem-77-minus-24",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 77,
+          "tens": 7,
+          "ones": 7
+        },
+        "removed": {
+          "value": 24,
+          "tens": 2,
+          "ones": 4
+        },
+        "format": "problem",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "problem-86-minus-25",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 86,
+          "tens": 8,
+          "ones": 6
+        },
+        "removed": {
+          "value": 25,
+          "tens": 2,
+          "ones": 5
+        },
+        "format": "problem",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "problem-94-minus-53",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 94,
+          "tens": 9,
+          "ones": 4
+        },
+        "removed": {
+          "value": 53,
+          "tens": 5,
+          "ones": 3
+        },
+        "format": "problem",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "seedling-marble",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      }
+    },
+    {
+      "key": "seedling-marble-yard",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "originalImagegen": "原创苗圃底图、角色或花朵/太阳/叶子站图标，统一色系，画面不放示意数字。"
+      }
+    },
+    {
+      "key": "shot-39-minus-3",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 39,
+          "tens": 3,
+          "ones": 9
+        },
+        "removed": {
+          "value": 3,
+          "tens": 0,
+          "ones": 3
+        },
+        "format": "shot",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "shot-46-minus-30",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 46,
+          "tens": 4,
+          "ones": 6
+        },
+        "removed": {
+          "value": 30,
+          "tens": 3,
+          "ones": 0
+        },
+        "format": "shot",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "shot-66-minus-6",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 66,
+          "tens": 6,
+          "ones": 6
+        },
+        "removed": {
+          "value": 6,
+          "tens": 0,
+          "ones": 6
+        },
+        "format": "shot",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "shot-66-minus-60",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 66,
+          "tens": 6,
+          "ones": 6
+        },
+        "removed": {
+          "value": 60,
+          "tens": 6,
+          "ones": 0
+        },
+        "format": "shot",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "shot-68-minus-23",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 68,
+          "tens": 6,
+          "ones": 8
+        },
+        "removed": {
+          "value": 23,
+          "tens": 2,
+          "ones": 3
+        },
+        "format": "shot",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "shot-77-minus-24",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 77,
+          "tens": 7,
+          "ones": 7
+        },
+        "removed": {
+          "value": 24,
+          "tens": 2,
+          "ones": 4
+        },
+        "format": "shot",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "shot-86-minus-25",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 86,
+          "tens": 8,
+          "ones": 6
+        },
+        "removed": {
+          "value": 25,
+          "tens": 2,
+          "ones": 5
+        },
+        "format": "shot",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "shot-94-minus-53",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "before": {
+          "value": 94,
+          "tens": 9,
+          "ones": 4
+        },
+        "removed": {
+          "value": 53,
+          "tens": 5,
+          "ones": 3
+        },
+        "format": "shot",
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "target-16",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 16,
+        "tens": 1,
+        "ones": 6,
+        "role": "可选剩余图"
+      }
+    },
+    {
+      "key": "target-34",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 34,
+        "tens": 3,
+        "ones": 4,
+        "role": "可选剩余图"
+      }
+    },
+    {
+      "key": "target-36",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 36,
+        "tens": 3,
+        "ones": 6,
+        "role": "可选剩余图"
+      }
+    },
+    {
+      "key": "target-41",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 41,
+        "tens": 4,
+        "ones": 1,
+        "role": "可选剩余图"
+      }
+    },
+    {
+      "key": "target-45",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 45,
+        "tens": 4,
+        "ones": 5,
+        "role": "可选剩余图"
+      }
+    },
+    {
+      "key": "target-53",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 53,
+        "tens": 5,
+        "ones": 3,
+        "role": "可选剩余图"
+      }
+    },
+    {
+      "key": "target-57",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 57,
+        "tens": 5,
+        "ones": 7,
+        "role": "可选剩余图"
+      }
+    },
+    {
+      "key": "target-6",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 6,
+        "tens": 0,
+        "ones": 6,
+        "role": "可选剩余图"
+      }
+    },
+    {
+      "key": "target-60",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 60,
+        "tens": 6,
+        "ones": 0,
+        "role": "可选剩余图"
+      }
+    },
+    {
+      "key": "target-61",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 61,
+        "tens": 6,
+        "ones": 1,
+        "role": "可选剩余图"
+      }
+    },
+    {
+      "key": "target-65",
+      "uses": [
+        "aim-at-whats-left"
+      ],
+      "semantics": {
+        "value": 65,
+        "tens": 6,
+        "ones": 5,
+        "role": "可选剩余图"
+      }
+    },
+    {
+      "key": "check-1-task",
+      "uses": [
+        "nob-q1"
+      ],
+      "semantics": {
+        "kind": "quiz operands",
+        "groups": [
+          {
+            "value": 43,
+            "tens": 4,
+            "ones": 3
+          },
+          {
+            "value": 2,
+            "tens": 0,
+            "ones": 2
+          }
+        ],
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "check-1-card-1",
+      "uses": [
+        "nob-q1"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 41,
+            "tens": 4,
+            "ones": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-1-card-2",
+      "uses": [
+        "nob-q1"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 23,
+            "tens": 2,
+            "ones": 3
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-1-card-3",
+      "uses": [
+        "nob-q1"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 42,
+            "tens": 4,
+            "ones": 2
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-2-task",
+      "uses": [
+        "nob-q2"
+      ],
+      "semantics": {
+        "kind": "quiz operands",
+        "groups": [
+          {
+            "value": 74,
+            "tens": 7,
+            "ones": 4
+          },
+          {
+            "value": 30,
+            "tens": 3,
+            "ones": 0
+          }
+        ],
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "check-2-card-1",
+      "uses": [
+        "nob-q2"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 71,
+            "tens": 7,
+            "ones": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-2-card-2",
+      "uses": [
+        "nob-q2"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 44,
+            "tens": 4,
+            "ones": 4
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-2-card-3",
+      "uses": [
+        "nob-q2"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 47,
+            "tens": 4,
+            "ones": 7
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-3-task",
+      "uses": [
+        "nob-q3"
+      ],
+      "semantics": {
+        "kind": "quiz operands",
+        "groups": [
+          {
+            "value": 85,
+            "tens": 8,
+            "ones": 5
+          },
+          {
+            "value": 42,
+            "tens": 4,
+            "ones": 2
+          }
+        ],
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "check-3-card-1",
+      "uses": [
+        "nob-q3"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 47,
+            "tens": 4,
+            "ones": 7
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-3-card-2",
+      "uses": [
+        "nob-q3"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 45,
+            "tens": 4,
+            "ones": 5
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-3-card-3",
+      "uses": [
+        "nob-q3"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 43,
+            "tens": 4,
+            "ones": 3
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-4-task",
+      "uses": [
+        "nob-q4"
+      ],
+      "semantics": {
+        "kind": "quiz operands",
+        "groups": [
+          {
+            "value": 69,
+            "tens": 6,
+            "ones": 9
+          },
+          {
+            "value": 9,
+            "tens": 0,
+            "ones": 9
+          }
+        ],
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "check-4-card-1",
+      "uses": [
+        "nob-q4"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 60,
+            "tens": 6,
+            "ones": 0
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-4-card-2",
+      "uses": [
+        "nob-q4"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 9,
+            "tens": 0,
+            "ones": 9
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-4-card-3",
+      "uses": [
+        "nob-q4"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 6,
+            "tens": 0,
+            "ones": 6
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-5-task",
+      "uses": [
+        "nob-q5"
+      ],
+      "semantics": {
+        "kind": "quiz operands",
+        "groups": [
+          [
+            {
+              "value": 96,
+              "tens": 9,
+              "ones": 6
+            },
+            {
+              "value": 4,
+              "tens": 0,
+              "ones": 4
+            }
+          ],
+          [
+            {
+              "value": 96,
+              "tens": 9,
+              "ones": 6
+            },
+            {
+              "value": 40,
+              "tens": 4,
+              "ones": 0
+            }
+          ]
+        ],
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "check-5-card-1",
+      "uses": [
+        "nob-q5"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 56,
+            "tens": 5,
+            "ones": 6
+          },
+          {
+            "value": 92,
+            "tens": 9,
+            "ones": 2
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-5-card-2",
+      "uses": [
+        "nob-q5"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 92,
+            "tens": 9,
+            "ones": 2
+          },
+          {
+            "value": 92,
+            "tens": 9,
+            "ones": 2
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-5-card-3",
+      "uses": [
+        "nob-q5"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 92,
+            "tens": 9,
+            "ones": 2
+          },
+          {
+            "value": 56,
+            "tens": 5,
+            "ones": 6
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-6-task",
+      "uses": [
+        "nob-q6"
+      ],
+      "semantics": {
+        "kind": "quiz operands",
+        "groups": [
+          {
+            "value": 82,
+            "tens": 8,
+            "ones": 2
+          },
+          {
+            "value": 31,
+            "tens": 3,
+            "ones": 1
+          }
+        ],
+        "resultVisible": false
+      }
+    },
+    {
+      "key": "check-6-card-1",
+      "uses": [
+        "nob-q6"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 50,
+            "tens": 5,
+            "ones": 0
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-6-card-2",
+      "uses": [
+        "nob-q6"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 51,
+            "tens": 5,
+            "ones": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "check-6-card-3",
+      "uses": [
+        "nob-q6"
+      ],
+      "semantics": {
+        "kind": "quiz answer model",
+        "distinctArt": true,
+        "values": [
+          {
+            "value": 61,
+            "tens": 6,
+            "ones": 1
+          }
+        ]
+      }
+    },
+    {
+      "key": "seedling-review-map",
+      "uses": [
+        "explain-the-remainder"
+      ],
+      "semantics": {
+        "originalImagegen": "原创种苗站收尾画面，三个独立示意卡",
+        "examples": [
+          {
+            "value": 4,
+            "tens": 0,
+            "ones": 4
+          },
+          {
+            "value": 40,
+            "tens": 4,
+            "ones": 0
+          },
+          {
+            "value": 24,
+            "tens": 2,
+            "ones": 4
+          }
+        ]
+      }
+    }
+  ],
+  "formalImages": 0
+}

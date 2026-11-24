@@ -4,11 +4,13 @@ import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import os from 'node:os';
 import {createRequire} from 'node:module';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {fileURLToPath} from 'node:url';
 import {ROOT, readConfig, clientFor} from '../../openmaic-runtime/scripts/course-storage.mjs';
+import {uploadMultipart} from './backup_multipart.mjs';
 
 const require = createRequire(path.join(ROOT, 'openmaic-runtime/.runtime/OpenMAIC/package.json'));
 const {HeadObjectCommand, PutObjectCommand, GetObjectCommand} = require('@aws-sdk/client-s3');
@@ -19,6 +21,13 @@ const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const identity = c => ({endpoint: new URL(c.endpoint).origin, bucket: c.bucket, region: c.region});
 const absent = e => e?.$metadata?.httpStatusCode === 404 || ['NotFound', 'NoSuchKey'].includes(e?.name);
 const validHash = x => typeof x === 'string' && /^[a-f0-9]{64}$/.test(x);
+export function backupClientOptions(config, environment = process.env, interfaces = os.networkInterfaces()) {
+  const name = environment.MIRA_BACKUP_NETWORK_INTERFACE;
+  if (!name || config.provider !== 'tencent-cos') return {maxAttempts: 1};
+  const address = interfaces[name]?.find(item => item.family === 'IPv4' && !item.internal)?.address;
+  if (!address) throw Error('Requested backup network interface is unavailable');
+  return {maxAttempts: 1, localAddress: address};
+}
 const allowedPath = p => typeof p === 'string' && !/[\\\x00-\x1f\x7f]/.test(p)
   && !path.posix.isAbsolute(p) && p.split('/').every(x => x && x !== '.' && x !== '..')
   && (['courseware-sources.zip', 'backup-receipt.json'].includes(p)
@@ -126,7 +135,7 @@ export async function uploadBackup(directory, dependencies = {}) {
       if (!matches) throw Error('Local backup differs from the primary recovery receipt');
     }
     const config = dependencies.config || readConfig();
-    const client = dependencies.client || clientFor(config, {maxAttempts: 1});
+    const client = dependencies.client || clientFor(config, backupClientOptions(config));
     const verified = [];
     for (const file of receipt.files) {
       const filename = path.join(directory, file.path);
@@ -134,6 +143,9 @@ export async function uploadBackup(directory, dependencies = {}) {
       if (local.sha256 !== file.sha256 || local.byteSize !== file.byteSize) throw Error('Backup source changed');
       let remote = await head(client, config, file.objectKey);
       if (!remote) {
+        if (config.provider === 'tencent-cos' && file.byteSize >= 8 * 1024 ** 2) {
+          await uploadMultipart(filename, file, config, client);
+        } else {
         const body = fs.createReadStream(filename, {flags: fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW});
         try {
           await client.send(new PutObjectCommand({Bucket: config.bucket, Key: file.objectKey, Body: body,
@@ -141,6 +153,7 @@ export async function uploadBackup(directory, dependencies = {}) {
             ContentType: file.path.endsWith('.json') ? 'application/json' : file.path.endsWith('.gz') ? 'application/gzip' : 'application/zip',
             ...(config.provider === 'tencent-cos' ? {ServerSideEncryption: 'AES256'} : {})}));
         } finally { body.destroy(); }
+        }
         remote = await head(client, config, file.objectKey);
       }
       verified.push(await verifyObject(client, config, file, remote, undefined, dependencies.requireVersionedEncryption));
@@ -159,7 +172,7 @@ export async function fetchBackup(receipt, destination, dependencies = {}) {
   // Exclusive creation prevents an existing recovery tree from being overwritten.
   await fsp.mkdir(destination, {mode: 0o700});
   const config = dependencies.config || readConfig();
-  const client = dependencies.client || clientFor(config, {maxAttempts: 1});
+  const client = dependencies.client || clientFor(config, backupClientOptions(config));
   const files = [];
   for (const file of receipt.files) {
     const remote = await head(client, config, file.objectKey);

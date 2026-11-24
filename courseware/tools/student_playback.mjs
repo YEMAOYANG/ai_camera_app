@@ -10,6 +10,7 @@ const student = 'http://localhost:3000';
 const runtime = 'http://localhost:3100';
 const textbookId = /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,79}$/;
 const sha256Hex = /^[a-f0-9]{64}$/;
+const publishedDirectoryPolicyVersion = 2;
 const previewBindingSchema = 'mira.courseware.preview-binding.v1';
 const verifiedPreviewSchema = 'mira.courseware.verified-preview-playback.v1';
 const verifiedLoopbackPreviewSchema = 'mira.courseware.verified-loopback-preview-projection.v1';
@@ -31,7 +32,8 @@ function directoryId(query, name) {
   return values[0];
 }
 
-export async function observeDirectoryCourse(page, directoryQuery, nodeId, contentKey) {
+export async function observeDirectoryCourse(page, directoryQuery, nodeId, contentKey, directoryAccessPolicyVersion = 1) {
+  assert.ok([1, publishedDirectoryPolicyVersion].includes(directoryAccessPolicyVersion), 'Invalid directory access policy version');
   const query = new URLSearchParams(directoryQuery);
   const editionId = directoryId(query, 'editionId');
   const revisionId = directoryId(query, 'revisionId');
@@ -63,14 +65,23 @@ export async function observeDirectoryCourse(page, directoryQuery, nodeId, conte
   const entry = course.entry;
   assert.ok(entry === undefined || (typeof entry === 'string' && textbookId.test(entry)),
     'Invalid textbook lesson entry');
+  if (directoryAccessPolicyVersion === publishedDirectoryPolicyVersion) {
+    assert.ok(detail.selected === false && detail.accessMode === 'published',
+      'Textbook directory did not report unselected published access');
+    assert.ok(entry === undefined || entry === nodeId, 'Published textbook entry does not match the requested lesson');
+    Object.assign(directoryIdentity, { unitId, contentKey, accessMode: detail.accessMode,
+      ...(entry === undefined ? {} : { entry }) });
+  }
   return { directoryIdentity, unitId, entry, href: textbookCoursePath(contentKey, entry) };
 }
 
-export function validateDirectoryLaunch(launch, directory, contentKey) {
+export function validateDirectoryLaunch(launch, directory, contentKey, directoryAccessPolicyVersion = 1) {
   const { directoryIdentity: { editionId, revisionId }, unitId, entry } = directory;
+  const entryMatches = directoryAccessPolicyVersion === publishedDirectoryPolicyVersion
+    ? launch?.entry === entry : entry === undefined || launch?.entry === entry;
   assert.ok(launch?.ok === true && launch.editionId === editionId && launch.revisionId === revisionId
     && launch.unitId === unitId && launch.contentKey === contentKey
-    && (entry === undefined || launch.entry === entry), 'Student launch does not match the verified directory lesson');
+    && entryMatches, 'Student launch does not match the verified directory lesson');
 }
 
 /** Read the private binding produced when staging this direct preview alias. */
@@ -143,17 +154,25 @@ export async function installPrivatePreviewProgress(context, { runtimeOrigin = r
   });
 }
 
-export async function observePlayback({ contentKey, classroomId, previewStage, directoryQuery, nodeId, previewBindingPath },
-  { launchBrowser = options => chromium.launch(options) } = {}) {
+async function readStudentFixture() {
+  assert.equal((await stat(fixture)).mode & 0o077, 0, 'Fixture must be private');
+  return JSON.parse(await readFile(fixture, 'utf8'));
+}
+
+export async function observePlayback({ contentKey, classroomId, previewStage, directoryQuery, nodeId, previewBindingPath,
+  directoryAccessPolicyVersion = 1 }, { launchBrowser = options => chromium.launch(options), readFixture = readStudentFixture } = {}) {
   assert.ok(previewStage ? /^[\w-]+$/.test(previewStage)
     : /^[a-f0-9]{64}$/.test(contentKey) && classroomId === 'tbpub_' + contentKey.slice(0, 24),
   'Invalid classroom identity');
   assert.ok(nodeId === undefined || (!previewStage && directoryQuery), 'A lesson node requires a directory query');
+  assert.ok([1, publishedDirectoryPolicyVersion].includes(directoryAccessPolicyVersion), 'Invalid directory access policy version');
+  const publishedDirectory = directoryAccessPolicyVersion === publishedDirectoryPolicyVersion;
+  assert.ok(!publishedDirectory || (!previewStage && directoryQuery && nodeId),
+    'Published directory policy requires a real textbook lesson and directory');
   assert.ok(previewBindingPath === undefined || (previewStage && !/^(?:tbpub_|tbprev_|omclass_)/.test(previewStage)),
     'A preview binding requires a direct preview');
   const previewBinding = previewBindingPath === undefined ? null : await readPreviewBinding(previewBindingPath, previewStage);
-  const storageState = previewStage ? undefined : JSON.parse(await readFile(fixture, 'utf8'));
-  if (storageState) assert.equal((await stat(fixture)).mode & 0o077, 0, 'Fixture must be private');
+  const storageState = previewStage ? undefined : await readFixture();
   const browser = await launchBrowser({ channel: 'chrome' });
   let phase = 'opening classroom';
   try {
@@ -189,7 +208,8 @@ export async function observePlayback({ contentKey, classroomId, previewStage, d
       && (nodeId === undefined || new URL(response.url()).origin === student)
       && pathOf(response.url()) === '/api' + coursePath + '/launch', { timeout: 45000 });
     launchResponse?.catch(() => {});
-    const directoryResponse = nodeId === undefined ? null : observeDirectoryCourse(page, directoryQuery, nodeId, contentKey);
+    const directoryResponse = nodeId === undefined ? null : observeDirectoryCourse(page, directoryQuery, nodeId, contentKey,
+      directoryAccessPolicyVersion);
     directoryResponse?.catch(() => {});
     const classroomResponse = previewBinding ? observePreviewClassroom(page, previewBinding) : null;
     classroomResponse?.catch(() => {});
@@ -198,12 +218,15 @@ export async function observePlayback({ contentKey, classroomId, previewStage, d
     const verifiedPreview = classroomResponse ? await classroomResponse : null;
     let classroom = page;
     let directory;
+    let directoryHref;
+    let launchBinding;
+    let classroomPath;
     if (launchResponse) {
       if (directoryQuery) {
         if (directoryResponse) {
           phase = 'verifying the textbook directory response';
           directory = await directoryResponse;
-          assert.equal(directory.directoryIdentity.selected, true, 'This textbook is not selected for the student');
+          if (!publishedDirectory) assert.equal(directory.directoryIdentity.selected, true, 'This textbook is not selected for the student');
         }
         phase = 'opening lesson from the directory';
         // The picture view only renders one screen of cards. The full
@@ -215,15 +238,32 @@ export async function observePlayback({ contentKey, classroomId, previewStage, d
         const courseLink = directory
           ? page.getByRole('region', { name: '完整目录', exact: true }).locator(`a[href="${directory.href}"]`).first()
           : page.locator(`a[href="${coursePath}"], a[href^="${coursePath}?"]`).first();
+        if (publishedDirectory) {
+          directoryHref = await courseLink.getAttribute('href', { timeout: 30000 });
+          assert.equal(directoryHref, directory.href, 'Published textbook link does not match the verified directory lesson');
+        }
         await courseLink.click({ timeout: 30000 });
       }
       phase = 'student launch';
       const launch = await launchResponse;
       assert.equal(launch.status(), 200, 'Student launch failed');
-      if (directory) validateDirectoryLaunch(await launch.json(), directory, contentKey);
+      if (directory) {
+        const payload = await launch.json();
+        validateDirectoryLaunch(payload, directory, contentKey, directoryAccessPolicyVersion);
+        if (publishedDirectory) {
+          const { editionId, revisionId, unitId, contentKey, entry } = payload;
+          launchBinding = { editionId, revisionId, unitId, contentKey, ...(entry === undefined ? {} : { entry }),
+            path: pathOf(launch.url()), method: launch.request().method(), httpStatus: launch.status() };
+        }
+      }
       phase = 'classroom frame';
       const iframe = page.locator(`iframe.textbook-classroom-frame[src*="/classroom/${room}"]`);
       await iframe.waitFor({ state: 'attached', timeout: 30000 });
+      if (publishedDirectory) {
+        classroomPath = new URL(await iframe.getAttribute('src'), student).pathname;
+        assert.equal(classroomPath, '/classroom/' + room,
+          'Published textbook classroom frame does not match the launch');
+      }
       classroom = iframe.contentFrame();
     }
     phase = 'starting narration';
@@ -251,6 +291,7 @@ export async function observePlayback({ contentKey, classroomId, previewStage, d
     return { ok: true, classroomId: room, mode: previewStage ? 'student-chrome-preview' : 'student-launch',
       openedFromDirectory: Boolean(directoryQuery), recordedAudioPlayed: true,
       ...(directory ? { directoryIdentity: directory.directoryIdentity } : {}),
+      ...(publishedDirectory ? { directoryAccessPolicyVersion, directoryHref, launchBinding, classroomPath } : {}),
       ...(verifiedPreview ? { verifiedPreview } : {}),
       audioPath, audioSha256: sha256, audioBytes: raw.length, pageErrors };
   } catch (error) {
@@ -261,14 +302,19 @@ export async function observePlayback({ contentKey, classroomId, previewStage, d
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const [key, id, directoryQuery, nodeId] = process.argv.slice(2);
+  const [key, id, directoryQuery, nodeId, policyFlag, policyVersion] = process.argv.slice(2);
   try {
     if (key === '--preview' && directoryQuery !== undefined) {
       assert.ok(directoryQuery === '--binding' && nodeId && process.argv.length === 6,
         'Use --preview <stage> [--binding <private binding file>]');
     }
+    if (policyFlag !== undefined) {
+      assert.ok(key !== '--preview' && policyFlag === '--directory-access-policy-version'
+        && ['1', '2'].includes(policyVersion) && process.argv.length === 8, 'Invalid directory access policy option');
+    }
     console.log(JSON.stringify(await observePlayback(key === '--preview'
-      ? { previewStage: id, previewBindingPath: nodeId } : { contentKey: key, classroomId: id, directoryQuery, nodeId })));
+      ? { previewStage: id, previewBindingPath: nodeId } : { contentKey: key, classroomId: id, directoryQuery, nodeId,
+        directoryAccessPolicyVersion: policyVersion === undefined ? 1 : Number(policyVersion) })));
   } catch (error) {
     // Playwright diagnostics can contain authenticated URLs. Keep the receipt private
     // and report only a simple classification for browser transport exceptions.

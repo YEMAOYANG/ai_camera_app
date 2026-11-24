@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "mira.courseware.verification.v1",
+  "bodySha256": "a14cab77573b26cc66f7810112f35c70ae1bf9855e61698f0a4863df6772544e",
+  "notesSha256": "4bf1ae94cdebd08f017aa64ff491909e257772a5134166c213d6e4ce2441ea4f",
+  "speechChecked": 91,
+  "questionsChecked": 6,
+  "goalsChecked": 6,
+  "disagreements": [
+    {
+      "kind": "speech",
+      "id": "bring-the-balls-10",
+      "issue": "第9步演示后的私有截图显示载有两个篮球，但第12步还会设置 demo:false、level:1；现有截图没有展示交接后的状态，静音取证也未证明下一条实际播放的是地点口令。因此不能确认孩子接手时仍是送球阶段。"
+    }
+  ],
+  "verifier": {
+    "model": "gpt-6.1-terra",
+    "effort": "low",
+    "ranAt": "2026-11-21T23:21:18.183942+00:00"
+  },
+  "reusedEvidence": {
+    "schemaVersion": "mira.courseware.verification-delta-evidence.v1",
+    "sha256": "adf85782134acd2c1a8088165a4003140f62435953842570bfb6aeb8320aebb7",
+    "inputSha256": "916097289e5f44d95ddb5826a301dab37560a55c3db487d504845d6425c6694e",
+    "reviewedBodySha256": "a14cab77573b26cc66f7810112f35c70ae1bf9855e61698f0a4863df6772544e"
+  }
+}

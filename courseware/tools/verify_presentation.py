@@ -185,7 +185,8 @@ def _review(body, notes, media, prior, model, effort, change_kind):
     if original_receipt['disagreements']:
         raise ValueError('Presentation replay requires a passing original independent review')
     _require_presentation_change(prior['body'], body, change_kind)
-    requests = verify.build_requests(body, notes, media=media, teaching=True, strict_media=True)
+    requests = verify.build_requests(body, notes, media=media, teaching=True, strict_media=True,
+                                     speech_context_version=verify.speech_context_version(original))
     pictures = verify_delta._read_pictures(requests, media)
     if ([verify_delta._request_digest(request, old_pictures) for request in old_requests]
             != [verify_delta._request_digest(request, pictures) for request in requests]
@@ -224,7 +225,8 @@ def create_proof(*, body, notes, media, prior_body, prior_media, prior_evidence,
                  model=verify.VERIFIER_MODEL, effort=verify.VERIFIER_EFFORT, change_kind=STATIC_ANCHOR):
     if change_kind not in (STATIC_ANCHOR, HANDOFF_CLEANUP):
         raise ValueError('Unsupported presentation change kind')
-    old_requests = verify.build_requests(prior_body, notes, media=prior_media, teaching=True, strict_media=True)
+    old_requests = verify.build_requests(prior_body, notes, media=prior_media, teaching=True, strict_media=True,
+                                         speech_context_version=verify.speech_context_version(json.loads(prior_evidence)))
     old_pictures = verify_delta._read_pictures(old_requests, prior_media)
     verify_delta._verify_presentation_media(prior_body, prior_media, old_pictures)
     prior = {'body': prior_body, 'evidenceUtf8': prior_evidence.decode('utf-8'),

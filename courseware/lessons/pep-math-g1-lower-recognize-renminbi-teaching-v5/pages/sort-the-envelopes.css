@@ -1,0 +1,24 @@
+#sorting-money-strip {
+  position: fixed;
+  z-index: 8;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  pointer-events: none;
+  border: 1px solid #826747;
+  border-radius: 7px;
+  background: #fff6de;
+  color: #173a33;
+  font: 750 20px/1 system-ui, sans-serif;
+}
+#sorting-money-strip[hidden], #sorting-arrived[hidden] { display: none; }
+#sorting-current-money, #sorting-dock-money {
+  min-width: 56px;
+  padding: 2px 3px;
+  text-align: center;
+}
+.sorting-money-arrow { width: 23px; height: 22px; fill: none; stroke: #a25437; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#sorting-arrived { width: 22px; height: 22px; object-fit: contain; }
+#sorting-money-strip[data-placed='true'] { border: 2px solid #37835f; background: #e7efd8; }

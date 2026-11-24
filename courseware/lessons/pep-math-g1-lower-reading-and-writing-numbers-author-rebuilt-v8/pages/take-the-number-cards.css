@@ -1,0 +1,7 @@
+.rw-quantity,.rw-places,.rw-nearby{position:fixed;z-index:6;pointer-events:none;box-sizing:border-box;background:#fff8e9;border:1px solid #52745c;border-radius:5px}
+.rw-quantity,.rw-nearby{object-fit:contain;padding:2px}
+.rw-places{display:flex;gap:4px;padding:2px;align-items:stretch}
+.rw-places[hidden],.rw-quantity[hidden],.rw-nearby[hidden]{display:none}
+.rw-places span{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:3px;background:#f5dfb9;border-radius:3px}
+.rw-places small{font:700 10px/1 sans-serif;color:#385c48}
+.rw-places b{font:800 23px/1 sans-serif;color:#203e32;min-width:15px;text-align:center}

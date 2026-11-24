@@ -38,7 +38,10 @@ export async function homeworkTutorAudioRoute(request: NextRequest, p: HomeworkT
     const { response, refreshed } = await studentBackendRawRequest(request, `${backendPath(p)}/${p.turnId}/audio`, { cache: "no-store" });
     const contentType = response.headers.get("content-type") ?? "audio/wav";
     if (!/^audio\/(wav|mpeg|x-wav)(;|$)/i.test(contentType)) return new NextResponse(null, { status: 502 });
-    return applyRefreshedStudentSession(new NextResponse(response.body, { status: response.status, headers: { ...privateHeaders, "Content-Type": contentType } }), refreshed);
+    const headers = new Headers({ ...privateHeaders, "Content-Type": contentType });
+    const length = response.headers.get("content-length");
+    if (length && /^\d+$/.test(length) && !response.headers.has("content-encoding")) headers.set("Content-Length", length);
+    return applyRefreshedStudentSession(new NextResponse(response.body, { status: response.status, headers }), refreshed);
   } catch (error) { return studentRouteError(error, "老师的声音暂时没打开，请再听一次"); }
 }
 export async function homeworkTutorTranscribeRoute(request: NextRequest, p: HomeworkTutorParams) {

@@ -1,0 +1,1050 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "There's a pair of shorts under that duck.",
+  "description": "到海边失物台，听清衣物、位置与归属。",
+  "grade": 1,
+  "roster": {
+    "mia": {
+      "name": "Mia 老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Jennifer",
+      "avatar": "/teachers/coco-english-v1.png",
+      "color": "#557B76",
+      "persona": "先指图再用简短句子教孩子听清衣物、位置和归属。"
+    }
+  },
+  "images": {
+    "shore-cart": {
+      "file": "assets/shore-cart.png"
+    },
+    "shore-leo-short": {
+      "file": "assets/shore-leo-short.png"
+    },
+    "shore-leo": {
+      "file": "assets/shore-leo.png"
+    },
+    "shore-look-far": {
+      "file": "assets/shore-look-far-v5-readable.png"
+    },
+    "shore-navy-pair": {
+      "file": "assets/shore-navy-pair.png"
+    },
+    "shore-nina-short": {
+      "file": "assets/shore-nina-short.png"
+    },
+    "shore-nina": {
+      "file": "assets/shore-nina.png"
+    },
+    "shore-pick-beside": {
+      "file": "assets/shore-pick-beside.png"
+    },
+    "shore-pick-under": {
+      "file": "assets/shore-pick-under.png"
+    },
+    "shore-quiz-far-shoes": {
+      "file": "assets/shore-quiz-far-shoes-v10-reference.png"
+    },
+    "shore-quiz-far-socks": {
+      "file": "assets/shore-quiz-far-socks-v10-reference.png"
+    },
+    "shore-quiz-her-shoes": {
+      "file": "assets/shore-quiz-her-shoes.png"
+    },
+    "shore-quiz-her-socks": {
+      "file": "assets/shore-quiz-her-socks.png"
+    },
+    "shore-quiz-his-shoes": {
+      "file": "assets/shore-quiz-his-shoes.png"
+    },
+    "shore-quiz-mixed-shoes": {
+      "file": "assets/shore-quiz-mixed-shoes.png"
+    },
+    "shore-quiz-near-socks": {
+      "file": "assets/shore-quiz-near-socks-v10-reference.png"
+    },
+    "shore-quiz-one-shoe": {
+      "file": "assets/shore-quiz-one-shoe.png"
+    },
+    "shore-quiz-one-sock": {
+      "file": "assets/shore-quiz-one-sock.png"
+    },
+    "shore-quiz-pair-shoes": {
+      "file": "assets/shore-quiz-pair-shoes.png"
+    },
+    "shore-quiz-pair-socks": {
+      "file": "assets/shore-quiz-pair-socks.png"
+    },
+    "shore-quiz-shorts-above": {
+      "file": "assets/shore-quiz-shorts-above.png"
+    },
+    "shore-quiz-shorts-beside": {
+      "file": "assets/shore-quiz-shorts-beside.png"
+    },
+    "shore-quiz-shorts-under": {
+      "file": "assets/shore-quiz-shorts-under.png"
+    },
+    "shore-quiz-three-socks": {
+      "file": "assets/shore-quiz-three-socks.png"
+    },
+    "shore-quiz-two-shorts": {
+      "file": "assets/shore-quiz-two-shorts.png"
+    },
+    "shore-shirt": {
+      "file": "assets/shore-shirt.png"
+    },
+    "shore-shoe": {
+      "file": "assets/shore-shoe.png"
+    },
+    "shore-shoes": {
+      "file": "assets/shore-shoes.png"
+    },
+    "shore-shorts-beside": {
+      "file": "assets/shore-shorts-beside.png"
+    },
+    "shore-shorts-under": {
+      "file": "assets/shore-shorts-under.png"
+    },
+    "shore-socks": {
+      "file": "assets/shore-socks.png"
+    },
+    "shore-stage": {
+      "file": "assets/shore-stage.png"
+    },
+    "shore-sticker": {
+      "file": "assets/shore-sticker.png"
+    },
+    "shore-teal-shorts": {
+      "file": "assets/shore-teal-shorts.png"
+    },
+    "shore-traffic": {
+      "file": "assets/shore-traffic.png"
+    },
+    "shore-van-run": {
+      "file": "assets/shore-van-run.png"
+    },
+    "shore-van": {
+      "file": "assets/shore-van.png"
+    },
+    "shore-quiz-one-shorts": {
+      "file": "assets/shore-quiz-one-shorts.png"
+    },
+    "shore-quiz-one-shirt": {
+      "file": "assets/shore-quiz-one-shirt.png"
+    },
+    "shore-booth-clothes": {
+      "file": "assets/shore-booth-clothes-v5.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "at-the-booth",
+      "type": "slide",
+      "title": "海边失物台，今天你值班",
+      "template": "title-picture",
+      "data": {
+        "title": "海边失物台，今天你值班",
+        "picture": "shore-booth-clothes",
+        "caption": "找衣物，再找主人。"
+      },
+      "script": [
+        {
+          "say": "今天我们在海边帮忙。有人来失物台找衣服。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看看这个棚子。捡到的东西可以拿到这里。"
+        },
+        {
+          "say": "在海边要和大人待在一起。我们在木栏这边帮忙。"
+        },
+        {
+          "say": "Clothes. 这些都是衣物。我们会看到好几种。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "先说在哪里找到的，再听是谁的。"
+        },
+        {
+          "say": "只说有衣服，来领的人还不知道去哪里找。"
+        },
+        {
+          "say": "接下来我们看一件和一组，学会说得更清楚。"
+        }
+      ]
+    },
+    {
+      "key": "meet-the-clothes",
+      "type": "slide",
+      "title": "一件衬衫，一条短裤",
+      "template": "two-columns",
+      "data": {
+        "title": "一件衬衫，一条短裤",
+        "left": {
+          "heading": "a shirt",
+          "body": "一件衬衫"
+        },
+        "left_picture": "shore-shirt",
+        "right": {
+          "heading": "a pair of shorts",
+          "body": "一条短裤"
+        },
+        "right_picture": "shore-teal-shorts"
+      },
+      "script": [
+        {
+          "say": "图里有两种衣服，先看看领口和裤腿。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边有领子，还有两只袖子。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "A shirt. It is a shirt."
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "整件可以拿起来，我们说一件衬衫。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看右边。两条裤腿连在同一个裤腰上。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "A pair of shorts."
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "从裤腰提起来，是完整的一条短裤。"
+        },
+        {
+          "say": "Shorts 听起来像复数。我们用这一组词说一条。"
+        },
+        {
+          "say": "要说那里有一条，听这一句。"
+        },
+        {
+          "say": "There's a pair of shorts."
+        }
+      ]
+    },
+    {
+      "key": "shoe-pairs",
+      "type": "slide",
+      "title": "两只配起来，才是一双",
+      "template": "two-columns",
+      "data": {
+        "title": "两只配起来，才是一双",
+        "left": {
+          "heading": "a pair of shoes",
+          "body": "同款两只，配一双。"
+        },
+        "left_picture": "shore-shoes",
+        "right": {
+          "heading": "a pair of socks",
+          "body": "也要有配对的两只。"
+        },
+        "right_picture": "shore-socks"
+      },
+      "script": [
+        {
+          "say": "鞋和袜要凑在一起穿。找出两只，才算一双。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图。一只、另一只，式样相同，可以配在一起。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "A pair of shoes."
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "左脚一只，右脚一只，两只能配着穿。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "袜子也一样。把同一款的两只放到一起。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "A pair of socks."
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "一只袜子还少了伙伴。两只配起来，才是一双。"
+        }
+      ]
+    },
+    {
+      "key": "catch-the-shoes",
+      "type": "interactive",
+      "title": "接鞋配成双",
+      "page": "catch-the-shoes",
+      "widgetType": "game",
+      "startImage": "shore-stage",
+      "script": [
+        {
+          "say": "失物台旁来了落鞋车。我们要把两只鞋配起来。"
+        },
+        {
+          "say": "先看老师接一次。等会儿，你听口令来接鞋。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#shore-catch-falling"
+        },
+        {
+          "say": "看这次一起落下几只。它们会落到左边亮线。"
+        },
+        {
+          "highlight": "#shore-catch-basket"
+        },
+        {
+          "say": "这个篮有两个空格，刚好能放下这一双。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "推车先开到亮线下，再等鞋落进篮。"
+        },
+        {
+          "highlight": "#demo-catch-pad"
+        },
+        {
+          "say": "点左右箭头挪车，双箭头可以换另一只篮。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "我先接一起落下的两只。这两只是一双。"
+        },
+        {
+          "say": "换你来。两只一起来，就找有两个空格的篮。"
+        },
+        {
+          "say": "要是已经有一只，另接一只就能配成双。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "接一双鞋，剩的一只放到另一篮。"
+        },
+        {
+          "say": "两篮都配成双。先接一只，再给它找伙伴。"
+        },
+        {
+          "say": "先数这一组有几只，再选放得下它们的篮子。"
+        },
+        {
+          "say": "先数空格，再把整组鞋接进篮。"
+        },
+        {
+          "say": "就算只掉下一只，也先看篮里还空着几格。"
+        },
+        {
+          "say": "做得好！可以给自己点个赞。"
+        }
+      ],
+      "gameAudio": {
+        "round-one": "catch-the-shoes-17",
+        "round-two": "catch-the-shoes-18",
+        "round-three": "catch-the-shoes-19",
+        "pair-hint": "catch-the-shoes-20",
+        "pair-help": "catch-the-shoes-21",
+        "pair-good": "catch-the-shoes-22"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "find-a-location",
+      "type": "slide",
+      "title": "先找到鸭子，再看短裤在哪",
+      "template": "two-columns",
+      "data": {
+        "title": "先找到鸭子，再看短裤在哪",
+        "left": {
+          "heading": "under that duck",
+          "body": "在那只鸭子下面。"
+        },
+        "left_picture": "shore-shorts-under",
+        "right": {
+          "heading": "over there",
+          "body": "在那边。"
+        },
+        "right_picture": "shore-look-far"
+      },
+      "script": [
+        {
+          "say": "有人问短裤在哪儿。我们能用鸭子帮他找到。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先指玩具鸭。往它正下面看，有一条青短裤。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "Under that duck."
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "Under 指在下面。先找那只鸭，才知道往哪儿看。"
+        },
+        {
+          "say": "There's a pair of shorts."
+        },
+        {
+          "say": "Under that duck. 现在把两段连起来试试。"
+        },
+        {
+          "say": "There's a pair of shorts under it."
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "小朋友在画面近处。深蓝鞋离他更远。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "Over there. 在那边。一起向他前面的远处指。"
+        },
+        {
+          "say": "There's a pair of shoes over there."
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "那里有配成双的两只鞋。手指的是它们的位置。"
+        },
+        {
+          "say": "说的时候先说发现了什么，再把位置说清。"
+        }
+      ]
+    },
+    {
+      "key": "same-clothes-new-place",
+      "type": "slide",
+      "title": "同一条短裤，摆放不同",
+      "template": "two-columns",
+      "data": {
+        "title": "同一条短裤，摆放不同",
+        "left": {
+          "heading": "under",
+          "body": "在鸭子下面。"
+        },
+        "left_picture": "shore-shorts-under",
+        "right": {
+          "heading": "by the duck",
+          "body": "在鸭子旁边。"
+        },
+        "right_picture": "shore-shorts-beside"
+      },
+      "script": [
+        {
+          "say": "两张图都是这条青短裤。听到 under 要选哪张？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "从鸭子往下看。左图的短裤就在正下方。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "Under the duck. 这张符合。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "用手指从鸭子向下划，正好能指到短裤。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图的短裤也很近。用手从鸭子向下划试试。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "要向右划才找到，所以它在旁边。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "贴得近，和在下面，不是同一个位置。"
+        },
+        {
+          "say": "两张都有青短裤。要选对，还得把位置听清。"
+        }
+      ]
+    },
+    {
+      "key": "owners",
+      "type": "slide",
+      "title": "认清是谁的，再把衣物送回",
+      "template": "two-columns",
+      "data": {
+        "title": "认清是谁的，再把衣物送回",
+        "left": {
+          "heading": "his shorts",
+          "body": "Leo 的短裤。"
+        },
+        "left_picture": "shore-leo-short",
+        "right": {
+          "heading": "her shorts",
+          "body": "Nina 的短裤。"
+        },
+        "right_picture": "shore-nina-short"
+      },
+      "script": [
+        {
+          "say": "东西在哪儿和东西是谁的，要分成两步。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这是男孩 Leo。相片下面，是他原来带的黄短裤。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "They're his shorts."
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "His 指他的。听到 his，先认出 Leo 的相片。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "这是女孩 Nina。她的照片下面有青短裤。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "They're her shorts."
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "Her 指她的。听到 her，先找 Nina 的相片。"
+        },
+        {
+          "say": "两个人都穿绿上衣。不能拿颜色来猜是谁的。"
+        },
+        {
+          "say": "给别人找东西，先听要找什么，再听是谁的。"
+        }
+      ]
+    },
+    {
+      "key": "deliver-to-owners",
+      "type": "interactive",
+      "title": "听两句，帮衣服找主人",
+      "page": "deliver-to-owners",
+      "widgetType": "game",
+      "startImage": "shore-stage",
+      "script": [
+        {
+          "say": "邮车准备好了。先找那件衣物，再听该送给谁。"
+        },
+        {
+          "say": "先看我取一次货，再由你听口令送衣物。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#shore-delivery-station"
+        },
+        {
+          "say": "口令说在鸭子下面。这条短裤摆在鸭子正下方。"
+        },
+        {
+          "highlight": "#shore-delivery-owners"
+        },
+        {
+          "say": "取到以后，再听是谁的，送到对应的人物照片。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "绿车停在这里。用箭头挪到短裤的取货格。"
+        },
+        {
+          "highlight": "#demo-deliver-pad"
+        },
+        {
+          "say": "车停稳再点包裹。路上有车，等空了再过。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "我只示范取货。车上有这条短裤，就取成功了。"
+        },
+        {
+          "say": "现在你来。先听口令取对衣物，再送到对应的照片。"
+        },
+        {
+          "say": "取错就重听口令。先认衣物，再核对口令里的颜色或位置。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "Find the shorts under the duck."
+        },
+        {
+          "say": "Pick the pair of navy shoes."
+        },
+        {
+          "say": "Pick the pair of purple socks."
+        },
+        {
+          "say": "They're her shoes. Deliver them."
+        },
+        {
+          "say": "They're his socks. Deliver them."
+        },
+        {
+          "say": "They're her shorts. Deliver them."
+        },
+        {
+          "say": "先听清衣物。如果说了鸭子，再核对位置。"
+        },
+        {
+          "say": "图太像了就重听。再看衣服和人物相片。"
+        },
+        {
+          "say": "做得好！给自己鼓鼓掌吧。"
+        }
+      ],
+      "gameAudio": {
+        "under": "deliver-to-owners-17",
+        "navy": "deliver-to-owners-18",
+        "socks": "deliver-to-owners-19",
+        "her-shoes": "deliver-to-owners-20",
+        "his-socks": "deliver-to-owners-21",
+        "her-shorts": "deliver-to-owners-22",
+        "route-hint": "deliver-to-owners-23",
+        "route-help": "deliver-to-owners-24",
+        "route-good": "deliver-to-owners-25"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "听口令，认新的失物照片",
+      "intro": [
+        "每题看整张图。要找的衣物是什么、有多少，都要符合口令。",
+        "两个画面很像时，可以再听一遍。"
+      ],
+      "questions": [
+        {
+          "id": "one-garment",
+          "question": "A picture with just one pair of shorts.",
+          "skill": "区别一条短裤、两条短裤和一件衬衫",
+          "answer": [
+            "B"
+          ],
+          "analysis": "整张图要只有一条短裤。B 是一条完整短裤；A 有两条，超过一条；C 是一件衬衫。",
+          "visual": {
+            "kind": "asset",
+            "image": "shore-sticker",
+            "alt": "失物台的太阳贴纸"
+          },
+          "options": {
+            "A": {
+              "label": "两条红短裤",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-two-shorts",
+                "alt": "两条红短裤"
+              }
+            },
+            "B": {
+              "label": "一条红短裤",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-one-shorts",
+                "alt": "一条红短裤"
+              }
+            },
+            "C": {
+              "label": "一件条纹衬衫",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-one-shirt",
+                "alt": "一件条纹衬衫"
+              }
+            }
+          }
+        },
+        {
+          "id": "two-shoes",
+          "question": "There's a pair of shoes. Find it.",
+          "skill": "选能一起穿的一双鞋",
+          "answer": [
+            "C"
+          ],
+          "analysis": "C 正好是两只同款鞋；A 只有一只，B 是两只不同款，不能配成图中这一双。",
+          "visual": {
+            "kind": "asset",
+            "image": "shore-sticker",
+            "alt": "失物台的太阳贴纸"
+          },
+          "options": {
+            "A": {
+              "label": "一只系带鞋",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-one-shoe",
+                "alt": "一只系带鞋"
+              }
+            },
+            "B": {
+              "label": "一只系带鞋和一只运动鞋",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-mixed-shoes",
+                "alt": "一只系带鞋和一只运动鞋"
+              }
+            },
+            "C": {
+              "label": "两只同款系带鞋",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-pair-shoes",
+                "alt": "两只同款系带鞋"
+              }
+            }
+          }
+        },
+        {
+          "id": "two-socks",
+          "question": "A picture with only two socks: one pair.",
+          "skill": "把一双迁移到袜子并区别单只和三只",
+          "answer": [
+            "A"
+          ],
+          "analysis": "整张图须正好有两只袜。A 是两只同款袜，B 是三只，C 是一只。",
+          "visual": {
+            "kind": "asset",
+            "image": "shore-sticker",
+            "alt": "失物台的太阳贴纸"
+          },
+          "options": {
+            "A": {
+              "label": "两只条纹袜",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-pair-socks",
+                "alt": "两只条纹袜"
+              }
+            },
+            "B": {
+              "label": "三只条纹袜",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-three-socks",
+                "alt": "三只条纹袜"
+              }
+            },
+            "C": {
+              "label": "一只条纹袜",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-one-sock",
+                "alt": "一只条纹袜"
+              }
+            }
+          }
+        },
+        {
+          "id": "under-duck",
+          "question": "Find the shorts under the duck.",
+          "skill": "听 under 后以指定鸭子为参照",
+          "answer": [
+            "B"
+          ],
+          "analysis": "三张的衣物都一样。中间短裤在鸭子正下方，其余在旁边或上面。",
+          "visual": {
+            "kind": "asset",
+            "image": "shore-sticker",
+            "alt": "失物台的太阳贴纸"
+          },
+          "options": {
+            "A": {
+              "label": "短裤在鸭旁边",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-shorts-beside",
+                "alt": "短裤在鸭旁边"
+              }
+            },
+            "B": {
+              "label": "短裤在鸭下面",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-shorts-under",
+                "alt": "短裤在鸭下面"
+              }
+            },
+            "C": {
+              "label": "短裤在鸭上方",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-shorts-above",
+                "alt": "短裤在鸭上方"
+              }
+            }
+          }
+        },
+        {
+          "id": "her-shoes",
+          "question": "They're her shoes. Who has them?",
+          "skill": "同款衣物中听懂 her 并核对鞋的类别",
+          "answer": [
+            "C"
+          ],
+          "analysis": "C 是 Nina 和她的那双鞋；A 是 Leo，B 里 Nina 对应的是袜子。",
+          "visual": {
+            "kind": "asset",
+            "image": "shore-sticker",
+            "alt": "失物台的太阳贴纸"
+          },
+          "options": {
+            "A": {
+              "label": "Leo 和一双同款鞋",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-his-shoes",
+                "alt": "Leo 和一双同款鞋"
+              }
+            },
+            "B": {
+              "label": "Nina 和一双条纹袜",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-her-socks",
+                "alt": "Nina 和一双条纹袜"
+              }
+            },
+            "C": {
+              "label": "Nina 和一双同款鞋",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-her-shoes",
+                "alt": "Nina 和一双同款鞋"
+              }
+            }
+          }
+        },
+        {
+          "id": "over-there",
+          "question": "Nina说：A pair of socks over there.",
+          "skill": "以同一人物照片为参照，同时听辨衣物和 over there 的远处位置",
+          "answer": [
+            "A"
+          ],
+          "analysis": "三图使用同一张 Nina 照片作参照。A 的袜子离照片远；B 的袜子紧挨照片；C 虽然也远，却是鞋。",
+          "visual": {
+            "kind": "asset",
+            "image": "shore-sticker",
+            "alt": "失物台的太阳贴纸"
+          },
+          "options": {
+            "A": {
+              "label": "离 Nina 照片远的一双袜",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-far-socks",
+                "alt": "离 Nina 照片远的一双袜"
+              }
+            },
+            "B": {
+              "label": "紧挨 Nina 照片的一双袜",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-near-socks",
+                "alt": "紧挨 Nina 照片的一双袜"
+              }
+            },
+            "C": {
+              "label": "离 Nina 照片远的一双鞋",
+              "visual": {
+                "kind": "asset",
+                "image": "shore-quiz-far-shoes",
+                "alt": "离 Nina 照片远的一双鞋"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "closing",
+      "type": "slide",
+      "title": "看图示范，再和家人轮流找",
+      "template": "two-columns",
+      "data": {
+        "title": "看图示范，再和家人轮流找",
+        "left": {
+          "heading": "听衣物，再找位置",
+          "body": "先找玩具鸭，再看正下方。"
+        },
+        "left_picture": "shore-shorts-under",
+        "right": {
+          "heading": "认清是谁的",
+          "body": "换一张图，重新认主人。"
+        },
+        "right_picture": "shore-leo-short"
+      },
+      "script": [
+        {
+          "say": "最后用这两张示范图，练习说一句、指一处。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先看左图的玩具鸭。我学家人报位置。"
+        },
+        {
+          "say": "There's a pair of shorts under it."
+        },
+        {
+          "say": "换我学听的人。我先听衣物，再听位置。"
+        },
+        {
+          "say": "我听到 shorts，找的是一条短裤。"
+        },
+        {
+          "say": "我听到 under it。先找玩具鸭。"
+        },
+        {
+          "say": "从鸭子往正下方看，整条青短裤就在这里。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "衣物和位置都相符，老师就指这里。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图是 Leo 和他的黄短裤。"
+        },
+        {
+          "say": "They're his shorts."
+        },
+        {
+          "say": "His 指他的。我们换图时，要重新认主人。"
+        },
+        {
+          "say": "这段是老师示范。在家再和家人轮流玩。"
+        },
+        {
+          "say": "回家用玩具和一双鞋。把鞋摆在玩具下边。"
+        },
+        {
+          "say": "There's a pair of shoes under it."
+        },
+        {
+          "say": "请家人指给你看。再换他们摆，你来猜位置。"
+        },
+        {
+          "say": "你说的句子和动作，请家人听一听、看一看。"
+        },
+        {
+          "say": "请家人核对你指的是不是那一双，再交换角色。"
+        }
+      ]
+    }
+  ]
+}

@@ -1073,6 +1073,141 @@ except DispatchError:
         self.assertEqual(len(self.calls), 2)
         self.assertEqual(list(self.ledger.glob('*/attempts')), [])
 
+    def seed_dedupe_continuation(self):
+        self.lines.extend([
+            {**self.lines[0], 'id': 'unknown-alias'},
+            {**self.lines[0], 'id': 'new-group', 'text': 'A genuinely new sentence.'},
+            {**self.lines[0], 'id': 'new-alias', 'text': 'A genuinely new sentence.'},
+            {**self.lines[0], 'id': 'last-group', 'text': 'A later sentence.'},
+        ])
+        self.write_inputs()
+        def timeout(url, payload):
+            self.calls.append((url, payload))
+            return 500, b'original timeout'
+        with self.assertRaisesRegex(dispatch.DispatchError, 'unknown_upstream_outcome'):
+            self.run_media(**self.voice_dedupe_mode(), post=timeout)
+        return next(self.ledger.iterdir())
+
+    def test_dedupe_continuation_blocks_unknown_group_and_restores_other_aliases(self):
+        base = self.seed_dedupe_continuation()
+        plan = self.work / dispatch.VOICE_DEDUPE_PLAN
+        frozen = {p: p.read_bytes() for p in [plan, base / 'claim.json', base / 'response.json']}
+        result = self.continue_new(base)['voice']
+        self.assertEqual([p['audioId'] for _, p in self.calls], ['teacher-1', 'new-group', 'last-group'])
+        self.assertEqual((result['posted'], result['aliased']), (2, 1))
+        self.assertEqual(set(result['files']), {'new-group', 'new-alias', 'last-group'})
+        self.assertFalse((self.work / '.media-dispatch/reused/unknown-alias.json').exists())
+        # Recover a missing alias cache from its exact paid source, no new POST.
+        cache_path = self.work / 'voice-cache.json'
+        cache = json.loads(cache_path.read_bytes())
+        cache.pop(voice._cache_key(self.lines[3]))
+        cache_path.write_bytes(json_bytes(cache))
+        again = self.continue_new(base)['voice']
+        self.assertEqual(again['posted'], 0)
+        self.assertEqual(len(self.calls), 3)
+        for path, raw in frozen.items():
+            self.assertEqual(path.read_bytes(), raw)
+
+    def test_dedupe_continuation_reuses_prior_paid_riff_and_existing_alias(self):
+        original = self.lines[0]
+        self.lines = [original, {**original, 'id': 'settled-alias'},
+                      {**original, 'id': 'unknown', 'text': 'Unknown group'},
+                      {**original, 'id': 'unknown-alias', 'text': 'Unknown group'},
+                      {**original, 'id': 'new-group', 'text': 'New group'},
+                      {**original, 'id': 'new-alias', 'text': 'New group'}]
+        self.write_inputs()
+        def first_run(url, payload):
+            if payload['audioId'] == 'unknown':
+                self.calls.append((url, payload))
+                return 500, b'unknown'
+            return self.post(url, payload)
+        with self.assertRaisesRegex(dispatch.DispatchError, 'unknown_upstream_outcome'):
+            self.run_media(**self.voice_dedupe_mode(), post=first_run)
+        base = next(p.parent for p in self.ledger.glob('*/claim.json')
+                    if json.loads(p.read_bytes())['payload']['audioId'] == 'unknown')
+        old_alias = self.work / '.media-dispatch/reused/settled-alias.json'
+        raw = old_alias.read_bytes()
+        result = self.continue_new(base)['voice']
+        self.assertEqual((result['posted'], result['aliased'], result['reused']), (1, 1, 2))
+        self.assertEqual(set(result['files']), {'teacher-1', 'settled-alias', 'new-group', 'new-alias'})
+        self.assertEqual(old_alias.read_bytes(), raw)
+        self.assertEqual([p['audioId'] for _, p in self.calls], ['teacher-1', 'unknown', 'new-group'])
+
+    def test_dedupe_continuation_cannot_use_cached_alias_to_settle_unknown_group(self):
+        base = self.seed_dedupe_continuation()
+        alias = self.lines[1]
+        data = voice._wav_bytes(self.voice_body)
+        name = f"tts-{alias['id']}-{hashlib.sha256(data).hexdigest()}.wav"
+        (self.work / 'media').mkdir(exist_ok=True)
+        (self.work / 'media' / name).write_bytes(data)
+        (self.work / 'voice-cache.json').write_bytes(json_bytes({voice._cache_key(alias): name}))
+        with self.assertRaisesRegex(dispatch.DispatchError, 'voice_unknown_group_has_alias'):
+            self.continue_new(base)
+        self.assertEqual(len(self.calls), 1)
+        self.assertFalse((self.work / '.media-dispatch/reused/unknown-alias.json').exists())
+
+    def test_dedupe_continuation_second_unknown_requires_all_exact_receipts(self):
+        first = self.seed_dedupe_continuation()
+        def timeout(url, payload):
+            self.calls.append((url, payload))
+            return 500, b'second timeout'
+        with self.assertRaisesRegex(dispatch.DispatchError, 'unknown_upstream_outcome'):
+            self.continue_new(first, post=timeout)
+        self.assertEqual([p['audioId'] for _, p in self.calls], ['teacher-1', 'new-group'])
+        with self.assertRaisesRegex(dispatch.DispatchError, 'continuation_unknown_scope'):
+            self.continue_new(first)
+        second = next(p for p in self.ledger.iterdir() if p != first)
+        sha = hashlib.sha256((second / 'response.json').read_bytes()).hexdigest()
+        result = self.continue_new(first, additional=[f'{second.name}:{sha}'])['voice']
+        self.assertEqual(set(result['files']), {'last-group'})
+        self.assertEqual([p['audioId'] for _, p in self.calls], ['teacher-1', 'new-group', 'last-group'])
+
+    def test_dedupe_continuation_rejects_tampered_plan_before_any_post(self):
+        base = self.seed_dedupe_continuation()
+        path = self.work / dispatch.VOICE_DEDUPE_PLAN
+        plan = json.loads(path.read_bytes())
+        plan['payloadsSha256'] = '0' * 64
+        path.write_bytes(json_bytes(plan))
+        raw = path.read_bytes()
+        with self.assertRaisesRegex(dispatch.DispatchError, 'voice_dedupe_plan_mismatch'):
+            self.continue_new(base)
+        self.assertEqual(len(self.calls), 1)
+        self.assertEqual(path.read_bytes(), raw)
+
+    def test_dedupe_continuation_rejects_old_claim_outside_frozen_plan(self):
+        base = self.seed_dedupe_continuation()
+        # A separately paid historical id must not become a new alias or be ignored.
+        payload = voice._tts_payload({**self.lines[0], 'id': 'outside-plan', 'text': 'Different history'})
+        digest = hashlib.sha256(dispatch._json_bytes(payload)).hexdigest()
+        directory = self.ledger / digest
+        directory.mkdir()
+        dispatch._atomic_record(directory / 'claim.json', {
+            'url': TTS_URL, 'payload': payload, 'payloadSha256': digest})
+        dispatch._atomic_record(directory / 'response.json', {
+            'url': TTS_URL, 'payloadSha256': digest, **dispatch._raw_response(200, self.voice_body)})
+        with self.assertRaisesRegex(dispatch.DispatchError, 'voice_dedupe_history_mismatch'):
+            self.continue_new(base)
+        self.assertEqual(len(self.calls), 1)
+
+    def test_dedupe_continuation_stops_on_rejection_or_exception(self):
+        for status in [402, 403, None]:
+            with self.subTest(status=status):
+                self.work = self.root / f'dedupe-stop-{status}'
+                self.work.mkdir()
+                self.lines = [{'id': 'teacher-1', 'text': 'Unknown', 'voice': 'Ethan'}]
+                self.write_inputs()
+                base = self.seed_dedupe_continuation()
+                before = len(self.calls)
+                def rejected(url, payload):
+                    self.calls.append((url, payload))
+                    if status is None:
+                        raise TimeoutError('lost response')
+                    return status, b'rejected'
+                with self.assertRaises((dispatch.DispatchError, TimeoutError)):
+                    self.continue_new(base, post=rejected)
+                self.assertEqual(len(self.calls), before + 1)
+                self.assertEqual(self.calls[-1][1]['audioId'], 'new-group')
+
     def continue_new(self, base, *, post=None, lines_sha=None, response_sha=None, additional=(), lines_file=None):
         return dispatch.run_unsubmitted_tts(
             'demo-lesson', self.work, base.name,

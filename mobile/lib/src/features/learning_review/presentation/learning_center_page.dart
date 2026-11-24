@@ -8,12 +8,14 @@ import 'package:warm_sight/src/features/homework/application/homework_repository
 import 'package:warm_sight/src/features/homework/application/homework_photo_picker.dart';
 import 'package:warm_sight/src/features/homework/domain/homework_models.dart';
 import 'package:warm_sight/src/features/profile/application/profile_repository.dart';
+import 'package:warm_sight/src/features/learning/presentation/widgets/textbook_cover.dart';
 import 'package:warm_sight/src/shared/widgets/app_list_row.dart';
 import 'package:warm_sight/src/shared/widgets/app_screen.dart';
 import 'package:warm_sight/src/shared/widgets/app_surface.dart';
 import '../application/learning_review_repository.dart';
 import '../domain/learning_review_models.dart';
 import 'learning_support_widgets.dart';
+import 'learning_page_widgets.dart';
 
 class LearningCenterPage extends ConsumerWidget {
   const LearningCenterPage({this.childId, super.key});
@@ -25,18 +27,29 @@ class LearningCenterPage extends ConsumerWidget {
     return child.when(
       data: (value) => value == null
           ? AppScreen(
+              compactHeader: true,
               title: '学习与作业',
               onBack: () => learningBack(context),
-              children: const [Text('请先在孩子资料中添加孩子。')],
+              reserveBottomNavigation: false,
+              children: const [
+                LearningNotice(
+                  message: '请先在孩子资料中添加孩子。',
+                  icon: Icons.person_add_alt_outlined,
+                ),
+              ],
             )
           : _Center(childId: value.id),
       loading: () => AppScreen(
+        compactHeader: true,
         title: '学习与作业',
+        reserveBottomNavigation: false,
         onBack: () => learningBack(context),
         children: const [LearningLoading()],
       ),
       error: (e, _) => AppScreen(
+        compactHeader: true,
         title: '学习与作业',
+        reserveBottomNavigation: false,
         onBack: () => learningBack(context),
         children: [
           LearningError(e, () => ref.invalidate(currentChildProvider)),
@@ -101,7 +114,7 @@ class _CenterState extends ConsumerState<_Center> with WidgetsBindingObserver {
     _timer?.cancel();
     _timer = null;
     if (_foreground && mounted && !_navigating) {
-      unawaited(_refreshHomework());
+      unawaited(_refresh());
     }
   }
 
@@ -162,12 +175,16 @@ class _CenterState extends ConsumerState<_Center> with WidgetsBindingObserver {
     final homework = ref.watch(homeworkListProvider(childId));
     final weaknesses = ref.watch(learningWeaknessesProvider(childId));
     return AppScreen(
+      compactHeader: true,
       title: '学习与作业',
-      subtitle: '看见具体困难，让孩子自己练习',
       reserveBottomNavigation: false,
       onBack: () => learningBack(context),
       onRefresh: _refresh,
       children: [
+        const Padding(
+          padding: EdgeInsets.only(top: 4, bottom: 16),
+          child: Text('看见具体困难，让孩子自己练习', style: AppTypography.caption),
+        ),
         if (recovery.asData?.value case final id?)
           AppListRow(
             icon: Icons.restore,
@@ -181,20 +198,8 @@ class _CenterState extends ConsumerState<_Center> with WidgetsBindingObserver {
             recovery.error!,
             () => ref.invalidate(homeworkPhotoRecoveryProvider(childId)),
           ),
-        AppSurface(
-          color: AppColors.brandSageWash,
-          borderColor: AppColors.brandSageWash,
-          radius: AppRadii.cardMedium,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-          onTap: () => _open(homeworkCreatePath),
-          child: const AppListRow(
-            icon: Icons.add_a_photo_outlined,
-            title: '拍作业或试卷',
-            subtitle: '家长上传照片，孩子在学生端跟老师订正',
-            tone: AppListRowTone.green,
-            trailing: Icon(Icons.arrow_forward, color: AppColors.brandDeep),
-          ),
-        ),
+        _UploadEntry(onTap: () => _open(homeworkCreatePath)),
+        const SizedBox(height: 8),
         AppListRow(
           icon: Icons.photo_camera_back_outlined,
           title: '设备拍作业授权',
@@ -226,26 +231,25 @@ class _CenterState extends ConsumerState<_Center> with WidgetsBindingObserver {
               : Column(
                   children: [
                     for (final run in items)
-                      AppListRow(
-                        icon: run.status == 'completed'
-                            ? Icons.task_alt
-                            : Icons.event_available_outlined,
+                      _LearningRecord(
+                        leading: _ReviewDate(run: run),
                         title: run.title,
+                        status: run.statusLabel,
                         subtitle:
-                            '${run.statusLabel} · ${learningDate(run.scheduledAt)}\n${run.questionCount} 题 · 约 ${run.estimatedMinutes} 分钟',
+                            '${learningDate(run.scheduledAt)} · ${run.questionCount} 题 · 约 ${run.estimatedMinutes} 分钟',
                         onTap: () => _open(
                           '$learningReviewDetailPath/${Uri.encodeComponent(run.id)}',
                         ),
-                        trailing: const Icon(Icons.chevron_right),
                       ),
                   ],
                 ),
         ),
         const LearningHeading('作业与试卷'),
         if (_homeworkSyncError != null)
-          Text(
-            '状态暂未更新。$_homeworkSyncError',
-            style: const TextStyle(color: AppColors.danger, height: 1.6),
+          LearningNotice(
+            message: '状态暂未更新。$_homeworkSyncError',
+            color: AppColors.danger,
+            background: AppColors.dangerWash,
           ),
         homework.when(
           loading: () => const LearningLoading(),
@@ -259,15 +263,18 @@ class _CenterState extends ConsumerState<_Center> with WidgetsBindingObserver {
               : Column(
                   children: [
                     for (final item in items)
-                      AppListRow(
-                        icon: Icons.description_outlined,
+                      _LearningRecord(
+                        leading: TextbookCover(
+                          subject: textValue(item.data['subject']),
+                          volumeLabel: '作业',
+                          width: 42,
+                        ),
                         title: item.title,
-                        subtitle:
-                            '${item.statusLabel} · ${item.pages.length} 页',
+                        status: item.statusLabel,
+                        subtitle: '${item.pages.length} 页',
                         onTap: () => _open(
                           '$homeworkDetailPath/${Uri.encodeComponent(item.id)}',
                         ),
-                        trailing: const Icon(Icons.chevron_right),
                       ),
                   ],
                 ),
@@ -308,13 +315,18 @@ class _LearningEmpty extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: const EdgeInsets.symmetric(vertical: 18),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: AppColors.mutedStrong, size: 20),
+          Icon(icon, color: AppColors.brandSage, size: 24),
           const SizedBox(width: 12),
-          Expanded(child: Text(message, style: AppTypography.caption)),
+          Expanded(
+            child: Text(
+              message,
+              style: AppTypography.caption.copyWith(height: 1.75),
+            ),
+          ),
         ],
       ),
     );
@@ -327,8 +339,7 @@ class _Weakness extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final d = value.data, e = value.example, q = jsonMap(e['question']);
-    return ExpansionTile(
-      tilePadding: EdgeInsets.zero,
+    return LearningDisclosure(
       title: Text(
         value.label,
         style: const TextStyle(fontWeight: FontWeight.w600),
@@ -336,8 +347,6 @@ class _Weakness extends StatelessWidget {
       subtitle: Text(
         '${value.statusLabel} · ${number(d['sampleCount'])} 次已确认作答 · ${number(d['wrongCount'])} 次答错',
       ),
-      childrenPadding: const EdgeInsets.only(bottom: 16),
-      expandedCrossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           '独立答对 ${number(d['independentCorrect'])} / ${number(d['independentCount'])} 次 · 使用帮助 ${number(d['helpCount'])} 次 · 待确认 ${number(d['pendingCount'])} 次',
@@ -357,4 +366,123 @@ class _Weakness extends StatelessWidget {
       ],
     );
   }
+}
+
+class _UploadEntry extends StatelessWidget {
+  const _UploadEntry({required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => AppSurface(
+    color: AppColors.brandSageWash,
+    borderColor: AppColors.brandSageWash,
+    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+    child: AppListRow(
+      icon: Icons.document_scanner_outlined,
+      title: '拍作业或试卷',
+      subtitle: '家长上传照片，孩子在学生端跟老师订正',
+      subtitleMaxLines: 3,
+      tone: AppListRowTone.green,
+      onTap: onTap,
+      trailing: const Icon(
+        Icons.arrow_forward_rounded,
+        size: 20,
+        color: AppColors.brandDeep,
+      ),
+    ),
+  );
+}
+
+class _ReviewDate extends StatelessWidget {
+  const _ReviewDate({required this.run});
+  final ReviewRun run;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 48,
+    padding: const EdgeInsets.symmetric(vertical: 10),
+    decoration: BoxDecoration(
+      color: AppColors.warningWash,
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: run.scheduledAt == null
+        ? const Icon(Icons.event_available_outlined, color: AppColors.warning)
+        : Column(
+            children: [
+              Text(
+                '${run.scheduledAt!.month}月',
+                style: const TextStyle(color: AppColors.warning, fontSize: 11),
+              ),
+              Text(
+                '${run.scheduledAt!.day}',
+                style: const TextStyle(
+                  color: AppColors.ink,
+                  fontSize: 22,
+                  fontWeight: FontWeight.w600,
+                  height: 1.3,
+                ),
+              ),
+            ],
+          ),
+  );
+}
+
+class _LearningRecord extends StatelessWidget {
+  const _LearningRecord({
+    required this.leading,
+    required this.title,
+    required this.status,
+    required this.subtitle,
+    required this.onTap,
+  });
+  final Widget leading;
+  final String title, status, subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    type: MaterialType.transparency,
+    child: InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(AppRadii.card),
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        decoration: const BoxDecoration(
+          border: Border(bottom: BorderSide(color: AppColors.shellRule)),
+        ),
+        child: Row(
+          children: [
+            leading,
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      height: 1.4,
+                      color: AppColors.ink,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  Text(subtitle, style: AppTypography.caption),
+                  const SizedBox(height: 5),
+                  LearningStatus(status),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            const Icon(
+              Icons.chevron_right_rounded,
+              size: 20,
+              color: AppColors.mutedStrong,
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

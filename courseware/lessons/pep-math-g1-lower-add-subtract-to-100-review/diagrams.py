@@ -186,22 +186,32 @@ def ticket_problem(ticket, needed, have, proposed=None):
     return image
 
 
-def trips(box_sprite, cart, total, per_trip, count):
+def trips(box_sprite, cart, total, per_trip, count, *, conserve_total=False):
     image, draw = panel()
     paste_sprite(image, box_sprite, (43, 23, 76, 67))
     text(draw, (155, 56), total, 55)
     paste_sprite(image, cart, (390, 24, 92, 60))
     text(draw, (516, 56), per_trip, 55)
-    for i in range(count):
-        w = min(165, 570 // count)
-        x = (620 - count * w) // 2 + i * w
-        draw.rounded_rectangle((x + 4, 116, x + w - 6, 299), radius=14, outline=GREEN, width=3)
-        for box in range(per_trip):
+    waiting = max(0, total - count * per_trip) if conserve_total else 0
+    panels = count + bool(waiting)
+    w = min(165, 570 // panels)
+    for i in range(panels):
+        x = (620 - panels * w) // 2 + i * w
+        at_loading_area = i == count
+        draw.rounded_rectangle((x + 4, 116, x + w - 6, 299), radius=14,
+                               outline=ORANGE if at_loading_area else GREEN, width=3)
+        load = per_trip
+        if conserve_total:
+            load = waiting if at_loading_area else min(per_trip, max(0, total - i * per_trip))
+        for box in range(load):
             columns = min(per_trip, 3)
             width = min(31, w // 4)
             paste_sprite(image, box_sprite, (x + (w - width * columns) // 2 + box % columns * width,
                                                135 + box // columns * 28, width - 2, 27))
-        paste_sprite(image, cart, (x + 9, 224, w - 18, 59))
+        if at_loading_area:
+            draw.line((x + 15, 251, x + w - 18, 251), fill=ORANGE, width=4)
+        else:
+            paste_sprite(image, cart, (x + 9, 224, w - 18, 59))
     return image
 
 
@@ -311,7 +321,7 @@ def render():
     for letter, value in zip("abc", CHECK_TICKETS):
         images[f"q4-{letter}"] = ticket_problem(ticket, 46, 20, value)
     for letter, n in zip("abc", CHECK_TRIPS):
-        images[f"q5-{letter}"] = trips(prop_box, trolley, 28, 7, n)
+        images[f"q5-{letter}"] = trips(prop_box, trolley, 28, 7, n, conserve_total=True)
     for letter, pair in zip("abc", CHECK_CAPACITY):
         images[f"q6-{letter}"] = capacity(ticket, *pair, 50)
     manifest = {}

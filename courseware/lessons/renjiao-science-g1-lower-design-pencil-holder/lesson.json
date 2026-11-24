@@ -146,6 +146,18 @@
     },
     "q5-empty": {
       "file": "assets/q5-empty.png"
+    },
+    "same-load-narrow-base": {
+      "file": "assets/same-load-narrow-base.png"
+    },
+    "same-load-wide-base": {
+      "file": "assets/same-load-wide-base.png"
+    },
+    "low-bin-plan-detail": {
+      "file": "assets/low-bin-plan-detail.png"
+    },
+    "low-bin-trial-detail": {
+      "file": "assets/low-bin-trial-detail.png"
     }
   },
   "scenes": [
@@ -374,7 +386,7 @@
           "say": "看高筒往哪里走。碰到用途图时，看看它停没停。"
         },
         {
-          "say": "下一次找底板。它在下面托东西，不用围住尺子。"
+          "say": "示范就到这里。其余部件先自己看，再想它能帮什么忙。"
         },
         {
           "say": "轮到你。看图再推，推错了先重看用途。"
@@ -776,6 +788,132 @@
         },
         {
           "say": "两个角度都取到了，才能放进同一份记录。"
+        }
+      ]
+    },
+    {
+      "key": "check-trial-capacity",
+      "type": "slide",
+      "title": "图上留两支的位置，试用装下了吗",
+      "template": "two-columns",
+      "data": {
+        "title": "图上留两支的位置，试用装下了吗",
+        "left": {
+          "heading": "设计图",
+          "body": "矮格留两个笔位"
+        },
+        "left_picture": "low-bin-plan-detail",
+        "right": {
+          "heading": "第三次试放的俯图",
+          "body": "矮格看见两个笔头"
+        },
+        "right_picture": "low-bin-trial-detail"
+      },
+      "script": [
+        {
+          "say": "设计图给两支短笔留了位置。第三次试放，真的放得下吗？"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "回到设计图。把收短笔的橙色矮格放大，再看预留了几处。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看橙色矮格，一个实圆是第一支笔，旁边虚圈留给第二支。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "图上留两处，是预计能放两支。先用模拟试一回。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "右边放大第三次试放的俯图。对准同一个橙色矮格。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "数一数，一个红头，一个黄头。两支都进了矮格。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "模拟里矮格装下了两支。同一次侧图上两个笔头都露出，拿得着。"
+        },
+        {
+          "say": "高格和浅托还有各自的文具。两个短笔位用上了，分类也还在。"
+        }
+      ]
+    },
+    {
+      "key": "same-load-stability",
+      "type": "slide",
+      "title": "同样装载，松手后比一比",
+      "template": "two-columns",
+      "data": {
+        "title": "同样装载，松手后比一比",
+        "left": {
+          "heading": "窄底模型",
+          "body": "松手后，向右倒"
+        },
+        "left_picture": "same-load-narrow-base",
+        "right": {
+          "heading": "宽底模型",
+          "body": "松手后，站回桌面"
+        },
+        "right_picture": "same-load-wide-base"
+      },
+      "script": [
+        {
+          "say": "容量试过了，接着看稳不稳。图里只换底板的宽窄。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "两个小模型在同一平桌上，尺、短笔和橡皮也一样放。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先把窄底的模型扶到这个斜度，再松手，看看右半格。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "窄底撑住的地方小，松手后模型往右倒。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "换宽底，文具和摆法都一样，也扶到同一个斜度。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再松手。宽底模型的底板贴回桌面，没有倒。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "这个模拟支持我们在设计图上选宽底。实际笔筒稳不稳，还要和大人试。"
+        },
+        {
+          "say": "家里只用安全纸模型，没试过的先留待观察。"
         }
       ]
     },

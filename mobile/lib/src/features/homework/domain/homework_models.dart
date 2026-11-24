@@ -28,6 +28,7 @@ class HomeworkSubmission {
     'homework_recognition_over_limit',
     'homework_recognition_storage_failed',
   }.contains(errorCode);
+  Json get talGrading => jsonMap(data['talGrading']);
   Json get summary => jsonMap(data['summary']);
   Json get originalPaperSummary {
     if (jsonMap(data['originalPaperSummary']).isEmpty) return const {};
@@ -219,6 +220,17 @@ class HomeworkPage {
   const HomeworkPage(this.data);
   final Json data;
   String get id => textValue(data['id']);
+  Json get talGrading => jsonMap(data['talGrading']);
+  Json get gradingFrame => jsonMap(talGrading['frame']);
+  List<HomeworkItem> get talQuestions => [
+    for (final q in jsonList(talGrading['questions']))
+      HomeworkItem({
+        ...q,
+        'prompt': q['text'],
+        'talVerdict': q['verdict'],
+        'status': 'pending',
+      }),
+  ];
   int get rotation => number(data['rotation']);
   double get aspectRatio {
     final w = number(data['width']), h = number(data['height']);
@@ -296,7 +308,9 @@ class HomeworkItem {
         {'correct', 'incorrect'}.contains(verdict['status']);
   }
 
-  String get displayPaperStatus => hasProvisionalVerdict
+  String get displayPaperStatus => data['talVerdict'] is String
+      ? textValue(data['talVerdict'])
+      : hasProvisionalVerdict
       ? textValue(jsonMap(gradingReference['providerVerdict'])['status'])
       : paperStatus;
 
@@ -305,7 +319,9 @@ class HomeworkItem {
             ? jsonMap(gradingReference['answerRegion'])
             : const <String, dynamic>{}
       : jsonMap(data['region']);
-  String get statusLabel => hasProvisionalVerdict
+  String get statusLabel => data['talVerdict'] is String
+      ? talVerdictLabel(data['talVerdict'])
+      : hasProvisionalVerdict
       ? displayPaperStatus == 'correct'
             ? '腾讯初判正确'
             : '腾讯初判建议再看'
@@ -361,3 +377,11 @@ class HomeworkStudentCorrection {
       ? '还需再试'
       : '回答已保存';
 }
+
+String talVerdictLabel(Object? value) => switch (value) {
+  'correct' => '正确',
+  'incorrect' => '错误',
+  'unanswered' => '未作答',
+  'ungraded' => '未批改',
+  _ => '待确认',
+};

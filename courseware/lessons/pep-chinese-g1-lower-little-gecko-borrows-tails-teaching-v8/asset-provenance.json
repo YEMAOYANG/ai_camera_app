@@ -1,0 +1,1510 @@
+{
+  "schemaVersion": "mira.courseware.asset-provenance.v1",
+  "atlases": {
+    "story": {
+      "source": "codex_builtin_imagegen",
+      "path": "art-source/story.png",
+      "sha256": "275834d62e92e56d84a965e5ba14e5d14b573c8dcb332cb4f5c4174b72c8f81a",
+      "promptPath": "art-source/story.prompt.txt",
+      "promptSha256": "23f0a43efc5b297f0d5ac42e977b1520308d46eb4e2dcc42327582d2f6588c48",
+      "generatedName": "exec-4bd75e73-681d-40dd-800f-40d2cb475f95.png"
+    },
+    "games": {
+      "source": "codex_builtin_imagegen",
+      "path": "art-source/games.png",
+      "sha256": "a072e5984e2012754fc1f0f317ddcc8b5ebb5539a09b01c3059b9d9bb4aab6ca",
+      "promptPath": "art-source/games.prompt.txt",
+      "promptSha256": "9d79d4843595f807a22afc9ad8994a2e4742287e83ca2bf620fc93b6b48f8dbe",
+      "generatedName": "exec-bc904b75-de90-44cc-be91-91300343924d.png"
+    },
+    "quiz": {
+      "source": "codex_builtin_imagegen",
+      "path": "art-source/quiz.png",
+      "sha256": "c72d06d5be7e7bea66ed66d1ce710147c1ff6482d741e0e02694dc5e140c3f19",
+      "promptPath": "art-source/quiz.prompt.txt",
+      "promptSha256": "fbfebcb80b88891636ca562c1d090f9fd8eaafe25ff6387082455e5d0866d40a",
+      "generatedName": "exec-2a655a6a-f92e-4543-94c2-7c4334bcbd66.png"
+    },
+    "fixes": {
+      "source": "codex_builtin_imagegen",
+      "path": "art-source/fixes.png",
+      "sha256": "0bd2de6f445bd3c2c342f71aee460390676b3e13fdf2954386b83f961a896433",
+      "promptPath": "art-source/fixes.prompt.txt",
+      "promptSha256": "f4a67ba531535ac24a00bf6908877fc489993ef2e27befd793e966d96ba04524",
+      "generatedName": "exec-117410a6-1ed0-49c7-bad1-0a9feb8c054b.png"
+    }
+  },
+  "assets": {
+    "borrow-a-prop": {
+      "path": "assets/borrow-a-prop.png",
+      "sha256": "6a640cf8b190b52458070764e5d650af79e283e8bd42dc95b2da571c65d8e914",
+      "usedBy": [
+        "read-questions"
+      ],
+      "source": "codex_builtin_imagegen_composition",
+      "panels": [
+        {
+          "panel": "borrow-prop-asks",
+          "atlas": "story",
+          "sourceBox": [
+            18,
+            958,
+            296,
+            1236
+          ]
+        },
+        {
+          "panel": "borrow-prop-answer",
+          "atlas": "story",
+          "sourceBox": [
+            332,
+            958,
+            609,
+            1236
+          ]
+        }
+      ]
+    },
+    "cow-tail-board": {
+      "path": "assets/cow-tail-board.png",
+      "sha256": "7f7ce0441b45bfd3b86273208b3dbd61a7d2633e21f147fcfe799acf12334b6a",
+      "usedBy": [
+        "cow-under-tree"
+      ],
+      "source": "codex_builtin_imagegen_composition",
+      "panels": [
+        {
+          "panel": "cow-by-tree",
+          "atlas": "story",
+          "sourceBox": [
+            332,
+            332,
+            609,
+            609
+          ]
+        },
+        {
+          "panel": "cow-tail-flies",
+          "atlas": "story",
+          "sourceBox": [
+            645,
+            332,
+            922,
+            609
+          ]
+        }
+      ]
+    },
+    "dock-flies": {
+      "path": "assets/dock-flies.png",
+      "sha256": "a41135ce99feda74b04e3b3c46470910f4aa45f68619e178d52fc02b37056b45",
+      "usedBy": [
+        "sort-the-tail-use"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "dock-flies",
+          "atlas": "games",
+          "sourceBox": [
+            331,
+            644,
+            610,
+            923
+          ]
+        }
+      ]
+    },
+    "dock-home": {
+      "path": "assets/dock-home.png",
+      "sha256": "7c3369555bebcd8dfe6b686e7eb60942cfe8ab4f3558fbd2da3d121143eeff72",
+      "usedBy": [
+        "sort-the-tail-use"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "dock-home",
+          "atlas": "games",
+          "sourceBox": [
+            957,
+            644,
+            1237,
+            923
+          ]
+        }
+      ]
+    },
+    "dock-turn": {
+      "path": "assets/dock-turn.png",
+      "sha256": "30117467696e29a4307f15c8a825d20953b3fce27e7129fb2aa28e70ccea854d",
+      "usedBy": [
+        "sort-the-tail-use"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "dock-turn",
+          "atlas": "games",
+          "sourceBox": [
+            644,
+            644,
+            923,
+            923
+          ]
+        }
+      ]
+    },
+    "dock-water": {
+      "path": "assets/dock-water.png",
+      "sha256": "f9c23b329e69f32d9a04665ebe632156b5db8466a263a08ec7002911840b3fea",
+      "usedBy": [
+        "sort-the-tail-use"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "dock-water",
+          "atlas": "games",
+          "sourceBox": [
+            17,
+            644,
+            297,
+            923
+          ]
+        }
+      ]
+    },
+    "fish-tail-board": {
+      "path": "assets/fish-tail-board.png",
+      "sha256": "f6a9f919256d303768e05163f792903b695ae67b681b507083e2b8f51b4c0d98",
+      "usedBy": [
+        "fish-by-river"
+      ],
+      "source": "codex_builtin_imagegen_composition",
+      "panels": [
+        {
+          "panel": "fish-at-river",
+          "atlas": "story",
+          "sourceBox": [
+            958,
+            18,
+            1236,
+            296
+          ]
+        },
+        {
+          "panel": "fish-tail-water",
+          "atlas": "story",
+          "sourceBox": [
+            18,
+            332,
+            296,
+            609
+          ]
+        }
+      ]
+    },
+    "gecko-family": {
+      "path": "assets/gecko-family.png",
+      "sha256": "c5b41fb123b60f648499b26dada6b552f1a7366771b277c1ce31198fc981518e",
+      "usedBy": [
+        "retell-to-family"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "gecko-family",
+          "atlas": "story",
+          "sourceBox": [
+            645,
+            958,
+            922,
+            1236
+          ]
+        }
+      ]
+    },
+    "gecko-home-board": {
+      "path": "assets/gecko-home-board.png",
+      "sha256": "76b35aba72118598251c41d38d39560d67adf94ae119bf19aa280aec9b875c28",
+      "usedBy": [
+        "back-to-mother"
+      ],
+      "source": "codex_builtin_imagegen_composition",
+      "panels": [
+        {
+          "panel": "gecko-sad-home",
+          "atlas": "story",
+          "sourceBox": [
+            332,
+            645,
+            609,
+            922
+          ]
+        },
+        {
+          "panel": "gecko-mother-asks",
+          "atlas": "story",
+          "sourceBox": [
+            645,
+            645,
+            922,
+            922
+          ]
+        },
+        {
+          "panel": "gecko-finds-tail",
+          "atlas": "fixes",
+          "sourceBox": [
+            25,
+            652,
+            602,
+            1229
+          ]
+        }
+      ]
+    },
+    "gecko-hop-backdrop": {
+      "path": "assets/gecko-hop-backdrop.png",
+      "sha256": "1190f5248749da67a60fe8812493b34214d6b42aed06c18dbb8371c9df5dfd51",
+      "usedBy": [
+        "jump-the-journey"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "gecko-hop-backdrop",
+          "atlas": "games",
+          "sourceBox": [
+            17,
+            957,
+            297,
+            1237
+          ],
+          "displayAspect": "16:9",
+          "fitCenter": [
+            0.5,
+            0.56
+          ]
+        }
+      ]
+    },
+    "gecko-hop-start": {
+      "path": "assets/gecko-hop-start.png",
+      "sha256": "805e1eb409a0c2878476848d0b02ddcefd30d092d419dc30b13066f3b836ea72",
+      "usedBy": [
+        "jump-the-journey"
+      ],
+      "source": "codex_builtin_imagegen_composition",
+      "panels": [
+        {
+          "panel": "gecko-jump",
+          "atlas": "games",
+          "sourceBox": [
+            957,
+            957,
+            1237,
+            1237
+          ],
+          "alphaCropBox": [
+            40,
+            46,
+            249,
+            200
+          ],
+          "alphaMethod": "flood-fill edge-connected mint atlas matte"
+        },
+        {
+          "panel": "gecko-escape",
+          "atlas": "story",
+          "sourceBox": [
+            332,
+            18,
+            609,
+            296
+          ]
+        },
+        {
+          "panel": "fish-at-river",
+          "atlas": "story",
+          "sourceBox": [
+            958,
+            18,
+            1236,
+            296
+          ]
+        },
+        {
+          "panel": "cow-by-tree",
+          "atlas": "story",
+          "sourceBox": [
+            332,
+            332,
+            609,
+            609
+          ]
+        }
+      ]
+    },
+    "gecko-jump": {
+      "path": "assets/gecko-jump.png",
+      "sha256": "6463bd9f661c0399cd88d7f6554673c9cecd4ef9d6afa090a303a2f2d0913c6a",
+      "usedBy": [
+        "jump-the-journey"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "gecko-jump",
+          "atlas": "games",
+          "sourceBox": [
+            957,
+            957,
+            1237,
+            1237
+          ],
+          "alphaCropBox": [
+            40,
+            46,
+            249,
+            200
+          ],
+          "alphaMethod": "flood-fill edge-connected mint atlas matte"
+        }
+      ]
+    },
+    "gecko-ready": {
+      "path": "assets/gecko-ready.png",
+      "sha256": "08eaef5f6d07504c555f8054ffecfe3c97f5a338e8623314a9a3a9f5dbb2b9ab",
+      "usedBy": [
+        "jump-the-journey"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "gecko-ready",
+          "atlas": "games",
+          "sourceBox": [
+            331,
+            957,
+            610,
+            1237
+          ],
+          "alphaCropBox": [
+            44,
+            77,
+            249,
+            223
+          ],
+          "alphaMethod": "flood-fill edge-connected mint atlas matte"
+        }
+      ]
+    },
+    "gecko-run": {
+      "path": "assets/gecko-run.png",
+      "sha256": "06b77c108d0fc1e45abc77ef2c65f1eae1d01ab84e9cf517d90449d4942f79ad",
+      "usedBy": [
+        "jump-the-journey"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "gecko-run",
+          "atlas": "games",
+          "sourceBox": [
+            644,
+            957,
+            923,
+            1237
+          ],
+          "alphaCropBox": [
+            32,
+            69,
+            250,
+            218
+          ],
+          "alphaMethod": "flood-fill edge-connected mint atlas matte"
+        }
+      ]
+    },
+    "gecko-scroll": {
+      "path": "assets/gecko-scroll.png",
+      "sha256": "4bd328b76a548cd47f5e7407602b4e6c949b6b94fe38411bff412c745ca44278",
+      "usedBy": [
+        "jump-the-journey"
+      ],
+      "source": "codex_builtin_imagegen_composition",
+      "panels": [
+        {
+          "panel": "eaves-detail",
+          "atlas": "story",
+          "sourceBox": [
+            958,
+            958,
+            1236,
+            1236
+          ]
+        },
+        {
+          "panel": "gecko-wall-climb",
+          "atlas": "story",
+          "sourceBox": [
+            645,
+            18,
+            922,
+            296
+          ]
+        }
+      ]
+    },
+    "gecko-sticker": {
+      "path": "assets/gecko-sticker.png",
+      "sha256": "621e6469780ae4699c3df16f04a7d9a178108ad28fdda10e9e40eb8bd03e4040",
+      "usedBy": [
+        "sort-the-tail-use",
+        "jump-the-journey"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "gecko-sticker",
+          "atlas": "games",
+          "sourceBox": [
+            331,
+            17,
+            610,
+            297
+          ],
+          "alphaCropBox": [
+            18,
+            47,
+            268,
+            237
+          ],
+          "alphaMethod": "flood-fill edge-connected mint atlas matte"
+        }
+      ]
+    },
+    "guess-words-board": {
+      "path": "assets/guess-words-board.png",
+      "sha256": "e9c61e6e0f651fea43c012fb444ef67251da392c4050d35c9f08024185e34514",
+      "usedBy": [
+        "look-and-guess"
+      ],
+      "source": "codex_builtin_imagegen_composition",
+      "panels": [
+        {
+          "panel": "gecko-wall-climb",
+          "atlas": "story",
+          "sourceBox": [
+            645,
+            18,
+            922,
+            296
+          ]
+        },
+        {
+          "panel": "fish-tail-water",
+          "atlas": "story",
+          "sourceBox": [
+            18,
+            332,
+            296,
+            609
+          ]
+        },
+        {
+          "panel": "gecko-sad-home",
+          "atlas": "story",
+          "sourceBox": [
+            332,
+            645,
+            609,
+            922
+          ]
+        }
+      ]
+    },
+    "hop-cow-icon": {
+      "path": "assets/hop-cow-icon.png",
+      "sha256": "058064a2bc48040d537dd72a38e68841f1aa58d32fdab4622e90620784eec44a",
+      "usedBy": [
+        "jump-the-journey"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "cow-by-tree",
+          "atlas": "story",
+          "sourceBox": [
+            332,
+            332,
+            609,
+            609
+          ]
+        }
+      ]
+    },
+    "hop-escape-icon": {
+      "path": "assets/hop-escape-icon.png",
+      "sha256": "42607665318d8c7ecc52e24fe58cb29ba3a51626cc2a544c1b301fc3de350151",
+      "usedBy": [
+        "jump-the-journey"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "gecko-escape",
+          "atlas": "story",
+          "sourceBox": [
+            332,
+            18,
+            609,
+            296
+          ]
+        }
+      ]
+    },
+    "hop-fish-icon": {
+      "path": "assets/hop-fish-icon.png",
+      "sha256": "5a67309371c9aba167025e922b874f20355e838e7aec0a9d3ff6773cfb7808d0",
+      "usedBy": [
+        "jump-the-journey"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "fish-at-river",
+          "atlas": "story",
+          "sourceBox": [
+            958,
+            18,
+            1236,
+            296
+          ]
+        }
+      ]
+    },
+    "hop-home-icon": {
+      "path": "assets/hop-home-icon.png",
+      "sha256": "1421ad4ee1fe1b1ca8eb8e9ddde89a44e2930497bf354d9cddda287a0219f774",
+      "usedBy": [
+        "jump-the-journey"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "gecko-sad-home",
+          "atlas": "story",
+          "sourceBox": [
+            332,
+            645,
+            609,
+            922
+          ]
+        }
+      ]
+    },
+    "hop-mother-icon": {
+      "path": "assets/hop-mother-icon.png",
+      "sha256": "ca37c35480749ed9601176f1c975d7f503eb2e9628b5dd841086a0157db21204",
+      "usedBy": [
+        "jump-the-journey"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "gecko-mother-asks",
+          "atlas": "story",
+          "sourceBox": [
+            645,
+            645,
+            922,
+            922
+          ]
+        }
+      ]
+    },
+    "hop-swallow-icon": {
+      "path": "assets/hop-swallow-icon.png",
+      "sha256": "85db11632cbc255d90f7b9061a777327022ba249fae3b6e4f1ef160bedaaca79",
+      "usedBy": [
+        "jump-the-journey"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "swallow-by-eaves",
+          "atlas": "story",
+          "sourceBox": [
+            958,
+            332,
+            1236,
+            609
+          ]
+        }
+      ]
+    },
+    "hop-tail-icon": {
+      "path": "assets/hop-tail-icon.png",
+      "sha256": "03604cd7622fdcdeeb364ab53613d0432181cebf09865bd5ce951da58f6c34d7",
+      "usedBy": [
+        "jump-the-journey"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "gecko-finds-tail",
+          "atlas": "fixes",
+          "sourceBox": [
+            25,
+            652,
+            602,
+            1229
+          ]
+        }
+      ]
+    },
+    "journey-sequence-board": {
+      "path": "assets/journey-sequence-board.png",
+      "sha256": "e1d3e1fc333539cf8d02b33f03ac21b69434b09ca0e37a5fdeb45ac31a3f7c67",
+      "usedBy": [
+        "story-stops"
+      ],
+      "source": "codex_builtin_imagegen_composition",
+      "panels": [
+        {
+          "panel": "gecko-escape",
+          "atlas": "story",
+          "sourceBox": [
+            332,
+            18,
+            609,
+            296
+          ]
+        },
+        {
+          "panel": "fish-at-river",
+          "atlas": "story",
+          "sourceBox": [
+            958,
+            18,
+            1236,
+            296
+          ]
+        },
+        {
+          "panel": "cow-by-tree",
+          "atlas": "story",
+          "sourceBox": [
+            332,
+            332,
+            609,
+            609
+          ]
+        },
+        {
+          "panel": "swallow-by-eaves",
+          "atlas": "story",
+          "sourceBox": [
+            958,
+            332,
+            1236,
+            609
+          ]
+        },
+        {
+          "panel": "gecko-finds-tail",
+          "atlas": "fixes",
+          "sourceBox": [
+            25,
+            652,
+            602,
+            1229
+          ]
+        }
+      ]
+    },
+    "quiz-1-a": {
+      "path": "assets/quiz-1-a.png",
+      "sha256": "4a3a1d9c2dcdb588fd533fddcf092bb5a4e236d33c22150c54f857fea374e3ae",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-1-a",
+          "atlas": "quiz",
+          "sourceBox": [
+            15,
+            15,
+            281,
+            281
+          ]
+        }
+      ]
+    },
+    "quiz-1-b": {
+      "path": "assets/quiz-1-b.png",
+      "sha256": "89e507c551d50f4ba3e17d7dffdee78917b0e0e643453c442d1936bab1a630af",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-1-b",
+          "atlas": "quiz",
+          "sourceBox": [
+            311,
+            15,
+            576,
+            281
+          ]
+        }
+      ]
+    },
+    "quiz-1-c": {
+      "path": "assets/quiz-1-c.png",
+      "sha256": "96371f5fd60f35b3b6afee23fc30dd6b431011ff07ab87be2f12a548a08bc5f2",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-1-c",
+          "atlas": "quiz",
+          "sourceBox": [
+            606,
+            15,
+            872,
+            281
+          ]
+        }
+      ]
+    },
+    "quiz-2-a": {
+      "path": "assets/quiz-2-a.png",
+      "sha256": "3c3fd0b089e1aa26657c174914d10e0c565c90ec6a7f58f797968bc6d0181a65",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-2-a",
+          "atlas": "quiz",
+          "sourceBox": [
+            902,
+            15,
+            1168,
+            281
+          ]
+        }
+      ]
+    },
+    "quiz-2-b": {
+      "path": "assets/quiz-2-b.png",
+      "sha256": "49d5791e03b34ea2b42453b4427bff76cf8cb244f46e40d99d857f6c65455700",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-2-b",
+          "atlas": "quiz",
+          "sourceBox": [
+            1198,
+            15,
+            1463,
+            281
+          ]
+        }
+      ]
+    },
+    "quiz-2-c": {
+      "path": "assets/quiz-2-c.png",
+      "sha256": "3698124cbc8b44d734dd23560785776efa3f0d3d6c59a34850ded912cb369234",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-2-c",
+          "atlas": "quiz",
+          "sourceBox": [
+            1493,
+            15,
+            1759,
+            281
+          ]
+        }
+      ]
+    },
+    "quiz-3-a": {
+      "path": "assets/quiz-3-a.png",
+      "sha256": "18fdf91079277f55f12af96622f07ed8de24d34a647e2010d5a130ce1c96cb6e",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-3-a",
+          "atlas": "quiz",
+          "sourceBox": [
+            15,
+            311,
+            281,
+            576
+          ]
+        }
+      ]
+    },
+    "quiz-3-b": {
+      "path": "assets/quiz-3-b.png",
+      "sha256": "e140b6ee65b7c65795eab003972d1db58426beee8c778383bafc2d0d9c2cb571",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-3-b",
+          "atlas": "quiz",
+          "sourceBox": [
+            311,
+            311,
+            576,
+            576
+          ]
+        }
+      ]
+    },
+    "quiz-3-c": {
+      "path": "assets/quiz-3-c-under-eaves.png",
+      "sha256": "ec781a7ca53105b3f726729a3207cedac69ffd30dee6b896d2419923b4a448d8",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "swallow-by-eaves",
+          "atlas": "story",
+          "sourceBox": [
+            958,
+            332,
+            1236,
+            602
+          ],
+          "derivedCrop": "保留伸过墙边的屋瓦、屋瓦下贴墙的小壁虎和墙外燕子；272像素等比置于纸色方形底"
+        }
+      ]
+    },
+    "quiz-4-a": {
+      "path": "assets/quiz-4-a.png",
+      "sha256": "e8c5c3ce2501835d687ac6b5e3e68a75f92d95799ab8efff07edb382b8177535",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-4-a",
+          "atlas": "quiz",
+          "sourceBox": [
+            902,
+            311,
+            1168,
+            576
+          ]
+        }
+      ]
+    },
+    "quiz-4-b": {
+      "path": "assets/quiz-4-b.png",
+      "sha256": "275726467c4b4946fac0f79b5e349dc1908ff5775c475b260a0137e9bd203354",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-4-b",
+          "atlas": "quiz",
+          "sourceBox": [
+            1198,
+            311,
+            1463,
+            576
+          ]
+        }
+      ]
+    },
+    "quiz-4-c": {
+      "path": "assets/quiz-4-c.png",
+      "sha256": "21ad95b7ad5bf39fe95424d14ffb4d39288882ec0ddea612578432bd74226ec3",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-4-c",
+          "atlas": "quiz",
+          "sourceBox": [
+            1493,
+            311,
+            1759,
+            576
+          ]
+        }
+      ]
+    },
+    "quiz-5-a": {
+      "path": "assets/quiz-5-a.png",
+      "sha256": "90b6576c0013dddee4f5a8259283f6220ec08d7733b0cc4483192666cd51b93f",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-5-a",
+          "atlas": "fixes",
+          "sourceBox": [
+            652,
+            25,
+            1229,
+            602
+          ]
+        }
+      ]
+    },
+    "quiz-5-b": {
+      "path": "assets/quiz-5-b.png",
+      "sha256": "e821a30d8ff7e36a25d2335d395a1cfedc22bf423128b98e08d0d15cfe64c879",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-5-b",
+          "atlas": "quiz",
+          "sourceBox": [
+            311,
+            606,
+            576,
+            872
+          ]
+        }
+      ]
+    },
+    "quiz-5-c": {
+      "path": "assets/quiz-5-c.png",
+      "sha256": "93f7e911e633fb2d255a1293b8cfe7adebb958dedcb82db71b7c587d2d382ebb",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-5-c",
+          "atlas": "quiz",
+          "sourceBox": [
+            606,
+            606,
+            872,
+            872
+          ]
+        }
+      ]
+    },
+    "quiz-6-a": {
+      "path": "assets/quiz-6-a.png",
+      "sha256": "96070ba8658a2a9166550a90854e10de98f3b5603e0ad2c0fbb513debf69a2e0",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "exact_orthographic_code",
+      "renderSource": "diagrams.py",
+      "renderSourceSha256": "77ba286452ce41fde0c92fdfbed3e4e9eabc6b293c86c978c61d692c76ab1d94"
+    },
+    "quiz-6-b": {
+      "path": "assets/quiz-6-b.png",
+      "sha256": "0f8277b3f4f80c31e0df8dc35caa21e9f439334aa0e19c58d3cb4bd81233b7ea",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "exact_orthographic_code",
+      "renderSource": "diagrams.py",
+      "renderSourceSha256": "77ba286452ce41fde0c92fdfbed3e4e9eabc6b293c86c978c61d692c76ab1d94"
+    },
+    "quiz-6-c": {
+      "path": "assets/quiz-6-c.png",
+      "sha256": "8787e6544479bc4075e16cc0ec7e5d63648058b8702fb2d432c26f7fd5d84ba5",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "exact_orthographic_code",
+      "renderSource": "diagrams.py",
+      "renderSourceSha256": "77ba286452ce41fde0c92fdfbed3e4e9eabc6b293c86c978c61d692c76ab1d94"
+    },
+    "quiz-7-a": {
+      "path": "assets/quiz-7-a.png",
+      "sha256": "fb97ac8846544d56a926438e824235850e37354bc1fe6aae644fafb8ac0dc881",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-7-a",
+          "atlas": "quiz",
+          "sourceBox": [
+            902,
+            606,
+            1168,
+            872
+          ]
+        }
+      ]
+    },
+    "quiz-7-b": {
+      "path": "assets/quiz-7-b.png",
+      "sha256": "cf0836fd4a2d09120f03e681069044a16e6c9232d9adef9c98486bee9a3de891",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-7-b",
+          "atlas": "fixes",
+          "sourceBox": [
+            25,
+            25,
+            602,
+            602
+          ]
+        }
+      ]
+    },
+    "quiz-7-c": {
+      "path": "assets/quiz-7-c.png",
+      "sha256": "743ab61fbb9898512aa009ebde7542041e62762f3653a860f6360367d476bdd6",
+      "usedBy": [
+        "picture-quiz"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "quiz-7-c",
+          "atlas": "quiz",
+          "sourceBox": [
+            1493,
+            606,
+            1759,
+            872
+          ]
+        }
+      ]
+    },
+    "swallow-tail-board": {
+      "path": "assets/swallow-tail-board.png",
+      "sha256": "e23c46860cddf4c02bcf865f266f26bf20a39329e4dd5d53a04c59fe4309063f",
+      "usedBy": [
+        "swallow-under-eaves"
+      ],
+      "source": "codex_builtin_imagegen_composition",
+      "panels": [
+        {
+          "panel": "eaves-detail",
+          "atlas": "story",
+          "sourceBox": [
+            958,
+            958,
+            1236,
+            1236
+          ]
+        },
+        {
+          "panel": "swallow-by-eaves",
+          "atlas": "story",
+          "sourceBox": [
+            958,
+            332,
+            1236,
+            609
+          ]
+        },
+        {
+          "panel": "swallow-tail-turn",
+          "atlas": "story",
+          "sourceBox": [
+            18,
+            645,
+            296,
+            922
+          ]
+        }
+      ]
+    },
+    "tail-cart": {
+      "path": "assets/tail-cart.png",
+      "sha256": "56f1aa6a127e3c26b2172636a57e86d1756c3e7fc656b33ebeedb3f64e65d040",
+      "usedBy": [
+        "sort-the-tail-use"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "tail-cart",
+          "atlas": "games",
+          "sourceBox": [
+            644,
+            17,
+            923,
+            297
+          ],
+          "alphaCropBox": [
+            33,
+            133,
+            264,
+            229
+          ],
+          "alphaMethod": "flood-fill edge-connected mint atlas matte"
+        }
+      ]
+    },
+    "tail-cart-move": {
+      "path": "assets/tail-cart-move.png",
+      "sha256": "37e2abe342eb95e84c9a24d6e32530e2f88cb1d4d751437afa1338a2bd92d5c7",
+      "usedBy": [
+        "sort-the-tail-use"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "tail-cart-move",
+          "atlas": "games",
+          "sourceBox": [
+            957,
+            17,
+            1237,
+            297
+          ],
+          "alphaCropBox": [
+            18,
+            123,
+            267,
+            230
+          ],
+          "alphaMethod": "flood-fill edge-connected mint atlas matte"
+        }
+      ]
+    },
+    "tail-cow": {
+      "path": "assets/tail-cow.png",
+      "sha256": "9a778b4a0df6b7ff7db1cd196f98c13f80c9fa203dcbecb4c7b01816beb39c3b",
+      "usedBy": [
+        "sort-the-tail-use"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "tail-cow",
+          "atlas": "games",
+          "sourceBox": [
+            331,
+            331,
+            610,
+            610
+          ]
+        }
+      ]
+    },
+    "tail-fish": {
+      "path": "assets/tail-fish.png",
+      "sha256": "42fd2ff6a57a05f70858c43c9967f57c155ce48ecbfbea7a70070c9295213e68",
+      "usedBy": [
+        "sort-the-tail-use"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "tail-fish",
+          "atlas": "games",
+          "sourceBox": [
+            17,
+            331,
+            297,
+            610
+          ]
+        }
+      ]
+    },
+    "tail-function-board": {
+      "path": "assets/tail-function-board.png",
+      "sha256": "874f011b6e09fd2bf435ac215db919494af64cb1d1964df04a9a5cba4687c2b6",
+      "usedBy": [
+        "match-tail-functions"
+      ],
+      "source": "codex_builtin_imagegen_composition",
+      "panels": [
+        {
+          "panel": "tail-fish",
+          "atlas": "games",
+          "sourceBox": [
+            17,
+            331,
+            297,
+            610
+          ]
+        },
+        {
+          "panel": "tail-cow",
+          "atlas": "games",
+          "sourceBox": [
+            331,
+            331,
+            610,
+            610
+          ]
+        },
+        {
+          "panel": "tail-swallow",
+          "atlas": "games",
+          "sourceBox": [
+            644,
+            331,
+            923,
+            610
+          ]
+        },
+        {
+          "panel": "tail-gecko",
+          "atlas": "games",
+          "sourceBox": [
+            957,
+            331,
+            1237,
+            610
+          ]
+        }
+      ]
+    },
+    "tail-gecko": {
+      "path": "assets/tail-gecko.png",
+      "sha256": "c9d77b430e43a285a55c2afc551963effbe4d86eac5d53530cb571313c029cd5",
+      "usedBy": [
+        "sort-the-tail-use"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "tail-gecko",
+          "atlas": "games",
+          "sourceBox": [
+            957,
+            331,
+            1237,
+            610
+          ]
+        }
+      ]
+    },
+    "tail-sort-backdrop": {
+      "path": "assets/tail-sort-backdrop.png",
+      "sha256": "9a774147722e9c976559a9774dd828ffaf21bfbfb493330bccb5f28ffb1d8eb6",
+      "usedBy": [
+        "sort-the-tail-use"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "tail-sort-backdrop",
+          "atlas": "fixes",
+          "sourceBox": [
+            652,
+            652,
+            1229,
+            1229
+          ],
+          "displayAspect": "16:9",
+          "fitCenter": [
+            0.5,
+            0.56
+          ]
+        }
+      ]
+    },
+    "tail-sort-start": {
+      "path": "assets/tail-sort-start.png",
+      "sha256": "401f61bf7fb65964d3707310fed6fd6beb0644ff82eded32ac37381e650ec9a5",
+      "usedBy": [
+        "sort-the-tail-use"
+      ],
+      "source": "codex_builtin_imagegen_composition",
+      "panels": [
+        {
+          "panel": "tail-cart",
+          "atlas": "games",
+          "sourceBox": [
+            644,
+            17,
+            923,
+            297
+          ],
+          "alphaCropBox": [
+            33,
+            133,
+            264,
+            229
+          ],
+          "alphaMethod": "flood-fill edge-connected mint atlas matte"
+        },
+        {
+          "panel": "tail-fish",
+          "atlas": "games",
+          "sourceBox": [
+            17,
+            331,
+            297,
+            610
+          ]
+        },
+        {
+          "panel": "dock-water",
+          "atlas": "games",
+          "sourceBox": [
+            17,
+            644,
+            297,
+            923
+          ]
+        },
+        {
+          "panel": "tail-cow",
+          "atlas": "games",
+          "sourceBox": [
+            331,
+            331,
+            610,
+            610
+          ]
+        },
+        {
+          "panel": "dock-flies",
+          "atlas": "games",
+          "sourceBox": [
+            331,
+            644,
+            610,
+            923
+          ]
+        }
+      ]
+    },
+    "tail-swallow": {
+      "path": "assets/tail-swallow.png",
+      "sha256": "0b0be49c0f5189a325b06b1f90b8607122ebdb252bbb623e3c1f5d89019ea9c3",
+      "usedBy": [
+        "sort-the-tail-use"
+      ],
+      "source": "codex_builtin_imagegen",
+      "panels": [
+        {
+          "panel": "tail-swallow",
+          "atlas": "games",
+          "sourceBox": [
+            644,
+            331,
+            923,
+            610
+          ]
+        }
+      ]
+    },
+    "wall-escape-board": {
+      "path": "assets/wall-escape-board.png",
+      "sha256": "b72d157a1f52634cd072a8383eba2980c4cd45aa0a2e026c7531e9938f2000f1",
+      "usedBy": [
+        "why-borrow"
+      ],
+      "source": "codex_builtin_imagegen_composition",
+      "panels": [
+        {
+          "panel": "wall-snake",
+          "atlas": "story",
+          "sourceBox": [
+            18,
+            18,
+            296,
+            296
+          ]
+        },
+        {
+          "panel": "gecko-escape",
+          "atlas": "story",
+          "sourceBox": [
+            332,
+            18,
+            609,
+            296
+          ]
+        }
+      ]
+    },
+    "write-bian-guo": {
+      "path": "assets/write-bian-guo.png",
+      "sha256": "e0dade92bd7b3515e131007ceac5cd51782674783a67a1409a3f8e69c8ae9943",
+      "usedBy": [
+        "write-bian-and-guo"
+      ],
+      "source": "exact_orthographic_code",
+      "renderSource": "diagrams.py",
+      "renderSourceSha256": "77ba286452ce41fde0c92fdfbed3e4e9eabc6b293c86c978c61d692c76ab1d94"
+    },
+    "write-cao-zhao": {
+      "path": "assets/write-cao-zhao.png",
+      "sha256": "432e7fb7adbad03d1715b747807c8ac0d9f5d220356d1347daddeb4de8afb93d",
+      "usedBy": [
+        "write-cao-and-zhao"
+      ],
+      "source": "exact_orthographic_code",
+      "renderSource": "diagrams.py",
+      "renderSourceSha256": "77ba286452ce41fde0c92fdfbed3e4e9eabc6b293c86c978c61d692c76ab1d94"
+    },
+    "write-gan": {
+      "path": "assets/write-gan-comparison.png",
+      "sha256": "f989d7138f7aaa8ae2d77a867af8cc49a60381dfc874df9f84807e4c4e2ad62c",
+      "usedBy": [
+        "write-gan"
+      ],
+      "source": "exact_orthographic_code",
+      "renderSource": "diagrams.py",
+      "renderSourceSha256": "77ba286452ce41fde0c92fdfbed3e4e9eabc6b293c86c978c61d692c76ab1d94",
+      "generator": "diagrams.py",
+      "function": "walking_radical_comparison",
+      "note": "保留赶逐笔田字格，下方并排画完整的赶和边。两个外部用深色，内部用浅色。使用原GF 0023—2020笔画轨迹。"
+    },
+    "write-xiang-xing": {
+      "path": "assets/write-xiang-xing.png",
+      "sha256": "9a4613fba0a0d9f9f94133c669df6fc3cad2e97559bcfe64f2aac2c8e32c352b",
+      "usedBy": [
+        "write-xiang-and-xing"
+      ],
+      "source": "exact_orthographic_code",
+      "renderSource": "diagrams.py",
+      "renderSourceSha256": "77ba286452ce41fde0c92fdfbed3e4e9eabc6b293c86c978c61d692c76ab1d94"
+    }
+  }
+}

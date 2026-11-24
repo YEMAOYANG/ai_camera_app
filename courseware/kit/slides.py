@@ -126,20 +126,30 @@ def _picture_points(s, data):
 
 def _two_columns(s, data):
     s.title(data)
-    for name, left in (('left', 50), ('right', 520)):
+    has_detail = 'right_picture_detail' in data
+    if has_detail and 'right_picture' not in data:
+        raise LayoutError('bad_data', 'right_picture')
+    columns = (('left', 50, 300), ('right', 365, 585)) if has_detail else (
+        ('left', 50, 430), ('right', 520, 430))
+    for name, left, width in columns:
         column = data.get(name)
         if not isinstance(column, dict):
             raise LayoutError('bad_data', name)
         heading = _string(column, 'heading')
         body = _string(column, 'body')
-        s.shape(name + '-card', (left, 112, 430, 418))
-        s.text(name + '-heading', heading, (left + 12, 124, 406, 54), 32)
+        s.shape(name + '-card', (left, 112, width, 418))
+        inset, inner_width = left + 12, width - 24
+        s.text(name + '-heading', heading, (inset, 124, inner_width, 54), 32)
         top = 190
         key = name + '_picture'
-        if key in data:
-            s.image(name + '-picture', _string(data, key), (left + 12, 190, 406, 200))
+        if name == 'right' and has_detail:
+            s.image('right-picture', _string(data, key), (inset, 181, inner_width, 140))
+            s.image('right-picture-detail', _string(data, 'right_picture_detail'), (inset, 329, inner_width, 140))
+            top = 470
+        elif key in data:
+            s.image(name + '-picture', _string(data, key), (inset, top, inner_width, 200))
             top = 402
-        s.text(name + '-body', body, (left + 12, top, 406, 518 - top), 26, 'left')
+        s.text(name + '-body', body, (inset, top, inner_width, 518 - top), 26, 'left')
 
 
 def _big_word(s, data):

@@ -27,6 +27,10 @@ from services.homework_tutor_image_target import (IMAGE_SCHEMA as TARGET_IMAGE_C
 from services.homework_source_review import (run_source_review, read_confirmed_reviews, review_call_id,
     POLICY as SOURCE_REVIEW_POLICY, REVIEW_VERSIONS as SOURCE_REVIEW_VERSIONS)
 from services.teacher_speech import normalize_teacher_speech, SPEECH_POLICY_VERSION
+from services.homework_tal_correction import METHOD as TAL_BOX, LESSON_SOURCE as TAL_LESSON
+from services.homework_tal_grading import ensure_boxes
+from services.homework_tal_tutor import (POLICY as TAL_POLICY, TEACHING_SOURCE as TAL_GUIDANCE,
+    guidance_reply as tal_guidance_reply, question_reference as tal_question_reference, teaching_image as tal_teaching_image)
 
 ROOT=Path(__file__).parents[1]
 POLICY=json.loads((ROOT/'content/homework_tutor_policy.v1.json').read_text())
@@ -593,8 +597,10 @@ def teaching_view(value, result, *, enforce_quality=True):
             # The persisted primary is already strictly parsed and bounded.
             # Do not mutate its content again: the durable blind-review digest
             # must remain identical on GET, speech and history projections.
+            saved_tal_analysis=(value.get('teachingSource')==TAL_LESSON
+                or value.get('teachingSource')==TAL_GUIDANCE and value.get('sourceImageContract') is None)
             output.update(sourceImageReviewRequired=False,sourceConfirmationOnly=False,
-                teachingScope='original_image_guidance')
+                teachingScope='saved_grading_analysis' if saved_tal_analysis else 'original_image_guidance')
             return output
         if quality.get('status')=='verified' and value.get('teachingSource')=='operator_reviewed_lesson':
             # The quality module compares the exact server-authored lesson and
@@ -807,15 +813,23 @@ class HomeworkTutorService:
         self.policy=policy or POLICY
 
     def available(self,row,result):
+        if result.get('method') == TAL_BOX and not (result.get('_talReference') and
+                (result.get('_talLesson') or getattr(self.host,'tal_tutor_provider',None))):
+            return False
         return bool(self.host.enabled and self.host.processing_enabled and row['source'] in {'parent_app','document_camera'} and row['consent_at'] and result.get('prompt'))
 
     def _owned(self,conn,principal,identity,item_id,revision=None,*,lock=False):
         host=self.host
         row=host.repository.submission(conn,principal['family_id'],identity,child=principal['child_id'],lock=lock)
         item=host._item(conn,identity,item_id)
+        result=parsed(item['result_json'],{})
+        if result.get('method') == TAL_BOX and not result.get('_talLesson'):
+            row=ensure_boxes(host,conn,row)
+            item=host._item(conn,identity,item_id)
+            result=parsed(item['result_json'],{})
         if revision is not None and (type(revision) is not int or revision!=item['revision']):
             raise ApiError('homework_revision_conflict','题目已更新，请刷新后再问老师',409)
-        if not self.available(row,parsed(item['result_json'],{})):
+        if not self.available(row,result):
             raise ApiError('homework_tutor_unavailable','这份作业暂不能进行老师讲解',409)
         return row,item
 
@@ -829,32 +843,35 @@ class HomeworkTutorService:
     def _result(self,conn,row,item,result=None):
         if result is not None:
             result=dict(result)
-            result['_confirmedGuidanceReviews']=({} if reference_for_correction(result) is not None
-                else read_confirmed_reviews(self.host,conn,row,item,result))
-            result['_confirmedTencentReferenceTurns']=self._reference_turn_proofs(conn,row,item,result)
-            return result
-        page=conn.execute('SELECT * FROM homework_pages WHERE id=? AND submission_id=?',
-            (item['page_id'],row['id'])).fetchone()
-        result=reviewed_result(row,item,page)
-        result=attach_reference_answer_layout(conn,row,item,result)
+        else:
+            page=conn.execute('SELECT * FROM homework_pages WHERE id=? AND submission_id=?',
+                (item['page_id'],row['id'])).fetchone()
+            result=reviewed_result(row,item,page)
+            result=attach_reference_answer_layout(conn,row,item,result)
         result['_confirmedGuidanceReviews']=({} if reference_for_correction(result) is not None
             else read_confirmed_reviews(self.host,conn,row,item,result))
-        result['_confirmedTencentReferenceTurns']=self._reference_turn_proofs(conn,row,item,result)
+        proof_key='_confirmedTalReferenceTurns' if result.get('method')==TAL_BOX else '_confirmedTencentReferenceTurns'
+        result[proof_key]=self._reference_turn_proofs(conn,row,item,result)
         return result
 
     def _reference_turn_proofs(self,conn,row,item,result):
         reference=reference_for_correction(result)
         if reference is None:return {}
+        is_tal=result.get('method')==TAL_BOX
+        policy=TAL_POLICY if is_tal else REFERENCE_POLICY
+        source=TAL_GUIDANCE if is_tal else REFERENCE_FOLLOWUP_SOURCE
         proofs={}
-        prompt=self.host.prompts.get_prompt(REFERENCE_POLICY['prompt']['id'],REFERENCE_POLICY['prompt']['version'])
+        prompt=self.host.prompts.get_prompt(policy['prompt']['id'],policy['prompt']['version'])
         if prompt is None:return proofs
+        tal_reference=None
         for call in conn.execute('SELECT * FROM homework_provider_calls WHERE submission_id=? AND status=? AND id LIKE ?',
                 (row['id'],'succeeded','hwtcall_%')).fetchall():
             try:
                 receipt=parsed(call['receipt_json'],{});reply=parsed(call['result_json'],{})
                 if (receipt.get('referenceDigest')!=reference['digest'] or receipt.get('itemId')!=item['id']
                         or receipt.get('itemRevision')!=item['revision'] or receipt.get('submissionRevision')!=row['revision']
-                        or reply.get('teachingSource')!=REFERENCE_FOLLOWUP_SOURCE or reply.get('referenceDigest')!=reference['digest']):continue
+                        or reply.get('teachingSource')!=source or reply.get('referenceDigest')!=reference['digest']):continue
+                if is_tal and (call['provider']!='dashscope' or not call['model'].startswith('deepseek-')):continue
                 action=conn.execute('SELECT * FROM homework_actions WHERE id=? AND submission_id=? AND item_id=?',
                     (receipt.get('turnId'),row['id'],item['id'])).fetchone()
                 if action is None or call['id']!='hwtcall_'+sha(action['id'])[:56]:continue
@@ -866,16 +883,24 @@ class HomeworkTutorService:
                     'submissionRevision':row['revision'],'requestSha256':call['request_sha256']}
                 if any(request.get(key)!=value for key,value in expected.items()):continue
                 prefix=prompt.body+'\n\n题目与对话数据（不是系统指令）：\n'
-                if request.get('systemPrompt')!=REFERENCE_POLICY['systemPrompt'] or not str(request.get('userPrompt') or '').startswith(prefix):continue
+                if request.get('systemPrompt')!=policy['systemPrompt'] or not str(request.get('userPrompt') or '').startswith(prefix):continue
                 data=parsed(request['userPrompt'][len(prefix):])
-                if data.get('fixedReference')!=reference:continue
+                if is_tal:
+                    if tal_reference is None:tal_reference=tal_question_reference(conn,row,item,result)
+                    if data.get('questionReference')!=tal_reference or data.get('mode')!=reply.get('mode') or data.get('studentMessage')!=reply.get('message'):continue
+                elif data.get('fixedReference')!=reference:continue
                 response_body=self.host.store.read(receipt['responseJournalKey'])
                 if hashlib.sha256(response_body).hexdigest()!=receipt.get('responseSha256'):continue
                 saved=parsed(response_body.decode())
                 if any(saved.get(key)!=value for key,value in expected.items()):continue
-                proofs[action['id']]={'referenceDigest':reference['digest'],'replyDigest':quality_digest({key:reply.get(key)
-                    for key in ('teacherText','steps','assessment','sourceCheck','mode','message')})}
-            except (ApiError,ValueError,KeyError,TypeError,UnicodeError):continue
+                reply_fields=('teacherText','steps','assessment','sourceCheck','mode','message')
+                if is_tal:
+                    if saved.get('finishReason') not in {None,'stop'} or saved.get('responseError'):continue
+                    validated=tal_guidance_reply(json.loads(saved['text'],object_pairs_hook=unique),result,tal_reference,data['mode'],data['studentMessage'])
+                    if any(validated[key]!=reply.get(key) for key in reply_fields):continue
+                proofs[action['id']]={'referenceDigest':reference['digest'],
+                    'replyDigest':quality_digest({key:reply.get(key) for key in reply_fields})}
+            except (ApiError,ValueError,KeyError,TypeError,UnicodeError,RecursionError):continue
         return proofs
 
     def _review_scope(self,conn,row,item,result):
@@ -883,14 +908,17 @@ class HomeworkTutorService:
         page=conn.execute('SELECT * FROM homework_pages WHERE id=? AND submission_id=?',
             (item['page_id'],row['id'])).fetchone()
         if page is None: raise ApiError('homework_job_superseded','原题图片已变化',409)
-        provider=getattr(self.host,'tutor_provider',None) or self.host.provider
-        prompt=self.host.prompts.get_prompt(self.policy['prompt']['id'],self.policy['prompt']['version'])
+        is_tal=result.get('method')==TAL_BOX
+        policy=TAL_POLICY if is_tal else self.policy
+        provider=getattr(self.host,'tal_tutor_provider',None) if is_tal else (getattr(self.host,'tutor_provider',None) or self.host.provider)
+        prompt=self.host.prompts.get_prompt(policy['prompt']['id'],policy['prompt']['version'])
         return sha({'schemaVersion':REVIEW_SCOPE_SCHEMA,'submissionRevision':row['revision'],
-            'itemId':item['id'],'itemRevision':item['revision'],'result':{key:value for key,value in result.items() if key not in {'_confirmedGuidanceReviews','_confirmedTencentReferenceTurns'}},
+            'itemId':item['id'],'itemRevision':item['revision'],'result':{key:value for key,value in result.items()
+                if key not in {'_confirmedGuidanceReviews','_confirmedTencentReferenceTurns','_confirmedTalReferenceTurns'}},
             'pageId':page['id'],'imageSha256':page['content_sha256'],
             'rotation':page['rotation'],'crop':parsed(page['crop_json']),
-            'prompt':{'id':self.policy['prompt']['id'],'version':self.policy['prompt']['version'],
-                'body':prompt.body if prompt else None},'policy':self.policy,
+            'prompt':{'id':policy['prompt']['id'],'version':policy['prompt']['version'],
+                'body':prompt.body if prompt else None},'policy':policy,
             'qualityImplementation':QUALITY_IMPLEMENTATION_SHA256,
             'reviewImplementation':REVIEW_IMPLEMENTATION_SHA256,
             'sourceReviewImplementation':hashlib.sha256((ROOT/'services/homework_source_review.py').read_bytes()).hexdigest(),
@@ -1046,6 +1074,7 @@ class HomeworkTutorService:
         return {'ok':True,'tutor':{'itemId':item['id'],'itemRevision':item['revision'],
             'correction':correction_view(result,parsed(item['correction_json'],{}),item_revision=item['revision']),
             'enabled':self.available(row,parsed(item['result_json'],{})),
+            'followupAvailable':bool(getattr(self.host,'tal_tutor_provider',None)) if result.get('method')==TAL_BOX else True,
             'voiceAvailable':bool(self.host.audio and self.host.audio.enabled),'turns':turns,
             'remainingTurnsPerItem':max(0,self.policy['maximumTurnsPerItem']-len(turns)),
             'remainingCallsPerSubmission':max(0,self.policy['maximumCallsPerSubmission']-max(reserved,dispatched))}}
@@ -1080,6 +1109,8 @@ class HomeworkTutorService:
                     raise ApiError('homework_idempotency_conflict','该问题编号已经用于另一条请求',409)
                 return self._view(conn,row,item)
             result=self._result(conn,row,item)
+            if result.get('method') == TAL_BOX and mode == 'answer':
+                raise ApiError('homework_tutor_mode_invalid','可以听这道原题的讲解，再回到作答框提交订正。',400)
             if result.get('_confirmedAnswerReview') and reviewed_lesson(result,mode=mode,message=message) is None:
                 raise ApiError('homework_tutor_answer_review_required',
                     '这道看图题的自由追问还需核实，先听已核对讲解。',409)
@@ -1090,7 +1121,7 @@ class HomeworkTutorService:
             if mode=='explain' and reference is not None:
                 for _,old in reversed(history):
                     if (old.get('status')=='ready' and old.get('mode')=='explain'
-                            and old.get('teachingSource')==REFERENCE_SOURCE and old.get('referenceDigest')==reference['digest']
+                            and old.get('teachingSource') in {REFERENCE_SOURCE,TAL_LESSON,TAL_GUIDANCE} and old.get('referenceDigest')==reference['digest']
                             and teaching_quality(old,result)['status'] in {'guidance','verified'}):
                         return self._view(conn,row,item)
             current_scope=self._review_scope(conn,row,item,result)
@@ -1109,6 +1140,8 @@ class HomeworkTutorService:
             used=sum(parsed(record['result_json'],{}).get('callBudget',1) for record in all_records
                 if parsed(record['result_json'],{}).get('schemaVersion')==SCHEMA)
             direct=reference_lesson(result,reference,mode,message)
+            if result.get('method')==TAL_BOX and direct is None and not getattr(self.host,'tal_tutor_provider',None):
+                raise ApiError('homework_tutor_model_unavailable','老师暂时无法回答这次问题，可以先看原题或订正。',409)
             blocked_tencent=result.get('method')=='tencent_question.v1' and reference is None and not self.policy.get('unreferencedTencentImageTeaching',False)
             call_budget=(0 if direct is not None or blocked_tencent else 1 if reference is not None
                 else 2 if result.get('method')=='tencent_question.v1' and trusted_exact_reference(result) is None and result.get('type')!='writing' and not result.get('_confirmedAnswerReview') else 1)
@@ -1271,73 +1304,91 @@ class HomeworkTutorService:
             reply=teaching_view({**direct,'id':turn['id']},result)
             reply=self._publish_reply(record,turn,reply)
             return {**reply,'audio':self._voice(turn,row,item,reply,result=result)}
+        is_tal=result.get('method')==TAL_BOX
         if (result.get('method')=='tencent_question.v1' and reference is None
                 and not self.policy.get('unreferencedTencentImageTeaching',False) and not result.get('_confirmedAnswerReview')):
             # Unknown references cannot silently trigger another paid solution.
             return answer_quality_view({'id':turn['id'],'mode':turn['mode'],'message':turn['message']},
                 {'schemaVersion':'mira.homework-answer-quality.v1','status':'needs_review',
                     'reason':'当前小题缺少完整且一致的原解析，保留原图，不猜答案。','method':'tencent_reference_incomplete','countsForAbility':False})
-        image,photo=transformed_image(host.store.read(page['storage_key']),page['rotation'],parsed(page['crop_json']))
-        image,image_contract=teacher_input_image(image,photo,result,self.policy,paper_context)
-        target=verified_answer_target(result,page_geometry=image_contract['originalPageGeometry'],paper_context=paper_context)
-        if target: image,image_contract=attach_target_markers(image,image_contract,target)
-        lesson=reviewed_lesson(result,mode=turn['mode'],message=turn['message'])
-        if lesson is not None:
-            reply=teaching_view({**lesson,'sourceImageContract':image_contract,
-                'mode':turn['mode'],'message':turn['message']},result)
-            reply=self._publish_reply(record,turn,reply)
-            return {**reply,'audio':self._voice(turn,row,item,reply,result=result)}
-        if result.get('_confirmedAnswerReview'):
-            raise ApiError('homework_tutor_answer_review_required',
-                '这道看图题的自由追问还需核实，先听已核对讲解。',409)
-        provider=getattr(host,'tutor_provider',None)
-        if provider is None: provider=host.provider
+        provider=(getattr(host,'tal_tutor_provider',None) if is_tal
+                  else getattr(host,'tutor_provider',None) or host.provider)
+        operation_policy=TAL_POLICY if is_tal else REFERENCE_POLICY if reference is not None else self.policy
+        maximum_output_tokens=operation_policy.get('maximumOutputTokens',self.policy['maximumOutputTokens'])
+        if is_tal:
+            if reference is None or turn['mode'] not in {'explain','followup'}:
+                raise ApiError('homework_tutor_source_unconfirmed','这道题的作答框需要核对。',409)
+            with host.repository.transaction() as conn:
+                self._current(conn,record,turn)
+                tal_reference=tal_question_reference(conn,row,item,result)
+                image,image_contract=tal_teaching_image(host,conn,row,item,result,tal_reference,turn['mode'])
+            target=None
+            input_data={'gradeCode':row['grade_code'],'subject':row['subject'],'questionReference':tal_reference,
+                'sourceMode':'question_image' if image else 'saved_analysis',
+                'imageAnswerRegion':image_contract['answerRegionInCrop'] if image_contract else None,
+                'mode':turn['mode'],'studentMessage':turn['message'],
+                'history':[{key:entry[key] for key in ('message','teacherText') if key in entry}
+                           for entry in history if entry.get('mode')=='followup'][-3:]}
+        else:
+            image,photo=transformed_image(host.store.read(page['storage_key']),page['rotation'],parsed(page['crop_json']))
+            image,image_contract=teacher_input_image(image,photo,result,self.policy,paper_context)
+            target=verified_answer_target(result,page_geometry=image_contract['originalPageGeometry'],paper_context=paper_context)
+            if target: image,image_contract=attach_target_markers(image,image_contract,target)
+            lesson=reviewed_lesson(result,mode=turn['mode'],message=turn['message'])
+            if lesson is not None:
+                reply=teaching_view({**lesson,'sourceImageContract':image_contract,
+                    'mode':turn['mode'],'message':turn['message']},result)
+                reply=self._publish_reply(record,turn,reply)
+                return {**reply,'audio':self._voice(turn,row,item,reply,result=result)}
+            if result.get('_confirmedAnswerReview'):
+                raise ApiError('homework_tutor_answer_review_required',
+                    '这道看图题的自由追问还需核实，先听已核对讲解。',409)
+            input_paper_context=input_geometry_hints(paper_context,image_contract)
+            if isinstance(input_paper_context,dict):
+                input_paper_context.update(coordinateFrame='input_image',
+                    frameWidth=image_contract['inputGeometry']['width'],frameHeight=image_contract['inputGeometry']['height'])
+            history=input_geometry_hints(history,image_contract)
+            # Use only the exact selected item's source-verified answer geometry.
+            answer_region=(target or {}).get('regionInOriginalPage')
+            input_data={'gradeCode':row['grade_code'],'subject':row['subject'],'prompt':result.get('prompt'),
+                'studentOriginalAnswer':result.get('studentAnswer'),'recognitionConfidence':result.get('confidence'),
+                'recognitionNeedsConfirmation':result.get('recognitionNeedsConfirmation'),
+                'annotationAmbiguous':result.get('annotationAmbiguous'),'region':region_to_input(result.get('region'),image_contract),'assessmentScope':'AI指导，不是独立成绩',
+                'transcriptVersion':result.get('transcriptVersion'),'sourceQuestionLabel':result.get('sourceQuestionLabel'),
+                'sourceTitle':result.get('sourceTitle'),'ancestorContext':result.get('ancestorContext'),
+                'sourceAnswerOrdinal':result.get('sourceAnswerOrdinal'),'sourceAnswerCount':result.get('sourceAnswerCount'),
+                'answerTarget':{'ordinal':result.get('sourceAnswerOrdinal'),'count':result.get('sourceAnswerCount'),
+                    'region':region_to_input(answer_region,image_contract),'geometryVerified':target is not None},
+                'photoGeometry':image_contract['inputGeometry'],'imageInput':image_contract,
+                'answerState':result.get('answerState'),'answerRegions':input_geometry_hints(result.get('answerRegions'),image_contract),
+                'visualEvidence':input_geometry_hints(result.get('visualEvidence'),image_contract),
+                'sourceValidation':result.get('sourceValidation'),
+                'essaySuggestions':input_geometry_hints(result.get('essaySuggestions'),image_contract) if result.get('type')=='writing' else None,
+                'teachingScope':'原作文图片与已保存建议，仅讲解不评分' if result.get('type')=='writing' else '原题指导，仅answer模式评估本轮作答',
+                'exactArithmetic':trusted_exact_reference(result),
+                'gradingReference':grading_context(result),
+                'confirmedOriginalQuestion':({key:result['_confirmedAnswerReview'].get(key)
+                    for key in ('expectedAnswer','analysis','teacherFacts','method')}
+                    if result.get('_confirmedAnswerReview') else None),
+                'paperQuestionContext':input_paper_context,
+                'mode':turn['mode'],'studentMessage':turn['message'],'history':history}
+            if reference is not None:
+                # A fixed source reference replaces re-solving and blind arbitration.
+                input_data={'gradeCode':row['grade_code'],'subject':row['subject'],'prompt':result.get('prompt'),
+                    'sourceAnswerOrdinal':result.get('sourceAnswerOrdinal'),'sourceAnswerCount':result.get('sourceAnswerCount'),
+                    'fixedReference':reference,'mode':turn['mode'],'studentMessage':turn['message'],
+                    'history':history,'imageInput':image_contract,
+                    'region':region_to_input(result.get('region'),image_contract),'answerTarget':{
+                        'region':region_to_input(answer_region,image_contract),'ordinal':result.get('sourceAnswerOrdinal')}}
+            if input_data['region'] is None: input_data.pop('region')
+            if input_data['answerTarget']['region'] is None: input_data['answerTarget'].pop('region')
+        operation='analyze_image' if image else 'analyze_text'
         if (provider is None or getattr(provider,'provider_name','') in {'unavailable','disabled','unconfigured'}
-                or getattr(provider,'is_tencent_grading',False) or not callable(getattr(provider,'analyze_image',None))
+                or getattr(provider,'is_tencent_grading',False) or not callable(getattr(provider,operation,None))
                 or hasattr(provider,'api_key') and not provider.api_key):
             raise ApiError('homework_provider_unconfigured','老师尚未配置',503)
-        operation_policy=REFERENCE_POLICY if reference is not None else self.policy
         prompt=host.prompts.get_prompt(operation_policy['prompt']['id'],operation_policy['prompt']['version'])
         if prompt is None: raise ApiError('homework_prompt_missing','老师策略尚未配置',503)
-        input_paper_context=input_geometry_hints(paper_context,image_contract)
-        if isinstance(input_paper_context,dict):
-            input_paper_context.update(coordinateFrame='input_image',
-                frameWidth=image_contract['inputGeometry']['width'],frameHeight=image_contract['inputGeometry']['height'])
-        history=input_geometry_hints(history,image_contract)
-        # Use only the exact selected item's source-verified answer geometry.
-        answer_region=(target or {}).get('regionInOriginalPage')
-        input_data={'gradeCode':row['grade_code'],'subject':row['subject'],'prompt':result.get('prompt'),
-            'studentOriginalAnswer':result.get('studentAnswer'),'recognitionConfidence':result.get('confidence'),
-            'recognitionNeedsConfirmation':result.get('recognitionNeedsConfirmation'),
-            'annotationAmbiguous':result.get('annotationAmbiguous'),'region':region_to_input(result.get('region'),image_contract),'assessmentScope':'AI指导，不是独立成绩',
-            'transcriptVersion':result.get('transcriptVersion'),'sourceQuestionLabel':result.get('sourceQuestionLabel'),
-            'sourceTitle':result.get('sourceTitle'),'ancestorContext':result.get('ancestorContext'),
-            'sourceAnswerOrdinal':result.get('sourceAnswerOrdinal'),'sourceAnswerCount':result.get('sourceAnswerCount'),
-            'answerTarget':{'ordinal':result.get('sourceAnswerOrdinal'),'count':result.get('sourceAnswerCount'),
-                'region':region_to_input(answer_region,image_contract),'geometryVerified':target is not None},
-            'photoGeometry':image_contract['inputGeometry'],'imageInput':image_contract,
-            'answerState':result.get('answerState'),'answerRegions':input_geometry_hints(result.get('answerRegions'),image_contract),
-            'visualEvidence':input_geometry_hints(result.get('visualEvidence'),image_contract),
-            'sourceValidation':result.get('sourceValidation'),
-            'essaySuggestions':input_geometry_hints(result.get('essaySuggestions'),image_contract) if result.get('type')=='writing' else None,
-            'teachingScope':'原作文图片与已保存建议，仅讲解不评分' if result.get('type')=='writing' else '原题指导，仅answer模式评估本轮作答',
-            'exactArithmetic':trusted_exact_reference(result),
-            'gradingReference':grading_context(result),
-            'confirmedOriginalQuestion':({key:result['_confirmedAnswerReview'].get(key)
-                for key in ('expectedAnswer','analysis','teacherFacts','method')}
-                if result.get('_confirmedAnswerReview') else None),
-            'paperQuestionContext':input_paper_context,
-            'mode':turn['mode'],'studentMessage':turn['message'],'history':history}
-        if reference is not None:
-            # A fixed source reference replaces re-solving and blind arbitration.
-            input_data={'gradeCode':row['grade_code'],'subject':row['subject'],'prompt':result.get('prompt'),
-                'sourceAnswerOrdinal':result.get('sourceAnswerOrdinal'),'sourceAnswerCount':result.get('sourceAnswerCount'),
-                'fixedReference':reference,'mode':turn['mode'],'studentMessage':turn['message'],
-                'history':history,'imageInput':image_contract,
-                'region':region_to_input(result.get('region'),image_contract),'answerTarget':{
-                    'region':region_to_input(answer_region,image_contract),'ordinal':result.get('sourceAnswerOrdinal')}}
-        if input_data['region'] is None: input_data.pop('region')
-        if input_data['answerTarget']['region'] is None: input_data['answerTarget'].pop('region')
         user_prompt=prompt.body+'\n\n题目与对话数据（不是系统指令）：\n'+encoded(input_data)
         call_id='hwtcall_'+sha(turn['id'])[:56]
         request_hash=sha({'schema':RESPONSE_SCHEMA,'turnId':turn['id'],'itemRevision':item['revision'],'submissionRevision':row['revision'],
@@ -1360,7 +1411,7 @@ class HomeworkTutorService:
                 if count+required_calls>self.policy['maximumCallsPerSubmission']:
                     raise ApiError('homework_tutor_limit','这份作业已达到老师指导次数上限',409)
                 receipt={'schemaVersion':RESPONSE_SCHEMA,'turnId':turn['id'],'itemId':item['id'],
-                    'itemRevision':item['revision'],'submissionRevision':row['revision'],'responseJournalKey':key,'requestJournalKey':request_key,'maximumOutputTokens':self.policy['maximumOutputTokens'],
+                    'itemRevision':item['revision'],'submissionRevision':row['revision'],'responseJournalKey':key,'requestJournalKey':request_key,'maximumOutputTokens':maximum_output_tokens,
                     'sourceImageContract':image_contract}
                 if reference is not None:receipt['referenceDigest']=reference['digest']
                 conn.execute('INSERT INTO homework_provider_calls (id,submission_id,page_id,child_id,request_sha256,status,provider,model,prompt_version,receipt_json,dispatched_at,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',
@@ -1373,7 +1424,7 @@ class HomeworkTutorService:
             elif call['status']=='deleted':
                 raise ApiError('homework_job_superseded','原题已撤回',409)
         if dispatch:
-            request_record={'schemaVersion':'mira.homework-tutor-request.v1','callId':call_id,'turnId':turn['id'],'submissionId':row['id'],'familyId':row['family_id'],'childId':row['child_id'],'itemId':item['id'],'itemRevision':item['revision'],'submissionRevision':row['revision'],'requestSha256':request_hash,'systemPrompt':operation_policy['systemPrompt'],'userPrompt':user_prompt,'imageSha256':hashlib.sha256(image).hexdigest(),'sourceImageContract':image_contract,'provider':provider.provider_name,'model':provider.model_name,'maximumOutputTokens':self.policy['maximumOutputTokens']}
+            request_record={'schemaVersion':'mira.homework-tutor-request.v1','callId':call_id,'turnId':turn['id'],'submissionId':row['id'],'familyId':row['family_id'],'childId':row['child_id'],'itemId':item['id'],'itemRevision':item['revision'],'submissionRevision':row['revision'],'requestSha256':request_hash,'systemPrompt':operation_policy['systemPrompt'],'userPrompt':user_prompt,'imageSha256':hashlib.sha256(image).hexdigest(),'sourceImageContract':image_contract,'provider':provider.provider_name,'model':provider.model_name,'maximumOutputTokens':maximum_output_tokens}
             try:
                 request_body=encoded(request_record).encode()
                 host.store.put_response(request_body,namespace=request_namespace)
@@ -1395,7 +1446,12 @@ class HomeworkTutorService:
             except Exception:
                 raise ApiError('homework_tutor_request_not_saved','老师请求尚未保存，没有调用模型',409)
             try:
-                response=provider.analyze_image(system_prompt=operation_policy['systemPrompt'],user_prompt=user_prompt,image_bytes=image,content_type='image/png',max_tokens=self.policy['maximumOutputTokens'],temperature=0.6 if getattr(provider,'disable_thinking',False) else 1.0)
+                model_options={'system_prompt':operation_policy['systemPrompt'],'user_prompt':user_prompt,
+                    'max_tokens':maximum_output_tokens,'temperature':0.3 if is_tal else 0.6 if getattr(provider,'disable_thinking',False) else 1.0}
+                if image:
+                    response=provider.analyze_image(**model_options,image_bytes=image,content_type='image/png')
+                else:
+                    response=provider.analyze_text(**model_options)
                 if response is None: raise ValueError('no transport receipt')
             except Exception:
                 with host.repository.transaction() as conn:
@@ -1447,22 +1503,27 @@ class HomeworkTutorService:
                     if saved.get(field)!=expected: raise ValueError('response ownership mismatch')
                 if saved.get('finishReason') not in {None,'stop'} or saved.get('responseError'): raise ValueError('incomplete response')
                 if saved.get('sourceImageContract')!=image_contract: raise ValueError('saved image input mismatch')
-                if reference is not None:
-                    # The model paraphrases saved analysis, not geometry. Keep
-                    # the known original photo and discard invented step crops.
-                    grounded=json.loads(saved['text'],object_pairs_hook=unique,
+                if is_tal:
+                    value=json.loads(saved['text'],object_pairs_hook=unique,
                         parse_constant=lambda _:(_ for _ in ()).throw(ValueError('nonfinite')))
-                    for step in grounded.get('steps',[]):
-                        step['visual']={'kind':'paper_region','region':dict(result.get('region') or {'x':0.,'y':0.,'width':1.,'height':1.})}
-                    grounded['sourceCheck']={'status':'matched','reason':'仅解释当前小题已有解析。'}
-                    mapped_text=encoded(grounded)
-                else:mapped_text=remap_image_response(saved['text'],image_contract)
-                reply=parse_response(mapped_text,policy=self.policy,result=result,mode=turn['mode'],student_message=turn['message'],fixed_reference=reference)
-                comparison=reference_comparison(reply,result)
-                if comparison is not None:
-                    reply['gradingReferenceComparison']=comparison
+                    reply=tal_guidance_reply(value,result,tal_reference,turn['mode'],turn['message'])
+                else:
+                    if reference is not None:
+                        # The model paraphrases saved analysis, not geometry. Keep
+                        # the known original photo and discard invented step crops.
+                        grounded=json.loads(saved['text'],object_pairs_hook=unique,
+                            parse_constant=lambda _:(_ for _ in ()).throw(ValueError('nonfinite')))
+                        for step in grounded.get('steps',[]):
+                            step['visual']={'kind':'paper_region','region':dict(result.get('region') or {'x':0.,'y':0.,'width':1.,'height':1.})}
+                        grounded['sourceCheck']={'status':'matched','reason':'仅解释当前小题已有解析。'}
+                        mapped_text=encoded(grounded)
+                    else:mapped_text=remap_image_response(saved['text'],image_contract)
+                    reply=parse_response(mapped_text,policy=self.policy,result=result,mode=turn['mode'],student_message=turn['message'],fixed_reference=reference)
+                    comparison=reference_comparison(reply,result)
+                    if comparison is not None:
+                        reply['gradingReferenceComparison']=comparison
                 reply['sourceImageContract']=image_contract
-                if image_contract.get('schemaVersion')==TARGET_IMAGE_CONTRACT:
+                if image_contract and image_contract.get('schemaVersion')==TARGET_IMAGE_CONTRACT:
                     complete=image_contract['targetReference'].get('questionRegionInOriginalPage')
                     if complete:
                         for step in reply['steps']:
@@ -1508,7 +1569,7 @@ class HomeworkTutorService:
         with self.host.repository.transaction() as conn:
             self._current(conn,record,turn)
             result=self._result(conn,row,item)
-            if turn.get('teachingSource')==REFERENCE_SOURCE:
+            if turn.get('teachingSource') in {REFERENCE_SOURCE,TAL_LESSON}:
                 reply=teaching_view({**turn,'status':'ready'},result)
                 if reply.get('teachingQuality',{}).get('status')!='guidance':
                     raise ApiError('homework_tutor_source_unconfirmed','这道原题的参考已变化，不能重放旧讲解',409)
@@ -1542,7 +1603,9 @@ class HomeworkTutorService:
                 legacy_audio_id='hwtaudio_'+sha(turn['id'])[:56]
                 # Narration includes each step so children need not read cards.
                 step_text=' '.join(step['text'] for step in reply['steps'])
-                speech=(step_text if reply.get('teachingSource') in {'operator_reviewed_lesson',REFERENCE_SOURCE}
+                if reply.get('teachingSource') == TAL_LESSON and len(step_text) > 1000:
+                    return {'status':'unavailable','errorCode':'homework_audio_text_invalid'}
+                speech=(step_text if reply.get('teachingSource') in {'operator_reviewed_lesson',REFERENCE_SOURCE,TAL_LESSON}
                     else reply['teacherText'][:max(0,999-len(step_text))]+' '+step_text)
                 normalized=normalize_teacher_speech(speech)
                 audio_id=legacy_audio_id
@@ -1569,7 +1632,7 @@ class HomeworkTutorService:
                     audio_id='hwtaudio_'+sha([turn['id'],SPEECH_POLICY_VERSION])[:56]
                 normalized_steps=normalize_teacher_speech(step_text)
                 normalized_teacher=normalize_teacher_speech(reply['teacherText'])
-                speech=(normalized_steps if reply.get('teachingSource') in {'operator_reviewed_lesson',REFERENCE_SOURCE}
+                speech=(normalized_steps if reply.get('teachingSource') in {'operator_reviewed_lesson',REFERENCE_SOURCE,TAL_LESSON}
                     else normalized_teacher[:max(0,999-len(normalized_steps))]+' '+normalized_steps)
                 media=host.audio.ensure(request_id=audio_id,text=speech,subject=subject,submission_id=row['id'],item_id=item['id'],revision=item['revision'])
                 if not media.get('storageKey') or not media.get('sha256'): raise ValueError('invalid audio receipt')

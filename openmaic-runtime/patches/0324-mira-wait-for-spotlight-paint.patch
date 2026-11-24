@@ -1,0 +1,1189 @@
+diff --git a/components/chat/use-chat-sessions.ts b/components/chat/use-chat-sessions.ts
+--- a/components/chat/use-chat-sessions.ts
++++ b/components/chat/use-chat-sessions.ts
+@@ -1047,6 +1047,11 @@
+                 };
+               }),
+             );
++
++            // This buffer's lecture source mirrors visuals already executed by
++            // PlaybackEngine. Keep the badge without creating another effect
++            // owner/timer; live QA and discussion buffers still execute them.
++            if (type === 'lecture' && (data.actionName === 'spotlight' || data.actionName === 'laser')) return;
+ 
+             // Whiteboard effects mutate shared stage state after animation delays,
+             // so keep them ordered. Long-running media playback stays interruptible.
+diff --git a/components/edit/PlaybackChromeRoot.tsx b/components/edit/PlaybackChromeRoot.tsx
+--- a/components/edit/PlaybackChromeRoot.tsx
++++ b/components/edit/PlaybackChromeRoot.tsx
+@@ -41,6 +41,8 @@
+   saveActionResumePosition,
+ } from '@/lib/playback/action-resume';
+ import { loadCursor, saveCursor, type PlaybackCursor } from '@/lib/playback/cursor';
++import { waitForVisualCueReady } from '@/lib/playback/visual-cue-ready';
++import { isPlaybackRendererEnabled } from '@/lib/config/feature-flags';
+ import { ActionEngine, type WidgetMessageCallback } from '@/lib/action/engine';
+ import { createAudioPlayer } from '@/lib/utils/audio-player';
+ import { useDiscussionTTS } from '@/lib/hooks/use-discussion-tts';
+@@ -960,6 +962,8 @@
+ 
+         // Create new PlaybackEngine
+         const engine = new PlaybackEngine([currentScene], actionEngine, audioPlayerRef.current, {
++          waitForVisualCueReady: currentScene.type === 'slide' && isPlaybackRendererEnabled()
++            ? waitForVisualCueReady : undefined,
+           requireScriptedDiscussions: studentMode,
+           isSpeechManagedByPage: actionId => managedPageSpeech.has(actionId),
+           onWidgetDemoPlaybackIssue: () => {
+diff --git a/components/slide-renderer/Editor/RendererScreenCanvas.tsx b/components/slide-renderer/Editor/RendererScreenCanvas.tsx
+--- a/components/slide-renderer/Editor/RendererScreenCanvas.tsx
++++ b/components/slide-renderer/Editor/RendererScreenCanvas.tsx
+@@ -1,6 +1,6 @@
+ 'use client';
+ 
+-import { useCallback, useEffect, useMemo, useRef, type ReactNode } from 'react';
++import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useSyncExternalStore, type ReactNode } from 'react';
+ import { useAnimate } from 'motion/react';
+ import { SlideCanvas, type SlideEffects } from '@openmaic/renderer';
+ import type { PPTImageElement, PPTVideoElement } from '@openmaic/dsl';
+@@ -14,6 +14,8 @@
+ import { createLogger } from '@/lib/logger';
+ import { mediaResolutionCanRetry, type MediaResolution } from '@/lib/media/resolve-media-ref';
+ import { SCREEN_ELEMENT_ID_PREFIX } from '../element-dom';
++import { getVisualCueRenderer, getVisualCueRequest, registerVisualCueRenderer, settleVisualCue,
++  subscribeVisualCue } from '@/lib/playback/visual-cue-ready';
+ 
+ const log = createLogger('RendererScreenCanvas');
+ 
+@@ -292,6 +294,9 @@
+ 
+ export function RendererScreenCanvas() {
+   const { sceneId } = useSceneData<SlideContent>();
++  const request = useSyncExternalStore(subscribeVisualCue, getVisualCueRequest, () => null);
++  const visualOwner = useSyncExternalStore(subscribeVisualCue, () => getVisualCueRenderer(sceneId), () => null);
++  useLayoutEffect(() => registerVisualCueRenderer(sceneId).dispose, [sceneId]);
+   const slide = useSceneSelector<SlideContent, SlideContent['canvas']>((content) => content.canvas);
+   const resolved = useResolvedSlideMedia(slide);
+ 
+@@ -322,9 +327,19 @@
+       }));
+     }
+     if (spotlightElementId && spotlightOptions) {
++      const cue = request?.sceneId === sceneId && request.targetId === spotlightElementId
++        && visualOwner?.sceneId === sceneId ? request : null;
+       next.spotlight = {
+         elementId: spotlightElementId,
+         dimness: spotlightOptions.dimness,
++        ...(visualOwner?.sceneId === sceneId ? { readiness: {
++          scope: String(visualOwner.nonce),
++          nonce: cue?.nonce,
++          onReady: cue ? () => { settleVisualCue(visualOwner, cue); } : undefined,
++          onUnavailable: cue ? () => {
++            settleVisualCue(visualOwner, cue, new Error('Visual cue target unavailable'));
++          } : undefined,
++        } } : {}),
+       };
+     }
+     if (laserElementId && laserOptions) {
+@@ -345,6 +360,9 @@
+     laserOptions,
+     spotlightElementId,
+     spotlightOptions,
++    request,
++    sceneId,
++    visualOwner,
+     zoomTarget,
+   ]);
+ 
+diff --git a/lib/playback/engine.ts b/lib/playback/engine.ts
+--- a/lib/playback/engine.ts
++++ b/lib/playback/engine.ts
+@@ -97,6 +97,7 @@
+   private speechTimerRemaining: number = 0; // remaining ms (set on pause)
+   private playbackGeneration: number = 0;
+   private pendingDemoResult: AbortController | undefined;
++  private pendingVisualCue: AbortController | undefined;
+ 
+   constructor(
+     scenes: Scene[],
+@@ -608,6 +609,8 @@
+     this.playbackGeneration += 1;
+     this.pendingDemoResult?.abort();
+     this.pendingDemoResult = undefined;
++    this.pendingVisualCue?.abort();
++    this.pendingVisualCue = undefined;
+     return this.playbackGeneration;
+   }
+ 
+@@ -693,6 +696,40 @@
+     // the current action.  On restore the same action will be replayed — this
+     // is the desired behaviour for speech (user may have only heard half).
+     this.callbacks.onProgress?.(this.getSnapshot());
++
++    if (action.type === 'spotlight' && this.callbacks.waitForVisualCueReady) {
++      // Keep this cursor until the exact mounted target has finished and painted.
++      // Discard the preceding ended audio so Play retries this cue after a pause.
++      this.audioPlayer.stop();
++      const pending = new AbortController();
++      this.pendingVisualCue = pending;
++      try {
++        const ready = this.callbacks.waitForVisualCueReady({
++          sceneId: current.sceneId, actionId: action.id,
++          targetId: action.elementId, generation,
++        }, pending.signal);
++        // Observe rejection immediately, including a synchronous action failure.
++        void ready.catch(() => {});
++        await this.actionEngine.execute(action);
++        if (!this.isCurrentGeneration(generation) || this.mode !== 'playing') return;
++        this.callbacks.onEffectFire?.({ kind: 'spotlight', targetId: action.elementId, dimOpacity: action.dimOpacity });
++        await ready;
++      } catch (error) {
++        if (this.isCurrentGeneration(generation) && this.mode === 'playing'
++            && !(error instanceof DOMException && error.name === 'AbortError')) {
++          this.pause();
++          this.callbacks.onWidgetDemoPlaybackIssue?.();
++        }
++        return;
++      } finally {
++        if (this.pendingVisualCue === pending) this.pendingVisualCue = undefined;
++      }
++      if (this.isCurrentGeneration(generation) && this.mode === 'playing') {
++        this.actionIndex++;
++        this.processNext(generation);
++      }
++      return;
++    }
+ 
+     if (action.type === 'widget_setState' && action.waitForDemoResult === true) {
+       // Discard the preceding ended audio element so Play retries this action.
+diff --git a/lib/playback/types.ts b/lib/playback/types.ts
+--- a/lib/playback/types.ts
++++ b/lib/playback/types.ts
+@@ -1,6 +1,7 @@
+ /**
+  * Playback Types - Types for lecture playback and live discussion engine
+  */
++import type { VisualCue } from './visual-cue-ready';
+ 
+ export interface PlaybackSnapshot {
+   sceneIndex: number;
+@@ -36,6 +37,8 @@
+ 
+ /** Playback engine callbacks */
+ export interface PlaybackEngineCallbacks {
++  /** Opt-in renderer handoff; legacy callers keep their existing effect timing. */
++  waitForVisualCueReady?: (cue: VisualCue, signal: AbortSignal) => Promise<void>;
+   /** A page owns this recorded speech; retain its cursor but do not speak it. */
+   isSpeechManagedByPage?: (actionId: string) => boolean;
+   onModeChange?: (mode: EngineMode) => void;
+diff --git a/lib/playback/visual-cue-ready.ts b/lib/playback/visual-cue-ready.ts
+new file mode 100644
+--- /dev/null
++++ b/lib/playback/visual-cue-ready.ts
+@@ -0,0 +1,96 @@
++/** One cancellable handoff from a lecture action to its mounted slide renderer. */
++export interface VisualCue {
++  sceneId: string;
++  actionId: string;
++  targetId: string;
++  generation: number;
++}
++
++export interface VisualCueRequest extends VisualCue {
++  readonly nonce: number;
++}
++
++export interface VisualCueRenderer {
++  readonly sceneId: string;
++  readonly nonce: number;
++}
++
++export const VISUAL_CUE_TIMEOUT_MS = 10_000;
++const listeners = new Set<() => void>();
++const renderers = new Map<string, VisualCueRenderer>();
++let sequence = 0;
++let snapshot: VisualCueRequest | null = null;
++let pending: {
++  request: VisualCueRequest;
++  owner?: VisualCueRenderer;
++  finish: (error?: Error) => void;
++} | undefined;
++
++function changed() { listeners.forEach(listener => listener()); }
++const cancelled = () => new DOMException('Visual cue cancelled', 'AbortError');
++
++export function subscribeVisualCue(listener: () => void): () => void {
++  listeners.add(listener);
++  return () => { listeners.delete(listener); };
++}
++
++export const getVisualCueRequest = (): VisualCueRequest | null => snapshot;
++export const getVisualCueRenderer = (sceneId: string): VisualCueRenderer | null => renderers.get(sceneId) ?? null;
++
++export function registerVisualCueRenderer(sceneId: string): {
++  owner: VisualCueRenderer;
++  dispose: () => void;
++} {
++  const owner = Object.freeze({ sceneId, nonce: ++sequence });
++  const previous = renderers.get(sceneId);
++  renderers.set(sceneId, owner);
++  if (pending?.request.sceneId === sceneId) {
++    if (pending.owner && pending.owner === previous) {
++      pending.finish(new Error('Visual cue renderer replaced'));
++    } else if (!pending.owner) {
++      pending.owner = owner;
++    }
++  }
++  changed();
++  return { owner, dispose: () => {
++    if (renderers.get(sceneId) !== owner) return;
++    renderers.delete(sceneId);
++    if (pending?.owner === owner) pending.finish(new Error('Visual cue renderer unavailable'));
++    changed();
++  } };
++}
++
++export function waitForVisualCueReady(cue: VisualCue, signal: AbortSignal): Promise<void> {
++  if (signal.aborted) return Promise.reject(cancelled());
++  pending?.finish(cancelled());
++  return new Promise<void>((resolve, reject) => {
++    const request = Object.freeze({ ...cue, nonce: ++sequence });
++    const finish = (error?: Error) => {
++      if (pending?.request !== request) return;
++      clearTimeout(timeout);
++      signal.removeEventListener('abort', abort);
++      pending = undefined;
++      snapshot = null;
++      changed();
++      if (error) reject(error); else resolve();
++    };
++    const abort = () => finish(cancelled());
++    const timeout = setTimeout(() => finish(new Error('Visual cue timed out')), VISUAL_CUE_TIMEOUT_MS);
++    pending = { request, owner: renderers.get(cue.sceneId), finish };
++    snapshot = request;
++    signal.addEventListener('abort', abort, { once: true });
++    changed();
++  });
++}
++
++/** Old scenes, instances and attempts cannot complete the current action. */
++export function settleVisualCue(
++  owner: VisualCueRenderer,
++  request: VisualCueRequest,
++  error?: Error,
++): boolean {
++  if (pending?.request !== request || pending.owner !== owner
++      || renderers.get(request.sceneId) !== owner || owner.sceneId !== request.sceneId) return false;
++  pending.finish(error);
++  return true;
++}
+diff --git a/packages/@openmaic/renderer/src/effects/SpotlightOverlay.tsx b/packages/@openmaic/renderer/src/effects/SpotlightOverlay.tsx
+--- a/packages/@openmaic/renderer/src/effects/SpotlightOverlay.tsx
++++ b/packages/@openmaic/renderer/src/effects/SpotlightOverlay.tsx
+@@ -1,6 +1,6 @@
+ 'use client';
+ 
+-import { useRef, useState, useLayoutEffect, useCallback } from 'react';
++import { useRef, useState, useLayoutEffect, useCallback, useMemo, createRef, type RefObject } from 'react';
+ import { motion, AnimatePresence } from 'motion/react';
+ import type { SpotlightEffectOptions } from '../types/effects';
+ 
+@@ -9,7 +9,10 @@
+   y: number;
+   w: number;
+   h: number;
++  targetId: string;
++  scope: string;
+ }
++interface SpotlightLayer { geometry: string | null; ref: RefObject<HTMLDivElement | null> }
+ 
+ export interface SpotlightOverlayProps {
+   options?: SpotlightEffectOptions;
+@@ -28,6 +31,43 @@
+   const [rect, setRect] = useState<SpotlightRect | null>(null);
+ 
+   const spotlightElementId = options?.elementId;
++  const scope = options?.readiness?.scope ?? '';
++  const readinessRef = useRef(options?.readiness);
++  useLayoutEffect(() => { readinessRef.current = options?.readiness; }, [options?.readiness]);
++  const currentGeometry = useRef<string | null>(null);
++  const completedLayers = useRef(new WeakMap<HTMLDivElement, string>());
++  const currentLayer = useRef<SpotlightLayer | null>(null);
++  const frames = useRef<number[]>([]);
++  const cancelFrames = useCallback(() => {
++    frames.current.forEach(cancelAnimationFrame);
++    frames.current = [];
++  }, []);
++  const confirmPainted = useCallback((geometry: string, layer: SpotlightLayer) => {
++    cancelFrames();
++    const readiness = readinessRef.current;
++    // AnimatePresence can resurrect a keyed layer during A -> B -> A. Its
++    // committed DOM and completed geometry remain valid even before a new ref
++    // is attached; a different/exiting target never matches this identity.
++    const node = layer.ref.current ?? Array.from(containerRef.current?.children ?? [])
++      .find(element => element.getAttribute('data-mira-spotlight-geometry') === geometry) as HTMLDivElement | undefined;
++    if (!readiness?.onReady || currentGeometry.current !== geometry || currentLayer.current !== layer
++        || !node || node.getAttribute('data-mira-spotlight-geometry') !== geometry
++        || completedLayers.current.get(node) !== geometry) return;
++    // Animation completion precedes paint. The second frame callback follows a
++    // painted frame; a microtask or elapsed duration cannot make that guarantee.
++    frames.current.push(requestAnimationFrame(() => {
++      frames.current.push(requestAnimationFrame(() => {
++        frames.current = [];
++        if (readinessRef.current === readiness && currentGeometry.current === geometry
++            && currentLayer.current === layer && node.isConnected
++            && node.getAttribute('data-mira-spotlight-geometry') === geometry
++            && completedLayers.current.get(node) === geometry
++            && getComputedStyle(node).opacity === '1') {
++          readiness.onReady?.();
++        }
++      }));
++    }));
++  }, [cancelFrames]);
+ 
+   const measure = useCallback(() => {
+     if (!spotlightElementId || !containerRef.current) {
+@@ -38,6 +78,7 @@
+     const domElement = document.getElementById(`${elementIdPrefix}${spotlightElementId}`);
+     if (!domElement) {
+       setRect(null);
++      readinessRef.current?.onUnavailable?.();
+       return;
+     }
+ 
+@@ -47,8 +88,10 @@
+     const containerRect = containerRef.current.getBoundingClientRect();
+     const targetRect = targetEl.getBoundingClientRect();
+ 
+-    if (containerRect.width === 0 || containerRect.height === 0) {
++    if (containerRect.width === 0 || containerRect.height === 0
++        || targetRect.width <= 0 || targetRect.height <= 0) {
+       setRect(null);
++      readinessRef.current?.onUnavailable?.();
+       return;
+     }
+ 
+@@ -57,11 +100,12 @@
+       y: ((targetRect.top - containerRect.top) / containerRect.height) * 100,
+       w: (targetRect.width / containerRect.width) * 100,
+       h: (targetRect.height / containerRect.height) * 100,
++      targetId: spotlightElementId,
++      scope,
+     });
+-  }, [spotlightElementId, elementIdPrefix]);
++  }, [spotlightElementId, elementIdPrefix, scope]);
+ 
+   useLayoutEffect(() => {
+-    // eslint-disable-next-line react-hooks/set-state-in-effect -- DOM measurement requires effect
+     measure();
+ 
+     const container = containerRef.current;
+@@ -90,7 +134,15 @@
+     };
+   }, [measure, measurementKey, spotlightElementId, elementIdPrefix]);
+ 
+-  const active = !!spotlightElementId && !!rect;
++  const active = !!spotlightElementId && !!rect && rect.targetId === spotlightElementId && rect.scope === scope;
++  const geometry = active ? JSON.stringify([scope, spotlightElementId, rect.x, rect.y, rect.w, rect.h]) : null;
++  const layer = useMemo<SpotlightLayer>(() => ({ geometry, ref: createRef<HTMLDivElement>() }), [geometry]);
++  useLayoutEffect(() => {
++    currentGeometry.current = geometry;
++    currentLayer.current = layer;
++    if (geometry) confirmPainted(geometry, layer);
++    return cancelFrames;
++  }, [geometry, layer, options?.readiness, confirmPainted, cancelFrames]);
+   const dimness = options?.dimness ?? 0.7;
+ 
+   return (
+@@ -107,10 +159,20 @@
+       <AnimatePresence mode="wait">
+         {active && rect && (
+           <motion.div
+-            key={`spotlight-${spotlightElementId}`}
++            ref={
++              // eslint-disable-next-line react-hooks/refs -- Pass the stable RefObject; current is read only in effects/events.
++              layer.ref
++            }
++            data-mira-spotlight-geometry={geometry}
++            key={`spotlight-${scope}-${spotlightElementId}`}
+             initial={{ opacity: 0 }}
+             animate={{ opacity: 1 }}
+             exit={{ opacity: 0 }}
++            onAnimationComplete={() => {
++              const current = currentLayer.current;
++              const measured = currentGeometry.current;
++              if (current && measured) confirmPainted(measured, current);
++            }}
+             style={{ position: 'absolute', inset: 0 }}
+           >
+             <svg
+@@ -140,6 +202,14 @@
+                       rx: 1,
+                     }}
+                     transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
++                    onAnimationComplete={() => {
++                      // An exiting instance's callback cannot acknowledge its replacement.
++                      if (!geometry || !layer.ref.current) return;
++                      completedLayers.current.set(layer.ref.current, geometry);
++                      if (currentGeometry.current === geometry && currentLayer.current === layer) {
++                        confirmPainted(geometry, layer);
++                      }
++                    }}
+                   />
+                 </mask>
+               </defs>
+diff --git a/packages/@openmaic/renderer/src/types/effects.ts b/packages/@openmaic/renderer/src/types/effects.ts
+--- a/packages/@openmaic/renderer/src/types/effects.ts
++++ b/packages/@openmaic/renderer/src/types/effects.ts
+@@ -7,6 +7,13 @@
+ export interface SpotlightEffectOptions {
+   elementId: string;
+   dimness?: number;
++  /** Optional host handoff. Scope identifies this mounted renderer, not lesson data. */
++  readiness?: {
++    scope: string;
++    nonce?: number;
++    onReady?: () => void;
++    onUnavailable?: () => void;
++  };
+ }
+ 
+ export interface HighlightEffectOptions {
+diff --git a/packages/@openmaic/renderer/test/SpotlightOverlay.test.tsx b/packages/@openmaic/renderer/test/SpotlightOverlay.test.tsx
+--- a/packages/@openmaic/renderer/test/SpotlightOverlay.test.tsx
++++ b/packages/@openmaic/renderer/test/SpotlightOverlay.test.tsx
+@@ -84,4 +84,89 @@
+       ),
+     );
+   });
++
++  it('acknowledges the new target only after its animation and paint, and reuses an already completed target', async () => {
++    vi.stubGlobal('ResizeObserver', ResizeObserverMock);
++    for (const id of ['first', 'second']) {
++      const target = document.createElement('div'); target.id = `slide-element-${id}`;
++      document.body.appendChild(target);
++    }
++    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
++      return this.id === 'slide-element-second' ? rect(60, 20, 20, 30) : rect(0, 0, 100, 100);
++    });
++    const first = vi.fn(); const repeated = vi.fn(); const second = vi.fn();
++    const { container, rerender } = render(<SpotlightOverlay options={{ elementId: 'first', readiness: {
++      scope: 'mounted-scene', nonce: 1, onReady: first,
++    } }} />);
++    expect(first).not.toHaveBeenCalled();
++    await waitFor(() => expect(first).toHaveBeenCalledTimes(1), { timeout: 2000 });
++    const originalMask = container.querySelector('#mask-first');
++    rerender(<SpotlightOverlay options={{ elementId: 'first', readiness: {
++      scope: 'mounted-scene', nonce: 2, onReady: repeated,
++    } }} />);
++    expect(repeated).not.toHaveBeenCalled();
++    await waitFor(() => expect(repeated).toHaveBeenCalledTimes(1));
++    expect(container.querySelector('#mask-first')).toBe(originalMask);
++    rerender(<SpotlightOverlay options={{ elementId: 'second', readiness: {
++      scope: 'mounted-scene', nonce: 3, onReady: second,
++    } }} />);
++    expect(second).not.toHaveBeenCalled();
++    await waitFor(() => expect(second).toHaveBeenCalledTimes(1), { timeout: 2000 });
++    expect(container.querySelector('#mask-first')).toBeNull();
++    expect(container.querySelector('#mask-second')).not.toBeNull();
++    expect(first).toHaveBeenCalledTimes(1);
++  });
++
++  it('reports a missing target without acknowledging it', () => {
++    const ready = vi.fn(); const unavailable = vi.fn();
++    render(<SpotlightOverlay options={{ elementId: 'missing', readiness: {
++      scope: 'mounted-scene', nonce: 1, onReady: ready, onUnavailable: unavailable,
++    } }} />);
++    expect(unavailable).toHaveBeenCalled();
++    expect(ready).not.toHaveBeenCalled();
++  });
++
++  it('does not use an exiting layer to acknowledge a rapid target reversal', async () => {
++    vi.stubGlobal('ResizeObserver', ResizeObserverMock);
++    for (const id of ['first', 'second']) {
++      const target = document.createElement('div'); target.id = `slide-element-${id}`;
++      document.body.appendChild(target);
++    }
++    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(rect(0, 0, 100, 100));
++    const first = vi.fn(); const cancelled = vi.fn(); const returned = vi.fn();
++    const { container, rerender } = render(<SpotlightOverlay options={{ elementId: 'first', readiness: {
++      scope: 'scene', nonce: 1, onReady: first,
++    } }} />);
++    await waitFor(() => expect(first).toHaveBeenCalledTimes(1), { timeout: 2000 });
++    rerender(<SpotlightOverlay options={{ elementId: 'second', readiness: {
++      scope: 'scene', nonce: 2, onReady: cancelled,
++    } }} />);
++    await act(async () => { await new Promise(requestAnimationFrame); });
++    rerender(<SpotlightOverlay options={{ elementId: 'first', readiness: {
++      scope: 'scene', nonce: 3, onReady: returned,
++    } }} />);
++    expect(returned).not.toHaveBeenCalled();
++    await waitFor(() => expect(returned).toHaveBeenCalledTimes(1), { timeout: 2000 });
++    expect(cancelled).not.toHaveBeenCalled();
++    expect(container.querySelector('#mask-second')).toBeNull();
++    const svg = container.querySelector('#mask-first')?.closest('svg');
++    expect(getComputedStyle(svg!.parentElement!).opacity).toBe('1');
++  });
++
++  it('requires a fresh confirmation when the renderer scope changes on the same target', async () => {
++    vi.stubGlobal('ResizeObserver', ResizeObserverMock);
++    const target = document.createElement('div'); target.id = 'slide-element-target'; document.body.appendChild(target);
++    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(rect(0, 0, 100, 100));
++    const old = vi.fn(); const next = vi.fn();
++    const { rerender } = render(<SpotlightOverlay options={{ elementId: 'target', readiness: {
++      scope: 'old-renderer', nonce: 1, onReady: old,
++    } }} />);
++    await act(async () => { await new Promise(requestAnimationFrame); });
++    rerender(<SpotlightOverlay options={{ elementId: 'target', readiness: {
++      scope: 'new-renderer', nonce: 2, onReady: next,
++    } }} />);
++    expect(next).not.toHaveBeenCalled();
++    await waitFor(() => expect(next).toHaveBeenCalledTimes(1), { timeout: 2000 });
++    expect(old).not.toHaveBeenCalled();
++  });
+ });
+diff --git a/tests/lib/chat/lecture-effect-ownership.test.ts b/tests/lib/chat/lecture-effect-ownership.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/lib/chat/lecture-effect-ownership.test.ts
+@@ -0,0 +1,149 @@
++// @vitest-environment jsdom
++import { act, createElement, useLayoutEffect } from 'react';
++import { createRoot, type Root } from 'react-dom/client';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import { useChatSessions } from '@/components/chat/use-chat-sessions';
++import { ActionEngine } from '@/lib/action/engine';
++import { PlaybackEngine } from '@/lib/playback/engine';
++import { runAgentLoop } from '@/lib/chat/agent-loop';
++import { useCanvasStore } from '@/lib/store/canvas';
++import { useStageStore } from '@/lib/store/stage';
++import type { AudioPlayer } from '@/lib/utils/audio-player';
++import type { Action } from '@/lib/types/action';
++import type { Scene } from '@/lib/types/stage';
++import type { SessionType } from '@/lib/types/chat';
++
++const translation = vi.hoisted(() => ({ t: (key: string) => key }));
++vi.mock('@/lib/hooks/use-i18n', () => ({ useI18n: () => translation }));
++vi.mock('@/lib/utils/model-config', () => ({ getCurrentModelConfig: () => ({
++  modelId: 'fixture', modelString: 'fixture', apiKey: '', requiresApiKey: false,
++}) }));
++// Only the model/network boundary is simulated. The actual hook, session
++// callbacks, StreamBuffer queue and ActionEngine remain in this regression.
++vi.mock('@/lib/chat/agent-loop', () => ({ runAgentLoop: vi.fn() }));
++
++let root: Root;
++let chat: ReturnType<typeof useChatSessions>;
++let store: ReturnType<typeof useStageStore.getState>;
++const engines: PlaybackEngine[] = [];
++const actions: ActionEngine[] = [];
++const scene = { id: 'scene', stageId: 'room', type: 'slide', title: 'Fixture', order: 1,
++  content: { type: 'slide', canvas: { id: 'canvas', elements: [] } }, actions: [] } as unknown as Scene;
++const effect = (kind: 'spotlight' | 'laser', target: string): Action => ({ id: kind+'-'+target, type: kind, elementId: target });
++const speech = (id: string): Action => ({ id, type: 'speech', text: id, audioId: id });
++
++beforeEach(async () => {
++  vi.useFakeTimers();
++  vi.stubEnv('NEXT_PUBLIC_PI_CHAT_ENABLED', 'false');
++  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
++  vi.stubGlobal('fetch', vi.fn(() => { throw new Error('No network in lecture ownership regression'); }));
++  store = useStageStore.getState();
++  useStageStore.setState({ stage: { id: 'room' } as NonNullable<typeof store.stage>,
++    scenes: [scene], currentSceneId: scene.id, chats: [], setChats: vi.fn() });
++  useCanvasStore.getState().clearAllEffects();
++  const host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host);
++  function Harness() {
++    const current = useChatSessions();
++    useLayoutEffect(() => { chat = current; });
++    return null;
++  }
++  await act(async () => { root.render(createElement(Harness)); });
++});
++
++afterEach(async () => {
++  await act(async () => { engines.splice(0).forEach(engine => engine.stop()); root.unmount(); });
++  actions.splice(0).forEach(engine => engine.dispose());
++  useStageStore.setState(store, true);
++  useCanvasStore.getState().clearAllEffects();
++  document.body.innerHTML = '';
++  vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.useRealTimers();
++});
++
++async function advance(ms: number) { await act(async () => { await vi.advanceTimersByTimeAsync(ms); }); }
++async function lecture() { let id = ''; await act(async () => { id = chat.startLecture(scene.id); }); return id; }
++function badges(id: string) {
++  return chat.sessions.find(session => session.id === id)?.messages.flatMap(message => message.parts)
++    .filter(part => part.type.startsWith('action-')) ?? [];
++}
++
++describe('lecture chat mirrors own no stage effects', () => {
++  for (const kind of ['spotlight', 'laser'] as const) {
++    it('keeps the '+kind+' badge without an independent timer clearing the next playback focus', async () => {
++      const sessionId = await lecture();
++      const execute = vi.spyOn(ActionEngine.prototype, 'execute');
++      const owner = new ActionEngine(useStageStore); actions.push(owner);
++      let ended: (() => void) | undefined;
++      const audio = { play: vi.fn(async () => true), onEnded: (callback: () => void) => { ended = callback; },
++        stop: vi.fn(), isPlaying: () => false, hasActiveAudio: () => false } as unknown as AudioPlayer;
++      let index = 0;
++      const engine = new PlaybackEngine([{ ...scene, actions: [effect(kind,'old'),speech('first'),
++        effect('spotlight','current'),speech('last')] }],owner,audio,{
++        onEffectFire: fired => chat.addLectureMessage(sessionId,effect(fired.kind,fired.targetId),index++),
++        onSpeechStart: text => chat.addLectureMessage(sessionId,speech(text),index++),
++      });
++      engines.push(engine);
++      await act(async () => { engine.start(); });
++      await advance(4700);
++      await act(async () => { ended?.(); });
++      await advance(700);
++      // The previous lecture badge used to create another ActionEngine whose
++      // independent five-second clear fired here, after the current cue began.
++      expect(useCanvasStore.getState().spotlightElementId).toBe('current');
++      expect(execute).toHaveBeenCalledTimes(2);
++      expect(execute.mock.contexts.every(context => context === owner)).toBe(true);
++      expect(badges(sessionId).map(part => part.type)).toEqual(['action-'+kind,'action-spotlight']);
++    });
++  }
++
++  for (const type of ['qa', 'discussion'] satisfies SessionType[]) {
++    it('executes a first live '+type+' action from the same agent after a lecture and keeps both badges', async () => {
++      const lectureId = await lecture();
++      await act(async () => { chat.addLectureMessage(lectureId,effect('spotlight','lecture'),0); });
++      await advance(90);
++      const execute = vi.spyOn(ActionEngine.prototype, 'execute');
++      vi.mocked(runAgentLoop).mockImplementationOnce(async (_request, consumer) => {
++        consumer.onEvent({ type:'agent_start',data:{ messageId:'live-message',agentId:'default-1',agentName:'Teacher' } });
++        consumer.onEvent({ type:'action',data:{ messageId:'live-message',agentId:'default-1',
++          actionId:'live-focus',actionName:'spotlight',params:{elementId:'live'} } });
++        consumer.onEvent({ type:'done',data:{totalActions:1,totalAgents:1,cueUserReceived:true} });
++        await consumer.onIterationEnd();
++        return {reason:'cue_user',turnCount:1};
++      });
++      let liveId = '';
++      await act(async () => { liveId = await chat.createSession(type,'Live'); });
++      let request!: Promise<void>;
++      await act(async () => { request = chat.sendMessage('Show the object'); });
++      await advance(1800);
++      await act(async () => { await request; });
++      expect(execute).toHaveBeenCalledTimes(1);
++      expect(useCanvasStore.getState().spotlightElementId).toBe('live');
++      expect(badges(lectureId).map(part => part.type)).toEqual(['action-spotlight']);
++      expect(badges(liveId).map(part => part.type)).toEqual(['action-spotlight']);
++      expect(chat.sessions.find(session=>session.id===lectureId)?.messages[0].metadata?.agentId).toBe('default-1');
++      expect(chat.sessions.find(session=>session.id===liveId)?.messages.find(message=>message.id==='live-message')?.metadata?.agentId).toBe('default-1');
++      // Cancelling/completing the live session retains its action badge.
++      await act(async () => { await chat.endSession(liveId); });
++      expect(badges(liveId)).toHaveLength(1);
++    });
++  }
++
++  it('preserves a paused lecture badge on resume without replaying it into a later focus', async () => {
++    const sessionId = await lecture();
++    await act(async () => {
++      chat.addLectureMessage(sessionId,effect('laser','historical'),0);
++      chat.pauseBuffer(sessionId);
++    });
++    const owner = new ActionEngine(useStageStore); actions.push(owner);
++    await owner.execute(effect('spotlight','current'));
++    const execute = vi.spyOn(ActionEngine.prototype,'execute');
++    await advance(300);
++    expect(badges(sessionId)).toHaveLength(0);
++    await act(async () => { chat.resumeBuffer(sessionId); });
++    await advance(120);
++    expect(badges(sessionId).map(part=>part.type)).toEqual(['action-laser']);
++    expect(useCanvasStore.getState().spotlightElementId).toBe('current');
++    expect(execute).not.toHaveBeenCalled();
++    await act(async () => { await chat.endSession(sessionId); });
++    expect(badges(sessionId)).toHaveLength(1);
++  });
++});
+diff --git a/tests/playback/visual-cue-ready.test.ts b/tests/playback/visual-cue-ready.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/playback/visual-cue-ready.test.ts
+@@ -0,0 +1,150 @@
++import { afterEach, describe, expect, it, vi } from 'vitest';
++import { PlaybackEngine } from '@/lib/playback/engine';
++import type { PlaybackEngineCallbacks } from '@/lib/playback/types';
++import type { ActionEngine } from '@/lib/action/engine';
++import type { AudioPlayer } from '@/lib/utils/audio-player';
++import type { Action } from '@/lib/types/action';
++import type { Scene } from '@/lib/types/stage';
++import type { VisualCue } from '@/lib/playback/visual-cue-ready';
++
++const runs: PlaybackEngine[] = [];
++const spotlight = (id: string, elementId = id): Action => ({ id, type: 'spotlight', elementId });
++const speech = (id: string): Action => ({ id, type: 'speech', text: id, audioId: id });
++function fixture(actions: Action[], onEffectFire?: PlaybackEngineCallbacks['onEffectFire']) {
++  const pending: Array<{ signal: AbortSignal; resolve: () => void; reject: (error: Error) => void }> = [];
++  const waiting = vi.fn((_cue: VisualCue, signal: AbortSignal) => new Promise<void>((resolve, reject) => {
++    pending.push({ signal, resolve, reject });
++    signal.addEventListener('abort', () => reject(new DOMException('Cancelled', 'AbortError')), { once: true });
++  }));
++  let ended: (() => void) | undefined;
++  let active = false;
++  const audio = {
++    play: vi.fn(async () => { active = true; return true; }),
++    onEnded: vi.fn((callback: () => void) => { ended = callback; }),
++    stop: vi.fn(() => { active = false; }),
++    pause: vi.fn(), resume: vi.fn(async () => true),
++    hasActiveAudio: vi.fn(() => active), isPlaying: vi.fn(() => active),
++  };
++  const actionEngine = { execute: vi.fn(async () => {}), clearEffects: vi.fn(), resetPlaybackVisualState: vi.fn() };
++  const issue = vi.fn();
++  const callbacks = { waitForVisualCueReady: waiting, onWidgetDemoPlaybackIssue: issue, onEffectFire } as PlaybackEngineCallbacks;
++  const scene = { id: 'scene', type: 'slide', stageId: 'room', actions } as Scene;
++  const engine = new PlaybackEngine([scene], actionEngine as unknown as ActionEngine, audio as unknown as AudioPlayer, callbacks);
++  runs.push(engine);
++  return { engine, audio, actionEngine, waiting, pending, issue, ended: () => ended?.() };
++}
++async function flush() { for (let i = 0; i < 8; i++) await Promise.resolve(); }
++afterEach(() => { runs.splice(0).forEach(engine => engine.stop()); });
++
++describe('visual cue before recorded speech', () => {
++  it('does not write a cancelled cue into the next shared lecture session after the action microtask', async () => {
++    for (const cancel of [
++      (engine: PlaybackEngine) => engine.pause(),
++      (engine: PlaybackEngine) => engine.stop(),
++      (engine: PlaybackEngine) => engine.handleUserInterrupt('Pause the lecture'),
++    ]) {
++      let session = 'old-session';
++      let counter = 0;
++      const chat: Array<{ session: string; index: number; target: string }> = [];
++      const run = fixture([spotlight('old-target'), speech('old-speech')], effect => {
++        chat.push({ session, index: counter++, target: effect.targetId });
++      });
++      // execute() completes synchronously, but its Promise continuation has not
++      // run yet: this is the real spotlight action's cancellation boundary.
++      run.engine.start();
++      cancel(run.engine);
++      session = 'new-session';
++      await flush();
++      expect(counter).toBe(0);
++      expect(chat).toEqual([]);
++      expect(run.audio.play).not.toHaveBeenCalled();
++      expect(run.engine.getSnapshot().actionIndex).toBe(0);
++      expect(run.issue).not.toHaveBeenCalled();
++    }
++  });
++
++  it('holds a cached WAV while the previous target is still exiting, then waits again for a second target', async () => {
++    const run = fixture([spotlight('focus-a'), speech('cached-a'), spotlight('focus-b'), speech('cached-b')]);
++    run.engine.start();
++    await flush();
++    expect(run.audio.play).not.toHaveBeenCalled();
++    expect(run.engine.getSnapshot().actionIndex).toBe(0);
++    run.pending[0].resolve();
++    await flush();
++    expect(run.audio.play).toHaveBeenCalledExactlyOnceWith('cached-a', undefined);
++    run.ended();
++    await flush();
++    expect(run.audio.play).toHaveBeenCalledTimes(1);
++    expect(run.engine.getSnapshot().actionIndex).toBe(2);
++    run.pending[1].resolve();
++    await flush();
++    expect(run.audio.play).toHaveBeenLastCalledWith('cached-b', undefined);
++  });
++
++  it('retries the same cue after pause and ignores its old confirmation', async () => {
++    const run = fixture([spotlight('focus'), speech('cached')]);
++    run.engine.start();
++    run.engine.pause();
++    run.engine.resume();
++    await flush();
++    expect(run.pending).toHaveLength(2);
++    expect(run.pending[0].signal.aborted).toBe(true);
++    run.pending[0].resolve();
++    await flush();
++    expect(run.audio.play).not.toHaveBeenCalled();
++    run.pending[1].resolve();
++    await flush();
++    expect(run.audio.play).toHaveBeenCalledTimes(1);
++    expect(run.issue).not.toHaveBeenCalled();
++  });
++
++  it('discards a late ready callback on stop and starts afresh on replay', async () => {
++    const run = fixture([spotlight('focus'), speech('cached')]);
++    run.engine.start();
++    run.engine.stop();
++    run.pending[0].resolve();
++    await flush();
++    expect(run.audio.play).not.toHaveBeenCalled();
++    run.engine.start();
++    run.pending[1].resolve();
++    await flush();
++    expect(run.audio.play).toHaveBeenCalledTimes(1);
++    expect(run.issue).not.toHaveBeenCalled();
++  });
++
++  it('does not resume the previous ended WAV when pausing on the next cue', async () => {
++    const run = fixture([speech('first'), spotlight('next'), speech('second')]);
++    run.engine.start(); run.ended(); await flush();
++    run.engine.pause(); run.engine.resume(); await flush();
++    expect(run.audio.resume).not.toHaveBeenCalled();
++    expect(run.pending).toHaveLength(2);
++    run.pending[1].resolve(); await flush();
++    expect(run.audio.play).toHaveBeenLastCalledWith('second', undefined);
++    expect(run.issue).not.toHaveBeenCalled();
++  });
++
++  it('ignores the old cue when action navigation installs a new generation', async () => {
++    const run = fixture([spotlight('old'), speech('first'), spotlight('next'), speech('second')]);
++    run.engine.start(); await flush();
++    expect(await run.engine.jumpToAction(3, { autoplay: true })).toBe(true);
++    await flush();
++    expect(run.audio.play).toHaveBeenCalledExactlyOnceWith('second', undefined);
++    run.pending[0].resolve(); await flush();
++    expect(run.audio.play).toHaveBeenCalledExactlyOnceWith('second', undefined);
++  });
++
++  it('holds the original cursor and uses the visible retry path for a missing target or timeout', async () => {
++    const run = fixture([spotlight('missing'), speech('cached')]);
++    run.engine.start();
++    run.pending[0].reject(new Error('Target missing'));
++    await flush();
++    expect(run.engine.getMode()).toBe('paused');
++    expect(run.engine.getSnapshot().actionIndex).toBe(0);
++    expect(run.issue).toHaveBeenCalledTimes(1);
++    expect(run.audio.play).not.toHaveBeenCalled();
++    run.engine.resume();
++    run.pending[1].resolve();
++    await flush();
++    expect(run.audio.play).toHaveBeenCalledTimes(1);
++  });
++});
+diff --git a/tests/playback/visual-cue-ready-handoff.test.ts b/tests/playback/visual-cue-ready-handoff.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/playback/visual-cue-ready-handoff.test.ts
+@@ -0,0 +1,94 @@
++import { afterEach, describe, expect, it, vi } from 'vitest';
++import { getVisualCueRequest, registerVisualCueRenderer, settleVisualCue,
++  VISUAL_CUE_TIMEOUT_MS, waitForVisualCueReady } from '@/lib/playback/visual-cue-ready';
++
++const controllers: AbortController[] = [];
++const disposers: Array<() => void> = [];
++const cue = (sceneId = 'scene', actionId = 'focus', generation = 1) => ({ sceneId, actionId, targetId: 'target', generation });
++function wait(sceneId = 'scene', actionId = 'focus', generation = 1) {
++  const controller = new AbortController(); controllers.push(controller);
++  const ready = waitForVisualCueReady(cue(sceneId, actionId, generation), controller.signal);
++  void ready.catch(() => {});
++  return { ready, request: getVisualCueRequest()!, controller };
++}
++function renderer(sceneId = 'scene') {
++  const lease = registerVisualCueRenderer(sceneId); disposers.push(lease.dispose); return lease;
++}
++afterEach(() => {
++  controllers.splice(0).forEach(controller => controller.abort());
++  disposers.splice(0).forEach(dispose => dispose());
++  vi.useRealTimers();
++});
++
++describe('visual cue renderer handoff', () => {
++  it('requires the exact scene, action, target, generation and attempt identity', async () => {
++    const host = renderer(); const run = wait();
++    expect(run.request).toMatchObject(cue());
++    expect(settleVisualCue(host.owner, { ...run.request, targetId: 'other' })).toBe(false);
++    expect(settleVisualCue(host.owner, { ...run.request, generation: 2 })).toBe(false);
++    expect(settleVisualCue(host.owner, run.request)).toBe(true);
++    await run.ready;
++    expect(getVisualCueRequest()).toBeNull();
++  });
++
++  it('waits for a renderer that mounts after the action instead of silently bypassing it', async () => {
++    const run = wait(); const host = renderer();
++    expect(settleVisualCue(host.owner, run.request)).toBe(true);
++    await run.ready;
++  });
++
++  it('does not let an old scene or its callback release a new scene', async () => {
++    const oldHost = renderer('old'); const old = wait('old');
++    const nextHost = renderer('next'); const next = wait('next', 'new-focus', 2);
++    await expect(old.ready).rejects.toMatchObject({ name: 'AbortError' });
++    expect(settleVisualCue(oldHost.owner, old.request)).toBe(false);
++    expect(settleVisualCue(oldHost.owner, next.request)).toBe(false);
++    expect(settleVisualCue(nextHost.owner, next.request)).toBe(true);
++    await next.ready;
++  });
++
++  it('ignores cancelled callbacks when retrying the same fully rendered target', async () => {
++    const host = renderer(); const old = wait(); old.controller.abort();
++    await expect(old.ready).rejects.toMatchObject({ name: 'AbortError' });
++    const retry = wait('scene', 'focus', 2);
++    expect(retry.request.nonce).not.toBe(old.request.nonce);
++    expect(settleVisualCue(host.owner, old.request)).toBe(false);
++    expect(settleVisualCue(host.owner, retry.request)).toBe(true);
++    await retry.ready;
++  });
++
++  it('rejects renderer replacement and ignores a stale dispose or completion', async () => {
++    const oldHost = renderer(); const old = wait(); const nextHost = renderer();
++    await expect(old.ready).rejects.toThrow('renderer replaced');
++    oldHost.dispose();
++    const next = wait();
++    expect(settleVisualCue(oldHost.owner, next.request)).toBe(false);
++    expect(settleVisualCue(nextHost.owner, next.request)).toBe(true);
++    await next.ready;
++  });
++
++  it('rejects a missing target and permits a fresh retry', async () => {
++    const host = renderer(); const missing = wait();
++    settleVisualCue(host.owner, missing.request, new Error('Target unavailable'));
++    await expect(missing.ready).rejects.toThrow('Target unavailable');
++    const retry = wait(); settleVisualCue(host.owner, retry.request); await retry.ready;
++  });
++
++  it('times out without inventing a ready state or leaving timers behind', async () => {
++    vi.useFakeTimers(); const run = wait();
++    await vi.advanceTimersByTimeAsync(VISUAL_CUE_TIMEOUT_MS - 1);
++    expect(getVisualCueRequest()).toBe(run.request);
++    await vi.advanceTimersByTimeAsync(1);
++    await expect(run.ready).rejects.toThrow('timed out');
++    expect(getVisualCueRequest()).toBeNull();
++    expect(vi.getTimerCount()).toBe(0);
++  });
++
++  it('clears a waiting renderer lease on unmount and never accepts that old owner again', async () => {
++    const oldHost = renderer(); const old = wait(); oldHost.dispose();
++    await expect(old.ready).rejects.toThrow('renderer unavailable');
++    const nextHost = renderer(); const next = wait();
++    expect(settleVisualCue(oldHost.owner, next.request)).toBe(false);
++    settleVisualCue(nextHost.owner, next.request); await next.ready;
++  });
++});
+diff --git a/tests/playback/visual-cue-ready.browser.test.mjs b/tests/playback/visual-cue-ready.browser.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/playback/visual-cue-ready.browser.test.mjs
+@@ -0,0 +1,233 @@
++import assert from 'node:assert/strict';
++import { createHash } from 'node:crypto';
++import { readFile, writeFile } from 'node:fs/promises';
++import { createServer } from 'node:http';
++import { createRequire } from 'node:module';
++import { dirname, join, resolve } from 'node:path';
++import { fileURLToPath } from 'node:url';
++import test from 'node:test';
++import { chromium } from 'playwright-core';
++
++const native = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
++const require = createRequire(join(native, 'package.json'));
++const { build } = createRequire(require.resolve('tsx'))('esbuild');
++const sha = value => createHash('sha256').update(value).digest('hex');
++const entry = `
++import React from 'react';
++import { createRoot } from 'react-dom/client';
++import { SceneProvider } from '@/lib/contexts/scene-context';
++import { I18nProvider } from '@/lib/hooks/use-i18n';
++import { RendererScreenCanvas } from '@/components/slide-renderer/Editor/RendererScreenCanvas';
++import { useStageStore } from '@/lib/store/stage';
++import { useSettingsStore } from '@/lib/store/settings';
++import { ActionEngine } from '@/lib/action/engine';
++import { PlaybackEngine } from '@/lib/playback/engine';
++import { AudioPlayer } from '@/lib/utils/audio-player';
++import { waitForVisualCueReady, getVisualCueRequest } from '@/lib/playback/visual-cue-ready';
++import { isPlaybackRendererEnabled } from '@/lib/config/feature-flags';
++if (!isPlaybackRendererEnabled()) throw new Error('The real playback renderer flag must be true');
++const events = window.__events = [];
++const masks = () => [...document.querySelectorAll('mask[id^="mask-"]')].map(mask => ({
++  target: mask.id.slice(5), opacity: Number(getComputedStyle(mask.closest('svg').parentElement).opacity),
++}));
++const emit = (kind, fields = {}) => {
++  const event = {kind, epoch: performance.timeOrigin + performance.now(), masks: masks(), ...fields};
++  events.push(event); window.__probeEvent?.(event);
++};
++const originalPlay = HTMLMediaElement.prototype.play;
++HTMLMediaElement.prototype.play = function (...args) {
++  this.addEventListener('playing', event => emit('playing', {trusted:event.isTrusted, source:this.currentSrc,
++    muted:this.muted, rate:this.playbackRate, duration:this.duration, scene:useStageStore.getState().currentSceneId}));
++  this.addEventListener('ended', event => emit('ended', {trusted:event.isTrusted}));
++  return originalPlay.apply(this,args);
++};
++const picture = (id,left,colour) => ({id,type:'image',left,top:150,width:250,height:220,rotate:0,fixedRatio:true,
++  src:'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="250" height="220"><rect width="250" height="220" fill="'+colour+'"/></svg>')});
++const canvas = {id:'fixture-canvas',viewportSize:1000,viewportRatio:0.5625,
++  background:{type:'solid',color:'#fff6e5'},elements:[picture('target-a',100,'#256c6a'),picture('target-b',600,'#d37741')]};
++const scene = id => ({id,stageId:'isolated-visual-cue',type:'slide',order:1,title:'Visual cue',content:{type:'slide',canvas}});
++const initial = scene('scene-a');
++useStageStore.setState({stage:{id:initial.stageId},scenes:[initial],currentSceneId:initial.id});
++useSettingsStore.setState({ttsEnabled:false,imageGenerationEnabled:false,videoGenerationEnabled:false});
++createRoot(document.querySelector('#root')).render(<I18nProvider><SceneProvider><RendererScreenCanvas/></SceneProvider></I18nProvider>);
++const player = new AudioPlayer();
++let engine;
++let expectedCount = 0;
++const speech = id => ({id,type:'speech',text:id,audioUrl:window.__wavUrl});
++const focus = (id,target) => ({id,type:'spotlight',elementId:target});
++const start = (legacy = false,missing = false,next = false) => {
++  engine?.stop();
++  const current = scene(next ? 'scene-b' : 'scene-a');
++  useStageStore.setState({scenes:[current],currentSceneId:current.id});
++  const actions = missing ? [focus('missing','missing'),speech('missing-speech')]
++    : next ? [focus('next-scene','target-b'),speech('next-scene-speech')]
++    : [focus('first','target-a'),speech('first-speech'),focus('second','target-b'),speech('second-speech'),
++      focus('repeat','target-b'),speech('repeat-speech')];
++  expectedCount = actions.filter(action=>action.type==='speech').length;
++  player.prepareStudentPlayback();
++  engine = new PlaybackEngine([{...current,actions}],new ActionEngine(useStageStore,player),player,{
++    ...(legacy ? {} : {waitForVisualCueReady:(cue,signal)=>{
++      emit('cue-request',{cue});
++      return waitForVisualCueReady(cue,signal).then(()=>emit('cue-ready',{cue}));
++    }}),
++    onWidgetDemoPlaybackIssue:()=>{emit('issue');document.querySelector('#status').textContent='Please press Play to retry.';},
++    onSpeechStart:text=>emit('speech-request',{text}),
++    onModeChange:mode=>emit('mode',{mode}),
++    onComplete:()=>emit('complete'),
++  });
++  engine.start();
++};
++document.querySelector('#normal').onclick=()=>start();
++document.querySelector('#legacy').onclick=()=>start(true);
++document.querySelector('#missing').onclick=()=>start(false,true);
++document.querySelector('#next').onclick=()=>start(false,false,true);
++document.querySelector('#pause').onclick=()=>engine.pause();
++document.querySelector('#play').onclick=()=>{player.prepareStudentPlayback();engine.resume();};
++window.__probe = {status:()=>({mode:engine?.getMode(),cursor:engine?.getSnapshot().actionIndex,
++  request:getVisualCueRequest(),expectedCount}),stop:()=>engine?.stop(),masks};
++document.body.dataset.ready='1';
++`;
++
++function shortWav() {
++  const bytes = Buffer.alloc(44 + 8000);
++  bytes.write('RIFF'); bytes.writeUInt32LE(bytes.length - 8, 4); bytes.write('WAVEfmt ', 8);
++  bytes.writeUInt32LE(16, 16); bytes.writeUInt16LE(1, 20); bytes.writeUInt16LE(1, 22);
++  bytes.writeUInt32LE(8000, 24); bytes.writeUInt32LE(16000, 28); bytes.writeUInt16LE(2, 32);
++  bytes.writeUInt16LE(16, 34); bytes.write('data', 36); bytes.writeUInt32LE(8000, 40);
++  return bytes;
++}
++
++test('actual renderer finishes and paints the right target before trusted cached WAV playback', {timeout:90000}, async () => {
++  const work = process.env.MIRA_TASK_TMPDIR;
++  assert.ok(work, 'Run inside the repository task_tmp private directory');
++  const proofPrefix=process.env.MIRA_VISUAL_CUE_EVIDENCE_PREFIX||'spotlight-ready';
++  assert.match(proofPrefix,/^[a-z0-9-]+$/);
++  const wav = process.env.MIRA_VISUAL_CUE_WAV ? await readFile(process.env.MIRA_VISUAL_CUE_WAV) : shortWav();
++  const audioPath = '/api/classroom-media/tbpub_'+'a'.repeat(24)+'/audio/'+sha(wav)+'.wav';
++  const output = await build({stdin:{contents:entry,loader:'tsx',resolveDir:native,sourcefile:'visual-cue-fixture.tsx'},
++    absWorkingDir:native,bundle:true,write:false,format:'iife',platform:'browser',target:'chrome120',logLevel:'silent',
++    define:{'process.env':'{"NODE_ENV":"production","NEXT_PUBLIC_MAIC_PLAYBACK_RENDERER_ENABLED":"true"}'},
++    plugins:[{name:'local-browser-storage',setup(api){
++      api.onResolve({filter:/^undici$/},args=>{throw new Error('Server-only dependency in isolated browser fixture: '+args.importer)});
++      api.onResolve({filter:new RegExp('^@openmaic/storage$')},()=>({path:join(native,'node_modules/@openmaic/storage/dist/browser.js')}));
++      // Authoring/provider operations are outside this fixed slide playback fixture.
++      api.onResolve({filter:new RegExp('^@/lib/api/stage-api$')},()=>({path:'stage-api',namespace:'unused-authoring'}));
++      api.onLoad({filter:/.*/,namespace:'unused-authoring'},()=>({contents:'export const createStageAPI = () => ({})',loader:'js'}));
++      api.onLoad({filter:/settings\.ts$/},args=>args.path.endsWith('/lib/store/settings.ts')?({contents:"import {create} from 'zustand'; export const useSettingsStore=create(()=>({ttsEnabled:false,ttsProvidersConfig:{},imageGenerationEnabled:false,videoGenerationEnabled:false,language:'zh-CN'}))",loader:'js',resolveDir:native}):undefined);
++      api.onResolve({filter:new RegExp('server/proxy-fetch$')},()=>({path:'proxy-fetch',namespace:'forbidden-network'}));
++      api.onLoad({filter:/.*/,namespace:'forbidden-network'},()=>({contents:"export const proxyFetch=()=>{throw new Error('External providers are outside this playback fixture')}; export const shouldBypassProxy=()=>false",loader:'js'}));
++    }}]});
++  const script=output.outputFiles[0].contents;
++  const document='<!doctype html><html><style>html,body{margin:0;width:640px;height:360px}#root{width:640px;height:300px}nav{height:60px;display:flex;gap:4px}button{min-width:44px;min-height:44px}</style><div id="root"></div><nav>'+['normal','legacy','missing','next','pause','play'].map(id=>'<button id="'+id+'">'+id+'</button>').join('')+'<span id="status"></span></nav><script>window.__wavUrl='+JSON.stringify(audioPath)+'</script><script src="/fixture.js"></script></html>';
++  const server=createServer((request,response)=>{
++    if(request.url===audioPath){response.writeHead(200,{'Content-Type':'audio/wav','Cache-Control':'public,max-age=3600'});response.end(wav);}
++    else if(request.url==='/fixture.js'){response.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8'});response.end(script);}
++    else{response.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});response.end(document);}
++  });
++  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
++  const origin='http://127.0.0.1:'+server.address().port;
++  let browser;
++  const report={schema:'mira.visual-cue-readiness.browser.v1',rendererFlag:true,viewport:[640,360],
++    browserBundleSha256:sha(script),wavSha256:sha(wav),cases:{}};
++  try{
++    browser=await chromium.launch({channel:'chrome',args:['--disable-background-networking']});
++    const context=await browser.newContext({viewport:{width:640,height:360},hasTouch:true});
++    await context.route('**/*',route=>route.request().url().startsWith(origin+'/')||/^(data:|blob:|about:)/.test(route.request().url())?route.continue():route.abort());
++    const page=await context.newPage(); const errors=[];page.on('pageerror',error=>{errors.push(error.message);console.error('Fixture page error:',error.message);});
++    const captured=[];let ring=[];let phase='';const surfaces=[];const surfaceJobs=[];
++    let cdp;
++    await page.exposeBinding('__probeEvent',(_source,event)=>{
++      captured.push(event);
++      if(phase==='positive'&&event.kind==='playing'&&process.env.MIRA_VISUAL_CUE_EVIDENCE==='1'){
++        const requestedAt=Date.now();
++        surfaceJobs.push(cdp.send('Page.captureScreenshot',{format:'jpeg',quality:85,fromSurface:true})
++          .then(result=>surfaces.push({eventTime:event.epoch,requestedAt,completedAt:Date.now(),data:result.data})));
++      }
++    });
++    cdp=await context.newCDPSession(page);
++    cdp.on('Page.screencastFrame',event=>{
++      ring.push({epoch:event.metadata.timestamp*1000,data:event.data});
++      if(ring.length>400)ring.shift();
++      void cdp.send('Page.screencastFrameAck',{sessionId:event.sessionId});
++    });
++    await cdp.send('Page.startScreencast',{format:'jpeg',quality:85,maxWidth:640,maxHeight:360,everyNthFrame:1});
++    const load=async()=>{
++      captured.length=0;ring=[];
++      await page.goto(origin,{waitUntil:'load'});
++      await page.waitForFunction(()=>document.body.dataset.ready==='1'&&document.querySelector('#screen-element-target-b img')?.complete,null,{timeout:10000});
++      // Load and decode the same immutable WAV before any lecture action.
++      await page.evaluate(async path=>{const audio=new Audio(path);audio.preload='auto';await new Promise((resolve,reject)=>{audio.onloadeddata=resolve;audio.onerror=reject;audio.load();});},audioPath);
++    };
++    await load();await page.locator('#legacy').click();
++    await page.waitForFunction(()=>window.__events.filter(e=>e.kind==='playing').length>=2);
++    const legacy=await page.evaluate(()=>window.__events);
++    const early=legacy.filter(e=>e.kind==='playing')[1];
++    assert.equal(early.trusted,true);assert.ok(early.masks.some(mask=>mask.target==='target-a'&&mask.opacity>0));
++    report.cases.negative={playing:early.epoch,masks:early.masks};
++    await page.evaluate(()=>window.__probe.stop());
++
++    await load();phase='positive';await page.locator('#normal').click();
++    await page.waitForFunction(()=>window.__events.some(e=>e.kind==='complete'),null,{timeout:30000});
++    const normal=await page.evaluate(()=>window.__events);
++    const playing=normal.filter(e=>e.kind==='playing');const ready=normal.filter(e=>e.kind==='cue-ready');
++    assert.equal(playing.length,3);assert.equal(ready.length,3);
++    for(let i=0;i<3;i++){
++      assert.equal(playing[i].trusted,true);assert.equal(playing[i].muted,false);assert.equal(playing[i].rate,1);
++      assert.ok(ready[i].epoch<playing[i].epoch);
++      assert.deepEqual(playing[i].masks,[{target:i===0?'target-a':'target-b',opacity:1}]);
++    }
++    report.cases.positive=playing.map((event,i)=>({action:ready[i].cue.actionId,ready:ready[i].epoch,
++      playing:event.epoch,gapMs:Math.round((event.epoch-ready[i].epoch)*10)/10,masks:event.masks}));
++    if(process.env.MIRA_VISUAL_CUE_EVIDENCE==='1'){
++      await Promise.all(surfaceJobs);
++      const event=playing[1];const surface=surfaces.find(item=>item.eventTime===event.epoch);
++      const before=ring.filter(item=>item.epoch<=event.epoch).at(-1);
++      assert.ok(surface,'A native surface captured on the true playing event is required');
++      const name=proofPrefix+'-playing.jpg';const bytes=Buffer.from(surface.data,'base64');
++      await writeFile(join(work,name),bytes);
++      report.frame={name,sha256:sha(bytes),eventTime:event.epoch,method:'nativeSurfaceBoundedByRequest',
++        requestedAt:surface.requestedAt,completedAt:surface.completedAt,
++        requestedDeltaMs:surface.requestedAt-event.epoch,completedDeltaMs:surface.completedAt-event.epoch,
++        compositorBefore:before?.epoch,compositorBeforeDeltaMs:before?before.epoch-event.epoch:null};
++    }
++    phase='';
++
++    await load();await page.locator('#normal').click();
++    await page.waitForFunction(()=>window.__events.some(e=>e.kind==='cue-request'));
++    await page.locator('#pause').click();
++    assert.equal(await page.evaluate(()=>window.__probe.status().mode),'paused');
++    assert.equal(await page.evaluate(()=>window.__events.filter(e=>e.kind==='playing').length),0);
++    await page.locator('#play').click();
++    await page.waitForFunction(()=>window.__events.some(e=>e.kind==='playing'),null,{timeout:10000});
++    const resumed=await page.evaluate(()=>window.__events);
++    assert.equal(resumed.filter(e=>e.kind==='cue-request').length,2);
++    assert.equal(resumed.filter(e=>e.kind==='cue-ready').length,1);
++    assert.equal(resumed.filter(e=>e.kind==='issue').length,0);
++    report.cases.pauseResume={requests:2,ready:1,playing:resumed.find(e=>e.kind==='playing').epoch};
++    await page.evaluate(()=>window.__probe.stop());
++
++    await load();await page.locator('#normal').click();
++    await page.waitForFunction(()=>window.__events.some(e=>e.kind==='cue-request'));
++    await page.locator('#next').click();
++    await page.waitForFunction(()=>window.__events.some(e=>e.kind==='playing'),null,{timeout:10000});
++    const switched=await page.evaluate(()=>window.__events);
++    assert.deepEqual(switched.filter(e=>e.kind==='cue-ready').map(e=>e.cue.sceneId),['scene-b']);
++    assert.deepEqual(switched.filter(e=>e.kind==='playing').map(e=>e.scene),['scene-b']);
++    assert.equal(switched.filter(e=>e.kind==='issue').length,0);
++    report.cases.sceneSwitch={oldReadyDiscarded:true,playingScene:'scene-b'};
++    await page.evaluate(()=>window.__probe.stop());
++
++    await load();await page.locator('#missing').click();
++    await page.waitForFunction(()=>window.__events.some(e=>e.kind==='issue'));
++    assert.equal(await page.evaluate(()=>window.__probe.status().mode),'paused');
++    assert.equal(await page.evaluate(()=>window.__events.filter(e=>e.kind==='playing').length),0);
++    assert.ok(await page.locator('#status').isVisible());
++    report.cases.missingTarget={paused:true,spoken:false,retryVisible:true};
++    assert.deepEqual(errors,[]);
++    if(process.env.MIRA_VISUAL_CUE_EVIDENCE==='1')await writeFile(join(work,proofPrefix+'-browser.json'),JSON.stringify(report,null,2)+'\n');
++    console.log(JSON.stringify(report,null,2));
++    await cdp.send('Page.stopScreencast');await context.close();
++  }finally{
++    await browser?.close();await new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});
++  }
++});

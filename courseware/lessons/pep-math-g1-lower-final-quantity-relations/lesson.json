@@ -1,0 +1,1109 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "数量关系",
+  "description": "校园材料台读图、比较数量、先求中间量，再判断模拟摊位优惠。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#457d68",
+      "persona": "把图上的已知和所问一步一步说清楚。"
+    }
+  },
+  "images": {
+    "badge-step": {
+      "file": "assets/badge-step.png"
+    },
+    "badge-total": {
+      "file": "assets/badge-total.png"
+    },
+    "cart": {
+      "file": "assets/cart.png"
+    },
+    "cart-moving": {
+      "file": "assets/cart-moving.png"
+    },
+    "cmp-16-9-gap": {
+      "file": "assets/cmp-16-9-gap.png"
+    },
+    "cmp-16-9-large": {
+      "file": "assets/cmp-16-9-large.png"
+    },
+    "cmp-25-17-gap": {
+      "file": "assets/cmp-25-17-gap.png"
+    },
+    "cmp-25-17-small": {
+      "file": "assets/cmp-25-17-small.png"
+    },
+    "cmp-28-13-large": {
+      "file": "assets/cmp-28-13-large.png"
+    },
+    "cmp-28-13-small": {
+      "file": "assets/cmp-28-13-small.png"
+    },
+    "cmp-30-18-gap": {
+      "file": "assets/cmp-30-18-gap.png"
+    },
+    "cmp-30-18-large": {
+      "file": "assets/cmp-30-18-large.png"
+    },
+    "cmp-30-18-small": {
+      "file": "assets/cmp-30-18-small.png"
+    },
+    "compare-gap": {
+      "file": "assets/compare-gap.png"
+    },
+    "compare-large": {
+      "file": "assets/compare-large.png"
+    },
+    "compare-small": {
+      "file": "assets/compare-small.png"
+    },
+    "dock-gap": {
+      "file": "assets/dock-gap.png"
+    },
+    "dock-large": {
+      "file": "assets/dock-large.png"
+    },
+    "dock-small": {
+      "file": "assets/dock-small.png"
+    },
+    "family": {
+      "file": "assets/family.png"
+    },
+    "market": {
+      "file": "assets/market.png"
+    },
+    "merge-11-8": {
+      "file": "assets/merge-11-8.png"
+    },
+    "num-12": {
+      "file": "assets/num-12.png"
+    },
+    "num-20": {
+      "file": "assets/num-20.png"
+    },
+    "num-23": {
+      "file": "assets/num-23.png"
+    },
+    "num-24": {
+      "file": "assets/num-24.png"
+    },
+    "num-26": {
+      "file": "assets/num-26.png"
+    },
+    "num-30": {
+      "file": "assets/num-30.png"
+    },
+    "num-42": {
+      "file": "assets/num-42.png"
+    },
+    "num-47": {
+      "file": "assets/num-47.png"
+    },
+    "num-8": {
+      "file": "assets/num-8.png"
+    },
+    "quiz-1-a": {
+      "file": "assets/quiz-1-a.png"
+    },
+    "quiz-1-b": {
+      "file": "assets/quiz-1-b.png"
+    },
+    "quiz-1-c": {
+      "file": "assets/quiz-1-c.png"
+    },
+    "quiz-2-a": {
+      "file": "assets/quiz-2-a.png"
+    },
+    "quiz-2-b": {
+      "file": "assets/quiz-2-b.png"
+    },
+    "quiz-2-c": {
+      "file": "assets/quiz-2-c.png"
+    },
+    "quiz-3-a": {
+      "file": "assets/quiz-3-a.png"
+    },
+    "quiz-3-b": {
+      "file": "assets/quiz-3-b.png"
+    },
+    "quiz-3-c": {
+      "file": "assets/quiz-3-c.png"
+    },
+    "quiz-4-a": {
+      "file": "assets/quiz-4-a.png"
+    },
+    "quiz-4-b": {
+      "file": "assets/quiz-4-b.png"
+    },
+    "quiz-4-c": {
+      "file": "assets/quiz-4-c.png"
+    },
+    "quiz-5-a": {
+      "file": "assets/quiz-5-a.png"
+    },
+    "quiz-5-b": {
+      "file": "assets/quiz-5-b.png"
+    },
+    "quiz-5-c": {
+      "file": "assets/quiz-5-c.png"
+    },
+    "quiz-6-a": {
+      "file": "assets/quiz-6-a.png"
+    },
+    "quiz-6-b": {
+      "file": "assets/quiz-6-b.png"
+    },
+    "quiz-6-c": {
+      "file": "assets/quiz-6-c.png"
+    },
+    "remaining-31-7": {
+      "file": "assets/remaining-31-7.png"
+    },
+    "shop-above": {
+      "file": "assets/shop-above.png"
+    },
+    "shop-below": {
+      "file": "assets/shop-below.png"
+    },
+    "shop-equal": {
+      "file": "assets/shop-equal.png"
+    },
+    "van": {
+      "file": "assets/van.png"
+    },
+    "van-moving": {
+      "file": "assets/van-moving.png"
+    },
+    "workshop": {
+      "file": "assets/workshop.png"
+    },
+    "workshop-backdrop": {
+      "file": "assets/workshop-backdrop.png"
+    },
+    "yard": {
+      "file": "assets/yard.png"
+    },
+    "merged-job-1": {
+      "file": "assets/merged-job-1.png"
+    },
+    "merged-job-2": {
+      "file": "assets/merged-job-2.png"
+    },
+    "merged-job-3": {
+      "file": "assets/merged-job-3.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "spot-what-we-need",
+      "type": "slide",
+      "title": "图里给了什么，要问什么",
+      "template": "picture-points",
+      "data": {
+        "title": "图里给了什么，要问什么",
+        "picture": "merge-11-8",
+        "points": [
+          "两桌合在一起",
+          "11＋8＝19",
+          "算完回图检查"
+        ]
+      },
+      "script": [
+        {
+          "say": "校园开放日准备材料。两桌一共有多少条纸带？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "蓝桌十一条，橙桌八条。问题要我们把两桌都算进去。"
+        },
+        {
+          "say": "先找十一和八这两个已知量，问号框住两组，表示合计。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "合在一起用加法。十一加八等于十九，所以共有十九条。"
+        },
+        {
+          "say": "算完别离开图。蓝桌和橙桌都算了，各只算一次。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "十九里面，拿走蓝桌十一，还应剩橙桌八。十九减十一等于八。"
+        },
+        {
+          "say": "能回到原来的八，合计就和图对上了。先读图，再算，再回查。"
+        }
+      ]
+    },
+    {
+      "key": "remaining-from-a-whole",
+      "type": "slide",
+      "title": "从原有量里分出一部分",
+      "template": "picture-points",
+      "data": {
+        "title": "从原有量里分出一部分",
+        "picture": "remaining-31-7",
+        "points": [
+          "原有31，分出7",
+          "31－7＝24",
+          "24＋7＝31"
+        ]
+      },
+      "script": [
+        {
+          "say": "一盒原有三十一枚印章。分出七枚以后，还剩多少？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "三十一是分以前的一整盒，七是已经拿出去的那部分。"
+        },
+        {
+          "say": "问剩下多少，要从原有量里去掉分出的七，不能把两部分再相加。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "三十一减七，先拿出一，变成三十，再拿六，剩二十四。"
+        },
+        {
+          "say": "去掉的一和六合起来是七。我们没有多拿，也没有少拿。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "图里的二十四和七合起来，回到原来的三十一。"
+        },
+        {
+          "say": "二十四加七等于三十一。总量和分出的量都能对上，这样回查。"
+        }
+      ]
+    },
+    {
+      "key": "same-difference-different-unknown",
+      "type": "slide",
+      "title": "对齐以后，问号在哪一段",
+      "template": "picture-points",
+      "data": {
+        "title": "对齐以后，问号在哪一段",
+        "picture": "compare-gap",
+        "points": [
+          "长排32，短排14",
+          "相同部分14",
+          "多出32－14＝18"
+        ]
+      },
+      "script": [
+        {
+          "say": "两桌纸扇，长排三十二把，短排十四把。长排多几把？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "两排左端对齐。短排每把配长排一把，长排还剩没配上的。"
+        },
+        {
+          "say": "短排十四把对应的长排部分，也正好是十四。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "红框只要配完以后多出的段。相同的十四先不算在差里。"
+        },
+        {
+          "say": "从长排三十二去掉相同的十四，用三十二减十四。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "三十二减十四等于十八。多出来的是十八把，不是两排合计。"
+        },
+        {
+          "say": "把短排十四和差十八接回去，十四加十八等于三十二。"
+        }
+      ]
+    },
+    {
+      "key": "find-large",
+      "type": "slide",
+      "title": "问较大一排，用什么办法",
+      "template": "picture-points",
+      "data": {
+        "title": "问较大一排，用什么办法",
+        "picture": "compare-large",
+        "points": [
+          "短排14，差18",
+          "14＋18＝32",
+          "32－14＝18"
+        ]
+      },
+      "script": [
+        {
+          "say": "换个问法。只知道短排十四，长排比它多十八，长排多少？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "短排的十四是相同部分，十八是长排另外多出来的部分。"
+        },
+        {
+          "say": "图上问号在整条长排。它包含相同部分和多出的部分。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "先把十四和十八接起来。十四加十八等于三十二。"
+        },
+        {
+          "say": "这是长排的实际数量。差十八不是长排全部，别只把差当答案。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "再用三十二减十四，得到十八，符合多十八的条件。"
+        },
+        {
+          "say": "同一张图，问长排就合起来，问差才去掉相同部分。"
+        }
+      ]
+    },
+    {
+      "key": "find-small",
+      "type": "slide",
+      "title": "问较小一排，先去掉差",
+      "template": "picture-points",
+      "data": {
+        "title": "问较小一排，先去掉差",
+        "picture": "compare-small",
+        "points": [
+          "长排32，差18",
+          "32－18＝14",
+          "14＋18＝32"
+        ]
+      },
+      "script": [
+        {
+          "say": "现在只知道长排三十二，短排比它少十八。短排多少？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "长排有相同部分和多出的十八。短排只要相同部分。"
+        },
+        {
+          "say": "问号在短排，我们从长排去掉差段，不是把十八再加进去。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "三十二减十八，得到十四。短排实际有十四把。"
+        },
+        {
+          "say": "看三十二比十四多十八，图中少掉的正是那一段。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "十四加十八能回到三十二，条件没有变。"
+        },
+        {
+          "say": "看清问号，是问长排、短排，还是问多出的差，算法就能确定。"
+        }
+      ]
+    },
+    {
+      "key": "what-do-we-need-first",
+      "type": "slide",
+      "title": "合计以前，还缺哪一个量",
+      "template": "picture-points",
+      "data": {
+        "title": "合计以前，还缺哪一个量",
+        "picture": "badge-step",
+        "points": [
+          "蓝19，蓝比黄少7",
+          "先求黄：19＋7＝26",
+          "再合计：19＋26＝45"
+        ]
+      },
+      "script": [
+        {
+          "say": "材料台蓝徽章十九个，比黄徽章少七个。两色合计多少？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先从第二问往回想。合计要用蓝的实际数和黄的实际数。"
+        },
+        {
+          "say": "蓝的十九知道了。七是两色的差，还不是黄的实际数。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "蓝比黄少七，黄就比蓝多七。十九加七，先求黄有二十六。"
+        },
+        {
+          "say": "我把二十六放进黄徽章的位置。这样合计缺的条件就补齐了。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "蓝十九加黄二十六，合计四十五。不能直接十九加七当合计。"
+        },
+        {
+          "say": "回查，二十六减十九得七。四十五减二十六得十九，两问都对上。"
+        }
+      ]
+    },
+    {
+      "key": "show-the-two-actual-groups",
+      "type": "slide",
+      "title": "第一步结果放回第二问",
+      "template": "picture-points",
+      "data": {
+        "title": "第一步结果放回第二问",
+        "picture": "badge-total",
+        "points": [
+          "蓝色实际19",
+          "黄色实际26",
+          "两组实际数合计45"
+        ]
+      },
+      "script": [
+        {
+          "say": "两步做完，再看这张合并图。每个数都指什么？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "蓝框十九，是原题已经告诉我们的蓝徽章数。"
+        },
+        {
+          "say": "橙框二十六，是第一步算出的黄徽章实际数。图里不是七。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "十九和二十六合在同一个大框中，才是两色所有徽章。"
+        },
+        {
+          "say": "七只表示相差，没有独立第三组。把七再加到合计里会重复算。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "四十五减十九等于二十六，能回到黄徽章的数量。"
+        },
+        {
+          "say": "做两步题，先找第二问还缺的实际量，把第一步结果送进去。"
+        },
+        {
+          "say": "第一盒十二，另一盒少四。先取第二盒的实际数量。"
+        },
+        {
+          "say": "把第二盒和第一盒十二合起来，送到合计的站。"
+        },
+        {
+          "say": "第一盒二十一，第二盒多五。先求第二盒的实际数量。"
+        },
+        {
+          "say": "再把两盒实际数量合起来，送到合计的站。"
+        },
+        {
+          "say": "题里满三十减四。两件原价十六和十四，先取合计。"
+        },
+        {
+          "say": "先看是否达到门槛，再按规定求实际付款，送到实付站。"
+        },
+        {
+          "say": "看图卡的问号，推到所问那一部分的托盘。"
+        },
+        {
+          "say": "对齐两排，先分清相同部分和差段。"
+        },
+        {
+          "say": "可以撤回一步，重看红框所指。"
+        },
+        {
+          "say": "这一张图的所问和托盘对应上了。"
+        },
+        {
+          "say": "先听清第一步要找的实际量，再想第二问。"
+        },
+        {
+          "say": "停在空地，再算一次这张订单。"
+        },
+        {
+          "say": "两步都用上了，送到这单的结果站。"
+        }
+      ]
+    },
+    {
+      "key": "apply-the-stated-rule",
+      "type": "slide",
+      "title": "恰好达到门槛，也能减",
+      "template": "picture-points",
+      "data": {
+        "title": "恰好达到门槛，也能减",
+        "picture": "shop-equal",
+        "points": [
+          "题设满40减6",
+          "18＋22＝40",
+          "40－6＝34"
+        ]
+      },
+      "script": [
+        {
+          "say": "模拟展摊规定满四十减六。十八元和二十二元的两件，付多少？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先算原价合计。十八加二十二等于四十。先不急着减六。"
+        },
+        {
+          "say": "满四十，指达到四十或比四十更多。恰好四十也符合。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "四十达到规定门槛，才从四十减六。四十减六等于三十四。"
+        },
+        {
+          "say": "所以这次实际付款三十四。六是优惠，不能先从一件商品价格里乱减。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "三十四加回减去的六，等于四十，和原价合计相同。"
+        },
+        {
+          "say": "我们只按这道题给的规定，先合计、判门槛，再求实付。"
+        }
+      ]
+    },
+    {
+      "key": "above-the-threshold",
+      "type": "slide",
+      "title": "超过门槛，减同一个数",
+      "template": "picture-points",
+      "data": {
+        "title": "超过门槛，减同一个数",
+        "picture": "shop-above",
+        "points": [
+          "23＋24＝47",
+          "47达到40",
+          "47－6＝41"
+        ]
+      },
+      "script": [
+        {
+          "say": "同一个模拟摊位，换成二十三元和二十四元。还是满四十减六。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先合计，二十三加二十四等于四十七。四十七比四十多。"
+        },
+        {
+          "say": "因为达到门槛，可以减题里规定的六。不是只在恰好四十时才减。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "四十七减六等于四十一，实际付款四十一。"
+        },
+        {
+          "say": "超过门槛的七不是优惠。优惠仍是题目写的六，别把两者弄混。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "四十一加六回到四十七，符合原价。门槛和实付是不同的量。"
+        },
+        {
+          "say": "先找到商品合计，再检查规定，最后才知道实付。"
+        }
+      ]
+    },
+    {
+      "key": "below-the-threshold",
+      "type": "slide",
+      "title": "不够门槛，就按原价",
+      "template": "picture-points",
+      "data": {
+        "title": "不够门槛，就按原价",
+        "picture": "shop-below",
+        "points": [
+          "17＋21＝38",
+          "38没有达到40",
+          "实付38"
+        ]
+      },
+      "script": [
+        {
+          "say": "再看十七元和二十一元。合计不够四十，能直接减六吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "十七加二十一等于三十八。三十八比四十少，未达到门槛。"
+        },
+        {
+          "say": "题里只有满四十减六的规定。这一次不符合，所以不能减。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "实际付款还是三十八。不能看见减六，就每单都减。"
+        },
+        {
+          "say": "达到和没达到要分开判断。题目没给的优惠，不能自己加进去。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "看回两件原价，十七加二十一就是三十八。实付和合计相同。"
+        },
+        {
+          "say": "把自己的答案放回规定检查，能说明这次为什么不减。"
+        }
+      ]
+    },
+    {
+      "key": "sort-the-comparison-cards",
+      "type": "interactive",
+      "title": "给问题图找托盘",
+      "page": "sort-the-comparison-cards",
+      "widgetType": "courseware_game",
+      "startImage": "workshop",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "say": "材料台的图卡要按所问分类。先看红框和问号在哪一段。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "第一张长排十六，短排九，红框问的是差段。相同部分不在红框里。"
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "这个托盘画的是多出的一段。把问差的图卡推到它旁边，方向要先想好。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "老师只送这一张。图卡进合适托盘才得分，换颜色也得看所问。"
+        },
+        {
+          "setState": {
+            "pause": false
+          }
+        },
+        {
+          "say": "示范的这一张送到了。换你从头开始，看问号，想是问较大、较小还是相差。"
+        },
+        {
+          "say": "先找到卡片的所问，再计划推送路线。推错先撤一步，重看红框指向的部分。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        }
+      ],
+      "gameAudio": {
+        "sort-goal": "show-the-two-actual-groups-17",
+        "sort-hint": "show-the-two-actual-groups-18",
+        "sort-help": "show-the-two-actual-groups-19",
+        "sort-praise": "show-the-two-actual-groups-20"
+      }
+    },
+    {
+      "key": "deliver-the-needed-number",
+      "type": "interactive",
+      "title": "先取中间量，再送结果",
+      "page": "deliver-the-needed-number",
+      "widgetType": "courseware_game",
+      "startImage": "market",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "say": "配送单有两步。第一盒十二，第二盒少四，合计前先求第二盒。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "十二减四等于八，八是第二盒实际数量。取下方画八的那包，不要取差四。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "先把小车停到八的货包边，按拿取键。老师只取一次就停，交给你从头做。"
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "送达时还要接第二步，十二加八等于二十。找到二十的站点，不是只交回八。"
+        },
+        {
+          "setState": {
+            "pause": false
+          }
+        },
+        {
+          "say": "已经取到一包，先清空示范。轮到你，先算这单缺的条件，再选货包和终点。"
+        },
+        {
+          "say": "穿过车道可以停一下。到站要看两步是否都对上，别只按上一单的数字送。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        }
+      ],
+      "gameAudio": {
+        "load-1": "show-the-two-actual-groups-11",
+        "drop-1": "show-the-two-actual-groups-12",
+        "load-2": "show-the-two-actual-groups-13",
+        "drop-2": "show-the-two-actual-groups-14",
+        "load-3": "show-the-two-actual-groups-15",
+        "drop-3": "show-the-two-actual-groups-16",
+        "deliver-hint": "show-the-two-actual-groups-21",
+        "deliver-help": "show-the-two-actual-groups-22",
+        "deliver-praise": "show-the-two-actual-groups-23"
+      }
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "听问题，看关系，再选图",
+      "intro": [
+        "听清问题，再看图选一张。"
+      ],
+      "questions": [
+        {
+          "id": "choose-merge",
+          "question": "一盘十三枚贴纸，另一盘九枚。问一共多少，哪张图把要算的两组放对了？",
+          "skill": "read-analyze-check",
+          "answer": [
+            "B"
+          ],
+          "analysis": "问一共，要把十三和九都放进同一个合计框，两组各算一次。",
+          "options": {
+            "A": {
+              "label": "图A",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-a",
+                "alt": "第1题原创数学图选项A"
+              }
+            },
+            "B": {
+              "label": "图B",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-b",
+                "alt": "第1题原创数学图选项B"
+              }
+            },
+            "C": {
+              "label": "图C",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-c",
+                "alt": "第1题原创数学图选项C"
+              }
+            }
+          }
+        },
+        {
+          "id": "find-gap",
+          "question": "长排二十四块，短排十五块。想求长排多出几块，应看哪张图的红框？",
+          "skill": "find-the-unknown-in-a-comparison",
+          "answer": [
+            "C"
+          ],
+          "analysis": "两排对齐，去掉相同的十五，剩下的九就是差段。",
+          "options": {
+            "A": {
+              "label": "图A",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-a",
+                "alt": "第2题原创数学图选项A"
+              }
+            },
+            "B": {
+              "label": "图B",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-b",
+                "alt": "第2题原创数学图选项B"
+              }
+            },
+            "C": {
+              "label": "图C",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-c",
+                "alt": "第2题原创数学图选项C"
+              }
+            }
+          }
+        },
+        {
+          "id": "find-smaller",
+          "question": "甲盒三十七枚，乙盒比甲盒少九枚。乙盒实际有多少？",
+          "skill": "find-the-unknown-in-a-comparison",
+          "answer": [
+            "A"
+          ],
+          "analysis": "乙盒较少，用三十七减九得二十八。九是差，不是乙盒实际数量。",
+          "options": {
+            "A": {
+              "label": "图A",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-a",
+                "alt": "第3题原创数学图选项A"
+              }
+            },
+            "B": {
+              "label": "图B",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-b",
+                "alt": "第3题原创数学图选项B"
+              }
+            },
+            "C": {
+              "label": "图C",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-c",
+                "alt": "第3题原创数学图选项C"
+              }
+            }
+          }
+        },
+        {
+          "id": "use-middle",
+          "question": "第一卷二十七米，第二卷多八米。先求第二卷，再找两卷合计。",
+          "skill": "use-the-first-answer",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二卷二十七加八得三十五。两卷合计二十七加三十五得六十二。",
+          "options": {
+            "A": {
+              "label": "图A",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-a",
+                "alt": "第4题原创数学图选项A"
+              }
+            },
+            "B": {
+              "label": "图B",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-b",
+                "alt": "第4题原创数学图选项B"
+              }
+            },
+            "C": {
+              "label": "图C",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-c",
+                "alt": "第4题原创数学图选项C"
+              }
+            }
+          }
+        },
+        {
+          "id": "pay-after-rule",
+          "question": "模拟展摊满三十五减五。两件原价二十一和十六元，实际付款多少？",
+          "skill": "check-a-spending-threshold",
+          "answer": [
+            "C"
+          ],
+          "analysis": "合计三十七达到三十五，减去五实付三十二。三十五是门槛。",
+          "options": {
+            "A": {
+              "label": "图A",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-a",
+                "alt": "第5题原创数学图选项A"
+              }
+            },
+            "B": {
+              "label": "图B",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-b",
+                "alt": "第5题原创数学图选项B"
+              }
+            },
+            "C": {
+              "label": "图C",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-c",
+                "alt": "第5题原创数学图选项C"
+              }
+            }
+          }
+        },
+        {
+          "id": "check-gap",
+          "question": "长排三十一，短排十二，相差十九。哪张合并图能回查这个差？",
+          "skill": "read-analyze-check",
+          "answer": [
+            "A"
+          ],
+          "analysis": "短排十二与差十九合起来，应回到长排三十一。",
+          "options": {
+            "A": {
+              "label": "图A",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-a",
+                "alt": "第6题原创数学图选项A"
+              }
+            },
+            "B": {
+              "label": "图B",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-b",
+                "alt": "第6题原创数学图选项B"
+              }
+            },
+            "C": {
+              "label": "图C",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-c",
+                "alt": "第6题原创数学图选项C"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "share-a-life-problem",
+      "type": "slide",
+      "title": "自己提问，画图回查",
+      "template": "picture-points",
+      "data": {
+        "title": "自己提问，画图回查",
+        "picture": "family",
+        "points": [
+          "先说已知和所问",
+          "按关系选运算",
+          "算完回到原图"
+        ]
+      },
+      "script": [
+        {
+          "say": "把今天的方法带回材料台。给家人出一道小问题。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "你可以说，这盘十一条，那盘八条，一共有多少条？"
+        },
+        {
+          "say": "合并图框住两盘，问的是合计。十一加八得十九，再用十九减十一回查。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再换个问题，哪盘多几条？把两排左端对齐，多出的段才是所问。"
+        },
+        {
+          "say": "同样的已知量，因为问题不同，不能每次都用同一种算法。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "两步题先补中间条件。付款题先算合计，再看题里门槛是否达到。"
+        },
+        {
+          "say": "你能口头解释和纸上画图到哪一步，请家人观察。今天点击的结果只记录本次操作。"
+        }
+      ]
+    }
+  ]
+}

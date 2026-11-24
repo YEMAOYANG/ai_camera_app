@@ -4,6 +4,8 @@ import 'package:warm_sight/src/core/theme/app_tokens.dart';
 import 'package:warm_sight/src/features/learning/application/learning_observation_repository.dart';
 import 'package:warm_sight/src/features/learning/domain/learning_observation_models.dart';
 import 'package:warm_sight/src/shared/widgets/app_bottom_sheet.dart';
+import 'package:warm_sight/src/features/learning/presentation/widgets/textbook_cover.dart';
+import 'package:warm_sight/src/features/learning_review/presentation/learning_page_widgets.dart';
 
 class ParentLearningObservationEntry extends StatelessWidget {
   const ParentLearningObservationEntry({
@@ -153,15 +155,27 @@ class _ParentLearningObservationSheetState
       content = Column(
         children: [
           for (final lesson in lessons)
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(lesson.title),
-              subtitle: Text('${lesson.subjectLabel} · ${lesson.unitTitle}'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => setState(() {
-                _selectedId = lesson.lessonId;
-                _error = null;
-              }),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: LearningPaper(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 4,
+                ),
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: TextbookCover(subject: lesson.subject, width: 38),
+                  title: Text(lesson.title),
+                  subtitle: Text(
+                    '${lesson.subjectLabel} · ${lesson.unitTitle}',
+                  ),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => setState(() {
+                    _selectedId = lesson.lessonId;
+                    _error = null;
+                  }),
+                ),
+              ),
             ),
         ],
       );
@@ -187,7 +201,7 @@ class _ParentLearningObservationSheetState
           const SizedBox(height: 10),
           for (final (index, criterion) in selected.criteria.indexed)
             Padding(
-              padding: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.only(bottom: 16),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -205,7 +219,11 @@ class _ParentLearningObservationSheetState
               ),
             ),
           if (_error != null) ...[
-            Text(_error!, style: const TextStyle(color: AppColors.danger)),
+            LearningNotice(
+              message: _error!,
+              color: AppColors.danger,
+              background: AppColors.dangerWash,
+            ),
             TextButton(
               onPressed: _submitting ? null : _refresh,
               child: const Text('刷新确认状态'),
@@ -244,15 +262,9 @@ class _SheetNotice extends StatelessWidget {
   final String text;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 24),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 32, color: AppColors.brandSage),
-        const SizedBox(height: 16),
-        Text(text, style: Theme.of(context).textTheme.bodyLarge),
-      ],
-    ),
+  Widget build(BuildContext context) => LearningNotice(
+    message: text,
+    icon: icon,
+    background: AppColors.surfaceTinted,
   );
 }

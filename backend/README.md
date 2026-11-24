@@ -43,6 +43,24 @@ attempt is possible. A successful redispatch performs the ten audited Qwen TTS
 calls while keeping LLM, web, image, video, and ASR calls at zero. The flag
 remains `0` by default.
 
+### 好未来家长作业批改
+
+将 `HOMEWORK_GRADING_PROVIDER` 设为 `tal`，在后端配置 `TAL_ACCESS_KEY_ID`、
+`TAL_ACCESS_KEY_SECRET` 和 `HOMEWORK_TAL_PUBLIC_BASE_URL`。后者是好未来可访问的 HTTPS
+服务根地址，例如 `https://app.example.org`。作业分析和 worker 通过已有的
+`HOMEWORK_ANALYSIS_ENABLED` 与 `HOMEWORK_WORKER_ENABLED` 启用。
+反向代理需要将 `GET /api/homework-grading-images/<call_id>.jpg`（含签名查询参数）
+转发给同一作业后端。该链接限本次调用、当前作业版本和五分钟有效期。
+请在访问日志中省略该路由的查询参数。
+
+家长沿用作业上传和分析入口。worker 按页向 461 提交符合规格的 JPEG，并保留私有流式回执。
+家长详情的 `submission.talGrading` 和 `pages[].talGrading` 分别提供全卷与单页的
+`questionSummary`（整题）和 `answerBoxSummary`（作答框）。已保存矫正图时，
+家长和已配对的学生可以通过各自的作业图片接口读取该页的 `image?grading=1`。
+历史作业从已保存的完整回执恢复作答框。能定位到错空且参考答案与该空一致时，
+学生可对照原图订正。家长详情保留原批结果，逐空显示学生的新答案。
+一道错题的全部错空订正通过、其余空均已答对时，`talGrading.correctedQuestions` 增加一题。
+
 ### Homework provider probes
 
 `scripts/verify_tal_homework.py` tests TAL independently of the homework worker

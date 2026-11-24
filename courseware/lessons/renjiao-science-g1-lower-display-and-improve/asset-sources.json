@@ -1,0 +1,412 @@
+{
+  "schemaVersion": "mira.courseware.asset-sources.v1",
+  "plates": {
+    "classroom-display": {
+      "mode": "builtin_native_imagegen",
+      "file": "art-source/classroom-display.png",
+      "source": "exec-4438f795-74e1-49fb-9ff2-89e27f183487.png",
+      "sha256": "d604849aabd80750a5c0f624aa8fb334375620346ae121e370a80285f139f69c",
+      "prompt": "One 2×2 equal-grid landscape illustration atlas for four separately cropped pictures for a Chinese first-grade science classroom lesson about showing and improving a pencil holder. All four panels landscape, no border or lettering. Delicate paper texture, matte gouache, paper-cut silhouettes, calm deep pine green on warm cream, apricot and persimmon orange accents. Familiar Chinese elementary classroom. Upper left: cover, two first-grade children share a handmade orange cardboard pencil holder on a workbench and listen politely across it. Upper right: left child shows a tall orange handmade paper cylinder pencil holder, with its cardboard paper roll material beside it; attentive friend listens. Lower left: a clean quiet classroom workbench with a muted distant wall, camera/game overlay foreground entirely open. Lower right: adult and child at home looking at a shallow compartmented paper organizer, a low section for a roll of tape and a large shallow section for paper, cream tabletop. Strictly no typography, symbols, watermark or cross-panel content.",
+      "regenerations": 0
+    },
+    "picture-quiz-one": {
+      "mode": "builtin_native_imagegen",
+      "file": "art-source/picture-quiz-one.png",
+      "source": "exec-c92bbcc2-c42e-4de2-ac57-c2b200138afb.png",
+      "sha256": "595ea6b244c8f5f58be3cd9e72edd04585e716a459c012a0696de1a1a8f2ed73",
+      "prompt": "One 3 columns by 3 rows rigid equal-cell atlas of nine first-grade science picture-quiz illustration tiles, each exact cell one scene against quiet warm cream, no glyphs, equal margins and clear boundaries. Matte gouache, cut-paper silhouettes, pine green, cream, apricot and persimmon orange. Row 1: (left) child adds decorative flower to plain orange pencil cup; (center) child places one blunt dark green ruler into orange pencil cup on flat table; (right) child carries handmade pencil cup away by hand. Row 2: (left) overloaded green cup tipped over spilling objects; (center) empty upright green cup with objects entirely beside it; (right) green cup with ruler and short pencils inside, upright on flat tabletop fully supported. Row 3: (left) two adjacent orange cup compartments of distinctly different heights, a short pencil protrudes from the shorter compartment; (center) big wide empty yellow cup beside narrow empty yellow cup; (right) orange plain cup with ornamental leaf decoration. Strict invisible row-major grid, no rendered labels, no dividers, no text, no artwork crossing between cells.",
+      "regenerations": 0
+    },
+    "picture-quiz-two": {
+      "mode": "builtin_native_imagegen",
+      "file": "art-source/picture-quiz-two.png",
+      "source": "exec-51d90902-2521-4ecc-91a6-15075eace48d.png",
+      "sha256": "1b2069f446bf5a2067a4b67d58a7540cf8e3f340a7038f796ed7fa7ba8d70e18",
+      "prompt": "One 3 columns by 3 rows rigid equal-cell atlas of 9 discrete first-grade science picture-quiz visual options, one clear standalone tile per cell. Fine paper texture, matte gouache, crisp silhouette on warm cream with deep pine green and apricot orange. Each shows simple readable physical materials and objects. Row 1: (left) green tall cup with brightly colored leaf sticker; (center) green tall paper cup securely fastened to a clearly much wider flat cardboard base resting on desk; (right) tall green cup with an extra tall empty same-size green cup beside it. Row 2: (left) use long pencils instead, all long pencils in the orange cup; (center) hands decorate exterior of orange cup with a star sticker, no test; (right) hand lifts one short orange craft stick out of a low orange compartment, two more matching short sticks remain visible inside. Row 3: (left) overhead open shallow rectangular organizer with two readily accessible separated sections, sheet of paper flat in wide left section and single roll of tape in small right section; (center) overhead one open single narrow compartment crammed with bent paper and tape mixed; (right) lid closed on a single unpartitioned paper box, stacked paper and tape sitting outside it. Strict row-major grid. No labels, shown borders between tiles, letters, numerals, cross-panel content.",
+      "regenerations": 0
+    }
+  },
+  "assets": {
+    "share": {
+      "type": "imagegen_atlas_crop",
+      "plate": "classroom-display",
+      "cropLTRB": [
+        8,
+        8,
+        760,
+        504
+      ],
+      "file": "assets/share.png",
+      "sha256": "a3ba6b62fe4be0c3fb8ab9ddb29a84ea111f81b0c5a84dcccef4b9a557f6427f"
+    },
+    "show": {
+      "type": "imagegen_atlas_crop",
+      "plate": "classroom-display",
+      "cropLTRB": [
+        776,
+        8,
+        1528,
+        504
+      ],
+      "file": "assets/show.png",
+      "sha256": "d7cce2f54c28a8a750486568b53352769dbc7ac874f8b358dc5730e20e344e47"
+    },
+    "bench": {
+      "type": "imagegen_atlas_crop",
+      "plate": "classroom-display",
+      "cropLTRB": [
+        8,
+        520,
+        760,
+        1016
+      ],
+      "file": "assets/bench.png",
+      "sha256": "965d5eb5090a8e2ec7dcb1650ab8d2349d6829c06ce39531dbf6496475c48ae5"
+    },
+    "home": {
+      "type": "imagegen_atlas_crop",
+      "plate": "classroom-display",
+      "cropLTRB": [
+        776,
+        520,
+        1528,
+        1016
+      ],
+      "file": "assets/home.png",
+      "sha256": "b917c7a6ba231b63f6cd4a749b2deff41d4e8445d8e07bc62dd35b1f6d4d5307"
+    },
+    "q1-a": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-one",
+      "cropLTRB": [
+        10,
+        10,
+        411,
+        408
+      ],
+      "file": "assets/q1-a.png",
+      "sha256": "26a29860c756f34c55f91837acd85cbec0678d56a263f1e63d5c3fe6b93a6495"
+    },
+    "q1-b": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-one",
+      "cropLTRB": [
+        431,
+        10,
+        832,
+        408
+      ],
+      "file": "assets/q1-b.png",
+      "sha256": "020bd7206c8209145d9a2e06d9c0544e6b1272ad4775dbff1398954a5c56c079"
+    },
+    "q1-c": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-one",
+      "cropLTRB": [
+        852,
+        10,
+        1253,
+        408
+      ],
+      "file": "assets/q1-c.png",
+      "sha256": "cb9b96d89fa29d308a62bcc33a286905b62611f89c342ce38f77b40a24adc82e"
+    },
+    "q2-a": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-one",
+      "cropLTRB": [
+        10,
+        428,
+        411,
+        821
+      ],
+      "file": "assets/q2-a.png",
+      "sha256": "b8155f2f7e6de2fdc18b2fa8bddaeaf2a88e084dacb22ef608e2a2374b6bf1b7"
+    },
+    "q2-b": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-one",
+      "cropLTRB": [
+        431,
+        428,
+        832,
+        821
+      ],
+      "file": "assets/q2-b.png",
+      "sha256": "8d8386684b5ff3d53dae4d07e65abc56a552b08e1ae612c7e482769ec2e4fd62"
+    },
+    "q2-c": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-one",
+      "cropLTRB": [
+        852,
+        428,
+        1253,
+        821
+      ],
+      "file": "assets/q2-c.png",
+      "sha256": "59eabf497408899fb30a949eada05fbdcd7ef79bee13cf46a4cd06df72daa554"
+    },
+    "q3-a": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-one",
+      "cropLTRB": [
+        10,
+        841,
+        411,
+        1236
+      ],
+      "file": "assets/q3-a.png",
+      "sha256": "de5674ad3e8ed2ebc5bb189d613aa7f5ad41042bead9927e7d1068cdffd25317"
+    },
+    "q3-b": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-one",
+      "cropLTRB": [
+        431,
+        841,
+        832,
+        1236
+      ],
+      "file": "assets/q3-b.png",
+      "sha256": "76c34d988852b4b8bbc1ffdc59383b34de773ab0629f15d0e84b7032b712c0aa"
+    },
+    "q3-c": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-one",
+      "cropLTRB": [
+        852,
+        841,
+        1253,
+        1236
+      ],
+      "file": "assets/q3-c.png",
+      "sha256": "b3d83eadcb56ffc9e2476f7b5423c063f1803aff9ca44cae4632da077c6a2a5d"
+    },
+    "q4-a": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-two",
+      "cropLTRB": [
+        10,
+        10,
+        408,
+        378
+      ],
+      "file": "assets/q4-a.png",
+      "sha256": "d9d8adf1a801c19d38fd2e645cf8d14a838a4f51cd3f15d1b1b1cf0634e7e67d"
+    },
+    "q4-b": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-two",
+      "cropLTRB": [
+        428,
+        10,
+        832,
+        378
+      ],
+      "file": "assets/q4-b.png",
+      "sha256": "a08f004cb31ee97ecea9455cc35b8cb65b492febeecf6d40a1b881c5ac62464e"
+    },
+    "q4-c": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-two",
+      "cropLTRB": [
+        852,
+        10,
+        1252,
+        378
+      ],
+      "file": "assets/q4-c.png",
+      "sha256": "5c2f6ca2652e92f0616d6e33429ca3376a56ee5c6f78f38213d30c26faa9a92b"
+    },
+    "q5-a": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-two",
+      "cropLTRB": [
+        10,
+        398,
+        408,
+        794
+      ],
+      "file": "assets/q5-a.png",
+      "sha256": "acf1da62b10767b25ba5e28ae318fcaf19353882a0fd2560b8d29c3f80b82312"
+    },
+    "q5-b": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-two",
+      "cropLTRB": [
+        428,
+        398,
+        832,
+        794
+      ],
+      "file": "assets/q5-b.png",
+      "sha256": "307b73fe24adda99ef19489ad693a93a774425a75ec34ecde6c1f7999d6133de"
+    },
+    "q5-c": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-two",
+      "cropLTRB": [
+        852,
+        398,
+        1252,
+        794
+      ],
+      "file": "assets/q5-c.png",
+      "sha256": "a4ee9f74706cfa37031b5f519c91a692af0dd57ab507cfe705a2c1b8f15c214d"
+    },
+    "q6-a": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-two",
+      "cropLTRB": [
+        10,
+        814,
+        408,
+        1236
+      ],
+      "file": "assets/q6-a.png",
+      "sha256": "ee016b73f69a8b9bba4eae178cd00450950da2946fd04b5baef1f7f055141df6"
+    },
+    "q6-b": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-two",
+      "cropLTRB": [
+        428,
+        814,
+        832,
+        1236
+      ],
+      "file": "assets/q6-b.png",
+      "sha256": "f6ccfa76cad26dd12ddc89d6f979031c53e10aefcb93f8385ef88aac346d8ea0"
+    },
+    "q6-c": {
+      "type": "imagegen_atlas_crop",
+      "plate": "picture-quiz-two",
+      "cropLTRB": [
+        852,
+        814,
+        1252,
+        1236
+      ],
+      "file": "assets/q6-c.png",
+      "sha256": "c448a09ac15391714db6656f1e80cc026fce8e06d83e5b831a821ab62f954331"
+    },
+    "sort-cart": {
+      "type": "reused_registered_imagegen",
+      "source": "courseware/lessons/pep-math-g1-lower-compare-how-much/assets/cart-ready.png",
+      "sourceManifest": "courseware/lessons/pep-math-g1-lower-compare-how-much/asset-sources.json",
+      "file": "assets/sort-cart.png",
+      "sha256": "b3b3f0d7679ee54b53bc962d4e7aa2a3af0fc17d0fccc5c3811d03e242149e13"
+    },
+    "sort-cart-push": {
+      "type": "reused_registered_imagegen",
+      "source": "courseware/lessons/pep-math-g1-lower-compare-how-much/assets/cart-push.png",
+      "sourceManifest": "courseware/lessons/pep-math-g1-lower-compare-how-much/asset-sources.json",
+      "file": "assets/sort-cart-push.png",
+      "sha256": "8aec229e74bd5379a909e3a4d3fe67484c564708ad6dc1f82c1794a59408d0ce"
+    },
+    "notice-sticker": {
+      "type": "reused_registered_imagegen",
+      "source": "courseware/lessons/pep-math-g1-lower-compare-how-much/assets/ticket-sticker.png",
+      "sourceManifest": "courseware/lessons/pep-math-g1-lower-compare-how-much/asset-sources.json",
+      "file": "assets/notice-sticker.png",
+      "sha256": "eedce2c21ea7453eefe9187d55b12b2395d843e922b6ba63db7683621b86f132"
+    },
+    "height-dock": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/height-dock.png",
+      "sha256": "5650c807ae938f0779aa8eb7d1411342711b3143e86904a72bd84a67e5414f08"
+    },
+    "stable-dock": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/stable-dock.png",
+      "sha256": "50a089337a66b648cf1628debc1c92fa289edc80bbee4e08a60bbb8e21795b1e"
+    },
+    "capacity": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/capacity.png",
+      "sha256": "267450a4d2effb899e862caad5b36b384fe211b0d0fb85825b52bc2d8944a9fb"
+    },
+    "before-top": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/before-top.png",
+      "sha256": "e92d41af48aa55979c1db6222482c593aa834062b1e639a061971d2d8e6309d7"
+    },
+    "repeat-side": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/repeat-side.png",
+      "sha256": "50a089337a66b648cf1628debc1c92fa289edc80bbee4e08a60bbb8e21795b1e"
+    },
+    "organization-dock": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/organization-dock.png",
+      "sha256": "bb88f82c31b9718280abcbb40770398b099db1cf2129e44c4e027c5ad2b243c4"
+    },
+    "unstable": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/unstable.png",
+      "sha256": "ddd175a090c5c124801527aff8a49d657ddd87ba60293999a365ba61ac5a1e3e"
+    },
+    "capacity-dock": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/capacity-dock.png",
+      "sha256": "ff47b866ead881399a6e2cd947c65c0abacf9fb6a4d5ae623efcacfffa7d6fa8"
+    },
+    "before-side": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/before-side.png",
+      "sha256": "ddd175a090c5c124801527aff8a49d657ddd87ba60293999a365ba61ac5a1e3e"
+    },
+    "repeat-top": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/repeat-top.png",
+      "sha256": "9be17d768653e96e22ad2cdd93814121d15b13a5433b95b9be06b7e636b165aa"
+    },
+    "after-top": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/after-top.png",
+      "sha256": "9be17d768653e96e22ad2cdd93814121d15b13a5433b95b9be06b7e636b165aa"
+    },
+    "height": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/height.png",
+      "sha256": "4d0e75a40606ea935a4e72f81a8c45f6c1defc91321881f16ec5d320a84d77f3"
+    },
+    "after-side": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/after-side.png",
+      "sha256": "50a089337a66b648cf1628debc1c92fa289edc80bbee4e08a60bbb8e21795b1e"
+    },
+    "organization": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/organization.png",
+      "sha256": "99ea8b0f4a6c210b71f488504bb907b34e0520040f2f66175b6d01a88268ea77"
+    },
+    "home-layout-first": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/home-layout-first.png",
+      "sha256": "f58bc77c65fcc38364ed1cc41eaa9182736e922204600cf21f3823f190d4184e"
+    },
+    "home-layout-revised": {
+      "type": "precise_code_diagram",
+      "drawingSource": "diagrams/render.py",
+      "file": "assets/home-layout-revised.png",
+      "sha256": "686d91d6418c931d20ccaef297e52928db766649f87ecfd77c619b8b0c5ee535"
+    }
+  }
+}

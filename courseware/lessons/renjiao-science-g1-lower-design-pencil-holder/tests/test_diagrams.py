@@ -10,6 +10,18 @@ import render
 
 
 class PencilHolderDiagramsTest(unittest.TestCase):
+    def test_capacity_and_same_load_support_have_distinct_comparison_evidence(self):
+        first = [piece for piece in render.TRIALS[0] if piece.bin == 'low']
+        full = [piece for piece in render.TRIALS[2] if piece.bin == 'low']
+        self.assertEqual(len(first), 1)
+        self.assertEqual(len(full), 2)
+        self.assertTrue(all(piece.kind in render.visible_from_side(render.TRIALS[2])
+                            for piece in full))
+        self.assertFalse(render.stands_when_released(72))
+        self.assertTrue(render.stands_when_released(144))
+        self.assertNotEqual(render.stability_trial(72).tobytes(),
+                            render.stability_trial(144).tobytes())
+
     def test_two_views_keep_each_load_and_change_only_view(self):
         trials = render.TRIALS
         self.assertEqual([(p.kind, p.bin) for p in trials[0]],

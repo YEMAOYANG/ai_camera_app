@@ -1,0 +1,1352 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "整理和复习｜20以内的退位减法",
+  "grade": 1,
+  "description": "回顾退位减法三种算法，补全45格表，沿横纵斜找规律，再用图片解决所求数量。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "请孩子先指出图中有用的量，再讲清怎么变。"
+    }
+  },
+  "images": {
+    "bookmark-missing": {
+      "file": "assets/bookmark-missing.png"
+    },
+    "break-eight": {
+      "file": "assets/break-eight.png"
+    },
+    "chain-eight": {
+      "file": "assets/chain-eight.png"
+    },
+    "check-six": {
+      "file": "assets/check-six.png"
+    },
+    "compare-fixed": {
+      "file": "assets/compare-fixed.png"
+    },
+    "compare-target-five": {
+      "file": "assets/compare-target-five.png"
+    },
+    "crate-compare-7": {
+      "file": "assets/crate-compare-7.png"
+    },
+    "crate-minus-14": {
+      "file": "assets/crate-minus-14.png"
+    },
+    "crate-needed-9": {
+      "file": "assets/crate-needed-9.png"
+    },
+    "crate-part-5": {
+      "file": "assets/crate-part-5.png"
+    },
+    "crate-part-7": {
+      "file": "assets/crate-part-7.png"
+    },
+    "crate-plus-6": {
+      "file": "assets/crate-plus-6.png"
+    },
+    "crate-steps-5": {
+      "file": "assets/crate-steps-5.png"
+    },
+    "depot-amount-14": {
+      "file": "assets/depot-amount-14.png"
+    },
+    "depot-amount-5": {
+      "file": "assets/depot-amount-5.png"
+    },
+    "depot-amount-6": {
+      "file": "assets/depot-amount-6.png"
+    },
+    "depot-amount-7": {
+      "file": "assets/depot-amount-7.png"
+    },
+    "depot-amount-9": {
+      "file": "assets/depot-amount-9.png"
+    },
+    "depot-desk": {
+      "file": "assets/depot-desk.png"
+    },
+    "depot-ready": {
+      "file": "assets/depot-ready.png"
+    },
+    "diagonal-arrows": {
+      "file": "assets/diagonal-arrows.png"
+    },
+    "exhibit-rosette": {
+      "file": "assets/exhibit-rosette.png"
+    },
+    "explorer-jump": {
+      "file": "assets/explorer-jump.png"
+    },
+    "explorer-stand": {
+      "file": "assets/explorer-stand.png"
+    },
+    "explorer-walk": {
+      "file": "assets/explorer-walk.png"
+    },
+    "family-number-story": {
+      "file": "assets/family-number-story.png"
+    },
+    "fourteen-on-table": {
+      "file": "assets/fourteen-on-table.png"
+    },
+    "garden-hops": {
+      "file": "assets/garden-hops.png"
+    },
+    "home-story": {
+      "file": "assets/home-story.png"
+    },
+    "hop-11-2": {
+      "file": "assets/hop-11-2.png"
+    },
+    "hop-12-3": {
+      "file": "assets/hop-12-3.png"
+    },
+    "hop-12-4": {
+      "file": "assets/hop-12-4.png"
+    },
+    "hop-12-8": {
+      "file": "assets/hop-12-8.png"
+    },
+    "hop-13-4": {
+      "file": "assets/hop-13-4.png"
+    },
+    "hop-13-7": {
+      "file": "assets/hop-13-7.png"
+    },
+    "hop-13-8": {
+      "file": "assets/hop-13-8.png"
+    },
+    "hop-14-5": {
+      "file": "assets/hop-14-5.png"
+    },
+    "hop-14-7": {
+      "file": "assets/hop-14-7.png"
+    },
+    "hop-14-8": {
+      "file": "assets/hop-14-8.png"
+    },
+    "hop-14-9": {
+      "file": "assets/hop-14-9.png"
+    },
+    "hop-15-6": {
+      "file": "assets/hop-15-6.png"
+    },
+    "hop-15-7": {
+      "file": "assets/hop-15-7.png"
+    },
+    "hop-15-8": {
+      "file": "assets/hop-15-8.png"
+    },
+    "hop-15-9": {
+      "file": "assets/hop-15-9.png"
+    },
+    "hop-16-7": {
+      "file": "assets/hop-16-7.png"
+    },
+    "hop-proof-12-3": {
+      "file": "assets/hop-proof-12-3.png"
+    },
+    "hop-proof-13-4": {
+      "file": "assets/hop-proof-13-4.png"
+    },
+    "hop-proof-13-8": {
+      "file": "assets/hop-proof-13-8.png"
+    },
+    "hop-proof-14-5": {
+      "file": "assets/hop-proof-14-5.png"
+    },
+    "hop-proof-14-8": {
+      "file": "assets/hop-proof-14-8.png"
+    },
+    "hop-proof-15-6": {
+      "file": "assets/hop-proof-15-6.png"
+    },
+    "hop-proof-15-7": {
+      "file": "assets/hop-proof-15-7.png"
+    },
+    "hop-proof-15-8": {
+      "file": "assets/hop-proof-15-8.png"
+    },
+    "hop-ready": {
+      "file": "assets/hop-ready.png"
+    },
+    "library-opening": {
+      "file": "assets/library-opening.png"
+    },
+    "line-with-middle": {
+      "file": "assets/line-with-middle.png"
+    },
+    "missing-eight": {
+      "file": "assets/missing-eight.png"
+    },
+    "part-not-total": {
+      "file": "assets/part-not-total.png"
+    },
+    "q-borrow-a": {
+      "file": "assets/q-borrow-a.png"
+    },
+    "q-borrow-b": {
+      "file": "assets/q-borrow-b.png"
+    },
+    "q-borrow-c": {
+      "file": "assets/q-borrow-c.png"
+    },
+    "q-borrow-stem": {
+      "file": "assets/q-borrow-stem.png"
+    },
+    "q-col-a": {
+      "file": "assets/q-col-a.png"
+    },
+    "q-col-b": {
+      "file": "assets/q-col-b.png"
+    },
+    "q-col-c": {
+      "file": "assets/q-col-c.png"
+    },
+    "q-col-stem": {
+      "file": "assets/q-col-stem.png"
+    },
+    "q-diag-a": {
+      "file": "assets/q-diag-a.png"
+    },
+    "q-diag-b": {
+      "file": "assets/q-diag-b.png"
+    },
+    "q-diag-c": {
+      "file": "assets/q-diag-c.png"
+    },
+    "q-diag-stem": {
+      "file": "assets/q-diag-stem.png"
+    },
+    "q-line-a": {
+      "file": "assets/q-line-a.png"
+    },
+    "q-line-b": {
+      "file": "assets/q-line-b.png"
+    },
+    "q-line-c": {
+      "file": "assets/q-line-c.png"
+    },
+    "q-line-stem": {
+      "file": "assets/q-line-stem.png"
+    },
+    "q-plants-a": {
+      "file": "assets/q-plants-a.png"
+    },
+    "q-plants-b": {
+      "file": "assets/q-plants-b.png"
+    },
+    "q-plants-c": {
+      "file": "assets/q-plants-c.png"
+    },
+    "q-plants-stem": {
+      "file": "assets/q-plants-stem.png"
+    },
+    "q-row-a": {
+      "file": "assets/q-row-a.png"
+    },
+    "q-row-b": {
+      "file": "assets/q-row-b.png"
+    },
+    "q-row-c": {
+      "file": "assets/q-row-c.png"
+    },
+    "q-row-stem": {
+      "file": "assets/q-row-stem.png"
+    },
+    "rule-column": {
+      "file": "assets/rule-column.png"
+    },
+    "rule-row": {
+      "file": "assets/rule-row.png"
+    },
+    "rule-same-difference": {
+      "file": "assets/rule-same-difference.png"
+    },
+    "same-column": {
+      "file": "assets/same-column.png"
+    },
+    "same-diagonal": {
+      "file": "assets/same-diagonal.png"
+    },
+    "same-row": {
+      "file": "assets/same-row.png"
+    },
+    "table-all-45": {
+      "file": "assets/table-all-45.png"
+    },
+    "table-one-gap": {
+      "file": "assets/table-one-gap.png"
+    },
+    "trolley-idle": {
+      "file": "assets/trolley-idle.png"
+    },
+    "trolley-push": {
+      "file": "assets/trolley-push.png"
+    },
+    "two-operations": {
+      "file": "assets/two-operations.png"
+    },
+    "problem-16-hidden-right": {
+      "file": "assets/problem-16-hidden-right.png"
+    },
+    "problem-13-hidden-taken": {
+      "file": "assets/problem-13-hidden-taken.png"
+    },
+    "problem-13-joined-parts": {
+      "file": "assets/problem-13-joined-parts.png"
+    },
+    "problem-two-steps-board": {
+      "file": "assets/problem-two-steps-board.png"
+    },
+    "q-plants-behind-curtain": {
+      "file": "assets/q-plants-behind-curtain.png"
+    },
+    "q-line-hidden-right": {
+      "file": "assets/q-line-hidden-right.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "review-at-the-exhibit",
+      "type": "slide",
+      "title": "读书展要整理算式路标",
+      "template": "two-columns",
+      "data": {
+        "title": "读书展要整理算式路标",
+        "left": {
+          "heading": "两位小帮手",
+          "body": "一起清点展台的书签。"
+        },
+        "left_picture": "library-opening",
+        "right": {
+          "heading": "一组十和散的四张",
+          "body": "原有十四张，借走八张。"
+        },
+        "right_picture": "fourteen-on-table"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "读书展要开门了。另一张桌子想向我们借书签。"
+        },
+        {
+          "say": "他们想借八张。我们借出去以后，还剩几张呢？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "先看看手里有多少。托盘里一排五张，有两排。"
+        },
+        {
+          "say": "托盘里这十张加上旁边的四张，一共十四张。"
+        },
+        {
+          "say": "现在桌上散着四张。全拿走，就够八张了吗？"
+        },
+        {
+          "say": "还差一些。你会从托盘里拿几张？"
+        },
+        {
+          "say": "把手指放在托盘边，想好第一步。我们一起拿。"
+        }
+      ]
+    },
+    {
+      "key": "three-ways-to-check",
+      "type": "slide",
+      "title": "破十和连减，哪一步不同",
+      "template": "two-columns",
+      "data": {
+        "title": "破十和连减，哪一步不同",
+        "left": {
+          "heading": "从十里拿八",
+          "body": "十里余二，与散四合成六。"
+        },
+        "left_picture": "break-eight",
+        "right": {
+          "heading": "先拿散四",
+          "body": "回到十，再拿还差的四。"
+        },
+        "right_picture": "chain-eight"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先试试从一整盘拿。看划掉的格子，一共拿走八张。"
+        },
+        {
+          "say": "十张抽掉八张，盘角还留着两张。"
+        },
+        {
+          "say": "盘外那四张一张没动。把剩下的两张并过去，是六张。"
+        },
+        {
+          "say": "把原有的十四分成十和四，这个办法叫破十。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看右边。也可以先拿盘外的四张，这时桌上正好剩一盘十张。"
+        },
+        {
+          "say": "一共要借八张。先拿了四张，还要再拿四张。"
+        },
+        {
+          "say": "从盘里再拿四张，就留下六张。这是连着减两次。"
+        },
+        {
+          "say": "两次拿的合起来是八张。你看，两种做法都留了六张。"
+        }
+      ]
+    },
+    {
+      "key": "restore-to-check",
+      "type": "slide",
+      "title": "用加法检查余量",
+      "template": "title-picture",
+      "data": {
+        "title": "用加法检查余量",
+        "picture": "check-six",
+        "caption": "借走的和留下的，合回原来的总数。"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "桌上留下六张。咱们把借出去的拿回来试一试。"
+        },
+        {
+          "say": "左边是一开始借出的八张，右边是刚才留下的六张。"
+        },
+        {
+          "say": "两叠并在一起，八加六，刚好回到十四张。"
+        },
+        {
+          "say": "如果一开始不知道还剩几张，也可以先想八加几是十四。"
+        },
+        {
+          "say": "从八张接着数，添到十四要添六张。那六张就是余下的。"
+        },
+        {
+          "say": "先用加法找这份数，再回答十四减八，这叫想加算减。"
+        },
+        {
+          "say": "把拿走的和剩下的合回去，还能检查有没有数错。"
+        }
+      ]
+    },
+    {
+      "key": "fill-the-table",
+      "type": "slide",
+      "title": "找到退位减法表缺的一格",
+      "template": "title-picture",
+      "data": {
+        "title": "找到退位减法表缺的一格",
+        "picture": "table-one-gap",
+        "caption": "横看被减数，竖看减数。"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "算式卡想按位置排好。看那一格问号，哪张卡该住进去？"
+        },
+        {
+          "say": "从问号往左看，第三排开头是十二减九。"
+        },
+        {
+          "say": "这一排，每张卡都从十二开始。问号那张也从十二开始。"
+        },
+        {
+          "say": "再沿问号往上找。正上方是十一减六，再上一格是十减六。"
+        },
+        {
+          "say": "你发现了吗？这一列，每张卡都减六。"
+        },
+        {
+          "say": "把这一排的十二和这一列的减六放到一起，缺的是十二减六。"
+        },
+        {
+          "say": "十二的盘外只有两张，拿六张得打开十格盘，所以它也要进这张表。"
+        }
+      ]
+    },
+    {
+      "key": "check-the-whole-table",
+      "type": "slide",
+      "title": "看完整的四十五格",
+      "template": "title-picture",
+      "data": {
+        "title": "看完整的四十五格",
+        "picture": "table-all-45",
+        "caption": "从 10 减 9 到最后一格 18 减 9。"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "刚才那格补进了十二减六。看看这张表的右边，像楼梯。"
+        },
+        {
+          "say": "头一排从十减九排到十减一，共九张卡。"
+        },
+        {
+          "say": "下一排从十一开始。有一张散在盘外，减一时直接拿那张就行。"
+        },
+        {
+          "say": "所以十一减一不用进退位表，第二排就短一格。"
+        },
+        {
+          "say": "每换到下面一排，盘外多一张，用不着退位的算式就又多一个。"
+        },
+        {
+          "say": "到了十八，散着八张。只有拿九张时才得开盘。"
+        },
+        {
+          "say": "把各排的九张、八张，一直加到最后的一张，合起来是四十五张。"
+        },
+        {
+          "say": "这张表照同一个办法排好。我们顺着它走一走。"
+        }
+      ]
+    },
+    {
+      "key": "read-row-and-column",
+      "type": "slide",
+      "title": "一排和一列，哪个数不变",
+      "template": "two-columns",
+      "data": {
+        "title": "一排和一列，哪个数不变",
+        "left": {
+          "heading": "同一排往右",
+          "body": "原有十二不变，取走少一个。"
+        },
+        "left_picture": "same-row",
+        "right": {
+          "heading": "同一列往下",
+          "body": "取走九个不变，原有多一个。"
+        },
+        "right_picture": "same-column"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先往右走。左图把同一排的三张卡放大了。"
+        },
+        {
+          "say": "每次桌上都摆十二张。第一张要拿九张，桌上还留三张。"
+        },
+        {
+          "say": "换到十二减八，少拿了一张。刚才要拿走的那张，这次留下了。"
+        },
+        {
+          "say": "所以剩四张。再往右少拿一张，就能留下五张。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边换成沿一列往下走。现在三张卡都要拿走九张。"
+        },
+        {
+          "say": "从十二张换成十三张，桌上先多摆了一张。"
+        },
+        {
+          "say": "取走的还是九张，新摆的那张就留在桌上，余量从三张变成四张。"
+        },
+        {
+          "say": "顺着一排或一列走，先找一直没变的是哪一个数。"
+        }
+      ]
+    },
+    {
+      "key": "diagonal-keeps-the-difference",
+      "type": "slide",
+      "title": "往左下一格，差为什么不变",
+      "template": "two-columns",
+      "data": {
+        "title": "往左下一格，差为什么不变",
+        "left": {
+          "heading": "原来和拿走各多一",
+          "body": "三次留下的部分对齐。"
+        },
+        "left_picture": "same-diagonal",
+        "right": {
+          "heading": "找一条同差的斜线",
+          "body": "两种量一同加一，也可倒着一同减一。"
+        },
+        "right_picture": "diagonal-arrows"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "来猜一猜。十三减六剩七张，换成十四减七，剩的会多吗？"
+        },
+        {
+          "say": "看第二行。桌上加进一张，划掉的书签也比上一行多一张。"
+        },
+        {
+          "say": "刚添的那一张也被拿走了。看左边完整的书签，还是七张。"
+        },
+        {
+          "say": "第三行又添一张，也又取一张。三次都留下七张。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "到减法表里找这几张卡。总数多一，要到下一排。"
+        },
+        {
+          "say": "取走的数也多一，要同时往左挪一列。"
+        },
+        {
+          "say": "沿这条左下的斜线走，每次添的和多拿的刚好相抵，差就一直是七。"
+        },
+        {
+          "say": "顺着箭头找下一张卡之前，先想会变的是哪两个数。"
+        }
+      ]
+    },
+    {
+      "key": "hop-along-the-table",
+      "type": "interactive",
+      "title": "按减法表的规律跳",
+      "widgetType": "courseware_game",
+      "page": "hop-along-the-table",
+      "startImage": "hop-ready",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#route-direction"
+        },
+        {
+          "say": "想跳过这条书签路，得踩对下一张卡。左边的箭头指向下。"
+        },
+        {
+          "say": "沿一列往下，每张卡取走的数一样。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我脚下这张是十二减八。下一排原来多一张，所以要从十三开始。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "还得取走八张。我找的是十三减八，就是这张卡。"
+        },
+        {
+          "highlight": "#jump-to-card"
+        },
+        {
+          "say": "看右边的箭头和跳键。我向右跳一次，落到刚才找到的卡。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#landed-quantity"
+        },
+        {
+          "say": "落稳了。右边这张卡亮起，十三张拿走八张，留下五张书签。"
+        },
+        {
+          "say": "下一回轮到你。看好箭头，再找该落在哪一张卡上。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "这一列往下挪，八留在后面，前一个数每格多一。"
+        },
+        {
+          "say": "这回沿同一排往右。十五留在前面，每一格少取走一张。"
+        },
+        {
+          "say": "沿左下箭头走，原来多一张，也多拿一张。所以剩下的张数相同。"
+        },
+        {
+          "say": "先看箭头。想想两个数里，哪些会变，怎么变？"
+        },
+        {
+          "say": "跟着箭头走一格，再把前一个数和后一个数分别对一对。"
+        },
+        {
+          "say": "跳到对的卡了。先站稳，再找紧挨着的下一张。"
+        }
+      ],
+      "gameAudio": {
+        "hop-column": "hop-along-the-table-16",
+        "hop-row": "hop-along-the-table-17",
+        "hop-diagonal": "hop-along-the-table-18",
+        "hop-hint": "hop-along-the-table-19",
+        "hop-help": "hop-along-the-table-20",
+        "hop-praise": "hop-along-the-table-21"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "find-the-relevant-part",
+      "type": "slide",
+      "title": "哪两个量真的与问题有关",
+      "template": "two-columns",
+      "data": {
+        "title": "哪两个量真的与问题有关",
+        "left": {
+          "heading": "两桌共十六张",
+          "body": "左桌有七张。右桌盖着帘子。"
+        },
+        "left_picture": "problem-16-hidden-right",
+        "right": {
+          "heading": "两份合回来",
+          "body": "左桌七张，右桌九张。"
+        },
+        "right_picture": "part-not-total"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "两边的展台合起来有十六张书签。左边摆了七张。"
+        },
+        {
+          "say": "帘子把右边挡住了。你想知道帘子后面摆了多少张吗？"
+        },
+        {
+          "say": "桌角还放着三把剪刀。我们数的是书签，先把剪刀留在一边。"
+        },
+        {
+          "say": "从十六张里拨开已经看到的七张，没拨开的就是右桌那份。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图，帘子拿开以后，左边七张，右边九张。十六减七得九。"
+        },
+        {
+          "say": "两桌再合一合，七加九是十六，和原来的一样多。"
+        },
+        {
+          "say": "遇到有好几个数的题，先听问题在找哪种东西，再找它的总数和已知那份。"
+        }
+      ]
+    },
+    {
+      "key": "infer-a-missing-number",
+      "type": "slide",
+      "title": "挡住一个数，怎样找出来",
+      "template": "two-columns",
+      "data": {
+        "title": "挡住一个数，怎样找出来",
+        "left": {
+          "heading": "十三张去掉一些",
+          "body": "桌上还看得见五张。"
+        },
+        "left_picture": "problem-13-hidden-taken",
+        "right": {
+          "heading": "补回借走的书签",
+          "body": "五张和八张拼成十三张。"
+        },
+        "right_picture": "problem-13-joined-parts"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这次桌上本来有十三张。借出去一叠，桌上还剩五张。"
+        },
+        {
+          "say": "借了多少张？先把这五张当作我们看得见的一份。"
+        },
+        {
+          "say": "从五张接着添，要添多少张才能还原桌上那十三张？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "现在两份摆在一起。左边五张，补进去的是右边八张。"
+        },
+        {
+          "say": "五加八正好合成十三。所以遮起来的那一份是八张。"
+        },
+        {
+          "say": "从十三张里拿掉八张，也确实留下了五张。"
+        },
+        {
+          "say": "数被挡住了，可以先找它是哪一份，再想它和谁拼成一整份。"
+        }
+      ]
+    },
+    {
+      "key": "compare-differences",
+      "type": "slide",
+      "title": "用表里的规律比两个差",
+      "template": "two-columns",
+      "data": {
+        "title": "用表里的规律比两个差",
+        "left": {
+          "heading": "同样多，少拿的多余",
+          "body": "同为十三，减五比减六余得多。"
+        },
+        "left_picture": "compare-fixed",
+        "right": {
+          "heading": "找两个数相差五",
+          "body": "把十三和八逐个对齐，剩下五个。"
+        },
+        "right_picture": "compare-target-five"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "上面和下面各摆十三张书签。你猜哪一排能多留一张？"
+        },
+        {
+          "say": "上面拿走五张，下面拿走六张。下面多拿的那张，就少留一张。"
+        },
+        {
+          "say": "数数右边留下的书签。上面留八张，下面留七张。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "换个问法。我想找两排书签，刚好相差五张。"
+        },
+        {
+          "say": "把两排从左边对齐。下排八张，每一张都跟上排的一张配起来。"
+        },
+        {
+          "say": "上面最后五张配不到。橙框里的五张，就是两排相差的张数。"
+        },
+        {
+          "say": "十三减八得五。只要对齐以后多五张，换成别的两排也行。"
+        }
+      ]
+    },
+    {
+      "key": "move-to-the-right-result",
+      "type": "interactive",
+      "title": "把题图推到答案格",
+      "widgetType": "courseware_game",
+      "page": "move-to-the-right-result",
+      "startImage": "depot-ready",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "say": "要把箱子推进答案格，先弄明白箱上这幅图在问什么。"
+        },
+        {
+          "highlight": "#large-task-card"
+        },
+        {
+          "say": "看第一只箱子。本来一共十一张，已经看得见六张。"
+        },
+        {
+          "say": "从十一张里拨出这六张，待补的就是剩下的五张。"
+        },
+        {
+          "highlight": "#first-answer-dock"
+        },
+        {
+          "say": "我要找放五张书签的格子。数一数这里，正好是五张。"
+        },
+        {
+          "highlight": "#push-down-to-result"
+        },
+        {
+          "say": "车先绕到箱子上方，再朝下面推，让箱子进到这个格子里。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#parked-amount"
+        },
+        {
+          "say": "箱子已经进格了。右边亮起的也是五张，和刚才算出来的一样多。"
+        },
+        {
+          "say": "下一回轮到你。先算出箱上问的书签数，再选怎么推。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先看整份有多少、露出来多少。找箱上还缺的那一份书签。"
+        },
+        {
+          "say": "有个数躲起来了。先分清挡住的是一整份，还是其中的一份。"
+        },
+        {
+          "say": "每只箱子问的事不一样。先听要找什么，再选和它有关系的数。"
+        },
+        {
+          "say": "遇到连拿两次的箱子，先算拿第一份之后还剩多少，再拿第二份。"
+        },
+        {
+          "say": "把题里有用的数量在图上找出来，再算一遍，然后找对应的格。"
+        },
+        {
+          "say": "这张图的答案和格里的数量一样。箱子放对了。"
+        }
+      ],
+      "gameAudio": {
+        "push-part": "move-to-the-right-result-15",
+        "push-hidden": "move-to-the-right-result-16",
+        "push-relevant": "move-to-the-right-result-17",
+        "push-hint": "move-to-the-right-result-18",
+        "push-help": "move-to-the-right-result-19",
+        "push-praise": "move-to-the-right-result-20"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "two-steps-and-a-story",
+      "type": "slide",
+      "title": "先算哪一步，别漏掉中间的人",
+      "template": "two-columns",
+      "data": {
+        "title": "先算哪一步，别漏掉中间的人",
+        "left": {
+          "heading": "先合，再取走",
+          "body": "八张和六张先合起来，再拿走七张。"
+        },
+        "left_picture": "problem-two-steps-board",
+        "right": {
+          "heading": "排队还要数自己",
+          "body": "中间的人也算在总数里。"
+        },
+        "right_picture": "line-with-middle"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这里有两盒书签，一盒八张，一盒六张。有人想从这两盒里拿七张。"
+        },
+        {
+          "say": "我们要先知道两盒合起来有多少。把八和六合成十四。"
+        },
+        {
+          "say": "再看图下面，在十四张里划掉送走的七张。没划掉的正好还有七张。"
+        },
+        {
+          "say": "先算出的十四，是第二步开始时手里的书签数。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看队伍。橙衣小朋友左边六人，一整队十四人。"
+        },
+        {
+          "say": "要找她右边，先把左边六人和站在中间的她圈成一组，一共七人。"
+        },
+        {
+          "say": "从整队十四人里去掉这一组，就只剩右边的七人。"
+        },
+        {
+          "say": "读题时拿手指指一下中间的人。她在队里，也算一个。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "听题找对数量和方向",
+      "intro": [
+        "每次听完问题，再看屏幕上的几张图。",
+        "先弄清楚问题问的是哪一个数，再选一张图。"
+      ],
+      "questions": [
+        {
+          "id": "only-borrowing",
+          "question": "盘外只有四张。算哪张卡时要打开十格盘？",
+          "skill": "区分退位表范围",
+          "visual": {
+            "kind": "asset",
+            "image": "q-borrow-stem",
+            "alt": "一托十张书签，托外四张"
+          },
+          "answer": [
+            "a"
+          ],
+          "analysis": "拿两张或四张，盘外都有。拿六张还差两张，就得从十格盘里拿。",
+          "options": {
+            "a": {
+              "label": "十四减六",
+              "visual": {
+                "kind": "asset",
+                "image": "q-borrow-a",
+                "alt": "十四减六"
+              }
+            },
+            "b": {
+              "label": "十四减四",
+              "visual": {
+                "kind": "asset",
+                "image": "q-borrow-b",
+                "alt": "十四减四"
+              }
+            },
+            "c": {
+              "label": "十四减二",
+              "visual": {
+                "kind": "asset",
+                "image": "q-borrow-c",
+                "alt": "十四减二"
+              }
+            }
+          }
+        },
+        {
+          "id": "down-a-column",
+          "question": "在退位减法表里，十六减八的正下方放哪张算式卡？",
+          "skill": "同列减数不变",
+          "visual": {
+            "kind": "asset",
+            "image": "q-col-stem",
+            "alt": "格内写十六减八"
+          },
+          "answer": [
+            "b"
+          ],
+          "analysis": "正下方那一张，总数要从十六变成十七。取走的还是八张，所以是十七减八。",
+          "options": {
+            "a": {
+              "label": "十七减九",
+              "visual": {
+                "kind": "asset",
+                "image": "q-col-a",
+                "alt": "十七减九"
+              }
+            },
+            "b": {
+              "label": "十七减八",
+              "visual": {
+                "kind": "asset",
+                "image": "q-col-b",
+                "alt": "十七减八"
+              }
+            },
+            "c": {
+              "label": "十六减九",
+              "visual": {
+                "kind": "asset",
+                "image": "q-col-c",
+                "alt": "十六减九"
+              }
+            }
+          }
+        },
+        {
+          "id": "right-along-row",
+          "question": "在退位减法表里，顺着箭头往右挪一格，剩的书签会怎样变？",
+          "skill": "同行差变大",
+          "visual": {
+            "kind": "asset",
+            "image": "q-row-stem",
+            "alt": "十六减九的卡片有向右箭头"
+          },
+          "answer": [
+            "c"
+          ],
+          "analysis": "原来都是十六张。右边那张从拿九张变成拿八张，因此桌上多留一张。",
+          "options": {
+            "a": {
+              "label": "余量少一",
+              "visual": {
+                "kind": "asset",
+                "image": "q-row-a",
+                "alt": "余量少一"
+              }
+            },
+            "b": {
+              "label": "余量相同",
+              "visual": {
+                "kind": "asset",
+                "image": "q-row-b",
+                "alt": "余量相同"
+              }
+            },
+            "c": {
+              "label": "余量多一",
+              "visual": {
+                "kind": "asset",
+                "image": "q-row-c",
+                "alt": "余量多一"
+              }
+            }
+          }
+        },
+        {
+          "id": "left-down-the-diagonal",
+          "question": "哪张算式卡留下的书签，和十一减五留下的一样多？",
+          "skill": "同差斜线",
+          "visual": {
+            "kind": "asset",
+            "image": "q-diag-stem",
+            "alt": "十一减五这张算式卡"
+          },
+          "answer": [
+            "b"
+          ],
+          "analysis": "两张卡都留六张。从十一减五到十减四，原来和取走的数各少一张。",
+          "options": {
+            "a": {
+              "label": "十减五",
+              "visual": {
+                "kind": "asset",
+                "image": "q-diag-a",
+                "alt": "十减五"
+              }
+            },
+            "b": {
+              "label": "十减四",
+              "visual": {
+                "kind": "asset",
+                "image": "q-diag-b",
+                "alt": "十减四"
+              }
+            },
+            "c": {
+              "label": "十减三",
+              "visual": {
+                "kind": "asset",
+                "image": "q-diag-c",
+                "alt": "十减三"
+              }
+            }
+          }
+        },
+        {
+          "id": "ignore-unrelated",
+          "question": "两边共十七盆花。左边八盆，帘后还摆着几盆？",
+          "skill": "只找相关数量",
+          "visual": {
+            "kind": "asset",
+            "image": "q-plants-behind-curtain",
+            "alt": "两边花盆一共十七盆。左边看得到八盆，右边由帘子遮住，桌角另有四把剪刀"
+          },
+          "answer": [
+            "c"
+          ],
+          "analysis": "从两边共十七盆里去掉左边八盆，就是帘后的九盆。边上的剪刀不用数。",
+          "options": {
+            "a": {
+              "label": "四盆花",
+              "visual": {
+                "kind": "asset",
+                "image": "q-plants-a",
+                "alt": "四盆花"
+              }
+            },
+            "b": {
+              "label": "五盆花",
+              "visual": {
+                "kind": "asset",
+                "image": "q-plants-b",
+                "alt": "五盆花"
+              }
+            },
+            "c": {
+              "label": "九盆花",
+              "visual": {
+                "kind": "asset",
+                "image": "q-plants-c",
+                "alt": "九盆花"
+              }
+            }
+          }
+        },
+        {
+          "id": "line-needs-the-middle",
+          "question": "一队十六人，橙衣孩子左边七人。遮住的右边有几人？",
+          "skill": "两步找队列的未知部分",
+          "visual": {
+            "kind": "asset",
+            "image": "q-line-hidden-right",
+            "alt": "全队十六人，橙色中间人左边七人，右边的人被挡住"
+          },
+          "answer": [
+            "a"
+          ],
+          "analysis": "七个在左边，再数上中间这一人，先圈出八人。总共十六人，余下的右边有八人。",
+          "options": {
+            "a": {
+              "label": "右边八人",
+              "visual": {
+                "kind": "asset",
+                "image": "q-line-a",
+                "alt": "右边八人"
+              }
+            },
+            "b": {
+              "label": "右边九人",
+              "visual": {
+                "kind": "asset",
+                "image": "q-line-b",
+                "alt": "右边九人"
+              }
+            },
+            "c": {
+              "label": "右边七人",
+              "visual": {
+                "kind": "asset",
+                "image": "q-line-c",
+                "alt": "右边七人"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "growth-and-family",
+      "type": "slide",
+      "title": "留一张自己的复习卡",
+      "template": "two-columns",
+      "data": {
+        "title": "留一张自己的复习卡",
+        "left": {
+          "heading": "跟家人摆一摆",
+          "body": "试着用两种办法算十三减八。再加回去核对。"
+        },
+        "left_picture": "home-story",
+        "right": {
+          "heading": "三个数讲个故事",
+          "body": "五和七拼成十二，也能反过来求部分。"
+        },
+        "right_picture": "family-number-story"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "请家人陪你数十三张小纸条。十张叠一摞，三张单独放旁边。"
+        },
+        {
+          "say": "拿掉八张，看看还剩几张。再试一个不同的拿法。"
+        },
+        {
+          "say": "拿走的和留下的再合起来，还该是十三张。给家人讲讲你刚才怎么拿。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "我先讲一个书签故事。"
+        },
+        {
+          "say": "小满做了五张，小林做了七张，两个人一共做了多少张？"
+        },
+        {
+          "say": "五张是一部分，七张是另一部分。"
+        },
+        {
+          "say": "求一共，要把两部分合起来，五加七等于十二。"
+        },
+        {
+          "say": "我把问题换一换。"
+        },
+        {
+          "say": "两人一共做了十二张，小满做了五张，小林做了多少张？"
+        },
+        {
+          "say": "十二是整体，五是已知的一部分。"
+        },
+        {
+          "say": "要找另一部分，就从整体中去掉这一部分。"
+        },
+        {
+          "say": "十二减五等于七。"
+        },
+        {
+          "say": "再问小满做了多少张，已知小林做了七张。"
+        },
+        {
+          "say": "就用十二减七等于五。"
+        },
+        {
+          "say": "三个数没变。"
+        },
+        {
+          "say": "问整体时合起来"
+        },
+        {
+          "say": "问其中一部分时"
+        },
+        {
+          "say": "从整体去掉另一部分。"
+        },
+        {
+          "say": "现在用自己的物品和三个数。"
+        },
+        {
+          "say": "讲一个能说清一共和两部分的故事。"
+        },
+        {
+          "say": "再把你会的做法画给家人看。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "mira.courseware.static-binding-revision.v1",
+  "actualSubstantiveVersion": 4,
+  "priorSource": "courseware/lessons/pep-math-g1-lower-compose-plane-shapes-teaching-v3",
+  "priorLessonSha256": "f59906f6302b9079d7cbb6846f2cd8975129ef1c15851aa9da7ca6d05c0c536f",
+  "newSource": "courseware/lessons/pep-math-g1-lower-compose-plane-shapes-teaching-v4-static-bound",
+  "changes": [
+    {
+      "speechId": "rectangle-pairs-13",
+      "priorText": "边都贴齐了，纸片补进了桥面。",
+      "newText": "拼好一块后，看看边角，有没有露出空位。",
+      "reason": "conditional method valid on static diagrams and later game event; no unobserved completion or current-piece assertion"
+    },
+    {
+      "speechId": "fold-and-check-14",
+      "priorText": "纸片把空位正好补满了！",
+      "newText": "补好一块后，沿外边看看有没有空着的地方。",
+      "reason": "conditional method valid on static diagrams and later game event; no unobserved completion or current-piece assertion"
+    },
+    {
+      "speechId": "fold-and-check-17",
+      "priorText": "这个三角片大一些。找斜边和角都贴合的空位。",
+      "newText": "遇到大三角片，先比边长，再看斜边朝向。",
+      "reason": "conditional method valid on static diagrams and later game event; no unobserved completion or current-piece assertion"
+    },
+    {
+      "speechId": "fold-and-check-18",
+      "priorText": "换小一些的三角片。找和它同样大的空位。",
+      "newText": "遇到小三角片，也要把大小和斜边方向都对好。",
+      "reason": "conditional method valid on static diagrams and later game event; no unobserved completion or current-piece assertion"
+    },
+    {
+      "speechId": "fold-and-check-19",
+      "priorText": "看斜边朝哪边。找能补成大三角形的空位。",
+      "newText": "要补成大三角形，边长和朝向都要对上。",
+      "reason": "conditional method valid on static diagrams and later game event; no unobserved completion or current-piece assertion"
+    },
+    {
+      "speechId": "fold-and-check-20",
+      "priorText": "看这张斜纸片。沿着同样长的斜边对一对。",
+      "newText": "遇到斜三角片，就把同样长的斜边对齐。",
+      "reason": "conditional method valid on static diagrams and later game event; no unobserved completion or current-piece assertion"
+    },
+    {
+      "speechId": "fold-and-check-21",
+      "priorText": "这一张尖尖朝下。找能填满中间的空位。",
+      "newText": "尖角朝下时，要找大小和方向都合适的缺口。",
+      "reason": "conditional method valid on static diagrams and later game event; no unobserved completion or current-piece assertion"
+    },
+    {
+      "speechId": "fold-and-check-15",
+      "priorText": "这回是短纸条。看看哪个空位和它一样长。",
+      "newText": "用短纸条补图时，先找长短都相合的空位。",
+      "reason": "same adjacent static off-scene current-piece assertion changed to conditional method"
+    },
+    {
+      "speechId": "fold-and-check-16",
+      "priorText": "换一张长纸条。看清边长，再瞄准。",
+      "newText": "用长纸条补图，也要先比边长，再慢慢瞄准。",
+      "reason": "same adjacent static off-scene current-piece assertion changed to conditional method"
+    }
+  ],
+  "allNonScriptLessonFieldsByteEquivalent": true,
+  "imagesUnchanged": true,
+  "quizUnchanged": true,
+  "approvedRulesUnchanged": true,
+  "oldPaidRequestsUntouched": true,
+  "noCueOnlyFieldAdded": true
+}

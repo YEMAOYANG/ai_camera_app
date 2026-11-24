@@ -33,6 +33,15 @@ class HomeworkRepository:
 
     def asset_referenced(self, conn, key):
         """Only live pages/media and reusable successful receipts own files."""
+        if key.endswith(('.jpg','.sse')):
+            calls=conn.execute("SELECT receipt_json FROM homework_provider_calls WHERE status<>'deleted' AND CAST(receipt_json AS TEXT) LIKE ?",('%'+key+'%',)).fetchall()
+            for row in calls:
+                receipt=row['receipt_json']
+                if isinstance(receipt,str):
+                    receipt=json.loads(receipt)
+                if key in (receipt.get('responseJournalKey'),receipt.get('correctedImageKey')):
+                    return True
+            return False
         if key.endswith('.json'):
             actions=conn.execute('SELECT result_json FROM homework_actions WHERE CAST(result_json AS TEXT) LIKE ?',('%'+key+'%',)).fetchall()
             for action in actions:

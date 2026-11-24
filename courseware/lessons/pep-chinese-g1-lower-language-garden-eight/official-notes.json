@@ -214,7 +214,8 @@
       "path": "output/courseware-lessons/pep-chinese-g1-lower-language-garden-eight/official/source-inventory.json",
       "sha256": "5823fcf8810f11c62b422b028332152d167d13ce3b0c08ecfa10e2ceefc9f67b",
       "bytes": 12138
-    }
+    },
+    "pictureSourceBoundary": "《画鸡》的公鸡外观及《小熊住山洞》的四季情节均直接核对本课准确原书印110～113，官方课时附件未包含这两栏；课件只做原创导读，不声称课时附件具有未提供的内容。"
   },
   "resources": {
     "teachingDesign": {
@@ -277,6 +278,23 @@
       "findings": [
         "一页正式课后练习。联系生活中的其他心情，用一两句话说一说。公开评估仅验证情境和词语的合理对应；实际表达由大人听。"
       ]
+    },
+    "textbook": {
+      "status": "reviewed",
+      "pageRefs": [
+        109,
+        110,
+        111,
+        112,
+        113
+      ],
+      "findings": [
+        "印109，识字加油站：口少、王见、丁页、月半组合与飘去风、房去方、校去木、爸去巴，认识吵、现、顶、胖、票、户、交、父。练写页、交、户、父。字词句运用的四对为午/牛、刀/力、人/入、玉/主。",
+        "印110，字词句运用续：高兴、生气、害怕、难过，联系生活说和写。日积月累：明·唐寅《画鸡》，从红冠、雪白和叫声理解画面。",
+        "印111，和大人一起读胡木仁《小熊住山洞》：一家住在山洞，熊爸爸想砍树盖房。春天见花，夏天见绿叶，小熊两次劝留。",
+        "印112，秋天见果，冬天听鸟声、见树上的鸟家，再劝熊爸爸不砍树。",
+        "印113，亲子阅读故事结尾。小熊一家多年住山洞，森林动物感谢，送来花和果子。"
+      ]
     }
   },
   "objectives": [
@@ -288,5 +306,84 @@
   ],
   "keyPoint": "字的部件和细小笔形要看清，放进有意义的词语再核。说写心情要说清事情和感受。",
   "difficultPoint": "字形相似也要结合词义，不只凭一笔猜。表情可以是线索，生活中的感受要联系实际发生的事。",
-  "factChecks": []
+  "factChecks": [
+    {
+      "id": "form-parts-and-near-glyphs",
+      "claims": [
+        "部件组合和移去部件依准确原书印109，午牛看竖与上横的关系，刀力看撇的起点，人入看两笔起点，玉主看点的位置。生成插画不绘制汉字，图卡使用已核对楷体字。"
+      ],
+      "sources": [
+        {
+          "resource": "textbook",
+          "pageRefs": [
+            109
+          ],
+          "file": "output/courseware-lessons/pep-chinese-g1-lower-language-garden-eight/official/textbook/ebook-114.jpg",
+          "sha256": "cf0875a7608b2c2325610cd779365bfa492dc3b38313bf1b6265a31e02824fe1",
+          "finding": "准确原书列八个识字目标及四对形近字。"
+        },
+        {
+          "resource": "teachingDesign",
+          "pageRefs": [
+            1
+          ],
+          "file": "output/courseware-lessons/pep-chinese-g1-lower-language-garden-eight/official/resource-pages/6c5a4eb6-8f13-9d68-680d-ac59e837f6a1/01.jpg",
+          "sha256": "e73518694014946f73c29c4fadd2e34ddaeeda90c8c1f0f8cf82fd9b373efde8",
+          "finding": "按结构和字义辨别形近字，午牛看竖的起点。"
+        }
+      ]
+    },
+    {
+      "id": "feelings-and-situation",
+      "claims": [
+        "四种心情配合原创新情境，微笑、皱眉、缩肩、落泪为线索。不能只凭某一表情断言现实人物的感受，需结合发生的事情并让本人说明。"
+      ],
+      "sources": [
+        {
+          "resource": "textbook",
+          "pageRefs": [
+            110
+          ],
+          "file": "output/courseware-lessons/pep-chinese-g1-lower-language-garden-eight/official/textbook/ebook-115.jpg",
+          "sha256": "df833b58492828152ff977f2d3b156aa377d67ef6fcf8bf06852631106e68e27",
+          "finding": "四种心情，联系自己的经历说一说写一写。"
+        },
+        {
+          "resource": "courseware",
+          "pageRefs": [
+            13
+          ],
+          "file": "output/courseware-lessons/pep-chinese-g1-lower-language-garden-eight/official/resource-pages/0514c703-cec1-fb0c-2925-43a29aea6bf5/13.jpg",
+          "sha256": "4481f042e5fe9b044142c93007edae0229d7373f6697fec859650665caffcc36",
+          "finding": "以四种表情图引出词语，再联系生活情境。"
+        }
+      ]
+    },
+    {
+      "id": "speaking-and-writing-grid",
+      "claims": [
+        "先说发生的事及感受，田字格一字一格，逗号和句号各用一格。句图是本课原创示范雨停了，我很高兴。"
+      ],
+      "sources": [
+        {
+          "resource": "textbook",
+          "pageRefs": [
+            110
+          ],
+          "file": "output/courseware-lessons/pep-chinese-g1-lower-language-garden-eight/official/textbook/ebook-115.jpg",
+          "sha256": "df833b58492828152ff977f2d3b156aa377d67ef6fcf8bf06852631106e68e27",
+          "finding": "心情经历先说再写。"
+        },
+        {
+          "resource": "courseware",
+          "pageRefs": [
+            17
+          ],
+          "file": "output/courseware-lessons/pep-chinese-g1-lower-language-garden-eight/official/resource-pages/0514c703-cec1-fb0c-2925-43a29aea6bf5/17.jpg",
+          "sha256": "57138f710f07cd4734cd7dc505dd6c8d0b05f9c6304982b429592b1bb864c5fb",
+          "finding": "格子书写、格式、查字和复读自查。"
+        }
+      ]
+    }
+  ]
 }

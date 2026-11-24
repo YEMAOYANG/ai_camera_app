@@ -15,7 +15,7 @@ FIELD = 'studentActivityControls'
 _TEMPLATES = {'sortingDepot': 1, 'bubbleMaze': 1}
 _SOURCE_ONLY_TEMPLATES = frozenset(('magnetMarbles', 'platformHop', 'shutterScout', 'listenDelivery',
                                     'fallingTiles', 'compareSnake', 'slideMerge', 'fireflySwing',
-                                    'orchardCatch', 'wordBubbles'))
+                                    'orchardCatch', 'wordBubbles', 'shapeBridge', 'shadowStage'))
 _SOURCE_TEMPLATES = frozenset(_TEMPLATES) | _SOURCE_ONLY_TEMPLATES
 _ROOT = Path(__file__).resolve().parents[2] / 'courseware'
 _ID = re.compile(r'[a-z0-9][a-z0-9-]{0,127}')
@@ -84,10 +84,19 @@ def _uses_v1_proof(brief):
 def _trusted_source(source_id, brief, *, allow_alias):
     parent = _ROOT / 'lessons'
     source = parent / source_id
-    if allow_alias and not source.exists() and not source.is_symlink():
-        # Some frozen bodies use an older playback namespace. Match the full
-        # brief in the trusted source tree, then replay using that namespace.
-        expected = canonical(brief)
+    expected = canonical(brief)
+    direct_exists = source.exists()
+    try_alias = allow_alias and not direct_exists and not source.is_symlink()
+    if allow_alias and direct_exists and source.is_dir() and source.resolve() == source:
+        brief_path, lesson_path = source / 'brief.json', source / 'lesson.json'
+        if all(path.is_file() and not path.is_symlink() for path in (brief_path, lesson_path)):
+            direct_brief = _read(brief_path)
+            try_alias = (isinstance(direct_brief, dict)
+                         and direct_brief.get('schemaVersion') == 'mira.courseware.brief.v1'
+                         and canonical(direct_brief) != expected)
+    if try_alias:
+        # A newer source can keep a frozen playback namespace. The complete
+        # reviewed brief selects the source before the exact compiler replay.
         candidates = []
         for path in parent.glob('*/brief.json'):
             if (not _ID.fullmatch(path.parent.name) or path.resolve() != path
@@ -98,12 +107,13 @@ def _trusted_source(source_id, brief, *, allow_alias):
                     candidates.append(path.parent)
             except (OSError, ValueError):
                 continue
-        _require(len(candidates) == 1, 'student_activity_controls_source_unavailable')
-        source = candidates[0]
+        if candidates or not direct_exists:
+            _require(len(candidates) == 1, 'student_activity_controls_source_unavailable')
+            source = candidates[0]
     _require(source.is_dir() and source.resolve() == source, 'student_activity_controls_source_unavailable')
     _require(not any((source / name).is_symlink() for name in ('brief.json', 'lesson.json')),
              'student_activity_controls_source_unavailable')
-    _require(canonical(_read(source / 'brief.json')) == canonical(brief), 'student_activity_controls_brief_changed')
+    _require(canonical(_read(source / 'brief.json')) == expected, 'student_activity_controls_brief_changed')
     return source
 
 

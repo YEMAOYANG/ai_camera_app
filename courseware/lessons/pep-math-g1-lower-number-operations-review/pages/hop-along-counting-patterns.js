@@ -1,0 +1,31 @@
+K.ready({title:'沿数数路线跳',sub:'先听起点和步长，再移动和跳跃。'});
+const icons={
+  62:'__IMG:card-62__',63:'__IMG:card-63__',64:'__IMG:card-64__',65:'__IMG:card-65__',
+  61:'__IMG:card-61__',66:'__IMG:card-66__',47:'__IMG:card-47__',52:'__IMG:card-52__',
+  57:'__IMG:card-57__',58:'__IMG:card-58__',53:'__IMG:card-53__',69:'__IMG:card-69__',
+  79:'__IMG:card-79__',89:'__IMG:card-89__',99:'__IMG:card-99__',100:'__IMG:card-100__',
+  97:'__IMG:card-97__',
+};
+const cue={hint:'hop-hint',hint2:'hop-help',praise:'hop-praise'};
+K.game(K.gameTemplates.platformHop({
+  voiceLead:true,
+  art:{icons,backdrop:'__IMG:hop-backdrop__',
+    frames:['__IMG:robot-stand__','__IMG:robot-step__','__IMG:robot-jump__'],
+    sticker:'__IMG:sticker__'},
+  cues:[{...cue,goal:'hop-one'},{...cue,goal:'hop-five'},{...cue,goal:'hop-ten'}],
+  levels:[
+    {startLabel:62,route:[63,64,65],speed:280,prompt:null,
+      platforms:[[71,490,129,'start'],[185,370,85,66],[257,474,111,63],
+        [448,462,111,64],[544,358,86,61],[643,485,111,65]],
+      hints:['从起点照步长数下一台。','这关每次只多一。']},
+    {startLabel:47,route:[52,57,62],speed:288,prompt:null,
+      platforms:[[71,490,129,'start'],[185,367,85,53],[259,459,109,52],
+        [451,484,108,57],[542,367,85,58],[651,465,106,62]],
+      hints:['从刚才站的数字再加五。','每次添的是五个一。']},
+    {startLabel:69,route:[79,89,99,100],speed:294,prompt:null,
+      platforms:[[75,490,126,'start'],[280,464,99,79],[477,497,97,89],
+        [542,369,74,97],[651,470,96,99],[831,500,94,100]],
+      hints:['先照十个十个的步长数。','到了九十九，再添一个一。']},
+  ],
+  doneText:'不同步长都数清了。'
+}));

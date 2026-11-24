@@ -21,7 +21,7 @@ const proof=Object.fromEntries(Object.entries({
 const hints=['顺着这关的箭头再数一格。','从刚才站稳的票号想，紧接着是哪张？'];
 const cue={hint:'hop-hint',hint2:'hop-help',praise:'hop-praise'};
 const options=K.gameTemplates.platformHop({
-  art:{icons},voiceLead:true,
+  art:{icons,backdrop:'__IMG:ticket-hop__',frames:['__IMG:ticket-robot-stand__','__IMG:ticket-robot-step__','__IMG:ticket-robot-jump__']},voiceLead:true,
   cues:[{...cue,goal:'hop-forward'},{...cue,goal:'hop-wrap'},{...cue,goal:'hop-backward'}],
   levels:[
     {startLabel:16,mode:'forward',route:[17,18,19],speed:280,prompt:null,hints,

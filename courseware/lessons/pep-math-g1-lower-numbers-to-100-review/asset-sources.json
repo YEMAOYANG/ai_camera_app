@@ -2,59 +2,30 @@
   "schemaVersion": "mira.courseware.asset-sources.v1",
   "generatedBy": "Exact geometric quantity diagrams",
   "imagegenPlan": "courseware/lessons/pep-math-g1-lower-numbers-to-100-review/imagegen-plan.json",
-  "plates": {},
-  "plannedRasterAssets": {
-    "cover-exhibit": {
-      "file": "assets/cover-exhibit.png",
-      "plate": "button-exhibit-scenes",
-      "cell": "top-left"
+  "plates": {
+    "review-stories": {
+      "id": "review-stories",
+      "transparent": false,
+      "prompt": "A precise 2-panel horizontal diptych, each panel occupying exactly half, with a razor-straight center boundary, no margin, no overlap, no frame, both equal wide rectangles. Left panel: in a warm Chinese elementary school maker room, two first-grade children and a friendly teacher setting up a wooden-button exhibit, holding one tray with uncounted wooden buttons, no diagrams or labels, simple and immediately legible. Right panel: one child shows a hand-drawn card to a parent at a warm home table, smiles and gestures, blank card at oblique angle, no legible writing. Each panel is an independent complete 3:2 wide scene with all people comfortably within it. Approved paper grain, matte gouache, crisp cut-paper shapes, warm cream and deep pine green, restrained apricot and persimmon, quiet backgrounds. No text, numerals, symbols, graphs, or UI. Render an especially wide full sheet, two landscape panels.",
+      "original": "art-source/review-stories-imagegen.png",
+      "sha256": "487dc219d76faaeb7e7ae3f32ce094b60da7fff9a19dcb758d118d986161ea62"
     },
-    "depot-backdrop": {
-      "file": "assets/depot-backdrop.png",
-      "plate": "button-exhibit-scenes",
-      "cell": "top-right"
+    "review-worlds": {
+      "id": "review-worlds",
+      "transparent": false,
+      "prompt": "A precise 2-panel horizontal diptych. Each panel occupies exactly half with a razor-straight vertical center boundary, no margin or overlap. Two independent landscape pictures for school games with quiet open centers. Left panel: empty warm ivory workshop wall and pale wooden floor, quiet toolkit and tall cabinet at far edges; backdrop for a mini delivery cart. Right panel: airy cream-and-green garden terrace by school exhibit windows, warm pale gravel across the open center and near sidelines with grass, no snake, no props in center; backdrop for a tile grid. Matte gouache, thin subtle paper grain and crisp cut-paper silhouettes, muted warm cream, deep pine green, restrained apricot, persimmon. No people or labels, no text, numbers, grids, icons, floor markings or UI. Very wide full sheet with two equal landscape panels.",
+      "original": "art-source/review-worlds-imagegen.png",
+      "sha256": "8be3956b7db97b02272e0bda7858bc00efde86e3d0feb22611c9946b98869ee1"
     },
-    "snake-backdrop": {
-      "file": "assets/snake-backdrop.png",
-      "plate": "button-exhibit-scenes",
-      "cell": "bottom-left"
-    },
-    "family-exhibit": {
-      "file": "assets/family-exhibit.png",
-      "plate": "button-exhibit-scenes",
-      "cell": "bottom-right"
-    },
-    "cart-ready": {
-      "file": "assets/cart-ready.png",
-      "plate": "button-exhibit-sprites",
-      "cell": "top-left"
-    },
-    "cart-push": {
-      "file": "assets/cart-push.png",
-      "plate": "button-exhibit-sprites",
-      "cell": "top-center"
-    },
-    "snake-head": {
-      "file": "assets/snake-head.png",
-      "plate": "button-exhibit-sprites",
-      "cell": "top-right"
-    },
-    "snake-body": {
-      "file": "assets/snake-body.png",
-      "plate": "button-exhibit-sprites",
-      "cell": "bottom-left"
-    },
-    "snake-tail": {
-      "file": "assets/snake-tail.png",
-      "plate": "button-exhibit-sprites",
-      "cell": "bottom-center"
-    },
-    "exhibit-sticker": {
-      "file": "assets/exhibit-sticker.png",
-      "plate": "button-exhibit-sprites",
-      "cell": "bottom-right"
+    "review-sprites": {
+      "id": "review-sprites",
+      "transparent": true,
+      "prompt": "An exactly evenly divided 3 by 2 TRANSPARENT PNG sprite atlas. Tiles are same size with huge fully transparent safe margins. Exactly one subject per tile, inside center 50 percent. No cell lines, labels or background. Top-left: tiny side-view wooden cart pointing right with two wheels. Top-middle: same cart with shifted wheels as a motion frame, identical camera and scale. Top-right: cheerful small round snake head in jade and deep pine green facing right with tiny ochre cheek, no tongue. Bottom-left: small circular matching snake-body segment with simple pine green and jade motif. Bottom-middle: matching green tapered snake tail segment pointing LEFT. Bottom-right: one round wooden button achievement sticker with four dark holes and a cream rim (decorative, not counted). Matte gouache, fine paper grain, clean schoolbook cut-paper silhouettes, cream/pine and apricot. No numerals, letters, shadows, floor, or gradients. True transparent negative space.",
+      "original": "art-source/review-sprites-imagegen.png",
+      "sha256": "415f58393fc71a723c1b9ecef1d223589a40f682647c16af13269be15e78ac24"
     }
   },
+  "plannedRasterAssets": {},
   "assets": {
     "ten-reference": {
       "file": "assets/ten-reference.png",
@@ -1009,6 +980,482 @@
         ]
       }
     },
+    "q6-a": {
+      "file": "assets/q6-a.png",
+      "sha256": "bdf2365f0cc6d412a535c1b013989e1921b62d929c3dad18c097867e55fe44f6",
+      "type": "precise_code_diagram",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"462\" height=\"289\" viewBox=\"0 0 462 289\"><rect x=\"3\" y=\"3\" width=\"456\" height=\"283\" rx=\"22\" fill=\"#fff4dc\" stroke=\"#e5d4ac\" stroke-width=\"4\"/><rect x=\"27\" y=\"24\" width=\"408\" height=\"242\" rx=\"13\" fill=\"#f8edce\" stroke=\"#244f43\" stroke-width=\"2.6\"/><rect x=\"40\" y=\"81\" width=\"123.333\" height=\"39\" rx=\"7.8\" fill=\"#f6e7bd\" stroke=\"#244f43\" stroke-width=\"2\"/><rect x=\"45.7428\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"57.1761\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"68.6095\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"80.0428\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"91.4761\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"102.909\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"114.343\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"125.776\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"137.209\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"148.643\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"169.333\" y=\"81\" width=\"123.333\" height=\"39\" rx=\"7.8\" fill=\"#f6e7bd\" stroke=\"#244f43\" stroke-width=\"2\"/><rect x=\"175.076\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"186.509\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"197.943\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"209.376\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"220.809\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"232.243\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"243.676\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"255.109\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"266.543\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"277.976\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"49.9994\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"82.9994\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"115.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"148.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"181.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"214.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"247.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"280.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"313.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><text x=\"231\" y=\"66\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"41\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">29</text></svg>",
+      "meaning": "29由2条十件与9个散件组成。",
+      "semantics": {
+        "value": 29,
+        "tenGroups": 2,
+        "ones": 9
+      }
+    },
+    "q6-b": {
+      "file": "assets/q6-b.png",
+      "sha256": "d7f38e9374bdfd5fa30a6a87b6471c56842ddabc5baa15e9aa53c5e05966e56d",
+      "type": "precise_code_diagram",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"462\" height=\"289\" viewBox=\"0 0 462 289\"><rect x=\"3\" y=\"3\" width=\"456\" height=\"283\" rx=\"22\" fill=\"#fff4dc\" stroke=\"#e5d4ac\" stroke-width=\"4\"/><rect x=\"27\" y=\"24\" width=\"408\" height=\"242\" rx=\"13\" fill=\"#f8edce\" stroke=\"#244f43\" stroke-width=\"2.6\"/><rect x=\"49.9994\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"82.9994\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"115.999\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"148.999\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"181.999\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"214.999\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"247.999\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"280.999\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"313.999\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><text x=\"231\" y=\"66\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"41\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">9</text></svg>",
+      "meaning": "9由0条十件与9个散件组成。",
+      "semantics": {
+        "value": 9,
+        "tenGroups": 0,
+        "ones": 9
+      }
+    },
+    "q6-c": {
+      "file": "assets/q6-c.png",
+      "sha256": "3c814789d2ad7ddf961406fc4923e5a6753d292384d4aa38e3c838f7611b82ee",
+      "type": "precise_code_diagram",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"462\" height=\"289\" viewBox=\"0 0 462 289\"><rect x=\"3\" y=\"3\" width=\"456\" height=\"283\" rx=\"22\" fill=\"#fff4dc\" stroke=\"#e5d4ac\" stroke-width=\"4\"/><rect x=\"27\" y=\"24\" width=\"408\" height=\"242\" rx=\"13\" fill=\"#f8edce\" stroke=\"#244f43\" stroke-width=\"2.6\"/><rect x=\"40\" y=\"81\" width=\"123.333\" height=\"39\" rx=\"7.8\" fill=\"#f6e7bd\" stroke=\"#244f43\" stroke-width=\"2\"/><rect x=\"45.7428\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"57.1761\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"68.6095\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"80.0428\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"91.4761\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"102.909\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"114.343\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"125.776\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"137.209\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"148.643\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"49.9994\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"82.9994\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"115.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"148.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"181.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"214.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"247.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"280.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"313.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><text x=\"231\" y=\"66\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"41\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">19</text></svg>",
+      "meaning": "19由1条十件与9个散件组成。",
+      "semantics": {
+        "value": 19,
+        "tenGroups": 1,
+        "ones": 9
+      }
+    },
+    "cover-exhibit": {
+      "file": "assets/cover-exhibit.png",
+      "path": "assets/cover-exhibit.png",
+      "source": "Codex built-in image_gen",
+      "kind": "codex-builtin-imagegen",
+      "sha256": "de1407899e6619b837c1eff2c7a75f605e42b7f8fe717d9ef1f1b7c132240680",
+      "generatedSource": "art-source/review-stories-imagegen.png",
+      "generatedSourceSha256": "487dc219d76faaeb7e7ae3f32ce094b60da7fff9a19dcb758d118d986161ea62",
+      "sourceCrop": [
+        0,
+        0,
+        1086,
+        724
+      ],
+      "prompt": "A precise 2-panel horizontal diptych, each panel occupying exactly half, with a razor-straight center boundary, no margin, no overlap, no frame, both equal wide rectangles. Left panel: in a warm Chinese elementary school maker room, two first-grade children and a friendly teacher setting up a wooden-button exhibit, holding one tray with uncounted wooden buttons, no diagrams or labels, simple and immediately legible. Right panel: one child shows a hand-drawn card to a parent at a warm home table, smiles and gestures, blank card at oblique angle, no legible writing. Each panel is an independent complete 3:2 wide scene with all people comfortably within it. Approved paper grain, matte gouache, crisp cut-paper shapes, warm cream and deep pine green, restrained apricot and persimmon, quiet backgrounds. No text, numerals, symbols, graphs, or UI. Render an especially wide full sheet, two landscape panels.",
+      "promptSha256": "3f8d39663cc8a8cda6124df6cdc3fc1deafdd03a7f27d58e3e075f0df3c121d0",
+      "usedBy": [
+        "open-the-counting-exhibit"
+      ],
+      "visualReview": "source at 768px and 640x360 classroom context verified",
+      "visualEvidence": [
+        {
+          "file": "cover.png",
+          "sha256": "acf3034f3220b38182e463ebc076adc6366a5ade53d26e087a6e53e161cb194a"
+        }
+      ]
+    },
+    "family-exhibit": {
+      "file": "assets/family-exhibit.png",
+      "path": "assets/family-exhibit.png",
+      "source": "Codex built-in image_gen",
+      "kind": "codex-builtin-imagegen",
+      "sha256": "6442394db43afe08be655e9c78b3d6453a4503c96fed9fdd9389c45cc263539e",
+      "generatedSource": "art-source/review-stories-imagegen.png",
+      "generatedSourceSha256": "487dc219d76faaeb7e7ae3f32ce094b60da7fff9a19dcb758d118d986161ea62",
+      "sourceCrop": [
+        1086,
+        0,
+        2172,
+        724
+      ],
+      "prompt": "A precise 2-panel horizontal diptych, each panel occupying exactly half, with a razor-straight center boundary, no margin, no overlap, no frame, both equal wide rectangles. Left panel: in a warm Chinese elementary school maker room, two first-grade children and a friendly teacher setting up a wooden-button exhibit, holding one tray with uncounted wooden buttons, no diagrams or labels, simple and immediately legible. Right panel: one child shows a hand-drawn card to a parent at a warm home table, smiles and gestures, blank card at oblique angle, no legible writing. Each panel is an independent complete 3:2 wide scene with all people comfortably within it. Approved paper grain, matte gouache, crisp cut-paper shapes, warm cream and deep pine green, restrained apricot and persimmon, quiet backgrounds. No text, numerals, symbols, graphs, or UI. Render an especially wide full sheet, two landscape panels.",
+      "promptSha256": "3f8d39663cc8a8cda6124df6cdc3fc1deafdd03a7f27d58e3e075f0df3c121d0",
+      "usedBy": [
+        "tell-the-family-your-number-map"
+      ],
+      "visualReview": "source at 768px and 640x360 classroom context verified",
+      "visualEvidence": [
+        {
+          "file": "family.png",
+          "sha256": "a1d97d96d116677f5bf91d3f191e52d5bfd4ae2a19bb9792754f26ce091ea3b7"
+        }
+      ]
+    },
+    "depot-backdrop": {
+      "file": "assets/depot-backdrop.png",
+      "path": "assets/depot-backdrop.png",
+      "source": "Codex built-in image_gen",
+      "kind": "codex-builtin-imagegen",
+      "sha256": "d3496d65c60e19b84417dde8d617a60a9ef43b491676191886975ab768f0d2e0",
+      "generatedSource": "art-source/review-worlds-imagegen.png",
+      "generatedSourceSha256": "8be3956b7db97b02272e0bda7858bc00efde86e3d0feb22611c9946b98869ee1",
+      "sourceCrop": [
+        0,
+        56,
+        1086,
+        667
+      ],
+      "prompt": "A precise 2-panel horizontal diptych. Each panel occupies exactly half with a razor-straight vertical center boundary, no margin or overlap. Two independent landscape pictures for school games with quiet open centers. Left panel: empty warm ivory workshop wall and pale wooden floor, quiet toolkit and tall cabinet at far edges; backdrop for a mini delivery cart. Right panel: airy cream-and-green garden terrace by school exhibit windows, warm pale gravel across the open center and near sidelines with grass, no snake, no props in center; backdrop for a tile grid. Matte gouache, thin subtle paper grain and crisp cut-paper silhouettes, muted warm cream, deep pine green, restrained apricot, persimmon. No people or labels, no text, numbers, grids, icons, floor markings or UI. Very wide full sheet with two equal landscape panels.",
+      "promptSha256": "ee79c126ca953577d93a53755819ec9e0936ba68c38da5f2f35ffdf3a7be89c3",
+      "usedBy": [
+        "send-equivalent-number-pictures"
+      ],
+      "visualReview": "source at 768px and 640x360 classroom context verified",
+      "visualEvidence": [
+        {
+          "file": "scene-send-equivalent-number-pictures-initial.png",
+          "sha256": "7cc5588718d6b37dd1f39f45287f90e0eb15a1b7d503ea8f00e13564fd2ee54d"
+        },
+        {
+          "file": "scene-send-equivalent-number-pictures-demo.png",
+          "sha256": "6d725a98925cfa99b8aeaecd4ad1211970664db1de8210a0d625d05f81af30d6"
+        },
+        {
+          "file": "scene-send-equivalent-number-pictures-wrong.png",
+          "sha256": "18fddb8a4f46c3fc711a4cd31b471bce5586ae147b60bb4bc1262135c8b6ef03"
+        },
+        {
+          "file": "scene-send-equivalent-number-pictures-success.png",
+          "sha256": "4283fd93e761fac8ba4d2f05121a741be96e544fac35e4bd81a9a128d8e09974"
+        }
+      ]
+    },
+    "snake-backdrop": {
+      "file": "assets/snake-backdrop.png",
+      "path": "assets/snake-backdrop.png",
+      "source": "Codex built-in image_gen",
+      "kind": "codex-builtin-imagegen",
+      "sha256": "b6c5f7d678e40ced097672209c13d5b4cd6becebaf37b0b7d0fa43d4a06e957f",
+      "generatedSource": "art-source/review-worlds-imagegen.png",
+      "generatedSourceSha256": "8be3956b7db97b02272e0bda7858bc00efde86e3d0feb22611c9946b98869ee1",
+      "sourceCrop": [
+        1086,
+        56,
+        2172,
+        667
+      ],
+      "prompt": "A precise 2-panel horizontal diptych. Each panel occupies exactly half with a razor-straight vertical center boundary, no margin or overlap. Two independent landscape pictures for school games with quiet open centers. Left panel: empty warm ivory workshop wall and pale wooden floor, quiet toolkit and tall cabinet at far edges; backdrop for a mini delivery cart. Right panel: airy cream-and-green garden terrace by school exhibit windows, warm pale gravel across the open center and near sidelines with grass, no snake, no props in center; backdrop for a tile grid. Matte gouache, thin subtle paper grain and crisp cut-paper silhouettes, muted warm cream, deep pine green, restrained apricot, persimmon. No people or labels, no text, numbers, grids, icons, floor markings or UI. Very wide full sheet with two equal landscape panels.",
+      "promptSha256": "ee79c126ca953577d93a53755819ec9e0936ba68c38da5f2f35ffdf3a7be89c3",
+      "usedBy": [
+        "follow-the-new-reference"
+      ],
+      "visualReview": "source at 768px and 640x360 classroom context verified",
+      "visualEvidence": [
+        {
+          "file": "scene-follow-the-new-reference-initial.png",
+          "sha256": "5f5acc39a0a9b1a7c22545412e313ced9e7e3b7f887ab7223b646a33e53843b9"
+        },
+        {
+          "file": "scene-follow-the-new-reference-demo.png",
+          "sha256": "a54f52e2240af1c9f4d184dff3860ca3b34093f26a604f0391f1a396c69da757"
+        },
+        {
+          "file": "scene-follow-the-new-reference-wrong.png",
+          "sha256": "a7a926e7c284002bdc015eeac3962811703ac4681a5aebb835f43dcfc95245e4"
+        },
+        {
+          "file": "scene-follow-the-new-reference-success.png",
+          "sha256": "0e7802bbdd2ded15cd52b932383bd59f057836114ea5e7e1e872735dbcbec529"
+        }
+      ]
+    },
+    "cart-ready": {
+      "file": "assets/cart-ready.png",
+      "path": "assets/cart-ready.png",
+      "source": "Codex built-in image_gen",
+      "kind": "codex-builtin-imagegen",
+      "sha256": "2b2b2b43f5065954f2a849c53d4d40b0cde647aca414ac4fd38029d188422768",
+      "generatedSource": "art-source/review-sprites-imagegen.png",
+      "generatedSourceSha256": "415f58393fc71a723c1b9ecef1d223589a40f682647c16af13269be15e78ac24",
+      "sourceCrop": [
+        145,
+        206,
+        403,
+        371
+      ],
+      "prompt": "An exactly evenly divided 3 by 2 TRANSPARENT PNG sprite atlas. Tiles are same size with huge fully transparent safe margins. Exactly one subject per tile, inside center 50 percent. No cell lines, labels or background. Top-left: tiny side-view wooden cart pointing right with two wheels. Top-middle: same cart with shifted wheels as a motion frame, identical camera and scale. Top-right: cheerful small round snake head in jade and deep pine green facing right with tiny ochre cheek, no tongue. Bottom-left: small circular matching snake-body segment with simple pine green and jade motif. Bottom-middle: matching green tapered snake tail segment pointing LEFT. Bottom-right: one round wooden button achievement sticker with four dark holes and a cream rim (decorative, not counted). Matte gouache, fine paper grain, clean schoolbook cut-paper silhouettes, cream/pine and apricot. No numerals, letters, shadows, floor, or gradients. True transparent negative space.",
+      "promptSha256": "864a437ce969e7038bc22d8752c508cfc33047ab919ba3bfac3ae89b0d227606",
+      "usedBy": [
+        "send-equivalent-number-pictures"
+      ],
+      "visualReview": "source at 768px and 640x360 classroom context verified",
+      "visualEvidence": [
+        {
+          "file": "scene-send-equivalent-number-pictures-initial.png",
+          "sha256": "7cc5588718d6b37dd1f39f45287f90e0eb15a1b7d503ea8f00e13564fd2ee54d"
+        },
+        {
+          "file": "scene-send-equivalent-number-pictures-demo.png",
+          "sha256": "6d725a98925cfa99b8aeaecd4ad1211970664db1de8210a0d625d05f81af30d6"
+        },
+        {
+          "file": "scene-send-equivalent-number-pictures-wrong.png",
+          "sha256": "18fddb8a4f46c3fc711a4cd31b471bce5586ae147b60bb4bc1262135c8b6ef03"
+        },
+        {
+          "file": "scene-send-equivalent-number-pictures-success.png",
+          "sha256": "4283fd93e761fac8ba4d2f05121a741be96e544fac35e4bd81a9a128d8e09974"
+        }
+      ]
+    },
+    "cart-push": {
+      "file": "assets/cart-push.png",
+      "path": "assets/cart-push.png",
+      "source": "Codex built-in image_gen",
+      "kind": "codex-builtin-imagegen",
+      "sha256": "07ea0ab80b8347a747db823a4bc577f315473258f7ee8fb3985f6938dafd57c6",
+      "generatedSource": "art-source/review-sprites-imagegen.png",
+      "generatedSourceSha256": "415f58393fc71a723c1b9ecef1d223589a40f682647c16af13269be15e78ac24",
+      "sourceCrop": [
+        646,
+        205,
+        903,
+        372
+      ],
+      "prompt": "An exactly evenly divided 3 by 2 TRANSPARENT PNG sprite atlas. Tiles are same size with huge fully transparent safe margins. Exactly one subject per tile, inside center 50 percent. No cell lines, labels or background. Top-left: tiny side-view wooden cart pointing right with two wheels. Top-middle: same cart with shifted wheels as a motion frame, identical camera and scale. Top-right: cheerful small round snake head in jade and deep pine green facing right with tiny ochre cheek, no tongue. Bottom-left: small circular matching snake-body segment with simple pine green and jade motif. Bottom-middle: matching green tapered snake tail segment pointing LEFT. Bottom-right: one round wooden button achievement sticker with four dark holes and a cream rim (decorative, not counted). Matte gouache, fine paper grain, clean schoolbook cut-paper silhouettes, cream/pine and apricot. No numerals, letters, shadows, floor, or gradients. True transparent negative space.",
+      "promptSha256": "864a437ce969e7038bc22d8752c508cfc33047ab919ba3bfac3ae89b0d227606",
+      "usedBy": [
+        "send-equivalent-number-pictures"
+      ],
+      "visualReview": "source at 768px and 640x360 classroom context verified",
+      "visualEvidence": [
+        {
+          "file": "scene-send-equivalent-number-pictures-initial.png",
+          "sha256": "7cc5588718d6b37dd1f39f45287f90e0eb15a1b7d503ea8f00e13564fd2ee54d"
+        },
+        {
+          "file": "scene-send-equivalent-number-pictures-demo.png",
+          "sha256": "6d725a98925cfa99b8aeaecd4ad1211970664db1de8210a0d625d05f81af30d6"
+        },
+        {
+          "file": "scene-send-equivalent-number-pictures-wrong.png",
+          "sha256": "18fddb8a4f46c3fc711a4cd31b471bce5586ae147b60bb4bc1262135c8b6ef03"
+        },
+        {
+          "file": "scene-send-equivalent-number-pictures-success.png",
+          "sha256": "4283fd93e761fac8ba4d2f05121a741be96e544fac35e4bd81a9a128d8e09974"
+        }
+      ]
+    },
+    "snake-head": {
+      "file": "assets/snake-head.png",
+      "path": "assets/snake-head.png",
+      "source": "Codex built-in image_gen",
+      "kind": "codex-builtin-imagegen",
+      "sha256": "51a9c4655c113d8ee0e5e59172a988a288f8b978f7989c7cc2cbb23a9f271c20",
+      "generatedSource": "art-source/review-sprites-imagegen.png",
+      "generatedSourceSha256": "415f58393fc71a723c1b9ecef1d223589a40f682647c16af13269be15e78ac24",
+      "sourceCrop": [
+        1167,
+        172,
+        1407,
+        369
+      ],
+      "prompt": "An exactly evenly divided 3 by 2 TRANSPARENT PNG sprite atlas. Tiles are same size with huge fully transparent safe margins. Exactly one subject per tile, inside center 50 percent. No cell lines, labels or background. Top-left: tiny side-view wooden cart pointing right with two wheels. Top-middle: same cart with shifted wheels as a motion frame, identical camera and scale. Top-right: cheerful small round snake head in jade and deep pine green facing right with tiny ochre cheek, no tongue. Bottom-left: small circular matching snake-body segment with simple pine green and jade motif. Bottom-middle: matching green tapered snake tail segment pointing LEFT. Bottom-right: one round wooden button achievement sticker with four dark holes and a cream rim (decorative, not counted). Matte gouache, fine paper grain, clean schoolbook cut-paper silhouettes, cream/pine and apricot. No numerals, letters, shadows, floor, or gradients. True transparent negative space.",
+      "promptSha256": "864a437ce969e7038bc22d8752c508cfc33047ab919ba3bfac3ae89b0d227606",
+      "usedBy": [
+        "follow-the-new-reference"
+      ],
+      "visualReview": "source at 768px and 640x360 classroom context verified",
+      "visualEvidence": [
+        {
+          "file": "scene-follow-the-new-reference-initial.png",
+          "sha256": "5f5acc39a0a9b1a7c22545412e313ced9e7e3b7f887ab7223b646a33e53843b9"
+        },
+        {
+          "file": "scene-follow-the-new-reference-demo.png",
+          "sha256": "a54f52e2240af1c9f4d184dff3860ca3b34093f26a604f0391f1a396c69da757"
+        },
+        {
+          "file": "scene-follow-the-new-reference-wrong.png",
+          "sha256": "a7a926e7c284002bdc015eeac3962811703ac4681a5aebb835f43dcfc95245e4"
+        },
+        {
+          "file": "scene-follow-the-new-reference-success.png",
+          "sha256": "0e7802bbdd2ded15cd52b932383bd59f057836114ea5e7e1e872735dbcbec529"
+        }
+      ]
+    },
+    "snake-body": {
+      "file": "assets/snake-body.png",
+      "path": "assets/snake-body.png",
+      "source": "Codex built-in image_gen",
+      "kind": "codex-builtin-imagegen",
+      "sha256": "de3fca7f812cf369b6c0ddc887fe300126cb1b15ea5f957f570c73fc0d625912",
+      "generatedSource": "art-source/review-sprites-imagegen.png",
+      "generatedSourceSha256": "415f58393fc71a723c1b9ecef1d223589a40f682647c16af13269be15e78ac24",
+      "sourceCrop": [
+        166,
+        666,
+        367,
+        866
+      ],
+      "prompt": "An exactly evenly divided 3 by 2 TRANSPARENT PNG sprite atlas. Tiles are same size with huge fully transparent safe margins. Exactly one subject per tile, inside center 50 percent. No cell lines, labels or background. Top-left: tiny side-view wooden cart pointing right with two wheels. Top-middle: same cart with shifted wheels as a motion frame, identical camera and scale. Top-right: cheerful small round snake head in jade and deep pine green facing right with tiny ochre cheek, no tongue. Bottom-left: small circular matching snake-body segment with simple pine green and jade motif. Bottom-middle: matching green tapered snake tail segment pointing LEFT. Bottom-right: one round wooden button achievement sticker with four dark holes and a cream rim (decorative, not counted). Matte gouache, fine paper grain, clean schoolbook cut-paper silhouettes, cream/pine and apricot. No numerals, letters, shadows, floor, or gradients. True transparent negative space.",
+      "promptSha256": "864a437ce969e7038bc22d8752c508cfc33047ab919ba3bfac3ae89b0d227606",
+      "usedBy": [
+        "follow-the-new-reference"
+      ],
+      "visualReview": "source at 768px and 640x360 classroom context verified",
+      "visualEvidence": [
+        {
+          "file": "scene-follow-the-new-reference-initial.png",
+          "sha256": "5f5acc39a0a9b1a7c22545412e313ced9e7e3b7f887ab7223b646a33e53843b9"
+        },
+        {
+          "file": "scene-follow-the-new-reference-demo.png",
+          "sha256": "a54f52e2240af1c9f4d184dff3860ca3b34093f26a604f0391f1a396c69da757"
+        },
+        {
+          "file": "scene-follow-the-new-reference-wrong.png",
+          "sha256": "a7a926e7c284002bdc015eeac3962811703ac4681a5aebb835f43dcfc95245e4"
+        },
+        {
+          "file": "scene-follow-the-new-reference-success.png",
+          "sha256": "0e7802bbdd2ded15cd52b932383bd59f057836114ea5e7e1e872735dbcbec529"
+        }
+      ]
+    },
+    "snake-tail": {
+      "file": "assets/snake-tail.png",
+      "path": "assets/snake-tail.png",
+      "source": "Codex built-in image_gen",
+      "kind": "codex-builtin-imagegen",
+      "sha256": "b2c6240d56b8bb021222f0dde746d4a1d72b3ef45ae4746bde625750a5038e10",
+      "generatedSource": "art-source/review-sprites-imagegen.png",
+      "generatedSourceSha256": "415f58393fc71a723c1b9ecef1d223589a40f682647c16af13269be15e78ac24",
+      "sourceCrop": [
+        635,
+        692,
+        900,
+        842
+      ],
+      "prompt": "An exactly evenly divided 3 by 2 TRANSPARENT PNG sprite atlas. Tiles are same size with huge fully transparent safe margins. Exactly one subject per tile, inside center 50 percent. No cell lines, labels or background. Top-left: tiny side-view wooden cart pointing right with two wheels. Top-middle: same cart with shifted wheels as a motion frame, identical camera and scale. Top-right: cheerful small round snake head in jade and deep pine green facing right with tiny ochre cheek, no tongue. Bottom-left: small circular matching snake-body segment with simple pine green and jade motif. Bottom-middle: matching green tapered snake tail segment pointing LEFT. Bottom-right: one round wooden button achievement sticker with four dark holes and a cream rim (decorative, not counted). Matte gouache, fine paper grain, clean schoolbook cut-paper silhouettes, cream/pine and apricot. No numerals, letters, shadows, floor, or gradients. True transparent negative space.",
+      "promptSha256": "864a437ce969e7038bc22d8752c508cfc33047ab919ba3bfac3ae89b0d227606",
+      "usedBy": [
+        "follow-the-new-reference"
+      ],
+      "visualReview": "source at 768px and 640x360 classroom context verified",
+      "visualEvidence": [
+        {
+          "file": "scene-follow-the-new-reference-initial.png",
+          "sha256": "5f5acc39a0a9b1a7c22545412e313ced9e7e3b7f887ab7223b646a33e53843b9"
+        },
+        {
+          "file": "scene-follow-the-new-reference-demo.png",
+          "sha256": "a54f52e2240af1c9f4d184dff3860ca3b34093f26a604f0391f1a396c69da757"
+        },
+        {
+          "file": "scene-follow-the-new-reference-wrong.png",
+          "sha256": "a7a926e7c284002bdc015eeac3962811703ac4681a5aebb835f43dcfc95245e4"
+        },
+        {
+          "file": "scene-follow-the-new-reference-success.png",
+          "sha256": "0e7802bbdd2ded15cd52b932383bd59f057836114ea5e7e1e872735dbcbec529"
+        }
+      ]
+    },
+    "exhibit-sticker": {
+      "file": "assets/exhibit-sticker.png",
+      "path": "assets/exhibit-sticker.png",
+      "source": "Codex built-in image_gen",
+      "kind": "codex-builtin-imagegen",
+      "sha256": "08088833fd3be845ab8281aab990a08e6aa2d01a68685ffe99ebfdd7fde54e87",
+      "generatedSource": "art-source/review-sprites-imagegen.png",
+      "generatedSourceSha256": "415f58393fc71a723c1b9ecef1d223589a40f682647c16af13269be15e78ac24",
+      "sourceCrop": [
+        1157,
+        651,
+        1392,
+        884
+      ],
+      "prompt": "An exactly evenly divided 3 by 2 TRANSPARENT PNG sprite atlas. Tiles are same size with huge fully transparent safe margins. Exactly one subject per tile, inside center 50 percent. No cell lines, labels or background. Top-left: tiny side-view wooden cart pointing right with two wheels. Top-middle: same cart with shifted wheels as a motion frame, identical camera and scale. Top-right: cheerful small round snake head in jade and deep pine green facing right with tiny ochre cheek, no tongue. Bottom-left: small circular matching snake-body segment with simple pine green and jade motif. Bottom-middle: matching green tapered snake tail segment pointing LEFT. Bottom-right: one round wooden button achievement sticker with four dark holes and a cream rim (decorative, not counted). Matte gouache, fine paper grain, clean schoolbook cut-paper silhouettes, cream/pine and apricot. No numerals, letters, shadows, floor, or gradients. True transparent negative space.",
+      "promptSha256": "864a437ce969e7038bc22d8752c508cfc33047ab919ba3bfac3ae89b0d227606",
+      "usedBy": [
+        "send-equivalent-number-pictures",
+        "follow-the-new-reference"
+      ],
+      "visualReview": "source at 768px and 640x360 classroom context verified",
+      "visualEvidence": [
+        {
+          "file": "scene-send-equivalent-number-pictures-initial.png",
+          "sha256": "7cc5588718d6b37dd1f39f45287f90e0eb15a1b7d503ea8f00e13564fd2ee54d"
+        },
+        {
+          "file": "scene-send-equivalent-number-pictures-demo.png",
+          "sha256": "6d725a98925cfa99b8aeaecd4ad1211970664db1de8210a0d625d05f81af30d6"
+        },
+        {
+          "file": "scene-send-equivalent-number-pictures-wrong.png",
+          "sha256": "18fddb8a4f46c3fc711a4cd31b471bce5586ae147b60bb4bc1262135c8b6ef03"
+        },
+        {
+          "file": "scene-send-equivalent-number-pictures-success.png",
+          "sha256": "4283fd93e761fac8ba4d2f05121a741be96e544fac35e4bd81a9a128d8e09974"
+        },
+        {
+          "file": "scene-follow-the-new-reference-initial.png",
+          "sha256": "5f5acc39a0a9b1a7c22545412e313ced9e7e3b7f887ab7223b646a33e53843b9"
+        },
+        {
+          "file": "scene-follow-the-new-reference-demo.png",
+          "sha256": "a54f52e2240af1c9f4d184dff3860ca3b34093f26a604f0391f1a396c69da757"
+        },
+        {
+          "file": "scene-follow-the-new-reference-wrong.png",
+          "sha256": "a7a926e7c284002bdc015eeac3962811703ac4681a5aebb835f43dcfc95245e4"
+        },
+        {
+          "file": "scene-follow-the-new-reference-success.png",
+          "sha256": "0e7802bbdd2ded15cd52b932383bd59f057836114ea5e7e1e872735dbcbec529"
+        }
+      ]
+    },
+    "q5-v2-a": {
+      "file": "assets/q5-v2-a.png",
+      "sha256": "b7176bdbe2d715336e676339a3c496e9baba02067658414dd68d1304e870c3ba",
+      "type": "precise_code_diagram",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"576\" height=\"222\" viewBox=\"0 0 576 222\"><rect x=\"3\" y=\"3\" width=\"570\" height=\"216\" rx=\"22\" fill=\"#fff4dc\" stroke=\"#e5d4ac\" stroke-width=\"4\"/><rect x=\"32\" y=\"53\" width=\"150\" height=\"108\" rx=\"15\" fill=\"#e6ebcd\" stroke=\"#244f43\" stroke-width=\"3\"/><text x=\"107\" y=\"120\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"43\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">46</text><rect x=\"212\" y=\"53\" width=\"150\" height=\"108\" rx=\"15\" fill=\"#e6ebcd\" stroke=\"#244f43\" stroke-width=\"3\"/><text x=\"287\" y=\"120\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"43\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">42</text><rect x=\"392\" y=\"53\" width=\"150\" height=\"108\" rx=\"15\" fill=\"#e6ebcd\" stroke=\"#244f43\" stroke-width=\"3\"/><text x=\"467\" y=\"120\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"43\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">84</text></svg>",
+      "meaning": "三张展签按从左到右的顺序排列。",
+      "semantics": {
+        "cardsLeftToRight": [
+          46,
+          42,
+          84
+        ]
+      }
+    },
+    "q5-v2-b": {
+      "file": "assets/q5-v2-b.png",
+      "sha256": "1ed29eccf6a584d422db4753512c656343e32e717371dbcf4300bee2fabf0716",
+      "type": "precise_code_diagram",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"576\" height=\"222\" viewBox=\"0 0 576 222\"><rect x=\"3\" y=\"3\" width=\"570\" height=\"216\" rx=\"22\" fill=\"#fff4dc\" stroke=\"#e5d4ac\" stroke-width=\"4\"/><rect x=\"32\" y=\"53\" width=\"150\" height=\"108\" rx=\"15\" fill=\"#e6ebcd\" stroke=\"#244f43\" stroke-width=\"3\"/><text x=\"107\" y=\"120\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"43\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">42</text><rect x=\"212\" y=\"53\" width=\"150\" height=\"108\" rx=\"15\" fill=\"#e6ebcd\" stroke=\"#244f43\" stroke-width=\"3\"/><text x=\"287\" y=\"120\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"43\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">46</text><rect x=\"392\" y=\"53\" width=\"150\" height=\"108\" rx=\"15\" fill=\"#e6ebcd\" stroke=\"#244f43\" stroke-width=\"3\"/><text x=\"467\" y=\"120\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"43\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">84</text></svg>",
+      "meaning": "三张展签按从左到右的顺序排列。",
+      "semantics": {
+        "cardsLeftToRight": [
+          42,
+          46,
+          84
+        ]
+      }
+    },
+    "q5-v2-c": {
+      "file": "assets/q5-v2-c.png",
+      "sha256": "6258d0096545f5892b46971bbc780aa79f6a63e5687b97e230a1c44c3771b708",
+      "type": "precise_code_diagram",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"576\" height=\"222\" viewBox=\"0 0 576 222\"><rect x=\"3\" y=\"3\" width=\"570\" height=\"216\" rx=\"22\" fill=\"#fff4dc\" stroke=\"#e5d4ac\" stroke-width=\"4\"/><rect x=\"32\" y=\"53\" width=\"150\" height=\"108\" rx=\"15\" fill=\"#e6ebcd\" stroke=\"#244f43\" stroke-width=\"3\"/><text x=\"107\" y=\"120\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"43\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">42</text><rect x=\"212\" y=\"53\" width=\"150\" height=\"108\" rx=\"15\" fill=\"#e6ebcd\" stroke=\"#244f43\" stroke-width=\"3\"/><text x=\"287\" y=\"120\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"43\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">84</text><rect x=\"392\" y=\"53\" width=\"150\" height=\"108\" rx=\"15\" fill=\"#e6ebcd\" stroke=\"#244f43\" stroke-width=\"3\"/><text x=\"467\" y=\"120\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"43\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">46</text></svg>",
+      "meaning": "三张展签按从左到右的顺序排列。",
+      "semantics": {
+        "cardsLeftToRight": [
+          42,
+          84,
+          46
+        ]
+      }
+    },
+    "q6-v2-stimulus": {
+      "file": "assets/q6-v2-stimulus.png",
+      "sha256": "3d7a45b77a30e53123d7ec7232588120cabb4299426db1923d828b9907967776",
+      "type": "precise_code_diagram",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"710\" height=\"420\" viewBox=\"0 0 710 420\"><rect x=\"3\" y=\"3\" width=\"704\" height=\"414\" fill=\"#fff4dc\" stroke=\"#e5d4ac\" rx=\"20\" stroke-width=\"3\"/><text x=\"275\" y=\"52\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"40\" fill=\"#244f43\">89</text><rect x=\"36\" y=\"69\" width=\"476\" height=\"135\" fill=\"#faefd3\" stroke=\"#244f43\" rx=\"12\" stroke-width=\"3\"/><rect x=\"48\" y=\"79\" width=\"238\" height=\"111\" fill=\"#f9e5c5\" stroke=\"#bd591f\" rx=\"12\" stroke-width=\"3\"/><rect x=\"62\" y=\"93\" width=\"99\" height=\"13\" fill=\"#f6e7bd\" stroke=\"#244f43\" rx=\"4\" stroke-width=\"3\"/><circle cx=\"70\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"79\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"88\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"97\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"106\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"115\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"124\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"133\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"142\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"151\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><rect x=\"177\" y=\"93\" width=\"99\" height=\"13\" fill=\"#f6e7bd\" stroke=\"#244f43\" rx=\"4\" stroke-width=\"3\"/><circle cx=\"185\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"194\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"203\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"212\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"221\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"230\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"239\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"248\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"257\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"266\" cy=\"99.5\" r=\"2.5\" fill=\"#244f43\"/><rect x=\"62\" y=\"115\" width=\"99\" height=\"13\" fill=\"#f6e7bd\" stroke=\"#244f43\" rx=\"4\" stroke-width=\"3\"/><circle cx=\"70\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"79\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"88\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"97\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"106\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"115\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"124\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"133\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"142\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"151\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><rect x=\"177\" y=\"115\" width=\"99\" height=\"13\" fill=\"#f6e7bd\" stroke=\"#244f43\" rx=\"4\" stroke-width=\"3\"/><circle cx=\"185\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"194\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"203\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"212\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"221\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"230\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"239\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"248\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"257\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"266\" cy=\"121.5\" r=\"2.5\" fill=\"#244f43\"/><rect x=\"62\" y=\"137\" width=\"99\" height=\"13\" fill=\"#f6e7bd\" stroke=\"#244f43\" rx=\"4\" stroke-width=\"3\"/><circle cx=\"70\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"79\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"88\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"97\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"106\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"115\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"124\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"133\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"142\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"151\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><rect x=\"177\" y=\"137\" width=\"99\" height=\"13\" fill=\"#f6e7bd\" stroke=\"#244f43\" rx=\"4\" stroke-width=\"3\"/><circle cx=\"185\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"194\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"203\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"212\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"221\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"230\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"239\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"248\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"257\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"266\" cy=\"143.5\" r=\"2.5\" fill=\"#244f43\"/><rect x=\"62\" y=\"159\" width=\"99\" height=\"13\" fill=\"#f6e7bd\" stroke=\"#244f43\" rx=\"4\" stroke-width=\"3\"/><circle cx=\"70\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"79\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"88\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"97\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"106\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"115\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"124\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"133\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"142\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"151\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><rect x=\"177\" y=\"159\" width=\"99\" height=\"13\" fill=\"#f6e7bd\" stroke=\"#244f43\" rx=\"4\" stroke-width=\"3\"/><circle cx=\"185\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"194\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"203\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"212\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"221\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"230\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"239\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"248\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"257\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"266\" cy=\"165.5\" r=\"2.5\" fill=\"#244f43\"/><rect x=\"322\" y=\"123\" width=\"10\" height=\"10\" fill=\"#83b4a1\" stroke=\"#244f43\" rx=\"2\" stroke-width=\"3\"/><rect x=\"341\" y=\"123\" width=\"10\" height=\"10\" fill=\"#83b4a1\" stroke=\"#244f43\" rx=\"2\" stroke-width=\"3\"/><rect x=\"360\" y=\"123\" width=\"10\" height=\"10\" fill=\"#83b4a1\" stroke=\"#244f43\" rx=\"2\" stroke-width=\"3\"/><rect x=\"379\" y=\"123\" width=\"10\" height=\"10\" fill=\"#83b4a1\" stroke=\"#244f43\" rx=\"2\" stroke-width=\"3\"/><rect x=\"398\" y=\"123\" width=\"10\" height=\"10\" fill=\"#83b4a1\" stroke=\"#244f43\" rx=\"2\" stroke-width=\"3\"/><rect x=\"417\" y=\"123\" width=\"10\" height=\"10\" fill=\"#83b4a1\" stroke=\"#244f43\" rx=\"2\" stroke-width=\"3\"/><rect x=\"436\" y=\"123\" width=\"10\" height=\"10\" fill=\"#83b4a1\" stroke=\"#244f43\" rx=\"2\" stroke-width=\"3\"/><rect x=\"455\" y=\"123\" width=\"10\" height=\"10\" fill=\"#83b4a1\" stroke=\"#244f43\" rx=\"2\" stroke-width=\"3\"/><rect x=\"474\" y=\"123\" width=\"10\" height=\"10\" fill=\"#83b4a1\" stroke=\"#244f43\" rx=\"2\" stroke-width=\"3\"/><path d=\"M296 164H563m-12 -9l12 9-12 9\" stroke=\"#bd591f\" stroke-width=\"5\" fill=\"none\"/><rect x=\"577\" y=\"118\" width=\"91\" height=\"81\" fill=\"#f6e7bd\" stroke=\"#bd591f\" rx=\"12\" stroke-width=\"3\"/><text x=\"621\" y=\"171\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"37\" fill=\"#bd591f\">80</text><path d=\"M36 233H668\" stroke=\"#e5d4ac\" stroke-width=\"3\"/><rect x=\"54\" y=\"264\" width=\"221\" height=\"106\" fill=\"#f6e7bd\" stroke=\"#244f43\" rx=\"12\" stroke-width=\"3\"/><rect x=\"76\" y=\"289\" width=\"99\" height=\"13\" fill=\"#f6e7bd\" stroke=\"#244f43\" rx=\"4\" stroke-width=\"3\"/><circle cx=\"84\" cy=\"295.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"93\" cy=\"295.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"102\" cy=\"295.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"111\" cy=\"295.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"120\" cy=\"295.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"129\" cy=\"295.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"138\" cy=\"295.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"147\" cy=\"295.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"156\" cy=\"295.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"165\" cy=\"295.5\" r=\"2.5\" fill=\"#244f43\"/><rect x=\"76\" y=\"324\" width=\"99\" height=\"13\" fill=\"#f6e7bd\" stroke=\"#244f43\" rx=\"4\" stroke-width=\"3\"/><circle cx=\"84\" cy=\"330.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"93\" cy=\"330.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"102\" cy=\"330.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"111\" cy=\"330.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"120\" cy=\"330.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"129\" cy=\"330.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"138\" cy=\"330.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"147\" cy=\"330.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"156\" cy=\"330.5\" r=\"2.5\" fill=\"#244f43\"/><circle cx=\"165\" cy=\"330.5\" r=\"2.5\" fill=\"#244f43\"/><text x=\"224\" y=\"327\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"38\" fill=\"#244f43\">20</text><path d=\"M287 318H484m-12 -9l12 9-12 9\" stroke=\"#244f43\" stroke-width=\"5\" fill=\"none\"/><rect x=\"498\" y=\"270\" width=\"161\" height=\"98\" fill=\"#e6ebcd\" stroke=\"#244f43\" rx=\"12\" stroke-width=\"3\"/><text x=\"579\" y=\"334\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"48\" fill=\"#244f43\">?</text></svg>",
+      "meaning": "第一行画出89的组成和80移出。第二行只画20移入未知总量盒。",
+      "semantics": {
+        "original": 89,
+        "removed": 80,
+        "arriving": 20,
+        "combinedResultDrawn": false
+      }
+    }
+  },
+  "priorDiagramAssets": {
     "q5-a": {
       "file": "assets/q5-a.png",
       "sha256": "a1b61d2795abd3172ceb68ec25805bc5719c83f5568934f5609cfba647152369",
@@ -1078,42 +1525,6 @@
         "added": 20,
         "mid": 9,
         "end": 29
-      }
-    },
-    "q6-a": {
-      "file": "assets/q6-a.png",
-      "sha256": "bdf2365f0cc6d412a535c1b013989e1921b62d929c3dad18c097867e55fe44f6",
-      "type": "precise_code_diagram",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"462\" height=\"289\" viewBox=\"0 0 462 289\"><rect x=\"3\" y=\"3\" width=\"456\" height=\"283\" rx=\"22\" fill=\"#fff4dc\" stroke=\"#e5d4ac\" stroke-width=\"4\"/><rect x=\"27\" y=\"24\" width=\"408\" height=\"242\" rx=\"13\" fill=\"#f8edce\" stroke=\"#244f43\" stroke-width=\"2.6\"/><rect x=\"40\" y=\"81\" width=\"123.333\" height=\"39\" rx=\"7.8\" fill=\"#f6e7bd\" stroke=\"#244f43\" stroke-width=\"2\"/><rect x=\"45.7428\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"57.1761\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"68.6095\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"80.0428\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"91.4761\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"102.909\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"114.343\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"125.776\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"137.209\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"148.643\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"169.333\" y=\"81\" width=\"123.333\" height=\"39\" rx=\"7.8\" fill=\"#f6e7bd\" stroke=\"#244f43\" stroke-width=\"2\"/><rect x=\"175.076\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"186.509\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"197.943\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"209.376\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"220.809\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"232.243\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"243.676\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"255.109\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"266.543\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"277.976\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"49.9994\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"82.9994\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"115.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"148.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"181.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"214.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"247.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"280.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"313.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><text x=\"231\" y=\"66\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"41\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">29</text></svg>",
-      "meaning": "29由2条十件与9个散件组成。",
-      "semantics": {
-        "value": 29,
-        "tenGroups": 2,
-        "ones": 9
-      }
-    },
-    "q6-b": {
-      "file": "assets/q6-b.png",
-      "sha256": "d7f38e9374bdfd5fa30a6a87b6471c56842ddabc5baa15e9aa53c5e05966e56d",
-      "type": "precise_code_diagram",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"462\" height=\"289\" viewBox=\"0 0 462 289\"><rect x=\"3\" y=\"3\" width=\"456\" height=\"283\" rx=\"22\" fill=\"#fff4dc\" stroke=\"#e5d4ac\" stroke-width=\"4\"/><rect x=\"27\" y=\"24\" width=\"408\" height=\"242\" rx=\"13\" fill=\"#f8edce\" stroke=\"#244f43\" stroke-width=\"2.6\"/><rect x=\"49.9994\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"82.9994\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"115.999\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"148.999\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"181.999\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"214.999\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"247.999\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"280.999\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"313.999\" y=\"153.32\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><text x=\"231\" y=\"66\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"41\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">9</text></svg>",
-      "meaning": "9由0条十件与9个散件组成。",
-      "semantics": {
-        "value": 9,
-        "tenGroups": 0,
-        "ones": 9
-      }
-    },
-    "q6-c": {
-      "file": "assets/q6-c.png",
-      "sha256": "3c814789d2ad7ddf961406fc4923e5a6753d292384d4aa38e3c838f7611b82ee",
-      "type": "precise_code_diagram",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"462\" height=\"289\" viewBox=\"0 0 462 289\"><rect x=\"3\" y=\"3\" width=\"456\" height=\"283\" rx=\"22\" fill=\"#fff4dc\" stroke=\"#e5d4ac\" stroke-width=\"4\"/><rect x=\"27\" y=\"24\" width=\"408\" height=\"242\" rx=\"13\" fill=\"#f8edce\" stroke=\"#244f43\" stroke-width=\"2.6\"/><rect x=\"40\" y=\"81\" width=\"123.333\" height=\"39\" rx=\"7.8\" fill=\"#f6e7bd\" stroke=\"#244f43\" stroke-width=\"2\"/><rect x=\"45.7428\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"57.1761\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"68.6095\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"80.0428\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"91.4761\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"102.909\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"114.343\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"125.776\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"137.209\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"148.643\" y=\"96.9364\" width=\"8.94773\" height=\"7.90729\" rx=\"1.66469\" fill=\"#efb878\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"49.9994\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"82.9994\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"115.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"148.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"181.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"214.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"247.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"280.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><rect x=\"313.999\" y=\"227.72\" width=\"21.0012\" height=\"18.5592\" rx=\"3.9072\" fill=\"#83b4a1\" stroke=\"#244f43\" stroke-width=\"1.25\"/><text x=\"231\" y=\"66\" font-family=\"PingFang SC,Arial,sans-serif\" font-size=\"41\" text-anchor=\"middle\" font-weight=\"700\" fill=\"#244f43\">19</text></svg>",
-      "meaning": "19由1条十件与9个散件组成。",
-      "semantics": {
-        "value": 19,
-        "tenGroups": 1,
-        "ones": 9
       }
     }
   }

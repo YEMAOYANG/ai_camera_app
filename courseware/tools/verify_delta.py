@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 import tempfile
 from urllib.parse import unquote
 
@@ -21,6 +22,14 @@ EVIDENCE_SCHEMA = 'mira.courseware.verification-delta-evidence.v1'
 APPEND_AUTHORIZATION_SCHEMA = 'mira.courseware.verification-append-authorization.v1'
 _SHA = re.compile(r'[0-9a-f]{64}\Z')
 _PRIOR_MEDIA = Path('/mira-g7-prior-picture-digests')
+_TEACHING_CITATION_VERSIONS = (1, 2, 3)
+_DELTA_REQUEST_POLICY_VERSIONS = (1, 2)
+_CHINESE_CITATIONS = re.compile(r'\s*第[ \t]*([1-9][0-9]*(?:[ \t]*[、,，][ \t]*[1-9][0-9]*)*)[ \t]*页\s*')
+_SCENE_CITATIONS = re.compile(r'\s*场景[ \t]*([1-9][0-9]*(?:[ \t]*[、,，][ \t]*[1-9][0-9]*)*)\s*')
+_BARE_CHINESE_CITATIONS = re.compile(r'\s*([1-9][0-9]*(?:[ \t]*、[ \t]*[1-9][0-9]*)+)\s*')
+_NUMERIC_RANGE_CITATIONS = re.compile(
+    r'\s*[1-9][0-9]*(?:[ \t]*[–—-][ \t]*[1-9][0-9]*)?'
+    r'(?:[ \t]*,[ \t]*[1-9][0-9]*(?:[ \t]*[–—-][ \t]*[1-9][0-9]*)?)*\s*')
 
 
 @dataclass
@@ -39,6 +48,10 @@ class DeltaPlan:
     model: str
     effort: str
     append_authorization: dict | None = None
+    teaching_citation_version: int = 1
+    delta_request_policy_version: int = 1
+    prior_evidence_policy_version: int = 1
+    runtime_supplement: object | None = None
 
 
 def _answers(body):
@@ -55,14 +68,25 @@ def _date(value):
     return date
 
 
+def _delta_request_policy_version(value):
+    if type(value) is not int or value not in _DELTA_REQUEST_POLICY_VERSIONS:
+        raise ValueError('Unsupported delta request policy version')
+    return value
+
+
 def _picture_paths(requests):
     return {filename for request in requests for filename in request['images']}
 
 
 def _read_pictures(requests, media):
+    from courseware.tools import verify_runtime_supplement as runtime
+    runtime_pictures = runtime.runtime_picture_hashes(requests, media)
     root = Path(media).resolve()
     pictures = {}
     for filename in _picture_paths(requests):
+        if filename in runtime_pictures:
+            pictures[filename] = runtime_pictures[filename]
+            continue
         path = Path(filename)
         original = root / path.name
         if path.parent != root or original.is_symlink() or not original.is_file():
@@ -80,11 +104,14 @@ def _stored_pictures(requests, pictures):
     return {path: pictures[Path(path).name] for path in paths}
 
 
-def _request_digest(request, pictures):
-    return verify.body_hash({
+def _request_digest(request, pictures, *, delta_request_policy_version=1):
+    inputs = {
         'kind': request['kind'], 'prompt': request['prompt'], 'schema': verify._schema(request['kind']),
         'pictures': [pictures[p] for p in request['images']],
-    })
+    }
+    if delta_request_policy_version == 2:
+        inputs['deltaRequestPolicyVersion'] = delta_request_policy_version
+    return verify.body_hash(inputs)
 
 
 def _verdict_index(requests, verdicts):
@@ -120,7 +147,8 @@ def _item_index(requests, pictures):
     return indexed
 
 
-def _subset(full, selected, body, notes):
+def _subset(full, selected, body, notes, *, delta_request_policy_version=1):
+    policy = _delta_request_policy_version(delta_request_policy_version)
     requests = []
     for request in full:
         kind = request['kind']
@@ -128,13 +156,25 @@ def _subset(full, selected, body, notes):
         if not items:
             continue
         images = []
+        if policy == 2:
+            used = {picture['attachment'] for item in items for picture in item.get('pictures', ())
+                    if 'attachment' in picture}
+            # Keep the full verifier's attachment order, restricted to these items.
+            images = list(dict.fromkeys(filename for index, filename in enumerate(request['images'], 1)
+                                        if index in used))
+            attachments = {filename: index for index, filename in enumerate(images, 1)}
         for item in items:
             for picture in item.get('pictures', ()):
                 if 'attachment' in picture:
-                    images.append(request['images'][picture['attachment'] - 1])
-                    picture['attachment'] = len(images)
-        narration = verify._narration(body) if kind == 'teaching' else None
-        requests.append(verify._request(kind, items, notes, images=images, narration=narration))
+                    filename = request['images'][picture['attachment'] - 1]
+                    if policy == 2:
+                        picture['attachment'] = attachments[filename]
+                    else:
+                        images.append(filename)
+                        picture['attachment'] = len(images)
+        narration = verify._narration(body, speech_context_version=request.get('speechContextVersion', 0)) if kind == 'teaching' else None
+        requests.append(verify._request(kind, items, notes, images=images, narration=narration,
+                                        speech_context_version=request.get('speechContextVersion', 0)))
     return requests
 
 
@@ -179,16 +219,56 @@ def _changed_scenes(prior, body):
     return {i for i, (a, b) in enumerate(zip(old['scenes'], new['scenes']), 1) if a != b}
 
 
-def _cited_scenes(value, count):
+def _teaching_citation_version(value):
+    if type(value) is not int or value not in _TEACHING_CITATION_VERSIONS:
+        raise ValueError('Unsupported teaching citation version')
+    return value
+
+
+def _cited_scenes(value, count, version=1):
+    if version == 3:
+        match = _BARE_CHINESE_CITATIONS.fullmatch(value)
+        if not match:
+            return _cited_scenes(value, count, 2)
+        numbers = match[1].split('、')
+        if any(len(number.strip()) > len(str(count)) for number in numbers):
+            return None
+        citations = [int(number) for number in numbers]
+        if (any(number > count for number in citations)
+                or any(left >= right for left, right in zip(citations, citations[1:]))):
+            return None
+        return set(citations)
+    if version == 2:
+        match = _CHINESE_CITATIONS.fullmatch(value) or _SCENE_CITATIONS.fullmatch(value)
+        if match:
+            value = match[1].replace('、', ',').replace('，', ',')
+        if any(mark in value for mark in ('–', '—', '-')) and _NUMERIC_RANGE_CITATIONS.fullmatch(value):
+            # Accept finite numeric ranges, never explanatory prose or an
+            # unbounded expansion. Keep historical non-range formats unchanged.
+            citations, previous = set(), 0
+            for term in value.split(','):
+                endpoints = re.split('[–—-]', term)
+                if any(len(number.strip()) > len(str(count)) for number in endpoints):
+                    return None
+                start, end = int(endpoints[0]), int(endpoints[-1])
+                if (start <= previous or end > count
+                        or (len(endpoints) == 2 and start >= end)):
+                    return None
+                citations.update(range(start, end + 1))
+                previous = end
+            return citations
     if not re.fullmatch(r'\s*[1-9]\d*(?:\s*,\s*[1-9]\d*)*\s*', value):
         return None
-    citations = [int(number) for number in value.split(',')]
+    numbers = value.split(',')
+    if version == 2 and any(len(number.strip()) > len(str(count)) for number in numbers):
+        return None
+    citations = [int(number) for number in numbers]
     if len(citations) != len(set(citations)) or any(n > count for n in citations):
         return None
     return set(citations)
 
 
-def _validate_prior(prior, notes, model, effort):
+def _validate_prior(prior, notes, model, effort, *, prior_evidence_policy_version=1):
     if (not isinstance(prior, dict) or set(prior) != {'body', 'evidenceUtf8', 'evidenceSha256', 'pictures'}
             or not isinstance(prior['evidenceUtf8'], str)):
         raise ValueError('Malformed prior verification evidence')
@@ -196,6 +276,19 @@ def _validate_prior(prior, notes, model, effort):
     if sha256(raw).hexdigest() != prior['evidenceSha256']:
         raise ValueError('Wrong prior evidence SHA')
     evidence = json.loads(raw)
+    if prior_evidence_policy_version == 2 and isinstance(evidence, dict) and evidence.get('schemaVersion') == EVIDENCE_SCHEMA:
+        body = prior['body']
+        if evidence.get('reviewedBody') != body:
+            raise ValueError('Wrong prior body for delta verification')
+        receipt, plan = _replay_with_plan(body, notes, _PRIOR_MEDIA, evidence, model=model, effort=effort,
+                                          _picture_digests=prior['pictures'])
+        if 'appendAuthorization' in evidence:
+            # Preserve the historical unsupported append-as-completed-prior path.
+            plan = _replay_plan(body, notes, _PRIOR_MEDIA, evidence, model, effort,
+                                picture_digests=prior['pictures'])
+        verdicts = plan.reused | _verdict_index(plan.requests, evidence['deltaVerdicts'])
+        return plan.full, plan.pictures, {**evidence, 'verdicts': [verdicts[(r['kind'], i['id'])]
+                for r in plan.full for i in r['items']]}, receipt
     if not isinstance(evidence, dict) or evidence.get('schemaVersion') != verify.EVIDENCE_SCHEMA:
         raise ValueError('Delta requires original first-round v1 evidence')
     body = prior['body']
@@ -206,19 +299,32 @@ def _validate_prior(prior, notes, model, effort):
     if (evidence.get('model'), evidence.get('effort')) != (model, effort):
         raise ValueError('Prior verification used a different model or effort')
     _date(evidence.get('ranAt'))
-    requests = verify.build_requests(body, notes, media=_PRIOR_MEDIA, teaching=True, check_files=False)
+    requests = verify.build_requests(body, notes, media=_PRIOR_MEDIA, teaching=True, check_files=False,
+                                     speech_context_version=verify.speech_context_version(evidence),
+                                     runtime_supplement=_runtime_from_evidence(evidence, _PRIOR_MEDIA, body, notes, virtual=True))
     pictures = _stored_pictures(requests, prior['pictures'])
     if evidence.get('inputSha256') != verify._evidence_input_hash(body, requests, pictures):
         raise ValueError('Wrong prior verifier inputs')
     receipt = verify.build_receipt(body, notes, requests, evidence['verdicts'], _answers(body),
-                                   model=model, effort=effort, ran_at=evidence['ranAt'])
+                                   model=model, effort=effort, ran_at=evidence['ranAt'],
+                                   runtime_supplement=_runtime_from_evidence(evidence, _PRIOR_MEDIA, body, notes, virtual=True))
     return requests, pictures, evidence, receipt
 
 
-def _plan(body, notes, media, prior, extra_goals, model, effort):
-    old, old_pictures, evidence, receipt = _validate_prior(prior, notes, model, effort)
-    full = verify.build_requests(body, notes, media=media, teaching=True, strict_media=True)
-    pictures = _read_pictures(full, media)
+def _plan(body, notes, media, prior, extra_goals, model, effort, *, context_version=None,
+          teaching_citation_version=1, delta_request_policy_version=1, prior_evidence_policy_version=1,
+          picture_digests=None, runtime_supplement=None):
+    policy = _delta_request_policy_version(delta_request_policy_version)
+    if prior_evidence_policy_version not in (1, 2) or type(prior_evidence_policy_version) is not int:
+        raise ValueError('Unsupported prior evidence policy version')
+    old, old_pictures, evidence, receipt = _validate_prior(prior, notes, model, effort, prior_evidence_policy_version=prior_evidence_policy_version)
+    version = verify.speech_context_version(evidence) if context_version is None else context_version
+    if prior_evidence_policy_version == 2 and version != verify.speech_context_version(evidence):
+        raise ValueError('Delta chain requires the same speech context version')
+    full = verify.build_requests(body, notes, media=media, teaching=True, strict_media=True,
+                                speech_context_version=version, check_files=picture_digests is None,
+                                runtime_supplement=runtime_supplement)
+    pictures = _stored_pictures(full, picture_digests) if picture_digests is not None else _read_pictures(full, media)
     previous = _item_index(old, old_pictures)
     current = _item_index(full, pictures)
     original = _verdict_index(old, evidence['verdicts'])
@@ -239,7 +345,7 @@ def _plan(body, notes, media, prior, extra_goals, model, effort):
         kind, ident = key
         if kind == 'teaching':
             verdict = original.get(key)
-            cited = _cited_scenes(verdict['taughtAt'], len(body['scenes'])) if verdict else None
+            cited = _cited_scenes(verdict['taughtAt'], len(body['scenes']), teaching_citation_version) if verdict else None
             affected = sorted(changed_scenes & (cited or set()))
             revisit = key in changed or key in failed or cited is None or bool(affected) or ident in extra_goals
             teaching[ident] = {'reviewAgain': revisit, 'priorFailed': key in failed,
@@ -252,10 +358,19 @@ def _plan(body, notes, media, prior, extra_goals, model, effort):
     if not selected:
         raise ValueError('No changed or unresolved verifier items to review')
 
-    return DeltaPlan(body, notes, Path(media), prior, full, _subset(full, selected, body, notes),
+    return DeltaPlan(body, notes, Path(media), prior, full,
+                     _subset(full, selected, body, notes, delta_request_policy_version=policy),
                      {key: original[key] for key in current if key not in selected}, teaching,
                      tuple(sorted(set(extra_goals))), pictures,
-                     verify._evidence_input_hash(body, full, pictures), model, effort)
+                     verify._evidence_input_hash(body, full, pictures), model, effort,
+                     teaching_citation_version=teaching_citation_version, delta_request_policy_version=policy,
+                     prior_evidence_policy_version=prior_evidence_policy_version,
+                     runtime_supplement=runtime_supplement)
+
+
+def _runtime_from_evidence(evidence, media, body, notes, *, virtual=False):
+    from courseware.tools import verify_runtime_supplement as runtime
+    return runtime.from_evidence(evidence, media, body, notes, virtual=virtual)
 
 
 def _append_scope(authorization, prior, body, input_sha, previous_time):
@@ -301,7 +416,8 @@ def _append_scenes(before, after, speech_ids):
     return changed
 
 
-def _plan_append(body, notes, media, prior, authorization, model, effort, *, prior_media=None):
+def _plan_append(body, notes, media, prior, authorization, model, effort, *, prior_media=None,
+                 teaching_citation_version=1, delta_request_policy_version=None):
     if not isinstance(prior, dict) or set(prior) != {'evidenceUtf8'} or not isinstance(prior['evidenceUtf8'], str):
         raise ValueError('Malformed prior delta evidence for append-only review')
     raw = prior['evidenceUtf8'].encode('utf-8')
@@ -309,20 +425,26 @@ def _plan_append(body, notes, media, prior, authorization, model, effort, *, pri
     if (not isinstance(previous, dict) or previous.get('schemaVersion') != EVIDENCE_SCHEMA
             or 'appendAuthorization' in previous):
         raise ValueError('Append-only review requires the original second-round delta evidence')
+    if teaching_citation_version != _teaching_citation_version(previous.get('teachingCitationVersion', 1)):
+        raise ValueError('A frozen append authorization cannot change the teaching citation policy')
+    policy = _delta_request_policy_version(previous.get('deltaRequestPolicyVersion', 1))
+    if delta_request_policy_version is not None and _delta_request_policy_version(delta_request_policy_version) != policy:
+        raise ValueError('A frozen append authorization cannot change the delta request policy')
     before = previous['reviewedBody']
     prior_media = prior_media if prior_media is not None else media
     receipt = replay(before, notes, prior_media, previous, model=model, effort=effort)
     old = _replay_plan(before, notes, prior_media, previous, model, effort)
     prior_verdicts = old.reused | _verdict_index(old.requests, previous['deltaVerdicts'])
 
-    full = verify.build_requests(body, notes, media=media, teaching=True, strict_media=True)
+    full = verify.build_requests(body, notes, media=media, teaching=True, strict_media=True,
+                                speech_context_version=verify.speech_context_version(previous))
     pictures = _read_pictures(full, media)
     input_sha = verify._evidence_input_hash(body, full, pictures)
     speech_ids, goal_id = _append_scope(authorization, raw, body, input_sha, previous['ranAt'])
     if [(item['kind'], item['id']) for item in receipt['disagreements']] != [('teaching', goal_id)]:
         raise ValueError('The authorized learning goal must be the only unresolved prior item')
     changed_scenes = _append_scenes(before, body, speech_ids)
-    citations = {ident: _cited_scenes(verdict['taughtAt'], len(body['scenes']))
+    citations = {ident: _cited_scenes(verdict['taughtAt'], len(body['scenes']), teaching_citation_version)
                  for (kind, ident), verdict in prior_verdicts.items() if kind == 'teaching'}
     prior_goal_citations = citations[goal_id]
     if (any(scenes is None for ident, scenes in citations.items() if ident != goal_id)
@@ -342,31 +464,53 @@ def _plan_append(body, notes, media, prior, authorization, model, effort, *, pri
     teaching = {goal_id: {'reviewAgain': True, 'priorFailed': True,
                           'citedScenes': sorted(prior_goal_citations) if prior_goal_citations else None,
                           'changedCitedScenes': sorted(changed_scenes), 'explicitlyIncluded': True}}
-    return DeltaPlan(body, notes, Path(media), prior, full, _subset(full, selected, body, notes),
+    return DeltaPlan(body, notes, Path(media), prior, full,
+                     _subset(full, selected, body, notes, delta_request_policy_version=policy),
                      {key: verdict for key, verdict in prior_verdicts.items() if key not in selected},
-                     teaching, (), pictures, input_sha, model, effort, deepcopy(authorization))
+                     teaching, (), pictures, input_sha, model, effort, deepcopy(authorization),
+                     teaching_citation_version=teaching_citation_version, delta_request_policy_version=policy)
 
 
 def plan_review(*, body, notes, media, prior_body, prior_notes, prior_media, prior_evidence,
                 prior_evidence_sha256, extra_goals=(), model=verify.VERIFIER_MODEL, effort=verify.VERIFIER_EFFORT,
-                append_authorization=None):
+                append_authorization=None, speech_context_version=None, teaching_citation_version=1,
+                delta_request_policy_version=None, prior_evidence_policy_version=1, runtime_supplement=None):
+    teaching_citation_version = _teaching_citation_version(teaching_citation_version)
     if sha256(prior_evidence).hexdigest() != prior_evidence_sha256:
         raise ValueError('Wrong prior evidence SHA')
     if verify.body_hash(prior_notes) != verify.body_hash(notes):
         raise ValueError('Delta requires unchanged official notes')
+    from courseware.tools import verify_runtime_supplement as runtime
+    runtime.copy_evidence_bundles(json.loads(prior_evidence), Path(prior_media).resolve().parent,
+                                  Path(media).resolve().parent)
     if append_authorization is not None:
+        if runtime_supplement is not None:
+            raise ValueError('A frozen append authorization cannot add runtime evidence')
+        if prior_evidence_policy_version != 1:
+            raise ValueError('Append-only review retains its original prior policy')
         if extra_goals:
             raise ValueError('Append-only review scope comes exclusively from the owner authorization')
         previous = json.loads(prior_evidence)
+        if (speech_context_version is not None
+                and speech_context_version != verify.speech_context_version(previous)):
+            raise ValueError('A frozen append authorization cannot change the independent review policy')
         if not isinstance(previous, dict) or previous.get('reviewedBody') != prior_body:
             raise ValueError('Wrong exact prior body for append-only review')
         return _plan_append(deepcopy(body), deepcopy(notes), media, {'evidenceUtf8': prior_evidence.decode('utf-8')},
-                            append_authorization, model, effort, prior_media=prior_media)
-    requests = verify.build_requests(prior_body, prior_notes, media=prior_media, teaching=True, strict_media=True)
+                            append_authorization, model, effort, prior_media=prior_media,
+                            teaching_citation_version=teaching_citation_version,
+                            delta_request_policy_version=delta_request_policy_version)
+    requests = verify.build_requests(prior_body, prior_notes, media=prior_media, teaching=True, strict_media=True,
+                                     speech_context_version=verify.speech_context_version(json.loads(prior_evidence)),
+                                     runtime_supplement=_runtime_from_evidence(json.loads(prior_evidence), prior_media,
+                                                                               prior_body, prior_notes))
     pictures = {Path(path).name: digest for path, digest in _read_pictures(requests, prior_media).items()}
     prior = {'body': deepcopy(prior_body), 'evidenceUtf8': prior_evidence.decode('utf-8'),
              'evidenceSha256': prior_evidence_sha256, 'pictures': pictures}
-    return _plan(deepcopy(body), deepcopy(notes), media, prior, extra_goals, model, effort)
+    return _plan(deepcopy(body), deepcopy(notes), media, prior, extra_goals, model, effort,
+                 context_version=speech_context_version, teaching_citation_version=teaching_citation_version,
+                 delta_request_policy_version=1 if delta_request_policy_version is None else delta_request_policy_version,
+                 prior_evidence_policy_version=prior_evidence_policy_version, runtime_supplement=runtime_supplement)
 
 
 def _compose(plan, evidence):
@@ -374,7 +518,7 @@ def _compose(plan, evidence):
     if plan.append_authorization is not None:
         goal_id = plan.append_authorization['goalId']
         goal = fresh['teaching', goal_id]
-        cited = _cited_scenes(goal['taughtAt'], len(plan.body['scenes']))
+        cited = _cited_scenes(goal['taughtAt'], len(plan.body['scenes']), plan.teaching_citation_version)
         changed = set(plan.teaching[goal_id]['changedCitedScenes'])
         if goal['verdict'] == 'taught' and (cited is None or not changed <= cited):
             raise ValueError('Append-only review produced invalid teaching citations')
@@ -382,7 +526,8 @@ def _compose(plan, evidence):
     verdicts = [combined[(request['kind'], item['id'])]
                 for request in plan.full for item in request['items']]
     receipt = verify.build_receipt(plan.body, plan.notes, plan.full, verdicts, _answers(plan.body),
-                                   model=plan.model, effort=plan.effort, ran_at=evidence['ranAt'])
+                                   model=plan.model, effort=plan.effort, ran_at=evidence['ranAt'],
+                                   runtime_supplement=plan.runtime_supplement)
     receipt['reusedEvidence'] = {'schemaVersion': EVIDENCE_SCHEMA, 'sha256': verify.body_hash(evidence),
                                  'inputSha256': plan.input_sha256,
                                  'reviewedBodySha256': evidence['reviewedBodySha256']}
@@ -390,7 +535,8 @@ def _compose(plan, evidence):
 
 
 def _request_hashes(plan):
-    return [_request_digest(request, plan.pictures) for request in plan.requests]
+    return [_request_digest(request, plan.pictures,
+                            delta_request_policy_version=plan.delta_request_policy_version) for request in plan.requests]
 
 
 def _spotlight_swap(prior, body):
@@ -405,7 +551,7 @@ def _spotlight_swap(prior, body):
     if len(old_actions) != len(new_actions):
         raise ValueError('Presentation rebind cannot add or remove actions')
     actions = [(a, b) for a, b in zip(old_actions, new_actions) if a != b]
-    elements = [e['id'] for e in before['content']['canvas']['elements']]
+    elements = [e.get('id') for e in before.get('content', {}).get('canvas', {}).get('elements', [])]
     action_ids = [a.get('id') for a, _ in actions]
     old_targets = [a.get('elementId') for a, _ in actions]
     new_targets = [b.get('elementId') for _, b in actions]
@@ -438,8 +584,14 @@ def _verify_presentation_media(body, media, reviewed_pictures):
             raise ValueError('Presentation media differs from its reviewed content address: ' + name)
 
 
-def _replay_plan(body, notes, media, evidence, model, effort):
-    plan = _plan(body, notes, media, evidence['prior'], evidence['extraTeaching'], model, effort)
+def _replay_plan(body, notes, media, evidence, model, effort, *, picture_digests=None):
+    plan = _plan(body, notes, media, evidence['prior'], evidence['extraTeaching'], model, effort,
+                 context_version=verify.speech_context_version(evidence),
+                 teaching_citation_version=_teaching_citation_version(evidence.get('teachingCitationVersion', 1)),
+                 delta_request_policy_version=_delta_request_policy_version(evidence.get('deltaRequestPolicyVersion', 1)),
+                 prior_evidence_policy_version=evidence.get('priorEvidencePolicyVersion', 1), picture_digests=picture_digests,
+                 runtime_supplement=_runtime_from_evidence(evidence, media, body, notes,
+                                                          virtual=picture_digests is not None))
     if evidence['inputSha256'] != plan.input_sha256:
         raise ValueError('Wrong current verifier inputs for delta review')
     if evidence['extraTeaching'] != list(plan.extra_goals) or evidence['deltaRequestSha256'] != _request_hashes(plan):
@@ -450,14 +602,31 @@ def _replay_plan(body, notes, media, evidence, model, effort):
     return plan
 
 
-def replay(body, notes, media, evidence, *, model=verify.VERIFIER_MODEL, effort=verify.VERIFIER_EFFORT):
+def _replay_with_plan(body, notes, media, evidence, *, model=verify.VERIFIER_MODEL, effort=verify.VERIFIER_EFFORT,
+                      _picture_digests=None):
+    """Return the checked plan with its receipt; never replay an ancestor twice."""
     expected = {'schemaVersion', 'prior', 'extraTeaching', 'inputSha256', 'notesSha256', 'reviewedBody', 'reviewedBodySha256',
                 'model', 'effort', 'ranAt', 'deltaRequestSha256', 'deltaVerdicts'}
     append_review = isinstance(evidence, dict) and 'appendAuthorization' in evidence
     if append_review:
         expected.add('appendAuthorization')
+    if isinstance(evidence, dict) and 'speechContextVersion' in evidence:
+        expected.add('speechContextVersion')
+        verify.speech_context_version(evidence)
+    if isinstance(evidence, dict) and 'teachingCitationVersion' in evidence:
+        expected.add('teachingCitationVersion')
+    if isinstance(evidence, dict) and 'deltaRequestPolicyVersion' in evidence:
+        expected.add('deltaRequestPolicyVersion')
+    if isinstance(evidence, dict) and 'priorEvidencePolicyVersion' in evidence:
+        expected.add('priorEvidencePolicyVersion')
+        if type(evidence['priorEvidencePolicyVersion']) is not int or evidence['priorEvidencePolicyVersion'] != 2:
+            raise ValueError('Unsupported prior evidence policy version')
+    if isinstance(evidence, dict) and 'runtimeSupplement' in evidence:
+        expected.add('runtimeSupplement')
     if not isinstance(evidence, dict) or set(evidence) != expected or evidence['schemaVersion'] != EVIDENCE_SCHEMA:
         raise ValueError('Malformed delta verification evidence')
+    citation_version = _teaching_citation_version(evidence.get('teachingCitationVersion', 1))
+    request_policy = _delta_request_policy_version(evidence.get('deltaRequestPolicyVersion', 1))
     if (evidence['model'], evidence['effort']) != (model, effort):
         raise ValueError('Delta verification used a different model or effort')
     if (evidence['notesSha256'] != verify.body_hash(notes)
@@ -472,17 +641,22 @@ def replay(body, notes, media, evidence, *, model=verify.VERIFIER_MODEL, effort=
         if (evidence['extraTeaching'] or verify._evidence_body(reviewed) != verify._evidence_body(body)
                 or not isinstance(evidence['appendAuthorization'], dict)):
             raise ValueError('Append-only evidence requires the exact reviewed lesson')
-        plan = _plan_append(body, notes, media, evidence['prior'], evidence['appendAuthorization'], model, effort)
+        plan = _plan_append(body, notes, media, evidence['prior'], evidence['appendAuthorization'], model, effort,
+                            teaching_citation_version=citation_version, delta_request_policy_version=request_policy)
         if (evidence['inputSha256'] != plan.input_sha256 or evidence['deltaRequestSha256'] != _request_hashes(plan)
                 or _date(evidence['ranAt']) < _date(plan.append_authorization['confirmedAt'])):
             raise ValueError('Append-only review requests or timestamp do not match the authorized plan')
-        return _compose(plan, evidence)
+        return _compose(plan, evidence), plan
     if verify._evidence_body(reviewed) == verify._evidence_body(body):
-        return _compose(_replay_plan(body, notes, media, evidence, model, effort), evidence)
+        plan = _replay_plan(body, notes, media, evidence, model, effort, picture_digests=_picture_digests)
+        return _compose(plan, evidence), plan
     swap = _spotlight_swap(reviewed, body)
+    if 'runtimeSupplement' in evidence:
+        raise ValueError('Runtime evidence requires the same normalized authored body')
     prior_plan = _replay_plan(reviewed, notes, media, evidence, model, effort)
     _compose(prior_plan, evidence)
-    current = verify.build_requests(body, notes, media=media, teaching=True, strict_media=True)
+    current = verify.build_requests(body, notes, media=media, teaching=True, strict_media=True,
+                                   speech_context_version=verify.speech_context_version(evidence))
     pictures = _read_pictures(current, media)
     if ([_request_digest(q, pictures) for q in current] !=
             [_request_digest(q, prior_plan.pictures) for q in prior_plan.full]):
@@ -492,7 +666,13 @@ def replay(body, notes, media, evidence, *, model=verify.VERIFIER_MODEL, effort=
                       input_sha256=verify._evidence_input_hash(body, current, pictures))
     receipt = _compose(updated, evidence)
     receipt['reusedEvidence']['presentationRebind'] = {**swap, 'reviewedInputSha256': prior_plan.input_sha256}
-    return receipt
+    return receipt, updated
+
+
+def replay(body, notes, media, evidence, *, model=verify.VERIFIER_MODEL, effort=verify.VERIFIER_EFFORT,
+           _picture_digests=None):
+    return _replay_with_plan(body, notes, media, evidence, model=model, effort=effort,
+                             _picture_digests=_picture_digests)[0]
 
 
 def _run_requests(plan, jobs):
@@ -517,11 +697,26 @@ def run_review(plan, *, jobs=1, save_received=None):
         raise ValueError('Append-only review plan is missing its bound owner authorization')
     if _read_pictures(plan.full, plan.media) != plan.pictures:
         raise ValueError('Current verifier pictures changed before submission')
+    citation_version = _teaching_citation_version(plan.teaching_citation_version)
+    request_policy = _delta_request_policy_version(plan.delta_request_policy_version)
+    context_version = verify._request_context_version(plan.full)
+    # Replay inherits the prior speech context when there is no explicit marker.
+    record_context = context_version in (2, 3) or context_version != verify.speech_context_version(
+        json.loads(plan.prior['evidenceUtf8']))
+    if plan.append_authorization is None and (record_context or citation_version in (2, 3) or request_policy == 2 or plan.prior_evidence_policy_version == 2):
+        rebuilt = _plan(plan.body, plan.notes, plan.media, plan.prior, plan.extra_goals,
+                        plan.model, plan.effort, context_version=context_version,
+                        teaching_citation_version=citation_version, delta_request_policy_version=request_policy,
+                        prior_evidence_policy_version=plan.prior_evidence_policy_version,
+                        runtime_supplement=plan.runtime_supplement)
+        if rebuilt != plan:
+            raise ValueError('Playback review plan no longer matches the current lesson')
     if plan.append_authorization is not None:
         if _date(plan.append_authorization['confirmedAt']) > datetime.now(timezone.utc):
             raise ValueError('Append-only review authorization time is in the future')
         rebuilt = _plan_append(plan.body, plan.notes, plan.media, plan.prior, plan.append_authorization,
-                               plan.model, plan.effort)
+                               plan.model, plan.effort, teaching_citation_version=citation_version,
+                               delta_request_policy_version=request_policy)
         if rebuilt != plan:
             raise ValueError('Append-only review plan changed before submission')
     verdicts = _run_requests(plan, jobs)
@@ -533,6 +728,16 @@ def run_review(plan, *, jobs=1, save_received=None):
                 'deltaVerdicts': verdicts}
     if plan.append_authorization is not None:
         evidence['appendAuthorization'] = plan.append_authorization
+    if record_context:
+        evidence['speechContextVersion'] = context_version
+    if citation_version in (2, 3):
+        evidence['teachingCitationVersion'] = citation_version
+    if request_policy == 2:
+        evidence['deltaRequestPolicyVersion'] = request_policy
+    if plan.prior_evidence_policy_version == 2:
+        evidence['priorEvidencePolicyVersion'] = 2
+    if plan.runtime_supplement is not None:
+        evidence['runtimeSupplement'] = plan.runtime_supplement.evidence_record()
     if save_received is not None:
         save_received(evidence)
     return replay(plan.body, plan.notes, plan.media, evidence, model=plan.model, effort=plan.effort), evidence
@@ -573,11 +778,24 @@ def main(argv=None):
         for name in ('media', 'prior-notes', 'prior-media'):
             sub.add_argument('--' + name, type=Path)
         sub.add_argument('--prior-evidence-sha256', required=True)
+        sub.add_argument('--runtime-supplement', type=Path,
+                         help='bound private-runtime bundle; only explicitly selected speech/goals change')
+        sub.add_argument('--prior-evidence-policy-version', type=int, choices=(1, 2), default=1,
+                         help='opt in to a fully replayed completed delta as prior evidence')
         sub.add_argument('--review-goal', action='append', default=[])
         sub.add_argument('--append-authorization', type=Path,
                          help='owner record authorizing two exact speech additions and one unresolved goal')
         sub.add_argument('--model', default=verify.VERIFIER_MODEL)
         sub.add_argument('--effort', default=verify.VERIFIER_EFFORT)
+        sub.add_argument('--speech-context-version', type=int, choices=(0, 1, 2, 3),
+                         help='new delta reviews default to v3; an existing bounded append authorization '
+                              'retains its original policy unless explicitly specified')
+        sub.add_argument('--teaching-citation-version', type=int, default=1, choices=_TEACHING_CITATION_VERSIONS,
+                         help='v1 accepts CSV; v2 adds explicit page/scene lists and numeric ranges; '
+                              'v3 additionally accepts bounded ascending bare Chinese-separated lists')
+        sub.add_argument('--delta-request-policy-version', type=int, choices=_DELTA_REQUEST_POLICY_VERSIONS,
+                         help='new reviews default to v2 deduplicated attachments; frozen append reviews '
+                              'retain their recorded request policy')
         if command == 'run':
             sub.add_argument('--out', type=Path, required=True)
             sub.add_argument('--save-evidence', type=Path, required=True)
@@ -588,18 +806,43 @@ def main(argv=None):
     try:
         notes = json.loads(args.notes.read_text(encoding='utf-8'))
         prior_notes = json.loads(args.prior_notes.read_text(encoding='utf-8')) if args.prior_notes else notes
-        plan = plan_review(body=_read_body(args.body), notes=notes, media=args.media or args.body.parent / 'media',
-                           prior_body=_read_body(args.prior_body), prior_notes=prior_notes,
+        body, prior_body = _read_body(args.body), _read_body(args.prior_body)
+        from courseware.tools import verify_runtime_supplement as runtime
+        media = args.media or args.body.parent / 'media'
+        supplement = (runtime.install(runtime.load_bundle(args.runtime_supplement, body, notes), Path(media).resolve().parent)
+                      if args.runtime_supplement is not None else None)
+        plan = plan_review(body=body, notes=notes, media=args.media or args.body.parent / 'media',
+                           prior_body=prior_body, prior_notes=prior_notes,
                            prior_media=args.prior_media or args.prior_body.parent / 'media',
                            prior_evidence=args.prior_evidence.read_bytes(), prior_evidence_sha256=args.prior_evidence_sha256,
                            extra_goals=args.review_goal, model=args.model, effort=args.effort,
                            append_authorization=json.loads(args.append_authorization.read_text(encoding='utf-8'))
-                           if args.append_authorization is not None else None)
+                           if args.append_authorization is not None else None,
+                           speech_context_version=(args.speech_context_version if args.speech_context_version is not None
+                               else None if args.append_authorization is not None else verify.CURRENT_CONTEXT_VERSION),
+                           teaching_citation_version=args.teaching_citation_version,
+                           prior_evidence_policy_version=args.prior_evidence_policy_version,
+                           runtime_supplement=supplement,
+                           delta_request_policy_version=(args.delta_request_policy_version
+                               if args.delta_request_policy_version is not None
+                               else None if args.append_authorization is not None else 2))
+        previous_stage, current_stage = prior_body['stage']['id'], body['stage']['id']
+        if previous_stage != current_stage:
+            print(f'Stage namespace changed from {previous_stage!r} to {current_stage!r}. '
+                  'Media URLs and generated canvas IDs can make unchanged narration require review again. '
+                  'A new source directory can keep the prior logical stage ID and media prefix.', file=sys.stderr)
         if args.command == 'plan':
-            print(json.dumps({'inputSha256': plan.input_sha256, 'reusedCount': len(plan.reused),
-                              'teaching': plan.teaching,
-                              'requests': [{'kind': r['kind'], 'ids': [x['id'] for x in r['items']],
-                                            'images': len(r['images'])} for r in plan.requests]}, ensure_ascii=False))
+            result = {'inputSha256': plan.input_sha256, 'reusedCount': len(plan.reused),
+                      'speechContextVersion': verify._request_context_version(plan.full), 'teaching': plan.teaching,
+                      'requests': [{'kind': r['kind'], 'ids': [x['id'] for x in r['items']],
+                                    'images': len(r['images'])} for r in plan.requests]}
+            if plan.teaching_citation_version in (2, 3):
+                result['teachingCitationVersion'] = plan.teaching_citation_version
+            if plan.delta_request_policy_version == 2:
+                result['deltaRequestPolicyVersion'] = plan.delta_request_policy_version
+            if plan.prior_evidence_policy_version == 2:
+                result['priorEvidencePolicyVersion'] = 2
+            print(json.dumps(result, ensure_ascii=False))
             return 0
         if args.expected_input_sha256 != plan.input_sha256:
             raise ValueError('Current input does not match the approved SHA')
@@ -608,6 +851,12 @@ def main(argv=None):
             raise ValueError('Delta review needs new, distinct output and evidence paths')
         started = {'schemaVersion': EVIDENCE_SCHEMA, 'state': 'started_outcome_unconfirmed',
                    'inputSha256': plan.input_sha256, 'deltaRequestSha256': _request_hashes(plan)}
+        if plan.teaching_citation_version in (2, 3):
+            started['teachingCitationVersion'] = plan.teaching_citation_version
+        if plan.delta_request_policy_version == 2:
+            started['deltaRequestPolicyVersion'] = plan.delta_request_policy_version
+        if plan.prior_evidence_policy_version == 2:
+            started['priorEvidencePolicyVersion'] = 2
         if plan.append_authorization is not None:
             if os.path.lexists(args.save_evidence) or not args.save_evidence.parent.is_dir():
                 raise ValueError('Append-only review requires a new evidence path')

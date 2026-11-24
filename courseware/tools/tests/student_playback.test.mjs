@@ -89,6 +89,100 @@ test('rejects a launch that does not bind the same directory and section', async
   }
 });
 
+test('published directory policy records the actual unselected mode and the same exact unit, node and course', async () => {
+  const published = (detail, node = 'part-b') => observeDirectoryCourse(
+    pageWith(response(contentsUrl, detail)), directoryQuery, node, contentKey, 2);
+  const proof = await published(contents(false));
+  assert.deepEqual(proof.directoryIdentity, { editionId: 'pep-chinese-g1', revisionId: 'review-1', nodeId: 'part-b',
+    selected: false, accessMode: 'published', unitId: 'unit-1', contentKey, entry: 'part-b' });
+  assert.equal(proof.href, coursePath + '?entry=part-b');
+  for (const changed of [contents(true), { ...contents(false), selected: undefined },
+    { ...contents(false), accessMode: undefined }, { ...contents(false), accessMode: 'public' }]) {
+    await assert.rejects(published(changed), /unselected published access|selection is not a boolean/);
+  }
+  const changedEntry = contents(false);
+  changedEntry.units[0].lessons[1].course.entry = 'part-a';
+  await assert.rejects(published(changedEntry), /entry does not match the requested lesson/);
+  const whole = await published(contents(false), 'whole-lesson');
+  const launch = { ok: true, contentKey, editionId: 'pep-chinese-g1', revisionId: 'review-1', unitId: 'unit-1' };
+  validateDirectoryLaunch(launch, whole, contentKey, 2);
+  assert.throws(() => validateDirectoryLaunch({ ...launch, entry: 'part-b' }, whole, contentKey, 2),
+    /does not match the verified directory lesson/);
+});
+
+test('published playback binds the clicked link, launch response, exact frame and recorded WAV', async () => {
+  const room = 'tbpub_' + contentKey.slice(0, 24);
+  const raw = Buffer.from('recorded archive WAV');
+  const sha = createHash('sha256').update(raw).digest('hex');
+  const mediaPath = `/api/classroom-media/${room}/audio/${sha}.wav`;
+  const launchPath = '/api' + coursePath + '/launch';
+  const launchPayload = { ok: true, contentKey, editionId: 'pep-chinese-g1', revisionId: 'review-1',
+    unitId: 'unit-1', entry: 'part-b' };
+  const listeners = [];
+  const trace = [];
+  function emit(item) {
+    for (const listener of listeners.filter(candidate => candidate.match(item))) listener.resolve(item);
+  }
+  const classroom = {
+    getByRole: (role, { name }) => ({ click: async () => {
+      assert.equal(role, 'button');
+      assert.equal(name, '开始上课');
+      trace.push('start');
+      emit({ ...response('http://localhost:3101' + mediaPath, null), body: async () => raw });
+    } }),
+    locator: () => ({ evaluate: async () => trace.push('recorded audio played') }),
+  };
+  const courseHref = coursePath + '?entry=part-b';
+  const page = {
+    on() {},
+    waitForResponse(match) { return new Promise(resolve => listeners.push({ match, resolve })); },
+    async goto(url) {
+      assert.equal(url, 'http://localhost:3000/learning/textbooks?' + directoryQuery);
+      emit(response(contentsUrl, contents(false)));
+      return { status: () => 200 };
+    },
+    getByRole(role, { name }) {
+      if (role === 'button') {
+        assert.equal(name, '完整目录');
+        return { count: async () => 1, click: async () => trace.push('full directory') };
+      }
+      assert.equal(role, 'region');
+      assert.equal(name, '完整目录');
+      return { locator(selector) {
+        assert.equal(selector, `a[href="${courseHref}"]`);
+        return { first: () => ({ getAttribute: async () => courseHref, click: async () => {
+          trace.push('clicked exact lesson');
+          emit(response('http://localhost:3000' + launchPath, launchPayload, { method: 'POST' }));
+        } }) };
+      } };
+    },
+    locator: () => ({ waitFor: async () => {}, getAttribute: async () => 'http://localhost:3101/classroom/' + room,
+      contentFrame: () => classroom }),
+  };
+  const result = await observePlayback({ contentKey, classroomId: room, directoryQuery, nodeId: 'part-b',
+    directoryAccessPolicyVersion: 2 }, { readFixture: async () => ({ cookies: [] }), launchBrowser: async () => ({
+    newContext: async () => ({ addInitScript: async () => {}, newPage: async () => page }), close: async () => trace.push('close'),
+  }) });
+  assert.deepEqual(trace, ['full directory', 'clicked exact lesson', 'start', 'recorded audio played', 'close']);
+  assert.equal(result.directoryAccessPolicyVersion, 2);
+  assert.equal(result.directoryHref, courseHref);
+  assert.equal(result.classroomPath, '/classroom/' + room);
+  assert.deepEqual(result.launchBinding, { editionId: 'pep-chinese-g1', revisionId: 'review-1', unitId: 'unit-1',
+    contentKey, entry: 'part-b', method: 'POST', path: launchPath, httpStatus: 200 });
+  assert.equal(result.mode, 'student-launch');
+  assert.equal(result.audioSha256, sha);
+  assert.equal(result.audioBytes, raw.length);
+});
+
+test('published policy rejects previews and direct launches before touching the fixture or Chrome', async () => {
+  const noFixture = { readFixture: async () => assert.fail('Published mode must reject before loading a fixture'),
+    launchBrowser: async () => assert.fail('Published mode must reject before starting Chrome') };
+  await assert.rejects(observePlayback({ previewStage: 'lesson-test', directoryAccessPolicyVersion: 2 }, noFixture),
+    /requires a real textbook lesson and directory/);
+  await assert.rejects(observePlayback({ contentKey, classroomId: 'tbpub_' + contentKey.slice(0, 24),
+    directoryAccessPolicyVersion: 2 }, noFixture), /requires a real textbook lesson and directory/);
+});
+
 const previewStage = 'lesson-exact';
 const previewApi = `http://localhost:3100/api/classroom?id=${previewStage}`;
 const audioBytes = Buffer.from('fixture audio');

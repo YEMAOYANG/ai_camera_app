@@ -25,7 +25,7 @@
       "file": "assets/bathroom-three-uses.png"
     },
     "cat-planting-cards": {
-      "file": "assets/cat-planting-cards.png"
+      "file": "assets/cat-planting-cards-v2.png"
     },
     "delivery-backdrop": {
       "file": "assets/delivery-backdrop.png"
@@ -79,7 +79,7 @@
       "file": "assets/map-cat-dream.png"
     },
     "map-cat-pit": {
-      "file": "assets/map-cat-pit.png"
+      "file": "assets/map-cat-pit-v2.png"
     },
     "map-corn-harvest": {
       "file": "assets/map-corn-harvest.png"
@@ -892,7 +892,7 @@
           "say": "小猫也想种。它把一条鱼放进土坑。"
         },
         {
-          "say": "找到小猫趴在土坑边的画面。"
+          "say": "找到小猫在土坑外看鱼的画面。"
         },
         {
           "spotlight": "point-4"
@@ -1227,12 +1227,12 @@
         },
         {
           "id": "connected-words",
-          "question": "听，雨停后，姐姐在湿石路上跑，听见弟弟的笑声。哪组图把这件事讲完整？",
+          "question": "听，姐姐在湿石路上跑，听见弟弟的笑声。哪幅图把这件事讲完整？",
           "skill": "connected-sentences",
           "answer": [
             "C"
           ],
-          "analysis": "两幅都在雨后湿石路上，前面姐姐跑，后面弟弟笑，是相连的一件事。",
+          "analysis": "同一幅画里，姐姐在湿石路上跑，弟弟在旁边笑，画面把这件事连起来了。",
           "options": {
             "A": {
               "label": "雨伞和书桌",
@@ -1255,7 +1255,7 @@
               "visual": {
                 "kind": "asset",
                 "image": "quiz-3-c",
-                "alt": "雨后湿石路上姐姐跑步和旁边弟弟笑"
+                "alt": "湿石路上姐姐跑步，旁边弟弟笑"
               }
             }
           }
@@ -1332,27 +1332,27 @@
         },
         {
           "id": "put-the-picture-after",
-          "question": "小鹿把果篮放在门边，再抬手敲门。放下果篮那张之后接哪张？",
+          "question": "听，小鹿先把果篮放在门边，再抬手敲门。两步做完后，最后是哪幅画面？",
           "skill": "story-pictures",
           "answer": [
             "C"
           ],
-          "analysis": "听到放下果篮后再敲门。篮子在地上，小鹿抬手敲门。",
+          "analysis": "先放果篮，再敲门。最后果篮留在地上，小鹿正抬手敲门。",
           "options": {
             "A": {
-              "label": "提篮走来",
+              "label": "提篮站在门前",
               "visual": {
                 "kind": "asset",
                 "image": "quiz-6-a",
-                "alt": "小鹿提着篮子刚到门前"
+                "alt": "小鹿提篮站在门前"
               }
             },
             "B": {
-              "label": "拿篮离开",
+              "label": "提篮迈步",
               "visual": {
                 "kind": "asset",
                 "image": "quiz-6-b",
-                "alt": "小鹿提篮从门口往外走"
+                "alt": "小鹿提篮迈步"
               }
             },
             "C": {
@@ -1409,7 +1409,7 @@
       "template": "picture-points",
       "data": {
         "title": "带着画面和词语去讲",
-        "picture": "family-reading",
+        "picture": "cat-planting-cards",
         "points": [
           "认词并说用途",
           "写清顺序",
@@ -1447,6 +1447,21 @@
         },
         {
           "say": "借六幅图讲小猫种鱼，让听的人听清先后。"
+        },
+        {
+          "say": "我把这些图连起来讲。你听听，能不能记住谁做了什么。"
+        },
+        {
+          "say": "小猫先看见人种玉米，后来又看见人收玉米。"
+        },
+        {
+          "say": "接着，它看见人种花生，后来人又收了花生。"
+        },
+        {
+          "say": "小猫也想这样做。它把一条鱼放进土坑，盼着收到一篮鱼。"
+        },
+        {
+          "say": "我把谁做什么按顺序连起来，听的人就能把故事讲回来。"
         },
         {
           "spotlight": "point-4"

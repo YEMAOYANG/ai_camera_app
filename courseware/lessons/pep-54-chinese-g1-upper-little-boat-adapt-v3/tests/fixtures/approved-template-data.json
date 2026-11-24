@@ -1,0 +1,521 @@
+{
+  "shape-snake": {
+    "template": "compareSnake",
+    "templateVersion": 1,
+    "priorSourceSha256": "f4a8a902854a18cafa3fc103eb2a48002a4b9112ffa51215c33cc50e2ed9d11f",
+    "configuration": {
+      "voiceLead": true,
+      "art": {
+        "backdrop": "__IMG:snake-backdrop__",
+        "frames": [
+          "__IMG:snake-head__",
+          "__IMG:snake-body__",
+          "__IMG:snake-tail__"
+        ],
+        "icons": {
+          "shape-moon": "__IMG:shape-moon__",
+          "shape-boat": "__IMG:shape-boat__",
+          "moon-tilted": "__IMG:shape-crescent-side__",
+          "shape-boat-side": "__IMG:shape-boat-side__",
+          "shape-disc": "__IMG:shape-disc__",
+          "shape-rounded": "__IMG:shape-rounded__",
+          "shape-straight": "__IMG:shape-straight__"
+        },
+        "sticker": "__IMG:boat-reward__"
+      },
+      "doneText": "你抓住了弯边和两个尖端！",
+      "cues": [
+        {
+          "goal": "shape-goal",
+          "hint": "shape-hint",
+          "hint2": "shape-help",
+          "praise": "shape-praise"
+        },
+        {
+          "goal": "shape-goal",
+          "hint": "shape-hint",
+          "hint2": "shape-help",
+          "praise": "shape-praise"
+        },
+        {
+          "goal": "shape-goal",
+          "hint": "shape-hint",
+          "hint2": "shape-help",
+          "praise": "shape-praise"
+        }
+      ],
+      "levels": [
+        {
+          "start": "shape-moon",
+          "seconds": 0.82,
+          "walls": [],
+          "groups": {
+            "shape-moon": "curved-two-points",
+            "shape-boat": "curved-two-points",
+            "moon-tilted": "curved-two-points",
+            "shape-boat-side": "curved-two-points"
+          },
+          "rounds": [
+            {
+              "relation": "match",
+              "foods": [
+                [
+                  6,
+                  3,
+                  "shape-boat"
+                ],
+                [
+                  7,
+                  4,
+                  "shape-disc"
+                ]
+              ]
+            }
+          ],
+          "hints": [
+            "先沿边比一比，再回头找它的两个端头。",
+            "边线要弯，两个端头都要尖。再看哪张两个条件都够。"
+          ],
+          "labels": {
+            "shape-moon": "弯月",
+            "shape-boat": "尖头小船",
+            "moon-tilted": "转过的弯月",
+            "shape-boat-side": "转过的尖船",
+            "shape-disc": "圆盘",
+            "shape-rounded": "圆头弯片",
+            "shape-straight": "直纸梭"
+          }
+        },
+        {
+          "start": "shape-moon",
+          "seconds": 0.67,
+          "walls": [
+            [
+              4,
+              2
+            ]
+          ],
+          "groups": {
+            "shape-moon": "curved-two-points",
+            "shape-boat": "curved-two-points",
+            "moon-tilted": "curved-two-points",
+            "shape-boat-side": "curved-two-points"
+          },
+          "rounds": [
+            {
+              "relation": "match",
+              "foods": [
+                [
+                  5,
+                  3,
+                  "moon-tilted"
+                ],
+                [
+                  7,
+                  4,
+                  "shape-rounded"
+                ]
+              ]
+            },
+            {
+              "relation": "match",
+              "foods": [
+                [
+                  3,
+                  2,
+                  "shape-boat"
+                ],
+                [
+                  7,
+                  2,
+                  "shape-disc"
+                ],
+                [
+                  6,
+                  4,
+                  "shape-rounded"
+                ]
+              ]
+            }
+          ],
+          "hints": [
+            "先沿边比一比，再回头找它的两个端头。",
+            "边线要弯，两个端头都要尖。再看哪张两个条件都够。"
+          ],
+          "labels": {
+            "shape-moon": "弯月",
+            "shape-boat": "尖头小船",
+            "moon-tilted": "转过的弯月",
+            "shape-boat-side": "转过的尖船",
+            "shape-disc": "圆盘",
+            "shape-rounded": "圆头弯片",
+            "shape-straight": "直纸梭"
+          }
+        },
+        {
+          "start": "shape-moon",
+          "seconds": 0.55,
+          "walls": [
+            [
+              4,
+              2
+            ],
+            [
+              6,
+              3
+            ]
+          ],
+          "groups": {
+            "shape-moon": "curved-two-points",
+            "shape-boat": "curved-two-points",
+            "moon-tilted": "curved-two-points",
+            "shape-boat-side": "curved-two-points"
+          },
+          "rounds": [
+            {
+              "relation": "match",
+              "foods": [
+                [
+                  5,
+                  3,
+                  "shape-boat-side"
+                ],
+                [
+                  7,
+                  4,
+                  "shape-straight"
+                ],
+                [
+                  3,
+                  4,
+                  "shape-rounded"
+                ]
+              ]
+            },
+            {
+              "relation": "match",
+              "foods": [
+                [
+                  3,
+                  2,
+                  "shape-boat"
+                ],
+                [
+                  7,
+                  2,
+                  "shape-rounded"
+                ],
+                [
+                  8,
+                  4,
+                  "shape-straight"
+                ]
+              ]
+            },
+            {
+              "relation": "match",
+              "foods": [
+                [
+                  7,
+                  1,
+                  "moon-tilted"
+                ],
+                [
+                  2,
+                  4,
+                  "shape-straight"
+                ],
+                [
+                  2,
+                  2,
+                  "shape-disc"
+                ]
+              ]
+            }
+          ],
+          "hints": [
+            "先沿边比一比，再回头找它的两个端头。",
+            "边线要弯，两个端头都要尖。再看哪张两个条件都够。"
+          ],
+          "labels": {
+            "shape-moon": "弯月",
+            "shape-boat": "尖头小船",
+            "moon-tilted": "转过的弯月",
+            "shape-boat-side": "转过的尖船",
+            "shape-disc": "圆盘",
+            "shape-rounded": "圆头弯片",
+            "shape-straight": "直纸梭"
+          }
+        }
+      ]
+    }
+  },
+  "phrase-delivery": {
+    "template": "listenDelivery",
+    "templateVersion": 1,
+    "priorSourceSha256": "42afb77b8088a91d24e0db158b2d4ce8af8e5e6aa6a7fcf9c5f8d5fd2b295159",
+    "configuration": {
+      "voiceLead": true,
+      "stepVoiceLead": true,
+      "art": {
+        "backdrop": "__IMG:delivery-backdrop__",
+        "frames": [
+          "__IMG:delivery-cart__",
+          "__IMG:delivery-cart-load__",
+          "__IMG:delivery-glider__"
+        ],
+        "icons": {
+          "parcel-yellow-leaf": "__IMG:parcel-yellow-leaf__",
+          "parcel-green-leaf": "__IMG:parcel-green-leaf__",
+          "parcel-red-scarf": "__IMG:parcel-red-scarf__",
+          "parcel-blue-scarf": "__IMG:parcel-blue-scarf__",
+          "parcel-blue-cap": "__IMG:parcel-blue-cap__",
+          "recipient-rabbit": "__IMG:recipient-rabbit__",
+          "recipient-turtle": "__IMG:recipient-turtle__",
+          "recipient-cat": "__IMG:recipient-cat__"
+        },
+        "sticker": "__IMG:boat-reward__"
+      },
+      "doneText": "每份东西都送对了！",
+      "cues": [
+        {
+          "goal": "take-yellow",
+          "hint": "parcel-hint",
+          "hint2": "parcel-help",
+          "praise": "parcel-praise",
+          "steps": [
+            "take-yellow",
+            "give-rabbit"
+          ]
+        },
+        {
+          "goal": "take-red",
+          "hint": "parcel-hint",
+          "hint2": "parcel-help",
+          "praise": "parcel-praise",
+          "steps": [
+            "take-red",
+            "give-turtle",
+            "take-yellow",
+            "give-cat"
+          ]
+        },
+        {
+          "goal": "take-blue",
+          "hint": "parcel-hint",
+          "hint2": "parcel-help",
+          "praise": "parcel-praise",
+          "steps": [
+            "take-blue",
+            "give-cat",
+            "take-cap",
+            "give-turtle",
+            "take-red",
+            "give-rabbit"
+          ]
+        }
+      ],
+      "levels": [
+        {
+          "pickup": [
+            [
+              "parcel-yellow-leaf",
+              5
+            ],
+            [
+              "parcel-green-leaf",
+              2
+            ]
+          ],
+          "drop": [
+            [
+              "recipient-rabbit",
+              5
+            ],
+            [
+              "recipient-turtle",
+              2
+            ]
+          ],
+          "orders": [
+            [
+              "parcel-yellow-leaf",
+              "recipient-rabbit"
+            ]
+          ],
+          "lanes": [
+            {
+              "row": 2,
+              "speed": 0.88,
+              "spacing": 5.7,
+              "phase": 0
+            }
+          ],
+          "step": 0.34,
+          "hints": [
+            "重听一遍，听清样子和名字。",
+            "看亮起来的地方，再慢慢靠近。"
+          ],
+          "labels": {
+            "parcel-yellow-leaf": "黄叶",
+            "parcel-green-leaf": "绿叶",
+            "parcel-red-scarf": "红围巾",
+            "parcel-blue-scarf": "蓝围巾",
+            "parcel-blue-cap": "蓝圆帽",
+            "recipient-rabbit": "小兔",
+            "recipient-turtle": "乌龟",
+            "recipient-cat": "小猫"
+          }
+        },
+        {
+          "pickup": [
+            [
+              "parcel-red-scarf",
+              2
+            ],
+            [
+              "parcel-blue-scarf",
+              6
+            ],
+            [
+              "parcel-yellow-leaf",
+              8
+            ]
+          ],
+          "drop": [
+            [
+              "recipient-turtle",
+              1
+            ],
+            [
+              "recipient-cat",
+              5
+            ],
+            [
+              "recipient-rabbit",
+              7
+            ]
+          ],
+          "orders": [
+            [
+              "parcel-red-scarf",
+              "recipient-turtle"
+            ],
+            [
+              "parcel-yellow-leaf",
+              "recipient-cat"
+            ]
+          ],
+          "lanes": [
+            {
+              "row": 1,
+              "speed": -1.25,
+              "spacing": 4.6,
+              "phase": 2
+            },
+            {
+              "row": 3,
+              "speed": 1.36,
+              "spacing": 4.6,
+              "phase": 1
+            }
+          ],
+          "step": 0.28,
+          "hints": [
+            "重听一遍，听清样子和名字。",
+            "看亮起来的地方，再慢慢靠近。"
+          ],
+          "labels": {
+            "parcel-yellow-leaf": "黄叶",
+            "parcel-green-leaf": "绿叶",
+            "parcel-red-scarf": "红围巾",
+            "parcel-blue-scarf": "蓝围巾",
+            "parcel-blue-cap": "蓝圆帽",
+            "recipient-rabbit": "小兔",
+            "recipient-turtle": "乌龟",
+            "recipient-cat": "小猫"
+          }
+        },
+        {
+          "pickup": [
+            [
+              "parcel-blue-scarf",
+              1
+            ],
+            [
+              "parcel-blue-cap",
+              4
+            ],
+            [
+              "parcel-red-scarf",
+              7
+            ]
+          ],
+          "drop": [
+            [
+              "recipient-cat",
+              6
+            ],
+            [
+              "recipient-turtle",
+              2
+            ],
+            [
+              "recipient-rabbit",
+              4
+            ]
+          ],
+          "orders": [
+            [
+              "parcel-blue-scarf",
+              "recipient-cat"
+            ],
+            [
+              "parcel-blue-cap",
+              "recipient-turtle"
+            ],
+            [
+              "parcel-red-scarf",
+              "recipient-rabbit"
+            ]
+          ],
+          "lanes": [
+            {
+              "row": 1,
+              "speed": -1.8,
+              "spacing": 3.9,
+              "phase": 0.7
+            },
+            {
+              "row": 2,
+              "speed": 1.65,
+              "spacing": 4,
+              "phase": 2.2
+            },
+            {
+              "row": 3,
+              "speed": -1.6,
+              "spacing": 3.9,
+              "phase": 1.4
+            }
+          ],
+          "step": 0.22,
+          "hints": [
+            "重听一遍，听清样子和名字。",
+            "看亮起来的地方，再慢慢靠近。"
+          ],
+          "labels": {
+            "parcel-yellow-leaf": "黄叶",
+            "parcel-green-leaf": "绿叶",
+            "parcel-red-scarf": "红围巾",
+            "parcel-blue-scarf": "蓝围巾",
+            "parcel-blue-cap": "蓝圆帽",
+            "recipient-rabbit": "小兔",
+            "recipient-turtle": "乌龟",
+            "recipient-cat": "小猫"
+          }
+        }
+      ]
+    }
+  }
+}

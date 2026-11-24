@@ -1,0 +1,1031 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "数量间的加减关系｜整理和复习",
+  "description": "用独立图书角关系图整理整体、部分、差段、另一组数量和连续两问，结合真实分类与瞄准小游戏。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/teachers/ashu-math-v1.png",
+      "color": "#387362",
+      "persona": "先让孩子指清已知与所求，再沿图说明为什么合起来或去掉。"
+    }
+  },
+  "images": {
+    "two-baskets": {
+      "file": "assets/two-baskets.png"
+    },
+    "covered-part": {
+      "file": "assets/covered-part.png"
+    },
+    "aligned-gap": {
+      "file": "assets/aligned-gap.png"
+    },
+    "same-gap": {
+      "file": "assets/same-gap.png"
+    },
+    "longer-shelf": {
+      "file": "assets/longer-shelf.png"
+    },
+    "shorter-shelf": {
+      "file": "assets/shorter-shelf.png"
+    },
+    "independent-questions": {
+      "file": "assets/independent-questions.png"
+    },
+    "middle-answer": {
+      "file": "assets/middle-answer.png"
+    },
+    "life-comparison": {
+      "file": "assets/life-comparison.png"
+    },
+    "quiz-whole": {
+      "file": "assets/quiz-whole.png"
+    },
+    "quiz-part": {
+      "file": "assets/quiz-part.png"
+    },
+    "quiz-gap": {
+      "file": "assets/quiz-gap.png"
+    },
+    "quiz-larger": {
+      "file": "assets/quiz-larger.png"
+    },
+    "quiz-middle": {
+      "file": "assets/quiz-middle.png"
+    },
+    "quiz-two-questions": {
+      "file": "assets/quiz-two-questions.png"
+    },
+    "sort-whole-1": {
+      "file": "assets/sort-whole-1.png"
+    },
+    "sort-gap-1": {
+      "file": "assets/sort-gap-1.png"
+    },
+    "sort-part-2": {
+      "file": "assets/sort-part-2.png"
+    },
+    "sort-whole-2": {
+      "file": "assets/sort-whole-2.png"
+    },
+    "sort-gap-2": {
+      "file": "assets/sort-gap-2.png"
+    },
+    "sort-part-3a": {
+      "file": "assets/sort-part-3a.png"
+    },
+    "sort-part-3b": {
+      "file": "assets/sort-part-3b.png"
+    },
+    "sort-whole-3": {
+      "file": "assets/sort-whole-3.png"
+    },
+    "sort-gap-3": {
+      "file": "assets/sort-gap-3.png"
+    },
+    "dock-whole": {
+      "file": "assets/dock-whole.png"
+    },
+    "dock-part": {
+      "file": "assets/dock-part.png"
+    },
+    "dock-gap": {
+      "file": "assets/dock-gap.png"
+    },
+    "teacher-14-minus-6": {
+      "file": "assets/teacher-14-minus-6.png"
+    },
+    "child-11-plus-4": {
+      "file": "assets/child-11-plus-4.png"
+    },
+    "smaller-24-minus-7": {
+      "file": "assets/smaller-24-minus-7.png"
+    },
+    "total-24-plus-17": {
+      "file": "assets/total-24-plus-17.png"
+    },
+    "west-35-minus-9": {
+      "file": "assets/west-35-minus-9.png"
+    },
+    "north-26-plus-7": {
+      "file": "assets/north-26-plus-7.png"
+    },
+    "count-2": {
+      "file": "assets/count-2.png"
+    },
+    "count-3": {
+      "file": "assets/count-3.png"
+    },
+    "count-4": {
+      "file": "assets/count-4.png"
+    },
+    "count-5": {
+      "file": "assets/count-5.png"
+    },
+    "count-6": {
+      "file": "assets/count-6.png"
+    },
+    "count-7": {
+      "file": "assets/count-7.png"
+    },
+    "count-8": {
+      "file": "assets/count-8.png"
+    },
+    "count-10": {
+      "file": "assets/count-10.png"
+    },
+    "count-12": {
+      "file": "assets/count-12.png"
+    },
+    "count-15": {
+      "file": "assets/count-15.png"
+    },
+    "count-17": {
+      "file": "assets/count-17.png"
+    },
+    "count-19": {
+      "file": "assets/count-19.png"
+    },
+    "count-26": {
+      "file": "assets/count-26.png"
+    },
+    "count-31": {
+      "file": "assets/count-31.png"
+    },
+    "count-33": {
+      "file": "assets/count-33.png"
+    },
+    "count-41": {
+      "file": "assets/count-41.png"
+    },
+    "count-42": {
+      "file": "assets/count-42.png"
+    },
+    "quiz-pair-a": {
+      "file": "assets/quiz-pair-a.png"
+    },
+    "quiz-pair-b": {
+      "file": "assets/quiz-pair-b.png"
+    },
+    "quiz-pair-c": {
+      "file": "assets/quiz-pair-c.png"
+    },
+    "library-cart": {
+      "file": "assets/library-cart.png"
+    },
+    "library-marble": {
+      "file": "assets/library-marble.png"
+    },
+    "library-reward": {
+      "file": "assets/library-reward.png"
+    },
+    "sort-start": {
+      "file": "assets/sort-start.png"
+    },
+    "marble-start": {
+      "file": "assets/marble-start.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "two-baskets-one-total",
+      "type": "slide",
+      "title": "两篮都放进问号的范围",
+      "template": "title-picture",
+      "data": {
+        "title": "两篮都放进问号的范围",
+        "picture": "two-baskets"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图书角有两篮书。蓝卡是四本，橙卡是六本。"
+        },
+        {
+          "say": "看上面的长括号，它从蓝篮一直抱到橙篮。"
+        },
+        {
+          "say": "问号要找两篮合起来的数量，两部分都在里面。"
+        },
+        {
+          "say": "我保留四本，再接进六本。两部分合起来用加法。"
+        },
+        {
+          "say": "四加六是十。十本表示两篮合起来的全部。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "请指四本那块，再指六本那块，最后划过大括号。"
+        },
+        {
+          "say": "先看问号抱住多大范围。这里抱住的是全部。"
+        },
+        {
+          "say": "换成两盒积木也一样。求合计，就把两部分相加。"
+        }
+      ]
+    },
+    {
+      "key": "find-the-covered-part",
+      "type": "slide",
+      "title": "从全部里找回另一部分",
+      "template": "title-picture",
+      "data": {
+        "title": "从全部里找回另一部分",
+        "picture": "covered-part"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这十本书里借出四本。大括号上的十是全部。"
+        },
+        {
+          "say": "四本这块已知，另一块是问号，问留下多少本。"
+        },
+        {
+          "say": "我从十本里拿开四本，留下的正好是所求的部分。"
+        },
+        {
+          "say": "整体减去已知部分，就能找回另一部分。列十减四。"
+        },
+        {
+          "say": "十减四是六。右边这块留下的部分有六本。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "把四本放回去。六加四又成为十，和原来一致。"
+        },
+        {
+          "say": "检查时，看两个部分能不能重新合成整体。"
+        },
+        {
+          "say": "先找问号。问全部与问一个部分，所求范围不同。"
+        }
+      ]
+    },
+    {
+      "key": "line-up-and-see-the-gap",
+      "type": "slide",
+      "title": "对齐以后看多出的一段",
+      "template": "title-picture",
+      "data": {
+        "title": "对齐以后看多出的一段",
+        "picture": "aligned-gap"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "橙架九本，蓝架六本。两条图从同一边排齐。"
+        },
+        {
+          "say": "看蓝条末尾，橙条到这里的一段也有六本。"
+        },
+        {
+          "say": "橙条再向右多出一段。问多几本，就是找这一段。"
+        },
+        {
+          "say": "从九本里去掉相同的六本，剩下的才是差。"
+        },
+        {
+          "say": "九减六是三。两架相差三本，问号只指这段。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "六本加上多出的三本，正好到九，关系接得上。"
+        },
+        {
+          "say": "一只手按住相同部分，另一只手指多出的段。"
+        },
+        {
+          "say": "先对齐再找差。用较大的数减去较小的数。"
+        }
+      ]
+    },
+    {
+      "key": "one-gap-several-questions",
+      "type": "slide",
+      "title": "换一种问法，还是同一段",
+      "template": "title-picture",
+      "data": {
+        "title": "换一种问法，还是同一段",
+        "picture": "same-gap"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "还是九本和六本。右边相差的一段是三本。"
+        },
+        {
+          "say": "问橙架多几本，指这段三本。问蓝架少几也指它。"
+        },
+        {
+          "say": "说法换了，两条图之间空出的那段没有换。"
+        },
+        {
+          "say": "给蓝架添三本，就能一样多。六加三正好到九。"
+        },
+        {
+          "say": "橙架拿走三本，也能一样多。九减三正好到六。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这里问多几、少几、补几、拿走几，都在找差。"
+        },
+        {
+          "say": "请指这段三本，再选一种问法，说给大人听。"
+        },
+        {
+          "say": "把三本放回图里试试，看看能不能正好接齐。"
+        }
+      ]
+    },
+    {
+      "key": "sort-the-unknown",
+      "type": "interactive",
+      "title": "把问同一个量的图卡送到一起",
+      "page": "sort-the-unknown",
+      "widgetType": "game",
+      "startImage": "sort-start",
+      "script": [
+        {
+          "say": "先听我搬一张图卡，再由你按问号的位置分类。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#relationship-card"
+        },
+        {
+          "say": "旁边放大附近的卡和托盘。先看它们的问号。"
+        },
+        {
+          "say": "这张卡是四本和六本。问号在上面，抱住两部分。"
+        },
+        {
+          "say": "它问整体。托盘样图也问整体，数字可以不同。"
+        },
+        {
+          "highlight": "#relationship-dock"
+        },
+        {
+          "say": "把问整体的卡推到问整体的托盘，先安排路线。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "箭头让小车走到卡后面，再推过去，等它真的进盘。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "卡已进对应托盘。问两部分合计，找的是整体。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "现在进度清零，交给你。新卡七本和八本，先看问号。"
+        },
+        {
+          "say": "这张卡已知四本和六本，问上面整段的合计。"
+        },
+        {
+          "say": "新卡七本和八本。看问号范围，再找同类托盘。"
+        },
+        {
+          "say": "三张卡分别问整体、另一部分和差，按所求分类。"
+        },
+        {
+          "say": "同一种关系会有多张。数字换了，问的量仍可同类。"
+        },
+        {
+          "say": "指问号：它抱住全部、一部分，还是相差的段？"
+        },
+        {
+          "say": "对照托盘样图，再退到卡后面，留出能推过去的路。"
+        },
+        {
+          "say": "这组卡已分类完成。同类看所求的量，数字可以不同。"
+        }
+      ],
+      "gameAudio": {
+        "sort-teacher": "sort-the-unknown-15",
+        "sort-first": "sort-the-unknown-16",
+        "sort-next": "sort-the-unknown-17",
+        "sort-last": "sort-the-unknown-18",
+        "sort-hint": "sort-the-unknown-19",
+        "sort-help": "sort-the-unknown-20",
+        "sort-praise": "sort-the-unknown-21"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "build-the-longer-shelf",
+      "type": "slide",
+      "title": "求更长的一层，要把多出的接上",
+      "template": "title-picture",
+      "data": {
+        "title": "求更长的一层，要把多出的接上",
+        "picture": "longer-shelf"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "蓝架二十四本，比橙架少七本。橙架有多少本？"
+        },
+        {
+          "say": "蓝架说自己少，说明橙架比它多，所求在长的一边。"
+        },
+        {
+          "say": "沿蓝条走到末尾。橙架相同的一段也是二十四本。"
+        },
+        {
+          "say": "橙架又接出七本。问整层，相同和多出都要算。"
+        },
+        {
+          "say": "从二十四再添七，所以用二十四加七。"
+        },
+        {
+          "say": "先添六到三十，再添剩下一，得到三十一。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "橙架三十一本。它应该比蓝架长，和图相符。"
+        },
+        {
+          "say": "用三十一减二十四，看看能不能回到多出的七。"
+        },
+        {
+          "say": "请指橙架说：有同样多的二十四，再多七。"
+        }
+      ]
+    },
+    {
+      "key": "recover-the-shorter-shelf",
+      "type": "slide",
+      "title": "求较短的一层，留下相同的部分",
+      "template": "title-picture",
+      "data": {
+        "title": "求较短的一层，留下相同的部分",
+        "picture": "shorter-shelf"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "橙架三十一本，蓝架少七本。蓝架有多少本？"
+        },
+        {
+          "say": "蓝条较短，对应左边相同的一段。右边多出七。"
+        },
+        {
+          "say": "从三十一本里去掉多出的七，留下相同的部分。"
+        },
+        {
+          "say": "用三十一减七。先减一到三十，再减六。"
+        },
+        {
+          "say": "还剩二十四本。蓝架较短，算出的数也较小。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "把二十四再添七，回到三十一，原关系接上了。"
+        },
+        {
+          "say": "求较长的，接上差段；求较短的，去掉差段。"
+        },
+        {
+          "say": "先指哪层已知、问哪层，再沿图说明加减的理由。"
+        }
+      ]
+    },
+    {
+      "key": "two-questions-share-conditions",
+      "type": "slide",
+      "title": "两个问题都能使用原来的条件",
+      "template": "title-picture",
+      "data": {
+        "title": "两个问题都能使用原来的条件",
+        "picture": "independent-questions"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "橙架九本，蓝架六本。同一张图接连问了两问。"
+        },
+        {
+          "say": "先问合计。把九本和六本合起来，九加六是十五。"
+        },
+        {
+          "say": "再问多几。对齐后看差段，九减六是三。"
+        },
+        {
+          "say": "第二问要用的九和六，一开始的图里就有。"
+        },
+        {
+          "say": "十五是全部。问相差，仍然比较原来的九和六。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这两问都能用原来的条件，各自直接解答。"
+        },
+        {
+          "say": "指一指：两架合计十五，右边差段三。所指范围不同。"
+        },
+        {
+          "say": "接连两问，先查第二问缺不缺条件，再选择用哪些。"
+        }
+      ]
+    },
+    {
+      "key": "carry-the-middle-answer",
+      "type": "slide",
+      "title": "第二问要接住中间的结果",
+      "template": "title-picture",
+      "data": {
+        "title": "第二问要接住中间的结果",
+        "picture": "middle-answer"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "三层书，橙架九本，蓝架少三本，绿架比蓝架多五。"
+        },
+        {
+          "say": "先求蓝架。比九少三，九减三得到六。"
+        },
+        {
+          "say": "把六记在蓝架旁边，它是第一问求出的数量。"
+        },
+        {
+          "say": "再求绿架。沿关系线看，它要和蓝架的六本比较。"
+        },
+        {
+          "say": "相同的六本，再多五本。六加五得到十一。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "若拿九加五，就换了参照。要沿线接住蓝架的六。"
+        },
+        {
+          "say": "回查：六比九少三，十一比六多五，都能接上。"
+        },
+        {
+          "say": "把第二问换成：橙架和蓝架合计多少本？"
+        },
+        {
+          "say": "九本加上刚求出的六本，一共有十五本。"
+        },
+        {
+          "say": "这个六，既能作比较的参照，也能作合计的一部分。"
+        },
+        {
+          "say": "第二问缺的数在第一问里，就先求中间量，再接着用。"
+        }
+      ]
+    },
+    {
+      "key": "aim-at-the-needed-count",
+      "type": "interactive",
+      "title": "看清问的量，再瞄准数量靶",
+      "page": "aim-at-the-needed-count",
+      "widgetType": "game",
+      "startImage": "marble-start",
+      "script": [
+        {
+          "say": "用弹珠找数量。先看关系图问什么，再瞄准数量靶。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#relationship-question"
+        },
+        {
+          "say": "关系题图已放大，数量靶也能在旁边看清。"
+        },
+        {
+          "say": "整体十四本，已知六本。问号在另一部分，问剩多少。"
+        },
+        {
+          "say": "整体去掉已知部分，十四减六是八。找到八这个靶。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "左右箭头调方向，虚线朝着八，再按发射。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "方向调准后再发射。看我把弹珠送到八的靶。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "已经碰到八的靶。十四减六找回的另一部分是八。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "进度归零，用过的靶又能用了。你来算十一和四的合计。"
+        },
+        {
+          "say": "整体十四本，已知六本。问另一部分，用整体减六。"
+        },
+        {
+          "say": "十一和四，问两部分合计。两部分都要算进去。"
+        },
+        {
+          "say": "大架二十四本，小架少七本。求小架，要去掉差段。"
+        },
+        {
+          "say": "小架十七，大架二十四。求合计，两部分都要用上。"
+        },
+        {
+          "say": "东架三十五本，西架少九本。先求西架的实有量。"
+        },
+        {
+          "say": "西架二十六本，北架多七本。接着用西架作参照。"
+        },
+        {
+          "say": "指问号：问全部、相差的段，还是一组实际的数量？"
+        },
+        {
+          "say": "先看关系图，左右调准方向，再按一次发射。"
+        },
+        {
+          "say": "这组数量已配好。请说说这一题先找的是哪个量。"
+        }
+      ],
+      "gameAudio": {
+        "marble-teacher": "aim-at-the-needed-count-15",
+        "marble-first": "aim-at-the-needed-count-16",
+        "marble-smaller": "aim-at-the-needed-count-17",
+        "marble-total": "aim-at-the-needed-count-18",
+        "marble-west": "aim-at-the-needed-count-19",
+        "marble-north": "aim-at-the-needed-count-20",
+        "marble-hint": "aim-at-the-needed-count-21",
+        "marble-help": "aim-at-the-needed-count-22",
+        "marble-praise": "aim-at-the-needed-count-23"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "tell-your-own-book-story",
+      "type": "slide",
+      "title": "让一个比较故事说得完整",
+      "template": "title-picture",
+      "data": {
+        "title": "让一个比较故事说得完整",
+        "picture": "life-comparison"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "最后看十一本和八本。请用两层书讲个比较故事。"
+        },
+        {
+          "say": "先说哪层有多少，再提问。问多几，就指多出的段。"
+        },
+        {
+          "say": "十一减八是三。换成问少几，也指同一段三本。"
+        },
+        {
+          "say": "换个条件：已知短层八本，长层多三本，问长层。"
+        },
+        {
+          "say": "从八本接上三本，八加三是十一。指所问的整层。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先找已知和问号，再看部分、整体或相差关系。"
+        },
+        {
+          "say": "接连两问，再查能直接做，还是要先求中间量。"
+        },
+        {
+          "say": "讲完把答案放回图里试试，让数量和关系都接得上。"
+        }
+      ]
+    },
+    {
+      "key": "library-picture-check",
+      "type": "quiz",
+      "title": "听数量关系，找合适的图",
+      "intro": [
+        "听清已知和问的量，再选图。需要时可以放大。"
+      ],
+      "questions": [
+        {
+          "id": "whole-from-two-baskets",
+          "question": "蓝篮五本，橙篮三本。两篮合起来多少本？",
+          "skill": "whole-from-two-parts",
+          "answer": [
+            "A"
+          ],
+          "analysis": "两篮都在合计范围里，用五加三，得到八本。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-whole",
+            "alt": "两部分五本与三本，上面整段为问号"
+          },
+          "options": {
+            "A": {
+              "label": "八本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-8",
+                "alt": "八本"
+              }
+            },
+            "B": {
+              "label": "两本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-2",
+                "alt": "两本"
+              }
+            },
+            "C": {
+              "label": "五本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-5",
+                "alt": "五本"
+              }
+            }
+          }
+        },
+        {
+          "id": "covered-part-of-twelve",
+          "question": "共十二本，已知五本。另一部分有多少本？",
+          "skill": "part-from-whole",
+          "answer": [
+            "B"
+          ],
+          "analysis": "整体十二去掉已知部分五，十二减五得到七本。七加五又能合成十二。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-part",
+            "alt": "总括号十二，已知部分五，另一部分问号"
+          },
+          "options": {
+            "A": {
+              "label": "十七本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-17",
+                "alt": "十七本"
+              }
+            },
+            "B": {
+              "label": "七本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-7",
+                "alt": "七本"
+              }
+            },
+            "C": {
+              "label": "五本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-5",
+                "alt": "五本"
+              }
+            }
+          }
+        },
+        {
+          "id": "the-unmatched-segment",
+          "question": "橙架九本，蓝架六本。橙架比蓝架多几本？",
+          "skill": "difference-after-alignment",
+          "answer": [
+            "C"
+          ],
+          "analysis": "同样多的六本先配好，九里面剩出三本。用九减六，得到相差三本。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-gap",
+            "alt": "九与六对齐，多出的段标问号"
+          },
+          "options": {
+            "A": {
+              "label": "十五本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-15",
+                "alt": "十五本"
+              }
+            },
+            "B": {
+              "label": "六本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-6",
+                "alt": "六本"
+              }
+            },
+            "C": {
+              "label": "三本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-3",
+                "alt": "三本"
+              }
+            }
+          }
+        },
+        {
+          "id": "find-the-longer-row",
+          "question": "蓝架八本，比橙架少四本。橙架有多少本？",
+          "skill": "reverse-wording-other-group",
+          "answer": [
+            "A"
+          ],
+          "analysis": "橙架是较长的一层，有和蓝架相同的八本，再多四本。八加四是十二。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-larger",
+            "alt": "较少的一层八本，另一层较长，差段四，较长层为问号"
+          },
+          "options": {
+            "A": {
+              "label": "十二本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-12",
+                "alt": "十二本"
+              }
+            },
+            "B": {
+              "label": "四本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-4",
+                "alt": "四本"
+              }
+            },
+            "C": {
+              "label": "八本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-8",
+                "alt": "八本"
+              }
+            }
+          }
+        },
+        {
+          "id": "bring-the-middle-count",
+          "question": "橙架十本，蓝架少三。绿架比蓝架多四，接着用哪个数？",
+          "skill": "intermediate-count-as-new-reference",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二问和蓝架比较，要用第一问刚得到的七本，再加多出的四本。十是第一层的数量，四只是差量。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-middle",
+            "alt": "橙架十本，蓝架比橙架少三本，绿架比蓝架多四本；蓝架与绿架的数量为问号。"
+          },
+          "options": {
+            "A": {
+              "label": "十本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-10",
+                "alt": "十本"
+              }
+            },
+            "B": {
+              "label": "七本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-7",
+                "alt": "七本"
+              }
+            },
+            "C": {
+              "label": "四本",
+              "visual": {
+                "kind": "asset",
+                "image": "count-4",
+                "alt": "四本"
+              }
+            }
+          }
+        },
+        {
+          "id": "two-independent-questions",
+          "question": "九本和六本，先问合计再问相差。哪组算式对？",
+          "skill": "independent-question-conditions",
+          "answer": [
+            "A"
+          ],
+          "analysis": "合计要用九加六得十五，相差要用九减六得三。两问都直接使用原来的九和六。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-two-questions",
+            "alt": "原来的两组九与六，同时问合计和相差"
+          },
+          "options": {
+            "A": {
+              "label": "九加六得十五，九减六得三",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-pair-a",
+                "alt": "九加六得十五，九减六得三"
+              }
+            },
+            "B": {
+              "label": "九加六得十五，十五减六得九",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-pair-b",
+                "alt": "九加六得十五，十五减六得九"
+              }
+            },
+            "C": {
+              "label": "九减六得三，三加六得九",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-pair-c",
+                "alt": "九减六得三，三加六得九"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

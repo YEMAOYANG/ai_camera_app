@@ -74,6 +74,7 @@ def reviewed_result(row, item, page=None):
     result.pop('_confirmedAnswerReview', None)
     result.pop('_confirmedGuidanceReviews', None)
     result.pop('_confirmedTencentReferenceTurns', None)
+    result.pop('_confirmedTalReferenceTurns', None)
     result.pop('_referenceAnswerLayout', None)
     if not isinstance(page, dict):
         return result
@@ -306,6 +307,8 @@ def _reference_layout_valid(result,reference):
 
 def reference_for_correction(result):
     """Source-bound same-question reference, never independent mastery proof."""
+    if result.get('method') == 'tal_answer_box.v1':
+        return result.get('_talReference')
     reference=grading_reference(result)
     if reference is None: return None
     review=result.get('_confirmedAnswerReview')
@@ -524,13 +527,19 @@ def teaching_quality(value, result):
         return _quality('guidance','复用当前小题来源完整且内部一致的批改解析，仅作同题教学订正。',reference['method'])
     # A free follow-up is admitted only from its owned succeeded provider call,
     # reconstructed on each read, not a provider-supplied authority flag.
-    proofs=result.get('_confirmedTencentReferenceTurns')
+    is_tal=result.get('method')=='tal_answer_box.v1'
+    proofs=result.get('_confirmedTalReferenceTurns' if is_tal else '_confirmedTencentReferenceTurns')
     proof=proofs.get(value.get('id')) if isinstance(proofs,dict) else None
-    if (reference is not None and value.get('teachingSource')==FOLLOWUP_SOURCE
+    linked=(reference is not None
             and value.get('referenceDigest')==reference['digest']
             and isinstance(proof,dict) and proof.get('referenceDigest')==reference['digest']
-            and proof.get('replyDigest')==digest({key:value.get(key) for key in ('teacherText','steps','assessment','sourceCheck','mode','message')})
-            and grounded_followup(value,result,reference)):
+            and proof.get('replyDigest')==digest({key:value.get(key) for key in ('teacherText','steps','assessment','sourceCheck','mode','message')}))
+    if is_tal:
+        from services.homework_tal_tutor import TEACHING_SOURCE
+        if linked and value.get('teachingSource')==TEACHING_SOURCE:
+            return _quality('guidance','使用当前原题和已保存的批改参考提供讲解。',TEACHING_SOURCE)
+        return _quality('needs_review', '这份讲解与当前原题保存的批改解析不一致。', 'tal_receipt_lesson_unconfirmed')
+    if linked and value.get('teachingSource')==FOLLOWUP_SOURCE and grounded_followup(value,result,reference):
         return _quality('guidance','依据当前小题已有解析回答追问，不重新认定原卷答案或独立掌握。','tencent_reference_followup.v1')
     if reference is not None and reference['authority']=='provider_consistent':
         return _quality('needs_review','已保存的批改原解析可复用；旧模型重新解题的讲解不能替代当前原解析。','tencent_reference_lesson_superseded')

@@ -70,7 +70,8 @@ export function homeworkQuestionContext(submission: HomeworkSubmission, item: Ho
   page: HomeworkPage | undefined; region: Region | null; focusRegion: Region | null; media: HomeworkQuestionMedia[]; structured: boolean;
 } {
   const original = item.reviewContext, page = submission.pages.find(page => page.id === original?.pageId);
-  const fallbackFocus = original?.grading?.geometryVerified && usable(original.grading.answerRegion) ? original.grading.answerRegion : null;
+  const boxRegion = item.assessmentMethod === "tal_answer_box.v1" ? original?.answerRegion : null;
+  const fallbackFocus = usable(boxRegion) ? boxRegion : original?.grading?.geometryVerified && usable(original.grading.answerRegion) ? original.grading.answerRegion : null;
   const fallbackRegion = original?.grading && !original.grading.geometryVerified ? null : completePreview(requestedRegion ?? original?.region, fallbackFocus);
   const fallback = { page, region: fallbackRegion, focusRegion: fallbackFocus, media: [], structured: false };
   if (!submission.paperStructure) return fallback;

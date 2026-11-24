@@ -19,6 +19,7 @@ import json
 from pathlib import Path
 import time
 
+from content import g7_owner_decisions
 from content.courseware_release import build_release, require, validate_light_release
 from content.textbook_catalog import digest, lesson_section_nodes
 from content.textbook_release import validate_release
@@ -65,10 +66,20 @@ class CoursewarePublishService:
                 require(revision is not None, 'manifest_missing')
                 manifest = self.repository.manifest(revision)
                 require(digest(manifest) == revision['manifest_sha256'], 'manifest_mismatch')
-        inputs = {'identity': identity, 'manifest': manifest, 'body': read('body.json'),
-            'notes': read('official-notes.json'), 'brief': read('brief.json'),
+        decisions_path = root / g7_owner_decisions.FILENAME
+        adjudication_requested = decisions_path.exists() or decisions_path.is_symlink()
+        adjudication = None
+        if adjudication_requested:
+            require(not (root / 'owner-waiver.json').exists() and not (root / 'owner-waiver.json').is_symlink(),
+                    'g7_owner_decisions_conflict_with_waiver')
+            raw, reviewed = g7_owner_decisions.read_inputs(body=root / 'body.json', notes=root / 'official-notes.json',
+                verification=root / 'verification.json', decisions=decisions_path)
+        else:
+            reviewed = {'body': read('body.json'), 'notes': read('official-notes.json')}
+        inputs = {'identity': identity, 'manifest': manifest, 'body': reviewed['body'],
+            'notes': reviewed['notes'], 'brief': read('brief.json'),
             'receipt': read('audit-receipt.json'), 'playReceipt': read('play-receipt.json'),
-            'verification': read('verification.json'),
+            'verification': reviewed['verification'] if adjudication_requested else read('verification.json'),
             'ownerWaiver': read_optional('owner-waiver.json'),
             'roster': read('roster.json'), 'confirmation': confirmation if confirmation is not None else identity.get('confirmation')}
         media_dir = root / 'media'
@@ -77,14 +88,20 @@ class CoursewarePublishService:
         for path in sorted(media_dir.iterdir()):
             require(path.is_file() and not path.is_symlink(), 'media_invalid')
             media[path.name] = path.read_bytes()
+        if adjudication_requested:
+            adjudication = g7_owner_decisions.validate(raw, reviewed, identity, media_dir)
         inputs['media'] = media
         grade = manifest.get('gradeCode', '')
         grade = int(grade.split('_')[1]) if grade.startswith('primary_') and grade.split('_')[1].isdigit() else None
         issues = self.checker(inputs['body'], media_dir, notes=inputs['notes'], roster=inputs['roster'],
             receipt=inputs['receipt'], play_receipt=inputs['playReceipt'], verification=inputs['verification'],
             grade=grade, teaching=True, require_play=True)
-        inputs['gateIssues'] = self.apply_g7_owner_waiver(
-            issues, inputs['ownerWaiver'], inputs['body'], inputs['notes'], inputs['verification'])
+        if adjudication is None:
+            inputs['gateIssues'] = self.apply_g7_owner_waiver(
+                issues, inputs['ownerWaiver'], inputs['body'], inputs['notes'], inputs['verification'])
+        else:
+            inputs['gateIssues'] = g7_owner_decisions.apply_to_issues(issues, adjudication)
+            inputs['ownerAdjudication'] = adjudication
         return inputs
 
     def check(self, lesson_dir, *, confirmation=None):

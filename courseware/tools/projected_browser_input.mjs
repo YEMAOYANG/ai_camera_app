@@ -11,7 +11,7 @@ function readTarget(element) {
   return { point, viewport: { width: window.innerWidth, height: window.innerHeight } };
 }
 
-function readParentProjection(element, child) {
+export function readParentProjection(element, child) {
   for (let node = element; node; node = node.parentElement) {
     const style = getComputedStyle(node);
     if (style.rotate && style.rotate !== 'none') return null;
@@ -41,7 +41,7 @@ function readParentProjection(element, child) {
   const contentHeight = css.boxSizing === 'border-box' ? height - vertical : height;
   const { point, viewport } = child;
   if (Math.min(contentWidth, contentHeight, rect.width, rect.height, viewport.width, viewport.height) <= 0 ||
-      point.x < 0 || point.x >= viewport.width || point.y < 0 || point.y >= viewport.height) return null;
+      (!child.measureOnly && (point.x < 0 || point.x >= viewport.width || point.y < 0 || point.y >= viewport.height))) return null;
   const scaleX = rect.width / (contentWidth + horizontal);
   const scaleY = rect.height / (contentHeight + vertical);
   const contentBox = {
@@ -50,6 +50,8 @@ function readParentProjection(element, child) {
     width: contentWidth * scaleX,
     height: contentHeight * scaleY,
   };
+  const parentViewport = { width: window.innerWidth, height: window.innerHeight };
+  if (child.measureOnly) return { viewport: parentViewport, contentBox };
   const projected = {
     x: contentBox.left + point.x * contentBox.width / viewport.width,
     y: contentBox.top + point.y * contentBox.height / viewport.height,
@@ -57,7 +59,7 @@ function readParentProjection(element, child) {
   if (document.elementFromPoint(projected.x, projected.y) !== element) return null;
   return {
     point: projected,
-    viewport: { width: window.innerWidth, height: window.innerHeight },
+    viewport: parentViewport,
     contentBox,
   };
 }

@@ -1,0 +1,566 @@
+{
+  "kind": "target-picture-plan",
+  "frozenAt": "2026-11-23T10:37:27.390126+00:00",
+  "sourceAssetRecord": {
+    "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/asset-sources.json",
+    "sha256": "0a0133ab6d2835fe051d6ae4e6d66a050ce1d383c987ecd4ad986f6ce1825557",
+    "bytes": 23636
+  },
+  "reuseExistingRegisteredArt": true,
+  "newGenerationRequests": 0,
+  "fullInheritedPrompts": "asset-sources.json inputs contains the original full ImageGen prompts and atlas SHA; diagrams.py is the exact precise drawing source.",
+  "entries": [
+    {
+      "id": "yard",
+      "targetScenes": [],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/yard.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/yard.png",
+        "sha256": "7f9177d1b6f853f7e497178c4b9102dc3900787b1bb579d58510929c3e69f510",
+        "bytes": 381373
+      }
+    },
+    {
+      "id": "dog",
+      "targetScenes": [],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/dog.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/dog.png",
+        "sha256": "e45b220cc67f226c58b35f7ad2dbb18a39cd7daad6122b664ba958dfedb8ffe9",
+        "bytes": 379645
+      }
+    },
+    {
+      "id": "friends",
+      "targetScenes": [],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/friends.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/friends.png",
+        "sha256": "e807ee8f3a71c8b8e144537dd0702efc069331f44e629d94a7f954e99cb24cd6",
+        "bytes": 382927
+      }
+    },
+    {
+      "id": "hand-shadow",
+      "targetScenes": [
+        "scene-p07"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/hand-shadow.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/hand-shadow.png",
+        "sha256": "5c5d71147e636df569c5da09c443f49fa895c930596aec676e97c2b089bc39cf",
+        "bytes": 151784
+      }
+    },
+    {
+      "id": "rover",
+      "targetScenes": [
+        "scene-p05"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/rover.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/rover.png",
+        "sha256": "988735c2e778837a68f5914d852f10439fb19c751f67f36c3ede02ec460bc3a1",
+        "bytes": 72492
+      }
+    },
+    {
+      "id": "rover-carry",
+      "targetScenes": [
+        "scene-p05"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/rover-carry.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/rover-carry.png",
+        "sha256": "ec76eaa276ab03f0bfcd85343153483ea6cee0d81fad329757f885588e2aa732",
+        "bytes": 82813
+      }
+    },
+    {
+      "id": "patrol",
+      "targetScenes": [
+        "scene-p05"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/patrol.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/patrol.png",
+        "sha256": "17f4aacf75d4e25eb1799686b17593479ef24d155351b54584de269ca4778114",
+        "bytes": 82202
+      }
+    },
+    {
+      "id": "lamp",
+      "targetScenes": [
+        "scene-p07"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/lamp.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/lamp.png",
+        "sha256": "ceb9dd62c05bc9cef27dc0a23dc630845172d1b03fa94a244da5ae62476e4c82",
+        "bytes": 50927
+      }
+    },
+    {
+      "id": "leaf",
+      "targetScenes": [
+        "scene-p05"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/leaf.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/leaf.png",
+        "sha256": "c4cd76d38a3ad40a9bde5d9cd1164989eb3c19f31f17f1ed9c7397c243790c69",
+        "bytes": 66315
+      }
+    },
+    {
+      "id": "bell",
+      "targetScenes": [
+        "scene-p05"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/bell.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/bell.png",
+        "sha256": "1e02c32399dab5570bd4fdffa431ab35c2d5548850e9ba4ac8277dd61f366bbd",
+        "bytes": 50370
+      }
+    },
+    {
+      "id": "bookmark",
+      "targetScenes": [
+        "scene-p05"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/bookmark.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/bookmark.png",
+        "sha256": "b78aae0d2d82a928d960bac40f324be65b19033c2c80e7591a037218e10492d9",
+        "bytes": 74876
+      }
+    },
+    {
+      "id": "station-front",
+      "targetScenes": [
+        "scene-p05"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/station-front.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/station-front.png",
+        "sha256": "3c80fcbe1f880cdf41532686ee144cec812ed368e12d94414aaebde51f5d01c0",
+        "bytes": 9741
+      }
+    },
+    {
+      "id": "station-back",
+      "targetScenes": [
+        "scene-p05"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/station-back.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/station-back.png",
+        "sha256": "ddef288f22b3d36b0b8537432f835d059b4efd9700775a8bbb8f3c10d9aab745",
+        "bytes": 9747
+      }
+    },
+    {
+      "id": "station-left",
+      "targetScenes": [
+        "scene-p05"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/station-left.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/station-left.png",
+        "sha256": "f86ff0ad31cfecd56789ca509d6a4d28686e20b486f3c8829c00c8a5fb901556",
+        "bytes": 9786
+      }
+    },
+    {
+      "id": "station-right",
+      "targetScenes": [
+        "scene-p05"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/station-right.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/station-right.png",
+        "sha256": "44f0f913600a215af8e5beb80000776cf96bc848cbdd0cad51ac01410421fb56",
+        "bytes": 9788
+      }
+    },
+    {
+      "id": "direction-map",
+      "targetScenes": [
+        "scene-p05"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/direction-map.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/direction-map.png",
+        "sha256": "9ec06fa99ce63fbcc4fdf20e2d9fc7ec813a876440851144020d2aec9386dc75",
+        "bytes": 14810
+      }
+    },
+    {
+      "id": "write-left-right",
+      "targetScenes": [],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/write-left-right.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/write-left-right.png",
+        "sha256": "376feb523e494e92e825ba2ec58be48122035d9910bc071c929fdec8162a7541",
+        "bytes": 7368
+      }
+    },
+    {
+      "id": "write-at-me",
+      "targetScenes": [],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/write-at-me.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/write-at-me.png",
+        "sha256": "2575dc72a3d2ed1b2285dcce6d8e93254d1fd57354ac37a87568c56c95e970fc",
+        "bytes": 9410
+      }
+    },
+    {
+      "id": "front-choice-a",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/front-choice-a.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/front-choice-a.png",
+        "sha256": "106d8cc1ac48ecdea8eaa536ab2d81c6cfd278100cf61761970630b8e9d01420",
+        "bytes": 10533
+      }
+    },
+    {
+      "id": "front-choice-b",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/front-choice-b.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/front-choice-b.png",
+        "sha256": "c21eaf38975c2a4250315e5d5bf1a5952454dde458e5dcf0a969059d9e8780ce",
+        "bytes": 10511
+      }
+    },
+    {
+      "id": "front-choice-c",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/front-choice-c.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/front-choice-c.png",
+        "sha256": "9af734592634eb40a33e64f18f9b0795e12f2f6a3714222ec7b9de248cdc949f",
+        "bytes": 10513
+      }
+    },
+    {
+      "id": "left-choice-a",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/left-choice-a.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/left-choice-a.png",
+        "sha256": "2013c04fa0e72f9dc990602578044c408e0079333fa9ff154a849ac8e148cd37",
+        "bytes": 11737
+      }
+    },
+    {
+      "id": "left-choice-b",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/left-choice-b.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/left-choice-b.png",
+        "sha256": "7caf127e39cde0f64fbd74ec12ac5e579766e4a26f90bd5181016250454f3d3f",
+        "bytes": 11735
+      }
+    },
+    {
+      "id": "left-choice-c",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/left-choice-c.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/left-choice-c.png",
+        "sha256": "3fab61eb7a346fc37ac7a807c806c86be4477f23bc9819583cb7c679ffc534e6",
+        "bytes": 11814
+      }
+    },
+    {
+      "id": "lamp-choice-a",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/lamp-choice-a.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/lamp-choice-a.png",
+        "sha256": "0215ffb13ee9d7a9b6e1544a2cbfe5c9abdf6122bad15cdf1c357b6b5574cfd4",
+        "bytes": 11052
+      }
+    },
+    {
+      "id": "lamp-choice-b",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/lamp-choice-b.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/lamp-choice-b.png",
+        "sha256": "88d6444fa0ad46bf84243df7b7dae9a9e9deba7ea19dfb1127548245d1065fd3",
+        "bytes": 10995
+      }
+    },
+    {
+      "id": "lamp-choice-c",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/lamp-choice-c.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/lamp-choice-c.png",
+        "sha256": "dce8b76136eaf16ea0b27d082ffd9c187118932945c610c3b253dfd13be85856",
+        "bytes": 11045
+      }
+    },
+    {
+      "id": "follow-choice-a",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/follow-choice-a.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/follow-choice-a.png",
+        "sha256": "8488ba49256cef7d3f1be49ec73b671caade5e8f90a7cb2b12ee801d38e6a1a4",
+        "bytes": 377495
+      }
+    },
+    {
+      "id": "follow-choice-b",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/follow-choice-b.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/follow-choice-b.png",
+        "sha256": "eb12fce0e9d6676627bf7c2b01478c0d4b844a203a7fbc7787aa56c7554edf44",
+        "bytes": 372281
+      }
+    },
+    {
+      "id": "follow-choice-c",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/follow-choice-c.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/follow-choice-c.png",
+        "sha256": "da265900374ca60566bd07bd89669397bd2979cd419379bf6c080d5e60c416ff",
+        "bytes": 369404
+      }
+    },
+    {
+      "id": "radical-choice-a",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "glyph": {
+          "groups": [
+            {
+              "cells": [
+                {
+                  "glyph": "影"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "drawingKind": "stock glyph definition; generated by official build tool"
+    },
+    {
+      "id": "radical-choice-b",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "glyph": {
+          "groups": [
+            {
+              "cells": [
+                {
+                  "glyph": "狗"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "drawingKind": "stock glyph definition; generated by official build tool"
+    },
+    {
+      "id": "radical-choice-c",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "glyph": {
+          "groups": [
+            {
+              "cells": [
+                {
+                  "glyph": "朋"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "drawingKind": "stock glyph definition; generated by official build tool"
+    },
+    {
+      "id": "stroke-choice-a",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/stroke-choice-a.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/stroke-choice-a.png",
+        "sha256": "52be45ff6b24adb10a34c6033af371adda02643c539cff03b3e9f8ff2798b366",
+        "bytes": 2679
+      }
+    },
+    {
+      "id": "stroke-choice-b",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/stroke-choice-b.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/stroke-choice-b.png",
+        "sha256": "30d052d4ee056b669fbf8726d1e380e0b1b687812dfcac0f73ec475c679ed7c5",
+        "bytes": 2725
+      }
+    },
+    {
+      "id": "stroke-choice-c",
+      "targetScenes": [
+        "scene-p10"
+      ],
+      "action": "reuse_registered_source_pending_target_visual_acceptance",
+      "definition": {
+        "file": "assets/stroke-choice-c.png"
+      },
+      "file": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-shadow-adapt-v1/assets/stroke-choice-c.png",
+        "sha256": "0f28bfe11fc2f27633255f2a0472cdfbd1f3f99ee2fbd451f4eb6e81a1ad8697",
+        "bytes": 2757
+      }
+    }
+  ],
+  "renderEnvironment": {
+    "existingExactRasterSource": "python3 3.9.6 / Pillow11.2.1",
+    "otherEnvironmentObservation": "Python3.12/Pillow13 caused only two pixel-exact raster checks to differ; source drawings and scalar geometry were not altered to satisfy the checker. Original supported environment reproduced all five checks."
+  }
+}

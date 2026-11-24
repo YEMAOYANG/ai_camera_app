@@ -1,4 +1,8 @@
 K.ready({title:'把双数牌推到符号柜',sub:'先读左边，再读右边，选中间该放的符号。'});
+const readyCard=K.$('#ready');
+readyCard.style.backgroundImage='url("__IMG:workshop-opening__")';
+readyCard.style.backgroundSize='cover';
+readyCard.style.backgroundPosition='center';
 const opening=K.$('#ready .pic');
 opening.style.objectFit='contain';
 opening.addEventListener('error',()=>{opening.src='__IMG:grouped-51-47__';},{once:true});
@@ -32,7 +36,7 @@ function item(x,y,left,right){
 }
 function dock(x,y,group){return {x,y,group,sample:group};}
 const options=K.gameTemplates.sortingDepot({
-  art:{icons:{...pairs,...signs}},voiceLead:true,
+  art:{backdrop:'__IMG:sorting-workshop__',icons:{...pairs,...signs}},voiceLead:true,
   cues:[{...cue,goal:'depot-two'},{...cue,goal:'depot-three'},{...cue,goal:'depot-four'}],
   levels:[
     {map:['########','#......#','#.S....#','#......#','#......#','########'],step:.34,hints,

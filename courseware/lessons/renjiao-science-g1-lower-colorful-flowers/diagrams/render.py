@@ -60,6 +60,23 @@ def grid(keys,cols=None,size=(680,414)):
     return im
 
 
+def sample_comparison():
+    im,d=board((760,398))
+    samples=(('peach-top',110),('double-rose',194),('yellow-cross',148))
+    for index,(key,width) in enumerate(samples):
+        x=16+index*243
+        center=x+117
+        panel(d,(x,15,x+234,383))
+        actual_width,_=place(im,key,(center,179),(width,232))
+        d.line((x+13,320,x+221,320),fill=GREEN,width=4)
+        left=center-actual_width//2
+        right=left+actual_width
+        d.line((left,320,right,320),fill=RUST,width=9)
+        for edge in (left,right):
+            d.line((edge,306,edge,334),fill=RUST,width=6)
+    return im
+
+
 def framed(key,side=False,angle=0):
     im,d=board((596,362))
     panel(d,(14,14,581,347))
@@ -92,7 +109,11 @@ def flower_mark(key,mark):
     x,y=338,210
     w,h=place(im,key,(x,y),(391,324))
     spots={'center':(x,y),'petal':(x-int(w*.26),y-int(h*.17)),'gap':(x+int(w*.46),y-int(h*.3))}
-    round_mark(d,spots[mark],57 if mark=='center' else 44)
+    radius=57 if mark=='center' else 44
+    if key=='wild-rose' and mark in ('petal','gap'):
+        spots={'petal':(442,146),'gap':(546,142)}
+        radius=38
+    round_mark(d,spots[mark],radius)
     return im
 
 
@@ -162,6 +183,12 @@ def smell_pose(who,large=False):
     place(im,'wild-rose',(plant_x,plant_y),xy(78,81))
     child_x={'flower-look':116,'flower-waft':142,'flower-lean':254}[who]
     place(im,who,xy(child_x,251),xy(160,202),ground=True)
+    if who=='flower-waft':
+        airflow='#236e65'
+        trail=[xy(x,y) for x,y in [(313,142),(284,149),(257,147),(230,137),
+                                  (206,123),(187,107),(175,92)]]
+        d.line(trail,fill=airflow,width=round(6*scale),joint='curve')
+        d.polygon([xy(173,89),xy(193,97),xy(175,111)],fill=airflow)
     return im
 
 
@@ -177,7 +204,7 @@ def neutral(name,key):
 
 def visuals():
     yield 'school-flower-cover',background('campus-flowerbed',(696,440)),['flower-table'],['campus-flowerbed']
-    yield 'sample-comparison',grid(['peach-top','double-rose','yellow-cross'],3,(760,398)),['flower-table'],['peach-top','double-rose','yellow-cross']
+    yield 'sample-comparison',sample_comparison(),['flower-table'],['peach-top','double-rose','yellow-cross']
     yield 'photo-backdrop',background('flower-tabletop'),['flower-photo-pairs'],['flower-tabletop']
     yield 'sort-background',background('campus-flowerbed'),['sort-flower-shapes'],['campus-flowerbed']
     yield 'smell-safely',smell_pose('flower-waft',large=True),['safe-looking'],['flower-waft','wild-rose']

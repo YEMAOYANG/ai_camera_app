@@ -1,0 +1,1088 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "校园“寻宝”",
+  "grade": 1,
+  "description": "在原创校园模型里读线索、画路线、开车按次序找地标，再比较同一门口的两种照片。",
+  "roster": {
+    "teacher": {
+      "name": "小科老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#287B94",
+      "persona": "鼓励孩子先读再画，给出清楚可验证的线索。"
+    }
+  },
+  "images": {
+    "ambiguous-faces": {
+      "file": "assets/ambiguous-faces.png"
+    },
+    "blue-book": {
+      "file": "assets/blue-book.png"
+    },
+    "blue-bucket": {
+      "file": "assets/blue-bucket.png"
+    },
+    "camera-background": {
+      "file": "assets/camera-background.png"
+    },
+    "campus-camera": {
+      "file": "assets/campus-camera.png"
+    },
+    "campus-opening": {
+      "file": "assets/campus-opening.png"
+    },
+    "checkpoint-front-music": {
+      "file": "assets/checkpoint-front-music.png"
+    },
+    "checkpoint-front-reading": {
+      "file": "assets/checkpoint-front-reading.png"
+    },
+    "checkpoint-front-studio": {
+      "file": "assets/checkpoint-front-studio.png"
+    },
+    "checkpoint-top-music": {
+      "file": "assets/checkpoint-top-music.png"
+    },
+    "checkpoint-top-reading": {
+      "file": "assets/checkpoint-top-reading.png"
+    },
+    "checkpoint-top-studio": {
+      "file": "assets/checkpoint-top-studio.png"
+    },
+    "clue-sequence": {
+      "file": "assets/clue-sequence.png"
+    },
+    "direction-tools": {
+      "file": "assets/direction-tools.png"
+    },
+    "door-camera-cover": {
+      "file": "assets/door-camera-cover.png"
+    },
+    "family-map": {
+      "file": "assets/family-map.png"
+    },
+    "maze-background": {
+      "file": "assets/maze-background.png"
+    },
+    "maze-compass": {
+      "file": "assets/maze-compass.png"
+    },
+    "natural-clues": {
+      "file": "assets/natural-clues.png"
+    },
+    "notice-board": {
+      "file": "assets/notice-board.png"
+    },
+    "ochre-bench": {
+      "file": "assets/ochre-bench.png"
+    },
+    "plum-drum": {
+      "file": "assets/plum-drum.png"
+    },
+    "pot-plant": {
+      "file": "assets/pot-plant.png"
+    },
+    "q1-a": {
+      "file": "assets/q1-a.png"
+    },
+    "q1-b": {
+      "file": "assets/q1-b.png"
+    },
+    "q1-c": {
+      "file": "assets/q1-c.png"
+    },
+    "q2-a": {
+      "file": "assets/q2-a.png"
+    },
+    "q2-b": {
+      "file": "assets/q2-b.png"
+    },
+    "q2-c": {
+      "file": "assets/q2-c.png"
+    },
+    "q2-stimulus": {
+      "file": "assets/q2-stimulus.png"
+    },
+    "q3-a": {
+      "file": "assets/q3-a.png"
+    },
+    "q3-b": {
+      "file": "assets/q3-b.png"
+    },
+    "q3-c": {
+      "file": "assets/q3-c.png"
+    },
+    "q3-stimulus": {
+      "file": "assets/q3-stimulus.png"
+    },
+    "q4-a": {
+      "file": "assets/q4-a.png"
+    },
+    "q4-b": {
+      "file": "assets/q4-b.png"
+    },
+    "q4-c": {
+      "file": "assets/q4-c.png"
+    },
+    "q5-a": {
+      "file": "assets/q5-a.png"
+    },
+    "q5-b": {
+      "file": "assets/q5-b.png"
+    },
+    "q5-c": {
+      "file": "assets/q5-c.png"
+    },
+    "q6-a": {
+      "file": "assets/q6-a.png"
+    },
+    "q6-b": {
+      "file": "assets/q6-b.png"
+    },
+    "q6-c": {
+      "file": "assets/q6-c.png"
+    },
+    "scout-idle": {
+      "file": "assets/scout-idle.png"
+    },
+    "scout-move": {
+      "file": "assets/scout-move.png"
+    },
+    "teaching-map": {
+      "file": "assets/teaching-map.png"
+    },
+    "treasure-tin": {
+      "file": "assets/treasure-tin.png"
+    },
+    "wind-chime": {
+      "file": "assets/wind-chime.png"
+    },
+    "wood-palette": {
+      "file": "assets/wood-palette.png"
+    },
+    "wrong-map": {
+      "file": "assets/wrong-map.png"
+    },
+    "face-north-same-map": {
+      "file": "assets/face-north-same-map.png"
+    },
+    "face-east-same-map": {
+      "file": "assets/face-east-same-map.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "one-clue-two-possibilities",
+      "title": "哪句话能找到同一处",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "哪句话能找到同一处",
+        "left": {
+          "heading": "北楼要寻宝",
+          "body": "校园模型"
+        },
+        "right": {
+          "heading": "两个人听到同一句话",
+          "body": "宝盒在你前面"
+        },
+        "left_picture": "campus-opening",
+        "right_picture": "ambiguous-faces"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "今天我们当寻宝队。只说一句短线索，大家能找到同一处吗？"
+        },
+        {
+          "say": "真在校园找线索，要一起慢慢走。不开的门不进去。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "小伙伴说，宝盒在你前面。先指绿帽的前面，再指黄帽的前面。"
+        },
+        {
+          "say": "绿帽朝书那边，黄帽朝鼓那边。他们站的地方和朝向都不一样。"
+        },
+        {
+          "say": "我们要先说从哪儿出发，脸朝哪儿。这样，同伴才知道往哪边走。"
+        },
+        {
+          "say": "还可以说要在哪样东西旁停。比如走到长凳，就知道该停了。"
+        }
+      ]
+    },
+    {
+      "key": "mark-the-route-first",
+      "title": "听一段，画一段",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "听一段，画一段",
+        "picture": "clue-sequence",
+        "points": [
+          "圈起点",
+          "定方向和格数",
+          "标转弯和目标"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先用这张练习卡画路。四个小图，按顺序给我们提示。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "第一张是花盆。圈出花盆那格，别人就知道从哪儿数。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "第二张箭头朝右。下面有三个点，一步挪到旁边一格。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "第三张是长凳。走完第一段，在长凳这格停一下。"
+        },
+        {
+          "say": "第四张画了书，表示绘本门。我们还要从长凳走到那里。"
+        },
+        {
+          "say": "每段画一个箭头。箭尾从这一段的起点画，箭头尖指向下一站。"
+        },
+        {
+          "say": "从长凳该往哪儿画呢？等会儿对着地图看。"
+        }
+      ]
+    },
+    {
+      "key": "check-the-drawn-map",
+      "title": "手指先走，再出发",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "手指先走，再出发",
+        "picture": "teaching-map",
+        "points": [
+          "在花盆格放手指",
+          "向东三格到长凳",
+          "向北两格到绘本门"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "练习路线画好了。先别迈脚，用手指走一遍。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "把手指放在有红点的花盆格。这里是起点，还没有迈步。"
+        },
+        {
+          "say": "手指挪进旁边一格，才数一。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看左边的方向标，东是图上的右边。向东，一、二、三。"
+        },
+        {
+          "say": "第三格正好是长凳。图上的地标和口令对上了，就停在这里。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "下一段从长凳重新数。北朝上，一、二，到画书的那格。"
+        },
+        {
+          "say": "书是绘本门的标记。看到它，才知道第二段也走对了。"
+        }
+      ]
+    },
+    {
+      "key": "turn-in-the-same-place",
+      "title": "原地转身，地图不转",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "原地转身，地图不转",
+        "left": {
+          "heading": "先面朝北",
+          "body": "右手朝东"
+        },
+        "right": {
+          "heading": "原地面朝东",
+          "body": "右手朝南"
+        },
+        "left_picture": "face-north-same-map",
+        "right_picture": "face-east-same-map"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "绿帽转个身，风铃还在他右边吗？先看左图。"
+        },
+        {
+          "say": "他站在红圈里，脸朝北，书在正前方。"
+        },
+        {
+          "say": "左手指西。右手顺着蓝箭头指向东，所以风铃在右手边。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看右图。他还在同一个红圈，转身面朝东，正对着风铃。"
+        },
+        {
+          "say": "现在左手指北，右手顺着蓝箭头指向南边的小鼓。"
+        },
+        {
+          "say": "风铃没挪，还是在东边。变的是绿帽的朝向和他的左右。"
+        },
+        {
+          "say": "叫同伴向右走，先说他站在哪儿、脸朝哪儿。说向东就看方向标。"
+        }
+      ]
+    },
+    {
+      "key": "draw-then-drive",
+      "title": "按寻宝卡走到下一站",
+      "type": "interactive",
+      "page": "draw-then-drive",
+      "widgetType": "game",
+      "startImage": "teaching-map",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "say": "来玩一张新地图。刚才找地标的办法，还能帮我们开小车。"
+        },
+        {
+          "highlight": "#hunt-compass"
+        },
+        {
+          "say": "先看方向标，东向右，北向上。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小车在花盆标记这一格，从这里开始数。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这一段要到蓝桶。听到向东四格，我就按向右的箭头。"
+        },
+        {
+          "say": "一格一格数。找到蓝桶，才知道过了第一站。"
+        },
+        {
+          "setState": {
+            "pause": false
+          }
+        },
+        {
+          "say": "这一站就示范到这儿。下一段从新的地标重新数。"
+        },
+        {
+          "say": "轮到你啦。先听口令，想重听就点左下角的小喇叭。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "停一停，点小喇叭重听这一段。"
+        },
+        {
+          "say": "回到上一个对的地标，再看方向标找下一站。"
+        },
+        {
+          "say": "从花盆旁出发，向东四格到蓝桶。"
+        },
+        {
+          "say": "从蓝桶向北两格，到鼓牌那里。"
+        },
+        {
+          "say": "从鼓牌向东两格，到小旗出口。"
+        },
+        {
+          "say": "从绘本标记向西四格，到长凳。"
+        },
+        {
+          "say": "刚才朝西。从长凳向右转，朝北四格到风铃。"
+        },
+        {
+          "say": "从风铃向东四格，到小旗出口。"
+        },
+        {
+          "say": "从长凳标记向东五格，到调色板。"
+        },
+        {
+          "say": "从调色板向北三格，到铜盒。"
+        },
+        {
+          "say": "从铜盒向西四格，到公告牌。"
+        },
+        {
+          "say": "从公告牌向南两格，到小旗出口。"
+        },
+        {
+          "say": "这一关的地标都按顺序找到了。"
+        }
+      ],
+      "gameAudio": {
+        "hunt-hint": "draw-then-drive-14",
+        "hunt-help": "draw-then-drive-15",
+        "hunt-plant-to-bucket": "draw-then-drive-16",
+        "hunt-bucket-to-drum": "draw-then-drive-17",
+        "hunt-drum-exit": "draw-then-drive-18",
+        "hunt-book-to-bench": "draw-then-drive-19",
+        "hunt-turn-right-chime": "draw-then-drive-20",
+        "hunt-chime-exit": "draw-then-drive-21",
+        "hunt-bench-to-palette": "draw-then-drive-22",
+        "hunt-palette-to-tin": "draw-then-drive-23",
+        "hunt-tin-to-board": "draw-then-drive-24",
+        "hunt-board-exit": "draw-then-drive-25",
+        "hunt-praise": "draw-then-drive-26"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "retrace-and-fix",
+      "title": "走错了，从哪里查",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "走错了，从哪里查",
+        "left": {
+          "heading": "走到了蓝桶",
+          "body": "第二段走偏了"
+        },
+        "right": {
+          "heading": "回到长凳重找",
+          "body": "从长凳向北两格"
+        },
+        "left_picture": "wrong-map",
+        "right_picture": "teaching-map"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "回到练习地图。左图走到了蓝桶，原本要找的是绘本门。"
+        },
+        {
+          "say": "看第一个箭头。花盆向东三格到长凳，这一段没有走错。"
+        },
+        {
+          "say": "再看第二个箭头。它朝下，向南到了蓝桶。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图，从最后走对的长凳查。方向标的北在上面。"
+        },
+        {
+          "say": "绘本门在长凳北边。手指向上数两格，再找书的图样。"
+        },
+        {
+          "say": "这就知道哪里走偏了。回到长凳改第二段，就能找到绘本门。"
+        }
+      ]
+    },
+    {
+      "key": "verify-the-door",
+      "title": "在同一扇门前拍两张照",
+      "type": "interactive",
+      "page": "verify-the-door",
+      "widgetType": "game",
+      "startImage": "door-camera-cover",
+      "script": [
+        {
+          "say": "假设路线把我们带到门口。怎么知道找对了门？换两个角度看。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#door-preview"
+        },
+        {
+          "say": "看上面的小图。第一张从上往下看，能找到门在走廊哪一段。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用箭头挪虚线框。把门和周围一起放进来，才看得出位置。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "等框里和小图是同一个角度，就按右下的圆快门。"
+        },
+        {
+          "setState": {
+            "pause": false
+          }
+        },
+        {
+          "say": "先示范拍一张。你来时，听口令再找另一个角度。"
+        },
+        {
+          "say": "两张图可以比一比。先找门牌，再找门旁那样东西。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "这一张从上往下拍。看门在走廊的哪一段。"
+        },
+        {
+          "say": "这一张从走廊看正面。找门牌和门旁的东西。"
+        },
+        {
+          "say": "听清要拍哪一面。对照上面的小图再拍。"
+        },
+        {
+          "say": "先把完整的门口画面移到虚线框里。"
+        },
+        {
+          "say": "等框里和上面的小图是同一个角度，再按快门。"
+        },
+        {
+          "say": "这扇门的两个角度都拍到了。"
+        }
+      ],
+      "observationCard": {
+        "title": "同一扇门的两种看法",
+        "familyTask": "和家人选安全开放的地方，先画两段简短路线。到一个地标先停下，比对纸图和眼前的门或物件，再用自己的话给家人指路。实地观察后再记录，不必拍摄上传。",
+        "levels": [
+          {
+            "label": "绘本门",
+            "trials": [
+              {
+                "id": "one-door-two-views",
+                "label": "绘本门的地图与走廊样子",
+                "top": {
+                  "checkpoint-top-reading": {
+                    "label": "从上面看，绘本门在西侧",
+                    "image": "checkpoint-top-reading"
+                  }
+                },
+                "side": {
+                  "checkpoint-front-reading": {
+                    "label": "从走廊正面看，蓝书牌在绿门上，门旁有长凳",
+                    "image": "checkpoint-front-reading"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "小鼓门",
+            "trials": [
+              {
+                "id": "one-door-two-views",
+                "label": "小鼓门的地图与走廊样子",
+                "top": {
+                  "checkpoint-top-music": {
+                    "label": "从上面看，小鼓门在中间",
+                    "image": "checkpoint-top-music"
+                  }
+                },
+                "side": {
+                  "checkpoint-front-music": {
+                    "label": "从走廊正面看，金色门有鼓牌，门旁有盆栽",
+                    "image": "checkpoint-front-music"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "画室门",
+            "trials": [
+              {
+                "id": "one-door-two-views",
+                "label": "画室门的地图与走廊样子",
+                "top": {
+                  "checkpoint-top-studio": {
+                    "label": "从上面看，画室门在东侧",
+                    "image": "checkpoint-top-studio"
+                  }
+                },
+                "side": {
+                  "checkpoint-front-studio": {
+                    "label": "从走廊正面看，调色板在红门上，门旁有公告板",
+                    "image": "checkpoint-front-studio"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gameAudio": {
+        "door-top": "verify-the-door-13",
+        "door-front": "verify-the-door-14",
+        "door-goal": "verify-the-door-15",
+        "door-hint": "verify-the-door-16",
+        "door-help": "verify-the-door-17",
+        "door-praise": "verify-the-door-18"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "compare-checkpoint",
+      "title": "这两张是不是同一扇门",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "这两张是不是同一扇门",
+        "left": {
+          "heading": "从上面看",
+          "body": "门在走廊中间"
+        },
+        "right": {
+          "heading": "从走廊看",
+          "body": "同一面鼓牌"
+        },
+        "left_picture": "checkpoint-top-music",
+        "right_picture": "checkpoint-front-music"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "来看两张示例图。画面变了，怎么知道它们画的是同一扇门？"
+        },
+        {
+          "say": "左图从上往下看，三个门里，鼓牌在中间那扇。"
+        },
+        {
+          "say": "沿着小箭头看，鼓牌旁还有一盆植物。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看右图。金色门的门框有鼓牌，门边还是那盆植物。"
+        },
+        {
+          "say": "因为门牌和旁边的盆栽都对上了，我们就知道是同一处。"
+        },
+        {
+          "say": "要是看到书牌，就得回到最近的地标，看看是不是走错了门。"
+        }
+      ]
+    },
+    {
+      "key": "tell-a-partner",
+      "title": "怎么给同伴指路",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "怎么给同伴指路",
+        "picture": "teaching-map",
+        "caption": "练习地图"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "同伴问我在哪儿找到的。对着练习图，我这样告诉他。"
+        },
+        {
+          "say": "我在长凳北边的绘本门找到了目标。你也想去吗？"
+        },
+        {
+          "say": "从花盆出发，往东数三格，走到长凳先停一下。"
+        },
+        {
+          "say": "再从长凳往北数两格。我看到书的图样，就知道到绘本门了。"
+        },
+        {
+          "say": "要是只说北边有宝物，他会问，从哪里的北边算起？"
+        },
+        {
+          "say": "补上长凳这个参照。站在长凳那格，向北两格，到绘本门旁停。"
+        },
+        {
+          "say": "要用向左来指路呢？得先说清他站在哪儿、脸朝哪儿。"
+        }
+      ]
+    },
+    {
+      "key": "five-direction-clues",
+      "title": "遇到不确定的线索",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "遇到不确定的线索",
+        "left": {
+          "heading": "现场会看到",
+          "body": "苔藓、花盘和积雪"
+        },
+        "right": {
+          "heading": "再拿工具核对",
+          "body": "方向图和指南针"
+        },
+        "left_picture": "natural-clues",
+        "right_picture": "direction-tools"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看这三张图。要是在树上看到苔藓，就能知道北在哪边吗？"
+        },
+        {
+          "say": "苔藓长在哪一面，也跟哪里潮湿、哪里有树荫有关。"
+        },
+        {
+          "say": "成熟的向日葵常朝东，坡上的雪融得也有快有慢。"
+        },
+        {
+          "say": "这些能提醒我们多看看。只凭其中一样，还不能定方向。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "要确认北边，先看看指南针标着北的那一端指向哪边。"
+        },
+        {
+          "say": "把图转一转，让图上的北指向同一边。再找地标比一比。"
+        },
+        {
+          "say": "也可以请大人一起看路牌。核对清楚，再走安全的路。"
+        }
+      ]
+    },
+    {
+      "key": "picture-quiz",
+      "type": "quiz",
+      "title": "六张新寻宝卡",
+      "intro": [
+        "听清提示。先找起点和地标，再选能说明走法的图。"
+      ],
+      "questions": [
+        {
+          "id": "correct-start",
+          "skill": "hunt-start-and-heading",
+          "question": "从公告牌下面一格出发，面朝西。哪张图对？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "先找公告牌下面一格。北朝上，西在图的左边，所以人偶箭头朝左。",
+          "options": {
+            "A": {
+              "label": "在公告牌下面，箭头向东",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-a",
+                "alt": "在公告牌下面，箭头向东"
+              }
+            },
+            "B": {
+              "label": "在公告牌下面，箭头向西",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-b",
+                "alt": "在公告牌下面，箭头向西"
+              }
+            },
+            "C": {
+              "label": "在花盆下面，箭头向西",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-c",
+                "alt": "在花盆下面，箭头向西"
+              }
+            }
+          }
+        },
+        {
+          "id": "first-turn",
+          "skill": "hunt-route-order",
+          "question": "从红旗向北到风铃，再向东到公告牌。选对的路线。",
+          "answer": [
+            "A"
+          ],
+          "analysis": "先从红旗向上到风铃，再从风铃向右到公告牌。两段的起点不同。",
+          "options": {
+            "A": {
+              "label": "向上到风铃，再右转到公告牌",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-a",
+                "alt": "向上到风铃，再右转到公告牌"
+              }
+            },
+            "B": {
+              "label": "向右到鼓牌，再向上到公告牌",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-b",
+                "alt": "向右到鼓牌，再向上到公告牌"
+              }
+            },
+            "C": {
+              "label": "向上到风铃，再往西",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-c",
+                "alt": "向上到风铃，再往西"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "q2-stimulus",
+            "alt": "红旗在左下，风铃在旗北，公告牌在风铃东面，鼓牌在旗右边"
+          }
+        },
+        {
+          "id": "right-while-facing-west",
+          "skill": "hunt-body-right",
+          "question": "黄帽面朝西。哪个标记在他右手方向？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "面朝西时，身子的右手方向是北。方向标的北朝上，调色板在那边。",
+          "options": {
+            "A": {
+              "label": "蓝水桶",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-a",
+                "alt": "蓝水桶"
+              }
+            },
+            "B": {
+              "label": "铜风铃",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-b",
+                "alt": "铜风铃"
+              }
+            },
+            "C": {
+              "label": "木调色板",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-c",
+                "alt": "木调色板"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "q3-stimulus",
+            "alt": "黄帽箭头朝图左，蓝桶在他左方，风铃在他右方，调色板在他上方"
+          }
+        },
+        {
+          "id": "fix-one-clue",
+          "skill": "hunt-restore-missing-information",
+          "question": "哪张提示图把出发点和身体朝向都说清了？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "红色出发圈和绿帽在同一位置。再看方向标，绿帽的朝向箭头指北。",
+          "options": {
+            "A": {
+              "label": "有一个起点圆点，没有箭头",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-a",
+                "alt": "有一个起点圆点，没有箭头"
+              }
+            },
+            "B": {
+              "label": "绿帽站在红色出发圈内，朝向箭头指北",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-b",
+                "alt": "红色出发圈围住绿帽，旁边有指北方向标，人偶的朝向箭头与北同向"
+              }
+            },
+            "C": {
+              "label": "两个人面向相反，没有起点标记",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-c",
+                "alt": "两个人面向相反，没有起点标记"
+              }
+            }
+          }
+        },
+        {
+          "id": "beside-a-landmark",
+          "skill": "hunt-landmark-check",
+          "question": "铜盒在垫子靠花盆的一边。哪张图对？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "先找共同参照花盆。铜盒在垫子上离花盆最近的一边。",
+          "options": {
+            "A": {
+              "label": "铜盒在垫子的左边",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-a",
+                "alt": "铜盒在垫子的左边"
+              }
+            },
+            "B": {
+              "label": "铜盒在垫子上边的中间",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-b",
+                "alt": "铜盒在垫子上边的中间"
+              }
+            },
+            "C": {
+              "label": "铜盒在垫子靠近右边花盆的一侧",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-c",
+                "alt": "铜盒在垫子靠近右边花盆的一侧"
+              }
+            }
+          }
+        },
+        {
+          "id": "check-nature-clue",
+          "skill": "hunt-reliable-direction-check",
+          "question": "看到树上有苔藓。哪组工具能用来核对方向？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "先认指南针标出的北，再和方向图核对。苔藓和雪痕只能提供线索。",
+          "options": {
+            "A": {
+              "label": "指南针与有方向标的折叠地图",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-a",
+                "alt": "指南针与有方向标的折叠地图"
+              }
+            },
+            "B": {
+              "label": "一片长苔藓的树皮",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-b",
+                "alt": "一片长苔藓的树皮"
+              }
+            },
+            "C": {
+              "label": "两边雪量不同的坡面",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-c",
+                "alt": "两边雪量不同的坡面"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "make-your-own-clue",
+      "title": "换你给家人一条线索",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "换你给家人一条线索",
+        "picture": "family-map",
+        "points": [
+          "写清出发点",
+          "分段说方向",
+          "用地标核对"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "今天我们先读、先画，再照路线慢慢找。走错了就回去核对。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "和家人一起选安全的地方。先定个看得见的出发标记。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "画两段路。每段说从哪里开始，朝哪边，到哪件东西旁停。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "到了终点，用门牌或旁边的物品核对。找到后，把走法说一遍。"
+        },
+        {
+          "say": "如果家人走错了，看看有没有漏说起点、面向或转弯的地方。"
+        },
+        {
+          "say": "家里的路线要真正走过才记下来。今天先和小科老师说再见。"
+        }
+      ]
+    }
+  ]
+}

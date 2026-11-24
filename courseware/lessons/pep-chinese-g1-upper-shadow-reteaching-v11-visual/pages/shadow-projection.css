@@ -1,0 +1,15 @@
+#cv.classic-arcade #ready .pic {
+  object-fit: contain;
+}
+
+#shadow-lamp-detail {
+  position: fixed;
+  left: 6px;
+  top: 30px;
+  z-index: 5;
+  pointer-events: none;
+  border: 2px solid #d9aa69;
+  border-radius: 12px;
+  background: #304a3e;
+}
+#shadow-lamp-detail[hidden] { display: none; }

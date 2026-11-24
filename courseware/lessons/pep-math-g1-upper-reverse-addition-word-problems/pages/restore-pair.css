@@ -14,14 +14,22 @@
 #tile-proof[hidden] { display: none; }
 #tile-proof img { display: block; width: 100%; height: auto; border-radius: 8px; }
 #tile-proof-result {
+  position: absolute;
+  left: 33px;
+  top: 410px;
+  width: 330px;
+  box-sizing: border-box;
   display: block;
-  padding: 8px 0 2px;
-  color: #204337;
+  padding: 10px 0;
+  border-radius: 16px;
+  background: #204337;
+  color: #fff6e6;
   text-align: center;
   font-size: 34px;
   font-weight: 800;
+  pointer-events: none;
 }
-#tile-proof-result:empty { display: none; }
+#tile-proof-result[hidden] { display: none; }
 .tile-finish-totals {
   margin: 6px auto 14px;
   color: #204337;

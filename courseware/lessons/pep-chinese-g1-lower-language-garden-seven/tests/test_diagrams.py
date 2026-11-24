@@ -24,3 +24,11 @@ class DiagramTests(unittest.TestCase):
         self.assertEqual([key for key,part in ART.QUIZ_STROKES.items() if part==expected],["quiz-4-b"])
         rendered={ART.quiz_card(key).tobytes() for key in ART.QUIZ_STROKES}
         self.assertEqual(len(rendered),3)
+
+    def test_picture_board_keeps_sequence_in_two_rows(self):
+        colors = ['red', 'green', 'blue', 'orange', 'purple', 'black']
+        tiles = [ART.Image.new('RGB', (224, 174), color) for color in colors]
+        board = ART.picture_board(tiles)
+        centers = [(124, 99), (360, 99), (596, 99), (124, 285), (360, 285), (596, 285)]
+        self.assertEqual([board.getpixel(point) for point in centers],
+                         [tile.getpixel((0, 0)) for tile in tiles])

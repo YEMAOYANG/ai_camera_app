@@ -1,0 +1,662 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "There's a pair of shorts under that duck.",
+  "sourceBinding": {
+    "schemaVersion": "mira.courseware.identity.v1",
+    "slug": "fltrp-g1-lower-shorts-under-that-duck",
+    "editionId": "smartedu-english-six-year-g1-lower-sync-c8ae9406",
+    "revisionId": "directory-057e330e9b4c19ff0e6ab21e",
+    "nodeId": "ad7b4251-6767-3ec5-b764-329f1ff317a2",
+    "unitId": "c4f01db5-7a93-3c42-a559-bff19502f64b",
+    "officialChapterId": "ad7b4251-6767-3ec5-b764-329f1ff317a2",
+    "officialActivityId": "8aee809d-6a56-4dc4-016a-58112ed5098f",
+    "officialMaterialId": "c8ae9406-6280-bd3e-0444-3227ae2dab7a",
+    "subject": "english",
+    "gradeCode": "primary_1",
+    "volume": "lower",
+    "schoolSystem": "six_year",
+    "publisher": "外语教学与研究出版社",
+    "title": "There's a pair of shorts under that duck.",
+    "unitTitle": "Module 8",
+    "lessonTitle": "Unit 1 There's a pair of shorts under that duck.",
+    "printedPages": [
+      44,
+      45,
+      46
+    ],
+    "digitalPageImages": [
+      49,
+      50,
+      51
+    ]
+  },
+  "authoring": {
+    "model": "gpt-6.1-sol",
+    "mode": "Codex direct authoring",
+    "originality": "以原创海边失物台重构教材语用，不借官图、人物、练习图或课文连续台词。原画由内置 ImageGen 生成，件数和位置由本课排图代码锁定。",
+    "revision": "teaching-v15",
+    "repairScope": [
+      "existing official G0 and legal original104 author readiness preserved",
+      "v4 thirteen disagreements individually examined with current Native",
+      "opening clothes and distance/pointer scenes corrected using built-in imagegen",
+      "same template rules; actual quantities/public nearby station/carried state drive local large pictures",
+      "all five/seven actual controls clear; teacher one real first action waits for rendered result; handoff clears",
+      "reuse exact old voice+text and aliases; only new texts after current G7 and image acceptance",
+      "V13 page-code only: hold original first-teacher falling highlight through the original4.4s speech, release on next original highlight or state/leave; original111 words/voices/images unchanged",
+      "V14 presentation only: retain the true landing line centre/span and highlight shoes plus that line; show actual carried garment inside the original van cargo bay, never as a separate neighbour.",
+      "V15 first-teacher landing relationship only: static arrow from the actual current target to its real landing, clear throughout c5/c9; actual first catch keeps the original source batch/landing through c13, without following the next falling group or painting over the real trolley."
+    ]
+  },
+  "goals": [
+    "听图识别 a shirt、a pair of shorts、a pair of shoes 和 a pair of socks；看出一条短裤裤腿相连，一双鞋或袜是配起来的两只。",
+    "听辨 There’s a pair of …，听出衣物和 under that duck / over there，指对参照物和位置。",
+    "听到 They're his/her …，把成对或一条短裤归到图中对应的孩子。两个人衣服的颜色都可相同。",
+    "和家人用实物或玩具听说练习，指给对方看位置，再交换角色；由家人观察。"
+  ],
+  "keyPoint": "先辨认衣物及一组的单位，再用 There’s a pair of … 报位置，用 They're his/her … 确认归属。",
+  "difficultPoint": "shorts 是连成一条的衣物，鞋袜是两只配一双；找衣物位置和认领是两件事。",
+  "games": [
+    {
+      "scene": "catch-the-shoes",
+      "template": "orchardCatch@1",
+      "knowledgeRule": "两只同款配成一双，落点移动并选择有足够空格的篮；错篮不能留分。",
+      "why": "让一双与一只体现在可见篮格，孩子每次要判断落下的组和空格。",
+      "progression": [
+        "左篮两格右篮一格，双只再单只。",
+        "两个两格篮，听规则后把两次单只配成一双。",
+        "两篮仍各两格，落点和风移变、先辨两只再找单只伙伴。"
+      ]
+    },
+    {
+      "scene": "deliver-to-owners",
+      "template": "listenDelivery@1",
+      "knowledgeRule": "听目标衣物或参照位置选取货点，再听 his/her 与对应人物完成送货。",
+      "why": "同一条短裤摆下面或旁边作为干扰，两个收件人同服色，衣物和归属各有实门槛。",
+      "progression": [
+        "三取货点，一条慢车道送一单。",
+        "两车道，先归鞋再归袜。",
+        "三车道三单，混合位置、鞋袜和两个主人。"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "id": "at-the-booth",
+      "type": "slide",
+      "title": "海边失物台，今天你值班"
+    },
+    {
+      "page": 2,
+      "id": "meet-the-clothes",
+      "type": "slide",
+      "title": "一件衬衫，一条短裤"
+    },
+    {
+      "page": 3,
+      "id": "shoe-pairs",
+      "type": "slide",
+      "title": "两只配起来，才是一双"
+    },
+    {
+      "page": 4,
+      "id": "catch-the-shoes",
+      "type": "interactive",
+      "title": "接鞋配成双"
+    },
+    {
+      "page": 5,
+      "id": "find-a-location",
+      "type": "slide",
+      "title": "先找到鸭子，再看短裤在哪"
+    },
+    {
+      "page": 6,
+      "id": "same-clothes-new-place",
+      "type": "slide",
+      "title": "同一条短裤，摆放不同"
+    },
+    {
+      "page": 7,
+      "id": "owners",
+      "type": "slide",
+      "title": "认清是谁的，再把衣物送回"
+    },
+    {
+      "page": 8,
+      "id": "deliver-to-owners",
+      "type": "interactive",
+      "title": "听两句，帮衣服找主人"
+    },
+    {
+      "page": 9,
+      "id": "picture-check",
+      "type": "quiz",
+      "title": "听口令，认新的失物照片"
+    },
+    {
+      "page": 10,
+      "id": "closing",
+      "type": "slide",
+      "title": "在家也可以开失物台"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "one-garment",
+      "skill": "区别一条短裤、两条短裤和一件衬衫",
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "two-shoes",
+      "skill": "选能一起穿的一双鞋",
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "two-socks",
+      "skill": "把一双迁移到袜子并区别单只和三只",
+      "answer": [
+        "A"
+      ]
+    },
+    {
+      "id": "under-duck",
+      "skill": "听 under 后以指定鸭子为参照",
+      "answer": [
+        "B"
+      ]
+    },
+    {
+      "id": "her-shoes",
+      "skill": "同款衣物中听懂 her 并核对鞋的类别",
+      "answer": [
+        "C"
+      ]
+    },
+    {
+      "id": "over-there",
+      "skill": "同时确认物件和远处位置",
+      "answer": [
+        "A"
+      ]
+    }
+  ],
+  "afterClass": {
+    "home": "把一双鞋摆到玩具下方，先听说位置，再轮换寻找和介绍。",
+    "weekly": "沿用本课六道原创图题能力做本周题源；一条与一双、衣物位置和归属，不纳入 U2。",
+    "evidence": "课内记录操作和客观图选；口语及在家摆放由家人观察。"
+  },
+  "revision": "15",
+  "revision6Scope": {
+    "authorModel": "gpt-6.1-sol",
+    "changes": {
+      "catch-the-shoes-19": "先数这一组有几只，再选放得下它们的篮子。",
+      "catch-the-shoes-22": "两个篮都装满了，做得好！",
+      "quiz_speech_1": "每题先听清口令，再点合适的图。"
+    },
+    "gameRulesAndArtChanged": false,
+    "rationale": "第三轮保留实际更快的配置，口令聚焦数数量选够放的篮，不把运行缺证称作原规则错误；表扬只报告真win的两篮装满，不泛称当前篮总是一双；小检查总指令适用于识别衣物、位置和主人三类题。"
+  },
+  "revision7Scope": {
+    "authorModel": "gpt-6.1-sol",
+    "changes": {
+      "catch-the-shoes-22": "做得好！可以给自己点个赞。",
+      "deliver-to-owners-7": "取到以后，还要听主人是谁。不能随手送给一个人。"
+    },
+    "anchorChange": {
+      "deliver-to-owners-6": {
+        "from": "#shore-nina-public",
+        "to": "#shore-delivery-owners"
+      }
+    },
+    "gameRulesAndArtChanged": false,
+    "rationale": "共用表扬改普通鼓励，不报告未获末态运行证明的满篮事实；老师只演示取货，先指两张照片而不提前指出交接后首关主人。接鞋13原句保留，后续用同稿stock自动首结果补证；原V5/V6所有异议与运行票保留。"
+  },
+  "revision8Scope": {
+    "authorModel": "gpt-6.1-sol",
+    "changes": {
+      "deliver-to-owners-15": "如果取错，重听位置那句话。按位置找，不按颜色猜。"
+    },
+    "gameRulesAndArtChanged": false,
+    "rationale": "第一关两条短裤同青色，按颜色排除会连正确短裤也排除；改成重听并按位置找。其余台词、指向、规则和图片保持V7原样。"
+  },
+  "revision9Scope": {
+    "authorModel": "gpt-6.1-sol",
+    "changes": {
+      "deliver-to-owners-14": "现在你来。先听口令取对衣物，再送到对应的照片。",
+      "deliver-to-owners-15": "取错就重听口令。先认衣物，再核对口令里的颜色或位置。"
+    },
+    "gameRulesAndArtChanged": false,
+    "rationale": "全部六关逐项核对后：取货口令既有under位置也有navy/purple衣物颜色。邻句改先听口令取对衣物；纠错句先认衣物，再核对口令给出的颜色或位置，不一概排颜色或强求位置。",
+    "coverage": {
+      "mode": "authored_configuration_and_static_picture_inspection_not_runtime",
+      "catch": [
+        {
+          "level": 1,
+          "capacity": [
+            2,
+            1
+          ],
+          "batches": [
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "cue": {
+            "goal": "round-one",
+            "hint": "pair-hint",
+            "hint2": "pair-help",
+            "praise": "pair-good"
+          }
+        },
+        {
+          "level": 2,
+          "capacity": [
+            2,
+            2
+          ],
+          "batches": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "cue": {
+            "goal": "round-two",
+            "hint": "pair-hint",
+            "hint2": "pair-help",
+            "praise": "pair-good"
+          }
+        },
+        {
+          "level": 3,
+          "capacity": [
+            2,
+            2
+          ],
+          "batches": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "cue": {
+            "goal": "round-three",
+            "hint": "pair-hint",
+            "hint2": "pair-help",
+            "praise": "pair-good"
+          }
+        }
+      ],
+      "delivery": [
+        {
+          "level": 1,
+          "pickup": [
+            [
+              "under",
+              3
+            ],
+            [
+              "beside",
+              4
+            ],
+            [
+              "navy",
+              7
+            ]
+          ],
+          "recipients": [
+            [
+              "leo",
+              2
+            ],
+            [
+              "nina",
+              6
+            ]
+          ],
+          "orders": [
+            [
+              "under",
+              "nina"
+            ]
+          ],
+          "cues": {
+            "goal": "under",
+            "steps": [
+              "under",
+              "her-shorts"
+            ],
+            "hint": "route-hint",
+            "hint2": "route-help",
+            "praise": "route-good"
+          }
+        },
+        {
+          "level": 2,
+          "pickup": [
+            [
+              "navy",
+              2
+            ],
+            [
+              "socks",
+              5
+            ],
+            [
+              "beside",
+              7
+            ]
+          ],
+          "recipients": [
+            [
+              "leo",
+              2
+            ],
+            [
+              "nina",
+              6
+            ]
+          ],
+          "orders": [
+            [
+              "navy",
+              "nina"
+            ],
+            [
+              "socks",
+              "leo"
+            ]
+          ],
+          "cues": {
+            "goal": "navy",
+            "steps": [
+              "navy",
+              "her-shoes",
+              "socks",
+              "his-socks"
+            ],
+            "hint": "route-hint",
+            "hint2": "route-help",
+            "praise": "route-good"
+          }
+        },
+        {
+          "level": 3,
+          "pickup": [
+            [
+              "beside",
+              1
+            ],
+            [
+              "under",
+              3
+            ],
+            [
+              "navy",
+              5
+            ],
+            [
+              "socks",
+              8
+            ]
+          ],
+          "recipients": [
+            [
+              "leo",
+              2
+            ],
+            [
+              "nina",
+              6
+            ]
+          ],
+          "orders": [
+            [
+              "under",
+              "nina"
+            ],
+            [
+              "socks",
+              "leo"
+            ],
+            [
+              "navy",
+              "nina"
+            ]
+          ],
+          "cues": {
+            "goal": "under",
+            "steps": [
+              "under",
+              "her-shorts",
+              "socks",
+              "his-socks",
+              "navy",
+              "her-shoes"
+            ],
+            "hint": "route-hint",
+            "hint2": "route-help",
+            "praise": "route-good"
+          }
+        }
+      ],
+      "criteria": {
+        "catch": "whole group; selected basket must have capacity; overflow resets checkpoint; total batches exactly fill both capacities",
+        "delivery": "listenDelivery target chooses exact ordered pickup at row4 until carried, then exact ordered recipient at row0; stop elsewhere loses and does not award; full goal is orders*2"
+      },
+      "pictures": [
+        {
+          "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/fltrp-g1-lower-shorts-under-that-duck-teaching-v9/assets/shore-pick-under.png",
+          "sha256": "1bafcd1286b08fba43a60289c4387c17676486917ba8982574418c6ce18099cd"
+        },
+        {
+          "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/fltrp-g1-lower-shorts-under-that-duck-teaching-v9/assets/shore-pick-beside.png",
+          "sha256": "671979c7035e210a4a251a0c5c0460d316ca97d16b723356a93bd91a817c0db6"
+        },
+        {
+          "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/fltrp-g1-lower-shorts-under-that-duck-teaching-v9/assets/shore-navy-pair.png",
+          "sha256": "8d7435e68be63034756b8996e7353bcfc9bf3b2b8d3c466d119bce08df284639"
+        },
+        {
+          "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/fltrp-g1-lower-shorts-under-that-duck-teaching-v9/assets/shore-socks.png",
+          "sha256": "3a3f10523ac9e46513437b890f15fb90a2cdff97c46699f25170397feefe35f7"
+        }
+      ],
+      "sourceMechanics": [
+        {
+          "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/kit/game_templates/orchardCatch.js",
+          "sha256": "d40b66e9557bca044bc18c16e871c4bf4fba0a8add947bdfd80c4d1bbb59f592"
+        },
+        {
+          "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/kit/game_templates/listenDelivery.js",
+          "sha256": "3bcbf62c10d5142e340d3cd4267fb4b31fc8cc58c4ede2d12a7ded24cfe4fda4"
+        },
+        {
+          "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/kit/game_templates/classic.js",
+          "sha256": "10edb323a27a8a58563209e69fba67578db31a0508fdfbd88a08268ba149e589"
+        }
+      ]
+    },
+    "voiceReuse": "Stock build拒绝同页普通speech与game cue完全同文，因此不alias同页route-hint，不绕guard，两个普通新句在G7真过后正常首次配音。"
+  },
+  "revision10Scope": {
+    "status": "frozen-after-author-review-before-independent-G7",
+    "changes": {
+      "meet-the-clothes-1": "图里有两种衣服，先看看领口和裤腿。",
+      "owners-15": "给别人找东西，先听要找什么，再听是谁的。",
+      "catch-the-shoes-21": "就算只掉下一只，也先看篮里还空着几格。",
+      "deliver-to-owners-7": "取到以后，再听是谁的，送到对应的人物照片。",
+      "deliver-to-owners-25": "做得好！给自己鼓鼓掌吧。",
+      "quiz_speech_1": "每题看整张图。要找的衣物是什么、有多少，都要符合口令。",
+      "quiz_speech_3": "A picture with just one pair of shorts.",
+      "quiz_speech_5": "A picture with only two socks: one pair.",
+      "quiz_speech_8": "Nina说：A pair of socks over there."
+    },
+    "questionChanges": [
+      "whole-picture exact quantity in one-garment and two-socks",
+      "same fixed Nina reference with near/far spacing for over-there; target quantity/clothes/distance remain in English",
+      "two-shoes and her-shoes option descriptions and analyses identify visible laced shoes without rain-boot claim"
+    ],
+    "gameRulesChanged": false,
+    "newIllustrationProviderCalls": 0,
+    "geometryRenderer": "art-source/draw_shore_cards.py (unchanged existing card function)",
+    "newGeometryRecipes": [
+      "quiz-far-socks-v10-reference",
+      "quiz-near-socks-v10-reference",
+      "quiz-far-shoes-v10-reference"
+    ],
+    "authorSelfCheck": {
+      "speechLines": 111,
+      "scenes": 10,
+      "gameLevels": 6,
+      "quizQuestions": 6,
+      "quizOptions": 18,
+      "scope": "author read all current words/actions, all six level clues/criteria, actual source illustrations and available private source renders; not voiced G6 or actual child evidence",
+      "quantityInstructions": "whole-picture quantities stay English; Chinese intro supplies only whole-picture selection rules",
+      "referenceInstruction": "Chinese names Nina as speaker; the identical Nina portrait in each image denotes speaker position. Socks and over there remain English and necessary.",
+      "commonFeedback": "conditional single-shoe hint; neutral praise; pickup then owner cues; no universal location criterion"
+    },
+    "geometryAuthorReview": {
+      "physicalSize": [
+        80,
+        80
+      ],
+      "sameReferenceAndGarmentSize": true,
+      "edgeGapLogical": {
+        "near": 8,
+        "far": 84
+      },
+      "source": "three current generated PNGs and retained 80px previews; manual author review, no actual student or voiced claim"
+    },
+    "referenceInstruction": "Nina is the explicit speaker, locating here at her identical portrait in each choice; socks and over there remain English and necessary",
+    "prevoiceLengthAdjustment": {
+      "reason": "stock G3 hard maximum40; no review/provider/voice submitted for first wording",
+      "originals": {
+        "source-lesson.json": {
+          "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/fltrp-g1-lower-shorts-under-that-duck/teaching-v10-readable/owner-evidence/prevoice-length-first-attempt/source-lesson.json",
+          "sha256": "38c668571c3c09fbd1b1df6444c78a0c8dc2cd7d43133eaf3e6b21efb9382e55"
+        },
+        "draft.json": {
+          "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/fltrp-g1-lower-shorts-under-that-duck/teaching-v10-readable/owner-evidence/prevoice-length-first-attempt/draft.json",
+          "sha256": "81ef0fbd51e2447d967b8e1278e44b98f976f98702b77cfcb697ac9fc82fcf00"
+        },
+        "lines.json": {
+          "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/fltrp-g1-lower-shorts-under-that-duck/teaching-v10-readable/owner-evidence/prevoice-length-first-attempt/lines.json",
+          "sha256": "263bf21b12dcc8d91be4b327b26449e6a7ee300baa7752c514cd61cd3fe5a9fc"
+        },
+        "voice-compose-existing.json": {
+          "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/fltrp-g1-lower-shorts-under-that-duck/teaching-v10-readable/owner-evidence/prevoice-length-first-attempt/voice-compose-existing.json",
+          "sha256": "3d4a0d222b93fe2c3d23a5673d5e07586da258c58fb4c24f2be5c926bc10d668"
+        }
+      },
+      "currentLengths": {
+        "one-garment": 39,
+        "two-socks": 40,
+        "over-there": 33
+      }
+    }
+  },
+  "revision11Scope": {
+    "changes": {
+      "quiz_speech_5": "A pair of socks. 看整张图，不多也不少。"
+    },
+    "reason": "Remove the definition two socks = one pair from the question. Chinese states only whole-picture exactness, not the target quantity, clothing translation, or answer. The learner still needs the English pair meaning.",
+    "imagesChanged": false,
+    "otherSpeechChanged": false,
+    "otherQuestionAnswersOrAnalysesChanged": false,
+    "oneGarmentBoundary": "one pair of shorts is B: one waistband and two joined legs, one garment; A has two separate garments, two pairs. Current Q1 and pictures preserved."
+  },
+  "revision12Scope": {
+    "authorModel": "gpt-6.1-sol",
+    "scope": "page-code and responsive teacher anchors only; all111 text/voice settings, rules, original PNGs and paid receipts preserved",
+    "reason": "Four declared teacher selectors resolved to compact-only hidden canvases at wide sizes. Transparent stage-aware anchors now follow the actual falling bunch, selected basket, public pickup station and both recipient photos; the first-result cargo anchor follows the actual carried token only after pickup.",
+    "interfaceChanges": false,
+    "sharedOrTemplateChanges": false,
+    "all111TextAndVoiceSettingsRequiredUnchanged": true,
+    "priorLinesSha256": "65a3bde6c3e8c4f147c8767d4c4c6bf0372f1d8ee37b229e27c56a0477d04b98",
+    "geometryEvidence": {
+      "falling": "orchardCatch.js target() returns the actual falling bunch 110x74 box",
+      "basket": "orchardCatch.js goalAnchor() returns the selected basket 310x135 box",
+      "owners": "listenDelivery.js draw() draws the two actual world.recipients at row0, each76x78",
+      "carried": "listenDelivery.js draw() draws the actual carried token centered1140,277 with69x69 only when world.carried!=null"
+    },
+    "verificationRequired": [
+      "real browser declared prepare/result visibility at1280/1000/640, including hidden-node negative",
+      "current same-body silent Native minimum teacher initial/result",
+      "existing lawful minimal G7 review",
+      "necessary G6 after page-code change",
+      "formal Native original sound and input/quiz"
+    ]
+  },
+  "revision14Scope": {
+    "authorModel": "gpt-6.1-sol",
+    "scope": "two local page scripts and regression tests only; original111 words/voice settings, all original PNG bytes and approved rule/configuration preserved",
+    "sourceOfTruth": "actual public landing from current level.batches/world.index; carried view only from actual world.carried",
+    "changes": [
+      "Preserve original108 logical landing-line span and centre; increase physical thickness to6px during the original first-teacher highlight and point to both true line and shoes. This is not a catch-success region.",
+      "Draw the original registered clothes inside the original van cargo-bay crop after a genuine pickup; mirror the entire loaded vehicle together; clear on empty/fresh world.",
+      "At noncompact sizes the same complete occupied vehicle is projected beside its actual carry-HUD centre, with actual physical96x86 bounds and a seven-control collision guard."
+    ],
+    "interfaceChanges": false,
+    "templateOrRuleChanges": false,
+    "all111TextAndVoiceSettingsRequiredUnchanged": true,
+    "priorLinesSha256": "65a3bde6c3e8c4f147c8767d4c4c6bf0372f1d8ee37b229e27c56a0477d04b98",
+    "priorEvidence": {
+      "receipt": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/fltrp-g1-lower-shorts-under-that-duck/teaching-v13-voiced/verification-teacher-speech.json",
+      "sha256": "8bdd86ee00dd6247075222ba4e10771ff4ffe2e6c087658b3a8f23ab4da8d314",
+      "evidenceSha256": "f0acec695b50e037a1dcd92fde0c83a8414f2c5bd51fa8f20e26fd72355f2b72"
+    }
+  },
+  "revision15Scope": {
+    "authorModel": "gpt-6.1-sol",
+    "scope": "catch page presentation and source regression fixtures only; approved rules,111 words/voice settings and all original PNG/PCM bytes unchanged",
+    "dataBasis": "actual target BCR, current batch landing, and an observed index+progress+basket-fill increment for the first catch",
+    "interfaceChanges": false,
+    "templateOrRuleChanges": false,
+    "changes": [
+      "A static teaching arrow links the actual falling-bunch bounds to the original landing mark during the prepared first example.",
+      "The original landing centre/span stays unchanged through c5/c9; the arrow adds no catch-success region or artificial animation.",
+      "After the real first catch, sourceIndex=result.index-1 preserves that completed landing while the template advances to its next batch; the line clips around the real player so the trolley/basket stays visible.",
+      "Child, later-level and G6-autopilot states do not acquire this teacher guide; world reset clears the old result."
+    ],
+    "priorReview": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/fltrp-g1-lower-shorts-under-that-duck/teaching-v14-voiced/verification-teacher-presentation.json",
+      "sha256": "015709527e8f2b9361057bfbfec3ac2b27c310325e3ce29da4f7791d203721aa",
+      "byteSize": 1090
+    },
+    "priorEvidence": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/fltrp-g1-lower-shorts-under-that-duck/teaching-v14-voiced/verification-evidence-teacher-presentation.json",
+      "sha256": "fb7547267258d03df6902732390a8225f95447e776128b488053edc261cdbe65",
+      "byteSize": 39107381
+    },
+    "all111TextAndVoiceSettingsRequiredUnchanged": true,
+    "priorLinesSha256": "65a3bde6c3e8c4f147c8767d4c4c6bf0372f1d8ee37b229e27c56a0477d04b98",
+    "plannedRuntime": "same original catch prefix1-13 with same-scene captures5/9/13 and original delivery prefix1-13; no new sound or player input"
+  }
+}

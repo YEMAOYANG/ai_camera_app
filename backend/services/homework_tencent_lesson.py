@@ -3,6 +3,7 @@ from copy import deepcopy
 import json
 from pathlib import Path
 import re
+from services.homework_tal_correction import METHOD as TAL_BOX, receipt_lesson
 
 ROOT=Path(__file__).resolve().parents[1]
 POLICY=json.loads((ROOT/'content/homework_tencent_reference_policy.v1.json').read_text())
@@ -35,6 +36,8 @@ def plain_reference_text(value):
 
 
 def lesson(result,reference,mode='explain',message=''):
+    if result.get('method') == TAL_BOX:
+        return receipt_lesson(result, mode) if reference else None
     if reference is None or mode not in {'explain','followup','answer'}: return None
     if mode=='followup' and message not in PRESETS: return None
     from services.homework_answer_quality import canonical_correction_answer
@@ -64,7 +67,7 @@ def lesson(result,reference,mode='explain',message=''):
 
 def matches_lesson(value,result,reference):
     approved=lesson(result,reference,value.get('mode','explain'),value.get('message',''))
-    return bool(approved and value.get('teachingSource')==TEACHING_SOURCE
+    return bool(approved and value.get('teachingSource')==approved['teachingSource']
         and all(value.get(key)==approved[key] for key in ('referenceDigest','teacherText','steps','assessment','sourceCheck')))
 
 
