@@ -343,7 +343,7 @@ index 6c2a31a4..36e95735 100644
        `TTS generation failed [provider=${trace.providerId ?? 'unknown'}, voice=${trace.voice ?? 'unknown'}, audioId=${audioId ?? 'unknown'}]:`,
        error,
 diff --git a/app/api/health/route.ts b/app/api/health/route.ts
-index 7a74c28d..b209b6b4 100644
+index 7a74c28d..fa325c4a 100644
 --- a/app/api/health/route.ts
 +++ b/app/api/health/route.ts
 @@ -1,16 +1,218 @@
@@ -400,7 +400,7 @@ index 7a74c28d..b209b6b4 100644
 +import { getMiraWebSearchProductionConfig } from '@/lib/server/mira-web-search-production-config';
  
 -const version = process.env.npm_package_version || '0.1.0';
-+const version = process.env.npm_package_version || '1.0.0';
++const version = process.env.npm_package_version || '1.6.1';
  
 -export async function GET() {
 +export async function GET(req: NextRequest) {

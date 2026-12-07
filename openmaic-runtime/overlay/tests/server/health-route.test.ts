@@ -435,7 +435,7 @@ describe('GET /api/health structured scene runtime policy', () => {
     const body = await response.json();
 
     expect(response.status).toBe(200);
-    expect(body.version).toBe('1.0.0');
+    expect(body.version).toBe('1.6.1');
     expect(body.runtimePolicy.webSearch).toEqual({
       schemaVersion: 'mira.openmaic.web-search-production-config.v1',
       providerId: 'brave',

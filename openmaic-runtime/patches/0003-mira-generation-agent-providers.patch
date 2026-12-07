@@ -4175,6 +4175,54 @@ index bad310b8..236c324c 100644
  ): Promise<VideoGenerationResult> {
    const provider = getVideoProvider(config.providerId);
    if (!provider) throw new Error(`Unsupported video provider: ${config.providerId}`);
+diff --git a/lib/server/model-config/deployment-layer.ts b/lib/server/model-config/deployment-layer.ts
+index 50d48234..e79f3a60 100644
+--- a/lib/server/model-config/deployment-layer.ts
++++ b/lib/server/model-config/deployment-layer.ts
+@@ -3,7 +3,11 @@ import {
+   PROVIDER_MIGRATION_NOTICE,
+   PROVIDER_MIGRATION_URL,
+ } from '@/lib/config/provider-migration';
+-import { deprecatedProviderSettings } from '@/lib/server/provider-config';
++import {
++  deprecatedProviderSettings,
++  getServerProviderConfig,
++} from '@/lib/server/provider-config';
++import { translateLegacyConfig } from './legacy-config';
+ import type { ModelConfigFile } from './openmaic-yml';
+ import {
+   sandboxConfigurationSchema,
+@@ -112,6 +116,30 @@ export function loadDeploymentLayer(): DeploymentLayer {
+       ],
+     };
+   }
++  if (process.env.MIRA_OPENMAIC_NATIVE_BUILD === '1') {
++    const translated = translateLegacyConfig(getServerProviderConfig(), {
++      defaultModel: process.env.DEFAULT_MODEL?.trim() || undefined,
++      globalFallback: process.env.MODEL_FALLBACK?.trim() || undefined,
++      defaultImageProvider: process.env.DEFAULT_IMAGE_PROVIDER?.trim() || undefined,
++    });
++    const config: ModelConfigFile = { ...translated.config };
++    const legacySandbox = legacySandboxConfiguration(process.env);
++    if (legacySandbox) {
++      const parsed = sandboxConfigurationSchema.safeParse(legacySandbox);
++      if (!parsed.success)
++        throw new ModelConfigError(
++          'legacy environment',
++          parsed.error.issues.map((issue) => `sandbox.${issue.path.join('.')}: ${issue.message}`),
++        );
++      validateSandboxSdkEnvironment(parsed.data.enabled);
++      config.sandbox = parsed.data;
++    }
++    return {
++      layer: Object.keys(config).length ? { source: 'deployment', config } : null,
++      legacy: true,
++      notices: translated.notices,
++    };
++  }
+   const legacySandbox = legacySandboxConfiguration(process.env);
+   if (legacySandbox) {
+     const parsed = sandboxConfigurationSchema.safeParse(legacySandbox);
 diff --git a/lib/server/model-routes.ts b/lib/server/model-routes.ts
 index b2e12822..404f84bd 100644
 --- a/lib/server/model-routes.ts
@@ -4303,7 +4351,7 @@ index b2e12822..404f84bd 100644
   * Resolve a user route for a stage, most specific key first
   * (scene-content:quiz → scene-content).
 diff --git a/lib/server/provider-config.ts b/lib/server/provider-config.ts
-index 38b2daea..37791667 100644
+index 38b2daea..a5891098 100644
 --- a/lib/server/provider-config.ts
 +++ b/lib/server/provider-config.ts
 @@ -23,6 +23,7 @@ import fs from 'fs';
@@ -4314,7 +4362,63 @@ index 38b2daea..37791667 100644
  import {
    DEFAULT_QWEN_VOICE_CLONE_TARGET,
    QWEN_VOICE_CLONE_GROUP_ID,
-@@ -428,12 +429,27 @@ type ProviderSection = 'providers' | 'tts' | 'asr' | 'pdf' | 'image' | 'video' |
+@@ -395,7 +396,46 @@ export function resolveServerMediaExtractorConfig(): {
+   };
+ }
+ 
++function splitMiraEnvModels(raw: string | undefined): string[] | undefined {
++  const models = raw
++    ?.split(',')
++    .map((m) => m.trim())
++    .filter(Boolean);
++  return models && models.length > 0 ? models : undefined;
++}
++
++function loadMiraNativeEnvSection(
++  envMap: Record<string, string>,
++): Record<string, ServerProviderEntry> {
++  const entries: Record<string, ServerProviderEntry> = {};
++  for (const [prefix, providerId] of Object.entries(envMap)) {
++    const apiKey = process.env[`${prefix}_API_KEY`]?.trim();
++    if (!apiKey) continue;
++    const baseUrl = process.env[`${prefix}_BASE_URL`]?.trim();
++    const models = splitMiraEnvModels(process.env[`${prefix}_MODELS`]);
++    entries[providerId] = {
++      apiKey,
++      ...(baseUrl ? { baseUrl } : {}),
++      ...(models ? { models } : {}),
++    };
++  }
++  return entries;
++}
++
+ function getConfig(): ServerConfig {
++  const disabled = collectDisabledProviders(loadYamlFile(DEFAULT_FILENAME) ?? {});
++  if (process.env.MIRA_OPENMAIC_NATIVE_BUILD === '1') {
++    return (config ??= {
++      providers: loadMiraNativeEnvSection(LLM_ENV_MAP),
++      tts: loadMiraNativeEnvSection(TTS_ENV_MAP),
++      asr: loadMiraNativeEnvSection(ASR_ENV_MAP),
++      pdf: {},
++      image: loadMiraNativeEnvSection(IMAGE_ENV_MAP),
++      video: loadMiraNativeEnvSection(VIDEO_ENV_MAP),
++      webSearch: loadMiraNativeEnvSection(WEB_SEARCH_ENV_MAP),
++      disabled,
++    });
++  }
+   // The old file is read only for its force-off policy until that policy is migrated.
+   return (config ??= {
+     providers: {},
+@@ -405,7 +445,7 @@ function getConfig(): ServerConfig {
+     image: {},
+     video: {},
+     webSearch: {},
+-    disabled: collectDisabledProviders(loadYamlFile(DEFAULT_FILENAME) ?? {}),
++    disabled,
+   });
+ }
+ 
+@@ -428,12 +468,27 @@ type ProviderSection = 'providers' | 'tts' | 'asr' | 'pdf' | 'image' | 'video' |
   * requests, so only the section's own keys count: an id such as `constructor`
   * or `__proto__` must not resolve to an inherited object property.
   */
@@ -4343,7 +4447,7 @@ index 38b2daea..37791667 100644
  }
  
  /** Whether the operator configured this provider in the given section. */
-@@ -867,6 +883,25 @@ export function resolveServerWebSearchProviderId(preferredProviderId?: string):
+@@ -867,6 +922,25 @@ export function resolveServerWebSearchProviderId(preferredProviderId?: string):
    const webSearch = getConfig().webSearch;
    const disabled = getConfig().disabled.webSearch;
    const enabled = (id: string) => !disabled.has(id);
