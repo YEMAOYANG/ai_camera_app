@@ -17,7 +17,7 @@ OPENMAIC_PORT="${OPENMAIC_ADMIN_PORT:-3100}"
 GATEWAY_PORT="${MIRA_RUNTIME_PORT:-3101}"
 OPENMAIC_URL="http://127.0.0.1:${OPENMAIC_PORT}"
 GATEWAY_URL="http://127.0.0.1:${GATEWAY_PORT}"
-EXPECTED_OPENMAIC_VERSION="1.0.0"
+EXPECTED_OPENMAIC_VERSION="1.6.1"
 # Operator selection is distinct from the child process's reserved variable.
 # Caller-supplied MODEL_ROUTES or MIRA_OPENMAIC_STRUCTURED_SCENE_POLICY cannot
 # bypass the frozen route policy below.
@@ -1595,6 +1595,7 @@ validate_health_payload() {
       policyVersion: process.argv[15],
       patchSha256: process.argv[16],
     };
+    const expectedOpenmaicVersion = process.argv[19];
     let raw = "";
     process.stdin.setEncoding("utf8");
     process.stdin.on("data", (chunk) => { raw += chunk; });
@@ -2019,7 +2020,7 @@ validate_health_payload() {
         const ok = kind === "openmaic"
           ? body.success === true &&
             body.status === "ok" &&
-            body.version === "1.0.0" &&
+            body.version === expectedOpenmaicVersion &&
             ttsReady &&
             asrReady &&
             structuredSceneReady &&
@@ -2035,7 +2036,7 @@ validate_health_payload() {
           : kind === "formal-audio"
             ? body.success === true &&
               body.status === "ok" &&
-              body.version === "1.0.0" &&
+              body.version === expectedOpenmaicVersion &&
               body.capabilities?.formalAudio === true &&
               body.capabilities?.tts === true &&
               body.capabilities?.asr === true &&
@@ -2043,7 +2044,7 @@ validate_health_payload() {
             : kind === "formal-provider-readiness"
               ? body.success === true &&
                 body.status === "ok" &&
-                body.version === "1.0.0" &&
+                body.version === expectedOpenmaicVersion &&
                 body.capabilities?.formalProviderReadiness === true &&
                 require("node:util").isDeepStrictEqual(
                   body.runtimePolicy?.formalProviderReadiness,
@@ -2070,7 +2071,8 @@ validate_health_payload() {
     "${OPENMAIC_FORMAL_CITATION_RECOVERY_POLICY_VERSION}" \
     "${OPENMAIC_FORMAL_CITATION_RECOVERY_PATCH_SHA256:-}" \
     "${OPENMAIC_STRUCTURED_SCENE_POLICY_ID}" \
-    "${expected_authoring_service}" >/dev/null 2>&1
+    "${expected_authoring_service}" \
+    "${EXPECTED_OPENMAIC_VERSION}" >/dev/null 2>&1
 }
 
 probe_health() {
@@ -2999,7 +3001,7 @@ show_status() {
     probe_formal_audio_health "${OPENMAIC_URL}/api/health?scope=formal-audio" "${OPENMAIC_INTERNAL_API_TOKEN}" && \
     probe_formal_provider_readiness_health "${OPENMAIC_URL}/api/health?scope=formal-provider-readiness" "${OPENMAIC_INTERNAL_API_TOKEN}" && \
     openmaic_production_mode_is_current; then
-    echo "OpenMAIC 1.0.0 production runtime healthy at ${OPENMAIC_URL}"
+    echo "OpenMAIC ${EXPECTED_OPENMAIC_VERSION} production runtime healthy at ${OPENMAIC_URL}"
   else
     echo "OpenMAIC unavailable at ${OPENMAIC_URL}"
     failed=1
@@ -3074,7 +3076,7 @@ show_runtime_contract_status() {
       "${CONTRACT_OPENMAIC_PID}" \
       "${CONTRACT_OPENMAIC_START_HASH}" \
       "${CONTRACT_OPENMAIC_BUILD_ID_SHA256}"; then
-    echo "OpenMAIC 1.0.0 runtime contract healthy at ${OPENMAIC_URL}"
+    echo "OpenMAIC ${EXPECTED_OPENMAIC_VERSION} runtime contract healthy at ${OPENMAIC_URL}"
   else
     echo "OpenMAIC runtime contract unavailable at ${OPENMAIC_URL}"
     failed=1
