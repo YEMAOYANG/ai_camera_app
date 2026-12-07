@@ -1,0 +1,434 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "围“草地”",
+  "goals": [
+    "区分围得住与围不住，借可见内部范围判断同尺度钉板上的草地是否比示例大，并用实物围出一块更大的草地。",
+    "用同一对起终点画或摆两条以上的路，沿路线取等长绳段并拉直，对齐一端后观察另一端，直观比较哪条较短。",
+    "说出一种比较理由，听同伴的方法后再动手试另一种围法或路线。"
+  ],
+  "pages": [
+    {
+      "key": "p01",
+      "title": "有缺口，先接起来"
+    },
+    {
+      "key": "p02",
+      "title": "比里面围住的范围"
+    },
+    {
+      "key": "p03",
+      "title": "把围好的图送到工作台"
+    },
+    {
+      "key": "p04",
+      "title": "同两座小屋，比较路线"
+    },
+    {
+      "key": "p05",
+      "title": "用拉直的路绳找更短"
+    },
+    {
+      "key": "p06",
+      "title": "在家试一种新围法"
+    },
+    {
+      "key": "p07",
+      "title": "看图，照同一办法比"
+    }
+  ],
+  "assessment": {
+    "interactive": "按范围分类与同起终点的已画路线长度比较；不评自主围或自由修路。",
+    "family": "真实围画、实际放绳与说明由家人观察。"
+  },
+  "weeklyQuestionSource": "官方配套与教材印7–8目标，原创图。",
+  "games": [
+    {
+      "page": "p03",
+      "template": "sortingDepot",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "p05",
+      "template": "compareSnake",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.compareSnake",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "criticalVisualChecks": [
+    {
+      "id": "lawn-reference-lawn-reference",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "lawn-reference-lawn-reference",
+      "region": [
+        0.13,
+        0.2,
+        0.33,
+        0.44
+      ],
+      "colorCore": {
+        "rgb": [
+          188,
+          215,
+          149
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 8,
+        "area": 85
+      },
+      "baseline": {
+        "path": "visual-baselines/lawn-reference-lawn-reference.png",
+        "sha256": "b6bad7049173590ef511cfb483f5c40b392fbca3fcd9ce066a8801237ff3a255",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640课堂静音原帧核验"
+      }
+    },
+    {
+      "id": "lawn-candidate-lawn-large",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "lawn-candidate-lawn-large",
+      "region": [
+        0.13,
+        0.2,
+        0.44,
+        0.44
+      ],
+      "colorCore": {
+        "rgb": [
+          188,
+          215,
+          149
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 13,
+        "height": 8,
+        "area": 130
+      },
+      "baseline": {
+        "path": "visual-baselines/lawn-candidate-lawn-large.png",
+        "sha256": "df490365d492128ca653a822ac3b3718744f0c38f36ce8271cc45d3f22fa4594",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640课堂静音原帧核验"
+      }
+    },
+    {
+      "id": "lawn-candidate-lawn-open",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "lawn-candidate-lawn-open",
+      "region": [
+        0.09,
+        0.15,
+        0.5,
+        0.52
+      ],
+      "colorCore": {
+        "rgb": [
+          40,
+          85,
+          77
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 1,
+        "height": 9,
+        "area": 9
+      },
+      "baseline": {
+        "path": "visual-baselines/lawn-candidate-lawn-open.png",
+        "sha256": "e6865ea11bea56b19ffd333e518bc2aff6c2f211a9428ff95f8787b3379b7e1b",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640课堂静音原帧核验"
+      }
+    },
+    {
+      "id": "lawn-dock-keep-marker",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "lawn-dock-keep-marker",
+      "region": [
+        0.13,
+        0.15,
+        0.72,
+        0.69
+      ],
+      "colorCore": {
+        "rgb": [
+          40,
+          85,
+          77
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 13,
+        "height": 11,
+        "area": 31
+      },
+      "baseline": {
+        "path": "visual-baselines/lawn-dock-keep-marker.png",
+        "sha256": "9ad90f104a7be34877cab67ffa94dd07807ee717ee3164aa9b9a90c7450f5177",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640课堂静音原帧核验"
+      }
+    },
+    {
+      "id": "lawn-dock-change-marker",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "lawn-dock-change-marker",
+      "region": [
+        0.13,
+        0.15,
+        0.72,
+        0.69
+      ],
+      "colorCore": {
+        "rgb": [
+          40,
+          85,
+          77
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 11,
+        "height": 11,
+        "area": 24
+      },
+      "baseline": {
+        "path": "visual-baselines/lawn-dock-change-marker.png",
+        "sha256": "8ac13ac4d111ee5ed497238fc71c2e590f8d20808e88e6e0bb27a6a3d429edc7",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640课堂静音原帧核验"
+      }
+    },
+    {
+      "id": "lawn-reference-9",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "lawn-reference-9",
+      "region": [
+        0.18,
+        0.12,
+        0.48,
+        0.78
+      ],
+      "colorCore": {
+        "rgb": [
+          152,
+          81,
+          57
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 1,
+        "height": 19,
+        "area": 19
+      },
+      "baseline": {
+        "path": "visual-baselines/lawn-reference-9.png",
+        "sha256": "e149fdf214795e2b3188f8ef30b74eedd8d434d3d462ce5dd0cee5347c9d6b33",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640课堂静音原帧核验"
+      }
+    },
+    {
+      "id": "lawn-candidate-7",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "lawn-candidate-7",
+      "region": [
+        0.18,
+        0.12,
+        0.49,
+        0.78
+      ],
+      "colorCore": {
+        "rgb": [
+          152,
+          81,
+          57
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 12,
+        "height": 16,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/lawn-candidate-7.png",
+        "sha256": "fe2e410841995adebff5df44e3b4d9826d3b71ec5b8eac162831590f8e41c0c9",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640课堂静音原帧核验"
+      }
+    },
+    {
+      "id": "lawn-candidate-9",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "lawn-candidate-9",
+      "region": [
+        0.16,
+        0.74,
+        0.69,
+        0.22
+      ],
+      "colorCore": {
+        "rgb": [
+          145,
+          109,
+          141
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 24,
+        "height": 1,
+        "area": 24
+      },
+      "baseline": {
+        "path": "visual-baselines/lawn-candidate-9.png",
+        "sha256": "300690fa6d1a1397f08ab60ec85f4e22a52524296e363f1b0da5ef86d3912394",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640课堂静音原帧核验"
+      }
+    },
+    {
+      "id": "p01-teaching-visual",
+      "sceneId": "scene-p01",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.04,
+        0.14,
+        0.23,
+        0.5
+      ],
+      "colorCore": {
+        "rgb": [
+          188,
+          215,
+          149
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 10,
+        "height": 9,
+        "area": 108
+      },
+      "baseline": {
+        "path": "visual-baselines/p01-teaching-visual.png",
+        "sha256": "ca1246c27c7700423e8e1f3ba5a0356a7b9dd30bb473d352d18e51aa23e15575",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640课堂静音原帧核验"
+      }
+    },
+    {
+      "id": "p02-teaching-visual",
+      "sceneId": "scene-p02",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.34,
+        0.13,
+        0.24,
+        0.48
+      ],
+      "colorCore": {
+        "rgb": [
+          188,
+          215,
+          149
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 15,
+        "height": 9,
+        "area": 166
+      },
+      "baseline": {
+        "path": "visual-baselines/p02-teaching-visual.png",
+        "sha256": "3be121baa7297ab05cefe39eca0f88e3aad7bb9e7a588fb9dfb2d0fa30f7b1bb",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640课堂静音原帧核验"
+      }
+    },
+    {
+      "id": "p04-teaching-visual",
+      "sceneId": "scene-p04",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.17,
+        0.6,
+        0.38,
+        0.07
+      ],
+      "colorCore": {
+        "rgb": [
+          152,
+          81,
+          57
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 54,
+        "height": 2,
+        "area": 108
+      },
+      "baseline": {
+        "path": "visual-baselines/p04-teaching-visual.png",
+        "sha256": "9a080bed3d2a544ecb27325bdc0e317dbe34883f3e48126a703d0db71181f0fc",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640课堂静音原帧核验"
+      }
+    },
+    {
+      "id": "p06-teaching-visual",
+      "sceneId": "scene-p06",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.03,
+        0.16,
+        0.46,
+        0.68
+      ],
+      "colorCore": {
+        "rgb": [
+          127,
+          149,
+          133
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 2,
+        "height": 38,
+        "area": 75
+      },
+      "baseline": {
+        "path": "visual-baselines/p06-teaching-visual.png",
+        "sha256": "4e1dfe291c55e0b40da47afd4176820f33060a5673155e3ae764decb4387a03b",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640课堂静音原帧核验"
+      }
+    }
+  ]
+}

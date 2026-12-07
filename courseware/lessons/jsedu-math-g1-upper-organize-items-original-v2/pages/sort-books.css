@@ -1,0 +1,7 @@
+#sorting-context {position:fixed; inset:0; z-index:4; pointer-events:none}
+#sorting-context[hidden] {display:none}
+.sorting-reference,.sorting-rule {position:absolute; box-sizing:border-box; top:26%; display:grid;
+  place-items:center; gap:5px; border:5px solid #34574b; border-radius:18px; padding:9px; background:#fff3d5}
+.sorting-reference {left:2%; width:25%; grid-template-columns:repeat(2,minmax(0,1fr))}
+.sorting-rule {right:2%; width:22%}
+.sorting-reference img,.sorting-rule img {width:100%; aspect-ratio:1; object-fit:contain}

@@ -1,0 +1,49 @@
+{
+  "status": "one_optional_before_final_body_no_send",
+  "images": [
+    {
+      "id": "cleanup-actions",
+      "necessity": "把真实生活事件先后可视化，补讲解中只有口述动作的缺口。作为两幅动作半身图，仅抽象顺序数字、方向箭头与布局由代码叠加。",
+      "prompt": "One production illustration board with two deliberately separate wide rectangular scenes, left and right, divided by a clean blank cream gutter for cropping. Same first-grade child, same child-height kitchen table and same fixed camera. First scene: the child picks up a cup from the table and places it on a near empty tray. Second scene: the same child is wiping the now cleared table with a cloth, with the cup still on the tray away from the wiping hand. Make the cup, wiping hand and cloth visually distinct and in the unobstructed center of their crops. Style: subtle paper grain, matte gouache, crisp paper-cut silhouette, deep pine green and warm cream with apricot and persimmon accents, calm background and high contrast. No typography, no numerals, no arrows, no staging labels, no borders other than the blank central gutter."
+    }
+  ],
+  "artReuse": {
+    "snake-stage": {
+      "source": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/assets/harvest-samples-stage.png",
+      "sha256": "7dd04a3b6a92c4858e1ba1efdef6e07528299043dc100263433ed43e5a08ee7e",
+      "status": "exact_bytes_reuse_pending_this_lesson_visual_acceptance",
+      "originalEvidence": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/art-source/imagegen-receipts.json"
+    },
+    "snake-frame": {
+      "source": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/assets/garden-snake.png",
+      "sha256": "988cbdfb76d53e0f2b0035471d859e30ff72b2f3edf16a001df4240d98323ac5",
+      "status": "exact_bytes_reuse_pending_this_lesson_visual_acceptance",
+      "originalEvidence": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/art-source/imagegen-receipts.json"
+    },
+    "snake-reward": {
+      "source": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/assets/harvest-sticker.png",
+      "sha256": "4dba274a067115ec65355eb7e2c84475c839c1125f646258fd5c033fe34a7c2b",
+      "status": "exact_bytes_reuse_pending_this_lesson_visual_acceptance",
+      "originalEvidence": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/art-source/imagegen-receipts.json"
+    },
+    "marble-stage": {
+      "source": "courseware/lessons/jsedu-math-g1-upper-recognize-zero-original-v4/assets/marble-workshop.png",
+      "sha256": "03ad8e2768dc0d25c6c9f0484ab0a506935b7844a2a29122c2d241458993383d",
+      "status": "exact_bytes_reuse_pending_this_lesson_visual_acceptance",
+      "originalEvidence": "output/courseware-lessons/jsedu-math-g1-upper-recognize-zero/imagegen-v1/first-round-result.json"
+    },
+    "marble-frame": {
+      "source": "courseware/lessons/jsedu-math-g1-upper-recognize-zero-original-v4/assets/marble-frame.png",
+      "sha256": "c2009860e135179ecb682219aa64be288e69bf1170b1be8fccb60a4645beea14",
+      "status": "exact_bytes_reuse_pending_this_lesson_visual_acceptance",
+      "originalEvidence": "output/courseware-lessons/jsedu-math-g1-upper-recognize-zero/imagegen-v1/first-round-result.json"
+    },
+    "marble-reward": {
+      "source": "courseware/lessons/jsedu-math-g1-upper-recognize-zero-original-v4/assets/reward-leaf.png",
+      "sha256": "c0f962b45f69bab1b8b52ae22d89ef0045a5d719579e798481f61e9045f7c7d5",
+      "status": "exact_bytes_reuse_pending_this_lesson_visual_acceptance",
+      "originalEvidence": "output/courseware-lessons/jsedu-math-g1-upper-recognize-zero/imagegen-v1/first-round-result.json"
+    }
+  },
+  "note": "两游戏静态背景与角色先复用登记原图并实测；一张新增劳动过程合板仅用于补真实生活动作讲解。其他教学和全部五道题按程序绘制，不依赖该图。"
+}

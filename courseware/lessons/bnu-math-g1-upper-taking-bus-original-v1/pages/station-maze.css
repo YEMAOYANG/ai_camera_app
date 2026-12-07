@@ -1,0 +1,11 @@
+#station-rail { position: fixed; inset: 0; z-index: 4; pointer-events: none; font: bold 17px system-ui,sans-serif; color: #254b3d; }
+#station-rail[hidden] { display: none; }
+#station-rail canvas { position: absolute; inset: 0; }
+#station-sequence, #station-markers { position: absolute; display: flex; gap: 6px; }
+#station-sequence > span, #station-markers > span {
+  display: flex; align-items: center; justify-content: center; min-width: 34px; min-height: 32px; box-sizing: border-box;
+  padding: 3px; border: 2px solid #254b3d; border-radius: 7px; background: #fff3d2;
+}
+#station-markers > span { width: 49px; min-height: 34px; }
+#station-markers > span[data-visited=true] { border-color: #aa5930; background: #ffe3ae; }
+#station-markers > span img { display: block; width: 42px; height: 23px; object-fit: contain; }

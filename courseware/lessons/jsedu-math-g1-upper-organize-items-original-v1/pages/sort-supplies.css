@@ -1,0 +1,4 @@
+#sorting-context { position:fixed; left:50%; top:3px; translate:-50% 0; display:flex; gap:4px; z-index:4; pointer-events:none; background:#fff1d5; border:1px solid #596552; border-radius:6px; padding:3px }
+#sorting-context[hidden] { display:none }
+#sorting-context img { width:32px; height:34px; object-fit:contain }
+#sorting-context img:last-child { margin-left:6px; border-left:2px solid #596552; padding-left:5px }

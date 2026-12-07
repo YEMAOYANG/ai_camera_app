@@ -1,0 +1,366 @@
+{
+  "schemaVersion": "mira.courseware.source-authorship.v1",
+  "stage": "v1-offline-textbook-original",
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "currentAuthor": {
+    "agent": "/root/snow_painters",
+    "model": "gpt-6.2-sol",
+    "actualTurnContext": {
+      "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+      "turnId": "01a22bd8-b706-7542-b21d-cf0097857fd9",
+      "timestamp": "2026-11-30T09:46:31.372Z",
+      "rawLineSha256WithLF": "bf266b3114940696a2c53252e7298d47348072a441e6f94e91e40bc2642c2e65"
+    },
+    "scope": "准确教材资料审读、原创讲解与练习设计"
+  },
+  "datedAt": "2026-11-30T09:48:28.175636+00:00",
+  "sourceInputRefs": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/official-notes.json",
+      "sha256": "dc49a21b2036795ab93c2b3aaaab7e99d9664bd6b504fa5b8e94906d1fdc0a18"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/lesson.json",
+      "sha256": "2b0cb80f5032fa87bb3f051a017818a19f5c989be0b5acca724662c7259820f3"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/brief.json",
+      "sha256": "b93f3a12af41fbce2f15f00cca768bc997d9c7bf0701f94e2d74c0f0915602df"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/pages/garden-pinyin-slide.html",
+      "sha256": "f2053d49bb254d174bd51fcb02ee199ef5fe99c900c519903099c03b66eea353"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/pages/garden-pinyin-slide.js",
+      "sha256": "535adac4a4b1223f5f4e27ad7c10d6ad2e76a4e3cc814587cb491776e8a286d8"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/pages/garden-story-delivery.html",
+      "sha256": "f2053d49bb254d174bd51fcb02ee199ef5fe99c900c519903099c03b66eea353"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/pages/garden-story-delivery.js",
+      "sha256": "16c9c754118454500c2d6110204e474d1d5525e8352799ecd63f5fbbd6a59d1d"
+    }
+  ],
+  "historicalReuse": {
+    "enabled": false,
+    "sourceNode": "u2-l5",
+    "why": "六年制既有课堂的生成与补丁缺实际作者模型绑定，本课不引用旧台词、图、配音或题目。"
+  },
+  "additionalAuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22bdc-5656-75d3-897b-1c0be3c92d73",
+    "timestamp": "2026-11-30T09:49:50.075Z",
+    "rawLineSha256WithLF": "7052e43cd498f7e8af95561a7089f2f1578d7b8eeaece3bd6b0c14a8a117a557",
+    "scope": "配置本课两款已批准游戏、示范台词、离线逻辑测试。"
+  },
+  "resumeAuthor": {
+    "agent": "/root/all_versions_inventory",
+    "model": "gpt-6.2-sol",
+    "scope": "续做已读教材的声调对比、代码图示和图片题无泄露标签。",
+    "recordedAt": "2026-11-30T12:24:11.451714+00:00",
+    "priorProof": {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-two/target-original-v1/pre-transfer-source/source-authorship.json",
+      "sha256": "a2d5b966d6b29b4798e933a9fbfc950fa5d1928dbe897cf7ae5d84a482649868",
+      "bytes": 2905
+    },
+    "currentFiles": [
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/official-notes.json",
+        "sha256": "7f9668890d2cb0a0fa961fbbb27c0634925dcf972134503b51051354fc2a81a0",
+        "bytes": 9881
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/lesson.json",
+        "sha256": "45d567b5200a3b52da1e52b6f19f8c5799ea95a8436773105686a0343f68ffdf",
+        "bytes": 22723
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/brief.json",
+        "sha256": "08e8086987004da63b91a5327cd277e96787b79f739d7bcb31cc52ac954ad132",
+        "bytes": 5783
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/diagrams/render_literacy.py",
+        "sha256": "5236793f5eaa9dfe07570dc737e7998529f64ff3c97f027e23a3514b199ff5a4",
+        "bytes": 4370
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/diagrams/assemble_illustrations.py",
+        "sha256": "7df4496aed3de9e7e995c5184a91e6bd99a2cd761bd5a3b1e738917b45195ac8",
+        "bytes": 3751
+      }
+    ]
+  },
+  "v2ResumeAuthor": {
+    "agent": "/root/all_versions_inventory",
+    "model": "gpt-6.2-sol",
+    "scope": "两个课件自有中性同步图卡显示与故事图裁切。原玩法、声音、题目相同。",
+    "recordedAt": "2026-11-30T12:33:02.153168+00:00",
+    "priorProof": {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/source-authorship.json",
+      "sha256": "e41e67a7f9d5e7eda91d1647ddd335ccd66f2a065a936443d25fc36586f91b95",
+      "bytes": 4661
+    },
+    "currentFiles": [
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/lesson.json",
+        "sha256": "276f03b4eba5a0ec4e60ff3c258d99818e874b0ec2b34cb8da7034170ad7b4a0",
+        "bytes": 22691
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/brief.json",
+        "sha256": "d2e02d20bc31eb53c4a7cafb0ca0ebe384a0595a3a38c2a7207753bae55953af",
+        "bytes": 12111
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/pages/garden-pinyin-slide.js",
+        "sha256": "094dd549a6850c995168c6d161756542a591aea83aa5f779feb8f96741baa957",
+        "bytes": 5492
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/pages/garden-story-delivery.js",
+        "sha256": "ac7744e3fd5c8dca2a9c0aa98c5883fc55d36f2c261c227a7186a7aca43311e7",
+        "bytes": 5433
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/pages/garden-pinyin-slide.css",
+        "sha256": "d603815171a3be7ba2bc0afc0117c3ba28e071720f026041c7fa0751da6682e6",
+        "bytes": 542
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/pages/garden-story-delivery.css",
+        "sha256": "5bad2f01e8d31c628a6f7cb25f9482639e1a2ab53329f7e3cd08895b2707a3c5",
+        "bytes": 389
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/diagrams/assemble_illustrations.py",
+        "sha256": "b16b43de01e7d6ab4001b3909cb3c8ad5f5c00df40f5189d851457f1f5cd8160",
+        "bytes": 4033
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/tests/compact-rails.test.mjs",
+        "sha256": "f86fa13a9e742e7584756eea70cbcc3b5443f5fe66a1052ae02e1afacc077d61",
+        "bytes": 3355
+      }
+    ],
+    "visualEvidence": {
+      "receipt": {
+        "path": "/private/var/folders/lq/3xj2bqbj4vd0xkysnv2vlz780000gn/T/mira-task-garden-two-v2-authored-handoff-640-ko1sjchr/prevoice-native-demo-actions.json",
+        "sha256": "f7ca4b10b8637423550287c8828af0e4b126cafa68957ed883ba2798d08ce3c7"
+      },
+      "reviewedCrops": [
+        {
+          "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/visual-baselines/piece-b-640.png",
+          "sha256": "d60d4d34d7f22a3d0aa83a2a06cf4e3b8c8f0fa44c998c3862a122a5c1c7b5de"
+        },
+        {
+          "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/visual-baselines/piece-tone-640.png",
+          "sha256": "fb5535e00573d3e1949254025ccf4501530da4d7de68e7ab6f3e9c1be175a611"
+        },
+        {
+          "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/visual-baselines/shelf-tone-640.png",
+          "sha256": "a2cafaa17416241e50420de91626f6b0381894cf9a0890b75a4d165b39811f19"
+        },
+        {
+          "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/visual-baselines/recipient-gray-640.png",
+          "sha256": "3ad441d5f587ddb7dc6be81d17898a059e48b52015001598ffc24a987953cf91"
+        },
+        {
+          "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/visual-baselines/recipient-white-640.png",
+          "sha256": "d274f1e1411ebe13fd7456902410f0ae11eb4e69166429092cad3110988cfc7d"
+        },
+        {
+          "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/visual-baselines/goods-cabbage-640.png",
+          "sha256": "4b3a69ef9e31de873050129ad90083211475955024e77fa78cd5f41240c765c2"
+        },
+        {
+          "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/visual-baselines/goods-seeds-640.png",
+          "sha256": "d249f5116f430397079fa256abab793bacf6c985b32cb09e84e9b26093e7977f"
+        }
+      ]
+    }
+  },
+  "v3ResumeAuthor": {
+    "agent": "/root/all_versions_inventory",
+    "model": "gpt-6.2-sol",
+    "recordedAt": "2026-11-30T12:47:32.732090+00:00",
+    "scope": "针对V2图片题反馈做局部可编辑修订，未重出图。",
+    "priorProof": {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v2/source-authorship.json",
+      "sha256": "a4dea63350e1e65c78f764ca0d6404951bc875f348ceb2caf742c8fd4dbe2c44",
+      "bytes": 9195
+    },
+    "currentFiles": [
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v3/lesson.json",
+        "sha256": "02b740cefdab060dc78d47f1124a55ee38646b70f5417c1293e72c83c08aa473",
+        "bytes": 22714
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v3/brief.json",
+        "sha256": "ddc9b6eba1dd706e0cab68c6b47ce0f4365901d270c6a7849af25971e9547436",
+        "bytes": 14139
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v3/asset-sources.json",
+        "sha256": "2ee33d8cdd229ebb92b752b0ca4e2b730ad3da903e32308e442b7d3b6cb12b72",
+        "bytes": 28011
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v3/diagrams/render_quiz_v3.py",
+        "sha256": "07d5880513c63f19ac452bd66c6a2a1864e26be648bbc5477ffcdb801c812186",
+        "bytes": 3317
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v3/diagrams/test_quiz_v3.py",
+        "sha256": "3f08288a8a1dafda7fb9819bc6a540fce66c45a037dfdba6f0fba04963a5566f",
+        "bytes": 1047
+      }
+    ]
+  },
+  "v4ResumeAuthor": {
+    "agent": "/root/all_versions_inventory",
+    "model": "gpt-6.2-sol",
+    "recordedAt": "2026-11-30T13:04:16.163542+00:00",
+    "priorProof": {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v3/source-authorship.json",
+      "sha256": "0880a175521d6f9b774f3825629ce3dd07746702c78c748bcdf88c343022af27"
+    },
+    "scope": "只修当前真实画面明确支持的指向、物件位置及游戏操作措辞。",
+    "currentFiles": [
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v4/lesson.json",
+        "sha256": "0057c49ad058a3f16588a56904fc8c38e302fec1b5f129b88e58ce46307f7dd0"
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v4/brief.json",
+        "sha256": "1210db95af870442f638c5777c9358bb2b42e04bbe051105a29869c62bbcfc70"
+      }
+    ]
+  },
+  "v5ResumeAuthor": {
+    "agent": "/root/flag_ceremony",
+    "model": "gpt-6.2-sol",
+    "scope": "十项已有独审异议的定向修正，复用原稿原图与官方资料。",
+    "prior": {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v4/source-authorship.json",
+      "sha256": "cdda5ceed729b13415911a9a5a0ace26be1ad2b1986db1e62880ea0ab31cba75"
+    },
+    "exactInputs": [
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v5/lesson.json",
+        "sha256": "30029c70fc9664f6386c8e82cd4c9d7bc01b67435b04c0cf5c40a81e33beabbe"
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v5/brief.json",
+        "sha256": "eb8b5dfb45ab25c71c40d0669293a56923cfeb91acc775b7995e1f24f7b4cdea"
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v5/official-notes.json",
+        "sha256": "7f9668890d2cb0a0fa961fbbb27c0634925dcf972134503b51051354fc2a81a0"
+      },
+      {
+        "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-two/target-original-v4/verification-prevoice-v4.json",
+        "sha256": "115cc306772c58176b6bcec84c38d2912c8b89cef4b2aa0097718d11cd56da90"
+      }
+    ]
+  },
+  "v6ResumeAuthor": {
+    "agent": "/root/flag_ceremony",
+    "model": "gpt-6.2-sol",
+    "scope": "四条台词定向修订，另两条保持文字并补真实操作证据。",
+    "prior": {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v5/source-authorship.json",
+      "sha256": "92e18e449213f31071e4bf9be9bc0d2061ccd34b20be208ac9293eddeb26b930"
+    },
+    "exactInputs": [
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v6/lesson.json",
+        "sha256": "a307a23573d977e1896b3079c818551959c7777f5b69dec1578d199c45d5570a"
+      },
+      {
+        "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-two/target-original-v5/v5-g7-receipt.json",
+        "sha256": "5ae1e128743b1a9cde97bbe6b7a1f8135d6d9be582ae86b3fa47a821acdfb52b"
+      }
+    ]
+  },
+  "formalRegistrationV6": {
+    "prior": {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v6/source-authorship.json",
+      "sha256": "da21f02e94ad7eb967e8480007ac0ba5812af425dc392623dc4f33e43a9029c3"
+    },
+    "brief": {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v6-release-source/brief.json",
+      "sha256": "8aabfa251f45488f72dffebb8769f963ba033d9fd7d524c9fa0ae1c9a6d7445c"
+    },
+    "operator": "/root/flag_ceremony"
+  },
+  "compactCabbageReferenceRepair": {
+    "agent": "/root/flag_ceremony",
+    "model": "gpt-6.2-sol",
+    "prior": {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v6-release-source/source-authorship.json",
+      "sha256": "6c4a00bf047ab8857025463f1c2bddd2478ac129753af6ed3bf3f3d48af54362"
+    },
+    "inputs": [
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v6-cabbage-rail/pages/garden-story-delivery.js",
+        "sha256": "23fe937e80c413375ae8dfacf308987d6d5e49f1698201c1b6dbffdaf0827b80"
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v6-cabbage-rail/pages/garden-story-delivery.css",
+        "sha256": "7386a02c9e6f66b4c104178bde74278077f209fa3624692b6be2c15f6dbf88be"
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v6-cabbage-rail/brief.json",
+        "sha256": "dd1b5cb79c1ff3d1a8d9c0d17f041881ce0cd6c1093f17dca5a6a02d6492507b"
+      }
+    ]
+  },
+  "compactCabbageFitRepair": {
+    "agent": "/root/flag_ceremony",
+    "model": "gpt-6.2-sol",
+    "scope": "only original aspect 38px contain with existing 2px border",
+    "prior": {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v6-cabbage-rail/source-authorship.json",
+      "sha256": "db3eb3f233706dabaa90b75d0cf4b5bf44341dd559215ba1d32363ea3674951e"
+    },
+    "inputs": [
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v6-cabbage-rail-fit/brief.json",
+        "sha256": "ea0c674c020340b94cf68fc916d142d38c63a029e873381756298e2335f96c53"
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v6-cabbage-rail-fit/pages/garden-story-delivery.css",
+        "sha256": "6f62011dd6a507f3a7bf083492253e2f9477642482a40cea75742eb33d449dc1"
+      },
+      {
+        "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-two/target-original-v6-cabbage-rail/cabbage-rail-local-raster-matrix-actual-stdout.json",
+        "sha256": "e41887d485a974a401810a15350cb9d89a31890890d5844004d4a955513b7e26"
+      }
+    ]
+  },
+  "deliveryObservedResultFinal": {
+    "agent": "/root/flag_ceremony",
+    "model": "gpt-6.2-sol",
+    "prior": {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v6-cabbage-rail-fit/source-authorship.json",
+      "sha256": "132debbd0d85b1b69fd9ed0f1ca1495448e02b941c4bf5a5b5cf2be29c3b481b"
+    },
+    "inputs": [
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v6-cabbage-rail-fit-observed-result/lesson.json",
+        "sha256": "d6bf03f9d8d2bffb6fb46a679f3abda0a2ef6aac557b10be1f4117d8867c8d26"
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v6-cabbage-rail-fit-observed-result/brief.json",
+        "sha256": "5196a8e227526676771c96171e1e50e7f1692c1b26c5d04b5ee812e2cc9a53f7"
+      }
+    ]
+  }
+}

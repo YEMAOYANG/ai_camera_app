@@ -1,0 +1,671 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "校园开放日",
+  "description": "用方位准确介绍教室和座位，听指认结果再补线索。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "teacher-math",
+      "color": "#E8A22F",
+      "persona": "用短句先说参照、方向，留时间给孩子指认和说完整。"
+    }
+  },
+  "images": {
+    "open-classroom": {
+      "file": "assets/open-classroom.png"
+    },
+    "opposite-view": {
+      "file": "assets/opposite-view.png"
+    },
+    "shelf-wall": {
+      "file": "assets/shelf-wall.png"
+    },
+    "paper-glider": {
+      "file": "assets/paper-glider.png"
+    },
+    "room-seat-grid": {
+      "file": "assets/room-seat-grid.png"
+    },
+    "card-road": {
+      "file": "assets/card-road.png"
+    },
+    "guide-cart": {
+      "file": "assets/guide-cart.png"
+    },
+    "picture-card": {
+      "file": "assets/picture-card.png"
+    },
+    "seat-card": {
+      "file": "assets/seat-card.png"
+    },
+    "drawings-dock": {
+      "file": "assets/drawings-dock.png"
+    },
+    "chairs-dock": {
+      "file": "assets/chairs-dock.png"
+    },
+    "books-dock": {
+      "file": "assets/books-dock.png"
+    },
+    "partner-rehearsal": {
+      "file": "assets/partner-rehearsal.png"
+    },
+    "basket": {
+      "file": "assets/basket.png"
+    },
+    "painting": {
+      "file": "assets/painting.png"
+    },
+    "clock": {
+      "file": "assets/clock.png"
+    },
+    "seat-back-2": {
+      "file": "assets/seat-back-2.png"
+    },
+    "seat-front-1": {
+      "file": "assets/seat-front-1.png"
+    },
+    "seat-front-2": {
+      "file": "assets/seat-front-2.png"
+    },
+    "hands-opposite": {
+      "file": "assets/hands-opposite.png"
+    },
+    "hands-same": {
+      "file": "assets/hands-same.png"
+    },
+    "hands-down": {
+      "file": "assets/hands-down.png"
+    },
+    "delivery-reference-quiz": {
+      "file": "assets/delivery-reference-quiz.png"
+    },
+    "seat-back-3": {
+      "file": "assets/seat-back-3.png"
+    },
+    "seat-front-3": {
+      "file": "assets/seat-front-3.png"
+    },
+    "quiz-seat-grid": {
+      "file": "assets/quiz-seat-grid.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "让来参观的人找到",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "让来参观的人找到",
+        "picture": "open-classroom",
+        "points": [
+          "先说参照",
+          "再说位置",
+          "请客人找"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "今天当小向导。客人没看过这间教室。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "说这里有个盒子，客人不知道你在指哪儿。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "先认出柜子。再找柜子上方的画。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "我会说画在柜子上方。请客人照这句话指一指。"
+        },
+        {
+          "say": "再找柜子下方的篮子。两个位置听起来不一样。"
+        },
+        {
+          "say": "现在你想介绍哪件物品？先想想用什么作参照。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "同一张桌子，朝向不同",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "同一张桌子，朝向不同",
+        "picture": "opposite-view",
+        "points": [
+          "先认面朝",
+          "用手找左右",
+          "再说一遍"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两位小向导隔着桌子面对面站。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "两人都伸出右手。看他们手伸到桌子的哪两边。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "他们面对的方向相反，看到的左右也会变。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "客人站在窗这边。先说谁面朝哪里，再说左右。"
+        },
+        {
+          "say": "让家人跟你面对面。你举右手，请家人也举右手。"
+        },
+        {
+          "say": "请看看两只手是在桌子同一边，还是在两边。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "看参照，把纸飞机送到位",
+      "type": "interactive",
+      "page": "p03",
+      "widgetType": "game",
+      "startImage": "open-classroom",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先看有小旗的站台。小旗表示从哪儿看。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这次箭头朝上。飞机要去小旗的上方。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按上键抬高飞机。需要慢一点就用减速键。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "老师的纸飞机到了旗子的上方。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "这一动作先照老师跟练。旗子是我们看的参照。"
+        },
+        {
+          "say": "第二段要看新箭头。换成朝下，就找下面一层。"
+        },
+        {
+          "say": "旗子换位置时再比较。别只记刚才飞到哪层。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "title": "只说第一排，还少一句",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "只说第一排，还少一句",
+        "picture": "room-seat-grid",
+        "points": [
+          "指出从哪排",
+          "补一个方向",
+          "请对方试找"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "面对黑板，最靠近黑板的是前排。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "只说我在第一排，第一排里还可能有好几张椅子。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "从窗边开始数，第二张桌子旁边有黄色书包。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "我把两条线索合起来。请家人先找排，再找座。"
+        },
+        {
+          "say": "也可以说明谁坐在你的哪一边。先讲从谁的位置看。"
+        },
+        {
+          "say": "听不明白时可以问一句。你是从窗这边数的吗？"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "title": "听位置，送好提示卡",
+      "type": "interactive",
+      "page": "p05",
+      "widgetType": "game",
+      "startImage": "open-classroom",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "车旁有两张图卡。先拿画框图卡。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "上面中间是书架。听清参照，再找左边或右边。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "先到卡片旁停稳，再按方框键取卡。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "老师取到了画框卡。还要听位置，再转去投递。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先照老师跟练取卡。接下来听新指令。"
+        },
+        {
+          "say": "每次先找书架，按自己面对屏幕的方向来找左右。"
+        },
+        {
+          "say": "让同伴指出参照物。我们再看看他说得清不清楚。"
+        },
+        {
+          "say": "先到画框图卡取卡。"
+        },
+        {
+          "say": "现在换座位图卡。"
+        },
+        {
+          "say": "看面对屏幕时书架的左边。把卡送给左边的投递口。"
+        },
+        {
+          "say": "看面对屏幕时书架的右边。把卡送给右边的投递口。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "pick-picture": "p05-14",
+        "pick-seat": "p05-15",
+        "to-left": "p05-16",
+        "to-right": "p05-17"
+      }
+    },
+    {
+      "key": "p06",
+      "title": "说清楚，听者来找",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "说清楚，听者来找",
+        "picture": "partner-rehearsal",
+        "points": [
+          "一个人说",
+          "另一个人找",
+          "补一句再说"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "请一位家人做客人，用你们自己的房间练。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先说一件看得见的物品。说清它和哪件东西比。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "请听的人指出来。你先听完他指的是哪里。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "如果找错，补一个位置线索，再请他找一次。"
+        },
+        {
+          "say": "互换角色。认真听他说完，也给他一条具体反馈。"
+        },
+        {
+          "say": "家人看看你有没有说参照、说方向，也有没有听完。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "title": "听线索，认位置",
+      "type": "quiz",
+      "intro": [
+        "先听完，再从图里找位置。"
+      ],
+      "questions": [
+        {
+          "id": "ref",
+          "question": "柜子的上方是什么？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "先找柜子，再往上一格是画。",
+          "skill": "辨认参照物、位置和朝向",
+          "options": {
+            "A": {
+              "label": "第一幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "basket",
+                "alt": "第一幅图"
+              }
+            },
+            "B": {
+              "label": "第二幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "painting",
+                "alt": "第二幅图"
+              }
+            },
+            "C": {
+              "label": "第三幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "clock",
+                "alt": "第三幅图"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "open-classroom",
+            "alt": "位置题图"
+          }
+        },
+        {
+          "id": "seat",
+          "question": "面朝黑板，从窗边数，找前排第二张桌子。",
+          "answer": [
+            "C"
+          ],
+          "analysis": "从窗边进入前排，点到第二个位置。",
+          "skill": "辨认参照物、位置和朝向",
+          "options": {
+            "A": {
+              "label": "第一幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "seat-back-2",
+                "alt": "第一幅图"
+              }
+            },
+            "B": {
+              "label": "第二幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "seat-front-1",
+                "alt": "第二幅图"
+              }
+            },
+            "C": {
+              "label": "第三幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "seat-front-2",
+                "alt": "第三幅图"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-seat-grid",
+            "alt": "位置题图"
+          }
+        },
+        {
+          "id": "reverse",
+          "question": "两个人面对面，都举右手。哪副图是这样？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "面对面的两人身体右侧朝不同方向。",
+          "skill": "辨认参照物、位置和朝向",
+          "options": {
+            "A": {
+              "label": "第一幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "hands-opposite",
+                "alt": "第一幅图"
+              }
+            },
+            "B": {
+              "label": "第二幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "hands-same",
+                "alt": "第二幅图"
+              }
+            },
+            "C": {
+              "label": "第三幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "hands-down",
+                "alt": "第三幅图"
+              }
+            }
+          }
+        },
+        {
+          "id": "listen",
+          "question": "面对墙，书架右边放什么？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "以书架作参照，往图的右方是椅子。",
+          "skill": "辨认参照物、位置和朝向",
+          "options": {
+            "A": {
+              "label": "第一幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "painting",
+                "alt": "第一幅图"
+              }
+            },
+            "B": {
+              "label": "第二幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "basket",
+                "alt": "第二幅图"
+              }
+            },
+            "C": {
+              "label": "第三幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "chairs-dock",
+                "alt": "第三幅图"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "delivery-reference-quiz",
+            "alt": "位置题图"
+          }
+        },
+        {
+          "id": "repair",
+          "question": "靠黑板那一排，从门边数第二张。指给客人看。",
+          "answer": [
+            "B"
+          ],
+          "analysis": "用靠黑板一排和离门的次序确定一个位置。",
+          "skill": "辨认参照物、位置和朝向",
+          "options": {
+            "A": {
+              "label": "第一幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "seat-back-3",
+                "alt": "第一幅图"
+              }
+            },
+            "B": {
+              "label": "第二幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "seat-front-3",
+                "alt": "第二幅图"
+              }
+            },
+            "C": {
+              "label": "第三幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "seat-front-1",
+                "alt": "第三幅图"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-seat-grid",
+            "alt": "位置题图"
+          }
+        },
+        {
+          "id": "near",
+          "question": "画框下方的格子里是什么？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "从画框朝正下找，看到柜格里的篮。",
+          "skill": "辨认参照物、位置和朝向",
+          "options": {
+            "A": {
+              "label": "第一幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "basket",
+                "alt": "第一幅图"
+              }
+            },
+            "B": {
+              "label": "第二幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "clock",
+                "alt": "第二幅图"
+              }
+            },
+            "C": {
+              "label": "第三幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "chairs-dock",
+                "alt": "第三幅图"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "open-classroom",
+            "alt": "位置题图"
+          }
+        }
+      ]
+    }
+  ]
+}

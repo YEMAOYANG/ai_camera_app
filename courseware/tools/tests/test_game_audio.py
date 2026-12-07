@@ -8,7 +8,7 @@ import shutil
 import tempfile
 import unittest
 
-from backend.content.textbook_interactive_narration import interactive_cues
+from backend.content.textbook_interactive_narration import bind_interactive_audio, interactive_cues
 from courseware.tools import build, check, game_audio, preview, verify
 
 
@@ -67,6 +67,27 @@ class GameAudioTests(unittest.TestCase):
                 self.assertTrue(any(i['code'] == 'game_audio_invalid' for i in check.check_classroom(changed)))
                 with self.assertRaises(ValueError):
                     verify.evidence_input_hash(changed, [])
+
+    def test_new_rendering_coalesces_identical_cues_and_legacy_rendering_replays_without_rebinding(self):
+        draft = self.prepare()
+        voiced = self.finish(draft)
+        legacy = deepcopy(voiced)
+        audio_url = voiced['scenes'][0]['actions'][0]['audioUrl']
+        source = draft['body']['scenes'][1]['content']['html']
+        old_html = bind_interactive_audio(source, {'listen': audio_url}, 'stage-test', source_media=True)
+        current = voiced['scenes'][1]['content']['html']
+        self.assertNotEqual(current, old_html)
+        self.assertIn('if(activeCue===cueId)return true', current)
+        legacy['scenes'][1]['content']['html'] = old_html
+        game_audio.verify_recordings(legacy)
+        game_audio.bind_recordings(legacy)
+        self.assertEqual(legacy['scenes'][1]['content']['html'], old_html)
+        self.assertEqual(verify._evidence_body(voiced), verify._evidence_body(legacy))
+        altered = deepcopy(voiced)
+        altered['scenes'][1]['content']['html'] = current.replace('if(activeCue===cueId)return true',
+                                                                  'if(activeCue===cueId)return false')
+        with self.assertRaisesRegex(ValueError, 'interactive_audio_helper_changed'):
+            game_audio.verify_recordings(altered)
 
     def test_prevoice_game_cue_is_checked_without_changing_the_draft(self):
         draft = self.prepare()

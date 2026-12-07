@@ -1,0 +1,241 @@
+{
+  "authorModel": "gpt-6.2-sol",
+  "role": "original_v4_bounded_speech_revision",
+  "effort": "low",
+  "reasoningEffort": null,
+  "trace": {
+    "path": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-52-01a22b70-58c2-7f62-af7f-dbff26ee02a7.jsonl",
+    "turnId": "01a246f1-61e1-70f1-8f97-8ed00bc06db3",
+    "lessonWritingCallId": "call_4416def30b224f299700e80f14faa5b0"
+  },
+  "priorAuthorship": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v3/source-authorship.json",
+    "sha256": "e9fd287531bc430767f6b560fec89f3d2f9175b52dd83964710bf54327dcde9f"
+  },
+  "draft": {
+    "path": "output/courseware-lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract/prevoice-v4-frozen/draft.json",
+    "sha256": "7e92eef4c48c9e1c38cdec5b7ac3e4f1b199dad039bd144c7e45e231594ba91b"
+  },
+  "sourceFiles": [
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/art-source/exec-d405675d-0716-455f-be3c-40541d762044.png",
+      "sha256": "d8ef4a5635d8b6a8c022cc2cddc5c97ac47bf79e4ef04ed2d4434783a66e3c45"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/art-source/exec-e67f1098-92f0-4960-83f9-4371f374d756.png",
+      "sha256": "66dd75fb91915df176e20eca2da4d8a92eb64c4b0b3deb8b100703d103c6bae3"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/art-source/science-asset-sources.original.json",
+      "sha256": "2b4bbfe35fd292f2b44bed524e69279c9d1e6250f19aa1f12c3689b166dbd826"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/art-source/v4-asset-sources.original.json",
+      "sha256": "f10da911efb98406469407ed5dd490d2ccf10ebf1df159ff81e42ae353851c92"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/both-zero.png",
+      "sha256": "3a90124a589f5d632bd68e7171e82adc57c5b94453a4d118f91a73253d31c6c1"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/emptying.png",
+      "sha256": "9e730a382647e5fd98ecd4f71b2341fc3f27c52aa586f7b8f5fff75e3a2d2356"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/equal.png",
+      "sha256": "12fb726979aae1e4f4835af1ec8d8419895ab57ef167fac37813eb99ac995d34"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/game-background.png",
+      "sha256": "be821c53057ba7fbbf0e2483a3c4f5b18c275efe363945892967f2bacd79dd87"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/less.png",
+      "sha256": "019a97e1037d5425b09db8456e8abadcdb5badc0e5172345e01f9e9b8c148cda"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/life-zero.png",
+      "sha256": "d14261fb759a7e5f24f5a267d662814a847bf1397688ea4057e6345f4b287c18"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/more.png",
+      "sha256": "7dbdf96199aabdb37fd5df40c36437a654e0ef33039924f53546d5e792262e8b"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/number-0.png",
+      "sha256": "18a022c75511a96ebd5426a41ed1740deab7f28583432db1ac17d7f19492b11c"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/number-1.png",
+      "sha256": "921b39ce1e3fea4f6cc894bf10f48e9a13dfb09cab0f1b2adbf042f0b58289ed"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/number-2.png",
+      "sha256": "2259da861214469978714aa94a1e8eefca8a904844a5f0523a52280a3d9264b6"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/number-3.png",
+      "sha256": "a09a97835debcaea0da8c1bcb55ac5e6c036698410c033cb59157d01be3576a2"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/number-4.png",
+      "sha256": "619b190e7eae9720f463e0f5a0fc2b6090b86be7db64190b516347e70d18b3af"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/number-5.png",
+      "sha256": "5ce10b91556026f894193598a1ca3ab92f73f976374a764d4b6f8fc418f1e9f6"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/number-6.png",
+      "sha256": "bf36dd8a83167a985c1724d880fe864265fc6c4ae0da8c175d7c27ddece46031"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/number-7.png",
+      "sha256": "a0494670719d1d15afd46f44a1e052a810954b729fcb163afe27be855e1ac387"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/number-8.png",
+      "sha256": "c02be0cd17db4d7cf4944ae2033192aebe2c077f04cb775b05ff7ee99a23a4ee"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/number-9.png",
+      "sha256": "199fbdc548968bfb10db8ed3139e41a65926ef779a55213cec1f2fca7beb4258"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/orchard-fruit.png",
+      "sha256": "4f0f9094e1c009f6473915dd6471fb24c05e114d6cf1fd51042620c20fdd5ab8"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/quiz-compare.png",
+      "sha256": "917127023d36ed07db76232fdec6195f2e4245c29f535cdb0cb119e093f914a3"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/quiz-empty-plus-four.png",
+      "sha256": "8546ab4f40e7f7f8e47215587dff9dd55f9e73519004bb8b89c9977ab0b83bd0"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/quiz-remove-three.png",
+      "sha256": "025c2048aa6ebe495e4fc9a787708069290e07985626e515188d936552c58239"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/quiz-ruler-start.png",
+      "sha256": "a50b32ed8caefefd74e04348aa6e849df9b7d959b014cbc61198ddc7ed3e081e"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/quiz-third-frame.png",
+      "sha256": "b521786b094f7fc50c56d9a5e6c5930c7e38c7e538308b75fde5d36778b47a22"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/remove-all.png",
+      "sha256": "de688e9a06c31d7520fc0b29ee74cf8babcec6dad9ca06693710c6d40a05bf41"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/ruler.png",
+      "sha256": "156970f58ac9c802e676583e0417b1a2bed6bfa9a77d7ac3a06fe901a46e80f6"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/two-removals.png",
+      "sha256": "859c76d10ce022b7c903b78b46a59ac90d6bed2a2b0f694b49f993db9afea9cf"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/zero-moves.png",
+      "sha256": "e09b74265933ed48809c313bfb3bae538e5b16732f941e00226071ee83d3abf8"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/assets/zero-stroke.png",
+      "sha256": "e1f6a7680a1f31f629e8345d516df2af72095911af581fa3ef9229267a7d6d53"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/brief.json",
+      "sha256": "d4b96dc0430e1e6224b2f38d9f71703ca92217b57625bbee7242a2d8460be212"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/lesson.json",
+      "sha256": "88b51a292da67755b92b53a65f9f07836eb27383898b4491155b6c2721269ea7"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/official-notes.json",
+      "sha256": "27a9ed135d9919345bd568fffabf1c624de794f90e44ae7507d9a7943f0fff0d"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/pages/empty-target.html",
+      "sha256": "eb1a21a99ae4b6590bff9460ce98a90c6b084b036031c95cdacd45f58ce07f60"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/pages/empty-target.js",
+      "sha256": "683efbbfa18be3e475260644bc0e632754959973f5f6bccce9c1cf6a5a13caf2"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/pages/zero-tiles.html",
+      "sha256": "787b2712384fa58da1fa7f92e721588d625c438d8d99db3e941d7add80ce3527"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/pages/zero-tiles.js",
+      "sha256": "93f628b1992a4a63528c0975e0838a1a479cf8a1b40324bcb42c75c8ac402d39"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/strict-illustration-sources.json",
+      "sha256": "ab4ae4905abddf9ccdf02f0452b3a76ebca0ac2be12b5cb1a3ed2329233908aa"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/visual-baselines/empty-model-zero.png",
+      "sha256": "11faa128bcf42ab6c8072631322137c0c789de496b0de96a1ea85d49b1fe1891"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/visual-baselines/falling-bottom-five.png",
+      "sha256": "579f15e5639e744122950c0e8b303673e0b607d54bdcfd9af7d57015feba842d"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/visual-baselines/falling-bottom-one.png",
+      "sha256": "916799e004ee2208ae81ef37f1a936ed53959991e0e681ffde3cf7cbf3842815"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/visual-baselines/falling-bottom-three.png",
+      "sha256": "3e2d68a7951b00c7d3944010b8c3aac3ab6d291cc790b6d265cc3764296879dc"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/visual-baselines/falling-current-zero.png",
+      "sha256": "95d11994f8ab6e3579515cada4eee799eee81c6b39abe489efc8a353fd5f9d04"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/visual-baselines/falling-goal-three.png",
+      "sha256": "0921c4885a68ec7150c8f18b90ed99daf779fd664b48c38ad6d25ec4b4ccb552"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/visual-baselines/falling-result-third.png",
+      "sha256": "1d87df836dedab22eda19c90c8786450509db683071d4132ae6a64de477a40ff"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/visual-baselines/falling-result-zero.png",
+      "sha256": "27e635aa069ad83e614d1df01568fb499bb3cf0a465fe7357552c1a31137239e"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/visual-baselines/full-removal-zero.png",
+      "sha256": "7f46c391a34a684e3bc308e5897527412c666c38409800e2cd9e2d69b1742717"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/visual-baselines/magnet-result-zero.png",
+      "sha256": "745eb545d09e5138a7254e5224e433244f2bb9e95a320161652126ad8998b1ba"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/visual-baselines/magnet-target-zero.png",
+      "sha256": "f06d66f48189f8a485b03329b07f2c45423b8e6b76d4f22ad58f73ac6dfcc635"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/visual-baselines/ruler-label-zero.png",
+      "sha256": "c855c1926b8f684f4c5614b3836a6647d6f0436271ec81107fe244e4e5f71e7b"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/visual-baselines/writing-closed-red-stroke.png",
+      "sha256": "8a5bba32ed6662831d72ded0f92640035bd1755c5fc7fb6e4ead96d06948fe4a"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/visual-baselines/writing-start-dot.png",
+      "sha256": "886765a2138d762195a0ee09ce7db387b84fc97000c1db603b06f24e58520826"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-zero-add-subtract-original-v4/zero_diagrams.py",
+      "sha256": "294b955f7f490f0b60cfe9bf097f398be4608b1baa4197170274da1580eb06f3"
+    }
+  ]
+}

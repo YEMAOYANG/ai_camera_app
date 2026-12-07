@@ -1,0 +1,519 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "分享我的一天",
+  "goals": [
+    "按实际先后选取并记录一天中的生活事件，读、画整时和半时时让钟面与所述时刻相符。",
+    "结合时间与活动背景说明记录哪里合理或需改，能提出问题、采纳建议并尝试修正。",
+    "根据一份记录清楚讲事件与时刻，听完同伴的讲述后说明一条听到的事实与建议。"
+  ],
+  "pages": [
+    {
+      "key": "p01",
+      "title": "把一天讲给别人听"
+    },
+    {
+      "key": "p02",
+      "title": "半时，两根针都要看"
+    },
+    {
+      "key": "p03",
+      "title": "把读过的记录送到对应篮"
+    },
+    {
+      "key": "p04",
+      "title": "给对方一个有理由的建议"
+    },
+    {
+      "key": "p05",
+      "title": "到钟卡所在地收集记录"
+    },
+    {
+      "key": "p06-demo-fix",
+      "title": "听了建议，就改这处"
+    },
+    {
+      "key": "p06-demo-recheck",
+      "title": "按先后核对改好的记录"
+    },
+    {
+      "key": "p06",
+      "title": "轮到你说，轮到家人听"
+    },
+    {
+      "key": "p07",
+      "title": "听题，看钟和天色"
+    }
+  ],
+  "assessment": {
+    "interactive": "实际投递与路线进入；示范与助教提示单列。",
+    "family": "家庭观察真实画、讲、听、复述、交换角色及改一处。"
+  },
+  "weeklyQuestionSource": "原资料目标到原创情境；配套练习1–2及教材印刷80。",
+  "criticalVisualChecks": [
+    {
+      "id": "share-day-picture-clock-8-30",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "share-day-picture-clock-8-30",
+      "region": [
+        0.24,
+        0.4,
+        0.29,
+        0.16
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          63,
+          66
+        ],
+        "tolerance": 21
+      },
+      "minimum": {
+        "width": 8,
+        "height": 3,
+        "area": 11
+      },
+      "baseline": {
+        "path": "visual-baselines/share-day-picture-clock-8-30.png",
+        "sha256": "3306d959b7e148fe8a54caf2fd53aa3871505a7a9a3561eda907bbeb55078eb7",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640×360外层原帧"
+      }
+    },
+    {
+      "id": "share-day-picture-bad-eight-half",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "share-day-picture-bad-eight-half",
+      "region": [
+        0.22,
+        0.4,
+        0.29,
+        0.17
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          63,
+          66
+        ],
+        "tolerance": 21
+      },
+      "minimum": {
+        "width": 4,
+        "height": 3,
+        "area": 6
+      },
+      "baseline": {
+        "path": "visual-baselines/share-day-picture-bad-eight-half.png",
+        "sha256": "9e65622b876159e6d4d3dd1c8ef61e3f413bd1a339e682bfd76b73be90cd29a5",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640×360外层原帧"
+      }
+    },
+    {
+      "id": "share-day-picture-correct-dock",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "share-day-picture-correct-dock",
+      "region": [
+        0.22,
+        0.22,
+        0.53,
+        0.59
+      ],
+      "colorCore": {
+        "rgb": [
+          36,
+          83,
+          77
+        ],
+        "tolerance": 21
+      },
+      "minimum": {
+        "width": 12,
+        "height": 10,
+        "area": 24
+      },
+      "baseline": {
+        "path": "visual-baselines/share-day-picture-correct-dock.png",
+        "sha256": "f8196acbe80f00ede228cb7e8a8a88fd316ea12ab5639ce62d11c02acef320d1",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640×360外层原帧"
+      }
+    },
+    {
+      "id": "share-day-picture-review-dock",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "share-day-picture-review-dock",
+      "region": [
+        0.22,
+        0.22,
+        0.53,
+        0.59
+      ],
+      "colorCore": {
+        "rgb": [
+          36,
+          83,
+          77
+        ],
+        "tolerance": 21
+      },
+      "minimum": {
+        "width": 9,
+        "height": 9,
+        "area": 18
+      },
+      "baseline": {
+        "path": "visual-baselines/share-day-picture-review-dock.png",
+        "sha256": "a42c39272ce6c60d338a26039af0b19ae806dbc54b5886690e097a2e1736ec83",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640×360外层原帧"
+      }
+    },
+    {
+      "id": "share-day-picture-A",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "share-day-picture-A",
+      "region": [
+        0.76,
+        0.3,
+        0.22,
+        0.45
+      ],
+      "colorCore": {
+        "rgb": [
+          185,
+          107,
+          22
+        ],
+        "tolerance": 21
+      },
+      "minimum": {
+        "width": 9,
+        "height": 5,
+        "area": 36
+      },
+      "baseline": {
+        "path": "visual-baselines/share-day-picture-A.png",
+        "sha256": "e2362ba6f751a15a4f0b15a2515f7c077ee9b68abcf3a64c5196eb7eb34b6577",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640×360外层原帧"
+      }
+    },
+    {
+      "id": "share-day-picture-B",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "share-day-picture-B",
+      "region": [
+        0.76,
+        0.3,
+        0.22,
+        0.45
+      ],
+      "colorCore": {
+        "rgb": [
+          185,
+          107,
+          22
+        ],
+        "tolerance": 21
+      },
+      "minimum": {
+        "width": 9,
+        "height": 9,
+        "area": 71
+      },
+      "baseline": {
+        "path": "visual-baselines/share-day-picture-B.png",
+        "sha256": "1f2c06e8a7bf13b2783b9b360734491306f6d43dd0a3286fb0b5b1fbd4cc119e",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640×360外层原帧"
+      }
+    },
+    {
+      "id": "share-day-picture-C",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "share-day-picture-C",
+      "region": [
+        0.76,
+        0.3,
+        0.22,
+        0.45
+      ],
+      "colorCore": {
+        "rgb": [
+          60,
+          95,
+          155
+        ],
+        "tolerance": 21
+      },
+      "minimum": {
+        "width": 6,
+        "height": 8,
+        "area": 36
+      },
+      "baseline": {
+        "path": "visual-baselines/share-day-picture-C.png",
+        "sha256": "f30ac04d8b224bc8afb210c2d7a4464596dcb9d7ece2f91859cb997e330ec0d3",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640×360外层原帧"
+      }
+    },
+    {
+      "id": "p01-lesson-visual",
+      "sceneId": "scene-p01",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.04,
+        0.08,
+        0.27,
+        0.35
+      ],
+      "colorCore": {
+        "rgb": [
+          80,
+          56,
+          38
+        ],
+        "tolerance": 21
+      },
+      "minimum": {
+        "width": 24,
+        "height": 12,
+        "area": 132
+      },
+      "baseline": {
+        "path": "visual-baselines/p01-lesson-visual.png",
+        "sha256": "48c7fa16526dc3d1253d2e0cb0d8ed51f4eede67dacbcc85e356e030cf1ce5da",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640×360外层原帧"
+      }
+    },
+    {
+      "id": "p02-lesson-visual",
+      "sceneId": "scene-p02",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.75,
+        0.34,
+        0.16,
+        0.35
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          63,
+          66
+        ],
+        "tolerance": 21
+      },
+      "minimum": {
+        "width": 9,
+        "height": 4,
+        "area": 18
+      },
+      "baseline": {
+        "path": "visual-baselines/p02-lesson-visual.png",
+        "sha256": "db500578a55e9cfcaf00fd0a5edee12db4689c38d106cfc1ed0f9c46093e0ef9",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真640×360外层原帧"
+      }
+    },
+    {
+      "id": "same-record-evening-before",
+      "sceneId": "scene-p04",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.76,
+        0.64,
+        0.13,
+        0.22
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          63,
+          66
+        ],
+        "tolerance": 22
+      },
+      "minimum": {
+        "width": 2,
+        "height": 3,
+        "area": 4
+      },
+      "baseline": {
+        "path": "visual-baselines/same-record-evening-before.png",
+        "sha256": "62f6e56bfdfc48a57860fc938e7a0a2e10d1969f1bf095989dceefa1eed11869",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层无声原帧及钟面几何核对"
+      }
+    },
+    {
+      "id": "corrected-record-before-clock",
+      "sceneId": "scene-p06-demo-fix",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.17,
+        0.55,
+        0.12,
+        0.23
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          63,
+          66
+        ],
+        "tolerance": 22
+      },
+      "minimum": {
+        "width": 3,
+        "height": 6,
+        "area": 11
+      },
+      "baseline": {
+        "path": "visual-baselines/corrected-record-before-clock.png",
+        "sha256": "90afcc89f26e66d1fc06dcc1c5b4619f65a1e2b1e1add748f1127b556865cd0f",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层无声原帧及钟面几何核对"
+      }
+    },
+    {
+      "id": "corrected-record-after-clock",
+      "sceneId": "scene-p06-demo-fix",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.7,
+        0.55,
+        0.12,
+        0.23
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          63,
+          66
+        ],
+        "tolerance": 22
+      },
+      "minimum": {
+        "width": 7,
+        "height": 7,
+        "area": 17
+      },
+      "baseline": {
+        "path": "visual-baselines/corrected-record-after-clock.png",
+        "sha256": "a4124be39f61bb7768fa0ddf0b09216530cf98fff958f1f04fa5daae3accfc56",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层无声原帧及钟面几何核对"
+      }
+    },
+    {
+      "id": "same-record-evening-after",
+      "sceneId": "scene-p06-demo-recheck",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.76,
+        0.64,
+        0.13,
+        0.22
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          63,
+          66
+        ],
+        "tolerance": 22
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 7
+      },
+      "baseline": {
+        "path": "visual-baselines/same-record-evening-after.png",
+        "sha256": "c98d7c1d2a1de630b9c008f2dbcc940c75cc3f84670e2c91967ffae7cd0b24d0",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层无声原帧及钟面几何核对"
+      }
+    },
+    {
+      "id": "paper-left-divider",
+      "sceneId": "scene-p06",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.332,
+        0.625,
+        0.028,
+        0.31
+      ],
+      "colorCore": {
+        "rgb": [
+          136,
+          162,
+          153
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 2,
+        "height": 21,
+        "area": 41
+      },
+      "baseline": {
+        "path": "visual-baselines/paper-left-divider.png",
+        "sha256": "5166fd6a87594e2d587d3140b4aa01108ae6d671af0b136d0d47f0aef97f7c8e",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层无声原帧及钟面几何核对"
+      }
+    },
+    {
+      "id": "paper-right-divider",
+      "sceneId": "scene-p06",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.65,
+        0.625,
+        0.027,
+        0.31
+      ],
+      "colorCore": {
+        "rgb": [
+          110,
+          142,
+          133
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 1,
+        "height": 21,
+        "area": 21
+      },
+      "baseline": {
+        "path": "visual-baselines/paper-right-divider.png",
+        "sha256": "26b7dabb802f4f737932a1b86557f193c21d2a5aa1b2e459c1c42512886bbe55",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层无声原帧及钟面几何核对"
+      }
+    }
+  ]
+}

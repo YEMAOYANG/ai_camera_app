@@ -1,0 +1,447 @@
+{
+  "schemaVersion": "mira.courseware.illustration-provenance.v1",
+  "source": "Codex built-in imagegen",
+  "authorModel": "gpt-6.2-sol",
+  "createdAt": "2026-11-30T08:01:51.112197+00:00",
+  "promptFileSha256": "87c501482bcb90a52a6f1d70b3c56f3496f5c7a5951ea7efe83d52a790ebfb46",
+  "requests": [
+    {
+      "provider": "codex-built-in-imagegen",
+      "id": "learning-route",
+      "promptSha256": "ac50aae0424b290d1f780f8c5673fd62efb571075bc9ae67453a72106557881c",
+      "output": "art-source/learning-route.png",
+      "sha256": "8cc2d79c29a61268fb75116e8eea412ad4daf4306d0fbf5e52d07d93b9b88b85",
+      "attempt": 1
+    },
+    {
+      "provider": "codex-built-in-imagegen",
+      "id": "quiz-scenes",
+      "promptSha256": "f3458190a4acdca53861d9774ea5e17aee637ddc9e56226832ab668e10fe2d90",
+      "output": "art-source/quiz-scenes.png",
+      "sha256": "1356adfd701d8858f99812cc8d9e8c5802a32ca8a16ddd8c1e3e051cdf4bc10d",
+      "attempt": 1
+    },
+    {
+      "provider": "codex-built-in-imagegen",
+      "id": "campus-play",
+      "promptSha256": "a152b59e05e91e8c6e4985424f59b2aeea4cd6c23abcdad6baac1bcaf6f93d78",
+      "output": "art-source/campus-play.png",
+      "sha256": "05f0594b15fe2fa9b0a3e9ac53866b626202af68c8de9a97ce364c7c99327904",
+      "attempt": 1
+    }
+  ],
+  "assets": [
+    {
+      "key": "bag-at-gate",
+      "path": "assets/bag-at-gate.png",
+      "sha256": "d2f88421ba303d2bff5f5f9bddd9988068bfe33eee3c55d63a8625522cbba103",
+      "sourceBoard": "art-source/learning-route.png",
+      "sourceBoardSha256": "8cc2d79c29a61268fb75116e8eea412ad4daf4306d0fbf5e52d07d93b9b88b85",
+      "sourceCrop": [
+        9,
+        9,
+        409,
+        409
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "bird-on-branch",
+      "path": "assets/bird-on-branch.png",
+      "sha256": "2771d1da9def5b73be11a88e802dd8681ae0921c91664cfd96b8d3a727514a18",
+      "sourceBoard": "art-source/learning-route.png",
+      "sourceBoardSha256": "8cc2d79c29a61268fb75116e8eea412ad4daf4306d0fbf5e52d07d93b9b88b85",
+      "sourceCrop": [
+        427,
+        9,
+        827,
+        409
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "route-home-pack",
+      "path": "assets/route-home-pack.png",
+      "sha256": "bb8bc1c1771f5307871c00309302572a51cc66112602b103a5074a4d16086b2c",
+      "sourceBoard": "art-source/learning-route.png",
+      "sourceBoardSha256": "8cc2d79c29a61268fb75116e8eea412ad4daf4306d0fbf5e52d07d93b9b88b85",
+      "sourceCrop": [
+        845,
+        9,
+        1245,
+        409
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "route-leave-home",
+      "path": "assets/route-leave-home.png",
+      "sha256": "01f46423f0cf2aba2f705c41e9371f7595ea662811d651d7b396b0459fe0bf5a",
+      "sourceBoard": "art-source/learning-route.png",
+      "sourceBoardSha256": "8cc2d79c29a61268fb75116e8eea412ad4daf4306d0fbf5e52d07d93b9b88b85",
+      "sourceCrop": [
+        9,
+        427,
+        409,
+        827
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "route-at-school",
+      "path": "assets/route-at-school.png",
+      "sha256": "a016261571adc2ea33fca9fe86939a78bf9e6e5d5173b1de4b8de99efd47bc56",
+      "sourceBoard": "art-source/learning-route.png",
+      "sourceBoardSha256": "8cc2d79c29a61268fb75116e8eea412ad4daf4306d0fbf5e52d07d93b9b88b85",
+      "sourceCrop": [
+        427,
+        427,
+        827,
+        827
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "learn-leaf-prints",
+      "path": "assets/learn-leaf-prints.png",
+      "sha256": "2a39487b2b3dee56d4fe5de91d12ad1cd51372cc94ed7bfe11c1e44b5947041c",
+      "sourceBoard": "art-source/learning-route.png",
+      "sourceBoardSha256": "8cc2d79c29a61268fb75116e8eea412ad4daf4306d0fbf5e52d07d93b9b88b85",
+      "sourceCrop": [
+        845,
+        427,
+        1245,
+        827
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "wipe-desk",
+      "path": "assets/wipe-desk.png",
+      "sha256": "7225c1ec7d286ce09aad16803a43eb267cc5ff83d72deeef1130ece3d2c3c426",
+      "sourceBoard": "art-source/learning-route.png",
+      "sourceBoardSha256": "8cc2d79c29a61268fb75116e8eea412ad4daf4306d0fbf5e52d07d93b9b88b85",
+      "sourceCrop": [
+        9,
+        845,
+        409,
+        1245
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "learn-making-model",
+      "path": "assets/learn-making-model.png",
+      "sha256": "7ccbbfbac1d07862989acdc020b66b1e7990c76ba05dd16676ad429b934cc52d",
+      "sourceBoard": "art-source/learning-route.png",
+      "sourceBoardSha256": "8cc2d79c29a61268fb75116e8eea412ad4daf4306d0fbf5e52d07d93b9b88b85",
+      "sourceCrop": [
+        427,
+        845,
+        827,
+        1245
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "water-class-plant",
+      "path": "assets/water-class-plant.png",
+      "sha256": "1f1a5836c92f0dc2426dd111bb28968024ff15c1b75f054add74a19ab3fe6692",
+      "sourceBoard": "art-source/learning-route.png",
+      "sourceBoardSha256": "8cc2d79c29a61268fb75116e8eea412ad4daf4306d0fbf5e52d07d93b9b88b85",
+      "sourceCrop": [
+        845,
+        845,
+        1245,
+        1245
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "q-destination-school",
+      "path": "assets/q-destination-school.png",
+      "sha256": "f29b1a9720116d2160f1dbdb91754a3cf2ac0f821537cb8bb16ee6eed1eae62b",
+      "sourceBoard": "art-source/quiz-scenes.png",
+      "sourceBoardSha256": "1356adfd701d8858f99812cc8d9e8c5802a32ca8a16ddd8c1e3e051cdf4bc10d",
+      "sourceCrop": [
+        9,
+        9,
+        409,
+        409
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "q-destination-market",
+      "path": "assets/q-destination-market.png",
+      "sha256": "7f2416e8c6d3d72c0c782554eee93288885077e396992908b8f6b982c147a2da",
+      "sourceBoard": "art-source/quiz-scenes.png",
+      "sourceBoardSha256": "1356adfd701d8858f99812cc8d9e8c5802a32ca8a16ddd8c1e3e051cdf4bc10d",
+      "sourceCrop": [
+        427,
+        9,
+        827,
+        409
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "q-destination-court",
+      "path": "assets/q-destination-court.png",
+      "sha256": "4dd8e199ff43a0a0af06ec2e90d9360ce177d09bc5f65e2c86687368bb81c36c",
+      "sourceBoard": "art-source/quiz-scenes.png",
+      "sourceBoardSha256": "1356adfd701d8858f99812cc8d9e8c5802a32ca8a16ddd8c1e3e051cdf4bc10d",
+      "sourceCrop": [
+        845,
+        9,
+        1245,
+        409
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "q-ready-packed",
+      "path": "assets/q-ready-packed.png",
+      "sha256": "ca353b9a904c00a79b10ec4d5c6be731c05917df3d08c1b95746b4689e466a14",
+      "sourceBoard": "art-source/quiz-scenes.png",
+      "sourceBoardSha256": "1356adfd701d8858f99812cc8d9e8c5802a32ca8a16ddd8c1e3e051cdf4bc10d",
+      "sourceCrop": [
+        9,
+        427,
+        409,
+        827
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "q-ready-missing",
+      "path": "assets/q-ready-missing.png",
+      "sha256": "bae6fb5e277bedeee5a2acfe121ff35a02ed6285d9506e547a6e77eb5089b002",
+      "sourceBoard": "art-source/quiz-scenes.png",
+      "sourceBoardSha256": "1356adfd701d8858f99812cc8d9e8c5802a32ca8a16ddd8c1e3e051cdf4bc10d",
+      "sourceCrop": [
+        427,
+        427,
+        827,
+        827
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "q-ready-tv",
+      "path": "assets/q-ready-tv.png",
+      "sha256": "b5841cdc358a34d04d087c8ebf62ccb8f70b0868448c85f64c673a36e9eeafd0",
+      "sourceBoard": "art-source/quiz-scenes.png",
+      "sourceBoardSha256": "1356adfd701d8858f99812cc8d9e8c5802a32ca8a16ddd8c1e3e051cdf4bc10d",
+      "sourceCrop": [
+        845,
+        427,
+        1245,
+        827
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "q-help-supplies",
+      "path": "assets/q-help-supplies.png",
+      "sha256": "874eba97c0bfd5747e2e3eadc976d8b0d4b8daada02663f5088273e3f8681a54",
+      "sourceBoard": "art-source/quiz-scenes.png",
+      "sourceBoardSha256": "1356adfd701d8858f99812cc8d9e8c5802a32ca8a16ddd8c1e3e051cdf4bc10d",
+      "sourceCrop": [
+        9,
+        845,
+        409,
+        1245
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "q-help-lesson",
+      "path": "assets/q-help-lesson.png",
+      "sha256": "a525d0874bc897ee125e7cff78629447231f5c47c3b6ea95367c243af7e89ef4",
+      "sourceBoard": "art-source/quiz-scenes.png",
+      "sourceBoardSha256": "1356adfd701d8858f99812cc8d9e8c5802a32ca8a16ddd8c1e3e051cdf4bc10d",
+      "sourceCrop": [
+        427,
+        845,
+        827,
+        1245
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "q-help-rest",
+      "path": "assets/q-help-rest.png",
+      "sha256": "939c553ca79b454814a0048f5e0363eb69a5d8a8c29aa8f224b580ffdf3112fe",
+      "sourceBoard": "art-source/quiz-scenes.png",
+      "sourceBoardSha256": "1356adfd701d8858f99812cc8d9e8c5802a32ca8a16ddd8c1e3e051cdf4bc10d",
+      "sourceCrop": [
+        845,
+        845,
+        1245,
+        1245
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "school-route-backdrop",
+      "path": "assets/school-route-backdrop.png",
+      "sha256": "11e35898b54ad5c242890d70f021a0472629146db8e24c90bf765474fc462dc7",
+      "sourceBoard": "art-source/campus-play.png",
+      "sourceBoardSha256": "05f0594b15fe2fa9b0a3e9ac53866b626202af68c8de9a97ce364c7c99327904",
+      "sourceCrop": [
+        9,
+        9,
+        409,
+        409
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "school-sort-backdrop",
+      "path": "assets/school-sort-backdrop.png",
+      "sha256": "fbc7a6d2500c5315bc716692b90724ee05ebf163fb25f9bb3c8cf044585d9c32",
+      "sourceBoard": "art-source/campus-play.png",
+      "sourceBoardSha256": "05f0594b15fe2fa9b0a3e9ac53866b626202af68c8de9a97ce364c7c99327904",
+      "sourceCrop": [
+        427,
+        9,
+        827,
+        409
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "school-rover",
+      "path": "assets/school-rover.png",
+      "sha256": "07561e110c0bd9f8c68cff6f3a54fdfd59526d87916e097eb4b0ac00a941c7c6",
+      "sourceBoard": "art-source/campus-play.png",
+      "sourceBoardSha256": "05f0594b15fe2fa9b0a3e9ac53866b626202af68c8de9a97ce364c7c99327904",
+      "sourceCrop": [
+        845,
+        9,
+        1245,
+        409
+      ],
+      "horizontalMirror": true,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "school-rover-move",
+      "path": "assets/school-rover-move.png",
+      "sha256": "9bf6cdf8ebaf083bf6cbb957b55ca8b3bd5027615ce9c42bd11f0f36a05865e3",
+      "sourceBoard": "art-source/campus-play.png",
+      "sourceBoardSha256": "05f0594b15fe2fa9b0a3e9ac53866b626202af68c8de9a97ce364c7c99327904",
+      "sourceCrop": [
+        9,
+        427,
+        409,
+        827
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "school-sticker",
+      "path": "assets/school-sticker.png",
+      "sha256": "e2b2cfae2b80dc28763667ed73e5db20e99ddb9ebabab7eaa976f75f0330766d",
+      "sourceBoard": "art-source/campus-play.png",
+      "sourceBoardSha256": "05f0594b15fe2fa9b0a3e9ac53866b626202af68c8de9a97ce364c7c99327904",
+      "sourceCrop": [
+        427,
+        427,
+        827,
+        827
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "school-lesson-dock",
+      "path": "assets/school-lesson-dock.png",
+      "sha256": "bc8a4e444462a3c092f791a7878cf5222e30b654c57c6a80bec585d9e45949a3",
+      "sourceBoard": "art-source/campus-play.png",
+      "sourceBoardSha256": "05f0594b15fe2fa9b0a3e9ac53866b626202af68c8de9a97ce364c7c99327904",
+      "sourceCrop": [
+        845,
+        427,
+        1245,
+        827
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "school-work-dock",
+      "path": "assets/school-work-dock.png",
+      "sha256": "4c78d497b5e4a197b82714110ce3590c171f57dafe1955e798247a14682e728a",
+      "sourceBoard": "art-source/campus-play.png",
+      "sourceBoardSha256": "05f0594b15fe2fa9b0a3e9ac53866b626202af68c8de9a97ce364c7c99327904",
+      "sourceCrop": [
+        9,
+        845,
+        409,
+        1245
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "school-garden-read",
+      "path": "assets/school-garden-read.png",
+      "sha256": "299a1d8e68ca9f53433da97857c0dc4e43e093418a196a652cabd114440e21e6",
+      "sourceBoard": "art-source/campus-play.png",
+      "sourceBoardSha256": "05f0594b15fe2fa9b0a3e9ac53866b626202af68c8de9a97ce364c7c99327904",
+      "sourceCrop": [
+        427,
+        845,
+        827,
+        1245
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "school-sweep",
+      "path": "assets/school-sweep.png",
+      "sha256": "400d398bba2223b76fc5c40ad4e72648515892e4f51409b0a10a5c8a568ad140",
+      "sourceBoard": "art-source/campus-play.png",
+      "sourceBoardSha256": "05f0594b15fe2fa9b0a3e9ac53866b626202af68c8de9a97ce364c7c99327904",
+      "sourceCrop": [
+        845,
+        845,
+        1245,
+        1245
+      ],
+      "horizontalMirror": false,
+      "review": "原图按800px缩略检查故事画面和单格语义、裁切；学生端实际显示待验。"
+    },
+    {
+      "key": "school-morning-cover",
+      "path": "assets/school-morning-cover.png",
+      "sha256": "d1454142ffb4a27cb0ef7cd70004ca6e053698b5e8241984ab09a7db75cef2f9",
+      "source": "reused exact built-in first-scene cover with unchanged SHA",
+      "proof": "courseware/lessons/pep-54-chinese-g1-upper-i-am-a-pupil/cover-provenance.json"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "mira.courseware.strict-illustration-sources.v1",
+  "derivatives": {
+    "snake-stage": {
+      "receipt": {
+        "path": "asset-source/original-cover-provenance/snake/imagegen-receipts.json",
+        "sha256": "ad35e2d65248e2e34c26068ac2c290225f477d0cf7aecd89ea39c0a8d545f195"
+      },
+      "promptPlan": {
+        "path": "asset-source/original-cover-provenance/snake/imagegen-prompts-r2.json",
+        "sha256": "23b037b8ca47f7d104f0e25caeef4024ac7f85acb963fcbe0c16baa393b1605f"
+      },
+      "master": {
+        "path": "asset-source/original-cover-provenance/snake/harvest-scenes-and-stages.png",
+        "sha256": "b0748d4fb18df719d67dca4f016e7ea5a0df39844e34bd8d17b0bcfa144b9542"
+      },
+      "renderer": {
+        "path": "asset-source/original-cover-provenance/snake/cut_boards.py",
+        "sha256": "194180826eaf351a000d86499e61b185396515248728e00fd2dbbc938f8e790b"
+      },
+      "originId": "harvest-scenes-and-stages",
+      "outputSha256": "7dd04a3b6a92c4858e1ba1efdef6e07528299043dc100263433ed43e5a08ee7e",
+      "mode": "RGB",
+      "crop": [
+        846,
+        479,
+        1659,
+        928
+      ],
+      "resize": "none"
+    },
+    "marble-stage": {
+      "receipt": {
+        "path": "asset-source/original-cover-provenance/marbles/first-round-result.json",
+        "sha256": "0c2e98a900c014a26a0ed467b10ae55aa8a166ddd2b65ae217c296d653198152"
+      },
+      "promptPlan": {
+        "path": "asset-source/original-cover-provenance/marbles/v1-art-first-only-exact.json",
+        "sha256": "aad75ef3105242910ba2a82e5294a23849235d99d87a72b7df7580ba57145c57"
+      },
+      "master": {
+        "path": "asset-source/original-cover-provenance/marbles/environments.png",
+        "sha256": "4b443afbcd3f21d4b928f1b0f34854fe2d1269e85f2271f2ce78807ae99ebc9d"
+      },
+      "renderer": {
+        "path": "asset-source/original-cover-provenance/marbles/bind_art.py",
+        "sha256": "7928f41ac3b4f2485f326a8c7f43a4ff96ccb9c8cc505fd074fbcc1ee7c95c14"
+      },
+      "originId": "environments",
+      "outputSha256": "03ad8e2768dc0d25c6c9f0484ab0a506935b7844a2a29122c2d241458993383d",
+      "mode": "RGB",
+      "crop": [
+        0,
+        0,
+        1672,
+        460
+      ],
+      "resize": "fit-lanczos",
+      "intent": {
+        "path": "asset-source/original-cover-provenance/marbles/v1-imagegen-environments.intent.json",
+        "sha256": "ed8346b3af6473d0956dde7bca13b7861643e5c85f7e08edc8106f5c1c5dc611"
+      }
+    }
+  }
+}

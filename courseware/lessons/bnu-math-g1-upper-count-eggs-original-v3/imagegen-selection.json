@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "mira.courseware.imagegen-selection.v1",
+  "tool": "Codex built-in imagegen",
+  "prompts": {
+    "path": "courseware/lessons/bnu-math-g1-upper-count-eggs-original-v1/image-prompts.json",
+    "sha256": "c9a8ca752751275a1d15695b801ce01a40ddf6b03d98fe95ff652a2f637dacf2"
+  },
+  "boards": [
+    {
+      "id": "egg-context-sheet",
+      "sourceGenerationFile": "exec-ab0900ec-4c13-48de-9e41-aff569890ae6.png",
+      "original": {
+        "path": "output/courseware-lessons/bnu-math-g1-upper-count-eggs/original-v1/imagegen/context-source.png",
+        "sha256": "4e10f876724b8e0f3c4f9ac39628f99f3b87d760d2b33976d14fcf427833b62c"
+      },
+      "round": 1
+    },
+    {
+      "id": "egg-game-prop-sheet",
+      "sourceGenerationFile": "exec-b877d6f1-a58f-4321-8d2c-7b0226ba7f51.png",
+      "original": {
+        "path": "output/courseware-lessons/bnu-math-g1-upper-count-eggs/original-v1/imagegen/props-source.png",
+        "sha256": "5aaff2d6d2bf203206a153966dfba3e3cfe2bb6884e4a8f7d0770ad9087da2d7"
+      },
+      "round": 1
+    }
+  ],
+  "deterministicComposer": {
+    "path": "courseware/lessons/bnu-math-g1-upper-count-eggs-original-v1/assets/code/compose_context_art.py",
+    "sha256": "a1746466141f4f23da945e297464fbcd87406b36e49750377cd58ef91c40e7b6"
+  },
+  "exactNineEggDiagram": {
+    "path": "courseware/lessons/bnu-math-g1-upper-count-eggs-original-v1/assets/nine-tray.png",
+    "sha256": "f1472432417be89bda8aa8daf8c09e705d5fafbecc6f8263bfc26cd9cd7d3935"
+  },
+  "assets": {
+    "egg-kitchen-teaching": {
+      "role": "count-nine exact nine-tray diagram beside household kitchen",
+      "path": "courseware/lessons/bnu-math-g1-upper-count-eggs-original-v1/assets/egg-kitchen-teaching.png",
+      "sha256": "06e4b06e7051d80dab273fc13162293169d1dca41d012cbe1a196ef7c97cda16"
+    },
+    "egg-home-teaching": {
+      "role": "number-at-home exact ten code-drawn counters on household mat",
+      "path": "courseware/lessons/bnu-math-g1-upper-count-eggs-original-v1/assets/egg-home-teaching.png",
+      "sha256": "7be5ec7d8dd6d9fdd4b0a6630516170890fbf1084fb912805bd688a41c4c31bd"
+    },
+    "egg-garden-backdrop": {
+      "role": "catch-ten neutral background",
+      "path": "courseware/lessons/bnu-math-g1-upper-count-eggs-original-v1/assets/egg-garden-backdrop.png",
+      "sha256": "d65b4fac71fe7a3ac4f679cff387c2b9411556523d30fdf319eb9a207ff918f4"
+    },
+    "egg-path-backdrop": {
+      "role": "follow-the-number-path neutral background",
+      "path": "courseware/lessons/bnu-math-g1-upper-count-eggs-original-v1/assets/egg-path-backdrop.png",
+      "sha256": "e81ce807ee4e5d44393809231e35d14ed0163cdb977206659eeaa93fde42070c"
+    },
+    "egg-catch-cart": {
+      "role": "catch-ten transparent empty player cart",
+      "path": "courseware/lessons/bnu-math-g1-upper-count-eggs-original-v1/assets/egg-catch-cart.png",
+      "sha256": "c01ba7255ffaa6576a71bb811645e9e645a52a6c3551c7f1a72c71fec9147570"
+    },
+    "egg-path-car": {
+      "role": "follow-the-number-path moving player vehicle",
+      "path": "courseware/lessons/bnu-math-g1-upper-count-eggs-original-v1/assets/egg-path-car.png",
+      "sha256": "d6e7233ba5ca6d2565786bcbf7889108301e39db38cef4ccda91ef66a1723399"
+    },
+    "egg-path-car-flare": {
+      "role": "follow-the-number-path active player vehicle",
+      "path": "courseware/lessons/bnu-math-g1-upper-count-eggs-original-v1/assets/egg-path-car-flare.png",
+      "sha256": "6a9f0e00f8028307fe9c249dea0430556105b113527926732168e49baf1567e6"
+    },
+    "egg-game-star": {
+      "role": "catch-ten and follow-the-number-path reward sticker",
+      "path": "courseware/lessons/bnu-math-g1-upper-count-eggs-original-v1/assets/egg-game-star.png",
+      "sha256": "ed1464ac81ff1c8a6e87b4f1d46bfd61d0e5f70a4cc05adb15a1a470c80d4b97"
+    }
+  },
+  "visualReview": {
+    "maxReviewEdge": 780,
+    "status": "approved_contact_sheets_and_selected_crops",
+    "exactHomeCountersVerified": 10,
+    "childRuntimeStatus": "pending"
+  }
+}

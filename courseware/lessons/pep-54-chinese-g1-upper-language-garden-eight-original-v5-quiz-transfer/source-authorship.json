@@ -1,0 +1,395 @@
+{
+  "schemaVersion": "mira.courseware.source-authorship.v1",
+  "stage": "v5-focused-source-revision",
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "currentAuthor": {
+    "agent": "/root/snow_painters",
+    "model": "gpt-6.2-sol",
+    "actualTurnContext": {
+      "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+      "turnId": "01a22c2e-3571-7f62-ba6c-fbb3063e7d02",
+      "timestamp": "2026-11-30T11:19:15.603Z",
+      "rawLineSha256WithLF": "410ac37732ab1ccd8ae21eb8f71f5aa797e92a9247fa8e50ddaf80f41ffe5afb"
+    }
+  },
+  "historicalReuse": {
+    "enabled": false,
+    "oldNode": "u8-l4",
+    "contentKey": "3c5b7e0ef8a816cac6baa8bb6a7b919b84f5241c1e05a60920f286ec6cc5dba0",
+    "surveyRefs": [
+      {
+        "path": "courseware/lessons/pep-chinese-g1-upper-chinese-garden-eight/identity.json",
+        "sha256": "ce9b3d9ae16a79861978120ec6602b5f42129a04b694c9d4f0af2dd5cb93e38f"
+      },
+      {
+        "path": "courseware/lessons/pep-chinese-g1-upper-chinese-garden-eight/brief.json",
+        "sha256": "ebe3dfbef13e144a0caee80a97e5a5610b641eb8d2b751f2a4b79f3398dff3ad"
+      },
+      {
+        "path": "courseware/lessons/pep-chinese-g1-upper-chinese-garden-eight/asset-provenance.json",
+        "sha256": "2b21d01f5e2d9e98903e76c8f2e4edd013ef4bdee24516ac65e59bd6987c0678"
+      }
+    ],
+    "reason": "旧简要稿署名 Codex courseware，未绑定实际作者模型和可验证 PCM。"
+  },
+  "sourceInputRefs": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/official-notes.json",
+      "sha256": "381a1168cb20e0fc49dff02beb4b9da6350f53f9bc2b90a5e18bf07a2036d1e5"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/brief.json",
+      "sha256": "b91e53836a3716a0534b9b5916007d16ffbb1bdcd59eddce36d00d40b61959aa"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/lesson.json",
+      "sha256": "768b42961f6caf5341ee1af17dcb562ae6f6d2718fd427831de040f6996470fd"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/art-source/render_methods.py",
+      "sha256": "26874f3dc94da5bc3094f3e9db0780608a5e0bc366712548692daa54741efea7"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/art-source/render_diagrams.py",
+      "sha256": "f2398f49eda267c820bd5fff8a184fcd9bde9cde0a2fe0cab4dac93b3722b83f"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/art-source/render_boards.py",
+      "sha256": "38518a0a5a7c48d93b087d94a65ee1f47570d5768408c0acdcc6c693d9438cd2"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/pages/garden-eight-post.css",
+      "sha256": "8d009b33ab64e6ceee718001099f8e53639e2af4cdac76dbc648b8bb318b64d6"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/pages/garden-eight-post.html",
+      "sha256": "619f749848fdbebc0476bd111c6e6d456015ebf38ae27ea72fda02f8d5426053"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/pages/garden-eight-post.js",
+      "sha256": "2908682033581098bd127e851b81975b202a2417572f812e7ef7ba0b46c34095"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/pages/garden-eight-structure.css",
+      "sha256": "8d009b33ab64e6ceee718001099f8e53639e2af4cdac76dbc648b8bb318b64d6"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/pages/garden-eight-structure.html",
+      "sha256": "619f749848fdbebc0476bd111c6e6d456015ebf38ae27ea72fda02f8d5426053"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/pages/garden-eight-structure.js",
+      "sha256": "73810aa48328305fd0886d1b4c6b753fae7175f2600577997da800a5d7c86100"
+    }
+  ],
+  "additionalAuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22c30-3138-7761-9ff2-6a9c72eee80b",
+    "timestamp": "2026-11-30T11:21:25.600Z",
+    "rawLineSha256WithLF": "8d3a5e610924a998b7730f46a84cffdb9ae9d70dc69dab4157d711a81ab0f0b1",
+    "scope": "实际原创教学源、游戏和看图小检查。"
+  },
+  "prevoiceAuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22c9e-9549-7312-9a5a-480dd46990d7",
+    "timestamp": "2026-11-30T13:22:00.177Z",
+    "rawLineSha256WithLF": "1d956755ff985f824206ab7d9ab0cf360e67dc5409e9adb51838168ecfeb3021"
+  },
+  "v2AuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22ca0-d557-7050-ae37-a288d3944c5e",
+    "timestamp": "2026-11-30T13:24:27.638Z",
+    "rawLineSha256WithLF": "3b8a5826ed2b0b989908ece95dc2735908b3bdfdb35275131d7c641ccef4cf57"
+  },
+  "v1PreservedFiles": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/source-authorship.json",
+      "sha256": "f3f1c36b9cb168ea93903bed5c617fb4652bf817a14d78cfd7ffe0be9d6ffddd"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/art-source/imagegen-receipts.json",
+      "sha256": "cb193c538fa87e38329236c5243c475904256e512a1588df462fdfbd16d4904f"
+    },
+    {
+      "path": "/private/var/folders/lq/3xj2bqbj4vd0xkysnv2vlz780000gn/T/mira-task-garden-eight-native-games-640-9nrgmtn4/prevoice-native-demo-actions.json",
+      "sha256": "061f722974eb9ba22f24df3e8f0dac3549b2bc5a3a149142c5a21172d259cef0"
+    },
+    {
+      "path": "/private/var/folders/lq/3xj2bqbj4vd0xkysnv2vlz780000gn/T/mira-task-garden-eight-native-strokes-640-fuu_xh0c/prevoice-native-images.json",
+      "sha256": "6c733866a9f8d35a54d6c06bc5296511a0f6b11bd7e7491812e6c3fec4b229fc"
+    }
+  ],
+  "v2DiagramOutputs": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v2/assets/strokes.png",
+      "sha256": "3250ea54105463702773da464dfab5a2a4641bfa997e8305aa1aecc3544dd0f2"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v2/assets/strokes-outside.png",
+      "sha256": "e5c175ebbc1eb807b8bbdd1a15cda1fbb6491ba3f88777f7c28dd1884d71c2ed"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v2/assets/strokes-middle.png",
+      "sha256": "08d52dc91391bd49631fa447d75b03505c6675242c9d2f95fc9ced1515985e21"
+    }
+  ],
+  "v3AuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22ca9-2644-7ba2-a08f-37c73114c88f",
+    "timestamp": "2026-11-30T13:33:32.660Z",
+    "rawLineSha256WithLF": "ad40d0cfc2f73d57db5cbf7cbb8ed51a7fcd34ac4decb618696fb4ac5417a306"
+  },
+  "v2PreservedFiles": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v2/source-authorship.json",
+      "sha256": "7e6caf40ea6050e3380b403cf020a9ce1da5150f5830edb6c191b1081ae316e4"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v2-prevoice/quiz-journal-plan.json",
+      "sha256": "b01f06486e4cae17cc59c77b92b4a79909319c1f3d4a52a97136e2c5011bd1d0"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v2-prevoice/quiz-journal/01-question_solve-806d389ed7a7.intent.json",
+      "sha256": "af0a3947eaaf8deebd44d6ac0be25dccc91899c01d31bae44430b88acba8e2f5"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v2-prevoice/quiz-journal/01-question_solve-806d389ed7a7.response.json",
+      "sha256": "ab3d3e2364998961c3dfb8432939fa342e7d1a9c845ba5e8b43784a9877d5c19"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v2-prevoice/quiz-journal/02-question_analysis-7a3a81f50834.intent.json",
+      "sha256": "08afc99ce824234f8f96d1c4fdab005e39c562a540ec0fdf155b55d507368fc2"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v2-prevoice/quiz-journal/02-question_analysis-7a3a81f50834.response.json",
+      "sha256": "8892308dadca484dfd1336c1143f58fc59de87cf70f8121fb68370d8a48283bd"
+    },
+    {
+      "path": "/private/var/folders/lq/3xj2bqbj4vd0xkysnv2vlz780000gn/T/mira-task-garden-eight-v2-native-games-412tqm24/prevoice-native-demo-actions.json",
+      "sha256": "5bacd3fd4a1feb7603d308c6809e036ced27bf905cd0ca6d57386109a3158a5b"
+    },
+    {
+      "path": "/private/var/folders/lq/3xj2bqbj4vd0xkysnv2vlz780000gn/T/mira-task-garden-eight-v2-native-strokes-tp9qy820/prevoice-native-images.json",
+      "sha256": "10a63abf6d80fcb9d1423b8917e14a1034adc5e09ade15c674eae6acab4a4b51"
+    }
+  ],
+  "v3FocalCrops": [
+    {
+      "assetId": "wish-drawing",
+      "from": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v2/assets/wish-drawing.png",
+        "sha256": "21ec015297289d6dc291c752deefea1a924db3201f3355efeb284f4fcdaf8195"
+      },
+      "to": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v3/assets/wish-drawing.png",
+        "sha256": "a1f37ed373a9183d8263940692056c881debfe2e839a406f7553797d92325790"
+      }
+    },
+    {
+      "assetId": "wish-reading",
+      "from": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v2/assets/wish-reading.png",
+        "sha256": "80d6d0f839bb12506e645712d052dc5ea3e1f93e2f3ca80fd8d78552b38d0b3a"
+      },
+      "to": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v3/assets/wish-reading.png",
+        "sha256": "d716003e343184ebd3015ba2c769e6213a7ac14a27d8f2967e55f72d23f34ed2"
+      }
+    },
+    {
+      "assetId": "wish-walk",
+      "from": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v2/assets/wish-walk.png",
+        "sha256": "6519ff6539e5fae4b4769018d9d589abdc2c5030aa8f71e4cd49fa8f182d457a"
+      },
+      "to": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v3/assets/wish-walk.png",
+        "sha256": "9e1de821f63190ab7776db56a79a3508c13a9a76ac02cb8c027bf88752f4b9d8"
+      }
+    }
+  ],
+  "v4AuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22caf-7540-7022-8a14-a84647c11efa",
+    "timestamp": "2026-11-30T13:40:26.087Z",
+    "rawLineSha256WithLF": "cfe021ac9fb12928d22c4dba01263ddeda1b457f83c3364afc648a02846b37d1"
+  },
+  "v3PreservedFiles": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v3/source-authorship.json",
+      "sha256": "4c2b61ba88ccd099aee87d1b192eb53a398c7e8d94d1347eca72d7c25f43b065"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/draft.json",
+      "sha256": "724e8d95c96fa24033df74e6282337dea5b5fbabfe79d23766817d8b1e5ad1a9"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-v3-receipt.json",
+      "sha256": "0f30dbe6916d937b66c3069fb37bd429facbb53909c0faa7ca42b31eca58c1bc"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-v3-evidence.json",
+      "sha256": "b0c7dd7658e17c83af122e125f75472bc1dd70b00bbecb42a5d17a395888e5b1"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-first-only-plan.json",
+      "sha256": "42eea99f047cf2d05dca1242266cbd64b26e4b85ac7785cb536ed3167a5396b2"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-journal/01-speech-defe7b9ec3f1.intent.json",
+      "sha256": "6c67d5d4d5e9c78569f6db899f51540c8248071cf142821f09a1877fbd9b6b3f"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-journal/01-speech-defe7b9ec3f1.response.json",
+      "sha256": "a4de12c808928ddbd29bbd922cb1fd13010aac46de11b2a2952d7fb518b25b82"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-journal/02-speech-14b1d55390e1.intent.json",
+      "sha256": "f13f413317ad8ac831c0b4f6432f6bba3d940ba229d29d3c311847829485462b"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-journal/02-speech-14b1d55390e1.response.json",
+      "sha256": "77e7bb56c6514bbc10137517c47cb4d92eabac37c9b0c12832154d41d6f1b6d8"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-journal/03-speech-5a1e09b6326c.intent.json",
+      "sha256": "fb60d83e3bde23b0c37068d725658e62e5965dde6e8ad88ef008fc8cd28021de"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-journal/03-speech-5a1e09b6326c.response.json",
+      "sha256": "75383365722a6d3ad0919a37fb62fa394ca0099dd19d0864ad7953f1a89fb55e"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-journal/04-question_solve-806d389ed7a7.intent.json",
+      "sha256": "25ffa62175831a9cba0ed63fad3b951703910c884dce439f603995432bb96dd9"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-journal/04-question_solve-806d389ed7a7.response.json",
+      "sha256": "5598f5040f2e0623096526c605687c1bb6f861cbc5d0091319705039f811fb70"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-journal/05-question_analysis-7a3a81f50834.intent.json",
+      "sha256": "279d7dd654dd110993c4f7d3c7e3e747f372301bc8f9ff2d74720545451453d6"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-journal/05-question_analysis-7a3a81f50834.response.json",
+      "sha256": "af64747f792708a5b976c618c0d1b1a88261f3ac3a0521ae3cca2006136c3fba"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-journal/06-teaching-87def01e4612.intent.json",
+      "sha256": "f62e6367549cc8398eb997dd51e72676d184f490d2b1f0fb77f532b48c1194cf"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v3-prevoice/g7-journal/06-teaching-87def01e4612.response.json",
+      "sha256": "86f221cea329116e307608d441617e39ff9d8b56987fe703e76b2ec8b6318cb3"
+    }
+  ],
+  "v4DiagramOutputs": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/assets/pumpkin-methods.png",
+      "sha256": "841e5b87a6bedf32b6e93245d6d4d5fafb74aa8f5efe2414fea8c7f6a6f7f819"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/assets/garden-eight-recap-close.png",
+      "sha256": "d6003615fdbeb72cc3fb45ed0ec82c8b43f23021abd19f7fad34243ee6279160"
+    }
+  ],
+  "v5AuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a243c6-ce6a-7310-8167-79a3fae9777e",
+    "timestamp": "2026-12-05T01:17:12.792Z",
+    "rawLineSha256WithLF": "940e9d0799cfceb24ab0d97962433f05d0e6ede529e4d1b069b77bb988edf36a"
+  },
+  "v4PreservedFiles": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v4/source-authorship.json",
+      "sha256": "ad89e6f1b15efe9a89c653b2d7ff2553134dacf5d15ff22ac1c01021ffc61f61"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v4-prevoice/g7-v4-receipt.json",
+      "sha256": "157221168e3a863461a5d9daec1b53202a61347c8154ab0f456aaac55b9b31cd"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/candidate-v4-prevoice/g7-v4-evidence.json",
+      "sha256": "9f59c15de3b967d504c1b39dbfec77443403da4d67a02d93e8589c91c72306f4"
+    }
+  ],
+  "v5SourceRefs": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5/lesson.json",
+      "sha256": "ab698fae6da021ac6fc48f28130cdaa78ce88bb2de864ebfc805d5a0f3824aa2"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5/brief.json",
+      "sha256": "fae375ba3aa22758cc2f0f685b9b8ceace8e5b78f8c7051a4eb1de39c2b76ca8"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5/official-notes.json",
+      "sha256": "381a1168cb20e0fc49dff02beb4b9da6350f53f9bc2b90a5e18bf07a2036d1e5"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5/art-source/render_diagrams.py",
+      "sha256": "aa36c2bb37915478353fb915da6fe8d0c988fce28e79716e74d0b2b268eb5719"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5/assets/strokes.png",
+      "sha256": "df81f59de4155d03ac2d6ca16dacaa4432770325b77a311d8d327e7cfb24a79b"
+    }
+  ],
+  "v5QuizTransferAuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a24420-63d5-7a02-ac1b-e659ada9f514",
+    "timestamp": "2026-12-05T02:55:03.171Z",
+    "rawLineSha256WithLF": "8e0110887d94528b1605398a5aa9e2dd44cbb6cbbcb7505357da685c46ed36e9"
+  },
+  "v5QuizTransferPreserved": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5/lesson.json",
+      "sha256": "ab698fae6da021ac6fc48f28130cdaa78ce88bb2de864ebfc805d5a0f3824aa2"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5/brief.json",
+      "sha256": "fae375ba3aa22758cc2f0f685b9b8ceace8e5b78f8c7051a4eb1de39c2b76ca8"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5/source-authorship.json",
+      "sha256": "6c0083a5b97ff5a666c4841475a03fa44aebf3f9091d1cd17b5e563766acdd81"
+    }
+  ],
+  "v5QuizTransferSourceRefs": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5-quiz-transfer/lesson.json",
+      "sha256": "063c164dd36d7b8c0d9139ce2fdc99bc36b572f37c0aed39da91fdfe09da4a55"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5-quiz-transfer/brief.json",
+      "sha256": "98645f5bb70306c73e87f4ae2bb3b5faaa2e34767b5924a06b0ac20486e6d37e"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5-quiz-transfer/art-source/render_diagrams.py",
+      "sha256": "5549b3b53c4176af08d69a40ed72256bfcbdace9a1ad3245b8e005cb2f916db2"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5-quiz-transfer/assets/word-bright.png",
+      "sha256": "73161e0c76fbe701eb15ec48060b37880b34bfd0ca5660025819697c9abcec90"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5-quiz-transfer/assets/word-male.png",
+      "sha256": "30b9de722e2b4737ece36c9236a61e26a63f30476f8d88acb1b0f6b025effc6b"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5-quiz-transfer/assets/word-up.png",
+      "sha256": "dc07e8d26e8cc09d19ffe7dc76df531d6bcee5cc7db67354166e3ccfe9806913"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5-quiz-transfer/assets/word-three.png",
+      "sha256": "adf83a6e5d5905fc600d546580bb7d87343e1b4c9772f1525286357c5d8490b3"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v5-quiz-transfer/assets/word-mountain.png",
+      "sha256": "711c557c7695e3e6b58d9106932a20b187a42ba9afa18dd19b9bfd625dcf8a81"
+    }
+  ]
+}

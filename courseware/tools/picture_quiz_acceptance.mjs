@@ -196,6 +196,86 @@ async function nativeLayer(page, native) {
   return { childViewport: view, contentBox: content, visibleContentBox: measured.visible, classroomIframe: true };
 }
 
+async function measurePictureQuizImage(locator, frames, scroll) {
+  await locator.evaluate(node => node.decode());
+  if (scroll) await scroll(locator);
+  const geometry = await measureVisibleElement(locator, frames);
+  assert.ok(geometry.visible.width >= geometry.bounds.width - .5
+    && geometry.visible.height >= geometry.bounds.height - .5, 'quiz_image_clipped');
+  const info = await locator.evaluate(node => {
+    const box = node.getBoundingClientRect(), style = getComputedStyle(node);
+    return { alt: node.alt, natural: [node.naturalWidth, node.naturalHeight], box: [box.width, box.height], fit: style.objectFit };
+  });
+  const [nw, nh] = info.natural, [cw, ch] = info.box;
+  assert.ok(nw > 0 && nh > 0);
+  if (!['contain', 'scale-down'].includes(info.fit)) assert.ok(Math.abs(cw / ch - nw / nh) < .02, 'quiz_image_distorted_or_cropped');
+  const scale = Math.min(cw / nw, ch / nh, info.fit === 'scale-down' ? 1 : Infinity);
+  return { ...info, paintedPixels: [nw * scale, nh * scale], geometry };
+}
+
+export function proveSilentQuizImage(visual, image, source, rows, origin) {
+  assert.ok(visual?.kind === 'image' && visual.src.startsWith('/api/classroom-media/') && image.alt === visual.alt,
+    'silent_quiz_authored_image_changed');
+  assert.equal(image.currentSrc, new URL(visual.src, origin).href, 'silent_quiz_dom_image_source_changed');
+  const assets = rows.filter(media => media.path === visual.src);
+  assert.equal(assets.length, 1, 'silent_quiz_asset_not_pinned');
+  const asset = assets[0];
+  assert.ok(asset.mimeType.startsWith('image/') && source?.status === 200
+    && source.href === image.currentSrc && source.sha256 === asset.sha256 && source.byteSize === asset.byteSize,
+  'silent_quiz_actual_image_bytes_changed');
+  return { path: visual.src, sha256: source.sha256, byteSize: source.byteSize };
+}
+
+/** Inspect the original first question in-place. Never select a radio, replay
+ * a recording, or submit to the private grade endpoint. */
+export async function observeSilentPictureQuiz({ page, native, scene, item, release, origin, mediaReads, picture }) {
+  const question = scene.content.questions[0];
+  assert.ok(scene.type === 'quiz' && item.questionId === question.id, 'silent_quiz_question_not_first');
+  const region = native.getByRole('region', { name: '课堂练习', exact: true });
+  await region.waitFor({ state: 'visible', timeout: 20000 });
+  const field = region.locator(`fieldset[data-fixed-question=${JSON.stringify(question.id)}]`);
+  await field.waitFor({ state: 'visible', timeout: 20000 });
+  const frames = [await nativeLayer(page, native)];
+  async function captureState() {
+    assert.equal(await region.locator('[aria-label="题目进度"]').textContent(), `1 / ${scene.content.questions.length}`);
+    assert.equal(await region.locator('fieldset[data-fixed-question]').count(), 1, 'silent_quiz_question_not_unique');
+    const choices = field.getByRole('radio');
+    assert.equal(await choices.count(), question.options.length, 'silent_quiz_choice_count_changed');
+    const observe = async (locator, visual) => {
+      assert.equal(await locator.count(), 1, 'quiz_image_not_unique');
+      const info = await measurePictureQuizImage(locator, frames);
+      const currentSrc = await locator.evaluate(node => node.currentSrc);
+      const ref = proveSilentQuizImage(visual, { alt: info.alt, currentSrc }, await mediaReads.get(visual.src),
+        release.media, origin);
+      return { ...info, source: ref };
+    };
+    const options = [];
+    for (const [index, option] of question.options.entries()) {
+      const choice = choices.nth(index);
+      assert.equal(await choice.getAttribute('aria-label'), option.label, 'silent_quiz_choice_order_changed');
+      assert.equal(await choice.getAttribute('aria-checked'), 'false', 'silent_quiz_answer_was_selected');
+      const geometry = await measureStudentTarget(page, native, choice, frames);
+      assert.ok(geometry.visible.width >= 44 && geometry.visible.height >= 44 && geometry.samplePointsHit,
+        'quiz_target_hit_or_clip');
+      options.push({ value: option.value, geometry,
+        image: await observe(choice.locator('img'), question.optionVisuals[option.value]) });
+    }
+    const stem = field.locator('[data-quiz-scene-picture]');
+    assert.equal(await stem.count(), question.visual ? 1 : 0, 'silent_quiz_stem_changed');
+    const reference = question.visual ? await observe(stem.locator('img'), question.visual) : null;
+    return { options, reference };
+  }
+  await twoFrames(native);
+  const before = await captureState();
+  const screenshot = await picture();
+  const after = await captureState();
+  assert.deepEqual(after, before, 'silent_quiz_capture_changed');
+  return { sceneId: scene.id, type: 'quiz', execution: 'static-native-quiz-render',
+    questionId: question.id, authoredContentSha256: item.sourceContentSha256, viewport: studentMinimumViewport,
+    frames, screenshot, ...after, selectionMade: false, gradingAttempted: false,
+    imageSemantics: 'author inspection required', ok: true };
+}
+
 /** All selections are confined to the proven private fixture. The caller supplies
  * the existing openScene navigation callback; there is no reverse CLI import.
  * Automatic current-question narration is observed by its real media events.
@@ -275,21 +355,7 @@ export async function observePrivatePictureQuiz({ binding, scene, questions, wor
       assert.ok(pointer?.trusted && pointer.type === 'touch', 'quiz_untrusted_input');
       return { geometry, pointer };
     }
-    async function image(locator) {
-      await locator.evaluate(node => node.decode()); await scroll(locator);
-      const geometry = await measureVisibleElement(locator, frames);
-      assert.ok(geometry.visible.width >= geometry.bounds.width - .5
-        && geometry.visible.height >= geometry.bounds.height - .5, 'quiz_image_clipped');
-      const info = await locator.evaluate(node => {
-        const box = node.getBoundingClientRect(), style = getComputedStyle(node);
-        return { alt: node.alt, natural: [node.naturalWidth, node.naturalHeight], box: [box.width, box.height], fit: style.objectFit };
-      });
-      const [nw, nh] = info.natural, [cw, ch] = info.box;
-      assert.ok(nw > 0 && nh > 0);
-      if (!['contain', 'scale-down'].includes(info.fit)) assert.ok(Math.abs(cw / ch - nw / nh) < .02, 'quiz_image_distorted_or_cropped');
-      const scale = Math.min(cw / nw, ch / nh, info.fit === 'scale-down' ? 1 : Infinity);
-      return { ...info, paintedPixels: [nw * scale, nh * scale], geometry };
-    }
+    const image = locator => measurePictureQuizImage(locator, frames, scroll);
     for (const [index, question] of questions.entries()) {
       assert.equal(native.url(), fixture.frameUrl, 'private_fixture_classroom_changed');
       const field = region.locator(`fieldset[data-fixed-question=${JSON.stringify(question.id)}]`);

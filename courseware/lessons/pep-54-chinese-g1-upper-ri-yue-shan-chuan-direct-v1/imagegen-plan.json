@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "mira.courseware.imagegen-plan.v1",
+  "state": "prompts_ready_images_not_dispatched",
+  "expectedBuiltInCalls": 3,
+  "maxRegenerationsPerAsset": 2,
+  "assets": [
+    {
+      "id": "teaching-atlas",
+      "grid": [
+        4,
+        2
+      ],
+      "prompt": "Use case: illustration-story. Generate a perfectly regular 4-column by 2-row atlas of eight distinct square picture cards with no seams or borders; exact reading order top left to bottom right. Row 1: (1) round warm orange sun disk above a quiet cream horizon, visible as a round circle, no moon; (2) large thin yellow crescent moon against dark muted navy, no sun; (3) gray-green mountain ridge with three clear peaks and a tall middle peak, no river; (4) broad continuous blue river winding between both visible green banks, top-down, no mountain. Row 2: (5) clear blue water pouring from tilted cup into a little pool, no bank or river landscape; (6) bright upward, tapered tongues of flame above three safely placed sticks against plain warm gray, no near people; (7) overhead yellow-green agricultural plots with unmistakable brown crisscross dividers and no high stalk; (8) close up of a single green grain plant rooted in small soil with upright stem, long taper leaves and a bending golden panicle, no separated seeds. Original Chinese children’s storybook illustrations, matte gouache and colored-pencil grain on warm cream paper, muted mint, lake turquoise, muted red and ochre; simple confident shapes and real everyday nature details. No text or marks. Every cell fully independent, completely framed, quiet margins, all objects safely inside central 72% and no overlap across cells. Use no existing textbook art.",
+      "keys": [
+        "sun",
+        "moon",
+        "mountain",
+        "river",
+        "water",
+        "fire",
+        "field",
+        "grain"
+      ]
+    },
+    {
+      "id": "transfer-atlas",
+      "grid": [
+        4,
+        2
+      ],
+      "prompt": "Use case: illustration-story. Eight equal square original picture-card cells on a precise 4 by 2 atlas, no letters or divisions. First row: late afternoon round orange sun just above a pair of ordinary village rooftops; violet evening crescent above a willow silhouette; pale blue hills with a different clear series of tall pointed peaks; a long narrow silver-blue river bending past a sandbar, both banks clear. Second row: glass jug pouring water into a white bowl, no other objects; one upright candle flame safely enclosed inside a shallow ceramic lantern, no human; overhead reddish farm plots crisscrossed by two earthen rows, no house or grids of numbers; one golden stalk with upright stem and drooping panicle, noticeably different perspective from green leaves. Distinguish each asset by silhouette, no decorative look-alikes. Original Chinese children’s storybook illustrations, matte gouache and colored-pencil grain on warm cream paper, muted mint, lake turquoise, muted red and ochre; simple confident shapes and real everyday nature details. No text or marks. Every cell fully independent, completely framed, quiet margins, all objects safely inside central 72% and no overlap across cells. Use no existing textbook art.",
+      "keys": [
+        "new-sun",
+        "new-moon",
+        "new-mountain",
+        "new-river",
+        "new-water",
+        "new-fire",
+        "new-field",
+        "new-grain"
+      ]
+    },
+    {
+      "id": "start-atlas",
+      "grid": [
+        2,
+        1
+      ],
+      "prompt": "Use case: illustration-story. Wide two equal landscape-card collage, side by side with no dividing line, completely separate scenes and no bleed across cells. LEFT card: cozy outdoor nature exhibit with original Chinese child in a golden sweater and two braids looking from one round cutout window up to a soft mountain horizon, clean quiet framing, no readable cards or lettering. RIGHT card: little cream-and-green toy cart at the beginning of a quiet land path between a clearly divided golden paddy field and a distinct thin silver-blue stream, no people, no arrows. Gentle paper texture. Original Chinese children’s storybook illustrations, matte gouache and colored-pencil grain on warm cream paper, muted mint, lake turquoise, muted red and ochre; simple confident shapes and real everyday nature details. No text or marks. Every cell fully independent, completely framed, quiet margins, all objects safely inside central 72% and no overlap across cells. Use no existing textbook art.",
+      "keys": [
+        "exhibit-start",
+        "route-start"
+      ]
+    }
+  ],
+  "deterministicAssets": [
+    "text glyph or stroke-order diagram, not generated",
+    "geometry and hit areas implemented by common templates"
+  ]
+}

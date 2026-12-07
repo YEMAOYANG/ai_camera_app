@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "binding": {
+    "editionId": "jsedu-math-g1-upper-2022-standard",
+    "revisionId": "directory-9d19e596f40fcc7287c3653d",
+    "nodeId": "c8ed8c27-c7b2-4bfc-a684-380e6e5c3ced",
+    "unitId": "d738273f-b070-4f72-979d-284c3cb18729",
+    "unitTitle": "数学游戏分享",
+    "lessonTitle": "理物品",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1"
+    ],
+    "teachingRevision": "1"
+  },
+  "goals": [
+    "先定本轮标准，再把具有同一特点的物品放在一起。",
+    "用同一组书本示范按用途、学科、大小分类，说明换标准怎样改变分组。",
+    "按生活需要为熟悉的物品选一种分法，用具体物品说明理由。"
+  ],
+  "officialNotesSha256": "e08a498b80862da1a94e65c1721cb6a9f4d2a7bd63bc3cdb071255a6aa958019",
+  "lessonSourceSha256": "e088262ab72b9a46a23dd8c651d734979eb2a8fd665e58053d2e6b4a7abfebd7",
+  "games": [
+    {
+      "page": "sort-supplies",
+      "scene": "p03",
+      "sceneId": "scene-p03",
+      "template": "sortingDepot@1",
+      "version": 1,
+      "ownerApprovedOn": "2026-11-09",
+      "catalogSha256": "1f04d478644e68af67bc264bf46227ece3d94d9c4070e8a8dd219846a48f4753",
+      "templateSourceSha256": "3d0c4b37fe2fb4400460f75a44d311065652311716b9bcc110bdf0e2990f485e",
+      "knowledgeRule": "classification"
+    },
+    {
+      "page": "sort-books",
+      "scene": "p05",
+      "sceneId": "scene-p05",
+      "template": "sortingDepot@1",
+      "version": 1,
+      "ownerApprovedOn": "2026-11-09",
+      "catalogSha256": "1f04d478644e68af67bc264bf46227ece3d94d9c4070e8a8dd219846a48f4753",
+      "templateSourceSha256": "3d0c4b37fe2fb4400460f75a44d311065652311716b9bcc110bdf0e2990f485e",
+      "knowledgeRule": "classification"
+    }
+  ],
+  "pageSequence": [
+    {
+      "key": "p01",
+      "title": "同类放在一起",
+      "type": "slide"
+    },
+    {
+      "key": "p02",
+      "title": "同样的四本书",
+      "type": "slide"
+    },
+    {
+      "key": "p03",
+      "title": "把用品送回抽屉",
+      "type": "interactive"
+    },
+    {
+      "key": "p04",
+      "title": "先想要找什么",
+      "type": "slide"
+    },
+    {
+      "key": "p05",
+      "title": "按新标准送书",
+      "type": "interactive"
+    },
+    {
+      "key": "p06",
+      "title": "整理以后好找吗",
+      "type": "slide"
+    },
+    {
+      "key": "check",
+      "title": "听一听，按图分类",
+      "type": "quiz"
+    }
+  ],
+  "weeklyPracticeSource": "afterClassExercise page 1 and textbook printed page 10",
+  "v2VisualRevision": {
+    "gamePages": [
+      "sort-supplies",
+      "sort-books"
+    ],
+    "changes": "原状态书本/用品与当前分类标记在棋盘外两侧放大。物件固定原顺序；侧图不标归放答案或物件当前正确性。"
+  },
+  "v3VisualRevision": {
+    "openingDemo": "演示前先辨物件和图标。首胜真实 parked world 驱动侧边放大，学生作答不显示。",
+    "clarifications": [
+      "家庭图风车实际覆盖衣服一部分",
+      "水瓶侧袋保留可见瓶身及支撑边缘"
+    ]
+  }
+}

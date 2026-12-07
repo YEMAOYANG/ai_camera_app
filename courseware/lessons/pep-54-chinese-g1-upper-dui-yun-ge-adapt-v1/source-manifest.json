@@ -1,0 +1,117 @@
+{
+  "identity": {
+    "editionId": "pep-54-chinese-g1-upper-2022-standard",
+    "revisionId": "directory-75c88883ddde9a0e5b2f4a3f",
+    "nodeId": "605979cb-6efd-4392-9339-88109f228d5c"
+  },
+  "sourceMode": "adapt",
+  "sourcePackage": {
+    "path": "output/courseware-lessons/pep-chinese-g1-upper-dui-yun-ge-games/release-package-v9-p09-lead/identity.json",
+    "sha256": "a3c3494b4efa2b9d59de26ba635ebe947b982999de8d32885d53c1d91b3a101a",
+    "bytes": 1621
+  },
+  "sourceBody": {
+    "path": "output/courseware-lessons/pep-chinese-g1-upper-dui-yun-ge-games/release-package-v9-p09-lead/body.json",
+    "sha256": "e4a63eac48431c3b524c477121dbbc96cf18753c89063a00b4f0d0cad7138034",
+    "bytes": 212647
+  },
+  "sourceEditableFiles": [
+    {
+      "path": "courseware/lessons/pep-chinese-g1-upper-dui-yun-ge-games/lesson.json",
+      "sha256": "b89435935e5e48491ac97c201c52fcd2351700ef06ef2c8e8ce384c2d528bfae",
+      "bytes": 28094
+    },
+    {
+      "path": "courseware/lessons/pep-chinese-g1-upper-dui-yun-ge-games/official-notes.json",
+      "sha256": "a39bad988381c15f53fcac80dc44ab5eba83fdc4507321c58643b8658a858546",
+      "bytes": 14680
+    },
+    {
+      "path": "courseware/lessons/pep-chinese-g1-upper-dui-yun-ge-games/brief.json",
+      "sha256": "ca9a776cb1f13b6669a24e521d233f8dfe14c70b0e9ba926429a0ddb80d6b717",
+      "bytes": 6771
+    },
+    {
+      "path": "courseware/lessons/pep-chinese-g1-upper-dui-yun-ge-games/asset-sources.json",
+      "sha256": "75c8151146518f34a038fc592d1b07b9a4e0545e1c516c0a0fc7f8130e7a72f1",
+      "bytes": 85887
+    }
+  ],
+  "sourcePublicationContentKey": "e7be145f769fcd7703534ce87dbe916378d82bc65f79faca14a10f33a0f0d056",
+  "sourceAuthorModels": [
+    "gpt-6.1-sol",
+    "gpt-6"
+  ],
+  "adaptationAuthorModel": "gpt-6.2-sol",
+  "targetOfficialManifest": {
+    "path": "output/courseware-lessons/pep-54-chinese-g1-upper-dui-yun-ge/official/source-manifest.json",
+    "sha256": "cb7b8435e86434bb4a3b09c94b5e4814e49a44e4e9cae56e9e6b43f677240b01",
+    "bytes": 5454
+  },
+  "textbookPageComparison": {
+    "target": [
+      "pep-54-chinese-g1-upper-2022-standard",
+      "directory-75c88883ddde9a0e5b2f4a3f",
+      "605979cb-6efd-4392-9339-88109f228d5c"
+    ],
+    "source": [
+      "pep-chinese-g1-upper-2022-standard",
+      "20260924-directory-3",
+      "u6-l1"
+    ],
+    "title": "5 对韵歌",
+    "targetPrintedRange": [
+      73,
+      73
+    ],
+    "sourcePrintedRange": [
+      73,
+      73
+    ],
+    "status": "full_lesson_page_match",
+    "pages": [
+      {
+        "printedPage": 73,
+        "target": {
+          "url": "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/assets/7775818d-f3ac-4f53-b43d-af3918a8634a.t/zh-CN/1787020605372/transcode/image/78.jpg",
+          "imageNumber": 78,
+          "printedPage": 73,
+          "status": 200,
+          "sha256": "1acae77fdad3c765e4acfe10b602ffeeed309eb54874bff20b42250dc10b03c7",
+          "pixelSha256": "02de25e73167397c4af52e9d6dd80e590dbaa27421786ce726318b1528a8db4f",
+          "size": [
+            1303,
+            1842
+          ]
+        },
+        "source": {
+          "url": "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/assets/1c73b348-e8b6-47d6-84b0-6dbacbe28268.t/zh-CN/1787022982266/transcode/image/78.jpg",
+          "imageNumber": 78,
+          "printedPage": 73,
+          "status": 200,
+          "sha256": "1acae77fdad3c765e4acfe10b602ffeeed309eb54874bff20b42250dc10b03c7",
+          "pixelSha256": "02de25e73167397c4af52e9d6dd80e590dbaa27421786ce726318b1528a8db4f",
+          "size": [
+            1303,
+            1842
+          ]
+        },
+        "sameDecodedPixels": true
+      }
+    ],
+    "reviewFinding": [
+      "所核教材课目正文及随课练习页的RGB像素和尺寸一致。"
+    ],
+    "reviewStatus": "matching_textbook_pages"
+  },
+  "adaptationChanges": [
+    "只上线新五四制节点，标准制旧上架包完全保留。",
+    "两游戏沿用已批准的版本；专用游戏录音归本页，演示解除暂停后等待实绘结果；第五页、第七页和书写说明按新标准改写。",
+    "五四制新节点使用原创停顿示范，纸书原文不嵌入课件。"
+  ],
+  "currentContribution": {
+    "authorModel": "gpt-6.2-sol",
+    "turnId": "01a22b70-d5e8-77c2-9c52-760a2e65f2d1",
+    "threadId": "01a22b70-d577-7e51-b77b-0654ee22861a"
+  }
+}

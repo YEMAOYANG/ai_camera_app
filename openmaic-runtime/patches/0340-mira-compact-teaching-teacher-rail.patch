@@ -1,0 +1,217 @@
+diff --git a/app/mira-student-orbit.css b/app/mira-student-orbit.css
+--- a/app/mira-student-orbit.css
++++ b/app/mira-student-orbit.css
+@@ -2117,10 +2117,10 @@
+   }
+ }
+ 
+-/* A compact game keeps the teacher next to the playback toolbar. The existing
+- * teacher toggle opens the discussion row above it without resizing the game. */
++/* In short embedded lessons the teacher uses the playback row. The same
++ * toggle opens discussion above the row without resizing the lesson. */
+ @media (max-width: 640px) and (max-height: 350px) and (orientation: landscape) {
+-  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-short-game-layout] [data-mira-short-game-chat] {
++  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide]) [data-mira-short-game-chat] {
+     bottom: 48px;
+   }
+ 
+@@ -2135,29 +2135,29 @@
+     padding-block: 6px;
+   }
+ 
+-  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-short-game-layout]
++  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide])
+     [data-mira-chrome='discussion'] [data-mira-roundtable-layout='standard'] {
+     height: 48px !important;
+     min-height: 48px;
+   }
+ 
+-  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-short-game-layout] [data-mira-roundtable-layout='standard']
++  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide]) [data-mira-roundtable-layout='standard']
+     [data-mira-chrome='playback-controls'] {
+     box-sizing: border-box;
+     width: calc(100% - 52px);
+   }
+ 
+-  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-short-game-layout] [data-mira-compact-discussion-toggle] {
++  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide]) [data-mira-compact-discussion-toggle] {
+     left: auto;
+     right: 4px;
+     bottom: 0;
+   }
+ 
+-  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-short-game-layout] [data-mira-interaction-row] {
++  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide]) [data-mira-interaction-row] {
+     display: none !important;
+   }
+ 
+-  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-short-game-layout]
++  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide])
+     [data-mira-roundtable-layout='standard'][data-mira-discussion-expanded='true'] [data-mira-interaction-row] {
+     display: flex !important;
+     position: absolute;
+@@ -2167,12 +2167,12 @@
+     border-top: 1px solid var(--mira-orbit-line, #cbd5e1);
+   }
+ 
+-  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-short-game-layout][data-mira-playback-shell]:has(> [data-mira-short-game-chat])
++  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide])[data-mira-playback-shell]:has(> [data-mira-short-game-chat])
+     [data-mira-interaction-row] {
+     inset-inline-end: var(--mira-short-game-chat-width);
+   }
+ 
+-  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-short-game-layout]
++  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide])
+     [data-mira-roundtable-layout='standard'][data-mira-discussion-expanded='true'] [data-mira-speech-stage] {
+     bottom: 100%;
+     height: min(164px, calc(100dvh - 154px));
+diff --git a/tests/roundtable/short-student-teaching-slide.browser.test.ts b/tests/roundtable/short-student-teaching-slide.browser.test.ts
+--- a/tests/roundtable/short-student-teaching-slide.browser.test.ts
++++ b/tests/roundtable/short-student-teaching-slide.browser.test.ts
+@@ -27,13 +27,14 @@
+     return () => document.removeEventListener('fullscreenchange', sync);
+   }, []);
+   const teaching = profile === 'slide' || profile === 'return-slide';
++  const compactActivity = profile === 'game' || profile === 'guided';
+   return (
+     <main ref={root} data-mira-classroom-root style={{height:'100vh',display:'flex'}}>
+       <section
+         data-mira-playback-shell="storybook"
+-        data-mira-short-game-layout={profile === 'game' ? '' : undefined}
++        data-mira-short-game-layout={compactActivity ? '' : undefined}
+         data-mira-compact-student-slide={teaching ? '' : undefined}
+-        data-mira-compact-student-game={profile === 'game' && !fullscreen ? '' : undefined}
++        data-mira-compact-student-game={compactActivity && !fullscreen ? '' : undefined}
+         data-mira-student-quiz={profile === 'quiz' && !fullscreen ? '' : undefined}
+         style={{flex:1,display:'flex',flexDirection:'column',position:'relative',minWidth:0}}
+       >
+@@ -201,6 +202,14 @@
+           await classroom.locator("[data-mira-compact-student-slide]").waitFor();
+           const fitted = await boardBox();
+           expect(fitted.width).toBeGreaterThan(stock.width);
++          const teacherDock = classroom.locator("[data-mira-roundtable-layout='standard']");
++          const shortInteraction = classroom.locator("[data-mira-interaction-row]");
++          if (embedded) {
++            expect(fitted.height).toBeGreaterThanOrEqual(190);
++            expect(fitted.height - stock.height).toBeGreaterThanOrEqual(50);
++            expect(await teacherDock.evaluate(node => node.getBoundingClientRect().height)).toBe(48);
++            expect(await shortInteraction.isVisible()).toBe(false);
++          }
+           await verifyControls();
+           if (!hasTouch) {
+             const play = toolbar.getByRole("button", { name: "Play", exact: true });
+@@ -213,10 +222,27 @@
+             await play.waitFor();
+           }
+           const discussion = classroom.locator("[data-mira-compact-discussion-toggle]");
++          if (embedded) {
++            const target = await discussion.evaluate(button => {
++              const box = button.getBoundingClientRect();
++              const row = button.closest("[data-mira-roundtable-layout]")?.getBoundingClientRect();
++              return {
++                width: box.width, height: box.height,
++                inToolbarRow: !!row && box.top >= row.top && box.bottom <= row.bottom,
++                hits: [6, 24, 42].flatMap(y => [6, 24, 42].map(x =>
++                  button.contains(document.elementFromPoint(box.left + x, box.top + y)))).filter(Boolean).length,
++              };
++            });
++            expect(target).toEqual({ width: 48, height: 48, inToolbarRow: true, hits: 9 });
++          }
+           await activate(discussion);
+           await classroom.locator("[data-mira-speech-stage]").waitFor();
+           expect(await boardBox()).toEqual(fitted);
++          if (embedded) {
++            expect(await shortInteraction.evaluate(row => getComputedStyle(row).position)).toBe("absolute");
++          }
+           await activate(discussion);
++          if (embedded) expect(await shortInteraction.isVisible()).toBe(false);
+ 
+           await activate(classroom.getByRole("button", { name: "stage.fullscreen", exact: true }));
+           await classroom.waitForFunction(() => !!document.fullscreenElement || (window as any).fullscreenError);
+@@ -242,6 +268,17 @@
+           const notes = classroom.getByTestId("notes");
+           await activate(toggleNotes);
+           await notes.waitFor();
++          if (embedded) {
++            const withNotes = await boardBox();
++            const notesBox = await notes.evaluate(node => node.getBoundingClientRect().toJSON());
++            expect(withNotes.height).toBeGreaterThanOrEqual(190);
++            expect(withNotes.x + withNotes.width).toBeLessThanOrEqual(notesBox.left);
++            await activate(discussion);
++            const overlay = await shortInteraction.evaluate(node => node.getBoundingClientRect().toJSON());
++            expect(overlay.right).toBeLessThanOrEqual(notesBox.left);
++            expect(await boardBox()).toEqual(withNotes);
++            await activate(discussion);
++          }
+           const expectedColumn = await notes.evaluate(node => {
+             const r = node.getBoundingClientRect();
+             return { left: r.left, right: r.right, width: r.width };
+@@ -277,15 +314,60 @@
+             await classroom.locator("[data-mira-compact-student-slide]").waitFor({ state: "detached" });
+             await verifyControls();
+           }
++          if (embedded) {
++            // Guided media already uses the same host marker in 0339. This
++            // fixture only guards shell parity, not the real rope interaction.
++            await select("game");
++            await classroom.locator("[data-mira-short-game-layout]").waitFor();
++            const gameBoard = await boardBox();
++            const gameRail = await teacherDock.evaluate(node => node.getBoundingClientRect().height);
++            await select("guided");
++            await classroom.locator("[data-mira-short-game-layout]").waitFor();
++            expect(await boardBox()).toEqual(gameBoard);
++            expect(await teacherDock.evaluate(node => node.getBoundingClientRect().height)).toBe(gameRail);
++            expect(gameRail).toBe(48);
++            await verifyControls();
++          }
+           if (!hasTouch) {
+-            await page.setViewportSize({ width: 1280, height: 720 });
+-            await classroom.waitForFunction(() => innerWidth === 1280 && innerHeight === 660);
+-            await select("slide");
+-            const play = toolbar.getByRole("button", { name: "Play", exact: true });
+-            expect(await play.evaluate(button => {
+-              const box = button.getBoundingClientRect();
+-              return { width: box.width, height: box.height };
+-            })).toEqual({ width: 30, height: 30 });
++            const settledWideLayout = () => teacherDock.evaluate(async dock => {
++              const board = document.querySelector('[data-testid="board"]')!;
++              const transitionNames = new Set<string>();
++              let previous = '';
++              let stableFrames = 0;
++              const deadline = performance.now() + 2000;
++              while (performance.now() < deadline) {
++                await new Promise(requestAnimationFrame);
++                const active = dock.getAnimations().filter(animation => animation.playState === 'running');
++                for (const animation of active) {
++                  if (animation instanceof CSSTransition) transitionNames.add(animation.transitionProperty);
++                }
++                const { x, y, width, height } = board.getBoundingClientRect();
++                const geometry = { board: { x, y, width, height }, rail: dock.getBoundingClientRect().height };
++                const encoded = JSON.stringify(geometry);
++                stableFrames = !active.length && encoded === previous ? stableFrames + 1 : 0;
++                if (stableFrames >= 3) return { geometry, transitions: [...transitionNames], stableFrames };
++                previous = encoded;
++              }
++              throw new Error('Wide board/dock did not settle: ' + JSON.stringify({ previous, transitions: [...transitionNames] }));
++            });
++            for (const [width, height] of [[1000, 563], [1280, 720]]) {
++              await page.setViewportSize({ width, height });
++              await classroom.waitForFunction(([w, h]) => innerWidth === w && innerHeight === h, [width, height - 60]);
++              await select("stock");
++              await classroom.locator("[data-mira-compact-student-slide], [data-mira-short-game-layout]").waitFor({ state: "detached" });
++              const wideStock = await settledWideLayout();
++              await select("slide");
++              await classroom.locator("[data-mira-compact-student-slide]").waitFor();
++              const wideTeaching = await settledWideLayout();
++              console.info("0340 settled wide layout", JSON.stringify({ width, height, wideStock, wideTeaching }));
++              expect(wideTeaching.geometry).toEqual(wideStock.geometry);
++              expect(wideStock.geometry.rail).toBeGreaterThan(48);
++              const play = toolbar.getByRole("button", { name: "Play", exact: true });
++              expect(await play.evaluate(button => {
++                const box = button.getBoundingClientRect();
++                return { width: box.width, height: box.height };
++              })).toEqual({ width: 30, height: 30 });
++            }
+           }
+         } finally {
+           await page.close();

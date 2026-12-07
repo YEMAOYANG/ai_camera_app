@@ -1,0 +1,331 @@
+{
+  "schemaVersion": "mira.courseware.lesson-brief.v1",
+  "lessonTitle": "快乐的午餐",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "1646fd64-16f2-467c-8ef9-18f1d09dd771",
+    "unitId": "1affb731-16fb-4602-a283-b4b070999f86",
+    "officialChapterId": "1646fd64-16f2-467c-8ef9-18f1d09dd771",
+    "officialMaterialId": "968d4f7e-49f2-401a-a535-48f61891592b",
+    "subject": "math",
+    "volume": "upper",
+    "gradeCode": "primary_1",
+    "lessonTitle": "快乐的午餐",
+    "publisher": "北京师范大学出版社",
+    "slug": "bnu-math-g1-upper-happy-lunch-original-v4",
+    "printedPages": [
+      23,
+      24
+    ],
+    "pdfPages": [
+      27,
+      28
+    ],
+    "teachingRevision": 4
+  },
+  "familyTask": "两组文具或玩具逐一配对，说谁比谁多、少或一样多；三组比较最多最少。",
+  "goals": [
+    "能将10以内的两组物品逐一配对，识别每个都有、某边剩余或某边不够。",
+    "能指着没配上的那边，说清谁比谁多或少，或者两边一样多；按同样配对方法比较三组的最多和最少。",
+    "在画图和生活材料中选择刚刚好的数量，同一物件只配一次，用口语说明配对的证据。"
+  ],
+  "pageSequence": [
+    {
+      "sceneId": "scene-p01",
+      "title": "每位客人摆一份",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p02",
+      "title": "六位客人，盘子刚刚好",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p03",
+      "title": "把同样多的图卡配在一起",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-p04",
+      "title": "勺子不够，杯子有剩",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p05",
+      "title": "杯子够用，多一个",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p06",
+      "title": "三种餐具，比最多和最少",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p07",
+      "title": "开艇找有剩余的图卡",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-p08",
+      "title": "每人一双，按整双来配",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p09",
+      "title": "午餐小检查",
+      "type": "quiz"
+    },
+    {
+      "sceneId": "scene-p10",
+      "title": "把配对方法带回家",
+      "type": "slide"
+    }
+  ],
+  "games": [
+    {
+      "page": "lunch-tiles",
+      "templateId": "fallingTiles",
+      "version": 1,
+      "knowledgeRule": "pair_match",
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.fallingTiles",
+      "nativeMapping": "student activity controls source certification"
+    },
+    {
+      "page": "lunch-bubbles",
+      "templateId": "wordBubbles",
+      "version": 1,
+      "knowledgeRule": "listen_match",
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.wordBubbles",
+      "nativeMapping": "student activity controls source certification"
+    }
+  ],
+  "pictureQuiz": [
+    "plates-for-five",
+    "cup-left",
+    "three-groups",
+    "pairs-per-person",
+    "dogs-one-bone",
+    "make-fewer"
+  ],
+  "sourceSha256": "faa0014b2d3179c0a6c2dbce88164e3fb6c772c7e950fdfe6ba68e621ee53bcb",
+  "criticalVisualChecks": [
+    {
+      "id": "falling-blue-plate",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.09609375,
+        0.15,
+        0.07578125,
+        0.12361111
+      ],
+      "colorCore": {
+        "rgb": [
+          41,
+          117,
+          148
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 5,
+        "height": 3,
+        "area": 11
+      },
+      "baseline": {
+        "path": "visual-baselines/falling-blue-plate.png",
+        "sha256": "955855df5f4eb9aab0e306af6ed01f26eb54c17add4ddc3c86d8588eee248821",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (stock private Classic 640×360 actual learner handoff)",
+        "sourceScreenshotSha256": "4899fbddda994ab28d770bb15a9fb66abacb504b751c713bcc565a2f215e06ce",
+        "cropPixels": [
+          147,
+          169,
+          162,
+          183
+        ],
+        "observedColorCore": {
+          "width": 10,
+          "height": 9,
+          "area": 41
+        }
+      }
+    },
+    {
+      "id": "bottom-guest-left",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.771875,
+        0.44583333,
+        0.05625,
+        0.13194444
+      ],
+      "colorCore": {
+        "rgb": [
+          155,
+          82,
+          47
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/bottom-guest-left.png",
+        "sha256": "ae012f9155f9cafd4b9ed7074eeb753389242b23904c799f9377f1fab61f3ad9",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (stock private Classic 640×360 actual learner handoff)",
+        "sourceScreenshotSha256": "4899fbddda994ab28d770bb15a9fb66abacb504b751c713bcc565a2f215e06ce",
+        "cropPixels": [
+          290,
+          204,
+          301,
+          219
+        ],
+        "observedColorCore": {
+          "width": 7,
+          "height": 12,
+          "area": 54
+        }
+      }
+    },
+    {
+      "id": "short-card-first-guest",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.2953125,
+        0.01666667,
+        0.04609375,
+        0.08055556
+      ],
+      "colorCore": {
+        "rgb": [
+          155,
+          82,
+          47
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 4,
+        "height": 3,
+        "area": 10
+      },
+      "baseline": {
+        "path": "visual-baselines/short-card-first-guest.png",
+        "sha256": "07efdec65f0bbb4fa4ad79e54cf34958caea4162db185bb7330a4de40ef4a188",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (stock private Classic 640×360 actual learner handoff)",
+        "sourceScreenshotSha256": "8ed3f3404e9edb8187d570ae09247e19cde54f8dee3d097a1867afa45ce1d2fa",
+        "cropPixels": [
+          189,
+          153,
+          198,
+          161
+        ],
+        "observedColorCore": {
+          "width": 9,
+          "height": 5,
+          "area": 26
+        }
+      }
+    },
+    {
+      "id": "short-card-first-spoon",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.29453125,
+        0.18472222,
+        0.05078125,
+        0.06805556
+      ],
+      "colorCore": {
+        "rgb": [
+          44,
+          120,
+          85
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 4,
+        "height": 2,
+        "area": 7
+      },
+      "baseline": {
+        "path": "visual-baselines/short-card-first-spoon.png",
+        "sha256": "08de4e501ffd5dab34b8ef22d57a444dfa398afeec654b8e110a5041688129d3",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (stock private Classic 640×360 actual learner handoff)",
+        "sourceScreenshotSha256": "8ed3f3404e9edb8187d570ae09247e19cde54f8dee3d097a1867afa45ce1d2fa",
+        "cropPixels": [
+          189,
+          173,
+          199,
+          180
+        ],
+        "observedColorCore": {
+          "width": 6,
+          "height": 2,
+          "area": 11
+        }
+      }
+    },
+    {
+      "id": "equal-card-first-plate",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.56875,
+        0.17916667,
+        0.05,
+        0.06944444
+      ],
+      "colorCore": {
+        "rgb": [
+          41,
+          117,
+          148
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 4,
+        "height": 3,
+        "area": 10
+      },
+      "baseline": {
+        "path": "visual-baselines/equal-card-first-plate.png",
+        "sha256": "65971c926f59637aeebec8253fe0c5a8ce2f642de126ee8b464fa3eea8e30e97",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (stock private Classic 640×360 actual learner handoff)",
+        "sourceScreenshotSha256": "8ed3f3404e9edb8187d570ae09247e19cde54f8dee3d097a1867afa45ce1d2fa",
+        "cropPixels": [
+          247,
+          172,
+          257,
+          180
+        ],
+        "observedColorCore": {
+          "width": 7,
+          "height": 5,
+          "area": 22
+        }
+      }
+    }
+  ]
+}

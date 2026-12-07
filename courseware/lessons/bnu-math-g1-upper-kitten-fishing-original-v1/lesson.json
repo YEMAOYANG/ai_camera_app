@@ -1,0 +1,737 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "小猫钓鱼",
+  "description": "用零表示空组，分清零在生活与尺上的作用，练写零。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "说清每个数字所指的对象。"
+    }
+  },
+  "images": {
+    "bowl-0": {
+      "file": "assets/bowl-0.png"
+    },
+    "bowl-1": {
+      "file": "assets/bowl-1.png"
+    },
+    "bowl-2": {
+      "file": "assets/bowl-2.png"
+    },
+    "bowl-3": {
+      "file": "assets/bowl-3.png"
+    },
+    "digit-0": {
+      "file": "assets/digit-0.png"
+    },
+    "digit-1": {
+      "file": "assets/digit-1.png"
+    },
+    "digit-2": {
+      "file": "assets/digit-2.png"
+    },
+    "digit-3": {
+      "file": "assets/digit-3.png"
+    },
+    "four-bowls": {
+      "file": "assets/four-bowls.png"
+    },
+    "life-zero": {
+      "file": "assets/life-zero.png"
+    },
+    "ruler-empty-first": {
+      "file": "assets/ruler-empty-first.png"
+    },
+    "ruler-empty-second": {
+      "file": "assets/ruler-empty-second.png"
+    },
+    "ruler": {
+      "file": "assets/ruler.png"
+    },
+    "tray-0": {
+      "file": "assets/tray-0.png"
+    },
+    "tray-1": {
+      "file": "assets/tray-1.png"
+    },
+    "tray-2": {
+      "file": "assets/tray-2.png"
+    },
+    "tray-3": {
+      "file": "assets/tray-3.png"
+    },
+    "write-zero": {
+      "file": "assets/write-zero.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "empty",
+      "type": "slide",
+      "template": "picture-points",
+      "title": "有盒子，也可能一条鱼都没有",
+      "data": {
+        "title": "有盒子，也可能一条鱼都没有",
+        "picture": "four-bowls",
+        "points": [
+          "数鱼，不数盒子",
+          "比较四组鱼数",
+          "空盒里的鱼数是零"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看看四个鱼盒。我们要告诉朋友，各盒里有几条鱼。"
+        },
+        {
+          "say": "先定好数的对象，只数鱼。盒子本身不是鱼。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先看左上角的盒子。一、二、三，里面有三条。"
+        },
+        {
+          "say": "右上角有两条，左下角有一条。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再看右下角。这个盒子在，可你指不到任何鱼。"
+        },
+        {
+          "say": "有一条时写一，没有任何一条时给鱼的数量写零。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "所以四个盒子的鱼数是三、二、一、零。"
+        },
+        {
+          "say": "只要里面没鱼，换成更大的盒子，鱼数也还是零。"
+        }
+      ]
+    },
+    {
+      "key": "match-bowls",
+      "type": "interactive",
+      "title": "把鱼盒送到数字牌",
+      "page": "match-bowls",
+      "widgetType": "match-bowls",
+      "startImage": "bowl-2",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看弹珠上的小图，只数盒里的鱼。没有鱼就找零。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "我先从一边数完，再在前面的数字牌里找同样的数。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用左右键转动发射器，瞄准选好的牌，再按发射键。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "配对成功。这里送的是鱼的数量，要让图和数字一致。"
+        },
+        {
+          "say": "数字说明的是鱼数，换个盒子也不改鱼数。"
+        },
+        {
+          "say": "轮到你。先想这一盒鱼该用哪个数，再按键发射。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "从一边数起，每条鱼只数一次。"
+        },
+        {
+          "say": "盒在，鱼不一定在。先查清有没有鱼。"
+        },
+        {
+          "say": "这张牌和盒里的鱼数配对了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "match-bowls-3",
+        "hint": "match-bowls-13",
+        "retry": "match-bowls-14",
+        "praise": "match-bowls-15"
+      }
+    },
+    {
+      "key": "sorting-zero",
+      "type": "interactive",
+      "title": "把空鱼盒分出来",
+      "page": "sorting-zero",
+      "widgetType": "sorting-zero",
+      "startImage": "tray-0",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "把空盒和有鱼的盒分开。托盘上的样子告诉你收哪一类。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先看盒里有没有鱼，再比一比托盘样本。别去数托盘。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我绕到鱼盒后面，按朝向托盘的键，把鱼盒推过去。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "鱼盒停进了合适的托盘。能配对是因为属于同一类。"
+        },
+        {
+          "say": "一条和两条都是有鱼，空盒才归到另一类。"
+        },
+        {
+          "say": "换你来推。先看看这个盒里有没有鱼，再找同一类。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "只看盒里面，再比较两个托盘各收什么。"
+        },
+        {
+          "say": "如果站错一边，换到鱼盒后面再推。"
+        },
+        {
+          "say": "鱼盒送到了合适的托盘。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "sorting-zero-3",
+        "hint": "sorting-zero-13",
+        "retry": "sorting-zero-14",
+        "praise": "sorting-zero-15"
+      }
+    },
+    {
+      "key": "life",
+      "type": "slide",
+      "template": "picture-points",
+      "title": "生活里的零，作用会变",
+      "data": {
+        "title": "生活里的零，作用会变",
+        "picture": "life-zero",
+        "points": [
+          "在号码里面",
+          "在开关旁边",
+          "先看零出现在哪儿"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图左边是一块门牌，右边是玩具灯的开关。两处都有零。"
+        },
+        {
+          "say": "它们没有在告诉我们盒子里有几条鱼。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边的门牌是一零四，零是这个门牌号码的一部分。"
+        },
+        {
+          "say": "号码用来找门。看到里面有零，那扇门却还在。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右边开关的圆标在零这里。灯上用零标记关闭这一档。"
+        },
+        {
+          "say": "把开关拨到零，灯不亮。这里的零在说明状态。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "看见零先找它在哪儿，再想它在说明什么。"
+        },
+        {
+          "say": "说说家里见过的一个零。它在说明号码还是开关档位？"
+        }
+      ]
+    },
+    {
+      "key": "ruler",
+      "type": "slide",
+      "template": "picture-points",
+      "title": "尺上的零标出量的起点",
+      "data": {
+        "title": "尺上的零标出量的起点",
+        "picture": "ruler",
+        "points": [
+          "找零的刻线",
+          "接着看一",
+          "先对准刻线再量"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看这把尺。红箭头指着左边标零的那条线。"
+        },
+        {
+          "say": "零旁边有数字一。数字从零开始，向右越来越大。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "量长度的时候，先把东西的一头和零的刻线对齐。"
+        },
+        {
+          "say": "尺子的外边不一定和刻线重合，所以要看刻线。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "用手指从零往右走一格，就到下一条长刻线，对应一。"
+        },
+        {
+          "say": "零在一前。它在这里帮我们找到从哪儿开始量。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "假如短木棒从零放起，另一头碰到三的刻线。"
+        },
+        {
+          "say": "看一看：量从零起，另一头才告诉我们读哪个数。"
+        }
+      ]
+    },
+    {
+      "key": "write-zero",
+      "type": "slide",
+      "template": "picture-points",
+      "title": "把零一笔写圆滑",
+      "data": {
+        "title": "把零一笔写圆滑",
+        "picture": "write-zero",
+        "points": [
+          "左半格上方起笔",
+          "沿左边向下，再绕向右",
+          "向上回到起笔点"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "放大的田字格里有个零。竖线把格子分成左右。"
+        },
+        {
+          "say": "先找到红点，等一会儿用手在空中跟我走一遍。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "红点在左半格的上方。零要留在左半格里。"
+        },
+        {
+          "say": "笔尖从红点开始，向左边弯下去。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "到了下方再圆圆地转向右边，别拐成一个尖角。"
+        },
+        {
+          "say": "沿着右边往上走，一笔不断，回到红点。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "起笔和收笔接上，围成一个高一点的椭圆。"
+        },
+        {
+          "say": "请在纸上的田字格描一次，再自己写给家人看。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "零在哪里",
+      "intro": [
+        "先听问题，再看图。",
+        "每一题想好零在说明什么。"
+      ],
+      "questions": [
+        {
+          "id": "empty-count",
+          "question": "这一盒有几条鱼？",
+          "skill": "零与数量或数序",
+          "visual": {
+            "kind": "asset",
+            "image": "bowl-0",
+            "alt": "本题图示"
+          },
+          "options": {
+            "A": {
+              "label": "1",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-1",
+                "alt": "本题图示"
+              }
+            },
+            "B": {
+              "label": "0",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-0",
+                "alt": "本题图示"
+              }
+            },
+            "C": {
+              "label": "2",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-2",
+                "alt": "本题图示"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "有盒子，但里面一条鱼也没有，所以数量为零。"
+        },
+        {
+          "id": "one-fish",
+          "question": "只数盒里的鱼。有几条？",
+          "skill": "零与数量或数序",
+          "visual": {
+            "kind": "asset",
+            "image": "bowl-1",
+            "alt": "本题图示"
+          },
+          "options": {
+            "A": {
+              "label": "1",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-1",
+                "alt": "本题图示"
+              }
+            },
+            "B": {
+              "label": "2",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-2",
+                "alt": "本题图示"
+              }
+            },
+            "C": {
+              "label": "0",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-0",
+                "alt": "本题图示"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "盒里能看见一条鱼，所以写一，不写零。"
+        },
+        {
+          "id": "two-fish",
+          "question": "数一数，这个盒子里有几条鱼？",
+          "skill": "零与数量或数序",
+          "visual": {
+            "kind": "asset",
+            "image": "bowl-2",
+            "alt": "本题图示"
+          },
+          "options": {
+            "A": {
+              "label": "3",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "本题图示"
+              }
+            },
+            "B": {
+              "label": "0",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-0",
+                "alt": "本题图示"
+              }
+            },
+            "C": {
+              "label": "2",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-2",
+                "alt": "本题图示"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "每条只数一次，最后数到二。"
+        },
+        {
+          "id": "ruler-first",
+          "question": "箭头指的刻线在一的左边，该填哪个数？",
+          "skill": "零与数量或数序",
+          "visual": {
+            "kind": "asset",
+            "image": "ruler-empty-first",
+            "alt": "本题图示"
+          },
+          "options": {
+            "A": {
+              "label": "1",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-1",
+                "alt": "本题图示"
+              }
+            },
+            "B": {
+              "label": "0",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-0",
+                "alt": "本题图示"
+              }
+            },
+            "C": {
+              "label": "2",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-2",
+                "alt": "本题图示"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "直尺从零开始，零排在一的前面。"
+        },
+        {
+          "id": "ruler-second",
+          "question": "这个箭头指在零和二中间，该填哪个数？",
+          "skill": "零与数量或数序",
+          "visual": {
+            "kind": "asset",
+            "image": "ruler-empty-second",
+            "alt": "本题图示"
+          },
+          "options": {
+            "A": {
+              "label": "1",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-1",
+                "alt": "本题图示"
+              }
+            },
+            "B": {
+              "label": "3",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "本题图示"
+              }
+            },
+            "C": {
+              "label": "0",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-0",
+                "alt": "本题图示"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "尺上的数从零开始，每大一格增加一，零后面写一。"
+        },
+        {
+          "id": "tray-count",
+          "question": "这一格画了几条鱼？",
+          "skill": "零与数量或数序",
+          "visual": {
+            "kind": "asset",
+            "image": "tray-3",
+            "alt": "本题图示"
+          },
+          "options": {
+            "A": {
+              "label": "2",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-2",
+                "alt": "本题图示"
+              }
+            },
+            "B": {
+              "label": "0",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-0",
+                "alt": "本题图示"
+              }
+            },
+            "C": {
+              "label": "3",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "本题图示"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "先只数托盘里的鱼，一条、两条、三条。"
+        }
+      ]
+    },
+    {
+      "key": "recap",
+      "type": "slide",
+      "template": "picture-points",
+      "title": "找找零在说明什么",
+      "data": {
+        "title": "找找零在说明什么",
+        "picture": "bowl-0",
+        "points": [
+          "空盒写零",
+          "零也可以当起点",
+          "在格里写一个零"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图里的透明盒空空的，谁来给它写出鱼的数量？"
+        },
+        {
+          "say": "先自己说给家人听：你看见盒子了，却找不到鱼。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "一条鱼也没有时，记鱼的数量为零。零也是一个数。"
+        },
+        {
+          "say": "给空盒加一条鱼，数量就从零变成一。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "尺上另有一个零，那条刻线告诉我们从哪里开始量。"
+        },
+        {
+          "say": "看到门牌或开关的零，也要先问它在说明什么。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "回到纸上，左半格上方落笔，一笔围起来。"
+        },
+        {
+          "say": "写完把起笔处给家人指一指，再说说你在哪里见过零。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+#block-view { position:fixed; left:50%; top:3px; translate:-50% 0; display:flex; gap:5px; z-index:4; pointer-events:none }
+#block-view[hidden] { display:none }
+#block-view figure { margin:0; display:flex; gap:4px; align-items:center; padding:3px; border:1px solid #596552; border-radius:6px; background:#fff1d5 }
+#block-view img { width:32px; height:36px; object-fit:contain }

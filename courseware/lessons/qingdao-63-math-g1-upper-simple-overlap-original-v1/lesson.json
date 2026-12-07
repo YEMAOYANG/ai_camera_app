@@ -1,0 +1,442 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "简单的重叠问题",
+  "grade": 1,
+  "description": "借助画图发现队列中的重叠对象，分清排第几和前后有几个。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用直观画图和双向核对，带孩子把排队总数讲清楚。"
+    }
+  },
+  "images": {
+    "compare-rank-and-count": {
+      "file": "assets/compare-rank-and-count.png"
+    },
+    "draw-and-check": {
+      "file": "assets/draw-and-check.png"
+    },
+    "draw-opt-a": {
+      "file": "assets/draw-opt-a.png"
+    },
+    "draw-opt-b": {
+      "file": "assets/draw-opt-b.png"
+    },
+    "draw-opt-c": {
+      "file": "assets/draw-opt-c.png"
+    },
+    "game-background": {
+      "file": "assets/game-background.png"
+    },
+    "life-overlap": {
+      "file": "assets/life-overlap.png"
+    },
+    "mixed-rank-behind": {
+      "file": "assets/mixed-rank-behind.png"
+    },
+    "num-10": {
+      "file": "assets/num-10.png"
+    },
+    "num-6": {
+      "file": "assets/num-6.png"
+    },
+    "num-7": {
+      "file": "assets/num-7.png"
+    },
+    "num-8": {
+      "file": "assets/num-8.png"
+    },
+    "num-9": {
+      "file": "assets/num-9.png"
+    },
+    "overlap-problem": {
+      "file": "assets/overlap-problem.png"
+    },
+    "quiz-beads-front-back": {
+      "file": "assets/quiz-beads-front-back.png"
+    },
+    "quiz-bookshelf-overlap": {
+      "file": "assets/quiz-bookshelf-overlap.png"
+    },
+    "quiz-cups-rank-behind": {
+      "file": "assets/quiz-cups-rank-behind.png"
+    },
+    "quiz-draw-verify": {
+      "file": "assets/quiz-draw-verify.png"
+    },
+    "quiz-stairs-overlap": {
+      "file": "assets/quiz-stairs-overlap.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "overlap-problem",
+      "title": "发现重叠：小彩灯排成行",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "发现重叠：小彩灯排成行",
+        "picture": "overlap-problem",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [21, 105, 958, 445]
+            }
+          }
+        }
+      },
+      "script": [
+        { "spotlight": "picture" },
+        { "say": "节日广场挂了一排彩灯，中间有一盏红灯笼。" },
+        { "say": "从左往右数它排第5，从右往左数它排第4。" },
+        { "say": "小满问：5加4等于9，这排彩灯是9盏吗？" },
+        { "say": "我们把两排对齐来看，红虚线框住了红灯笼。" },
+        { "say": "从左数的5盏里有它，从右数的4盏里也有它。" },
+        { "say": "同一盏红灯笼重叠了，被我们重复数了两次。" },
+        { "say": "看最下面合并的一排，红灯笼只保留1盏。" },
+        { "say": "从9里减去多算的1次，这排彩灯一共8盏。" }
+      ]
+    },
+    {
+      "key": "draw-and-check",
+      "title": "画图四步法：小火车车厢",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "画图四步法：小火车车厢",
+        "picture": "draw-and-check",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [21, 105, 958, 445]
+            }
+          }
+        }
+      },
+      "script": [
+        { "spotlight": "picture" },
+        { "say": "画图能让重叠问题更清楚，我们分四步来做。" },
+        { "say": "一列小火车里，绿车厢从前往后数排第4。" },
+        { "say": "从后往前数，这节绿车厢排第6，一共几节？" },
+        { "say": "用三角形画绿车厢，用圆圈画其他车厢。" },
+        { "say": "先画1个三角形，在它前面画3个圆，就是第4。" },
+        { "say": "从后往前排第6，绿车厢已画好，后面只画5个圆。" },
+        { "say": "画完先核对：前数1到4，后数1到6，都对准它。" },
+        { "say": "最后从头数到尾，4加6减1，一共9节车厢。" }
+      ]
+    },
+    {
+      "key": "compare-rank-and-count",
+      "title": "分清排第几和有几只",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "分清排第几和有几只",
+        "picture": "compare-rank-and-count",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [21, 105, 958, 445]
+            }
+          }
+        }
+      },
+      "script": [
+        { "spotlight": "picture" },
+        { "say": "池塘里的小纸船排成队，上下两幅图都有3和4。" },
+        { "say": "朵朵问：为什么上面的总数是8，下面却是6？" },
+        { "say": "先看上面：橙色帆船前面有3只，后面有4只。" },
+        { "say": "这里说有几只，不包含帆船自己，没有重叠。" },
+        { "say": "前面3只，加上帆船自己1只，再加后面4只是8只。" },
+        { "say": "再看下面：从前往后排第3，从后往前排第4。" },
+        { "say": "两条信息都说排第几，把帆船自己数了两次。" },
+        { "say": "有重叠要减1，3加4减1等于6只，读题要看清。" }
+      ]
+    },
+    {
+      "key": "mixed-rank-behind",
+      "title": "排第几，后面还有几人",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "排第几，后面还有几人",
+        "picture": "mixed-rank-behind",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [21, 105, 958, 445]
+            }
+          }
+        }
+      },
+      "script": [
+        { "spotlight": "picture" },
+        { "say": "小朋友排队领门票，小满从前往后数排第5。" },
+        { "say": "他后面还有4人，这排队伍一共有几人？" },
+        { "say": "先画图判断：这里有没有人被重复数两次？" },
+        { "say": "看左边括号，排第5已经包含小满自己，共5人。" },
+        { "say": "看右边括号，后面还有4人，不包含小满。" },
+        { "say": "前后两组紧紧挨着，没有重叠，小满只数1次。" },
+        { "say": "直接把5人和4人合起来，一共有9人排队。" }
+      ]
+    },
+    {
+      "key": "overlap-marbles",
+      "title": "弹珠算队列",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "overlap-marbles",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "overlap-marbles-13",
+        "help": "overlap-marbles-14",
+        "praise": "overlap-marbles-15",
+        "goal0": "overlap-marbles-16",
+        "step0": "overlap-marbles-17",
+        "goal1": "overlap-marbles-18",
+        "step1": "overlap-marbles-19",
+        "goal2": "overlap-marbles-20",
+        "step2": "overlap-marbles-21"
+      },
+      "script": [
+        { "say": "听清队列条件，算出总数，再用弹珠打中得数。" },
+        { "setState": { "demo": true, "pause": true, "level": 1 } },
+        { "highlight": "#game-goal" },
+        { "say": "上面写着前第2、后第5，同一对象被数了两次。" },
+        { "highlight": "#game-target" },
+        { "say": "2加5等于7，减去重叠的1次，总数是6。" },
+        { "highlight": "#game-player" },
+        { "say": "按左右键对准数字6，再按发射键射出弹珠。" },
+        { "setState": { "pause": false }, "waitForDemoResult": true },
+        { "say": "弹珠打中了6，右边也亮出6，就是这排的总数。" },
+        { "setState": { "demo": false, "pause": false, "level": 1 } },
+        { "say": "现在清空示范，从第一题开始，听完口令再发射。" },
+        { "say": "先想有没有重叠。两头都说排第几，加完要减1。" },
+        { "say": "可以在心里画小圆圈，把中间重叠的只数1次。" },
+        { "say": "这一关过关了，先判断是否重叠，总数就不易错。" },
+        { "say": "从前往后排第2，从后往前排第5，一共几个？" },
+        { "say": "从前往后排第2，从后往前排第7，一共几个？" },
+        { "say": "从前往后排第4，从后往前排第4，一共几个？" },
+        { "say": "从前往后排第3，从后往前排第3，一共几个？" },
+        { "say": "从前往后排第6，从后往前排第4，一共几个？" },
+        { "say": "从前往后排第5，后面还有5个，一共几个？" }
+      ]
+    },
+    {
+      "key": "queue-tiles",
+      "title": "落块辨重叠",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "queue-tiles",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "queue-tiles-13",
+        "help": "queue-tiles-14",
+        "praise": "queue-tiles-15",
+        "goal0": "queue-tiles-16",
+        "step0": "queue-tiles-17",
+        "goal1": "queue-tiles-18",
+        "step1": "queue-tiles-19",
+        "goal2": "queue-tiles-20",
+        "step2": "queue-tiles-21"
+      },
+      "script": [
+        { "say": "分清有没有重叠，把落块送到正确总数旁边。" },
+        { "setState": { "demo": true, "pause": true, "level": 1 } },
+        { "highlight": "#game-goal" },
+        { "say": "左边是前面有2个、后面有3个，不含自己。" },
+        { "highlight": "#game-target" },
+        { "say": "2加自己1个再加3等于6，找底行6旁的空格。" },
+        { "highlight": "#game-player" },
+        { "say": "按左右键把落块移到6旁边，再按落下键。" },
+        { "setState": { "pause": false }, "waitForDemoResult": true },
+        { "say": "右边亮出等于6，前面2个、自己1个、后面3个。" },
+        { "setState": { "demo": false, "pause": false, "level": 1 } },
+        { "say": "现在清空示范，从第一题练，听清条件再移动。" },
+        { "say": "看清是排第几还是有几个，再决定减1还是加自己。" },
+        { "say": "前有和后有都不含自己，合起来别忘了加中间1个。" },
+        { "say": "这一关完成了，认真读题就能分清重叠和不重叠。" },
+        { "say": "前面有2个，后面有3个，一共有几个？" },
+        { "say": "前面有4个，后面有2个，一共有几个？" },
+        { "say": "从前往后排第4，后面还有3个，一共几个？" },
+        { "say": "从前往后排第5，从后往前排第5，一共几个？" },
+        { "say": "前面有5个，后面有4个，一共有几个？" },
+        { "say": "从前往后排第7，从后往前排第3，一共几个？" }
+      ]
+    },
+    {
+      "key": "life-overlap",
+      "title": "生活中的重叠与回顾",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "生活中的重叠与回顾",
+        "picture": "life-overlap",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [21, 105, 958, 445]
+            }
+          }
+        }
+      },
+      "script": [
+        { "spotlight": "picture" },
+        { "say": "回顾今天学的方法：读题、画图、核对、数总数。" },
+        { "say": "看左卡，两头都说排第几，中间重叠了要减1。" },
+        { "say": "看中卡，说前面有几、后面有几，别忘了加自己。" },
+        { "say": "说排第几、后面还有几，没有重叠，直接相加。" },
+        { "say": "生活中排队、数楼栋、整理书架常会遇到重叠。" },
+        { "say": "课后请用数学眼光观察生活，找一个重叠小例子。" },
+        { "say": "试着画图并核对条件，把你的发现讲给家人听。" }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "看图想一想",
+      "type": "quiz",
+      "intro": [
+        "听清问题，再看图选出正确的答案。"
+      ],
+      "questions": [
+        {
+          "id": "bookshelf-overlap",
+          "question": "红绘本从左数排第3，从右数排第6，一共几本？",
+          "answer": ["B"],
+          "analysis": "红绘本从左数和从右数都被算了1次，3加6减1等于8本。",
+          "skill": "借助画图解决双向排第几的重叠问题",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-bookshelf-overlap",
+            "alt": "书架绘本双向排第几图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": { "kind": "asset", "image": "num-9", "alt": "数字9" }
+            },
+            "B": {
+              "label": "图2",
+              "visual": { "kind": "asset", "image": "num-8", "alt": "数字8" }
+            },
+            "C": {
+              "label": "图3",
+              "visual": { "kind": "asset", "image": "num-7", "alt": "数字7" }
+            }
+          }
+        },
+        {
+          "id": "draw-verify",
+          "question": "松树从前往后排第2，从后往前排第6，哪幅画对了？",
+          "answer": ["A"],
+          "analysis": "松树排第2说明前面有1棵，从后排第6说明后面有5棵，只画1个三角形，共7棵。",
+          "skill": "用画图法表示简单重叠并核对双向条件",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-draw-verify",
+            "alt": "松树排队画图条件图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": { "kind": "asset", "image": "draw-opt-a", "alt": "前1圆、1三角、后5圆" }
+            },
+            "B": {
+              "label": "图2",
+              "visual": { "kind": "asset", "image": "draw-opt-b", "alt": "前2圆、1三角、后6圆" }
+            },
+            "C": {
+              "label": "图3",
+              "visual": { "kind": "asset", "image": "draw-opt-c", "alt": "前1圆、2三角、后5圆" }
+            }
+          }
+        },
+        {
+          "id": "beads-front-back",
+          "question": "金珠左边有2颗珠子，右边有5颗，一共几颗？",
+          "answer": ["C"],
+          "analysis": "左边2颗和右边5颗都不包含金珠，没有重叠，2加1加5等于8颗。",
+          "skill": "区分前后有几与排第几，解决不重叠问题",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-beads-front-back",
+            "alt": "金珠左右彩珠数量图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": { "kind": "asset", "image": "num-7", "alt": "数字7" }
+            },
+            "B": {
+              "label": "图2",
+              "visual": { "kind": "asset", "image": "num-6", "alt": "数字6" }
+            },
+            "C": {
+              "label": "图3",
+              "visual": { "kind": "asset", "image": "num-8", "alt": "数字8" }
+            }
+          }
+        },
+        {
+          "id": "cups-rank-behind",
+          "question": "蓝茶杯从左数排第4，右边还有5个，一共几个？",
+          "answer": ["B"],
+          "analysis": "排第4已经包含蓝杯自己，右边还有5个不含蓝杯，没有重叠，4加5等于9个。",
+          "skill": "理解排第几与后面还有几个的组合，求总数",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-cups-rank-behind",
+            "alt": "蓝杯排第4与右边还有5个图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": { "kind": "asset", "image": "num-8", "alt": "数字8" }
+            },
+            "B": {
+              "label": "图2",
+              "visual": { "kind": "asset", "image": "num-9", "alt": "数字9" }
+            },
+            "C": {
+              "label": "图3",
+              "visual": { "kind": "asset", "image": "num-10", "alt": "数字10" }
+            }
+          }
+        },
+        {
+          "id": "stairs-overlap",
+          "question": "小花家从下往上第5层，从上往下第3层，楼高几层？",
+          "answer": ["A"],
+          "analysis": "小花家这一层被上下各数了1次，5加3减1等于7层。",
+          "skill": "在生活新情境中应用重叠规律求总数",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-stairs-overlap",
+            "alt": "楼层上下数第几重叠图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": { "kind": "asset", "image": "num-7", "alt": "数字7" }
+            },
+            "B": {
+              "label": "图2",
+              "visual": { "kind": "asset", "image": "num-8", "alt": "数字8" }
+            },
+            "C": {
+              "label": "图3",
+              "visual": { "kind": "asset", "image": "num-6", "alt": "数字6" }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,880 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "语文园地五：我们一起观察和说",
+  "description": "在生活里发现反义词，说喜欢的季节，交朋友，和大人一起读。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "gender": "female",
+      "voice": "Serena",
+      "role": "teacher",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "让一年级孩子看清图里的证据，再用短句说出为什么。"
+    }
+  },
+  "images": {
+    "writing-grid": {
+      "file": "assets/writing-grid.png"
+    },
+    "season-scenes": {
+      "file": "assets/season-scenes.png"
+    },
+    "name-and-talk": {
+      "file": "assets/name-and-talk.png"
+    },
+    "turnip-sequence": {
+      "file": "assets/turnip-sequence.png"
+    },
+    "bubble-boat": {
+      "file": "assets/bubble-boat.png"
+    },
+    "door-open": {
+      "file": "assets/door-open.png"
+    },
+    "door-shut": {
+      "file": "assets/door-shut.png"
+    },
+    "boat-before": {
+      "file": "assets/boat-before.png"
+    },
+    "boat-after": {
+      "file": "assets/boat-after.png"
+    },
+    "bird-in": {
+      "file": "assets/bird-in.png"
+    },
+    "bird-out": {
+      "file": "assets/bird-out.png"
+    },
+    "garden-five-bubbles-background": {
+      "file": "assets/garden-five-bubbles-background.png"
+    },
+    "reward-blossom": {
+      "file": "assets/reward-blossom.png"
+    },
+    "sort-cart": {
+      "file": "assets/sort-cart.png"
+    },
+    "spring-seeds": {
+      "file": "assets/spring-seeds.png"
+    },
+    "spring-plot": {
+      "file": "assets/spring-plot.png"
+    },
+    "winter-mittens": {
+      "file": "assets/winter-mittens.png"
+    },
+    "winter-snow": {
+      "file": "assets/winter-snow.png"
+    },
+    "lotus": {
+      "file": "assets/lotus.png"
+    },
+    "summer-pond": {
+      "file": "assets/summer-pond.png"
+    },
+    "autumn-leaf": {
+      "file": "assets/autumn-leaf.png"
+    },
+    "autumn-path": {
+      "file": "assets/autumn-path.png"
+    },
+    "orange-leaves": {
+      "file": "assets/orange-leaves.png"
+    },
+    "autumn-tree": {
+      "file": "assets/autumn-tree.png"
+    },
+    "garden-five-depot-background": {
+      "file": "assets/garden-five-depot-background.png"
+    },
+    "bird-perch": {
+      "file": "assets/bird-perch.png"
+    },
+    "hello-peer": {
+      "file": "assets/hello-peer.png"
+    },
+    "turn-away": {
+      "file": "assets/turn-away.png"
+    },
+    "interrupt-peer": {
+      "file": "assets/interrupt-peer.png"
+    },
+    "turnip-free": {
+      "file": "assets/turnip-free.png"
+    },
+    "turnip-buried": {
+      "file": "assets/turnip-buried.png"
+    },
+    "turnip-tilting": {
+      "file": "assets/turnip-tilting.png"
+    },
+    "garden-five-recap": {
+      "file": "assets/garden-five-recap.png"
+    },
+    "opposite-examples": {
+      "file": "assets/opposite-examples.png"
+    },
+    "two-time-plans": {
+      "file": "assets/two-time-plans.png"
+    },
+    "opposites-position-door": {
+      "file": "assets/opposites-position-door.png"
+    },
+    "opposites-boat-stages": {
+      "file": "assets/opposites-boat-stages.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "到教室还是在教室外",
+      "template": "two-columns",
+      "data": {
+        "title": "到教室还是在教室外",
+        "left": {
+          "heading": "内外和开关",
+          "body": "南北　男女　正反"
+        },
+        "right": {
+          "heading": "先后过桥",
+          "body": "开关　先后　内外"
+        },
+        "left_picture": "opposites-position-door",
+        "right_picture": "opposites-boat-stages",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                59,
+                182,
+                410,
+                288
+              ]
+            },
+            "right-picture": {
+              "box": [
+                527,
+                182,
+                416,
+                288
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                65,
+                472,
+                395,
+                88
+              ],
+              "fontSize": 28
+            },
+            "right-body": {
+              "box": [
+                532,
+                472,
+                395,
+                88
+              ],
+              "fontSize": 28
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先看左边两幅。小纸鸟从窗内到了窗外。"
+        },
+        {
+          "say": "窗框把屋里和院子分开。靠屋里的这一侧叫窗内。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先看是哪个东西，再找分隔它的位置，最后说内或外。"
+        },
+        {
+          "say": "再看门，门扇让出了路叫开，门扇挡住路叫关。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右上，橙船先过桥。看右下，绿船随后过桥。"
+        },
+        {
+          "say": "下方还有六组相对的词。请跟读南北、男女、正反。"
+        },
+        {
+          "say": "再读开关、先后、内外，说一组相反的地方。"
+        }
+      ]
+    },
+    {
+      "key": "p01b",
+      "type": "slide",
+      "title": "同一扇门还是两个东西",
+      "template": "picture-points",
+      "data": {
+        "title": "同一扇门还是两个东西",
+        "picture": "opposite-examples",
+        "points": [
+          "同一个位置看南北",
+          "同一个盒子看内外",
+          "同一扇门有开和关"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看上排路标。同一根杆上，北和南指向相反。"
+        },
+        {
+          "say": "站在牌子这里不动，朝北和朝南走，方向刚好相反。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "下排是同一个盒子。圆片在框里叫内，在框外叫外。"
+        },
+        {
+          "say": "两个框表示同一个盒子。看圆片在盒里还是盒外。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "刚才是同一扇门，有开和关两种状态。"
+        },
+        {
+          "say": "门和纸船是两样不同的东西，不能把纸船叫作关着的门。"
+        },
+        {
+          "say": "说反义前，先看比哪个东西，或站在哪儿比方向。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "四个字怎样起笔",
+      "template": "picture-points",
+      "data": {
+        "title": "四个字怎样起笔",
+        "picture": "writing-grid",
+        "points": [
+          "看起笔",
+          "写开和关",
+          "写先再核对"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "用书上的四个范字对比。写女时，先看第一笔的转向。"
+        },
+        {
+          "say": "开上面短横先写，再写下面长横，之后写撇和竖。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "关先写上面的点和撇，再写下面两横和撇、捺。"
+        },
+        {
+          "say": "先的上半边收一点，底下两笔让它站稳。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "照着范字在纸上写，请家人看你从哪儿落笔。"
+        },
+        {
+          "say": "把手指移到纸上，告诉家人你打算先写哪一笔。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "告诉我你喜欢哪一个季节",
+      "template": "picture-points",
+      "data": {
+        "title": "告诉我你喜欢哪一个季节",
+        "picture": "season-scenes",
+        "points": [
+          "看花、春苗和落叶",
+          "说出理由",
+          "联系自己的观察"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看到小池里开着莲花，小乐会想起夏天。"
+        },
+        {
+          "say": "左上是春苗，左下的小路铺着黄叶。你喜欢哪幅？"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "可以先说季节，再说你看见了什么，或能在那里做什么。"
+        },
+        {
+          "say": "比如喜欢冬天，因为冷下来、下了雪就能和家人堆雪人。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "不同地方同一季节也可能不同，说说你见过的。"
+        },
+        {
+          "say": "再用你看到的一个画面，补上喜欢的原因。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "slide",
+      "title": "循着名字打招呼",
+      "template": "picture-points",
+      "data": {
+        "title": "循着名字打招呼",
+        "picture": "name-and-talk",
+        "points": [
+          "找姓名",
+          "先打招呼",
+          "听完再回应"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "封面写着小乐的名字。这是小乐的本子。"
+        },
+        {
+          "say": "换一张姓名牌，先看姓名的位置，再从左往右读。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "我走过去看向他，先说我的名字，再问他喜欢做什么。"
+        },
+        {
+          "say": "小乐说完他喜欢画画，我接着问他喜欢画什么。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "请找一位愿意聊天的人，轮流介绍自己。"
+        },
+        {
+          "say": "练完以后，请对方说说你是怎么接着他的话问的。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "type": "slide",
+      "title": "从早晨的小事学惜时",
+      "template": "picture-points",
+      "data": {
+        "title": "从早晨的小事学惜时",
+        "picture": "two-time-plans",
+        "points": [
+          "晨是早晨",
+          "春天早作打算",
+          "光阴和金子"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看上排。早晨小禾先收好画具，等要画画就能直接用。"
+        },
+        {
+          "say": "一日之计在于晨。晨是早晨，这一天早点作打算。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "下排是种子盒和菜地。想春天种什么，要先把种子备好。"
+        },
+        {
+          "say": "一年之计在于春。春天早点选种子，为播种作打算。"
+        },
+        {
+          "say": "上排说一天，下排说一年，都提醒我们早点作打算。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "书上还把一寸光阴比作一寸金，说光阴像金子一样宝贵。"
+        },
+        {
+          "say": "金子能买物品，买不回已经过去的时间。"
+        },
+        {
+          "say": "翻到书上第六十九页。指着句子，说说哪幅图让你懂了。"
+        },
+        {
+          "say": "明早定一件能做完的小事，晚上和大人说说做成了没有。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "title": "队伍越拉越长",
+      "template": "picture-points",
+      "data": {
+        "title": "队伍越拉越长",
+        "picture": "turnip-sequence",
+        "points": [
+          "谁先来",
+          "队伍变长",
+          "看图续讲"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先看左上，老公公自己拔，萝卜还在土里。"
+        },
+        {
+          "say": "看右上，老公公招呼老婆婆来帮忙。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "翻到书上第七十二页。老婆婆请小姑娘，小姑娘请小狗。"
+        },
+        {
+          "say": "小狗接着请小猫。书上写到喊小猫，就用省略号停住了。"
+        },
+        {
+          "say": "看左下图，老公公靠着萝卜，老婆婆在他后面。"
+        },
+        {
+          "say": "再后面是小姑娘、小狗和小猫，大伙挨着拉。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "书上的字停住了。现在我看右下图，接着说后来的事。"
+        },
+        {
+          "say": "红萝卜整个离开了泥地。看图，我讲：大伙拔出萝卜了。"
+        },
+        {
+          "say": "队尾多了个小伙伴。书没说它怎么来的，咱们来猜。"
+        },
+        {
+          "say": "和大人轮流讲。先说书上写的，再说从图里看出的。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "type": "interactive",
+      "title": "给相反的图送泡泡",
+      "page": "garden-five-bubbles",
+      "widgetType": "garden-five-bubbles",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先看同一扇门的两幅画。我们要找门合上的样子。"
+        },
+        {
+          "say": "门扇横过了门道，把出去的路挡住，所以它现在关着。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按左右键开小艇，瞄准要找的图，再发泡泡。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看泡泡碰中的门。门扇挡住了路，这是关着的门。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "现在交给你。先听这一回要找哪幅，再移动小艇发泡泡。"
+        },
+        {
+          "say": "原来门关着。要走过去，哪一幅的门就得打开？"
+        },
+        {
+          "say": "原来门开着。哪一幅的门合上了？"
+        },
+        {
+          "say": "找橙色纸船先到桥洞边的那幅图。"
+        },
+        {
+          "say": "橙色船已经过桥，找绿船跟上来的那幅图。"
+        },
+        {
+          "say": "鸟飞过窗框。找它进屋以后的位置。"
+        },
+        {
+          "say": "鸟飞回院子。找它离开屋子以后的位置。"
+        },
+        {
+          "say": "请重听，跟着图里的同一个门、桥或窗来找。"
+        },
+        {
+          "say": "先跟着图卡看一会儿，再对准它等会儿的位置。"
+        },
+        {
+          "say": "图被泡泡碰到了。再想想它和原来的样子哪里相反。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "door-open": "p07-12",
+        "door-shut": "p07-13",
+        "boat-before": "p07-14",
+        "boat-after": "p07-15",
+        "bird-in": "p07-16",
+        "bird-out": "p07-17",
+        "bubble-hint": "p07-18",
+        "bubble-help": "p07-19",
+        "bubble-win": "p07-20"
+      }
+    },
+    {
+      "key": "p08",
+      "type": "interactive",
+      "title": "给四季图整理小物件",
+      "page": "garden-five-depot",
+      "widgetType": "garden-five-depot",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看小车前面的种子盒。远处那块松好的地可以播种。"
+        },
+        {
+          "say": "先用种子盒试一次。看看哪幅图里的土地翻松了。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "先把车开到盒子后面。车推得动盒子，不能隔着格子拉。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看种子盒停在菜地的托盘里。松过的土可以播种。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "现在车给你开，先看物件和场景，再给下一件留一条路。"
+        },
+        {
+          "say": "看看两件东西和两幅场景，各自在哪儿用得上？"
+        },
+        {
+          "say": "看看荷塘和黄叶路，把图里的东西送回对应的地方。"
+        },
+        {
+          "say": "先观察四幅场景，再想物件和哪幅图配得上。"
+        },
+        {
+          "say": "先看物件旁的线索，再转到箱子后面。"
+        },
+        {
+          "say": "还没进托盘、推偏了一格时，按回转键撤回。"
+        },
+        {
+          "say": "看两边的东西和场景，现在能说说你的理由。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "sort-first": "p08-12",
+        "sort-second": "p08-13",
+        "sort-third": "p08-14",
+        "sort-hint": "p08-15",
+        "sort-help": "p08-16",
+        "sort-win": "p08-17"
+      }
+    },
+    {
+      "key": "p09",
+      "type": "quiz",
+      "title": "换幅图再说理由",
+      "intro": [
+        "请先听题，再看看图里的线索。"
+      ],
+      "questions": [
+        {
+          "id": "opposite-reference",
+          "question": "小鸟现在在窗外。哪幅图里的小鸟到了窗内？",
+          "skill": "反义的参照",
+          "answer": [
+            "A"
+          ],
+          "analysis": "同一个窗框把两边分开。小鸟在靠屋里的那一侧，就是在窗内。",
+          "options": {
+            "A": {
+              "label": "窗里停小鸟",
+              "visual": {
+                "kind": "asset",
+                "image": "bird-in",
+                "alt": "窗里停小鸟"
+              }
+            },
+            "B": {
+              "label": "窗外停小鸟",
+              "visual": {
+                "kind": "asset",
+                "image": "bird-out",
+                "alt": "窗外停小鸟"
+              }
+            },
+            "C": {
+              "label": "停在窗框上",
+              "visual": {
+                "kind": "asset",
+                "image": "bird-perch",
+                "alt": "停在窗框上"
+              }
+            }
+          }
+        },
+        {
+          "id": "summer-clue",
+          "question": "小乐说他喜欢夏天。哪幅图能帮他说清一个理由？",
+          "skill": "以具体观察描述季节",
+          "answer": [
+            "B"
+          ],
+          "analysis": "这一幅池塘里开了荷花，正是他的理由。",
+          "options": {
+            "A": {
+              "label": "雪地",
+              "visual": {
+                "kind": "asset",
+                "image": "winter-snow",
+                "alt": "雪地"
+              }
+            },
+            "B": {
+              "label": "开着荷花的小池",
+              "visual": {
+                "kind": "asset",
+                "image": "summer-pond",
+                "alt": "开着荷花的小池"
+              }
+            },
+            "C": {
+              "label": "黄叶落满小路",
+              "visual": {
+                "kind": "asset",
+                "image": "autumn-path",
+                "alt": "黄叶落满小路"
+              }
+            }
+          }
+        },
+        {
+          "id": "conversation-start",
+          "question": "想和旁边的一位同学打招呼。哪幅图的动作最清楚？",
+          "skill": "辨认主动交流动作",
+          "answer": [
+            "A"
+          ],
+          "analysis": "可以走到他面前，看向他，先问好再介绍自己。",
+          "options": {
+            "A": {
+              "label": "朝伙伴招手并说话",
+              "visual": {
+                "kind": "asset",
+                "image": "hello-peer",
+                "alt": "朝伙伴招手并说话"
+              }
+            },
+            "B": {
+              "label": "背朝伙伴，看向别处",
+              "visual": {
+                "kind": "asset",
+                "image": "turn-away",
+                "alt": "背朝伙伴，看向别处"
+              }
+            },
+            "C": {
+              "label": "三位伙伴站在一起",
+              "visual": {
+                "kind": "asset",
+                "image": "interrupt-peer",
+                "alt": "三位伙伴站在一起"
+              }
+            }
+          }
+        },
+        {
+          "id": "picture-retelling",
+          "question": "读到故事最后，哪幅图可以接在省略号后面？",
+          "skill": "按图复述故事",
+          "answer": [
+            "C"
+          ],
+          "analysis": "整只萝卜已经离开泥土。正文在队伍继续加入时停下来，末幅图给了后来怎样的线索。",
+          "options": {
+            "A": {
+              "label": "萝卜只露出上缘，底部被泥土挡住",
+              "visual": {
+                "kind": "asset",
+                "image": "turnip-tilting",
+                "alt": "萝卜只露出上缘，底部被泥土挡住"
+              }
+            },
+            "B": {
+              "label": "只见萝卜叶子，萝卜还埋在土里",
+              "visual": {
+                "kind": "asset",
+                "image": "turnip-buried",
+                "alt": "只见萝卜叶子，萝卜还埋在土里"
+              }
+            },
+            "C": {
+              "label": "萝卜已离开泥土",
+              "visual": {
+                "kind": "asset",
+                "image": "turnip-free",
+                "alt": "萝卜已离开泥土"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p10",
+      "type": "slide",
+      "title": "把书里的办法用一次",
+      "template": "picture-points",
+      "data": {
+        "title": "把书里的办法用一次",
+        "picture": "garden-five-recap",
+        "points": [
+          "找反义和写字",
+          "说季节和开口认识人",
+          "翻书朗读和续讲"
+        ]
+      },
+      "script": [
+        {
+          "say": "合上课本，你会先给家人说今天的哪一件事？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "找同一个边界，指一处里面，再指一处外面。"
+        },
+        {
+          "say": "再翻回范字，让大人看看你先落哪一笔。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "说喜欢哪个季节，再给出你亲眼见过的一个理由。"
+        },
+        {
+          "say": "请找一位愿意练习的伙伴，从自我介绍开始聊。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "和家人一起读惜时的短句，再翻到拔萝卜的尾图。"
+        },
+        {
+          "say": "你看到谁加入了队伍？把你的发现和猜想分开说。"
+        }
+      ]
+    }
+  ]
+}

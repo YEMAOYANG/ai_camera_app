@@ -1,0 +1,15 @@
+#beat-rail { position: fixed; inset: 0; z-index: 4; pointer-events: none; font: bold 17px system-ui,sans-serif; color: #254b3d; }
+#beat-rail[hidden], #beat-demo[hidden] { display: none; }
+#beat-rail canvas { position: absolute; inset: 0; }
+#beat-sequence, #beat-markers, #beat-demo { position: absolute; display: flex; gap: 3px; }
+#beat-sequence > span, #beat-markers > span, #beat-demo > span {
+  display: flex; align-items: center; justify-content: center; min-width: 30px; min-height: 30px; box-sizing: border-box;
+  padding: 2px 3px; border: 1px solid #254b3d; border-radius: 5px; background: #fff3d2;
+}
+#beat-markers > span { width: 38px; min-height: 33px; }
+#beat-markers > span[data-hit=true] { border: 2px solid #a45738; background: #ffe3ae; }
+#beat-markers > span[data-hint=true] { border: 2px dashed #a45738; }
+#beat-markers img { display: block; width: 33px; max-height: 27px; object-fit: contain; }
+#beat-demo { justify-content: center; }
+#beat-demo > span { gap: 3px; padding: 2px 6px; }
+#beat-demo img { width: 45px; max-height: 25px; object-fit: contain; }

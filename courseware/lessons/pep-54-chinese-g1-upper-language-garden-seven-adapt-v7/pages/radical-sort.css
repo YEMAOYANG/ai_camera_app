@@ -1,0 +1,27 @@
+#cv.classic-arcade #ready .pic {
+  object-fit: contain;
+}
+
+#garden-sort-detail { display: none; }
+@media (max-width: 450px) and (max-height: 215px) {
+  body:has(#cv.classic-arcade):not(:has(#ready:not(.gone), #finish:not(.gone))) #garden-sort-detail {
+    position: fixed;
+    z-index: 4;
+    left: 58px;
+    top: 38px;
+    width: 54px;
+    display: grid;
+    gap: 5px;
+    pointer-events: none;
+  }
+  .garden-card-group {
+    display: grid;
+    grid-template-columns: repeat(2, 25px);
+    justify-content: center;
+    gap: 1px;
+    border: 1px solid #a29168;
+    border-radius: 4px;
+    background: #fff1cc;
+  }
+  .garden-detail-glyph { width: 25px; height: 25px; object-fit: contain; }
+}

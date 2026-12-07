@@ -1,0 +1,1006 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "理物品",
+  "description": "按同一标准整理物品，用同一组书体验换标准就会换分法。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#286956",
+      "persona": "每一轮说清分类标准，拿实物做例子。"
+    }
+  },
+  "images": {
+    "big-icon": {
+      "file": "assets/big-icon.png"
+    },
+    "book-a": {
+      "file": "assets/book-a.png"
+    },
+    "book-b": {
+      "file": "assets/book-b.png"
+    },
+    "book-c": {
+      "file": "assets/book-c.png"
+    },
+    "book-d": {
+      "file": "assets/book-d.png"
+    },
+    "books-size": {
+      "file": "assets/books-size.png"
+    },
+    "books-subject": {
+      "file": "assets/books-subject.png"
+    },
+    "books-use": {
+      "file": "assets/books-use.png"
+    },
+    "cover-sort-books": {
+      "file": "assets/cover-sort-books.png"
+    },
+    "cover-sort-supplies": {
+      "file": "assets/cover-sort-supplies.png"
+    },
+    "game-backdrop": {
+      "file": "assets/game-backdrop.png"
+    },
+    "game-cart": {
+      "file": "assets/game-cart.png"
+    },
+    "home-mixed": {
+      "file": "assets/home-mixed.png"
+    },
+    "home-sorted": {
+      "file": "assets/home-sorted.png"
+    },
+    "math-icon": {
+      "file": "assets/math-icon.png"
+    },
+    "nature-icon": {
+      "file": "assets/nature-icon.png"
+    },
+    "needle-case": {
+      "file": "assets/needle-case.png"
+    },
+    "organize-bag": {
+      "file": "assets/organize-bag.png"
+    },
+    "paint-brush": {
+      "file": "assets/paint-brush.png"
+    },
+    "paint-sponge": {
+      "file": "assets/paint-sponge.png"
+    },
+    "paint-tray": {
+      "file": "assets/paint-tray.png"
+    },
+    "quiz-1-a": {
+      "file": "assets/quiz-1-a.png"
+    },
+    "quiz-1-b": {
+      "file": "assets/quiz-1-b.png"
+    },
+    "quiz-1-c": {
+      "file": "assets/quiz-1-c.png"
+    },
+    "quiz-2-a": {
+      "file": "assets/quiz-2-a.png"
+    },
+    "quiz-2-b": {
+      "file": "assets/quiz-2-b.png"
+    },
+    "quiz-2-c": {
+      "file": "assets/quiz-2-c.png"
+    },
+    "quiz-3-a": {
+      "file": "assets/quiz-3-a.png"
+    },
+    "quiz-3-b": {
+      "file": "assets/quiz-3-b.png"
+    },
+    "quiz-3-c": {
+      "file": "assets/quiz-3-c.png"
+    },
+    "quiz-4-a": {
+      "file": "assets/quiz-4-a.png"
+    },
+    "quiz-4-b": {
+      "file": "assets/quiz-4-b.png"
+    },
+    "quiz-4-c": {
+      "file": "assets/quiz-4-c.png"
+    },
+    "read-icon": {
+      "file": "assets/read-icon.png"
+    },
+    "sew-tray": {
+      "file": "assets/sew-tray.png"
+    },
+    "size-icon": {
+      "file": "assets/size-icon.png"
+    },
+    "small-icon": {
+      "file": "assets/small-icon.png"
+    },
+    "subject-icon": {
+      "file": "assets/subject-icon.png"
+    },
+    "supplies-corrected": {
+      "file": "assets/supplies-corrected.png"
+    },
+    "supplies-mixed": {
+      "file": "assets/supplies-mixed.png"
+    },
+    "supplies-sorted": {
+      "file": "assets/supplies-sorted.png"
+    },
+    "thread-roll": {
+      "file": "assets/thread-roll.png"
+    },
+    "use-icon": {
+      "file": "assets/use-icon.png"
+    },
+    "write-icon": {
+      "file": "assets/write-icon.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "同类放在一起",
+      "template": "two-columns",
+      "data": {
+        "title": "同类放在一起",
+        "left": {
+          "heading": "桌上",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "归放",
+          "body": "看图"
+        },
+        "left_picture": "supplies-mixed",
+        "right_picture": "supplies-sorted",
+        "right_picture_detail": "supplies-corrected",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                21,
+                147,
+                318,
+                361
+              ]
+            },
+            "right-picture": {
+              "box": [
+                368,
+                143,
+                613,
+                180
+              ]
+            },
+            "right-picture-detail": {
+              "box": [
+                368,
+                327,
+                613,
+                183
+              ]
+            }
+          },
+          "text": {
+            "title": {
+              "box": [
+                38,
+                6,
+                924,
+                75
+              ],
+              "fontSize": 36
+            },
+            "left-heading": {
+              "box": [
+                24,
+                83,
+                303,
+                56
+              ],
+              "fontSize": 23
+            },
+            "right-heading": {
+              "box": [
+                370,
+                83,
+                606,
+                56
+              ],
+              "fontSize": 23
+            },
+            "left-body": {
+              "box": [
+                24,
+                512,
+                303,
+                49
+              ],
+              "fontSize": 18
+            },
+            "right-body": {
+              "box": [
+                370,
+                512,
+                606,
+                49
+              ],
+              "fontSize": 18
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这张桌上有画笔、线卷，还有不同的工具。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "现在想画画，怎样才能一下拿对？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "画笔和海绵刷都能画画，放进画画抽屉。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "线卷和针盒是缝手工用的，归到另一格。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "海绵刷错进线卷那格了。找画具时会漏掉它。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "把海绵刷移回画笔旁边。用途相同的放在一起，就容易找。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "同样的四本书",
+      "template": "two-columns",
+      "data": {
+        "title": "同样的四本书",
+        "left": {
+          "heading": "按用途",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "换标准",
+          "body": "看图"
+        },
+        "left_picture": "books-use",
+        "right_picture": "books-subject",
+        "right_picture_detail": "books-size",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                21,
+                147,
+                318,
+                361
+              ]
+            },
+            "right-picture": {
+              "box": [
+                368,
+                143,
+                613,
+                180
+              ]
+            },
+            "right-picture-detail": {
+              "box": [
+                368,
+                327,
+                613,
+                183
+              ]
+            }
+          },
+          "text": {
+            "title": {
+              "box": [
+                38,
+                6,
+                924,
+                75
+              ],
+              "fontSize": 36
+            },
+            "left-heading": {
+              "box": [
+                24,
+                83,
+                303,
+                56
+              ],
+              "fontSize": 23
+            },
+            "right-heading": {
+              "box": [
+                370,
+                83,
+                606,
+                56
+              ],
+              "fontSize": 23
+            },
+            "left-body": {
+              "box": [
+                24,
+                512,
+                303,
+                49
+              ],
+              "fontSize": 18
+            },
+            "right-body": {
+              "box": [
+                370,
+                512,
+                606,
+                49
+              ],
+              "fontSize": 18
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "始终是这四本书。先按怎么用分。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "翻着看的放一边，拿来做练习的放另一边。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "现在换成按学科分。看算珠和树叶标记。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "有算珠的两本是数学书，同一组里可以有课本和练习本。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "再按大小分。大册放一格，小册放一格。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "你看，书没换。用来决定怎么分的特点换了。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "interactive",
+      "title": "把用品送回抽屉",
+      "page": "sort-supplies",
+      "widgetType": "courseware",
+      "startImage": "cover-sort-supplies",
+      "script": [
+        {
+          "say": "今天按用品能做什么来整理。看托盘上的画画和缝手工图标。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小车要从东西后面向前推。先想该站在哪一格。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先看清要送的物品和它的特点。"
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "找画着同类标记的格子，绕到物品后面。"
+        },
+        {
+          "say": "看小车怎么推。碰到同一类的格子，物品就会停下。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "画笔进了画画用品的托盘。它和托盘的标记用途相同。"
+        },
+        {
+          "say": "轮到你了。先确认现在用什么标准，再推物品。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先按用途送走画笔和线卷。"
+        },
+        {
+          "say": "现在多一个海绵刷。两件画画用的可以同类归放。"
+        },
+        {
+          "say": "四件东西还是只看用途，别被颜色带跑。"
+        },
+        {
+          "say": "先看这轮的图标，再看物品和哪个归放标记相合。"
+        },
+        {
+          "say": "画笔和海绵刷能画画。线卷和针盒用来缝。先认用途再绕路。"
+        },
+        {
+          "say": "这一关的每件东西都按同一个标准归放了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal-1": "p03-14",
+        "goal-2": "p03-15",
+        "goal-3": "p03-16",
+        "hint": "p03-17",
+        "help": "p03-18",
+        "praise": "p03-19"
+      }
+    },
+    {
+      "key": "p04",
+      "type": "slide",
+      "title": "先想要找什么",
+      "template": "two-columns",
+      "data": {
+        "title": "先想要找什么",
+        "left": {
+          "heading": "找练习本",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "按需要分",
+          "body": "看图"
+        },
+        "left_picture": "books-use",
+        "right_picture": "books-subject",
+        "right_picture_detail": "organize-bag",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                21,
+                147,
+                318,
+                361
+              ]
+            },
+            "right-picture": {
+              "box": [
+                368,
+                143,
+                613,
+                180
+              ]
+            },
+            "right-picture-detail": {
+              "box": [
+                368,
+                327,
+                613,
+                183
+              ]
+            }
+          },
+          "text": {
+            "title": {
+              "box": [
+                38,
+                6,
+                924,
+                75
+              ],
+              "fontSize": 36
+            },
+            "left-heading": {
+              "box": [
+                24,
+                83,
+                303,
+                56
+              ],
+              "fontSize": 23
+            },
+            "right-heading": {
+              "box": [
+                370,
+                83,
+                606,
+                56
+              ],
+              "fontSize": 23
+            },
+            "left-body": {
+              "box": [
+                24,
+                512,
+                303,
+                49
+              ],
+              "fontSize": 18
+            },
+            "right-body": {
+              "box": [
+                370,
+                512,
+                606,
+                49
+              ],
+              "fontSize": 18
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "如果现在要拿齐所有练习本，怎么拿最顺手？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "课本和练习本分开，就能从一格拿齐练习本。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "一会儿要上数学课，就看算珠，把数学课本和练习本归一起。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "要找的东西变了，选的分法也可以变。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "水杯要站稳，还要好拿。看看包侧边有怎样的袋子。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "侧袋适合放杯子。小工具放到有盖的盒子里，更不容易掉。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "type": "interactive",
+      "title": "按新标准送书",
+      "page": "sort-books",
+      "widgetType": "courseware",
+      "startImage": "cover-sort-books",
+      "script": [
+        {
+          "say": "这次还是这四本书。第一轮先分课本和练习本。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小车要从东西后面向前推。先想该站在哪一格。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先看清要送的物品和它的特点。"
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "找画着同类标记的格子，绕到物品后面。"
+        },
+        {
+          "say": "看小车怎么推。碰到同一类的格子，物品就会停下。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "这本有树叶标记，仍然进课本格。我们这一轮按用途分。"
+        },
+        {
+          "say": "轮到你了。先确认现在用什么标准，再推物品。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "这一关按用途。认清课本和练习本再推。"
+        },
+        {
+          "say": "书没有换。这回按学科，算珠和树叶分开。"
+        },
+        {
+          "say": "仍是刚才的四本。这回比尺寸，大册和小册分开。"
+        },
+        {
+          "say": "先看这轮的图标，再看物品和哪个归放标记相合。"
+        },
+        {
+          "say": "看看最右边的标准图。这轮只用这一种分法。"
+        },
+        {
+          "say": "这一关的每件东西都按同一个标准归放了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal-1": "p05-14",
+        "goal-2": "p05-15",
+        "goal-3": "p05-16",
+        "hint": "p05-17",
+        "help": "p05-18",
+        "praise": "p05-19"
+      }
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "title": "整理以后好找吗",
+      "template": "two-columns",
+      "data": {
+        "title": "整理以后好找吗",
+        "left": {
+          "heading": "先想一想",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "整理以后",
+          "body": "看图"
+        },
+        "left_picture": "home-mixed",
+        "right_picture": "home-sorted",
+        "right_picture_detail": "organize-bag",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                21,
+                147,
+                318,
+                361
+              ]
+            },
+            "right-picture": {
+              "box": [
+                368,
+                143,
+                613,
+                180
+              ]
+            },
+            "right-picture-detail": {
+              "box": [
+                368,
+                327,
+                613,
+                183
+              ]
+            }
+          },
+          "text": {
+            "title": {
+              "box": [
+                38,
+                6,
+                924,
+                75
+              ],
+              "fontSize": 36
+            },
+            "left-heading": {
+              "box": [
+                24,
+                83,
+                303,
+                56
+              ],
+              "fontSize": 23
+            },
+            "right-heading": {
+              "box": [
+                370,
+                83,
+                606,
+                56
+              ],
+              "fontSize": 23
+            },
+            "left-body": {
+              "box": [
+                24,
+                512,
+                303,
+                49
+              ],
+              "fontSize": 18
+            },
+            "right-body": {
+              "box": [
+                370,
+                512,
+                606,
+                49
+              ],
+              "fontSize": 18
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "玩具和衣服混在这格里，找一件衣服得先翻开玩具。"
+        },
+        {
+          "say": "回家可以挑一个小地方，把常用的物品整理一下。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "先想自己常找什么，再选一个方便的分法。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "分好后试着找。请家人看看你选的分法是否方便。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "也可以拿一件东西做例子，说说它为什么放这里。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "在找东西时，想一想自己还能怎样分得更顺手。"
+        }
+      ]
+    },
+    {
+      "key": "check",
+      "type": "quiz",
+      "title": "听一听，按图分类",
+      "intro": [
+        "听清这回按什么分，再看三张新图。"
+      ],
+      "questions": [
+        {
+          "id": "q01",
+          "skill": "classification-use",
+          "question": "画画用的放同一格。哪张图放对了？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "画笔和滚筒都是画画用的。用来缝东西的线卷另放。",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-a",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-b",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-c",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q02",
+          "skill": "classification-subject",
+          "question": "这一轮按学科分。哪张图把算珠书分到一起？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "看算珠标记。两本有算珠的书同放，不管是不是练习本。",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-a",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-b",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-c",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q03",
+          "skill": "classification-size",
+          "question": "现在按大小分。哪张图把两本大册放在一起？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "要看书的外框大小。两本大的一组，两本小的一组。",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-a",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-b",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-c",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q04",
+          "skill": "classification-transfer",
+          "question": "水杯要站稳，又能伸手拿。哪张图最合适？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "包外有能站稳的大侧袋；小盒和书夹都不适合水杯。",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-a",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-b",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-c",
+                "alt": "3号图"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

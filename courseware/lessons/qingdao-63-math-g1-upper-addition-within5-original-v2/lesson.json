@@ -1,0 +1,1089 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "5以内数的加法",
+  "description": "两部分合起来，再添到一样多。",
+  "grade": 1,
+  "images": {
+    "two-trays": {
+      "file": "assets/two-trays.png"
+    },
+    "two-trays-dots": {
+      "file": "assets/two-trays-dots.png"
+    },
+    "count-counters": {
+      "file": "assets/count-counters.png"
+    },
+    "part-whole-two-two": {
+      "file": "assets/part-whole-two-two.png"
+    },
+    "equation-two-two": {
+      "file": "assets/equation-two-two.png"
+    },
+    "order-one-three": {
+      "file": "assets/order-one-three.png"
+    },
+    "order-three-one": {
+      "file": "assets/order-three-one.png"
+    },
+    "before-bun-match": {
+      "file": "assets/before-bun-match.png"
+    },
+    "before-bun-slots": {
+      "file": "assets/before-bun-slots.png"
+    },
+    "after-bun-match": {
+      "file": "assets/after-bun-match.png"
+    },
+    "match-one-three-four": {
+      "file": "assets/match-one-three-four.png"
+    },
+    "story-rings": {
+      "file": "assets/story-rings.png"
+    },
+    "story-arrivals": {
+      "file": "assets/story-arrivals.png"
+    },
+    "quiz-1-stem": {
+      "file": "assets/quiz-1-stem.png"
+    },
+    "quiz-1-a": {
+      "file": "assets/quiz-1-a.png"
+    },
+    "quiz-1-b": {
+      "file": "assets/quiz-1-b.png"
+    },
+    "quiz-1-c": {
+      "file": "assets/quiz-1-c.png"
+    },
+    "quiz-2-stem": {
+      "file": "assets/quiz-2-stem.png"
+    },
+    "quiz-2-a": {
+      "file": "assets/quiz-2-a.png"
+    },
+    "quiz-2-b": {
+      "file": "assets/quiz-2-b.png"
+    },
+    "quiz-2-c": {
+      "file": "assets/quiz-2-c.png"
+    },
+    "quiz-3-stem": {
+      "file": "assets/quiz-3-stem.png"
+    },
+    "quiz-3-a": {
+      "file": "assets/quiz-3-a.png"
+    },
+    "quiz-3-b": {
+      "file": "assets/quiz-3-b.png"
+    },
+    "quiz-3-c": {
+      "file": "assets/quiz-3-c.png"
+    },
+    "quiz-4-stem": {
+      "file": "assets/quiz-4-stem.png"
+    },
+    "quiz-4-a": {
+      "file": "assets/quiz-4-a.png"
+    },
+    "quiz-4-b": {
+      "file": "assets/quiz-4-b.png"
+    },
+    "quiz-4-c": {
+      "file": "assets/quiz-4-c.png"
+    },
+    "tiles-game-cover": {
+      "file": "assets/tiles-game-cover.png"
+    },
+    "marbles-game-cover": {
+      "file": "assets/marbles-game-cover.png"
+    },
+    "workshop-game-backdrop": {
+      "file": "assets/workshop-game-backdrop.png"
+    },
+    "pair-game-sticker": {
+      "file": "assets/pair-game-sticker.png"
+    },
+    "count-token-1": {
+      "file": "assets/count-token-1.png"
+    },
+    "count-token-2": {
+      "file": "assets/count-token-2.png"
+    },
+    "count-token-3": {
+      "file": "assets/count-token-3.png"
+    },
+    "count-token-4": {
+      "file": "assets/count-token-4.png"
+    }
+  },
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/instructor.png",
+      "color": "#386c56",
+      "persona": "用可见数量说明加法，把合并和补齐讲清楚。"
+    }
+  },
+  "scenes": [
+    {
+      "key": "two-lantern-trays",
+      "title": "把两盘合起来",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "把两盘合起来",
+        "left": {
+          "heading": "先看两盘",
+          "body": "看清每一盘"
+        },
+        "right": {
+          "heading": "一件一片",
+          "body": "两盘合起来"
+        },
+        "left_picture": "two-trays",
+        "right_picture": "two-trays-dots",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "手作桌上有两盘小灯笼。请看左图，每盘的灯笼都放在盘里。"
+        },
+        {
+          "say": "我们数第一盘。一，二，两只。再数第二盘，也是一，二，两只。"
+        },
+        {
+          "say": "如果请你把这两盘的灯笼一起交给老师，你要交几只呢？"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "右图每只灯笼换成一片圆片，一只对一片。"
+        },
+        {
+          "say": "上边那两片替第一盘，下边那两片替第二盘。两份都要算进去。"
+        },
+        {
+          "say": "请用手指把两排都圈在一起。我们找的是两盘合起来的只数。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "你可以先猜会有多少，再把四片一片不少地点一遍。"
+        }
+      ]
+    },
+    {
+      "key": "count-three-ways",
+      "title": "数到同一个总数",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "数到同一个总数",
+        "left": {
+          "heading": "数全部或接着数",
+          "body": "从头数，再接着数"
+        },
+        "right": {
+          "heading": "用组成想",
+          "body": "两个部分合成四"
+        },
+        "left_picture": "count-counters",
+        "right_picture": "part-whole-two-two",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "还是这两盘，各用两片表示。先看左图四片排在同一排，两种颜色各占一段。"
+        },
+        {
+          "say": "从头数，可以挨个点一、二、三、四。最后的四说的是全部。"
+        },
+        {
+          "say": "如果已经知道第一段是两个，就把两个记住。另一段只接着点三、四。"
+        },
+        {
+          "say": "接着数时，前面的两个已经记在心里。所以只点后面的两片，从二接着数三、四。"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "再看右边。两条线把下面的两个部分连到上面的全部。"
+        },
+        {
+          "say": "二和二能合成四。记得这个组成，就能直接想出合起来的数。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "从头数、接着数、用组成，这三种办法说的是同样的两部分，结果都是四。"
+        }
+      ]
+    },
+    {
+      "key": "tell-the-sum",
+      "title": "把合并记成算式",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "把合并记成算式",
+        "left": {
+          "heading": "图里的两部分",
+          "body": "按颜色分两部分"
+        },
+        "right": {
+          "heading": "用加法记",
+          "body": "二加二等于四"
+        },
+        "left_picture": "count-counters",
+        "right_picture": "equation-two-two",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "看左边，第一种颜色两片，第二种也有两片。它们合好一共四片。"
+        },
+        {
+          "say": "这是一道合起来的问题。我们能用一行算式记下两部分和全部。"
+        },
+        {
+          "say": "请把你看到的第一部分和第二部分分别指出来。"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "右图第一个二记第一部分，第二个二记另一部分。"
+        },
+        {
+          "say": "十字形的加号表示把这两部分合起来。"
+        },
+        {
+          "say": "写加号先写短横，再写竖线，两笔相交。你可以用手指在空中比一比。"
+        },
+        {
+          "say": "四在两横的等号后。左边两部分合起来是四，右边就是四，两边表示同一个数。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "从头读一遍，二加二等于四。想一想，这个四是所有圆片的片数吗？"
+        }
+      ]
+    },
+    {
+      "key": "turn-two-groups",
+      "title": "换个顺序，还是这些",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "换个顺序，还是这些",
+        "left": {
+          "heading": "一块和三块",
+          "body": "从一块开始数"
+        },
+        "right": {
+          "heading": "三块和一块",
+          "body": "换顺序，数量不变"
+        },
+        "left_picture": "order-one-three",
+        "right_picture": "order-three-one",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "这回桌上摆的是积木。请看左图，一块蓝积木和三块橙积木。"
+        },
+        {
+          "say": "从那一块先数，就是一加三。继续点那三块，能数到四。"
+        },
+        {
+          "say": "算式里的四包括两种颜色的积木，一块也不能丢。"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "右图先摆三块橙积木，再摆一块蓝积木。请看图里的两组都在。"
+        },
+        {
+          "say": "先数那三块，接着数到四。现在能说三加一等于四。"
+        },
+        {
+          "say": "只换了看两组的先后顺序，积木还是原来的四块。这两道式子都能记下这一堆。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "如果把蓝块拿走了，那就不只是换顺序了。别把两个变化弄混。"
+        }
+      ]
+    },
+    {
+      "key": "building-pair",
+      "title": "落块配出指定总数",
+      "type": "interactive",
+      "page": "building-pair",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "右边的三是这关的目标。下落的块和底下相邻的块要合到三。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "下落块是一，底下有不同的点块。要与一合成三，旁边那块需要有两点。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "先用方向键挪到对的位置，再用快速落下。看老师放一块。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "这一次一点的块和两点的块挨到一起，合成了三；右边只记录了这次配对。"
+        },
+        {
+          "say": "轮到你，桌面会从头摆。每次都看这关的总数，再想落到哪一格。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先数下落块有几个点，再数底下的那块。配到右边的目标数，再按快速落下。"
+        },
+        {
+          "say": "先想落块还缺几点，底下有几块可配。"
+        },
+        {
+          "say": "慢一点，数一数准备配的两个点块。合起来必须和目标数一样。"
+        },
+        {
+          "say": "这关的点块都配成了这关的目标数。"
+        }
+      ],
+      "widgetType": "building-pair",
+      "startImage": "tiles-game-cover",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "pair-goal": "building-pair-12",
+        "pair-hint": "building-pair-13",
+        "pair-help": "building-pair-14",
+        "pair-praise": "building-pair-15"
+      }
+    },
+    {
+      "key": "line-before-add",
+      "title": "先比一比，哪里还空",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "先比一比，哪里还空",
+        "left": {
+          "heading": "两排还未同样多",
+          "body": "看现在有多少"
+        },
+        "right": {
+          "heading": "找出空位",
+          "body": "缺几个，添几个"
+        },
+        "left_picture": "before-bun-match",
+        "right_picture": "before-bun-slots",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "小厨房要摆两份一样多的点心。上面的托盘已有两块，下边的托盘有五块。"
+        },
+        {
+          "say": "先把两排都从左边排齐。每个格子上下对正，只数有点心的格子。"
+        },
+        {
+          "say": "不要把还没放来的点心记到上边。先看现在真正摆在盘里的两块。"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "右图用线连起已经配好的一对一对。每条线只把上面一块连到下面一块。"
+        },
+        {
+          "say": "下排还有三块没配上。你可以顺着上排的三个空格一个一个看过去。"
+        },
+        {
+          "say": "所以还需要添的数就是三。这只是我们算出的计划，上排现在仍有两块。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "如果只添两块，最后仍会空一个格。请先指出哪边要添，再想该拿几块。"
+        }
+      ]
+    },
+    {
+      "key": "add-and-check",
+      "title": "添上以后再核对",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "添上以后再核对",
+        "left": {
+          "heading": "添了三块再配",
+          "body": "把空位补齐"
+        },
+        "right": {
+          "heading": "另一盘怎么添",
+          "body": "再逐个配一配"
+        },
+        "left_picture": "after-bun-match",
+        "right_picture": "match-one-three-four",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "看左图，现在上排空位都补好了。原来的两块和新摆进来的三块用不同的颜色区分。"
+        },
+        {
+          "say": "沿着竖线逐个配。上排五块，下排五块，每块都配得上，没有哪个格还空。"
+        },
+        {
+          "say": "两块是原有的，三块是添加的，合完是五块。二加三等于五，和下排一样多。"
+        },
+        {
+          "say": "等号左边要把已有和后来添的都算上，值和右边五相同。"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "换看右图。这里上排先摆一块，给它再补三块，是一加三等于四。"
+        },
+        {
+          "say": "参照的是下排的四块。两个例子添的都是三，原有的不一样，达到的数也会不同。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "先看原有几个，再数缺的几个，添完还要再验一次。"
+        }
+      ]
+    },
+    {
+      "key": "launch-to-match",
+      "title": "补到两边一样多",
+      "type": "interactive",
+      "page": "launch-to-match",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看上排已经有两片，下排有三片。这关要让上排添成和下排一样多。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "一一比过去，配好的两对之外，下排还有一个没有配。我需要找一片。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向键转发射口，对准表示一片的靶，再按发射。看老师先试一次。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才选中的一片补在上排，原有两片加上一片是三片。两排现在都能逐个配好。"
+        },
+        {
+          "say": "回到原来的桌面，这次你选能刚好补齐的那一组。发射以前先数空位。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "上排已有一些点。比一比两排，发射到能刚好补齐的靶。"
+        },
+        {
+          "say": "沿着两排一个对一个，看上面还空几个。"
+        },
+        {
+          "say": "数一数靶上的点。补完必须每个位置都能配上，而且不能有多的。"
+        },
+        {
+          "say": "这关每次都找到了刚好能补齐的那一组。"
+        }
+      ],
+      "widgetType": "launch-to-match",
+      "startImage": "marbles-game-cover",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "fill-goal": "launch-to-match-12",
+        "fill-hint": "launch-to-match-13",
+        "fill-help": "launch-to-match-14",
+        "fill-praise": "launch-to-match-15"
+      }
+    },
+    {
+      "key": "same-sum-new-story",
+      "title": "一个算式，两种故事",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "一个算式，两种故事",
+        "left": {
+          "heading": "合看两盒彩圈",
+          "body": "两盒合起来"
+        },
+        "right": {
+          "heading": "后来又来了两人",
+          "body": "原有，再添"
+        },
+        "left_picture": "story-rings",
+        "right_picture": "story-arrivals",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "左图一盒有一个圈，另一盒有两个圈。这里是两个盒子各自已有的圈，不用等新圈送来。"
+        },
+        {
+          "say": "要问两个盒子一共有几个，就把一和二合起来。一个加两个，一共三个。"
+        },
+        {
+          "say": "这幅合并图能用一加二等于三来记录。"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "右图前面一位小朋友已经到了。两位走过来的小朋友还在路上。"
+        },
+        {
+          "say": "如果那两位都到了，就从原有的一人再加两人，后来一共三人。"
+        },
+        {
+          "say": "眼前这幅图还在走过去，算式记录的是都到之后的结果。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "同一条一加二等于三可以说两种故事。你也可以画一幅新图，讲给大人听。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "看图做小检查",
+      "type": "quiz",
+      "intro": [
+        "每题先听问题，再仔细看看每一张图。",
+        "每次选一张，错了可以回头再数一遍。"
+      ],
+      "questions": [
+        {
+          "id": "add-1",
+          "question": "看图里两组圆点。哪张图把两组和总数都记对了？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-1-stem",
+            "alt": "数量关系图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-a",
+                "alt": "数量关系图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-b",
+                "alt": "数量关系图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-c",
+                "alt": "数量关系图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "按实图求两个部分的合并量",
+          "analysis": "上排有四个圆点，下排有一个圆点。四和一合起来是五。"
+        },
+        {
+          "id": "add-2",
+          "question": "上排还要添哪一组，才能和下排逐个配好？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-2-stem",
+            "alt": "数量关系图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-a",
+                "alt": "数量关系图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-b",
+                "alt": "数量关系图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-c",
+                "alt": "数量关系图"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "按一一对应补到同样多",
+          "analysis": "上排两辆，下排四辆。下排有两个位置还缺伙伴，添两辆才正好。"
+        },
+        {
+          "id": "add-3",
+          "question": "顺着两个箭头看同一排图形。哪张图的两次记录都没有漏掉图形？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-3-stem",
+            "alt": "数量关系图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-a",
+                "alt": "数量关系图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-b",
+                "alt": "数量关系图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-c",
+                "alt": "数量关系图"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "识别相反的记录顺序并保持同一组图形的种类与数量",
+          "analysis": "一个方向先见三个三角，再见两个圆。反过来先见两个圆，再见三个三角。两次都把五个图形记全。"
+        },
+        {
+          "id": "add-4",
+          "question": "听算式，三加一等于四。哪张印章图记录了同样的添法？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-4-stem",
+            "alt": "数量关系图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-a",
+                "alt": "数量关系图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-b",
+                "alt": "数量关系图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-c",
+                "alt": "数量关系图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "从算式迁移至已有与后来添加的图片",
+          "analysis": "先在纸上排了三个，再从边上添一个，最后左边那排有四个。"
+        }
+      ]
+    }
+  ]
+}

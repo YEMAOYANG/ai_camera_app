@@ -1,0 +1,200 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "加减混合",
+  "lessonTitle": "加减混合",
+  "binding": {
+    "editionId": "smartedu-math-six-year-g1-upper-b26657ba",
+    "revisionId": "directory-00cf347683932b7178a95d16",
+    "nodeId": "9ca5472e-59e1-471d-9cd7-370821e556f6",
+    "unitId": "c49e414d-fc4c-46c0-9d9e-0cc4727bcb2b",
+    "unitTitle": "第2章  6~10数的认识和加减法",
+    "lessonTitle": "2.10　加减混合",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1"
+    ],
+    "slug": "qingdao-63-math-g1-upper-mixed-add-subtract-original-v1",
+    "teachingRevision": "1",
+    "officialChapterId": "9ca5472e-59e1-471d-9cd7-370821e556f6",
+    "officialMaterialId": "5473cf22-1b37-4f30-8618-edbc7c2510c7",
+    "printedPages": [
+      54,
+      55,
+      56,
+      57
+    ],
+    "publisher": "青岛出版社"
+  },
+  "source": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-mixed-add-subtract-original-v1/official-notes.json",
+    "sha256": "aa508b0387461d8ab25a20de2ed095fa789a1ca13d20bdcfc983497d39068549"
+  },
+  "goals": [
+    "从有先后顺序的生活图说出原来量、两次变化和所问，按事件顺序列出10以内先加后减或先减后加的算式。",
+    "结合图中量随事件的变化，先从左计算前两个数，保留中间数；再用中间数加减第三个数，说明每一步在算什么。",
+    "看图选符号和顺序、算中间数与结果、按正确得数匹配，覆盖含0事例，并能解释不能跳过第一步。",
+    "找一个生活中两次改变且有加有减的故事，摆或画三种状态，写式并讲给家人听；线下是否完成待观察。"
+  ],
+  "narrative": "用三格记录同一批图形片先后变化，从保留下来的中间数接到第二步。",
+  "pages": [
+    {
+      "id": "remove-arrive",
+      "action": "先拿走，再添来"
+    },
+    {
+      "id": "remove-arrive-steps",
+      "action": "四是第一步的得数"
+    },
+    {
+      "id": "arrive-remove",
+      "action": "先添来，再拿走"
+    },
+    {
+      "id": "arrive-remove-steps",
+      "action": "八接着减去三"
+    },
+    {
+      "id": "compare-orders",
+      "action": "两种都从左往右算"
+    },
+    {
+      "id": "aim-two-results",
+      "action": "找到这一步的得数"
+    },
+    {
+      "id": "zero-empty",
+      "action": "最后全拿走也能算"
+    },
+    {
+      "id": "drop-to-result",
+      "action": "让算式和得数相邻"
+    },
+    {
+      "id": "family-example",
+      "action": "把你的故事讲给家人"
+    },
+    {
+      "id": "picture-check",
+      "action": "看图想一想"
+    }
+  ],
+  "games": [
+    {
+      "page": "aim-two-results",
+      "template": "magnetMarbles",
+      "knowledgeRule": "pair_match",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "drop-to-result",
+      "template": "fallingTiles",
+      "knowledgeRule": "pair_match",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.fallingTiles",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "goalMap": [
+    {
+      "goal": 1,
+      "teaching": [
+        "remove-arrive",
+        "arrive-remove"
+      ],
+      "assessment": [
+        "expression"
+      ],
+      "official": [
+        "印54",
+        "印57题8–9"
+      ]
+    },
+    {
+      "goal": 2,
+      "teaching": [
+        "remove-arrive-steps",
+        "arrive-remove-steps",
+        "compare-orders",
+        "aim-two-results"
+      ],
+      "assessment": [
+        "middle",
+        "missing"
+      ],
+      "official": [
+        "印54",
+        "教案2–3"
+      ]
+    },
+    {
+      "goal": 3,
+      "teaching": [
+        "zero-empty",
+        "drop-to-result"
+      ],
+      "assessment": [
+        "final",
+        "zero"
+      ],
+      "official": [
+        "印55题1–4",
+        "印56题5–7"
+      ]
+    },
+    {
+      "goal": 4,
+      "teaching": [
+        "family-example"
+      ],
+      "assessment": [
+        "线下待观察"
+      ],
+      "official": [
+        "印57题9",
+        "作业练习第1页"
+      ]
+    }
+  ],
+  "pictureQuiz": [
+    {
+      "id": "final",
+      "scope": "根据首次增加和随后减少求最后得数"
+    },
+    {
+      "id": "middle",
+      "scope": "辨认先减后加的中间数"
+    },
+    {
+      "id": "expression",
+      "scope": "按不同方向的真实先后列出算式"
+    },
+    {
+      "id": "zero",
+      "scope": "认识两步混合计算可以得到零"
+    },
+    {
+      "id": "missing",
+      "scope": "用新故事的中间量选择第二步"
+    }
+  ],
+  "afterClassExercise": {
+    "prompt": "摆或画真实生活中有加有减的三种状态，记录算式，向家人解释第二步从哪个数开始。",
+    "observation": "待观察"
+  },
+  "objectives": [
+    "从有先后顺序的生活图说出原来量、两次变化和所问，按事件顺序列出10以内先加后减或先减后加的算式。",
+    "结合图中量随事件的变化，先从左计算前两个数，保留中间数；再用中间数加减第三个数，说明每一步在算什么。",
+    "看图选符号和顺序、算中间数与结果、按正确得数匹配，覆盖含0事例，并能解释不能跳过第一步。",
+    "找一个生活中两次改变且有加有减的故事，摆或画三种状态，写式并讲给家人听；线下是否完成待观察。"
+  ],
+  "lessonsCombined": [
+    "lesson_1"
+  ]
+}

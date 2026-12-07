@@ -1,0 +1,777 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "十加几和相应的减法",
+  "grade": 1,
+  "description": "把整十和散件合起来，再从同一个总数里取走不同的一组。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用同一幅图说清总数和两部分的关系。"
+    }
+  },
+  "images": {
+    "count-on": {
+      "file": "assets/count-on.png"
+    },
+    "expr-19m10": {
+      "file": "assets/expr-19m10.png"
+    },
+    "expr-19m9": {
+      "file": "assets/expr-19m9.png"
+    },
+    "expr-19p9": {
+      "file": "assets/expr-19p9.png"
+    },
+    "game-background": {
+      "file": "assets/game-background.png"
+    },
+    "join-ten": {
+      "file": "assets/join-ten.png"
+    },
+    "num-10": {
+      "file": "assets/num-10.png"
+    },
+    "num-13": {
+      "file": "assets/num-13.png"
+    },
+    "num-14": {
+      "file": "assets/num-14.png"
+    },
+    "num-15": {
+      "file": "assets/num-15.png"
+    },
+    "num-18": {
+      "file": "assets/num-18.png"
+    },
+    "num-5": {
+      "file": "assets/num-5.png"
+    },
+    "num-8": {
+      "file": "assets/num-8.png"
+    },
+    "pair-a": {
+      "file": "assets/pair-a.png"
+    },
+    "pair-b": {
+      "file": "assets/pair-b.png"
+    },
+    "pair-c": {
+      "file": "assets/pair-c.png"
+    },
+    "quiz-inverse-expression": {
+      "file": "assets/quiz-inverse-expression.png"
+    },
+    "quiz-name-sum": {
+      "file": "assets/quiz-name-sum.png"
+    },
+    "quiz-swap-total": {
+      "file": "assets/quiz-swap-total.png"
+    },
+    "quiz-take-packet": {
+      "file": "assets/quiz-take-packet.png"
+    },
+    "quiz-tray-total": {
+      "file": "assets/quiz-tray-total.png"
+    },
+    "share-a-model": {
+      "file": "assets/share-a-model.png"
+    },
+    "swap-parts": {
+      "file": "assets/swap-parts.png"
+    },
+    "take-ones": {
+      "file": "assets/take-ones.png"
+    },
+    "take-ten": {
+      "file": "assets/take-ten.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "join-ten",
+      "title": "整十和散件合起来",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "整十和散件合起来",
+        "picture": "join-ten",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左盘整整十枚方片，摆成两排，每排五枚。"
+        },
+        {
+          "say": "右盘还有七枚方片。两个盘里的方片原先分开放。"
+        },
+        {
+          "say": "现在看下面的长盘，两盘的方片都放在里面了。"
+        },
+        {
+          "say": "合在一起只是换了摆法，没有添进别的方片。"
+        },
+        {
+          "say": "要找两盘一共有多少枚，用加法，先写十加七。"
+        },
+        {
+          "say": "左边这两排可以合起来看成一个十，旁边是七个一。"
+        },
+        {
+          "say": "合起来是一个十和七个一，一共有十七枚。"
+        }
+      ]
+    },
+    {
+      "key": "count-on",
+      "title": "接着数与按十计数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "接着数与按十计数",
+        "picture": "count-on",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看上方的数线，先找到标深色的十。"
+        },
+        {
+          "say": "下面左盘已经装好十枚，数线从十开始。"
+        },
+        {
+          "say": "右盘还有七枚。每添一枚，就向右跳一格。"
+        },
+        {
+          "say": "跟着七步数，十一、十二、十三、十四、十五、十六、十七。"
+        },
+        {
+          "say": "同一批方片也可以这样想，左盘是一个十，右盘是七个一。"
+        },
+        {
+          "say": "接着数到十七，按一个十和七个一想，也得到十七。"
+        }
+      ]
+    },
+    {
+      "key": "swap-parts",
+      "title": "两个加数换位置",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "两个加数换位置",
+        "picture": "swap-parts",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "上排先放一组十枚，再放七枚。算式是十加七等于十七。"
+        },
+        {
+          "say": "下排先放七枚，再放一组十枚。算式是七加十等于十七。"
+        },
+        {
+          "say": "请看箭头，上排的大组到了下排右边，小组到了左边。"
+        },
+        {
+          "say": "只交换了两组的位置，一枚也没有添，一枚也没有拿走。"
+        },
+        {
+          "say": "每道算式里，加号两边的数都叫加数。"
+        },
+        {
+          "say": "等号后面的十七叫和，就是这两组的总数。"
+        },
+        {
+          "say": "两个加数换了位置，和还是同样的十七。"
+        }
+      ]
+    },
+    {
+      "key": "take-ten",
+      "title": "取走一组十",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "取走一组十",
+        "picture": "take-ten",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "上面一盘有十七枚，左边一个十，右边七个一。"
+        },
+        {
+          "say": "下面左边这组有叉线，意思是把整整十枚拿走。"
+        },
+        {
+          "say": "右边的七枚没有动，还是七个一。"
+        },
+        {
+          "say": "现在求没拿走的那一部分，要从总数里减。"
+        },
+        {
+          "say": "十七减十等于七。这里的十就是拿走的一整组。"
+        },
+        {
+          "say": "十加七等于十七，所以拿掉一组十以后，剩下原来的七。"
+        }
+      ]
+    },
+    {
+      "key": "take-ones",
+      "title": "取走所有散件",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "取走所有散件",
+        "picture": "take-ones",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "还是上面这盘十七枚，原来的两组都看得见。"
+        },
+        {
+          "say": "这次看下排，右边有叉线，拿走的是七枚散片。"
+        },
+        {
+          "say": "左边整整十枚没动，只留下这一个十。"
+        },
+        {
+          "say": "写成减法是十七减七等于十。拿走的数换了，剩下的数也换了。"
+        },
+        {
+          "say": "减去个位上所有散片才刚好剩十。少拿一枚，盘里还会有散片。"
+        },
+        {
+          "say": "十加七等于十七。由这一个加法可以说出刚才两道不同的减法。"
+        }
+      ]
+    },
+    {
+      "key": "join-result",
+      "title": "配出合起来的数",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "join-result",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "join-result-13",
+        "help": "join-result-14",
+        "praise": "join-result-15",
+        "goal0": "join-result-16",
+        "step0": "join-result-17",
+        "goal1": "join-result-18",
+        "step1": "join-result-19",
+        "goal2": "join-result-20",
+        "step2": "join-result-21"
+      },
+      "script": [
+        {
+          "say": "我们把十和几个一合起来，再用弹珠配到总数。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "上面是十加五。先把十记在心里，再添五个一。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这排数卡里，只有一张是这一道算式的得数。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按左右键转发射口，对准数卡后再按发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "弹珠配中了十五。右下还留着十五，就是十添五的总数。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "现在清空示范，从刚才这一题开始练。每次听完口令再动。"
+        },
+        {
+          "say": "十是已经有的一个十。看看要添几个一，再对准得数。"
+        },
+        {
+          "say": "也可以从十起接着数。先数到得数，再在这一排找同一个数。"
+        },
+        {
+          "say": "这一关完成了。算十加几，可以把一个十和几个一合起来。"
+        },
+        {
+          "say": "算十加五。把弹珠发向得数。"
+        },
+        {
+          "say": "再算十加一，找合起来的数。"
+        },
+        {
+          "say": "算三加十。想成三个一和一个十。"
+        },
+        {
+          "say": "再算十加九。从十接着数九个。"
+        },
+        {
+          "say": "算四加十。想一个十和四个一合起来。"
+        },
+        {
+          "say": "再算十加八。配到这一道的得数。"
+        }
+      ]
+    },
+    {
+      "key": "leave-result",
+      "title": "配出拿走后的数",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "leave-result",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "leave-result-13",
+        "help": "leave-result-14",
+        "praise": "leave-result-15",
+        "goal0": "leave-result-16",
+        "step0": "leave-result-17",
+        "goal1": "leave-result-18",
+        "step1": "leave-result-19",
+        "goal2": "leave-result-20",
+        "step2": "leave-result-21"
+      },
+      "script": [
+        {
+          "say": "从总数中拿走一组，再把算式送到剩下的数旁边。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "左边是十二减十。十二是一组十和两个一，取走一组十。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "底下数卡各指着自己的格。要跟得数在同一排，左右挨着。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按左右键把落块挪到相邻的空格，再按落下键。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "右边留下十二减十等于二。整组十拿走了，剩下两个一。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "现在清空示范，从刚才这一题练。想好剩多少，再移动落块。"
+        },
+        {
+          "say": "先看从总数里拿走哪一组。减十就是拿走一整组十。"
+        },
+        {
+          "say": "减去所有散件才剩十。算好剩下的数，再找底格旁边的空位。"
+        },
+        {
+          "say": "这一关完成了。用总数减去拿走的那一组，就得到留下的一组。"
+        },
+        {
+          "say": "算十二减十。一组十拿走以后，还剩多少？"
+        },
+        {
+          "say": "算十四减四。拿走四个一，还剩多少？"
+        },
+        {
+          "say": "算十六减十。放到剩下的数旁边。"
+        },
+        {
+          "say": "算十六减六。把算式送到得数旁边。"
+        },
+        {
+          "say": "算十九减十。想想留下的是哪一组。"
+        },
+        {
+          "say": "算十八减八。拿走全部散件，看看剩下哪一组。"
+        }
+      ]
+    },
+    {
+      "key": "share-a-model",
+      "title": "把整十和散件讲给家人",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "把整十和散件讲给家人",
+        "picture": "share-a-model",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先看三格。我用积木摆了一个新例子。"
+        },
+        {
+          "say": "第一格一条十格长条和三个单格，合起来是十三格。"
+        },
+        {
+          "say": "第二格的叉提醒我们取走整条。三个单格还在。"
+        },
+        {
+          "say": "第三格从十三格重新开始。叉画在散件上，只剩整条。"
+        },
+        {
+          "say": "回家找十件可放成一组的物品，再找几件散件。画出合在一起的样子。"
+        },
+        {
+          "say": "从同一幅合起来的图出发，分别取走两组，写出三道算式。"
+        },
+        {
+          "say": "指着你画的图讲给家人听，请家人看看你的两种取法是不是从同一个总数开始。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "看图想一想",
+      "type": "quiz",
+      "intro": [
+        "听清问题，再看图选答案。"
+      ],
+      "questions": [
+        {
+          "id": "tray-total",
+          "question": "左盒装好十个圆扣，旁边还有四个。两处合起来有几个？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "十个和四个合起来是十四。",
+          "skill": "给新分组求总量",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-tray-total",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "num-13",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "num-14",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "num-15",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "take-packet",
+          "question": "这些螺母共有十五个，盒里十个。拿走盒里的，剩几个？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "从十五里拿走一组十，剩下五个一。",
+          "skill": "去掉整十求余量",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-take-packet",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "num-10",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "num-15",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "num-5",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "name-sum",
+          "question": "看这道算式。哪一张数卡是这道加法的和？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "和是两个加数合起来的总数，等号后面写十八。",
+          "skill": "辨认和在加法算式中的位置",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-name-sum",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "num-18",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "num-8",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "num-10",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "inverse-expression",
+          "question": "共有十九个瓶盖，盒里十个。拿走盒外的，选算式。",
+          "answer": [
+            "B"
+          ],
+          "analysis": "十九由十个和九个组成。只取走散盖，就是十九减九。",
+          "skill": "用同一整体与部分关系选择逆减式",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-inverse-expression",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "expr-19m10",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "expr-19m9",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "expr-19p9",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "swap-total",
+          "question": "两组小纸旗交换位置。哪两个算式还能表示交换前和交换后的总数？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "一组是十面，一组是两面。交换位置以后还是这两组，所以两道加法的和一样。",
+          "skill": "在新情境中辨认两个加数互换",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-swap-total",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-a",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-b",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-c",
+                "alt": "数学图示"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

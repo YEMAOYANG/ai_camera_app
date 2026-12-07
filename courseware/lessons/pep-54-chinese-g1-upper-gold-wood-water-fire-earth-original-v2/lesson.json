@@ -1,0 +1,966 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "金木水火土：给小院画一张图",
+  "description": "听一首儿歌，动手给小院贴上数量牌、给纸雀指路，再回田字格观察横和竖。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "gender": "female",
+      "voice": "Serena",
+      "role": "teacher",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "让一年级孩子看清图里的证据，再用短句说出为什么。"
+    }
+  },
+  "images": {
+    "above-fence": {
+      "file": "assets/above-fence.png"
+    },
+    "below-branch": {
+      "file": "assets/below-branch.png"
+    },
+    "count-cards": {
+      "file": "assets/count-cards.png"
+    },
+    "count-five": {
+      "file": "assets/count-five.png"
+    },
+    "count-four": {
+      "file": "assets/count-four.png"
+    },
+    "count-one": {
+      "file": "assets/count-one.png"
+    },
+    "count-three": {
+      "file": "assets/count-three.png"
+    },
+    "count-two": {
+      "file": "assets/count-two.png"
+    },
+    "fruit": {
+      "file": "assets/fruit.png"
+    },
+    "game-garden": {
+      "file": "assets/game-garden.png"
+    },
+    "game-stations": {
+      "file": "assets/game-stations.png"
+    },
+    "garden-overview": {
+      "file": "assets/garden-overview.png"
+    },
+    "material-board": {
+      "file": "assets/material-board.png"
+    },
+    "number-five": {
+      "file": "assets/number-five.png"
+    },
+    "number-four": {
+      "file": "assets/number-four.png"
+    },
+    "number-one": {
+      "file": "assets/number-one.png"
+    },
+    "number-three": {
+      "file": "assets/number-three.png"
+    },
+    "number-two": {
+      "file": "assets/number-two.png"
+    },
+    "paper-bird": {
+      "file": "assets/paper-bird.png"
+    },
+    "quiz-boat-above": {
+      "file": "assets/quiz-boat-above.png"
+    },
+    "quiz-boat-aligned": {
+      "file": "assets/quiz-boat-aligned.png"
+    },
+    "quiz-boat-below": {
+      "file": "assets/quiz-boat-below.png"
+    },
+    "quiz-buttons-four": {
+      "file": "assets/quiz-buttons-four.png"
+    },
+    "quiz-fire": {
+      "file": "assets/quiz-fire.png"
+    },
+    "quiz-soil": {
+      "file": "assets/quiz-soil.png"
+    },
+    "quiz-three-bottom": {
+      "file": "assets/quiz-three-bottom.png"
+    },
+    "quiz-three-middle": {
+      "file": "assets/quiz-three-middle.png"
+    },
+    "quiz-three-top": {
+      "file": "assets/quiz-three-top.png"
+    },
+    "quiz-water": {
+      "file": "assets/quiz-water.png"
+    },
+    "reference-flag": {
+      "file": "assets/reference-flag.png"
+    },
+    "sticker": {
+      "file": "assets/sticker.png"
+    },
+    "time-board": {
+      "file": "assets/time-board.png"
+    },
+    "write-first": {
+      "file": "assets/write-first.png"
+    },
+    "write-second": {
+      "file": "assets/write-second.png"
+    },
+    "reading-cues": {
+      "file": "assets/reading-cues.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "把小院画成一张图",
+      "template": "picture-points",
+      "data": {
+        "title": "把小院画成一张图",
+        "picture": "garden-overview",
+        "points": [
+          "先数一数",
+          "认出身边的东西",
+          "再找上和下"
+        ]
+      },
+      "script": [
+        {
+          "say": "如果要带朋友逛一个小院，你会怎么向他介绍？"
+        },
+        {
+          "say": "我们先在心里走一圈，给看见的东西做个记号。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "待会给小院的果子贴牌。先排好，再一个一个数过去。"
+        },
+        {
+          "say": "数到最后一个，最后说出的数就是一共有几个。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "有的东西能看出材料，有的生在泥土里。"
+        },
+        {
+          "say": "读到金木水火土时，可以想想小院里什么和它们有关。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "介绍位置时，还要先说和什么比。"
+        },
+        {
+          "say": "我们再看看，同一只鸟怎样会有两种位置说法。"
+        },
+        {
+          "say": "沿着这三件事往下找，我们就能给朋友讲清楚。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "一个挨一个，数到最后",
+      "template": "picture-points",
+      "data": {
+        "title": "一个挨一个，数到最后",
+        "picture": "count-cards",
+        "points": [
+          "一：一个",
+          "二：两个",
+          "三：三个"
+        ]
+      },
+      "script": [
+        {
+          "say": "给小院贴数量牌时，怎样做到不漏数？"
+        },
+        {
+          "say": "先看最上面一格里的果子，我们沿一条路慢慢点。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "只有一只果子，点第一次就停。"
+        },
+        {
+          "say": "这一横是个字，读一。图里只有一只果子，数到一就停。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "第二格里有两个，点过第一个再点第二个。"
+        },
+        {
+          "say": "有两只果子时，可以说两个。数到这一步说二。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "第三格点了三次，点过的果子不再回头点。"
+        },
+        {
+          "say": "三有三条横，提醒我们数到第三个才结束。"
+        },
+        {
+          "say": "先点清楚有几个，再找对应的字，数量牌才不会贴错。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "认出四和五",
+      "template": "two-columns",
+      "data": {
+        "title": "认出四和五",
+        "left": {
+          "heading": "四",
+          "body": "点数到第四个"
+        },
+        "right": {
+          "heading": "五",
+          "body": "点数到第五个"
+        },
+        "left_picture": "count-four",
+        "right_picture": "count-five"
+      },
+      "script": [
+        {
+          "say": "小满带来两张果子图，哪张的牌子写四？"
+        },
+        {
+          "say": "看一看，不要只凭一眼觉得谁多。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "从左边这一排的开头数。每碰到一只，只说一个数。"
+        },
+        {
+          "say": "数到第四只就没有了，所以这张图贴四。"
+        },
+        {
+          "say": "四的外面有个框。认它时看整字，不用数里面的笔画。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "右边这一排比刚才多一只，还要再往下数一步。"
+        },
+        {
+          "say": "数到第五只才停，所以这张图贴五。"
+        },
+        {
+          "say": "五的形状和四不同，先认字，再核对数。"
+        },
+        {
+          "say": "给后来的人留一句办法：一一对应，数到最后。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "slide",
+      "title": "金木水火土在小院里",
+      "template": "picture-points",
+      "data": {
+        "title": "金木水火土在小院里",
+        "picture": "material-board",
+        "points": [
+          "金：金属门环",
+          "木：木头长凳",
+          "水、火、土：找出不同样子"
+        ]
+      },
+      "script": [
+        {
+          "say": "把儿歌里的五个词带到小院，会找到什么？"
+        },
+        {
+          "say": "看看画里不同的地方，想想哪件东西在哪。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "门上的环是金属做的，可以帮助我们想起金。"
+        },
+        {
+          "say": "生活里的金属有不同样子，别只找金色的东西。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看看长凳的纹路。我们能从木头做成的东西想到木。"
+        },
+        {
+          "say": "从树到木凳，能看出木这个词在这里指什么。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "水渠有水，灯罩里有火苗，小苗从土里冒出来。"
+        },
+        {
+          "say": "看见火要站远一些，请大人来帮忙。"
+        },
+        {
+          "say": "小苗底下那块棕色的是土。泥土和水的样子不一样。"
+        },
+        {
+          "say": "回到儿歌的这五个词，你能和大人说出一个生活例子吗？"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "type": "slide",
+      "title": "先找和谁比",
+      "template": "two-columns",
+      "data": {
+        "title": "先找和谁比",
+        "left": {
+          "heading": "在上面",
+          "body": "鸟在栅栏上面"
+        },
+        "right": {
+          "heading": "在下面",
+          "body": "鸟在枝丫下面"
+        },
+        "left_picture": "above-fence",
+        "right_picture": "below-branch"
+      },
+      "script": [
+        {
+          "say": "说小鸟在上面时，还要告诉朋友是跟什么比。"
+        },
+        {
+          "say": "先看左图的栅栏，再找右图那根高枝。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "左图和栅栏比，栅栏的横木在鸟下面。"
+        },
+        {
+          "say": "从横木往高处看，就能找到鸟，所以说鸟在栅栏上面。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "右图改跟高枝比，要先找到更高的树枝。"
+        },
+        {
+          "say": "从高枝往低处看才见到鸟，所以说鸟在高枝下面。"
+        },
+        {
+          "say": "换了用来比较的东西，同一只鸟的位置说法就不一样了。"
+        },
+        {
+          "say": "读到天地分上下，先看地在哪里，再抬头找天。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "title": "日、月和很久以前",
+      "template": "picture-points",
+      "data": {
+        "title": "日、月和很久以前",
+        "picture": "time-board",
+        "points": [
+          "日：太阳",
+          "月：月亮",
+          "今古：现在和从前"
+        ]
+      },
+      "script": [
+        {
+          "say": "读到日月照今古时，你会想到太阳和月亮照过哪些地方？"
+        },
+        {
+          "say": "看看同一个小院在两个时间里的样子。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "白天亮亮的圆盘让我们想到太阳。这里的日说的是太阳。"
+        },
+        {
+          "say": "看到它时，院子和地面都被照亮了。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "另一个天空里出现月亮，那就是这一句里的月。"
+        },
+        {
+          "say": "我们把看见的亮光和儿歌里的字联系起来。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "今天我们在院里玩，这可以帮助我们想起今。"
+        },
+        {
+          "say": "很久以前也有人看太阳和月亮，可以想成古。"
+        },
+        {
+          "say": "这句把现在和从前连起来。它们都照过我们生活的地方。"
+        },
+        {
+          "say": "开头数数，后来读天地和日月，整首小诗就连成一幅画了。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "type": "slide",
+      "title": "看田字格和一二",
+      "template": "picture-points",
+      "data": {
+        "title": "看田字格和一二",
+        "picture": "write-first",
+        "points": [
+          "横中线、竖中线",
+          "一：一横在中线",
+          "二：上短下长"
+        ]
+      },
+      "script": [
+        {
+          "say": "纸上一个小方格，中间两条线有什么用？"
+        },
+        {
+          "say": "用手指找一找这两条线的交点。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "横中线分开上半和下半，竖中线分开左半和右半。"
+        },
+        {
+          "say": "它们相交以后分成四小格，写的时候就知道字放在哪。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "这个一，写一横就够了。横从左向右。"
+        },
+        {
+          "say": "这横靠在横中线的位置，左右留一点空。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "二先写上面短一点的横，再写下面长一点的横。"
+        },
+        {
+          "say": "两横把中线夹在中间，字就不会全挤到上半部。"
+        },
+        {
+          "say": "在空中比一次方向，再请大人看看你纸上写的位置。"
+        }
+      ]
+    },
+    {
+      "key": "p08",
+      "type": "slide",
+      "title": "看三和上的写法",
+      "template": "picture-points",
+      "data": {
+        "title": "看三和上的写法",
+        "picture": "write-second",
+        "points": [
+          "三：先上后下",
+          "中间一横最短",
+          "上：先竖，再写两横"
+        ]
+      },
+      "script": [
+        {
+          "say": "三和上都有横，怎样看出它们为什么不一样？"
+        },
+        {
+          "say": "把目光放在格子的中间，从第一笔往后看。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "三先写上边一横，再写中间，最后写下面。"
+        },
+        {
+          "say": "三横之间留差不多大的空，不能紧贴在一起。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "中间的横最短，底下这一横最长。"
+        },
+        {
+          "say": "最下面的一横像稳稳的底座，上面两横就在它上面。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "上先从上向下写竖，再写右边一小横，最后写下面的长横。"
+        },
+        {
+          "say": "最后的长横比短横宽，竖和短横就有地方靠住。"
+        },
+        {
+          "say": "观察完先说一说方向。上纸练时，请大人见证笔顺。"
+        }
+      ]
+    },
+    {
+      "key": "p09",
+      "type": "interactive",
+      "title": "果子数量弹珠",
+      "page": "number-marbles",
+      "widgetType": "number-marbles",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#lesson-task"
+        },
+        {
+          "say": "看绿边卡片里的果子。先想一想总共有几个。"
+        },
+        {
+          "say": "数的时候从一头走到另一头，一只只点清楚。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "数到二就停了，所以我找写二的圆靶。"
+        },
+        {
+          "say": "一只果子只能占一个数，不能来回数。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用两边箭头调弹珠的方向。看它的前面朝哪张字牌。"
+        },
+        {
+          "say": "字牌是给数量做的记号。对准写二的那张再发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看弹珠碰到的字牌，再跟咱们刚才数出的数比一比。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#lesson-task"
+        },
+        {
+          "say": "现在回到起点。每到新一轮先看新图，再向那张字牌出手。"
+        },
+        {
+          "say": "从一头开始点数，再找代表总数的字牌。"
+        },
+        {
+          "say": "先点数图里的果子，再找到它的字牌。"
+        },
+        {
+          "say": "看着每只果子数一遍，最后说的数就是总数。"
+        },
+        {
+          "say": "请数清这张卡上的果子，再找到写着这个数的字牌。"
+        },
+        {
+          "say": "这轮果子多一点。点过一只，就看下一只。"
+        },
+        {
+          "say": "用手沿一条路点过去，别回头数同一只果子。"
+        },
+        {
+          "say": "看看亮出的字牌，再和你点数的结果比一比。"
+        },
+        {
+          "say": "这关的数量和字牌都配成对了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "m-one": "p09-16",
+        "m-two": "p09-17",
+        "m-three": "p09-18",
+        "m-four": "p09-19",
+        "m-five": "p09-20",
+        "m-hint": "p09-21",
+        "m-help": "p09-22",
+        "m-win": "p09-23"
+      }
+    },
+    {
+      "key": "p10",
+      "type": "interactive",
+      "title": "纸雀送信看上下",
+      "page": "relative-courier",
+      "widgetType": "relative-courier",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#lesson-reference"
+        },
+        {
+          "say": "纸雀要把信送到红旗上面。红旗在哪一层？"
+        },
+        {
+          "say": "我先看红旗。要是先看纸雀，就可能找错比的位置。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "红旗现在标在中间，向上只要去比它更高的那层。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "纸雀一直往前飞。按住上箭头，它会逐渐飞高。"
+        },
+        {
+          "say": "飞到目标层附近要松开。升得太高也会离开这一层。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "信送进了红旗上面的站台。它和红旗不在同一层。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#lesson-reference"
+        },
+        {
+          "say": "现在从头开始，留心红旗换地方。"
+        },
+        {
+          "say": "每封信先看红旗，再听要往上还是往下，最后让纸雀飞过去。"
+        },
+        {
+          "say": "红旗是记号。请送到红旗上面一层。"
+        },
+        {
+          "say": "先找到红旗。这一封要送到红旗下面一层。"
+        },
+        {
+          "say": "先看看红旗的高度。往上送要更高，往下送要更低。"
+        },
+        {
+          "say": "跟着亮起的站口飞。想一想它在红旗的哪一边。"
+        },
+        {
+          "say": "这关的信都送进了要求的站台。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "w-up": "p10-16",
+        "w-down": "p10-17",
+        "w-hint": "p10-18",
+        "w-help": "p10-19",
+        "w-win": "p10-20"
+      }
+    },
+    {
+      "key": "p11",
+      "type": "quiz",
+      "title": "小检查：去另一个地方找线索",
+      "questions": [
+        {
+          "id": "garden-button-count",
+          "question": "看卡上的扣子，哪个字能表示它们的总数？",
+          "skill": "数词与图片数量",
+          "answer": [
+            "B"
+          ],
+          "analysis": "每个扣子只点一次，最后点到四，数量牌写四。",
+          "options": {
+            "A": {
+              "label": "二",
+              "visual": {
+                "kind": "asset",
+                "image": "number-two",
+                "alt": "二"
+              }
+            },
+            "B": {
+              "label": "四",
+              "visual": {
+                "kind": "asset",
+                "image": "number-four",
+                "alt": "四"
+              }
+            },
+            "C": {
+              "label": "五",
+              "visual": {
+                "kind": "asset",
+                "image": "number-five",
+                "alt": "五"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-buttons-four",
+            "alt": "卡上的扣子"
+          }
+        },
+        {
+          "id": "station-below",
+          "question": "哪张图里的船，比旁边的石桥桥面低？",
+          "skill": "参照物与方位",
+          "answer": [
+            "C"
+          ],
+          "analysis": "找每幅画里的石桥，沿着桥面比一比。船在比桥面低的位置，才符合要求。",
+          "options": {
+            "A": {
+              "label": "船与石桥图甲",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-boat-above",
+                "alt": "船和石桥"
+              }
+            },
+            "B": {
+              "label": "船与石桥图乙",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-boat-aligned",
+                "alt": "船和石桥"
+              }
+            },
+            "C": {
+              "label": "船与石桥图丙",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-boat-below",
+                "alt": "船和石桥"
+              }
+            }
+          }
+        },
+        {
+          "id": "material-soil",
+          "question": "哪张图最能帮助你想起儿歌里的土？",
+          "skill": "金木水火土与生活图像",
+          "answer": [
+            "A"
+          ],
+          "analysis": "小苗长在一块棕色泥土里。杯里是水，玻璃罩里点的是小火苗。",
+          "options": {
+            "A": {
+              "label": "长小苗的土",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-soil",
+                "alt": "长小苗的土"
+              }
+            },
+            "B": {
+              "label": "杯里的清水",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-water",
+                "alt": "杯里的清水"
+              }
+            },
+            "C": {
+              "label": "烛芯上火苗",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-fire",
+                "alt": "烛芯上火苗"
+              }
+            }
+          }
+        },
+        {
+          "id": "writing-three-stroke",
+          "question": "看田字格里的三。哪幅图标出的那一横最短？",
+          "skill": "田字格中的字形与位置",
+          "answer": [
+            "B"
+          ],
+          "analysis": "三的中间一横最短，下边的横最长。",
+          "options": {
+            "A": {
+              "label": "标出上面一横",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-three-top",
+                "alt": "标出上面一横"
+              }
+            },
+            "B": {
+              "label": "标出中间一横",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-three-middle",
+                "alt": "标出中间一横"
+              }
+            },
+            "C": {
+              "label": "标出下面一横",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-three-bottom",
+                "alt": "标出下面一横"
+              }
+            }
+          }
+        }
+      ],
+      "intro": [
+        "听老师说，再看图选择。"
+      ]
+    },
+    {
+      "key": "p12",
+      "type": "slide",
+      "title": "看四幅图，读完整首儿歌",
+      "template": "picture-points",
+      "data": {
+        "title": "看四幅图，读完整首儿歌",
+        "picture": "reading-cues",
+        "points": [
+          "先看数量和材料",
+          "再看天地和日月",
+          "停一停，试着背"
+        ]
+      },
+      "script": [
+        {
+          "say": "这首儿歌有四行。听我每行读完停一下，再跟着读。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左上是果子。点数时，从一顺着数到五。"
+        },
+        {
+          "say": "一二三四五。"
+        },
+        {
+          "say": "右上是小院里的东西。想想门环、长凳、水渠、灯和小苗。"
+        },
+        {
+          "say": "金木水火土。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "左下的画里有地面和天空。从脚下往上，就能看见天。"
+        },
+        {
+          "say": "天地分上下。"
+        },
+        {
+          "say": "右下有太阳和月亮。现在能看见它们，很久以前的人也能看见。"
+        },
+        {
+          "say": "日月照今古。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "先看上面两图，想起数和身边的东西。"
+        },
+        {
+          "say": "再看下面两图，想起天和地、太阳和月亮。"
+        },
+        {
+          "say": "听我刚才停的地方。你也试着读完一行，停一下，再读下一行。"
+        },
+        {
+          "say": "想背时先看四张图。换到下一张图，再想下一行。"
+        },
+        {
+          "say": "请家人听你读一遍，帮你留意有没有漏掉一行。"
+        }
+      ]
+    }
+  ]
+}

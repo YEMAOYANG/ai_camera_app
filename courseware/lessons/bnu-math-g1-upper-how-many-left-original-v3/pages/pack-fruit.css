@@ -1,0 +1,41 @@
+#pack-evidence { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+#pack-evidence[hidden] { display: none; }
+#pack-evidence canvas { position: absolute; inset: 0; }
+#pack-evidence .basket-projection {
+  position: absolute;
+  box-sizing: border-box;
+  min-width: 46px;
+  height: 34px;
+  padding: 2px 6px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #673f2d;
+  border-radius: 6px 6px 13px 13px;
+  background: #ffe7be;
+  transform: translateX(-50%);
+}
+#pack-evidence .basket-projection + .basket-projection {
+  border-color: #275945;
+  background: #e8f5de;
+}
+#pack-evidence .basket-projection[data-active=true] { outline: 2px solid #bd602f; }
+#pack-evidence .basket-projection img { width: 23px; height: 24px; object-fit: contain; }
+#pack-evidence .batch-projection {
+  position: absolute;
+  box-sizing: border-box;
+  min-width: 32px;
+  height: 28px;
+  padding: 2px 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border: 1px solid #785239;
+  border-radius: 6px;
+  background: #fff3cd;
+  transform: translateX(-50%);
+}
+#pack-evidence .batch-projection[hidden] { display: none; }
+#pack-evidence .batch-projection img { width: 15px; height: 19px; object-fit: contain; }

@@ -1,0 +1,165 @@
+{
+  "role": "author",
+  "authorModel": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "sourceFiles": [
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v2/lesson.json",
+      "sha256": "d604414ebd8e1f23992cf8693d3184467d8e84ed3d5a53cf74b65cf5636dabdb"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v2/brief.json",
+      "sha256": "ad1345fd0e469d38cfcb6cead37067292b61b70a6b8f8d47815627ff74edeb11"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v2/official-notes.json",
+      "sha256": "9822e07437b0c55141eae1b347c4427b9deb6b034fadf00fd1c8e2fb39f43b4e"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v2/render_diagrams.py",
+      "sha256": "e4ec07b78d1fd8aaa3c5a5e10445afbcd9877a58eba40b0bc3aabbb63b47721c"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v2/pages/compare-trail.html",
+      "sha256": "8682d0d3a5c6162d629bbc612eecad4917717c8779d66e0ab95fc08034237873"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v2/pages/compare-trail.js",
+      "sha256": "14361ad89504d301670e8d019e52b1b60fb42f5f971ff468ed0f286917bc2d76"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v2/pages/number-depot.html",
+      "sha256": "8682d0d3a5c6162d629bbc612eecad4917717c8779d66e0ab95fc08034237873"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v2/pages/number-depot.js",
+      "sha256": "fb04c595c644397190492a0473ff18b6581e6b281e6991c7c93e81e55130afb1"
+    }
+  ],
+  "trace": {
+    "path": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a2469b-5997-7cb3-94db-5e4469d61206",
+    "sourceWriteCalls": {
+      "official-notes": {
+        "callId": "call_890e32e35a3649d09ba341caf7e741d3",
+        "rawLine": 22284,
+        "rawLineSha256": "fa9d967faf2d6b970b781e75ced2c53ce5145f9e4f39e4f24833ce4e72170e5a",
+        "turnContext": {
+          "turnId": "01a2469b-5997-7cb3-94db-5e4469d61206",
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "rawLine": 22271,
+          "rawLineSha256": "f0acc5dfe91e13d83758275cfd6284c002882c0d75fa65705226a92952e64ca5"
+        }
+      },
+      "first-original-lesson": {
+        "callId": "call_c1fddc735418415787fc77155a1e8a34",
+        "rawLine": 22310,
+        "rawLineSha256": "3b8e6132d07cbabbf7469920127deba43a037faf1f748cf201b2bfc1720065ad",
+        "turnContext": {
+          "turnId": "01a2469b-5997-7cb3-94db-5e4469d61206",
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "rawLine": 22271,
+          "rawLineSha256": "f0acc5dfe91e13d83758275cfd6284c002882c0d75fa65705226a92952e64ca5"
+        }
+      },
+      "frozen-numeral-sequence-cue": {
+        "callId": "call_889d14f457254ea0b7e35c157f992c7b",
+        "rawLine": 22371,
+        "rawLineSha256": "1fb0b2e1125586905f47edbc7e439950f50158f2c50f879d3a03464c8530bed9",
+        "turnContext": {
+          "turnId": "01a2469b-5997-7cb3-94db-5e4469d61206",
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "rawLine": 22271,
+          "rawLineSha256": "f0acc5dfe91e13d83758275cfd6284c002882c0d75fa65705226a92952e64ca5"
+        }
+      },
+      "approved-template-page-source": {
+        "callId": "call_385a73107525496eb196c6ed432d00d4",
+        "rawLine": 22385,
+        "rawLineSha256": "fc7d692b662c808394f5de49cf3cf523da6980366f1166c2e1c88c208f5900a1",
+        "turnContext": {
+          "turnId": "01a2469b-5997-7cb3-94db-5e4469d61206",
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "rawLine": 22271,
+          "rawLineSha256": "f0acc5dfe91e13d83758275cfd6284c002882c0d75fa65705226a92952e64ca5"
+        }
+      },
+      "diagram-renderer": {
+        "callId": "call_7f3fb357c1ca4518bb49eabc8f3cd967",
+        "rawLine": 22406,
+        "rawLineSha256": "63bfe9039a05b17d940ea05fac80369a8e92a4416089eeb3f68ff5a35791efb4",
+        "turnContext": {
+          "turnId": "01a2469b-5997-7cb3-94db-5e4469d61206",
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "rawLine": 22271,
+          "rawLineSha256": "f0acc5dfe91e13d83758275cfd6284c002882c0d75fa65705226a92952e64ca5"
+        }
+      },
+      "geometry-only-quiz-diagram-clarification": {
+        "callId": "call_23e2134c0f93406d9cd44583f819f197",
+        "rawLine": 22435,
+        "rawLineSha256": "1f4ce88a7cc4864f0abd2ce37a94cf26093e500be6dfa9d88b3743ecd7f66c41",
+        "turnContext": {
+          "turnId": "01a2469b-5997-7cb3-94db-5e4469d61206",
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "rawLine": 22271,
+          "rawLineSha256": "f0acc5dfe91e13d83758275cfd6284c002882c0d75fa65705226a92952e64ca5"
+        }
+      },
+      "family-transfer-bridge": {
+        "callId": "call_4749e401a6734f058ddf8318f62ee112",
+        "rawLine": 22688,
+        "rawLineSha256": "c9a43cabc78c615fa17122f00560dd3cffb63e84deb377b53b3483b7aca6d2f8",
+        "turnContext": {
+          "turnId": "01a2469b-5997-7cb3-94db-5e4469d61206",
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "rawLine": 22271,
+          "rawLineSha256": "f0acc5dfe91e13d83758275cfd6284c002882c0d75fa65705226a92952e64ca5"
+        }
+      },
+      "actual-v2-horizontal-result": {
+        "callId": "call_459befa9b70b4fdbb3a3ccfbdc1bf247",
+        "rawLine": 22770,
+        "rawLineSha256": "3b343a830b36680f9cd14aa0a6bcefb02ae46f8c363f5bf4187388b2c112e16c",
+        "turnContext": {
+          "turnId": "01a2469b-5997-7cb3-94db-5e4469d61206",
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "rawLine": 22271,
+          "rawLineSha256": "f0acc5dfe91e13d83758275cfd6284c002882c0d75fa65705226a92952e64ca5"
+        }
+      }
+    }
+  },
+  "independentTextReview": {
+    "model": "gpt-6.1-terra",
+    "role": "independent preflight only, no writing",
+    "result": "frozen text semantically preliminarily reviewed; exact art and real 640, G7 still unresolved"
+  },
+  "firstAuthoringRecord": {
+    "path": "output/courseware-lessons/qingdao-63-math-g1-upper-recognize-eight-nine/original-v1/v1-prevoice-checked/author-first-layout-evidence.json",
+    "sha256": "38890e02923a51d68b52d6d22586b535d3ed88f6a229e458255cf64cad69bda0"
+  },
+  "adjustmentsBeforePaidG7": [
+    "模板箱框高度与重叠修正，不改教材、图义或目标。",
+    "书写过程分句并明确收笔，点数目标及合规格交接补一句；源文本预检保留为初稿版本。",
+    "真实两板来源、41运行素材及2裁件编译归因已冻结。"
+  ],
+  "supersededPrelaunchSource": {
+    "path": "output/courseware-lessons/qingdao-63-math-g1-upper-recognize-eight-nine/original-v1/v1-prevoice-checked/lesson-before-home-bridge.json",
+    "sha256": "ab4f8eb74c4870071b52c3fa743a9b2f5caa4ca49a372effbe66c026e2bf9c90"
+  },
+  "v2ActualVisualRepair": {
+    "priorSourceAuthorshipSha256": "0fa01e6b8844e9e274b5dc9b74e77dc3024b02c33a42753563fa6e28fa553d66",
+    "negativeRealV1GamesStdoutSha256": "38686a270b0d3a6489008221e76453140ad333ba801ae94d142905875f95261d",
+    "priorLessonSha256": "d604414ebd8e1f23992cf8693d3184467d8e84ed3d5a53cf74b65cf5636dabdb",
+    "reason": "在已有真实结果时单行横排数学比较式，保留右侧当前数9；不改变既有条件、控件和台词。"
+  }
+}

@@ -121,6 +121,7 @@ def audit_body(body, media_dir, *, viewports=VIEWPORTS, run_chrome=None, work_di
     pages = []
     ran_sizes = set()
     with tempfile.TemporaryDirectory(dir=work_dir) as temporary:
+        profile = Path(temporary).resolve() / 'chrome-profile'
         for index, scene in enumerate(body.get('scenes', []), 1):
             if scene.get('type') != 'interactive':
                 continue
@@ -130,7 +131,10 @@ def audit_body(body, media_dir, *, viewports=VIEWPORTS, run_chrome=None, work_di
                 try:
                     path = Path(temporary) / 'harness.html'
                     path.write_text(build_harness(scene, media_dir, size), encoding='utf-8')
-                    args = [chrome, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--allow-file-access-from-files', '--autoplay-policy=no-user-gesture-required', f'--window-size={width},{height}', '--virtual-time-budget=30000', '--dump-dom', path.as_uri()]
+                    args = [chrome, '--headless=new', f'--user-data-dir={profile}', '--disable-gpu',
+                            '--hide-scrollbars', '--no-first-run', '--allow-file-access-from-files',
+                            '--autoplay-policy=no-user-gesture-required', f'--window-size={width},{height}',
+                            '--virtual-time-budget=30000', '--dump-dom', path.as_uri()]
                     ran_sizes.add(size)
                     code, stdout, stderr = run(args, 90)
                     result.update(parse_result(stdout))

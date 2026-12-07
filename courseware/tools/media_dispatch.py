@@ -525,7 +525,10 @@ class RecordedPost:
             http_reason = None
             try:
                 try:
-                    status, body = self.post(url, payload)
+                    scope = (voice._recorded_post_scope(claim_path, url, payload)
+                             if url.endswith('/api/generate/tts') else nullcontext())
+                    with scope:
+                        status, body = self.post(url, payload)
                 except urllib.error.HTTPError as exc:
                     status, body = exc.code, exc.read()
                     http_reason = str(exc.reason)

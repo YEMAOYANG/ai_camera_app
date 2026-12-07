@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "mira.courseware.image-atlas-receipt.v1",
+  "atlasId": "egg-one-raster-cut",
+  "background": "transparent",
+  "sheetPixels": [
+    1254,
+    1254
+  ],
+  "actualReturn": {
+    "path": "art-source/egg-token-imagegen-return.json",
+    "sha256": "4ce2ee5f2ae82d6ceb19997cee51ed31b3c35fe2c1aa1d906d412286fe85e736"
+  },
+  "assets": [
+    {
+      "assetKey": "egg-token",
+      "path": "assets/egg-token-imagegen.png",
+      "sha256": "608faa74796d78c89c95f3b886765171ec678b8f2b2d1b03ac94bb9b8f21dacd",
+      "source": "Codex built-in image_gen",
+      "prompt": "Create a single isolated, upright whole chicken egg inventory sprite for a Chinese first-grade counting game. The two supplied sheets are reference-only for the same quiet handmade paper-cut / matte gouache palette and fine paper grain; do not reproduce any cars, people, scenery or existing objects. One unmistakable egg only, seen straight on with slightly narrower pointed top and rounded lower end, pale golden cream eggshell and a subtle warm ochre silhouette edge, with high edge contrast on the light tan orchard. Preserve one clearly readable, unobstructed silhouette when viewed at 25 pixels tall. Center the whole object vertically in a square transparent RGBA canvas with approximately 12% transparent margin on each edge. No second egg, shell cracks, writing, badge, decoration, backdrop, ground plane or surrounding drop shadow. The entire egg must fit with no cropping. Genuinely transparent background, alpha outside the egg.",
+      "promptSha256": "5bdbbeabf0df295dfb8e2a022276d7d3464aeb4deac5b3e1317e7e52bd84b05c",
+      "generatedSource": "art-source/egg-token-original.png",
+      "generatedSourceSha256": "32bd141cda80b5f8a6851df00a350b2451f5e10be49ce9caf1bd04a8d6e475aa",
+      "sourceCrop": [
+        60,
+        80,
+        1180,
+        1200
+      ],
+      "width": 1120,
+      "height": 1120
+    }
+  ]
+}

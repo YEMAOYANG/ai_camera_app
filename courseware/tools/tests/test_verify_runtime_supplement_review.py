@@ -137,6 +137,46 @@ class RuntimeArtifactBoundaryReviewTests(unittest.TestCase):
                                      media=media or fixture['work'] / 'media',
                                      teaching=True, speech_context_version=3)
 
+    def test_slide_auxiliary_metadata_is_bound_but_is_not_a_model_claim(self):
+        fixture = self.fixture()
+        brief = fixture['source'] / 'brief.json'
+        feature = {'height': 18, 'width': 20, 'area': 158}
+        check = {'id': 'picture-line', 'phase': 'slide-initial', 'baselineSha256': '5' * 64,
+                 'passed': True, 'geometry': {}, 'feature': feature, 'baselineFeature': feature}
+        report = fixture['receipt']
+        observation = report['observations'][0]
+        observation['criticalVisualChecks'] = {'passed': True, 'checks': [check]}
+        declared = {'id': check['id'], 'phase': check['phase'], 'sceneId': 'scene-intro',
+                    'baseline': {'sha256': check['baselineSha256']}}
+        brief.write_text(json.dumps({'criticalVisualChecks': [declared]}))
+        snapshot = source_snapshot(fixture['source'], fixture['work'])
+        report['sourceBinding'].update(files=snapshot, snapshotSha256=runtime.digest(runtime.canonical(snapshot)))
+        fixture['receipt_path'].write_text(json.dumps(report))
+        bundle = self.bundle(fixture)
+        self.assertEqual(runtime._read_ref(bundle.root, bundle.manifest['inputs']['receipt']),
+                         fixture['receipt_path'].read_bytes())
+        self.assertNotIn('criticalVisualChecks', bundle.manifest['modelCaptures']['scene-intro:initial'])
+        for mutation, error in (
+            ({'baselineSha256': '6' * 64}, 'auxiliary_slide_declarations_changed'),
+            ({'unknownExtension': True}, 'auxiliary_slide_check_invalid'),
+            ({'passed': False}, 'auxiliary_slide_check_invalid'),
+        ):
+            original = dict(check)
+            check.update(mutation)
+            fixture['receipt_path'].write_text(json.dumps(report))
+            with self.assertRaisesRegex(ValueError, error):
+                self.bundle(fixture, out=self.root / 'invalid')
+            check.clear()
+            check.update(original)
+        observation['type'] = 'game'
+        fixture['receipt_path'].write_text(json.dumps(report))
+        with self.assertRaisesRegex(ValueError, 'auxiliary_slide_checks_invalid'):
+            self.bundle(fixture, out=self.root / 'invalid')
+        observation.update(type='slide', sceneId='scene-other')
+        fixture['receipt_path'].write_text(json.dumps(report))
+        with self.assertRaisesRegex(ValueError, 'auxiliary_slide_source_changed'):
+            self.bundle(fixture, out=self.root / 'invalid')
+
     def test_selected_speech_adds_only_explicit_private_silent_runtime_context(self):
         fixture = self.fixture()
         supplement = self.bundle(fixture)
@@ -310,6 +350,76 @@ class RuntimeArtifactBoundaryReviewTests(unittest.TestCase):
                 finally:
                     if out.exists():
                         shutil.rmtree(out)
+
+    def descriptor_fixture(self):
+        f = self.fixture()
+        game = next(scene for scene in f['draft']['body']['scenes'] if scene.get('type') == 'interactive')
+        stage = f['draft']['body']['stage']['id']
+        html = '<script>K.game(K.gameTemplates.wordBubbles({asset:"/api/classroom-media/' + stage + '/file.png"}))</script>'
+        game['content']['html'] = html
+        draft_path = f['work'] / 'draft.json'
+        draft_path.write_text(json.dumps(f['draft']))
+        f['body_path'].write_text(json.dumps(f['body']))
+        report = f['receipt']
+        b = report['sourceBinding']
+        draft_bytes = draft_path.read_bytes()
+        b['draft'].update(byteSize=len(draft_bytes), sha256=runtime.digest(draft_bytes))
+        b['files'] = source_snapshot(f['source'], f['work'])
+        b['snapshotSha256'] = runtime.digest(runtime.canonical(b['files']))
+        fixture_sha = runtime.digest(runtime.canonical({'schemaVersion': runtime.IMAGE_SCHEMA, 'draft': b['draft'],
+                                                       'notes': b['notes'], 'source': b['files']}))
+        room = 'tbpub_' + fixture_sha[:24]
+        fields = {'schemaVersion': 'mira.textbook.student-activity-controls.v1', 'releaseSha256': fixture_sha,
+                  'contentSha256': runtime.digest(html.replace('/' + stage + '/', '/' + room + '/').encode()),
+                  'template': 'wordBubbles', 'version': 1}
+        status = {'status': 200, 'contentType': 'application/json; charset=utf-8'}
+        witness = {'sceneId': game['id'], 'expected': fields.copy(), 'actual': fields.copy(),
+                   'descriptor': fields.copy(), 'browserJsonReads': [{'status': 200, 'jsonError': 'body evicted'}],
+                   'gateway': [status.copy()], 'completedBrowser': [status.copy()],
+                   'href': f'http://127.0.0.1:4567/api/classroom?id={room}&scene={game["id"]}',
+                   'status': 200, 'method': 'GET', 'responseSha256': 'd' * 64, 'equivalentCompletedGets': 1}
+        initial = deepcopy(report['observations'][0]['initial'])
+        initial['renderChain'] = True
+        initial['profile'].update(mode='private-student-web-equivalent')
+        initial['profile']['frames'].insert(0, {'childViewport': [448, 192], 'classroomIframe': False})
+        observation = {'sceneId': game['id'], 'type': 'game', 'execution': 'autopilot', 'ok': True,
+                       'initial': initial, 'firstResult': None, 'descriptorWitness': witness}
+        report['observations'].append(observation)
+        f['receipt_path'].write_text(json.dumps(report))
+        return f, observation, witness
+
+    def test_descriptor_witness_portable_roundtrip_preserves_original_observation_bytes(self):
+        f, observation, _ = self.descriptor_fixture()
+        bundle = self.bundle(f)
+        raw = f['receipt_path'].read_bytes()
+        self.assertEqual((bundle.root / bundle.manifest['inputs']['receipt']['path']).read_bytes(), raw)
+        self.assertEqual(runtime.load_bundle(bundle.root, f['body'], f['notes']).manifest, bundle.manifest)
+        self.assertNotIn('descriptorWitness', json.dumps(bundle.manifest['modelCaptures']))
+        self.assertEqual(runtime._collector(f['receipt'])[(observation['sceneId'], 'initial')][1], 'autopilot')
+
+    def test_descriptor_witness_rejects_wrong_get_shape_and_authored_content(self):
+        f, observation, original = self.descriptor_fixture()
+        for key, replacement, regex in [
+            ('sceneId', 'scene-elsewhere', 'descriptor_witness_invalid'),
+            ('responseSha256', 'invalid', 'descriptor_witness_invalid'),
+            ('actual', {**original['actual'], 'version': True}, 'descriptor_witness_mismatch'),
+            ('href', original['href'] + '&scene=scene-other', 'descriptor_request_changed'),
+            ('completedBrowser', [], 'descriptor_completion_changed'),
+        ]:
+            with self.subTest(key=key):
+                observation['descriptorWitness'] = {**original, key: replacement}
+                with self.assertRaisesRegex(ValueError, regex):
+                    runtime._collector(f['receipt'])
+        observation['descriptorWitness'] = original
+        observation['unknown'] = True
+        with self.assertRaisesRegex(ValueError, 'unrecognized_collector_extension'):
+            runtime._collector(f['receipt'])
+        del observation['unknown']
+        bad = {**original['descriptor'], 'contentSha256': 'e' * 64}
+        observation['descriptorWitness'] = {**original, 'actual': bad, 'expected': bad, 'descriptor': bad}
+        runtime._collector(f['receipt'])
+        with self.assertRaisesRegex(ValueError, 'descriptor_authored_content_changed'):
+            runtime._setup_bindings(f['receipt'], f['draft'])
 
     def test_a_second_real_receipt_snapshot_and_png_cannot_be_pasted_onto_first_body(self):
         first, second = self.fixture('A'), self.fixture('B')

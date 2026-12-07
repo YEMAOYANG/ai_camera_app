@@ -1,0 +1,1115 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "课间",
+  "description": "两课时。用分组、填格和图意算式学习8和9的加减。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用图和物品把每一步数学理由讲清。"
+    }
+  },
+  "images": {
+    "recess-count-token": {
+      "file": "assets/recess-count-token.png"
+    },
+    "recess-eight-fill": {
+      "file": "assets/recess-eight-fill.png"
+    },
+    "recess-eight-other-groups": {
+      "file": "assets/recess-eight-other-groups.png"
+    },
+    "recess-eight-table": {
+      "file": "assets/recess-eight-table.png"
+    },
+    "recess-group-3-5": {
+      "file": "assets/recess-group-3-5.png"
+    },
+    "recess-group-3-6": {
+      "file": "assets/recess-group-3-6.png"
+    },
+    "recess-group-3-7": {
+      "file": "assets/recess-group-3-7.png"
+    },
+    "recess-nine-fill": {
+      "file": "assets/recess-nine-fill.png"
+    },
+    "recess-nine-grid": {
+      "file": "assets/recess-nine-grid.png"
+    },
+    "recess-nine-table": {
+      "file": "assets/recess-nine-table.png"
+    },
+    "recess-round-4": {
+      "file": "assets/recess-round-4.png"
+    },
+    "recess-round-5": {
+      "file": "assets/recess-round-5.png"
+    },
+    "recess-round-6": {
+      "file": "assets/recess-round-6.png"
+    },
+    "recess-square-5": {
+      "file": "assets/recess-square-5.png"
+    },
+    "recess-square-6": {
+      "file": "assets/recess-square-6.png"
+    },
+    "recess-square-7": {
+      "file": "assets/recess-square-7.png"
+    },
+    "recess-school-opener": {
+      "file": "assets/recess-school-opener.png"
+    },
+    "recess-school-math": {
+      "file": "assets/recess-school-math.png"
+    },
+    "recess-home-math": {
+      "file": "assets/recess-home-math.png"
+    },
+    "recess-court-backdrop": {
+      "file": "assets/recess-court-backdrop.png"
+    },
+    "recess-marble-backdrop": {
+      "file": "assets/recess-marble-backdrop.png"
+    },
+    "recess-court-cart": {
+      "file": "assets/recess-court-cart.png"
+    },
+    "recess-marble": {
+      "file": "assets/recess-marble.png"
+    },
+    "recess-court-reward": {
+      "file": "assets/recess-court-reward.png"
+    },
+    "recess-marble-reward": {
+      "file": "assets/recess-marble-reward.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "join-two-roles",
+      "type": "slide",
+      "title": "两组人合起来",
+      "template": "picture-points",
+      "data": {
+        "title": "两组人合起来",
+        "picture": "recess-school-math",
+        "points": [
+          "先分组",
+          "添两个",
+          "从总数去一组"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                34,
+                98,
+                932,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "跳绳的人站一组，摇绳的人站一组。"
+        },
+        {
+          "say": "图上绿点有六个，橙点有两个。每人只数一次。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "求一共有几个，就把两组人数合起来。"
+        },
+        {
+          "say": "从六接着数七、八，所以六加二等于八。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "八是全部人数，两个摇绳的人是其中一组。"
+        },
+        {
+          "say": "知道总数和这一组，八减二，剩下六个跳绳。"
+        }
+      ]
+    },
+    {
+      "key": "change-how-to-group",
+      "type": "slide",
+      "title": "换个角度分八人",
+      "template": "picture-points",
+      "data": {
+        "title": "换个角度分八人",
+        "picture": "recess-eight-other-groups",
+        "points": [
+          "换个分法",
+          "看所问组",
+          "两个数对应"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                34,
+                98,
+                932,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "还是八人，我们换个角度看他们的衣着。"
+        },
+        {
+          "say": "用方块代表人，这次一组有三个，另一组有五个。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "三加五得到八，因为两组正好是所有人。"
+        },
+        {
+          "say": "如果问五人那组，先找总数，再去掉已知的三人。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "八减三等于五。八和三、五在图上都能指到。"
+        },
+        {
+          "say": "把三人和五人重新合起来，还应该是八人。"
+        }
+      ]
+    },
+    {
+      "key": "ordered-eight",
+      "type": "slide",
+      "title": "八个怎样有序分",
+      "template": "picture-points",
+      "data": {
+        "title": "八个怎样有序分",
+        "picture": "recess-eight-table",
+        "points": [
+          "从空开始",
+          "每次挪一个",
+          "同列是多少"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                34,
+                98,
+                932,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "表头八是总数。每一列的上、下数是一种分法。"
+        },
+        {
+          "say": "先让第一组空着，第二组放八个。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "从第二组往第一组挪一个，看上下怎样变。"
+        },
+        {
+          "say": "上面从零到一，下面从八到七，合起来还是八。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "沿表一列列走，上面每次多一，下面每次少一。"
+        },
+        {
+          "say": "最后八个都到了第一组，下组是零。这样不漏分法。"
+        }
+      ]
+    },
+    {
+      "key": "fill-to-eight",
+      "type": "slide",
+      "title": "画到刚好八个",
+      "template": "picture-points",
+      "data": {
+        "title": "画到刚好八个",
+        "picture": "recess-eight-fill",
+        "points": [
+          "目标是八",
+          "补足空位",
+          "验算"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                34,
+                98,
+                932,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这一排准备摆八块，先涂好的方块有两个。"
+        },
+        {
+          "say": "空的地方也有位置，但先不把它们算进两个。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "从八个格的位置里去掉两个已涂格，剩六个空位。"
+        },
+        {
+          "say": "所以要再画六块，画一个，就只点一次。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两个和补上的六个合起来，二加六等于八。"
+        },
+        {
+          "say": "要是多画或少画一个，再数总量就不会等于八。"
+        }
+      ]
+    },
+    {
+      "key": "share-eight",
+      "type": "interactive",
+      "title": "把八个分进两篮",
+      "page": "share-eight",
+      "widgetType": "orchardCatch",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "两个篮子合起来有八个位置。我们想办法分两组。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "第一串有三个，左篮也是三个空位，正好装下。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用左右键把小车移到落点。想换篮就按换篮。"
+        },
+        {
+          "say": "整串一块儿进篮，数够了就到另一边接下一串。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "左篮现在正好三个。两边共八个，右边还得装五个。"
+        },
+        {
+          "say": "先听口令，数一数空位，再动手接。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "两篮合起来是八，拿到整束先数再接。"
+        },
+        {
+          "say": "先看要落哪边，再把小车移过去。"
+        },
+        {
+          "say": "数一数篮里还空几格，整束要放得下。"
+        },
+        {
+          "say": "两只篮子的空格刚好填满了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "share-eight-13",
+        "hint": "share-eight-14",
+        "help": "share-eight-15",
+        "praise": "share-eight-16"
+      },
+      "startImage": "recess-school-opener"
+    },
+    {
+      "key": "nine-square",
+      "type": "slide",
+      "title": "九格涂色分两组",
+      "template": "picture-points",
+      "data": {
+        "title": "九格涂色分两组",
+        "picture": "recess-nine-grid",
+        "points": [
+          "整体是九格",
+          "四格与五格",
+          "用加想减"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                34,
+                98,
+                932,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "把方格一行行点一遍，三排合起来共有九格。"
+        },
+        {
+          "say": "颜色变了，格子还在，九表示所有方格。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图上有四格涂了色，剩下五格没有涂色。"
+        },
+        {
+          "say": "涂色和没涂色是两组，四加五等于九。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "只数没涂色的部分，用九减去已经涂色的四格。"
+        },
+        {
+          "say": "想四加五等于九，就知道九减四等于五。"
+        }
+      ]
+    },
+    {
+      "key": "ordered-nine",
+      "type": "slide",
+      "title": "依次移动一个",
+      "template": "picture-points",
+      "data": {
+        "title": "依次移动一个",
+        "picture": "recess-nine-table",
+        "points": [
+          "先都放右边",
+          "逐列走",
+          "把两组加回去"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                34,
+                98,
+                932,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "九支笔分两个笔筒，表上每一列是一种分法。"
+        },
+        {
+          "say": "第一列上面是零，下面是九，表示笔都在右边。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "一支笔移过去后，左边多一支，右边少一支。"
+        },
+        {
+          "say": "移过一支是一个和八个；再移一支是两个和七个。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "表上每走一列都这样搬，最后左边是九，右边是零。"
+        },
+        {
+          "say": "选任一列把两组加回去，都应该得到原来的九。"
+        }
+      ]
+    },
+    {
+      "key": "fill-to-nine",
+      "type": "slide",
+      "title": "从五个补到九个",
+      "template": "picture-points",
+      "data": {
+        "title": "从五个补到九个",
+        "picture": "recess-nine-fill",
+        "points": [
+          "先看总数",
+          "确定缺数",
+          "换个说法"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                34,
+                98,
+                932,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "任务要摆九块，已经摆好并涂色的有五块。"
+        },
+        {
+          "say": "我们想补的是剩下的空格，原来那五块不能重数。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "从九里面去掉已知的五个，空位还有四个。"
+        },
+        {
+          "say": "指着空位，一个位置只补一块，再数数一共几块。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "五加四等于九。也能用九减五等于四来解释。"
+        },
+        {
+          "say": "图是同一张图，问题换了，算式的意思就跟着换。"
+        }
+      ]
+    },
+    {
+      "key": "pair-nine",
+      "type": "interactive",
+      "title": "开弹珠找凑九伙伴",
+      "page": "pair-nine",
+      "widgetType": "magnetMarbles",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "上面是目标九，下面弹珠给出这一次的一个部分。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "第一枚弹珠是二。要拼九，用九减二，缺七。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按左右键对准七，再按发射；弹珠飞行中还能微调。"
+        },
+        {
+          "say": "碰到合适的目标才记作一次配对，先想好再发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "二和七合起来是九，七的靶刚才被成功配掉。"
+        },
+        {
+          "say": "轮到你。每枚新弹珠都先算缺的数。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "想这次的弹珠和哪个数合起来是九。"
+        },
+        {
+          "say": "先用九减去弹珠的数，再找靶。"
+        },
+        {
+          "say": "试把两个数加回去，确认总数正好是九。"
+        },
+        {
+          "say": "这一轮的弹珠都配到了凑九伙伴。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "pair-nine-13",
+        "hint": "pair-nine-14",
+        "help": "pair-nine-15",
+        "praise": "pair-nine-16"
+      },
+      "startImage": "recess-marble-backdrop"
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "听题，看图选",
+      "intro": [
+        "听完再看三张图。可以用手逐个指着数。"
+      ],
+      "questions": [
+        {
+          "id": "complete-eight",
+          "question": "已经有三个圆片，哪张图可以补到八个？",
+          "skill": "已知整体8与一个部分求另一部分",
+          "answer": [
+            "B"
+          ],
+          "analysis": "八个里面去掉已有的三个，还缺五个圆片，三个和五个合成八。",
+          "options": {
+            "A": {
+              "label": "四个圆片",
+              "visual": {
+                "kind": "asset",
+                "image": "recess-round-4",
+                "alt": "四个圆片"
+              }
+            },
+            "B": {
+              "label": "五个圆片",
+              "visual": {
+                "kind": "asset",
+                "image": "recess-round-5",
+                "alt": "五个圆片"
+              }
+            },
+            "C": {
+              "label": "六个圆片",
+              "visual": {
+                "kind": "asset",
+                "image": "recess-round-6",
+                "alt": "六个圆片"
+              }
+            }
+          }
+        },
+        {
+          "id": "choose-nine-groups",
+          "question": "哪张图的两组小方块合起来是九个？",
+          "skill": "按图片分组核对总数9",
+          "answer": [
+            "C"
+          ],
+          "analysis": "第三张是三个和六个，两个小组合起来正好九个。",
+          "options": {
+            "A": {
+              "label": "左三右七",
+              "visual": {
+                "kind": "asset",
+                "image": "recess-group-3-7",
+                "alt": "左三右七"
+              }
+            },
+            "B": {
+              "label": "左三右五",
+              "visual": {
+                "kind": "asset",
+                "image": "recess-group-3-5",
+                "alt": "左三右五"
+              }
+            },
+            "C": {
+              "label": "左三右六",
+              "visual": {
+                "kind": "asset",
+                "image": "recess-group-3-6",
+                "alt": "左三右六"
+              }
+            }
+          }
+        },
+        {
+          "id": "remaining-from-nine",
+          "question": "有九块，拿走四块，哪张图表示剩下的？",
+          "skill": "从总量9减去已知部分",
+          "answer": [
+            "A"
+          ],
+          "analysis": "九减去四还剩五块。也可以想，四块和五块合起来是九块。",
+          "options": {
+            "A": {
+              "label": "五块",
+              "visual": {
+                "kind": "asset",
+                "image": "recess-square-5",
+                "alt": "五块"
+              }
+            },
+            "B": {
+              "label": "六块",
+              "visual": {
+                "kind": "asset",
+                "image": "recess-square-6",
+                "alt": "六块"
+              }
+            },
+            "C": {
+              "label": "七块",
+              "visual": {
+                "kind": "asset",
+                "image": "recess-square-7",
+                "alt": "七块"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "home-transfer",
+      "type": "slide",
+      "title": "把分法讲给家人",
+      "template": "picture-points",
+      "data": {
+        "title": "把分法讲给家人",
+        "picture": "recess-home-math",
+        "points": [
+          "点清总量",
+          "解释一加一减",
+          "用实物再做"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                34,
+                98,
+                932,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这张图把九块分成两组，左边二块、右边七块。"
+        },
+        {
+          "say": "两个部分合在一起，二加七就得到九。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "如果挡住左边，整体还是九，先去掉看得见的七。"
+        },
+        {
+          "say": "用九减七得到二，跟左边挡住的数一样。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "回家找八个小东西，再换九个，分别分成两堆。"
+        },
+        {
+          "say": "每次挪一个，讲清哪边变多，哪边变少，什么没变。"
+        }
+      ]
+    }
+  ]
+}

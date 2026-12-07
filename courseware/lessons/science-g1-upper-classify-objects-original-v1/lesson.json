@@ -1,0 +1,839 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "物体的分类",
+  "description": "观察特征、选定标准并实际归组。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小科老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#287B94",
+      "persona": "清楚自然，先请孩子看，再用证据说原因。"
+    }
+  },
+  "images": {
+    "observe-board": {
+      "file": "assets/observe-board.png"
+    },
+    "change-board": {
+      "file": "assets/change-board.png"
+    },
+    "audit-board": {
+      "file": "assets/audit-board.png"
+    },
+    "length-board": {
+      "file": "assets/length-board.png"
+    },
+    "family-board": {
+      "file": "assets/family-board.png"
+    },
+    "blue-pencil": {
+      "file": "assets/blue-pencil.png"
+    },
+    "orange-pencil": {
+      "file": "assets/orange-pencil.png"
+    },
+    "green-pencil": {
+      "file": "assets/green-pencil.png"
+    },
+    "blue-case": {
+      "file": "assets/blue-case.png"
+    },
+    "orange-case": {
+      "file": "assets/orange-case.png"
+    },
+    "green-case": {
+      "file": "assets/green-case.png"
+    },
+    "quiz-rule-colour-a": {
+      "file": "assets/quiz-rule-colour-a.png"
+    },
+    "quiz-rule-colour-b": {
+      "file": "assets/quiz-rule-colour-b.png"
+    },
+    "quiz-rule-colour-c": {
+      "file": "assets/quiz-rule-colour-c.png"
+    },
+    "quiz-new-rule-a": {
+      "file": "assets/quiz-new-rule-a.png"
+    },
+    "quiz-new-rule-b": {
+      "file": "assets/quiz-new-rule-b.png"
+    },
+    "quiz-new-rule-c": {
+      "file": "assets/quiz-new-rule-c.png"
+    },
+    "quiz-missing-a": {
+      "file": "assets/quiz-missing-a.png"
+    },
+    "quiz-missing-b": {
+      "file": "assets/quiz-missing-b.png"
+    },
+    "quiz-missing-c": {
+      "file": "assets/quiz-missing-c.png"
+    },
+    "quiz-length-a": {
+      "file": "assets/quiz-length-a.png"
+    },
+    "quiz-length-b": {
+      "file": "assets/quiz-length-b.png"
+    },
+    "quiz-length-c": {
+      "file": "assets/quiz-length-c.png"
+    },
+    "quiz-home-a": {
+      "file": "assets/quiz-home-a.png"
+    },
+    "quiz-home-b": {
+      "file": "assets/quiz-home-b.png"
+    },
+    "quiz-home-c": {
+      "file": "assets/quiz-home-c.png"
+    },
+    "box-top": {
+      "file": "assets/box-top.png"
+    },
+    "box-side": {
+      "file": "assets/box-side.png"
+    },
+    "eraser-top": {
+      "file": "assets/eraser-top.png"
+    },
+    "eraser-side": {
+      "file": "assets/eraser-side.png"
+    },
+    "case-top": {
+      "file": "assets/case-top.png"
+    },
+    "case-side": {
+      "file": "assets/case-side.png"
+    },
+    "game-match-cover": {
+      "file": "assets/game-match-cover.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "observe",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "先看物体的特征",
+      "data": {
+        "title": "先看物体的特征",
+        "picture": "observe-board",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                40,
+                105,
+                920,
+                425
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这些文具混在一起。你想把哪两件放在一起？"
+        },
+        {
+          "say": "蓝笔和橙笔颜色不同，两支都能画线。"
+        },
+        {
+          "say": "蓝笔和蓝盒都是蓝色，盒子用来装东西。"
+        },
+        {
+          "say": "想找画线的东西时，可以先按用途分。"
+        },
+        {
+          "say": "找收纳东西的物品时，可以把盒子找出来。"
+        },
+        {
+          "say": "先说你按什么找，别一会儿看颜色，一会儿看用途。"
+        }
+      ]
+    },
+    {
+      "key": "change-rule",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "换个标准，再分一次",
+      "data": {
+        "title": "换个标准，再分一次",
+        "picture": "change-board",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                40,
+                105,
+                920,
+                425
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左右画的是同样四件东西。你可以对一对角上的小标记。"
+        },
+        {
+          "say": "左图按颜色分，蓝笔和蓝盒同组，橙笔和橙盒同组。"
+        },
+        {
+          "say": "右图按用途分，两支笔同组，两只盒子同组。"
+        },
+        {
+          "say": "看蓝笔的小标记。它在左图挨着蓝盒，在右图挨着橙笔。换了标准，它的同伴也换了。"
+        },
+        {
+          "say": "四件东西都没有换。变的是我们选来分组的特征。"
+        },
+        {
+          "say": "如果想找一件蓝色的东西，按颜色分就容易找。"
+        }
+      ]
+    },
+    {
+      "key": "audit",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "查一查，分全了吗",
+      "data": {
+        "title": "查一查，分全了吗",
+        "picture": "audit-board",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                40,
+                105,
+                920,
+                425
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "上面是原来的四张卡。斜纹、圆点、井字、波浪各有一张。"
+        },
+        {
+          "say": "看中间这次摆法。圆点卡出现了两次，波浪卡没摆进去。"
+        },
+        {
+          "say": "看下面改好的一次。少摆一张圆点卡，补上波浪卡。"
+        },
+        {
+          "say": "把上面四张和下面逐张对照。每张都找到一次，这回没有漏放，也没有重放。"
+        },
+        {
+          "say": "只数两排都是四张，还不能知道卡片全不全。"
+        },
+        {
+          "say": "一件一件对照，才看得见哪张少了，哪张多了。"
+        }
+      ]
+    },
+    {
+      "key": "sort",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "sort",
+      "title": "把文具送到同类处",
+      "startImage": "game-match-cover",
+      "script": [
+        {
+          "say": "先按用途找同一类，听到新一关再核是什么标准。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "先看样品有什么用途，再沿着空地把同类推过去。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先看我要推的笔。看托盘里的样品，哪个和它一样能画线？"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才那支笔放进了同类托盘。两支笔颜色可以不同，用途相同就能进这组。"
+        },
+        {
+          "say": "轮到你了。每一关先看参照，再搬物品。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "这一关按用途，把画线和收纳的物件分别送到同类处。"
+        },
+        {
+          "say": "这次只看颜色。一个颜色相同的托盘才接得住。"
+        },
+        {
+          "say": "继续只按颜色归放。每个物件都要归组。"
+        },
+        {
+          "say": "先停一下，对一对托盘样品。"
+        },
+        {
+          "say": "听清这关的标准，再拿一件和样品比较。"
+        },
+        {
+          "say": "这一关所有物件都放进同类托盘了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal-1": "sort-11",
+        "goal-2": "sort-12",
+        "goal-3": "sort-13",
+        "hint": "sort-14",
+        "help": "sort-15",
+        "praise": "sort-16"
+      }
+    },
+    {
+      "key": "same-reference",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "跟同一条带子比",
+      "data": {
+        "title": "跟同一条带子比",
+        "picture": "length-board",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                40,
+                105,
+                920,
+                425
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这三件东西都从左边同一条线开始。上面深色带子是共同参照。"
+        },
+        {
+          "say": "看第一件的右端，还没到参照的右端，它比参照短。"
+        },
+        {
+          "say": "第二件正好和参照在右端齐平，它和参照一样长。"
+        },
+        {
+          "say": "第三件的右端超过了参照，它比参照长。"
+        },
+        {
+          "say": "看右边留下的分类记录。蓝条在短的一格，橙条在一样长的一格。"
+        },
+        {
+          "say": "紫条放长的一格。每件都只记一次。"
+        },
+        {
+          "say": "要是左端没对齐，只看右端可能比错。"
+        },
+        {
+          "say": "每次先用同一条起线，再看右端停在哪里。"
+        }
+      ]
+    },
+    {
+      "key": "pair",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "pair",
+      "title": "给样品找同类",
+      "startImage": "game-match-cover",
+      "script": [
+        {
+          "say": "这一轮按用途给样品找同类。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "先比它们能做什么。一个能画线，另一个用来收纳。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "我的样品能画线。上面有两种物件，瞄准另一件能画线的。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才配成的一对用途相同。颜色相近也要再看用途。"
+        },
+        {
+          "say": "轮到你了。继续观察样品和物件的用途。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "按用途，给样品找另一件能画线的文具。"
+        },
+        {
+          "say": "按用途，找另一件可以收纳文具的盒子。"
+        },
+        {
+          "say": "观察每件新样品，找用途相同的一件。"
+        },
+        {
+          "say": "再看样品能做什么。"
+        },
+        {
+          "say": "看画线的笔尖，或收纳东西的盒盖。"
+        },
+        {
+          "say": "这一关，样品都配到了用途相同的物件。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal-1": "pair-11",
+        "goal-2": "pair-12",
+        "goal-3": "pair-13",
+        "hint": "pair-14",
+        "help": "pair-15",
+        "praise": "pair-16"
+      }
+    },
+    {
+      "key": "feature-photo",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "feature-photo",
+      "startImage": "box-top",
+      "title": "观察后再按特征分",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "photo-goal": "feature-photo-11",
+        "photo-top": "feature-photo-12",
+        "photo-side": "feature-photo-13",
+        "photo-hint": "feature-photo-14",
+        "photo-help": "feature-photo-15",
+        "photo-praise": "feature-photo-16"
+      },
+      "observationCard": {
+        "title": "分类前的物体观察",
+        "familyTask": "和家长一起挑物品，先说一个分类依据，再从合适方向观察，实际分一分并复查。",
+        "levels": [
+          {
+            "label": "蓝色笔盒",
+            "trials": [
+              {
+                "id": "compare-views",
+                "label": "蓝色笔盒",
+                "top": {
+                  "box-top": {
+                    "label": "从上看见长盖轮廓",
+                    "image": "box-top"
+                  }
+                },
+                "side": {
+                  "box-side": {
+                    "label": "从侧面看见盒壁",
+                    "image": "box-side"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "橙色橡皮",
+            "trials": [
+              {
+                "id": "compare-views",
+                "label": "橙色橡皮",
+                "top": {
+                  "eraser-top": {
+                    "label": "从上看见橡皮外轮廓",
+                    "image": "eraser-top"
+                  }
+                },
+                "side": {
+                  "eraser-side": {
+                    "label": "从侧面看见橡皮厚度",
+                    "image": "eraser-side"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "扁笔袋",
+            "trials": [
+              {
+                "id": "compare-views",
+                "label": "扁笔袋",
+                "top": {
+                  "case-top": {
+                    "label": "从上看见宽面",
+                    "image": "case-top"
+                  }
+                },
+                "side": {
+                  "case-side": {
+                    "label": "从侧面看见扁轮廓",
+                    "image": "case-side"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "script": [
+        {
+          "say": "选分类标准前，先看看哪一个方向能看清想找的特征。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先看取景提示。从上方看清长盖的轮廓。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "移动取景框。等图和提示方向一致，物体落在框内时拍照。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才拍的是上方，能看长盖轮廓。盒壁要从侧面看。"
+        },
+        {
+          "say": "轮到你拍两面。想按外形分类，先选能看清外形的一张。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "给当前文具拍两个方向。"
+        },
+        {
+          "say": "现在要从上方拍。"
+        },
+        {
+          "say": "现在要从侧面拍。"
+        },
+        {
+          "say": "等方向和提示一样再拍。"
+        },
+        {
+          "say": "先用方向键移动框，框住整件物体。"
+        },
+        {
+          "say": "两面照片都拍到了。"
+        }
+      ]
+    },
+    {
+      "key": "family",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "回家试着整理",
+      "data": {
+        "title": "回家试着整理",
+        "picture": "family-board",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                40,
+                105,
+                920,
+                425
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这些是四件衣服。先定标准，这次只看袖子长短。"
+        },
+        {
+          "say": "看两张短袖图，颜色不同，袖子都短。它们归到同一格。"
+        },
+        {
+          "say": "另一格是两张长袖图。沿着肩膀看到袖口，袖子都比短袖长。"
+        },
+        {
+          "say": "逐件核对，四件衣服各放一次。"
+        },
+        {
+          "say": "回家请大人陪你选几件衣服。先告诉大人你打算按什么分，再摆一摆，检查每件都放好。"
+        },
+        {
+          "say": "说清你看的特征，大人就知道为什么把它们放在一起。"
+        }
+      ]
+    },
+    {
+      "key": "check",
+      "type": "quiz",
+      "title": "看图核对",
+      "intro": [
+        "听清这次用什么标准，再看每张图。"
+      ],
+      "questions": [
+        {
+          "id": "rule-colour",
+          "skill": "rule-colour",
+          "question": "只按颜色，哪张图分得对？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "看颜色，同色的物件放到一起，形状可以不同。",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-rule-colour-a",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-rule-colour-b",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-rule-colour-c",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "new-rule",
+          "skill": "new-rule",
+          "question": "这一题只看形状，哪张图分得对？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "圆的同组，方的同组，颜色可以不同。",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-new-rule-a",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-new-rule-b",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-new-rule-c",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "missing",
+          "skill": "missing",
+          "question": "每张卡都要放一次，哪张图没有漏，也没有重复？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "逐个核对样本，四个样本都出现一次，才没有漏或重复。",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-missing-a",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-missing-b",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-missing-c",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "length",
+          "skill": "length",
+          "question": "每张图有两条带子。哪张图的下面那条和上面的参照一样长？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "起点相同，两个右端也齐平，长度就一样。",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-length-a",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-length-b",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-length-c",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "home",
+          "skill": "home",
+          "question": "只按有无提手，哪张图分得对？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "有没有提手才是这一题的标准，大小和颜色不同也可以同组。",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-home-a",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-home-b",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-home-c",
+                "alt": "3号图"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,11 +1,52 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createHash} from 'node:crypto';
-import {validateTrustedPointerTrace,validatePlayerCapture,nativeFingerprint} from '../prevoice_native_preview.mjs';
+import {classicNextLevelButton,validateTrustedPointerTrace,validatePlayerCapture,nativeFingerprint} from '../prevoice_native_preview.mjs';
+import {browserFixtureOptions,launchBrowserFixture} from './browser_test_support.mjs';
+import {chromium} from '../../../student-web/node_modules/playwright/index.mjs';
 
 const down={type:'pointerdown',trusted:true,pointerType:'touch',ms:10};
 const up={type:'pointerup',trusted:true,pointerType:'touch',ms:100};
 const trace=[{trusted:true,down,up}];
+
+test('the public result locator follows the original button to its marked compact position',
+  browserFixtureOptions(), async t => {
+    const browser = await launchBrowserFixture(chromium, {channel:'chrome'});
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    await page.setContent('<div id="gcard"><button id="g-next">Next</button></div>');
+    const button = page.locator(classicNextLevelButton);
+    assert.equal(await button.count(), 1);
+    await page.evaluate(() => document.body.append(document.querySelector('#g-next')));
+    assert.equal(await button.count(), 0);
+    await page.locator('#g-next').evaluate(el => el.setAttribute('data-mira-student-activity-card-action', 'narrow'));
+    assert.equal(await button.count(), 1);
+    await page.locator('#g-next').evaluate(el => {
+      const match = el.cloneNode(true);
+      document.querySelector('#gcard').append(match);
+    });
+    assert.equal(await button.count(), 2);
+  });
+
+test('later-level visuals require a trusted stock transition to the exact fresh level', () => {
+  const status = { auto: false, state: 'play', level: 3, levelMisses: 0, misses: 2 };
+  const state = { status, progress: 0 };
+  const transition = { ...trace[0], input: 'next-level',
+    before: { status: { state: 'between', level: 2 } }, after: { status } };
+  assert.equal(validatePlayerCapture('level-3-initial', state, [transition]).failures, 2);
+  assert.throws(() => validatePlayerCapture('level-2-initial', state, [transition]), /trusted entry/);
+  assert.throws(() => validatePlayerCapture('level-3-initial', state, [{ ...transition, input:'right' }]), /trusted entry/);
+  assert.throws(() => validatePlayerCapture('level-3-initial', { ...state, progress: 1 }, [transition]), /trusted entry/);
+});
+
+test('the typed result requires a completed live platform route before reset', () => {
+  const state = {status:{auto:false,state:'between',level:1,misses:2},progress:3,
+    levelCompletion:{template:'platformHop',version:1,routeLength:3,routeIndex:3}};
+  assert.equal(validatePlayerCapture('level-complete',state,trace).failures,2);
+  assert.throws(()=>validatePlayerCapture('level-complete',{...state,progress:2},trace),/route goal/);
+  assert.throws(()=>validatePlayerCapture('level-complete',
+    {...state,status:{...state.status,state:'play'}},trace),/route goal/);
+});
 
 test('a player trace requires observed trusted touch down and up, not dispatched events',()=>{
   assert.deepEqual(validateTrustedPointerTrace([down,up]),{down,up});

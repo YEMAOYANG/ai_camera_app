@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "mira.courseware.source-authorship.v1",
+  "stage": "original-offline-design",
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "currentAuthor": {
+    "agent": "/root/snow_painters",
+    "model": "gpt-6.2-sol",
+    "actualTurnContext": {
+      "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+      "turnId": "01a22c28-e550-7132-8c05-f1f66283d5f6",
+      "timestamp": "2026-11-30T11:13:27.419Z",
+      "rawLineSha256WithLF": "8e68fff5568434afc79e202922a6804317d5bb57b8f774fee82806ee186e2599"
+    }
+  },
+  "historicalReuse": {
+    "enabled": false,
+    "sourceNode": "u5-l5",
+    "sourceContentKey": "11bfb7ab0805147cf8c7e3e3c9e6357e642c96f494c9fe9986d02f51d601883b",
+    "why": "仅见旧版发布键；工作坊作者模型和 PCM 对应未核实。无沿用。"
+  },
+  "sourceInputRefs": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/official-notes.json",
+      "sha256": "026fa1424c9deceedc6d89fd314eca23d1cfce83445a7e68dfc9956623033518"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/brief.json",
+      "sha256": "9d08cbd00aaf14dcb2e4c5bbaca559e78bdc6ce4adb07bc3bc2571f71ba9183d"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/lesson.json",
+      "sha256": "1e3e8d181d1e55442e6a946c45215918259a66ab8b8cd4a649ec8aae73421779"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-bubbles.html",
+      "sha256": "f2053d49bb254d174bd51fcb02ee199ef5fe99c900c519903099c03b66eea353"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-bubbles.js",
+      "sha256": "3d37d5207d4bd90d71c71389504e44c116f69f7575149ae32146e8b4b2c50cbf"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-depot.html",
+      "sha256": "f2053d49bb254d174bd51fcb02ee199ef5fe99c900c519903099c03b66eea353"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-depot.js",
+      "sha256": "c3d8495e6f3c64640afc25ca74c58e34e0c31bff9c38bb46cb69cb635ebc0c40"
+    }
+  ],
+  "additionalAuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22c2b-7d6c-7da1-9dc2-600b0850f137",
+    "timestamp": "2026-11-30T11:16:17.450Z",
+    "rawLineSha256WithLF": "49a90b76ee9e78b4da660fdd4f347eebfab7b7bff57be40759f18bc9409cd23a",
+    "scope": "原创教学源、游戏数据和看图小检查。"
+  },
+  "successor": {
+    "teachingRevision": "2",
+    "precedingSourceAuthorshipSha256": "89d8420f240003439de2266f6c30d6e478890f8e6ceeabf281300fa0b9caa609",
+    "scope": "Local text grounding fixes and neutral quiz answer-slot permutation; no changed art or stock game rules.",
+    "currentSourcePins": {
+      "lesson.json": "b8f2d853331e91636a0cc1f837362a6d3518775958283516327ccc20ceebd064",
+      "brief.json": "c563f1a601d566384caa12e94b84d3557a1874f09deef05a66f45d016dd0bbbd",
+      "official-notes.json": "026fa1424c9deceedc6d89fd314eca23d1cfce83445a7e68dfc9956623033518"
+    }
+  }
+}

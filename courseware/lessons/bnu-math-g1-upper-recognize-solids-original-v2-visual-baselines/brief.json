@@ -1,0 +1,390 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "unitId": "10220e63-4a22-4ab6-9942-909987aa94dd",
+    "nodeId": "98faa454-f5c4-4f58-974c-2507606d5fcf",
+    "subject": "math",
+    "volume": "upper",
+    "gradeCode": "primary_1"
+  },
+  "goals": [
+    "根据物体整体外形和可观察特征分成四类，认识长方体、正方体、圆柱和球。",
+    "用简短的描述区分长方体与正方体、圆柱与球，辨识颜色和姿态不同的同类实物。",
+    "通过观察摆放、摸形状或轻推，表示平面支撑与曲面滚动的区别。",
+    "在新实物中找朋友、按四类清点，并用认识的立体图形说简单搭法。"
+  ],
+  "sceneRows": [
+    {
+      "id": "all-solids",
+      "kind": "slide",
+      "label": "从各个方向看，给实物找同类"
+    },
+    {
+      "id": "flat-solids",
+      "kind": "slide",
+      "label": "长盒和小方块哪里不同"
+    },
+    {
+      "id": "roll-solids",
+      "kind": "slide",
+      "label": "圆柱有平圆面，球是圆滚滚"
+    },
+    {
+      "id": "solid-sort",
+      "kind": "interactive",
+      "label": "把立体物推到同类样品旁"
+    },
+    {
+      "id": "count-build",
+      "kind": "slide",
+      "label": "找同类、数清楚，再试着搭"
+    },
+    {
+      "id": "shape-neighbors",
+      "kind": "interactive",
+      "label": "找整体外形相同的一类"
+    },
+    {
+      "id": "quiz",
+      "kind": "quiz",
+      "label": "小检查：看整个立体"
+    },
+    {
+      "id": "home-build",
+      "kind": "slide",
+      "label": "用家里的立体物搭一搭"
+    }
+  ],
+  "approvedGames": [
+    "sortingDepot@1",
+    "compareSnake@1"
+  ],
+  "quizSkills": [
+    "识别长方体",
+    "识别不同朝向正方体",
+    "圆柱姿态不影响类别",
+    "区分球与圆柱",
+    "按类别计数",
+    "依据平面支撑识别搭法"
+  ],
+  "weeklyBasis": [
+    "把实物连到对应立体模型",
+    "每类逐一清点、不漏不重",
+    "实际摆搭并口头说明选了哪两种立体物体"
+  ],
+  "humanParentObservation": "摸实物描述与搭稳由家人观察，点击不算说或动手搭实物。",
+  "criticalVisualChecks": [
+    {
+      "id": "sort-horizontal-cylinder",
+      "sceneId": "scene-solid-sort",
+      "phase": "handoff",
+      "targetId": "solid-shape-rail-item-0",
+      "region": [
+        0.05,
+        0.11,
+        0.89,
+        0.78
+      ],
+      "colorCore": {
+        "rgb": [
+          196,
+          131,
+          61
+        ],
+        "tolerance": 17
+      },
+      "minimum": {
+        "width": 28,
+        "height": 19,
+        "area": 558
+      },
+      "baseline": {
+        "path": "visual-baselines/sort-horizontal-cylinder.png",
+        "sha256": "50f1d88976d277bbb6ab2f83cc9e8c9ace98d66a43d06994aedde6c8b8bf8109",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640×360静音画面人工核对"
+      }
+    },
+    {
+      "id": "sort-upright-cylinder",
+      "sceneId": "scene-solid-sort",
+      "phase": "handoff",
+      "targetId": "solid-shape-rail-dock-0",
+      "region": [
+        0.05,
+        0.11,
+        0.89,
+        0.78
+      ],
+      "colorCore": {
+        "rgb": [
+          109,
+          155,
+          167
+        ],
+        "tolerance": 17
+      },
+      "minimum": {
+        "width": 16,
+        "height": 18,
+        "area": 307
+      },
+      "baseline": {
+        "path": "visual-baselines/sort-upright-cylinder.png",
+        "sha256": "15e2225f424f29b27312d79f3077d23c549d25d1e6fd2442f3ce7f4e423d2f88",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640×360静音画面人工核对"
+      }
+    },
+    {
+      "id": "snake-horizontal-cylinder",
+      "sceneId": "scene-shape-neighbors",
+      "phase": "handoff",
+      "targetId": "solid-shape-rail-cell-35",
+      "region": [
+        0.05,
+        0.11,
+        0.89,
+        0.78
+      ],
+      "colorCore": {
+        "rgb": [
+          196,
+          131,
+          61
+        ],
+        "tolerance": 17
+      },
+      "minimum": {
+        "width": 28,
+        "height": 19,
+        "area": 558
+      },
+      "baseline": {
+        "path": "visual-baselines/snake-horizontal-cylinder.png",
+        "sha256": "50f1d88976d277bbb6ab2f83cc9e8c9ace98d66a43d06994aedde6c8b8bf8109",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640×360静音画面人工核对"
+      }
+    },
+    {
+      "id": "snake-current-cylinder",
+      "sceneId": "scene-shape-neighbors",
+      "phase": "handoff",
+      "targetId": "solid-shape-rail-reference",
+      "region": [
+        0.05,
+        0.11,
+        0.89,
+        0.78
+      ],
+      "colorCore": {
+        "rgb": [
+          109,
+          155,
+          167
+        ],
+        "tolerance": 17
+      },
+      "minimum": {
+        "width": 16,
+        "height": 18,
+        "area": 307
+      },
+      "baseline": {
+        "path": "visual-baselines/snake-current-cylinder.png",
+        "sha256": "15e2225f424f29b27312d79f3077d23c549d25d1e6fd2442f3ce7f4e423d2f88",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640×360静音画面人工核对"
+      }
+    },
+    {
+      "id": "flat-box-cuboid",
+      "sceneId": "scene-flat-solids",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.06,
+        0.19,
+        0.36,
+        0.21
+      ],
+      "colorCore": {
+        "rgb": [
+          199,
+          108,
+          63
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 35,
+        "height": 13,
+        "area": 538
+      },
+      "baseline": {
+        "path": "visual-baselines/flat-box-cuboid.png",
+        "sha256": "9dbea59268c4d89f79664ad6ab2ff4af07beb5b24be12a115b4ad2785310e6b6",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640×360静音画面人工核对"
+      }
+    },
+    {
+      "id": "cube-square-face",
+      "sceneId": "scene-flat-solids",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.56,
+        0.19,
+        0.36,
+        0.25
+      ],
+      "colorCore": {
+        "rgb": [
+          141,
+          158,
+          75
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 16,
+        "height": 16,
+        "area": 302
+      },
+      "baseline": {
+        "path": "visual-baselines/cube-square-face.png",
+        "sha256": "b97b13429281304ffc9ce91768405aac06cf0940117a39eeaf8e93f1f5289766",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640×360静音画面人工核对"
+      }
+    },
+    {
+      "id": "roll-upright-cylinder",
+      "sceneId": "scene-roll-solids",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.03,
+        0.11,
+        0.31,
+        0.46
+      ],
+      "colorCore": {
+        "rgb": [
+          109,
+          155,
+          167
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 23,
+        "height": 24,
+        "area": 619
+      },
+      "baseline": {
+        "path": "visual-baselines/roll-upright-cylinder.png",
+        "sha256": "7e0db22433d51ec272a467d57fce85fb87da7d681df5e229594864fb81fd93ca",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640×360静音画面人工核对"
+      }
+    },
+    {
+      "id": "roll-horizontal-cylinder",
+      "sceneId": "scene-roll-solids",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.33,
+        0.14,
+        0.34,
+        0.44
+      ],
+      "colorCore": {
+        "rgb": [
+          196,
+          131,
+          61
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 20,
+        "height": 14,
+        "area": 313
+      },
+      "baseline": {
+        "path": "visual-baselines/roll-horizontal-cylinder.png",
+        "sha256": "08cf6f2215147ffa806b7f39c383bfa10d8441966d3833602631242bc3ae8602",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640×360静音画面人工核对"
+      }
+    },
+    {
+      "id": "roll-sphere-mid",
+      "sceneId": "scene-roll-solids",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.72,
+        0.13,
+        0.25,
+        0.46
+      ],
+      "colorCore": {
+        "rgb": [
+          114,
+          177,
+          158
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 28,
+        "height": 28,
+        "area": 347
+      },
+      "baseline": {
+        "path": "visual-baselines/roll-sphere-mid.png",
+        "sha256": "9d4a9c75f722246a20b30704e84ab4caee01c124e05ccebcbf5d0e9cd6e78303",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640×360静音画面人工核对"
+      }
+    },
+    {
+      "id": "home-cuboid-support",
+      "sceneId": "scene-home-build",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.17,
+        0.68,
+        0.34,
+        0.25
+      ],
+      "colorCore": {
+        "rgb": [
+          199,
+          108,
+          63
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 30,
+        "height": 11,
+        "area": 383
+      },
+      "baseline": {
+        "path": "visual-baselines/home-cuboid-support.png",
+        "sha256": "a86a318964a76ccd4c54a174e2c63cd84254e3d706ebf68d7297f53c936d5d4d",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640×360静音画面人工核对"
+      }
+    }
+  ]
+}

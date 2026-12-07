@@ -1,0 +1,629 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "我是小学生",
+  "description": "听懂《上学歌》的问答和按时上学的愿望，从新图分辨学习和劳动。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "温柔亲切的女老师，说话清楚有节奏，喜欢用图画和儿歌带孩子认字读诗；孩子答错时先让孩子再听一遍、再看一眼。"
+    }
+  },
+  "images": {
+    "bag-at-gate": {
+      "file": "assets/bag-at-gate.png"
+    },
+    "bird-on-branch": {
+      "file": "assets/bird-on-branch.png"
+    },
+    "learn-leaf-prints": {
+      "file": "assets/learn-leaf-prints.png"
+    },
+    "learn-making-model": {
+      "file": "assets/learn-making-model.png"
+    },
+    "q-destination-court": {
+      "file": "assets/q-destination-court.png"
+    },
+    "q-destination-market": {
+      "file": "assets/q-destination-market.png"
+    },
+    "q-destination-school": {
+      "file": "assets/q-destination-school.png"
+    },
+    "q-help-lesson": {
+      "file": "assets/q-help-lesson.png"
+    },
+    "q-help-rest": {
+      "file": "assets/q-help-rest.png"
+    },
+    "q-help-supplies": {
+      "file": "assets/q-help-supplies.png"
+    },
+    "q-ready-missing": {
+      "file": "assets/q-ready-missing.png"
+    },
+    "q-ready-packed": {
+      "file": "assets/q-ready-packed.png"
+    },
+    "q-ready-tv": {
+      "file": "assets/q-ready-tv.png"
+    },
+    "route-at-school": {
+      "file": "assets/route-at-school.png"
+    },
+    "route-home-pack": {
+      "file": "assets/route-home-pack.png"
+    },
+    "route-leave-home": {
+      "file": "assets/route-leave-home.png"
+    },
+    "school-morning-cover": {
+      "file": "assets/school-morning-cover.png"
+    },
+    "water-class-plant": {
+      "file": "assets/water-class-plant.png"
+    },
+    "wipe-desk": {
+      "file": "assets/wipe-desk.png"
+    },
+    "school-route-backdrop": {
+      "file": "assets/school-route-backdrop.png"
+    },
+    "school-sort-backdrop": {
+      "file": "assets/school-sort-backdrop.png"
+    },
+    "school-rover": {
+      "file": "assets/school-rover.png"
+    },
+    "school-rover-move": {
+      "file": "assets/school-rover-move.png"
+    },
+    "school-sticker": {
+      "file": "assets/school-sticker.png"
+    },
+    "school-lesson-dock": {
+      "file": "assets/school-lesson-dock.png"
+    },
+    "school-work-dock": {
+      "file": "assets/school-work-dock.png"
+    },
+    "school-garden-read": {
+      "file": "assets/school-garden-read.png"
+    },
+    "school-sweep": {
+      "file": "assets/school-sweep.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "书包准备出发",
+      "template": "picture-points",
+      "data": {
+        "title": "书包准备出发",
+        "picture": "school-morning-cover",
+        "points": [
+          "清早出发",
+          "背上书包",
+          "去学校"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这位小学生要去哪儿？我们从他身边找线索。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "路边亮起来了，花也开着。这是出门的早晨。"
+        },
+        {
+          "say": "晨光和花让这个早晨显得很愉快。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "他的肩上有背带，背后是装东西的书包。"
+        },
+        {
+          "say": "带上课本和学习用品，他上课时就用得上。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "沿着脚尖朝着的方向看，前面是学校大门。"
+        },
+        {
+          "say": "看到书包和校门，我们知道他是去上学。"
+        },
+        {
+          "say": "翻到《上学歌》，看看还有谁注意到了书包。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "是谁在问",
+      "template": "two-columns",
+      "data": {
+        "title": "是谁在问",
+        "left": {
+          "heading": "小鸟问",
+          "body": "想知道什么"
+        },
+        "right": {
+          "heading": "孩子答",
+          "body": "说清去做什么"
+        },
+        "left_picture": "bird-on-branch",
+        "right_picture": "bag-at-gate"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "哪一位先开口？看看枝头的小鸟和路上的孩子。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "小鸟先打招呼，接着问为什么背上书包。"
+        },
+        {
+          "say": "它想知道背书包的原因。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "孩子背书包是为了去学校。"
+        },
+        {
+          "say": "只说书包是什么颜色，就没回答小鸟。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "他说自己要每天按时到校。"
+        },
+        {
+          "say": "这句话让小鸟知道，他准备做个守时的小学生。"
+        },
+        {
+          "say": "你可以指一指谁在问，再用自己的话回答。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "interactive",
+      "title": "把上学路线接起来",
+      "page": "school-route",
+      "widgetType": "courseware",
+      "startImage": "school-morning-cover",
+      "script": [
+        {
+          "say": "在家准备到走进校门，哪一站该放在最前面？"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先听要找的画，再看路上的图。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "第一张要找的是在家收拾书包。"
+        },
+        {
+          "say": "书先收好，就能背着包出门，不用回头找。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "跟着大箭头开，把车开过那张图。"
+        },
+        {
+          "say": "走错了可以停住，点重听再辨认。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "小车接到准备这一站，后面的画暂时留给你。"
+        },
+        {
+          "say": "按约好的时间出门，才来得及按时走进校门。"
+        },
+        {
+          "say": "小车会回到起点。听清下一站，再开向那张图。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先找在家把学习用品收进书包的图。"
+        },
+        {
+          "say": "再找孩子已经背好书包，正走出家门的图。"
+        },
+        {
+          "say": "最后找孩子走进校门、老师迎上来的图。"
+        },
+        {
+          "say": "三张画都接好后，再开向小旗。"
+        },
+        {
+          "say": "先停下，重听这个时候孩子在哪里。"
+        },
+        {
+          "say": "看看亮起来的那幅画，再开向它。"
+        },
+        {
+          "say": "准备、出门、到校，先后接对了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "route-pack": "p03-16",
+        "route-door": "p03-17",
+        "route-school": "p03-18",
+        "route-flag": "p03-19",
+        "route-hint": "p03-20",
+        "route-help": "p03-21",
+        "route-praise": "p03-22"
+      }
+    },
+    {
+      "key": "p04",
+      "type": "slide",
+      "title": "学本领也做小事",
+      "template": "two-columns",
+      "data": {
+        "title": "学本领也做小事",
+        "left": {
+          "heading": "学本领",
+          "body": "跟着老师观察"
+        },
+        "right": {
+          "heading": "做小事",
+          "body": "擦好用过的桌面"
+        },
+        "left_picture": "learn-leaf-prints",
+        "right_picture": "wipe-desk"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "同学们进了教室，他们只做一种事情吗？"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "看左边桌上的叶子。孩子在学怎样画出叶纹。"
+        },
+        {
+          "say": "他先看叶子中间的长纹，再顺着它画出细纹。"
+        },
+        {
+          "say": "一边看一边画，画出来的纹路就更像叶子。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看另一张桌子。孩子用布拭去桌上的水。"
+        },
+        {
+          "say": "擦干了，下一位同学把本子放上去就不会弄湿。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "前一件事在学新本领，后一件事在照顾大家。"
+        },
+        {
+          "say": "学会的本领以后可以用来帮人做事。"
+        },
+        {
+          "say": "看看你的教室，你能想到一个不同的例子吗？"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "type": "interactive",
+      "title": "给校园小队配照片",
+      "page": "school-photos",
+      "widgetType": "courseware",
+      "startImage": "school-morning-cover",
+      "script": [
+        {
+          "say": "两张校园图该推到哪边？看清孩子手里的东西。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "看清这张画，孩子正在学怎样做作品。"
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "找画着学习活动的托盘，这一张就送到那边。"
+        },
+        {
+          "say": "判断时看他在做什么，还要想想做这件事的目的。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "开到画牌后面，再朝它走。小车会向前推。"
+        },
+        {
+          "say": "推偏了点回转键，退一步换个方向。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "老师只推了这一张，另一张留给你。"
+        },
+        {
+          "say": "如果画里有人在照顾大家用的东西，想想是哪一类。"
+        },
+        {
+          "say": "车和画牌会回到原位。认清图再从后面推。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "看看画里的人在做什么，把学习和劳动送到两处。"
+        },
+        {
+          "say": "看画里的手和东西，想想他在学，还是在照顾大家。"
+        },
+        {
+          "say": "看看发亮的托盘，开到画牌后面，朝那边推。"
+        },
+        {
+          "say": "画牌都去了合适的地方。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "sort-goal": "p05-16",
+        "sort-hint": "p05-17",
+        "sort-help": "p05-18",
+        "sort-praise": "p05-19"
+      }
+    },
+    {
+      "key": "p06",
+      "type": "quiz",
+      "title": "换个情境选一选",
+      "intro": [
+        "听小语老师说，看三张图。",
+        "选好以后，再看看为什么。"
+      ],
+      "questions": [
+        {
+          "id": "pupil-destination",
+          "skill": "school_story",
+          "question": "哪幅图里的小朋友正去学校，能回答小鸟的问题？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "门口有老师迎接背书包的小朋友，说明孩子背包是来上学的。",
+          "options": {
+            "A": {
+              "label": "老师在校门迎接小朋友",
+              "visual": {
+                "kind": "asset",
+                "image": "q-destination-school",
+                "alt": "老师在校门迎接小朋友"
+              }
+            },
+            "B": {
+              "label": "来到菜市场",
+              "visual": {
+                "kind": "asset",
+                "image": "q-destination-market",
+                "alt": "来到菜市场"
+              }
+            },
+            "C": {
+              "label": "来到篮球场",
+              "visual": {
+                "kind": "asset",
+                "image": "q-destination-court",
+                "alt": "来到篮球场"
+              }
+            }
+          }
+        },
+        {
+          "id": "pupil-ready",
+          "skill": "on_time",
+          "question": "哪幅图表示出门前，课本和文具就整理好了？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "需要用的课本、文具放进书包，准备完才出门。",
+          "options": {
+            "A": {
+              "label": "课本和笔袋落在椅子上",
+              "visual": {
+                "kind": "asset",
+                "image": "q-ready-missing",
+                "alt": "课本和笔袋落在椅子上"
+              }
+            },
+            "B": {
+              "label": "课本和笔袋收进书包",
+              "visual": {
+                "kind": "asset",
+                "image": "q-ready-packed",
+                "alt": "课本和笔袋收进书包"
+              }
+            },
+            "C": {
+              "label": "还在看电视，没整理东西",
+              "visual": {
+                "kind": "asset",
+                "image": "q-ready-tv",
+                "alt": "还在看电视，没整理东西"
+              }
+            }
+          }
+        },
+        {
+          "id": "pupil-help",
+          "skill": "learn_and_help",
+          "question": "哪幅图里，小朋友做了方便同学的一件劳动？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "把练习用品分给同学，大家就能直接开始做。",
+          "options": {
+            "A": {
+              "label": "跟老师学做纸模型",
+              "visual": {
+                "kind": "asset",
+                "image": "q-help-lesson",
+                "alt": "跟老师学做纸模型"
+              }
+            },
+            "B": {
+              "label": "坐在长椅上休息",
+              "visual": {
+                "kind": "asset",
+                "image": "q-help-rest",
+                "alt": "坐在长椅上休息"
+              }
+            },
+            "C": {
+              "label": "给同学分练习纸",
+              "visual": {
+                "kind": "asset",
+                "image": "q-help-supplies",
+                "alt": "给同学分练习纸"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "type": "slide",
+      "title": "把新发现说给家人",
+      "template": "picture-points",
+      "data": {
+        "title": "把新发现说给家人",
+        "picture": "school-morning-cover",
+        "points": [
+          "背上书包去上学",
+          "提前准备，按时到校",
+          "学本领，做小事"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "我们从清早的校园图出发，这一天留下了什么？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "小鸟问背书包的原因，孩子答自己要去上学。"
+        },
+        {
+          "say": "看问的是原因，回答就要说清书包带去做什么。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "要按时走进学校，可以提前收拾，按约定出门。"
+        },
+        {
+          "say": "把准备放在出门前，早上就少了一件慌张事。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "上学能学本领，也能做力所能及的劳动。"
+        },
+        {
+          "say": "学会一件事以后，还能试着用它帮助身边的人。"
+        },
+        {
+          "say": "回家请大人指图听你说，也可以一起翻书跟读。"
+        },
+        {
+          "say": "能不能读出来和做出来，请家人下次帮你看看。"
+        }
+      ]
+    }
+  ]
+}

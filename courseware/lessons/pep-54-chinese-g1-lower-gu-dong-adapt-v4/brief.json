@@ -1,0 +1,286 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "咕咚",
+  "binding": {
+    "editionId": "pep-54-chinese-g1-lower-2022-standard",
+    "revisionId": "directory-f86410d4c55a777d77e310cc",
+    "unitId": "62d3e565-81e3-46ed-bd47-653301b9b7af",
+    "nodeId": "c62a6159-8279-4ad6-a551-dd0078a5aef5",
+    "classHours": [],
+    "teachingRevision": "4"
+  },
+  "scenario": "河湾图画广播站收来一声怪响。先整理四组故事画，再分清是耳朵直接听到、听伙伴说还是亲眼看见。",
+  "goals": [
+    "借助图画、偏旁和句子猜读并核实十四个认字，认识领的页字旁。",
+    "按故事先后说清木瓜落水、动物跟跑、野牛追问和回湖查明的起因、经过与结局。",
+    "结合角色行为理解它们为何跟跑、野牛怎样问清，用自己的话说明知道的依据。",
+    "用原创情境体会害怕、急切、询问和轻松的语气，回纸书分角色朗读。",
+    "观察并练写吓、怕、象、到、为、家、没的笔顺和占格，纸笔结果请成人实际看。"
+  ],
+  "goalSources": [
+    {
+      "goal": 1,
+      "resource": "textbook",
+      "pageRefs": [
+        102,
+        103,
+        104
+      ],
+      "basis": "目标版本完整教材实读后原创整合"
+    },
+    {
+      "goal": 2,
+      "resource": "textbook",
+      "pageRefs": [
+        102,
+        103,
+        104
+      ],
+      "basis": "目标版本完整教材实读后原创整合"
+    },
+    {
+      "goal": 3,
+      "resource": "textbook",
+      "pageRefs": [
+        102,
+        103,
+        104
+      ],
+      "basis": "目标版本完整教材实读后原创整合"
+    },
+    {
+      "goal": 4,
+      "resource": "textbook",
+      "pageRefs": [
+        102,
+        103,
+        104
+      ],
+      "basis": "目标版本完整教材实读后原创整合"
+    },
+    {
+      "goal": 5,
+      "resource": "textbook",
+      "pageRefs": [
+        102,
+        103,
+        104
+      ],
+      "basis": "目标版本完整教材实读后原创整合"
+    }
+  ],
+  "pageSequence": [
+    {
+      "key": "hear-a-sound",
+      "kind": "slide",
+      "plan": "湖边一声咕咚，是哪儿来的"
+    },
+    {
+      "key": "rabbit-heard",
+      "kind": "slide",
+      "plan": "兔子听到了声响，看到什么了吗"
+    },
+    {
+      "key": "everybody-runs",
+      "kind": "slide",
+      "plan": "为什么后面的动物也跟着跑"
+    },
+    {
+      "key": "buffalo-asks",
+      "kind": "slide",
+      "plan": "野牛先拦下，再问从哪里知道"
+    },
+    {
+      "key": "back-to-lake",
+      "kind": "slide",
+      "plan": "回到湖边，这回大家看清了"
+    },
+    {
+      "key": "film-steps",
+      "kind": "slide",
+      "plan": "按事情发生的顺序收图"
+    },
+    {
+      "key": "order-the-frames",
+      "kind": "game",
+      "plan": "开泡泡车，按先后接画"
+    },
+    {
+      "key": "what-we-know",
+      "kind": "slide",
+      "plan": "三种线索，从哪里知道"
+    },
+    {
+      "key": "sort-the-clues",
+      "kind": "game",
+      "plan": "推车给线索找位置"
+    },
+    {
+      "key": "read-the-voices",
+      "kind": "slide",
+      "plan": "读出害怕、着急、询问和放心"
+    },
+    {
+      "key": "write-xia",
+      "kind": "slide",
+      "plan": "吓：小口给右边留地方"
+    },
+    {
+      "key": "write-pa",
+      "kind": "slide",
+      "plan": "怕：先竖心，再接白"
+    },
+    {
+      "key": "write-mei",
+      "kind": "slide",
+      "plan": "没：三点水怎样接右边"
+    },
+    {
+      "key": "write-dao",
+      "kind": "slide",
+      "plan": "到：两条竖有长有短"
+    },
+    {
+      "key": "write-wei",
+      "kind": "slide",
+      "plan": "为：最后一点补在里面"
+    },
+    {
+      "key": "write-jia-start",
+      "kind": "slide",
+      "plan": "家：先安好宝盖和弯钩"
+    },
+    {
+      "key": "write-jia-finish",
+      "kind": "slide",
+      "plan": "家：几条长笔各有起点"
+    },
+    {
+      "key": "write-xiang-start",
+      "kind": "slide",
+      "plan": "象：上面和中间先接稳"
+    },
+    {
+      "key": "write-xiang-finish",
+      "kind": "slide",
+      "plan": "象：弯钩和长撇怎样展开"
+    },
+    {
+      "key": "picture-quiz",
+      "kind": "quiz",
+      "plan": "听清线索，选能说明的图"
+    },
+    {
+      "key": "bring-the-story-home",
+      "kind": "slide",
+      "plan": "把咕咚讲给家人听"
+    }
+  ],
+  "games": [
+    {
+      "page": "order-the-frames",
+      "template": "bubbleMaze",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.bubbleMaze",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "listen_order",
+      "selection": "根据听到的事件线索沿迷宫开车，按前后接画并留下镜头。",
+      "levels": [
+        "落水、兔跑、猴跟。",
+        "猴跟、大伙跟、野牛拦问。",
+        "追问、带路、再见木瓜、大家笑。"
+      ],
+      "teacherAnchors": [
+        "gudong-film-listen",
+        "gudong-film-first",
+        "game-player"
+      ],
+      "demo": "暂停首关依次亮图、目标与车，示范一次实际成功操作，清零后交给孩子。"
+    },
+    {
+      "page": "sort-the-clues",
+      "template": "sortingDepot",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "classification",
+      "selection": "图片推送由所知线索来源决定。用角色动作区分耳朵听实声、听伙伴转述、自己看见声源。",
+      "levels": [
+        "兔子听到和小猴听兔讲。",
+        "加入看见木瓜掉湖。",
+        "大象听大伙讲也归转述，和亲眼看声源区分。"
+      ],
+      "teacherAnchors": [
+        "gudong-clue-card",
+        "gudong-clue-dock",
+        "game-player"
+      ],
+      "demo": "暂停首关依次亮图、目标与车，示范一次实际成功操作，清零后交给孩子。"
+    }
+  ],
+  "quiz": {
+    "count": 7,
+    "newSituations": [
+      "室内水声与不同物件",
+      "木球落下的亲眼或转述",
+      "走廊里听口令辨认停住面对伙伴的可见动作，不声称图上已经发问",
+      "窗边风铃查清原因",
+      "纸偶剧不同情绪",
+      "为末点的新错误变式",
+      "猫姐姐带路理解领"
+    ],
+    "answerPositions": [
+      "B",
+      "C",
+      "A",
+      "B",
+      "A",
+      "C",
+      "B"
+    ]
+  },
+  "afterClass": {
+    "task": "回纸书分角色朗读，结合图说说动物为什么跑、野牛怎样做；任选一两个目标字在纸上写给大人看。",
+    "pageRefs": [
+      104
+    ],
+    "oralAndHandwritingStatus": "待观察",
+    "weeklyQuestionSource": "本课五项目标、十四认字、七写字、故事因果及线索来源，用新情境变式组题，不单独造周测。"
+  },
+  "artAndLanguage": "画面、旁白和题原创，原文留纸书。最后才画大家看清第二个木瓜落水。几何、笔画路径精确画。",
+  "officialNotesSha256": "95ecc2f88c463558c0ba6f15304b054720ac34fc968f0cff307f5cd4869282ab",
+  "adaptationChanges": [
+    "目标五四原书逐页独立审读，原G7裁决不沿用。",
+    "静态先后页和线索页只讲本页原因，游戏提示与表扬改为明确gameAudioVersion2同页专用录音。",
+    "两game原首关prepare→waitForDemoResult演示→清0交接，知识规则与模板不改。",
+    "小检查不在题干透露声源或应选动作，第4题改为新的窗边风铃情境；七题图选与原目标对应。",
+    "V1原16异议全保；静态页按当前图序和真实对象讲，全部游戏cue同页登记。",
+    "为第四声补两词条原件后交模型新材料独判，不自动撤旧票。",
+    "第3题明确只测听描述找可见动作，不把未观察到的发问当图内事实。",
+    "识字目标用88px原命名对象，四卡按原顺序排成两行，写字图800px宽；主字约84px和分步约44px是最小等比估计，仍需实际小屏复查。"
+  ],
+  "targetCharacterPresentation": {
+    "logicalFontSize": 88,
+    "estimatedNative640x300FontPx": 46.93333333333333,
+    "observed": false,
+    "existingTargetIdsPreserved": true,
+    "writingBoardLogicalWidth": 800
+  },
+  "presentationRevision3": {
+    "trigger": "V2 actual Student minimum images failed semantics despite technical capture true",
+    "sourceMinimumOriginal": "owner-evidence/source-minimum-v2-original",
+    "gameViews": "public world only, nearest available depot piece plus all public dock categories, spatial links, actual acquired-picture retention",
+    "writing": "large full examples and highlighted key parts; spoken full order and adult paper observation, no miniature per-stroke display claim",
+    "pictureBoards": "same registered original atlas panels, now two rows; spoken directions updated to exact geometry",
+    "sharedChanges": false,
+    "knowledgeAndTemplateConfigChanges": false
+  },
+  "presentationRevision4": {
+    "reason": "actual V3 review found static whole characters insufficient for complex stroke connections",
+    "writing": "seven characters over nine complete teaching pages; each real prefix shown, current stroke red, spotlight names point directly to the corresponding three picture groups",
+    "complexCharacters": "家 and 象 each split at a genuine part boundary, each page >=6 sentences/100 Chinese characters, adult paper result not observed",
+    "maze": "same approved engine, same step speeds and routes; one already supported + wall also appears before the first picture in level1, so the existing bubble control can be demonstrated now",
+    "classification": "goal cues ask for judgment and never state each item category",
+    "oldReceiptsUnchanged": true
+  }
+}

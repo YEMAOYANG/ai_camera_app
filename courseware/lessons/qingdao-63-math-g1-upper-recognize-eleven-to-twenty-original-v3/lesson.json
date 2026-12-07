@@ -1,0 +1,501 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "11~20各数的认识和大小比较",
+  "grade": 1,
+  "description": "从把10根小棒捆成1捆出发，认识十位与个位、11到20的组成和顺序，再学会比较11到20各数的大小。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#1E4D3E",
+      "persona": "用生活例子、小棒和计数器一步步讲清数位与比较道理。"
+    },
+    "xiaoman": {
+      "name": "小满",
+      "role": "student",
+      "gender": "male",
+      "voice": "Aiden",
+      "avatar": "/avatars/student-1.png",
+      "color": "#D66634",
+      "persona": "爱观察、爱提问的一年级小伙伴。"
+    },
+    "duoduo": {
+      "name": "朵朵",
+      "role": "student",
+      "gender": "female",
+      "voice": "Bella",
+      "avatar": "/avatars/student-2.png",
+      "color": "#44806A",
+      "persona": "细心总结规律的一年级小伙伴。"
+    }
+  },
+  "images": {
+    "bundle-eleven": {"file": "assets/bundle-eleven.png"},
+    "teens-and-twenty": {"file": "assets/teens-and-twenty.png"},
+    "order-and-circle-ten": {"file": "assets/order-and-circle-ten.png"},
+    "compare-same-tens": {"file": "assets/compare-same-tens.png"},
+    "compare-twenty-and-life": {"file": "assets/compare-twenty-and-life.png"},
+    "review-and-share": {"file": "assets/review-and-share.png"},
+    "game-bg-meadow": {"file": "assets/game-bg-meadow.png"},
+    "game-bg-forest": {"file": "assets/game-bg-forest.png"},
+    "sticker-star": {"file": "assets/sticker-star.png"},
+    "quiz-count-berries": {"file": "assets/quiz-count-berries.png"},
+    "quiz-counter-16": {"file": "assets/quiz-counter-16.png"},
+    "quiz-stones-order": {"file": "assets/quiz-stones-order.png"},
+    "quiz-compare-18-20": {"file": "assets/quiz-compare-18-20.png"},
+    "quiz-enough-stools": {"file": "assets/quiz-enough-stools.png"},
+    "opt-num-6": {"file": "assets/opt-num-6.png"},
+    "opt-num-13": {"file": "assets/opt-num-13.png"},
+    "opt-num-14": {"file": "assets/opt-num-14.png"},
+    "opt-num-15": {"file": "assets/opt-num-15.png"},
+    "opt-num-16": {"file": "assets/opt-num-16.png"},
+    "opt-num-18": {"file": "assets/opt-num-18.png"},
+    "opt-num-20": {"file": "assets/opt-num-20.png"},
+    "opt-sym-gt": {"file": "assets/opt-sym-gt.png"},
+    "opt-sym-lt": {"file": "assets/opt-sym-lt.png"},
+    "opt-sym-eq": {"file": "assets/opt-sym-eq.png"},
+    "opt-cmp-15lt17": {"file": "assets/opt-cmp-15lt17.png"},
+    "opt-cmp-15gt17": {"file": "assets/opt-cmp-15gt17.png"},
+    "opt-cmp-15eq17": {"file": "assets/opt-cmp-15eq17.png"}
+  },
+  "scenes": [
+    {
+      "key": "bundle-eleven",
+      "title": "十个一捆成十，认识11",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "十个一捆成十，认识11",
+        "picture": "bundle-eleven",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [20, 104, 960, 450]
+            }
+          }
+        }
+      },
+      "script": [
+        {"spotlight": "picture"},
+        {"say": "看左上角的小棒，十根散着摆，旁边还有一根。"},
+        {"say": "一根一根数太慢，把十根小棒捆成一捆就清楚了。"},
+        {"say": "捆好以后，十个一就变成了左下角的一个十。"},
+        {"say": "一个十和一个一合起来，就是今天的新朋友十一。"},
+        {"say": "再看右边的计数器，十位拨一颗珠子，个位拨一颗。"},
+        {"by": "xiaoman", "say": "小满问：十一里有两个一，它们表示的意思一样吗？"},
+        {"say": "不一样哦！十位上的1表示1个十。"},
+        {"say": "个位上的1表示1个一，它们可不一样大！"},
+        {"say": "十位写1，个位写1，写作11，读作十一。"}
+      ]
+    },
+    {
+      "key": "teens-and-twenty",
+      "title": "从11数到19，再到20",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "从11数到19，再到20",
+        "picture": "teens-and-twenty",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [20, 104, 960, 450]
+            }
+          }
+        }
+      },
+      "script": [
+        {"spotlight": "picture"},
+        {"say": "看左边，1捆小棒加2根，是1个十和2个一。"},
+        {"say": "十位写1，个位写2，写作12，读作十二！"},
+        {"say": "下面的19是1个十和9个一，写作19，读作十九。"},
+        {"say": "十一到十九都有1捆小棒，都是1个十和几个一。"},
+        {"by": "duoduo", "say": "朵朵问：哇，那19再添上1根小棒，变成多少呀？"},
+        {"say": "看中间箭头，9根添1根够10根，又能捆成1捆！"},
+        {"say": "计数器上个位满十颗珠子，就要向十位进1颗珠子。"},
+        {"say": "看右边，现在有2捆小棒，十位2颗珠子，就是20。"},
+        {"say": "十位写2，个位没珠子写0占位，写作20，读作二十。"}
+      ]
+    },
+    {
+      "key": "order-and-circle-ten",
+      "title": "先圈十个再数，认识数线顺序",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先圈十个再数，认识数线顺序",
+        "picture": "order-and-circle-ten",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [20, 104, 960, 450]
+            }
+          }
+        }
+      },
+      "script": [
+        {"spotlight": "picture"},
+        {"say": "遇到散落的橡果，怎样数得又快又不数错呢？"},
+        {"say": "看上面，先圈出10个橡果，把它们看成1个十。"},
+        {"say": "再数外面剩下的5个，1个十和5个一就是15。"},
+        {"say": "下面这条数线，把10到20按顺序排成了一排。"},
+        {"say": "跟着绿色箭头顺着数：11、12、13、14、15，"},
+        {"say": "接着16、17、18、19、20，越往后越大！"},
+        {"say": "跟着橙色箭头倒着数：20、19、18、17、16，"},
+        {"say": "接着15、14、13、12、11，每次都少1！"},
+        {"by": "duoduo", "say": "朵朵说：太清楚啦！先圈10个再数散个，真好用！"}
+      ]
+    },
+    {
+      "key": "compose-marbles",
+      "title": "数的组成配对",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "compose-marbles",
+      "startImage": "game-bg-meadow",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "compose-marbles-13",
+        "help": "compose-marbles-14",
+        "praise": "compose-marbles-15",
+        "goal0": "compose-marbles-16",
+        "step0": "compose-marbles-17",
+        "goal1": "compose-marbles-18",
+        "step1": "compose-marbles-19",
+        "goal2": "compose-marbles-20",
+        "step2": "compose-marbles-21"
+      },
+      "script": [
+        {"say": "我们来玩磁力弹珠，把数的组成配到对应的数卡上。"},
+        {"setState": {"demo": true, "pause": true, "level": 1}},
+        {"highlight": "#game-goal"},
+        {"say": "上面写着一个十和三个一，合起来就是十三。"},
+        {"highlight": "#game-target"},
+        {"say": "这三张数卡里，只有十三和这个组成是一对。"},
+        {"highlight": "#game-player"},
+        {"say": "按左右键转动发射口，对准十三后再按发射。"},
+        {"setState": {"pause": false}, "waitForDemoResult": true},
+        {"say": "弹珠打中了十三，一个十和三个一配对成功。"},
+        {"setState": {"demo": false, "pause": false, "level": 1}},
+        {"say": "现在清空示范交给你，先听清组成再瞄准发射。"},
+        {"say": "先想有几个十和几个一，再找对应的两位数。"},
+        {"say": "先看几个十写十位，再看几个一写个位，没有一写零。"},
+        {"say": "这一关配得真准，继续挑战下一组数吧。"},
+        {"say": "找一个十和三个一合起来的数。"},
+        {"say": "找一个十和五个一合起来的数。"},
+        {"say": "找一个十和两个一合起来的数。"},
+        {"say": "找一个十和七个一合起来的数。"},
+        {"say": "找一个十和九个一合起来的数。"},
+        {"say": "找两个十合起来的数。"}
+      ]
+    },
+    {
+      "key": "order-maze",
+      "title": "数卡顺序迷宫",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "order-maze",
+      "startImage": "game-bg-forest",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "order-maze-13",
+        "help": "order-maze-14",
+        "praise": "order-maze-15",
+        "goal0": "order-maze-16",
+        "goal1": "order-maze-17",
+        "goal2": "order-maze-18"
+      },
+      "script": [
+        {"say": "接下来开泡泡车闯迷宫，按顺序收集十一到二十的数卡。"},
+        {"setState": {"demo": true, "pause": true, "level": 1}},
+        {"highlight": "#game-goal"},
+        {"say": "顶部框里提示下一站是十一，要按从小到大依次收集。"},
+        {"highlight": "#game-target"},
+        {"say": "先开到十一那颗星，遇到橙色软墙可以喷泡泡打通。"},
+        {"highlight": "#game-player"},
+        {"say": "按方向键开泡泡车，按喷泡泡键就能打开软墙。"},
+        {"setState": {"pause": false}, "waitForDemoResult": true},
+        {"say": "泡泡车收到了十一，接着要按顺序找十二、十三、十四。"},
+        {"setState": {"demo": false, "pause": false, "level": 1}},
+        {"say": "现在交给你来驾驶，收齐数卡后再开到小旗终点。"},
+        {"say": "看看顶部提示，想一想下一个该收哪个数。"},
+        {"say": "闪亮的那颗星就是下一站，打通橙色墙就能开过去。"},
+        {"say": "这一关路线走得真稳，准备好进入下一关吧。"},
+        {"say": "第一关从小到大数，依次收齐十一到十四，再开到小旗。"},
+        {"say": "第二关正着数，依次收齐十六到二十，躲开巡游怪。"},
+        {"say": "第三关从二十倒数到十六，收齐后再开到小旗。"}
+      ]
+    },
+    {
+      "key": "compare-same-tens",
+      "title": "十位相同，怎样比大小",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "十位相同，怎样比大小",
+        "picture": "compare-same-tens",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [20, 104, 960, 450]
+            }
+          }
+        }
+      },
+      "script": [
+        {"spotlight": "picture"},
+        {"say": "现在来比一比，十三和十七哪个数更大呢？"},
+        {"say": "先看上面的数线，十三排在前面，十七排在后面。"},
+        {"say": "数线上越靠前的数越小，越靠后的数越大，所以十七大。"},
+        {"say": "再看下面的小棒和计数器，用数的组成也能比出来。"},
+        {"say": "十三是一个十和三个一，十七是一个十和七个一。"},
+        {"say": "它们的十位都是一个十，一样多，就接着比较个位。"},
+        {"say": "七个一比三个一大，所以十七大于十三，十三小于十七。"},
+        {"by": "xiaoman", "say": "小满说：原来十位一样时，只要比个位谁大就行了。"}
+      ]
+    },
+    {
+      "key": "compare-twenty-and-life",
+      "title": "比十位与生活中的数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "比十位与生活中的数",
+        "picture": "compare-twenty-and-life",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [20, 104, 960, 450]
+            }
+          }
+        }
+      },
+      "script": [
+        {"spotlight": "picture"},
+        {"by": "xiaoman", "say": "小满问：二十个位是零，为什么还比十九大呢？"},
+        {"say": "看左边的小棒和计数器，比大小要先看十位。"},
+        {"say": "二十有两捆小棒是两个十，十九只有一捆和九根。"},
+        {"say": "多出一捆就是多十根，两个十比一个十大得多。"},
+        {"say": "十位不同时直接看十位，二十大于十九，不用再比个位。"},
+        {"say": "再看右上角，十五位同学野餐，只有十三个餐盒。"},
+        {"say": "十五大于十三，每人分一个还差两个，所以餐盒不够。"},
+        {"say": "右下角电梯按键十二亮着，这里的十二表示第十二层楼。"}
+      ]
+    },
+    {
+      "key": "compare-snake",
+      "title": "比大小小蛇",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "compare-snake",
+      "startImage": "game-bg-meadow",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "compare-snake-13",
+        "help": "compare-snake-14",
+        "praise": "compare-snake-15",
+        "goal0": "compare-snake-16",
+        "step0": "compare-snake-17",
+        "goal1": "compare-snake-18",
+        "step1": "compare-snake-19",
+        "goal2": "compare-snake-20",
+        "step2a": "compare-snake-21",
+        "step2b": "compare-snake-22"
+      },
+      "script": [
+        {"say": "最后来玩比大小小蛇，按右边的大小符号去吃对数卡。"},
+        {"setState": {"demo": true, "pause": true, "level": 1}},
+        {"highlight": "#game-goal"},
+        {"say": "右边基准数是十二，符号要求找比十二更大的数。"},
+        {"highlight": "#game-target"},
+        {"say": "场地里有十五和十一，十五比十二大，就是目标。"},
+        {"highlight": "#game-player"},
+        {"say": "按方向键控制小蛇转弯，开向十五把它吃掉。"},
+        {"setState": {"pause": false}, "waitForDemoResult": true},
+        {"say": "小蛇吃到了十五，基准数也随之换成了十五。"},
+        {"setState": {"demo": false, "pause": false, "level": 1}},
+        {"say": "现在交给你来操控小蛇，先比十位再比个位，加油！"},
+        {"say": "先看清基准数和符号，想想是找更大、更小还是相等。"},
+        {"say": "速度放慢了，亮起来的那张数卡就是符合条件的数。"},
+        {"say": "这一关比较得又快又准，进入下一关吧。"},
+        {"say": "第一关先找比十二大的数。"},
+        {"say": "再找比十五大的数。"},
+        {"say": "第二关找比十九小的数，注意绕开石头。"},
+        {"say": "再找比十六小的数。"},
+        {"say": "第三关先找和十六一样大的数。"},
+        {"say": "接着找比十六大的数，记住两个十比一个十大。"},
+        {"say": "最后找比二十小的数。"}
+      ]
+    },
+    {
+      "key": "review-and-share",
+      "title": "本课回顾与课后找数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "本课回顾与课后找数",
+        "picture": "review-and-share",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [20, 104, 960, 450]
+            }
+          }
+        }
+      },
+      "script": [
+        {"spotlight": "picture"},
+        {"say": "我们一起回顾今天学到的三个本领。"},
+        {"say": "第一看组成，十个一是一个十，十几是一个十和几个一。"},
+        {"say": "两个十是二十，写二十时个位要写零占位。"},
+        {"say": "第二看顺序，十一到二十正数变大，倒数变小。"},
+        {"say": "第三比大小，先比十位，十位相同再比个位。"},
+        {"by": "duoduo", "say": "朵朵说：数既能表示有多少个，也能表示第几层楼。"},
+        {"say": "课后找找生活中的十一到二十，比大小讲给家人听。"}
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "看图想一想",
+      "type": "quiz",
+      "intro": [
+        "听清问题，再看图选出正确答案。"
+      ],
+      "questions": [
+        {
+          "id": "quiz-count-berries",
+          "question": "盒里装好了十颗蓝莓，旁边还有四颗。一共有几颗蓝莓？",
+          "answer": ["B"],
+          "analysis": "盒里十颗是一个十，旁边四颗是四个一，合起来是十四颗。",
+          "skill": "理解十几的组成并读出总数",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-count-berries",
+            "alt": "盒里10颗蓝莓和旁边4颗蓝莓"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {"kind": "asset", "image": "opt-num-13", "alt": "数字13"}
+            },
+            "B": {
+              "label": "图2",
+              "visual": {"kind": "asset", "image": "opt-num-14", "alt": "数字14"}
+            },
+            "C": {
+              "label": "图3",
+              "visual": {"kind": "asset", "image": "opt-num-15", "alt": "数字15"}
+            }
+          }
+        },
+        {
+          "id": "quiz-counter-16",
+          "question": "计数器十位一颗珠，个位六颗珠。它表示哪个数？",
+          "answer": ["C"],
+          "analysis": "十位一颗珠子表示一个十，个位六颗珠子表示六个一，合起来是十六。",
+          "skill": "认识数位并根据计数器读数",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-counter-16",
+            "alt": "十位1颗珠子个位6颗珠子的计数器"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {"kind": "asset", "image": "opt-num-6", "alt": "数字6"}
+            },
+            "B": {
+              "label": "图2",
+              "visual": {"kind": "asset", "image": "opt-num-15", "alt": "数字15"}
+            },
+            "C": {
+              "label": "图3",
+              "visual": {"kind": "asset", "image": "opt-num-16", "alt": "数字16"}
+            }
+          }
+        },
+        {
+          "id": "quiz-stones-order",
+          "question": "按从小到大的顺序走石阶，问号处应该填哪个数？",
+          "answer": ["A"],
+          "analysis": "按顺序数是十六、十七、十八、十九、二十，所以问号处填十八。",
+          "skill": "掌握11到20各数的排列顺序",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-stones-order",
+            "alt": "16、17、问号、19、20的顺序石阶"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {"kind": "asset", "image": "opt-num-18", "alt": "数字18"}
+            },
+            "B": {
+              "label": "图2",
+              "visual": {"kind": "asset", "image": "opt-num-15", "alt": "数字15"}
+            },
+            "C": {
+              "label": "图3",
+              "visual": {"kind": "asset", "image": "opt-num-20", "alt": "数字20"}
+            }
+          }
+        },
+        {
+          "id": "quiz-compare-18-20",
+          "question": "比较十八和二十的大小，中间圆圈里应该填哪个符号？",
+          "answer": ["B"],
+          "analysis": "先比十位，十八有一个十，二十有两个十，一个十小于两个十，所以十八小于二十。",
+          "skill": "比较十几与20的大小",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-compare-18-20",
+            "alt": "18根小棒和20根小棒比较大小"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {"kind": "asset", "image": "opt-sym-gt", "alt": "大于号"}
+            },
+            "B": {
+              "label": "图2",
+              "visual": {"kind": "asset", "image": "opt-sym-lt", "alt": "小于号"}
+            },
+            "C": {
+              "label": "图3",
+              "visual": {"kind": "asset", "image": "opt-sym-eq", "alt": "等于号"}
+            }
+          }
+        },
+        {
+          "id": "quiz-enough-stools",
+          "question": "十七位同学要坐凳子，图里有十五张。哪张卡说得对？",
+          "answer": ["A"],
+          "analysis": "十位都是一个十，比个位五个一小于七个一，十五小于十七，所以凳子不够。",
+          "skill": "在生活情境中比较11到20数的大小",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-enough-stools",
+            "alt": "17位同学与15张小木凳"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {"kind": "asset", "image": "opt-cmp-15lt17", "alt": "15小于17不够"}
+            },
+            "B": {
+              "label": "图2",
+              "visual": {"kind": "asset", "image": "opt-cmp-15gt17", "alt": "15大于17够"}
+            },
+            "C": {
+              "label": "图3",
+              "visual": {"kind": "asset", "image": "opt-cmp-15eq17", "alt": "15等于17正好够"}
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

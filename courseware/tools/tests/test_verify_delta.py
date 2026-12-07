@@ -96,6 +96,66 @@ class VerifyDeltaTest(unittest.TestCase):
         self.assertEqual(runner.call_args.args[0], (plan or self.plan()).requests)
         return receipt, evidence
 
+    def test_opt_in_teaching_assessment_keeps_other_requests_and_replays_exact_pictures(self):
+        question = self.prior['scenes'][2]['content']['questions'][0]
+        for role, color in [('question', b'original prompt'), ('A', b'original choice A'),
+                            ('B', b'original choice B')]:
+            name = f"pic-{sha256(color).hexdigest()}.png"
+            for media in (self.media, self.prior_media):
+                (media / name).write_bytes(color)
+            visual = {'kind': 'image', 'src': '/api/classroom-media/stage/media/' + name}
+            if role == 'question':
+                question['visual'] = visual
+            else:
+                question['optionVisuals'][role] = visual
+        self.body = deepcopy(self.prior)
+        self.verdicts[-1] = {'id': 'keyPoint', 'verdict': 'taught', 'taughtAt': '2', 'issue': None}
+        raw, pin = self.baseline(speech_context_version=3)
+        plan = self.plan(prior_evidence=raw, prior_evidence_sha256=pin, speech_context_version=3,
+                         delta_request_policy_version=2, assessment_goal='goal-1')
+        plain = verify.build_requests(self.body, self.notes, media=self.media, teaching=True, speech_context_version=3)
+        self.assertEqual([r for r in plan.full if r['kind'] != 'teaching'], plain[:-1])
+        self.assertEqual(self.selected(plan), [('teaching', ['goal-1'])])
+        request, = plan.requests
+        annotation = request['items'][0][verify.assessment.FIELD]
+        item, = annotation['questions']
+        self.assertEqual((annotation['scope'], item['sceneId'], item['sceneNumber'], item['questionId']),
+                         ('authored_assessment_only', 'scene-quiz', 3, 'q'))
+        self.assertEqual([p['role'] for p in item['pictures']], ['question', 'option A', 'option B'])
+        self.assertIn('does not supply a worked explanation', request['prompt'])
+        self.assertIn('No child interaction, mastery', request['prompt'])
+        self.assertNotIn(question['analysis'], request['prompt'])
+        self.assertNotIn('"answer"', json.dumps(annotation))
+        for picture, filename in zip(item['pictures'], request['images'], strict=True):
+            self.assertEqual(picture['sha256'], sha256(Path(filename).read_bytes()).hexdigest())
+        with patch.object(verify, 'run_requests', return_value=[self.verdicts[-3]]):
+            receipt, evidence = verify_delta.run_review(plan)
+        self.assertEqual(evidence[verify.assessment.FIELD], {'version': 1, 'goalId': 'goal-1'})
+        self.assertEqual(verify_delta.replay(self.body, self.notes, self.media, evidence), receipt)
+        bad_policy = deepcopy(evidence)
+        bad_policy[verify.assessment.FIELD]['goalId'] = 'goal-2'
+        with self.assertRaises(ValueError):
+            verify_delta.replay(self.body, self.notes, self.media, bad_policy)
+        for mutation in (lambda q: q.update(id='other-question'),
+                         lambda q: q['options'].reverse(),
+                         lambda q: q.update(visual=q['optionVisuals']['A'])):
+            changed = deepcopy(self.body)
+            mutation(changed['scenes'][2]['content']['questions'][0])
+            with self.assertRaises(ValueError):
+                verify_delta.replay(changed, self.notes, self.media, evidence)
+        duplicated = deepcopy(self.body)
+        questions = duplicated['scenes'][2]['content']['questions']
+        questions.append(deepcopy(questions[0]))
+        with self.assertRaisesRegex(ValueError, 'unique'):
+            verify.build_requests(duplicated, self.notes, media=self.media, teaching=True,
+                                  speech_context_version=3, assessment_goal='goal-1')
+        for bound in ('MAX_PICTURES', 'MAX_PICTURE_BYTES'):
+            with patch.object(verify.assessment, bound, 2), self.assertRaisesRegex(ValueError, 'budget'):
+                verify_delta.replay(self.body, self.notes, self.media, evidence)
+        Path(request['images'][0]).write_bytes(b'different bytes with identical filename')
+        with self.assertRaisesRegex(ValueError, 'picture differs'):
+            verify_delta.replay(self.body, self.notes, self.media, evidence)
+
     def test_opt_in_completed_delta_chain_replays_and_rejects_tampering(self):
         _, first = self.run_fixture()
         raw = json.dumps(first).encode()

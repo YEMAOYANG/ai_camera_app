@@ -1,0 +1,895 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "玩具",
+  "description": "有序点数、图数互换、区分总数和位次，在线下写1–5。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "teacher-math",
+      "color": "#E8A22F",
+      "persona": "先定起点，再用短句和图解释点数、等量、序数和写数。"
+    }
+  },
+  "images": {
+    "toy-room": {
+      "file": "assets/toy-room.png"
+    },
+    "matching-three": {
+      "file": "assets/matching-three.png"
+    },
+    "dots-1": {
+      "file": "assets/dots-1.png"
+    },
+    "dots-2": {
+      "file": "assets/dots-2.png"
+    },
+    "dots-3": {
+      "file": "assets/dots-3.png"
+    },
+    "dots-4": {
+      "file": "assets/dots-4.png"
+    },
+    "dots-5": {
+      "file": "assets/dots-5.png"
+    },
+    "toy-train-guide": {
+      "file": "assets/toy-train-guide.png"
+    },
+    "wagon-1": {
+      "file": "assets/wagon-1.png"
+    },
+    "wagon-2": {
+      "file": "assets/wagon-2.png"
+    },
+    "wagon-3": {
+      "file": "assets/wagon-3.png"
+    },
+    "wagon-4": {
+      "file": "assets/wagon-4.png"
+    },
+    "wagon-5": {
+      "file": "assets/wagon-5.png"
+    },
+    "trace-1": {
+      "file": "assets/trace-1.png"
+    },
+    "trace-2": {
+      "file": "assets/trace-2.png"
+    },
+    "trace-3": {
+      "file": "assets/trace-3.png"
+    },
+    "trace-4": {
+      "file": "assets/trace-4.png"
+    },
+    "trace-5": {
+      "file": "assets/trace-5.png"
+    },
+    "paint-3": {
+      "file": "assets/paint-3.png"
+    },
+    "paint-4": {
+      "file": "assets/paint-4.png"
+    },
+    "paint-5": {
+      "file": "assets/paint-5.png"
+    },
+    "ordinal-choice-1": {
+      "file": "assets/ordinal-choice-1.png"
+    },
+    "ordinal-choice-3": {
+      "file": "assets/ordinal-choice-3.png"
+    },
+    "ordinal-choice-4": {
+      "file": "assets/ordinal-choice-4.png"
+    },
+    "pair-3-3": {
+      "file": "assets/pair-3-3.png"
+    },
+    "pair-1-3": {
+      "file": "assets/pair-1-3.png"
+    },
+    "pair-4-2": {
+      "file": "assets/pair-4-2.png"
+    },
+    "quiz-five-bells": {
+      "file": "assets/quiz-five-bells.png"
+    },
+    "digit-3": {
+      "file": "assets/digit-3.png"
+    },
+    "digit-4": {
+      "file": "assets/digit-4.png"
+    },
+    "digit-5": {
+      "file": "assets/digit-5.png"
+    },
+    "quiz-five-wagons": {
+      "file": "assets/quiz-five-wagons.png"
+    },
+    "digit-2": {
+      "file": "assets/digit-2.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "一类玩具，有几个",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "一类玩具，有几个",
+        "picture": "toy-room",
+        "points": [
+          "找同类",
+          "挨个点",
+          "说总数"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "架上有小车和布熊。先把有轮的小车找出来。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "从左边数起。每指到一辆小车，只念一个数。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看见两辆车之间的布熊就跳过去。手指继续往右。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "最后一辆数到四。这组小车一共有四辆。"
+        },
+        {
+          "say": "换找一类别的玩具。先找全，再照顺序数。"
+        },
+        {
+          "say": "说得完整一点。先说哪类玩具，再说一共有几个。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "不同图形可以一样多",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "不同图形可以一样多",
+        "picture": "matching-three",
+        "points": [
+          "对着摆",
+          "换成圆点",
+          "读数字"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "小鼓一排有三只。先在第一只鼓下面放一根小棒。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "沿着鼓的一排走。每一只鼓下面都放一根。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "换圆点也一样。一只鼓配一个圆点。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "三个鼓、三根棒、三个圆点，都用数字三表示。"
+        },
+        {
+          "say": "把三根棒挪开，排得远一点，棒的数量还是三。"
+        },
+        {
+          "say": "试着给四辆小车每辆配一个圆点，再读数字。"
+        },
+        {
+          "say": "把手指一根根伸出来，每个鼓配一根。"
+        },
+        {
+          "say": "三个鼓配三根手指。换一种摆法，数量还是三。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "圆点碰数字",
+      "type": "interactive",
+      "page": "p03",
+      "widgetType": "game",
+      "startImage": "toy-room",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先挨个数发射口圆点。这里数到三。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "看写着三的靶。三个圆点和三对上了。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按左右调整方向，对准再按带上箭头的发射键。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "这一组圆点落在写着同样多的数字靶上。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "轮到你。先数一次，再找对应数字的靶。"
+        },
+        {
+          "say": "射错可以重新数。再看最后报的是几。"
+        },
+        {
+          "say": "下一轮数字靶换了位置，谁和圆点一样多？"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "title": "总共有几个，排在第几个",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "总共有几个，排在第几个",
+        "picture": "toy-train-guide",
+        "points": [
+          "确定起点",
+          "找出位次",
+          "数总量"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "旗子旁排了一队修理车。先指最靠近旗子的。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "从旗子这边数。第一辆是离旗子最近的那辆。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "顺着方向数到第三辆。第三说的是它的位置。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "一直数完整行。这排车一共有五辆。"
+        },
+        {
+          "say": "把旗换到另一头。第二辆会换，总数还是五辆。"
+        },
+        {
+          "say": "换找第二辆。先指起点，再顺着车排来找。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "title": "听起点，找车位",
+      "type": "interactive",
+      "page": "p05",
+      "widgetType": "game",
+      "startImage": "toy-room",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先听老师指定哪头。眼睛从那头沿一排车看。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "从左端找第二辆。先数最左，再往右数一个车位。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用箭头沿车位旁的通道走，再转进去。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "碰到口令中的车位，那个车位的标志会收起。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "你听每一道新口令。确定从哪头开始。"
+        },
+        {
+          "say": "数到目标才转入。已经收过的车位仍要占一格。"
+        },
+        {
+          "say": "找完这排车位，再去旗子的出口。"
+        },
+        {
+          "say": "从左头开始数，找第一个车位。"
+        },
+        {
+          "say": "从左头开始数，找第二个车位。"
+        },
+        {
+          "say": "从左头开始数，找第三个车位。"
+        },
+        {
+          "say": "从左头开始数，找第四个车位。"
+        },
+        {
+          "say": "从左头开始数，找第五个车位。"
+        },
+        {
+          "say": "从右头开始数，找第一个车位。"
+        },
+        {
+          "say": "从右头开始数，找第二个车位。"
+        },
+        {
+          "say": "从右头开始数，找第三个车位。"
+        },
+        {
+          "say": "从右头开始数，找第四个车位。"
+        },
+        {
+          "say": "从右头开始数，找第五个车位。"
+        }
+      ],
+      "gameAudio": {
+        "left-position-1": "p05-14",
+        "left-position-2": "p05-15",
+        "left-position-3": "p05-16",
+        "left-position-4": "p05-17",
+        "left-position-5": "p05-18",
+        "right-position-1": "p05-19",
+        "right-position-2": "p05-20",
+        "right-position-3": "p05-21",
+        "right-position-4": "p05-22",
+        "right-position-5": "p05-23"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "write1",
+      "title": "描一描数字1",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "描一描数字1",
+        "picture": "trace-1",
+        "points": [
+          "看起笔",
+          "顺着描",
+          "另写一个"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "坐稳，脚踩地。拿笔前用另一只手把纸按住。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看起笔小点。手指沿着深色笔画走，末尾看箭头。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "从格子上方偏右处起笔，斜向左下。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "先用手指比画。再到书上第十六页照虚线描。"
+        },
+        {
+          "say": "在旁边的空格另写一个，请家人看起笔走向。"
+        },
+        {
+          "say": "读出这个数字。再点出同样多的圆点。"
+        }
+      ]
+    },
+    {
+      "key": "write2",
+      "title": "描一描数字2",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "描一描数字2",
+        "picture": "trace-2",
+        "points": [
+          "看起笔",
+          "顺着描",
+          "另写一个"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "坐稳，脚踩地。拿笔前用另一只手把纸按住。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看起笔小点。手指沿着深色笔画走，末尾看箭头。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "先走上半格的弯，斜向左下，底边平着向右。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "先用手指比画。再到书上第十六页照虚线描。"
+        },
+        {
+          "say": "在旁边的空格另写一个，请家人看起笔走向。"
+        },
+        {
+          "say": "读出这个数字。再点出同样多的圆点。"
+        }
+      ]
+    },
+    {
+      "key": "write3",
+      "title": "描一描数字3",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "描一描数字3",
+        "picture": "trace-3",
+        "points": [
+          "看起笔",
+          "顺着描",
+          "另写一个"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "坐稳，脚踩地。拿笔前用另一只手把纸按住。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看起笔小点。手指沿着深色笔画走，末尾看箭头。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "上半格先向右转，下面接一个更大的弯。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "先用手指比画。再到书上第十六页照虚线描。"
+        },
+        {
+          "say": "在旁边的空格另写一个，请家人看起笔走向。"
+        },
+        {
+          "say": "读出这个数字。再点出同样多的圆点。"
+        }
+      ]
+    },
+    {
+      "key": "write4",
+      "title": "描一描数字4",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "描一描数字4",
+        "picture": "trace-4",
+        "points": [
+          "看起笔",
+          "顺着描",
+          "另写一个"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "坐稳，脚踩地。拿笔前用另一只手把纸按住。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看起笔小点。手指沿着深色笔画走，末尾看箭头。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "先斜下再向右，另起一笔从上向下。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "先用手指比画。再到书上第十六页照虚线描。"
+        },
+        {
+          "say": "在旁边的空格另写一个，请家人看起笔走向。"
+        },
+        {
+          "say": "读出这个数字。再点出同样多的圆点。"
+        }
+      ]
+    },
+    {
+      "key": "write5",
+      "title": "描一描数字5",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "描一描数字5",
+        "picture": "trace-5",
+        "points": [
+          "看起笔",
+          "顺着描",
+          "另写一个"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "坐稳，脚踩地。拿笔前用另一只手把纸按住。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看起笔小点。手指沿着深色笔画走，末尾看箭头。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "从左上往下，转向右弯。再回到起点写一小横。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "先用手指比画。再到书上第十六页照虚线描。"
+        },
+        {
+          "say": "在旁边的空格另写一个，请家人看起笔走向。"
+        },
+        {
+          "say": "读出这个数字。再点出同样多的圆点。"
+        }
+      ]
+    },
+    {
+      "key": "p11",
+      "type": "quiz",
+      "title": "听一听，找一找",
+      "intro": [
+        "听完题，再慢慢看图。"
+      ],
+      "questions": [
+        {
+          "id": "number",
+          "question": "点数图里的铃铛。哪张数字卡和它们一样多？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "从一开始数，每只铃铛点一次，最后数到五。",
+          "skill": "点数、等量或有起点的位次",
+          "options": {
+            "A": {
+              "label": "铃铛和三",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "3"
+              }
+            },
+            "B": {
+              "label": "铃铛和四",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-4",
+                "alt": "4"
+              }
+            },
+            "C": {
+              "label": "铃铛和五",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-5",
+                "alt": "5"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-five-bells",
+            "alt": "一排铃铛"
+          }
+        },
+        {
+          "id": "dots",
+          "question": "听数字二。哪张圆点卡跟它一样多？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "每次只点一个，正好有两个圆点。",
+          "skill": "点数、等量或有起点的位次",
+          "options": {
+            "A": {
+              "label": "第一幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-2",
+                "alt": "第一幅图"
+              }
+            },
+            "B": {
+              "label": "第二幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "第二幅图"
+              }
+            },
+            "C": {
+              "label": "第三幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "第三幅图"
+              }
+            }
+          }
+        },
+        {
+          "id": "colour",
+          "question": "找一排，恰好涂了四个圈。",
+          "answer": [
+            "B"
+          ],
+          "analysis": "点过所有有色圈，最后数到四。",
+          "skill": "点数、等量或有起点的位次",
+          "options": {
+            "A": {
+              "label": "第一幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "paint-3",
+                "alt": "第一幅图"
+              }
+            },
+            "B": {
+              "label": "第二幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "paint-4",
+                "alt": "第二幅图"
+              }
+            },
+            "C": {
+              "label": "第三幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "paint-5",
+                "alt": "第三幅图"
+              }
+            }
+          }
+        },
+        {
+          "id": "ordinal",
+          "question": "从旗子数，哪张图圈中了第三辆车？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "从旗边开始点，经过两个车位后到第三辆。",
+          "skill": "点数、等量或有起点的位次",
+          "options": {
+            "A": {
+              "label": "第一幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "ordinal-choice-1",
+                "alt": "第一幅图"
+              }
+            },
+            "B": {
+              "label": "第二幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "ordinal-choice-3",
+                "alt": "第二幅图"
+              }
+            },
+            "C": {
+              "label": "第三幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "ordinal-choice-4",
+                "alt": "第三幅图"
+              }
+            }
+          }
+        },
+        {
+          "id": "total",
+          "question": "看这排车。一共几辆？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "每辆各点一次，点完最后一辆就是总数。",
+          "skill": "点数、等量或有起点的位次",
+          "options": {
+            "A": {
+              "label": "两辆",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-2",
+                "alt": "2"
+              }
+            },
+            "B": {
+              "label": "四辆",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-4",
+                "alt": "4"
+              }
+            },
+            "C": {
+              "label": "五辆",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-5",
+                "alt": "5"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-five-wagons",
+            "alt": "一排玩具车"
+          }
+        },
+        {
+          "id": "transfer",
+          "question": "哪一格里的小棒和圆环一样多？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "三个圈刚好能给三根小棒各配一个。",
+          "skill": "点数、等量或有起点的位次",
+          "options": {
+            "A": {
+              "label": "第一幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-3-3",
+                "alt": "第一幅图"
+              }
+            },
+            "B": {
+              "label": "第二幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-1-3",
+                "alt": "第二幅图"
+              }
+            },
+            "C": {
+              "label": "第三幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-4-2",
+                "alt": "第三幅图"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

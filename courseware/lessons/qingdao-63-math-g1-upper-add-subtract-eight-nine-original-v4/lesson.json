@@ -1,0 +1,873 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "grade": 1,
+  "title": "8、9的加减法",
+  "description": "分堆、合并和移走，把一张图的两部分、总数与8、9的加减算式连起来。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "先指图，再数清两部分和总数，带孩子说算式和理由。"
+    }
+  },
+  "images": {
+    "split-8": {
+      "file": "assets/split-8.png"
+    },
+    "family-8": {
+      "file": "assets/family-8.png"
+    },
+    "all-8": {
+      "file": "assets/all-8.png"
+    },
+    "split-9": {
+      "file": "assets/split-9.png"
+    },
+    "all-9": {
+      "file": "assets/all-9.png"
+    },
+    "compare-89": {
+      "file": "assets/compare-89.png"
+    },
+    "move-away": {
+      "file": "assets/move-away.png"
+    },
+    "home-story": {
+      "file": "assets/home-story.png"
+    },
+    "quiz-stamps": {
+      "file": "assets/quiz-stamps.png"
+    },
+    "quiz-tickets": {
+      "file": "assets/quiz-tickets.png"
+    },
+    "quiz-parcel": {
+      "file": "assets/quiz-parcel.png"
+    },
+    "quiz-bridge": {
+      "file": "assets/quiz-bridge.png"
+    },
+    "game-background": {
+      "file": "assets/game-background.png"
+    },
+    "orchard-fruit": {
+      "file": "assets/orchard-fruit.png"
+    },
+    "number-1": {
+      "file": "assets/number-1.png"
+    },
+    "number-2": {
+      "file": "assets/number-2.png"
+    },
+    "number-3": {
+      "file": "assets/number-3.png"
+    },
+    "number-4": {
+      "file": "assets/number-4.png"
+    },
+    "number-5": {
+      "file": "assets/number-5.png"
+    },
+    "number-6": {
+      "file": "assets/number-6.png"
+    },
+    "number-7": {
+      "file": "assets/number-7.png"
+    },
+    "number-8": {
+      "file": "assets/number-8.png"
+    },
+    "number-9": {
+      "file": "assets/number-9.png"
+    },
+    "less": {
+      "file": "assets/less.png"
+    },
+    "greater": {
+      "file": "assets/greater.png"
+    },
+    "equal": {
+      "file": "assets/equal.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "split-eight",
+      "title": "八块方片，怎样分两堆？",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "八块方片，怎样分两堆？",
+        "picture": "split-8",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "把八块方片分成两堆，每堆都得有。"
+        },
+        {
+          "say": "看最上面，左边拿一块，右边留下七块。"
+        },
+        {
+          "say": "左边每多一块，右边就少一块，一共还是八。"
+        },
+        {
+          "say": "下一排是二和六，再下一排是三和五，最下面是四和四。"
+        },
+        {
+          "say": "想一想：左放五块，右放三块，也是两堆。"
+        },
+        {
+          "say": "可这和三、五那排只是左右换了。"
+        },
+        {
+          "say": "只记每堆各有几块，四种就找全了。"
+        }
+      ]
+    },
+    {
+      "key": "family-eight",
+      "title": "同一张图，两加两减",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "同一张图，两加两减",
+        "picture": "family-8",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看上面两堆，左边一块，右边七块。"
+        },
+        {
+          "say": "红框圈上两堆，一共八块。"
+        },
+        {
+          "say": "先数左堆，再加右堆，一加七等于八。"
+        },
+        {
+          "say": "先数右堆，再加左堆，七加一也等于八。"
+        },
+        {
+          "say": "减法从全部八块开始。"
+        },
+        {
+          "say": "去掉左边一块，留下右边七块，八减一等于七。"
+        },
+        {
+          "say": "如果去掉右边七块，留下左边一块，八减七等于一。"
+        },
+        {
+          "say": "两堆合起来是八。"
+        },
+        {
+          "say": "从八里面去掉一堆，就能找回另一堆。"
+        },
+        {
+          "say": "加和减，就这样连在一起。"
+        }
+      ]
+    },
+    {
+      "key": "all-eight",
+      "title": "八的算式找全了",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "八的算式找全了",
+        "picture": "all-8",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "眼前四张小图，每张都是八块分成两堆。"
+        },
+        {
+          "say": "上一行左边是一和七，右边是二和六。"
+        },
+        {
+          "say": "两部分不同，各能写两道加法和两道减法。"
+        },
+        {
+          "say": "下一行左边是三和五。"
+        },
+        {
+          "say": "照样把两堆先后合，再分别从八里去掉一堆。"
+        },
+        {
+          "say": "看右下，两边都是四块。"
+        },
+        {
+          "say": "掉换两堆，加法仍然是四加四等于八。"
+        },
+        {
+          "say": "八里面无论去掉哪一堆，拿去四块，留下四块。"
+        },
+        {
+          "say": "减法只有八减四等于四。"
+        },
+        {
+          "say": "前三组每组四道，最后一组两道，共十四道不同的算式。"
+        }
+      ]
+    },
+    {
+      "key": "split-nine",
+      "title": "九块也能有序分",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "九块也能有序分",
+        "picture": "split-9",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "现在分九块方片，每堆至少一块。"
+        },
+        {
+          "say": "从最上排一和八开始。"
+        },
+        {
+          "say": "左堆一块一块添，右堆一块一块少。"
+        },
+        {
+          "say": "从上往下，二和七，三和六，四和五。"
+        },
+        {
+          "say": "四种都在图里。"
+        },
+        {
+          "say": "再把五放左边、四放右边，就和最下面那排换了位置。"
+        },
+        {
+          "say": "这回每种分法的两堆都不一样大。"
+        }
+      ]
+    },
+    {
+      "key": "all-nine",
+      "title": "九的加减算式",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "九的加减算式",
+        "picture": "all-9",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左上，一和八合起来是九。"
+        },
+        {
+          "say": "可以先一后八，也可以先八后一。"
+        },
+        {
+          "say": "九减一找回八，九减八找回一。"
+        },
+        {
+          "say": "两道减法都从九开始。"
+        },
+        {
+          "say": "右上二和七，左下三和六，右下四和五。"
+        },
+        {
+          "say": "每一格都画了两堆和对应的四道式子。"
+        },
+        {
+          "say": "小图不在眼前，也可以用分合来想。"
+        },
+        {
+          "say": "比如九减六，先想六和几合成九。"
+        },
+        {
+          "say": "六和三合成九，所以去掉六，留下三。"
+        },
+        {
+          "say": "看左下的三块，对得上。"
+        }
+      ]
+    },
+    {
+      "key": "compare-missing",
+      "title": "缺数与比较",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "缺数与比较",
+        "picture": "compare-89",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看上半图。"
+        },
+        {
+          "say": "红框内总共九枚，左边五枚，右边那组只画了问号。"
+        },
+        {
+          "say": "五和四合起来是九，所以九减五等于四，右边要填四。"
+        },
+        {
+          "say": "再看下半图，左边六枚和两枚合起来是八。"
+        },
+        {
+          "say": "右边那一排一共有九枚。"
+        },
+        {
+          "say": "八比九小，所以六加二小于九。"
+        },
+        {
+          "say": "小于号的尖朝左，对着少的一边，开口对着九。"
+        }
+      ]
+    },
+    {
+      "key": "move-away",
+      "title": "讲清拿走和剩下",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "讲清拿走和剩下",
+        "picture": "move-away",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这是两张连着看的故事图。"
+        },
+        {
+          "say": "左图架上原来有九个纸风铃。"
+        },
+        {
+          "say": "看右图，下方盒里有三只，架上还挂着六只。"
+        },
+        {
+          "say": "盒里的已经离开架子，不算在架上剩下的里面。"
+        },
+        {
+          "say": "问题是架上还剩几只。"
+        },
+        {
+          "say": "原来有九只，要从九里面去掉取下的三只。"
+        },
+        {
+          "say": "九减三等于六。"
+        },
+        {
+          "say": "算出的六，对应的是右图架上的风铃。"
+        }
+      ]
+    },
+    {
+      "key": "fill-baskets",
+      "title": "两篮的果子合起来",
+      "type": "interactive",
+      "page": "fill-baskets",
+      "widgetType": "courseware",
+      "gameAudioVersion": 2,
+      "startImage": "game-background",
+      "gameAudio": {
+        "fill-0": "fill-baskets-14",
+        "fill-1": "fill-baskets-15",
+        "fill-2": "fill-baskets-16",
+        "next": "fill-baskets-17",
+        "hint": "fill-baskets-18",
+        "help": "fill-baskets-19",
+        "praise": "fill-baskets-20"
+      },
+      "script": [
+        {
+          "say": "两只篮子里有空位，我们来接果子。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "左篮三个空格，右篮五个空格。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这串有三颗，先用左篮接。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "方向键移小车，动作键切换接果的篮。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看左篮，刚接的三颗把左边填满了。右边还空着。"
+        },
+        {
+          "say": "如果再装满右篮，三和五合起来就是八颗。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "第一串照刚才接。来了下一串，自己数，再选篮。"
+        },
+        {
+          "say": "左篮装三颗，右篮装五颗。把两篮接满。"
+        },
+        {
+          "say": "两只篮子各装四颗。把两篮接满。"
+        },
+        {
+          "say": "左篮装四颗，右篮装五颗。把两篮接满。"
+        },
+        {
+          "say": "又来了一串。先数这一串，再看篮里还空几格。"
+        },
+        {
+          "say": "先靠近果串落下的位置，再看篮里空位够不够。"
+        },
+        {
+          "say": "数数这一串有几颗。选空格够放的篮，再移车去接。"
+        },
+        {
+          "say": "两篮都接满了，把两篮的颗数合起来数。"
+        }
+      ]
+    },
+    {
+      "key": "find-remainder",
+      "title": "听减法，找剩下的数",
+      "type": "interactive",
+      "page": "find-remainder",
+      "widgetType": "courseware",
+      "gameAudioVersion": 2,
+      "startImage": "game-background",
+      "gameAudio": {
+        "rem-0": "find-remainder-14",
+        "rem-1": "find-remainder-15",
+        "rem-2": "find-remainder-16",
+        "rem-3": "find-remainder-17",
+        "rem-4": "find-remainder-18",
+        "rem-5": "find-remainder-19",
+        "hint": "find-remainder-20",
+        "help": "find-remainder-21",
+        "praise": "find-remainder-22"
+      },
+      "script": [
+        {
+          "say": "听原来几个、拿走几个，找表示剩下几个的数卡。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先听示范：原来八个，拿走三个。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "三和五合成八。拿走三个，就找写着五的数卡。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向键对准数卡，再按动作键发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "示范找的是剩五个，刚才对准的五号数卡退下了。"
+        },
+        {
+          "say": "下一题如果原有数或拿走的数变了，要重新想剩几个。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先照刚才发射一次。听见新题，你再自己算。"
+        },
+        {
+          "say": "先练刚才那题：原来八个，拿走三个。"
+        },
+        {
+          "say": "原来有九个，拿走六个。请找剩下几个。"
+        },
+        {
+          "say": "原来有九个，拿走四个。请找剩下几个。"
+        },
+        {
+          "say": "原来有八个，拿走两个。请找剩下几个。"
+        },
+        {
+          "say": "原来有八个，拿走四个。请找剩下几个。"
+        },
+        {
+          "say": "原来有九个，拿走七个。请找剩下几个。"
+        },
+        {
+          "say": "听清原来几个、拿走几个，再瞄准你算出的数卡。"
+        },
+        {
+          "say": "把原有数分两份，一份是拿走的数，另一份就是剩下的。"
+        },
+        {
+          "say": "这一关结束了。可以再想想，是从几个里面去掉了几个。"
+        }
+      ]
+    },
+    {
+      "key": "home-story",
+      "title": "和家人讲一个数学故事",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "和家人讲一个数学故事",
+        "picture": "home-story",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看图说说：九只小鸟，飞走了四只，枝头还剩几只？"
+        },
+        {
+          "say": "四只在树外飞，五只还在枝头。"
+        },
+        {
+          "say": "九减四等于五。"
+        },
+        {
+          "say": "回家也挑一样身边的东西，编个新的数学故事。"
+        },
+        {
+          "say": "先说原来有几个。"
+        },
+        {
+          "say": "再说几件合过来或拿走了几件，最后问一问现在有几个。"
+        },
+        {
+          "say": "把算式和理由讲给家人听。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "看图，算一算",
+      "type": "quiz",
+      "intro": [
+        "听完问题，指着图找根据。"
+      ],
+      "questions": [
+        {
+          "id": "stamps",
+          "question": "上面一排和下面一排圆点，合起来有几个？",
+          "analysis": "上面两点，下面六点。二加六等于八。",
+          "skill": "两部分合成总数",
+          "answer": [
+            "B"
+          ],
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-stamps",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-7",
+                "alt": "数卡"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-8",
+                "alt": "数卡"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-9",
+                "alt": "数卡"
+              }
+            }
+          }
+        },
+        {
+          "id": "tickets",
+          "question": "这里一共有九张小卡片，问号框里有几张？",
+          "analysis": "框外有两张。九减二等于七。",
+          "skill": "已知整体和一部分求另一部分",
+          "answer": [
+            "C"
+          ],
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-tickets",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-2",
+                "alt": "数卡"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-6",
+                "alt": "数卡"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-7",
+                "alt": "数卡"
+              }
+            }
+          }
+        },
+        {
+          "id": "parcel",
+          "question": "只数没有划掉的六边形，还有几个？",
+          "analysis": "共有八个六边形，划掉两个，八减二等于六。",
+          "skill": "看标记求剩余",
+          "answer": [
+            "A"
+          ],
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-parcel",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-6",
+                "alt": "数卡"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-2",
+                "alt": "数卡"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-8",
+                "alt": "数卡"
+              }
+            }
+          }
+        },
+        {
+          "id": "bridge",
+          "question": "把桥图里的两组记号合起来，跟八比，应该选哪个符号？",
+          "analysis": "左边三个，右边六个，合起来九个。九比八大，选大于号。",
+          "skill": "计算总量，再与已知数比较",
+          "answer": [
+            "B"
+          ],
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-bridge",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "less",
+                "alt": "数卡"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "greater",
+                "alt": "数卡"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "equal",
+                "alt": "数卡"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

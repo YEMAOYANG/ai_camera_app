@@ -1,6 +1,8 @@
 """Runtime review integration with synthetic pixels and a mocked model only."""
 from copy import deepcopy
+from contextlib import redirect_stderr, redirect_stdout
 from hashlib import sha256
+from io import StringIO
 import json
 import shutil
 import unittest
@@ -68,6 +70,127 @@ class RuntimeReviewIntegrationTests(unittest.TestCase):
         self.assertEqual(receipt['disagreements'][0]['id'], 'intro-1')
         self.assertEqual(evidence['runtimeSupplement'], self.supplement.evidence_record())
         self.assertEqual(verify_delta.replay(plan.body, plan.notes, plan.media, evidence), receipt)
+
+    def quiz_journal_case(self):
+        f = self.fixture
+        baseline = self.baseline()
+        for row in baseline['verdicts']:
+            if row['id'] == 'q1':
+                row['issue'] = 'Prior review did not resolve this item.'
+                if 'solved' in row:
+                    row['picturesMatch'] = False
+                if 'analysisOk' in row:
+                    row['analysisOk'] = False
+        root = self.fixtures.root
+        prior = root / 'prior-review.json'
+        prior.write_text(json.dumps(baseline))
+        args = ['--body', str(f['body_path']), '--notes', str(f['notes_path']),
+                '--media', str(f['work'] / 'media'), '--prior-body', str(f['body_path']),
+                '--prior-media', str(f['work'] / 'media'), '--prior-evidence', str(prior),
+                '--prior-evidence-sha256', sha256(prior.read_bytes()).hexdigest()]
+
+        def configure(scope, more, prior_quiz=None):
+            output = StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(verify_delta.main(['plan', *args, *more, '--emit-journal-plan', scope]), 0)
+            manifest = json.loads(output.getvalue())
+            plan_path = root / (scope + '-manifest.json')
+            plan_path.write_text(json.dumps(manifest))
+            journal = root / (scope + '-journal')
+            config = {'currentPlan': self.journal_pin(plan_path), 'journalDirectory': str(journal),
+                      'priorJournals': []}
+            if prior_quiz is not None:
+                config['priorQuizJournal'] = prior_quiz
+            config_path = root / (scope + '-config.json')
+            config_path.write_text(json.dumps(config))
+            command = [*args, *more, '--dispatch-journal-config', str(config_path),
+                       '--expected-input-sha256', manifest['inputSha256']]
+            return manifest, plan_path, journal, command
+
+        return root, configure
+
+    @staticmethod
+    def journal_pin(path):
+        return {'path': str(path), 'sha256': sha256(path.read_bytes()).hexdigest()}
+
+    def test_exact_quiz_journal_is_reused_by_final_stock_runtime_delta(self):
+        root, configure = self.quiz_journal_case()
+        verdicts = self.baseline()['verdicts']
+
+        def records(prompt, schema, model, effort, images, *, attempts):
+            self.assertEqual(attempts, 1)
+            fields = schema['properties']['verdicts']['items']['properties']
+            key, name = next((key, name) for key, name in
+                             [('ok', 'intro-1'), ('solved', 'q1'), ('analysisOk', 'q1')] if key in fields)
+            return {'verdicts': [row for row in verdicts if row['id'] == name and key in row]}
+
+        f = self.fixture
+        earlier_body = deepcopy(f['body'])
+        earlier_body['scenes'][0]['actions'][0]['text'] += ' Earlier narration.'
+        earlier = root / 'earlier-body.json'
+        earlier.write_text(json.dumps(earlier_body))
+        early, early_path, journal, command = configure('quiz', ['--body', str(earlier)])
+        with patch.object(verify, 'default_runner', side_effect=records) as runner, redirect_stdout(StringIO()):
+            self.assertEqual(verify_delta.main(['quiz-journal', *command]), 0)
+        self.assertEqual(runner.call_count, 2)
+        prior_quiz = {'plan': self.journal_pin(early_path), 'journalDirectory': str(journal),
+                      'journalFiles': [self.journal_pin(path) for path in sorted(journal.glob('*.json'))],
+                      'origin': {'body': self.journal_pin(earlier), 'notes': self.journal_pin(f['notes_path']),
+                                 'mediaDirectory': str(f['work'] / 'media')}}
+        final, _, final_journal, command = configure(
+            'final', ['--runtime-supplement', str(self.supplement.root)], prior_quiz)
+        self.assertNotEqual(early['inputSha256'], final['inputSha256'])
+        self.assertNotEqual(early['draftSha256'], final['draftSha256'])
+        self.assertEqual(early['requests'], [row for row in final['requests'] if row['kind'].startswith('question')])
+        receipt_path, evidence_path = root / 'receipt.json', root / 'new-evidence.json'
+        with patch.object(verify, 'default_runner', side_effect=records) as runner, redirect_stdout(StringIO()):
+            self.assertEqual(verify_delta.main(['run', *command, '--out', str(receipt_path),
+                                               '--save-evidence', str(evidence_path)]), 0)
+        runner.assert_called_once()
+        reused = list(final_journal.glob('*-question_*.response.json'))
+        self.assertEqual(len(reused), 2)
+        for path in reused:
+            self.assertEqual(json.loads(path.read_bytes())['dispatchStatus'], 'not_dispatched')
+        evidence = json.loads(evidence_path.read_bytes())
+        self.assertEqual(verify_delta.replay(f['body'], f['notes'], f['work'] / 'media', evidence),
+                         json.loads(receipt_path.read_bytes()))
+
+    def test_unsettled_or_unpinned_quiz_journal_blocks_final_delta_before_dispatch(self):
+        root, configure = self.quiz_journal_case()
+        early, early_path, journal, command = configure('quiz', [])
+        first = next(row for row in self.baseline()['verdicts'] if row['id'] == 'q1' and 'solved' in row)
+        with patch.object(verify, 'default_runner',
+                          side_effect=[{'verdicts': [first]}, RuntimeError('unknown provider outcome')]) as runner:
+            with redirect_stderr(StringIO()), self.assertRaises(SystemExit):
+                verify_delta.main(['quiz-journal', *command])
+        self.assertEqual(runner.call_count, 2)
+        files = [self.journal_pin(path) for path in sorted(journal.glob('*.json'))]
+        for name, pins, expected in [('unsettled', files, 'outcome unknown, no resend'),
+                                     ('unpinned', files[:-1], 'inventory is incomplete'),
+                                     ('wrong-origin', files, 'does not match the original stock delta'),
+                                     ('changed', files, 'does not match the original stock delta')]:
+            with self.subTest(name=name):
+                if name == 'changed':
+                    early['requests'][0]['requestSha256'] = '0' * 64
+                    early_path.write_text(json.dumps(early))
+                prior_quiz = {'plan': self.journal_pin(early_path), 'journalDirectory': str(journal),
+                              'journalFiles': pins}
+                if name == 'wrong-origin':
+                    f = self.fixture
+                    body = deepcopy(f['body'])
+                    body['scenes'][0]['actions'][0]['text'] += ' Wrong earlier body.'
+                    wrong = root / 'wrong-origin.json'
+                    wrong.write_text(json.dumps(body))
+                    prior_quiz['origin'] = {'body': self.journal_pin(wrong), 'notes': self.journal_pin(f['notes_path']),
+                                            'mediaDirectory': str(f['work'] / 'media')}
+                _, _, _, command = configure('final', ['--runtime-supplement', str(self.supplement.root)], prior_quiz)
+                errors = StringIO()
+                with patch.object(verify, 'default_runner') as runner, redirect_stderr(errors):
+                    with self.assertRaises(SystemExit):
+                        verify_delta.main(['run', *command, '--out', str(root / (name + '-receipt.json')),
+                                           '--save-evidence', str(root / (name + '-evidence.json'))])
+                runner.assert_not_called()
+                self.assertIn(expected, errors.getvalue())
 
     def test_packaged_delta_replays_after_all_origins_are_deleted(self):
         plan = self.plan()

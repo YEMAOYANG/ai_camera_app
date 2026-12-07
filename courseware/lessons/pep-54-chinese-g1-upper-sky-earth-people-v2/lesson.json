@@ -1,0 +1,939 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "1 天地人",
+  "description": "在公园和对话里查找天地人、你我他六个字，听读、认字并用语境想字义。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "在画面里找线索，用生活情境讲明意思，放慢速度领读。"
+    }
+  },
+  "images": {
+    "park-hero": {
+      "file": "assets/park-hero.png"
+    },
+    "sky-sunny": {
+      "file": "assets/sky-sunny.png"
+    },
+    "sky-rain": {
+      "file": "assets/sky-rain.png"
+    },
+    "earth-grass": {
+      "file": "assets/earth-grass.png"
+    },
+    "earth-sand": {
+      "file": "assets/earth-sand.png"
+    },
+    "family-walk": {
+      "file": "assets/family-walk.png"
+    },
+    "talk-front": {
+      "file": "assets/talk-front.png"
+    },
+    "talk-side": {
+      "file": "assets/talk-side.png"
+    },
+    "look-in-book": {
+      "file": "assets/look-in-book.png"
+    },
+    "quiz-talker": {
+      "file": "assets/quiz-talker.png"
+    },
+    "quiz-listener": {
+      "file": "assets/quiz-listener.png"
+    },
+    "quiz-bystander": {
+      "file": "assets/quiz-bystander.png"
+    },
+    "sky-dock": {
+      "file": "assets/sky-dock.png"
+    },
+    "ground-dock": {
+      "file": "assets/ground-dock.png"
+    },
+    "people-dock": {
+      "file": "assets/people-dock.png"
+    },
+    "yard-backdrop": {
+      "file": "assets/yard-backdrop.png"
+    },
+    "boat-backdrop": {
+      "file": "assets/boat-backdrop.png"
+    },
+    "bubble-boat": {
+      "file": "assets/bubble-boat.png"
+    },
+    "bubble-move": {
+      "file": "assets/bubble-move.png"
+    },
+    "post-car": {
+      "file": "assets/post-car.png"
+    },
+    "post-car-move": {
+      "file": "assets/post-car-move.png"
+    },
+    "road-van": {
+      "file": "assets/road-van.png"
+    },
+    "star-sticker": {
+      "file": "assets/star-sticker.png"
+    },
+    "sky": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "天"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "ground": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "地"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "people": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "人"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "you": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "你"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "me": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "我"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "he": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "他"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "公园里的三样东西",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "公园里的三样东西",
+        "picture": "park-hero",
+        "caption": "天　地　人"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "风筝落在脚边了。谁来找一找？"
+        },
+        {
+          "say": "请先抬头看。云在头顶上方，那是天空。"
+        },
+        {
+          "say": "再低头看。鞋底碰到的草坪，是脚下的地。"
+        },
+        {
+          "say": "画里还有一位小朋友，她正去找风筝。"
+        },
+        {
+          "say": "天在上，地在脚下，人站在地上。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "先说天，再说地，最后说人。"
+        },
+        {
+          "say": "这三个字都能在同一幅图里找到。"
+        },
+        {
+          "say": "回头看一眼，风筝掉在地上了。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "头顶的是天",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "头顶的是天",
+        "left": {
+          "heading": "晴天",
+          "body": "太阳和白云"
+        },
+        "left_picture": "sky-sunny",
+        "right": {
+          "heading": "雨天",
+          "body": "乌云和雨"
+        },
+        "right_picture": "sky-rain"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "两个画面都朝上看。哪里有亮亮的太阳？"
+        },
+        {
+          "say": "第一幅有阳光，还有白云。我们说，晴天。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看另一幅。乌云挡住光，雨从上面落下来。"
+        },
+        {
+          "say": "这是下雨天，也可以说雨天。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "晴天的末尾是天。天，第一声。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "雨天的末尾也是天。天气变了，天字还一样。"
+        },
+        {
+          "say": "在晴天和雨天里，我们都能认出天。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "脚下的是地",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "脚下的是地",
+        "left": {
+          "heading": "草地",
+          "body": "踩在草上"
+        },
+        "left_picture": "earth-grass",
+        "right": {
+          "heading": "沙地",
+          "body": "踏在沙上"
+        },
+        "right_picture": "earth-sand"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "鞋底踩在什么地方？先看看绿色小草。"
+        },
+        {
+          "say": "这边是草地。草告诉我们这地方长着草。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "那边鞋底踩的是沙，留下了浅浅的印子。"
+        },
+        {
+          "say": "那是沙地。地说的是脚下这一块地方。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "草地的末尾是地。地，第四声。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "沙地末尾也是地。换了脚下的东西，地字还在。"
+        },
+        {
+          "say": "要找地，先想一想，脚下踩的是什么。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "title": "公园里的人",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "公园里的人",
+        "picture": "family-walk",
+        "caption": "人　大人　小朋友"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "公园门口有谁？先找脚踏在地上的身影。"
+        },
+        {
+          "say": "画里有小朋友，也有一位大人。"
+        },
+        {
+          "say": "他们高矮不同，都是人。人，第二声。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "看到大人里的最后一个字了吗？这就是人。"
+        },
+        {
+          "say": "人字有两笔向两边分开，想一想站着的两条腿。"
+        },
+        {
+          "say": "这只是认字的办法，画中的孩子和大人都算人。"
+        },
+        {
+          "say": "再看一看身边，谁愿意和你一起读这个字？"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "title": "听声找字泡泡",
+      "type": "interactive",
+      "page": "listen-bubble-letters",
+      "widgetType": "listen-bubble-letters",
+      "startImage": "park-hero",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "我听到天。船前面有两张字卡，该找哪张？"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "想想天字，有两横，下面伸开两笔。"
+        },
+        {
+          "say": "人字没有那两横。这两张形状就能分开。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "老师把船横着移过去，停在字卡的下方。"
+        },
+        {
+          "say": "对好位置，再按发射，泡泡就往上飞。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "留意泡泡朝哪一张飞。船不在下面，就会碰偏。"
+        },
+        {
+          "say": "你也听完整再动。需要再听，就点小喇叭。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "轮到你，听到哪个字，就把船开到它下面。"
+        },
+        {
+          "say": "找天的字卡。"
+        },
+        {
+          "say": "找地的字卡。"
+        },
+        {
+          "say": "找人的字卡。"
+        },
+        {
+          "say": "先听清声音，再看看字卡。"
+        },
+        {
+          "say": "点喇叭重听，把船移到听到的字下方。"
+        },
+        {
+          "say": "这一关的字卡都找到了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "sky": "p05-15",
+        "ground": "p05-16",
+        "people": "p05-17",
+        "bubble-hint": "p05-18",
+        "bubble-help": "p05-19",
+        "bubble-praise": "p05-20"
+      }
+    },
+    {
+      "key": "p06",
+      "title": "谁说我，谁是你",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "谁说我，谁是你",
+        "left": {
+          "heading": "橙衣女孩说",
+          "body": "我来放风筝"
+        },
+        "left_picture": "talk-front",
+        "right": {
+          "heading": "青衣男孩说",
+          "body": "我来帮忙"
+        },
+        "right_picture": "talk-side"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "同样两个人聊天，换一个人说，我还指同一个人吗？"
+        },
+        {
+          "say": "左图橙衣女孩说，我来放风筝。她说的我，指她自己。"
+        },
+        {
+          "say": "她转向青衣男孩说，你来帮忙。你，就指正在听的男孩。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图。现在是青衣男孩说，我来帮忙。"
+        },
+        {
+          "say": "青衣男孩在说，我就换成他自己了。"
+        },
+        {
+          "say": "他转向橙衣女孩说，你先拉住线。你也换了。"
+        },
+        {
+          "say": "先找谁在说，再找他说给谁听。这样就分得开。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "title": "说的是旁边的他",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "说的是旁边的他",
+        "picture": "talk-front",
+        "points": [
+          "我：说话的人",
+          "你：听话的对象",
+          "他：谈到的那个男孩"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "橙衣女孩看着青衣男孩说话。蓝衣男孩也在旁边。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "女孩说，我来，我指正在说的她自己。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "女孩朝青衣男孩说，你等我一下。你是听她说的男孩。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "女孩对青衣男孩说，蓝衣男孩也要来，他在等我们。"
+        },
+        {
+          "say": "这里，他指没被直接叫到的那位蓝衣男孩。"
+        },
+        {
+          "say": "你和他左边都有单人旁，右边长得不一样。"
+        },
+        {
+          "say": "回想女孩在说的话。她是对谁说，又提到了哪位男孩？"
+        }
+      ]
+    },
+    {
+      "key": "p08",
+      "title": "听清说法，邮车送字",
+      "type": "interactive",
+      "page": "send-character-post",
+      "widgetType": "send-character-post",
+      "startImage": "park-hero",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "邮车要送一张字卡。抬头见到白云，那是哪儿？"
+        },
+        {
+          "say": "白云在头上。我们说，天空。开头那个字是天。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先看字卡。两横下面伸开两笔，就能找到天。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "老师开到那张卡旁边，停下来，按方框键拿字。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "请留意车停在哪一张卡旁。拿好再看前面的车道。"
+        },
+        {
+          "say": "过路要等前面空开。到了对应的画面旁，按方框键送。"
+        },
+        {
+          "say": "头上是天空，脚下是地。照片里也可能有人。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "现在轮到你。听清地方或者人物，再动小车。"
+        },
+        {
+          "say": "抬头能看见白云。请拿能写出这个地方的字卡。"
+        },
+        {
+          "say": "把卡送到高高的白云图旁。"
+        },
+        {
+          "say": "鞋底碰到脚下这一块地方。请拿表示它的字卡。"
+        },
+        {
+          "say": "把卡送到脚下这片草坪。"
+        },
+        {
+          "say": "公园长椅附近有小朋友。请拿表示这些小朋友的字卡。"
+        },
+        {
+          "say": "把卡送到长椅边的小朋友那里。"
+        },
+        {
+          "say": "先听要找地方还是小朋友。"
+        },
+        {
+          "say": "可以先停在安全格，再点喇叭重听。"
+        },
+        {
+          "say": "这一关的字卡都送到该去的图旁了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "take-sky": "p08-15",
+        "bring-sky": "p08-16",
+        "take-ground": "p08-17",
+        "bring-ground": "p08-18",
+        "take-people": "p08-19",
+        "bring-people": "p08-20",
+        "delivery-hint": "p08-21",
+        "delivery-help": "p08-22",
+        "delivery-praise": "p08-23"
+      }
+    },
+    {
+      "key": "p09",
+      "type": "quiz",
+      "title": "四处看一看，六字小检查",
+      "intro": [
+        "我来读问题。听完再看图，选你觉得合适的那张。"
+      ],
+      "questions": [
+        {
+          "id": "q-find-sky",
+          "question": "燕子从窗外飞上高处。有白云的地方用哪个字？",
+          "skill": "在新场景辨认天",
+          "answer": [
+            "A"
+          ],
+          "analysis": "头顶高处有云的地方是天空，所以选天。",
+          "options": {
+            "A": {
+              "label": "天",
+              "visual": {
+                "kind": "asset",
+                "image": "sky",
+                "alt": "天"
+              }
+            },
+            "B": {
+              "label": "地",
+              "visual": {
+                "kind": "asset",
+                "image": "ground",
+                "alt": "地"
+              }
+            },
+            "C": {
+              "label": "人",
+              "visual": {
+                "kind": "asset",
+                "image": "people",
+                "alt": "人"
+              }
+            }
+          }
+        },
+        {
+          "id": "q-find-ground",
+          "question": "鞋底踩到操场上的泥。脚下这一块用哪个字？",
+          "skill": "在新场景辨认地",
+          "answer": [
+            "B"
+          ],
+          "analysis": "泥在脚踩的地方，脚下这一块是地。",
+          "options": {
+            "A": {
+              "label": "天",
+              "visual": {
+                "kind": "asset",
+                "image": "sky",
+                "alt": "天"
+              }
+            },
+            "B": {
+              "label": "地",
+              "visual": {
+                "kind": "asset",
+                "image": "ground",
+                "alt": "地"
+              }
+            },
+            "C": {
+              "label": "人",
+              "visual": {
+                "kind": "asset",
+                "image": "people",
+                "alt": "人"
+              }
+            }
+          }
+        },
+        {
+          "id": "q-find-people",
+          "question": "听，公园的工作人员。工作人员的人，是哪张字卡？",
+          "skill": "在新词语中辨认人",
+          "answer": [
+            "C"
+          ],
+          "analysis": "工作人员是做事的人。听见最后的音，找有两笔分开的那个字。",
+          "options": {
+            "A": {
+              "label": "天",
+              "visual": {
+                "kind": "asset",
+                "image": "sky",
+                "alt": "天"
+              }
+            },
+            "B": {
+              "label": "地",
+              "visual": {
+                "kind": "asset",
+                "image": "ground",
+                "alt": "地"
+              }
+            },
+            "C": {
+              "label": "人",
+              "visual": {
+                "kind": "asset",
+                "image": "people",
+                "alt": "人"
+              }
+            }
+          }
+        },
+        {
+          "id": "q-find-me",
+          "question": "青衣男孩对蓝衣男孩说，我带了纸。谁带了纸？",
+          "skill": "听谁在说来判断我",
+          "answer": [
+            "B"
+          ],
+          "analysis": "青衣男孩是此刻说话的人，所以他说的我指他自己。",
+          "options": {
+            "A": {
+              "label": "橙衣女孩",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-talker",
+                "alt": "橙衣女孩"
+              }
+            },
+            "B": {
+              "label": "青衣男孩",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-listener",
+                "alt": "青衣男孩"
+              }
+            },
+            "C": {
+              "label": "蓝衣男孩",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-bystander",
+                "alt": "蓝衣男孩"
+              }
+            }
+          }
+        },
+        {
+          "id": "q-find-you",
+          "question": "蓝衣男孩朝橙衣女孩说，你来看看画。谁被叫来看？",
+          "skill": "听朝谁说来判断你",
+          "answer": [
+            "A"
+          ],
+          "analysis": "蓝衣男孩朝橙衣女孩说话，此时你指橙衣女孩。",
+          "options": {
+            "A": {
+              "label": "橙衣女孩",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-talker",
+                "alt": "橙衣女孩"
+              }
+            },
+            "B": {
+              "label": "青衣男孩",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-listener",
+                "alt": "青衣男孩"
+              }
+            },
+            "C": {
+              "label": "蓝衣男孩",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-bystander",
+                "alt": "蓝衣男孩"
+              }
+            }
+          }
+        },
+        {
+          "id": "q-find-he",
+          "question": "橙衣女孩对青衣男孩说起旁边的男孩。可以用哪个字？",
+          "skill": "按交谈关系选出他字的字形",
+          "answer": [
+            "C"
+          ],
+          "analysis": "谈的是旁边那位男孩。在这句话里，他指这一位。",
+          "options": {
+            "A": {
+              "label": "你",
+              "visual": {
+                "kind": "asset",
+                "image": "you",
+                "alt": "你"
+              }
+            },
+            "B": {
+              "label": "我",
+              "visual": {
+                "kind": "asset",
+                "image": "me",
+                "alt": "我"
+              }
+            },
+            "C": {
+              "label": "他",
+              "visual": {
+                "kind": "asset",
+                "image": "he",
+                "alt": "他"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p10",
+      "title": "回到书里读一遍",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "回到书里读一遍",
+        "picture": "look-in-book",
+        "caption": "先读一组，再读另一组"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "打开自己的语文书，找到这一课的两行字。"
+        },
+        {
+          "say": "第一行在说看见的景和人。跟我读，天，地，人。"
+        },
+        {
+          "say": "读完第一行留一点停顿，再读第二行。"
+        },
+        {
+          "say": "第二行是说话时会用的字。跟我读，你，我，他。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "和大人找一句带这些字的话。请大人先读一句。"
+        },
+        {
+          "say": "跟着试读那句话，再请大人听你读原书的两行字。"
+        },
+        {
+          "say": "回到刚才的两行字，请大人听你慢慢读一遍。"
+        }
+      ]
+    }
+  ]
+}

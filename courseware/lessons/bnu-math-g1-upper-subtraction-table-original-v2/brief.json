@@ -1,0 +1,396 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "做个减法表",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "1ea96519-0f39-4bb0-a149-e62e3ca9162e",
+    "schoolSystem": "six_year",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "classHour": "complete",
+    "lessonTitle": "做个减法表",
+    "unitTitle": "10以内数加与减",
+    "officialMaterialId": "968d4f7e-49f2-401a-a535-48f61891592b",
+    "textbookResourceId": "e9a3cef0-a95c-4ad6-93c2-eb0aaadc8891",
+    "teacherCode": "mira_math_clear",
+    "teachingRevision": "2"
+  },
+  "officialNotesSha256": "09ce1e14b3e53d4b28e9bd60f25529bb42a0ad7cf79c59abd784b4430aa46052",
+  "pages": [
+    {
+      "key": "sort-the-desk",
+      "kind": "slide",
+      "title": "把减法卡分组"
+    },
+    {
+      "key": "same-start",
+      "kind": "slide",
+      "title": "开始数相同"
+    },
+    {
+      "key": "same-result",
+      "kind": "slide",
+      "title": "得数相同"
+    },
+    {
+      "key": "sort-depot",
+      "kind": "interactive",
+      "title": "把同得数的卡运回去"
+    },
+    {
+      "key": "find-a-cell",
+      "kind": "slide",
+      "title": "找到一个空格"
+    },
+    {
+      "key": "directions",
+      "kind": "slide",
+      "title": "横、竖、斜着看"
+    },
+    {
+      "key": "order-maze",
+      "kind": "interactive",
+      "title": "沿路读出减法卡"
+    },
+    {
+      "key": "check-table",
+      "kind": "quiz",
+      "title": "减法表小检查"
+    },
+    {
+      "key": "take-home",
+      "kind": "slide",
+      "title": "把规律讲给家人"
+    }
+  ],
+  "objectives": [
+    "按减号左侧数字相同或按得数相同整理十以内减法卡，再按一定顺序排列并说出依据。",
+    "认识教材减法表每行起始数和每列得数，用明确的行号与列头选择算式，能补空并检验。",
+    "沿行、列和指定的左下斜线观察减法表，说明哪个数不变、哪些数怎样变化。",
+    "独立写同一个得数的不同减法算式，整理并向家人讲清楚为什么得数不变。"
+  ],
+  "keyPoint": "先定分类依据再排序；教材表首行是10减几，列头是0到10的得数，横竖斜变化由同一张表给出。",
+  "difficultPoint": "在十以内正确补表，明确走的是哪一条斜线。向左下走，被减数和得数都少1，减数不变。",
+  "afterClass": [
+    "找得数同为6的减法算式，按减号左侧数字排一排。",
+    "给家人指出教材样式减法表上两条不同方向的相邻算式，说出不变的数并口算检查。"
+  ],
+  "games": [
+    {
+      "page": "sort-depot",
+      "template": "sortingDepot",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "rule": "classification",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "order-maze",
+      "template": "bubbleMaze",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.bubbleMaze",
+      "rule": "ordered_route",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "officialHourPlan": [
+    {
+      "hour": 1,
+      "pages": [
+        "sort-the-desk",
+        "same-start",
+        "same-result",
+        "sort-depot",
+        "find-a-cell",
+        "directions",
+        "order-maze",
+        "check-table",
+        "take-home"
+      ],
+      "scope": "先按减法卡的条件排序，再用表格的行、列和斜线找规律。"
+    }
+  ],
+  "criticalVisualChecks": [
+    {
+      "id": "left-number-nine",
+      "sceneId": "scene-find-a-cell",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.3536324094739001,
+        0.24413620808661762,
+        0.04656755759853914,
+        0.1853911969571325
+      ],
+      "colorCore": {
+        "rgb": [
+          52,
+          84,
+          71
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 7,
+        "area": 14
+      },
+      "baseline": {
+        "path": "visual-baselines/left-number-nine.png",
+        "sha256": "60756f2c7b102f341e2042652c5d1a57632e80257b8d077134ca8a5a3fce1b6d",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静默原图)"
+      }
+    },
+    {
+      "id": "column-four",
+      "sceneId": "scene-find-a-cell",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.5957837089863036,
+        0.005776097713161566,
+        0.055881069118246966,
+        0.1853911969571325
+      ],
+      "colorCore": {
+        "rgb": [
+          47,
+          80,
+          68
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 5,
+        "area": 9
+      },
+      "baseline": {
+        "path": "visual-baselines/column-four.png",
+        "sha256": "ca79967b27a017efc444e0a1048585e49e13dd3ea31b6a97f4b6df26f036bdf4",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静默原图)"
+      }
+    },
+    {
+      "id": "empty-cell-stroke",
+      "sceneId": "scene-find-a-cell",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.6050972205060114,
+        0.2971051215029412,
+        0.04191080183868522,
+        0.11918005518672803
+      ],
+      "colorCore": {
+        "rgb": [
+          192,
+          153,
+          118
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 15
+      },
+      "baseline": {
+        "path": "visual-baselines/empty-cell-stroke.png",
+        "sha256": "faf3ff38a96dcd047cc1a5c0d7c2fb9402e44e9d56fc5848246c5df7500e9097",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静默原图)"
+      }
+    },
+    {
+      "id": "diagonal-seven",
+      "sceneId": "scene-directions",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.39088645555273144,
+        0.7605831138957724,
+        0.07916484791751653,
+        0.21187565366529426
+      ],
+      "colorCore": {
+        "rgb": [
+          52,
+          84,
+          71
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 7,
+        "area": 14
+      },
+      "baseline": {
+        "path": "visual-baselines/diagonal-seven.png",
+        "sha256": "30332f1181d0d374e26acdfc692b0fd49cfe9bd55eb6e76bdcacfa811b4360a4",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静默原图)"
+      }
+    },
+    {
+      "id": "diagonal-four",
+      "sceneId": "scene-directions",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.6190674877855732,
+        0.4824963184600737,
+        0.06519458063795479,
+        0.21187565366529426
+      ],
+      "colorCore": {
+        "rgb": [
+          52,
+          84,
+          71
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 7,
+        "area": 13
+      },
+      "baseline": {
+        "path": "visual-baselines/diagonal-four.png",
+        "sha256": "c753c703ba39048bde5bf586178862f4ef4643b8b53f788cbaf35dc1a9a4ab07",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静默原图)"
+      }
+    },
+    {
+      "id": "review-diagonal",
+      "sceneId": "scene-take-home",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.6190674877855732,
+        0.4824963184600737,
+        0.06519458063795479,
+        0.21187565366529426
+      ],
+      "colorCore": {
+        "rgb": [
+          52,
+          84,
+          71
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 6,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/review-diagonal.png",
+        "sha256": "3ff73fe72567e17b1e632fd4c6f1863fc630503422a40dcdb4aa492824f8efd9",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静默原图)"
+      }
+    },
+    {
+      "id": "depot-item",
+      "sceneId": "scene-sort-depot",
+      "phase": "handoff",
+      "targetId": "subtraction-board-card-item-0",
+      "region": [
+        0.2391304347826087,
+        0.24,
+        0.5,
+        0.48
+      ],
+      "colorCore": {
+        "rgb": [
+          56,
+          88,
+          74
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 7,
+        "area": 15
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-item.png",
+        "sha256": "e47f963a3f78090ee81eb82fe9f32f2e9c7a443d52060c64d4f2ac515de8c710",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静默原图)"
+      }
+    },
+    {
+      "id": "depot-dock",
+      "sceneId": "scene-sort-depot",
+      "phase": "handoff",
+      "targetId": "subtraction-board-card-dock-1",
+      "region": [
+        0.2391304347826087,
+        0.24,
+        0.5,
+        0.56
+      ],
+      "colorCore": {
+        "rgb": [
+          56,
+          88,
+          74
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 7,
+        "area": 15
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-dock.png",
+        "sha256": "d6c1da5d5608cfff0a00b36365cc1f347ae6ab7252e369fb70e77e2fb73c617d",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静默原图)"
+      }
+    },
+    {
+      "id": "maze-card",
+      "sceneId": "scene-order-maze",
+      "phase": "handoff",
+      "targetId": "subtraction-board-card-C",
+      "region": [
+        0.2826086956521739,
+        0.28,
+        0.21739130434782608,
+        0.48
+      ],
+      "colorCore": {
+        "rgb": [
+          68,
+          100,
+          86
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 7,
+        "area": 14
+      },
+      "baseline": {
+        "path": "visual-baselines/maze-card.png",
+        "sha256": "a3af184a42266a55075e834c3de903193d9b8248a2de7d9144d6b31ae4984a94",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静默原图)"
+      }
+    }
+  ]
+}

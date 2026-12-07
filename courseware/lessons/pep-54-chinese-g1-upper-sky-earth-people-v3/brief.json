@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "1 天地人",
+  "goals": [
+    "听清天、地、人，能对照图片说出或指出天空、地面和人物，再联系生活认字。",
+    "辨认你、我、他。根据谁在说、对谁说、在说旁边哪位男孩，分清三个字的用处。",
+    "听老师按两组示范课文六个字并试读，回生活找带这些字的短句，真实朗读和口头表达请家长观察。"
+  ],
+  "pages": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "公园里的三样东西",
+      "play": "围绕风筝掉到草坪边的情景，从上方蓝天、脚踩地面到寻找物件的人。"
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "头顶的是天",
+      "play": "看雨云和晴天，说晴天、下雨天，并找天字。"
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "脚下的是地",
+      "play": "从鞋底感受石板与湿地，读地，比较同一个字在草地、沙地里的位置。"
+    },
+    {
+      "key": "p04",
+      "type": "slide",
+      "title": "公园里的人",
+      "play": "在等车、散步两幅图里找人，区别这个人和一路同行的人。"
+    },
+    {
+      "key": "p05",
+      "type": "interactive",
+      "title": "听声找字泡泡",
+      "play": "听声、操舵、瞄准漂来的六个目标字卡，3关2/2/3轮，从少选项到更多相近字。",
+      "template": "wordBubbles@1",
+      "knowledgeRule": "listen_match"
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "title": "谁说我，谁是你",
+      "play": "同一幅三人图，代码绘制发言环、面向箭头；橙衣女孩说话，再换青衣男孩，区分你和我。"
+    },
+    {
+      "key": "p07",
+      "type": "slide",
+      "title": "说的是旁边的他",
+      "play": "同图点亮旁边的第三个男孩，对照你、他左边相同，右边不同。"
+    },
+    {
+      "key": "p08",
+      "type": "interactive",
+      "title": "听清说法，邮车送字",
+      "play": "听生活线索，选认字牌，避车过路送到相应生活图上；3关1/2/3单。",
+      "template": "listenDelivery@1",
+      "knowledgeRule": "listen_pick_deliver"
+    },
+    {
+      "key": "p09",
+      "type": "quiz",
+      "title": "四处看一看，六字小检查",
+      "play": "六道新图景，测具体生字，不折算朗读和口头表达。"
+    },
+    {
+      "key": "p10",
+      "type": "slide",
+      "title": "回到书里读一遍",
+      "play": "清楚分成天地人、你我他两组，回原书认读，再去生活里找字。"
+    }
+  ],
+  "assessment": "客观小检查 6 道，分开考核六个目标字；用新生活场景或交换对话角色，重排不同正确位置，口头朗读待观察。",
+  "weeklyQuestionSource": "天空、地面、人判读和对话角色转换各留新图题源。",
+  "criticalVisualChecks": [
+    {
+      "id": "sky-earth-reading-first-glyph",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "sky-earth-view-sky",
+      "region": [
+        0.15,
+        0.06,
+        0.7,
+        0.87
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          58,
+          51
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 18,
+        "height": 11,
+        "area": 45
+      },
+      "baseline": {
+        "path": "visual-baselines/sky-earth-view-sky.png",
+        "sha256": "ca6a629e993255b0e87ecebba8f5d5bc4b11e0c0dc66034b7cf14e9c07d1c828",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (stock private 640×360, exact validated handoff)",
+        "sourceScreenshotSha256": "e10831a090b6d8da84d7645744f477173503e96f653b42c3ec29bd11a2e58cd4",
+        "cropPixels": [
+          162,
+          118,
+          196,
+          145
+        ],
+        "observedColorCore": {
+          "width": 24,
+          "height": 22,
+          "area": 168
+        }
+      },
+      "scope": "真实游戏文字或图像在交接时的可见像素；不证明孩子掌握。"
+    },
+    {
+      "id": "sky-earth-delivery-cloud-picture",
+      "sceneId": "scene-p08",
+      "phase": "handoff",
+      "targetId": "sky-earth-view-sky-dock",
+      "region": [
+        0.23,
+        0.11,
+        0.54,
+        0.76
+      ],
+      "colorCore": {
+        "rgb": [
+          210,
+          226,
+          233
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 12,
+        "height": 9,
+        "area": 60
+      },
+      "baseline": {
+        "path": "visual-baselines/sky-earth-view-sky-dock.png",
+        "sha256": "6e582c85971a2f2b8e52671f3571e4b0dd47d6c1328073f0df0abd482ed7ea57",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (stock private 640×360, exact validated handoff)",
+        "sourceScreenshotSha256": "f3ef732b24c687b4a34e0e2672154af88e04ca9633f1ddc632fe69ef1cd607be",
+        "cropPixels": [
+          166,
+          119,
+          192,
+          143
+        ],
+        "observedColorCore": {
+          "width": 26,
+          "height": 17,
+          "area": 179
+        }
+      },
+      "scope": "真实游戏文字或图像在交接时的可见像素；不证明孩子掌握。"
+    },
+    {
+      "id": "sky-earth-delivery-ground-glyph",
+      "sceneId": "scene-p08",
+      "phase": "handoff",
+      "targetId": "sky-earth-view-ground",
+      "region": [
+        0.15,
+        0.06,
+        0.7,
+        0.87
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          58,
+          51
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 9,
+        "height": 13,
+        "area": 33
+      },
+      "baseline": {
+        "path": "visual-baselines/sky-earth-view-ground.png",
+        "sha256": "7cae1819b49213eba37acdd26407c55c4c2d1b218ee367cc770fce8c33c46923",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (stock private 640×360, exact validated handoff)",
+        "sourceScreenshotSha256": "f3ef732b24c687b4a34e0e2672154af88e04ca9633f1ddc632fe69ef1cd607be",
+        "cropPixels": [
+          268,
+          275,
+          302,
+          302
+        ],
+        "observedColorCore": {
+          "width": 16,
+          "height": 23,
+          "area": 167
+        }
+      },
+      "scope": "真实游戏文字或图像在交接时的可见像素；不证明孩子掌握。"
+    }
+  ]
+}

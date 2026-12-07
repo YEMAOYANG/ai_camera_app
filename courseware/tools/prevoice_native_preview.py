@@ -19,6 +19,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[2]
 BACKEND = ROOT / 'backend'
 SCHEMA = 'mira.courseware.prevoice-native-images.v1'
+QUIZ_IMAGE_SCHEMA = 'mira.courseware.prevoice-native-quiz-images.v1'
 ACTION_SCHEMA = 'mira.courseware.prevoice-native-actions.v1'
 SEQUENCE_SCHEMA = 'mira.courseware.prevoice-native-demo-actions.v1'
 INTERACTION_SCHEMA = 'mira.courseware.prevoice-native-interaction-plan.v1'
@@ -67,7 +68,7 @@ def _pinned(path, expected):
     return json.loads(path.read_bytes()), row
 
 
-def validate_interaction_plan(plan, body, scene_ids):
+def validate_interaction_plan(plan, body, scene_ids, *, allow_aim=False):
     """A bounded public-input recipe, never a world-state or success prescription."""
     def require(value):
         if not value:
@@ -78,34 +79,57 @@ def validate_interaction_plan(plan, body, scene_ids):
     games = {s['id'] for s in body['scenes'] if s['type'] == 'interactive'}
     seen = set()
     for row in plan['scenes']:
-        require(isinstance(row, dict) and set(row) == {'sceneId', 'steps', 'captures'})
+        require(isinstance(row, dict) and {'sceneId', 'steps', 'captures'} <= set(row)
+                and set(row) <= {'sceneId', 'steps', 'captures', 'handoffBaseline', 'afterErrorIdleMs'}
+                and ('handoffBaseline' not in row or row['handoffBaseline'] == 'trusted-public-start'))
         sid = row['sceneId']
         require(isinstance(sid, str) and sid in games and sid in scene_ids and sid not in seen)
         seen.add(sid)
         require(isinstance(row['steps'], list) and len(row['steps']) <= 128)
         duration = 0
         for step in row['steps']:
-            require(isinstance(step, dict) and set(step) == {'input', 'holdMs', 'settleMs'}
-                    and step['input'] in ('left', 'right', 'up', 'down', 'action')
+            require(isinstance(step, dict) and (set(step) == {'input', 'holdMs', 'settleMs'}
+                    or allow_aim and set(step) == {'input', 'holdMs', 'settleMs', 'aim'}
+                    and step.get('input') == 'action' and step.get('aim') == 'magnetMarbles')
+                    and step['input'] in ('left', 'right', 'up', 'down', 'action', 'next-level')
                     and type(step['holdMs']) is int and 1 <= step['holdMs'] <= 2000
                     and type(step['settleMs']) is int and 0 <= step['settleMs'] <= 10000)
             duration += step['holdMs'] + step['settleMs']
-        require(duration <= 120000 and isinstance(row['captures'], list) and 0 < len(row['captures']) <= 4)
+        require(duration <= 120000 and isinstance(row['captures'], list) and 0 < len(row['captures']) <= 5)
         phases, previous = set(), -1
         for capture in row['captures']:
             require(isinstance(capture, dict) and set(capture) == {'afterStep', 'phase'}
                     and type(capture['afterStep']) is int
                     and 0 <= capture['afterStep'] <= len(row['steps'])
                     and previous <= capture['afterStep']
-                    and capture['phase'] in ('player-initial', 'player-result', 'after-two-errors', 'before-action')
+                    and capture['phase'] in ('player-initial', 'player-result', 'after-two-errors', 'before-action',
+                                             'level-2-initial', 'level-3-initial', 'level-complete')
                     and capture['phase'] not in phases)
             require((capture['phase'] == 'player-initial') == (capture['afterStep'] == 0))
             phases.add(capture['phase'])
             previous = capture['afterStep']
+            if capture['phase'] in ('level-2-initial', 'level-3-initial'):
+                prefix = row['steps'][:previous]
+                require(bool(prefix) and prefix[-1]['input'] == 'next-level'
+                        and sum(step['input'] == 'next-level' for step in prefix) == int(capture['phase'][6]) - 1)
             if capture['phase'] == 'before-action':
                 require(0 < capture['afterStep'] < len(row['steps'])
                         and row['steps'][capture['afterStep']]['input'] == 'action')
+            if capture['phase'] == 'level-complete':
+                step = capture['afterStep']
+                require(0 < step < len(row['steps']) and row['steps'][step]['input'] == 'next-level'
+                        and any(r.get('phase') in ('level-2-initial', 'level-3-initial')
+                                and r.get('afterStep') == step + 1 for r in row['captures'] if isinstance(r, dict)))
         require('player-initial' in phases)
+        require(len(row['captures']) <= 4 or 'level-complete' in phases)
+        if 'afterErrorIdleMs' in row:
+            duration = row['afterErrorIdleMs']
+            require(type(duration) is int and 1 <= duration <= 5000 and 'after-two-errors' in phases)
+            after_errors = next(c['afterStep'] for c in row['captures'] if c['phase'] == 'after-two-errors')
+            require(after_errors < len(row['steps']) and row['steps'][after_errors]['input']
+                    in ('left', 'right', 'up', 'down')
+                    and any(c['phase'] == 'player-result' and c['afterStep'] == after_errors + 1
+                            for c in row['captures']))
     require(seen == set(scene_ids))
     return deepcopy(plan)
 
@@ -174,7 +198,8 @@ def authored_demo_sequence(scene):
 
 def prepare_source_projection(source, work, draft_sha256, notes_sha256, scene_ids, workspace, *, root=ROOT,
                               interaction_plan=None, demo_before_handoff=False, no_input_observe=None,
-                              capture_no_input_start=False, native_widget=False, teacher_before_input=False):
+                              capture_no_input_start=False, native_widget=False, teacher_before_input=False,
+                              quiz_question=None):
     """Pure local source compilation and in-memory delivery projection; no DB/config/provider imports."""
     root = Path(root).resolve()
     source = _directory(source, root / 'courseware/lessons')
@@ -191,7 +216,22 @@ def prepare_source_projection(source, work, draft_sha256, notes_sha256, scene_id
         raise ValueError('Frozen draft and lines differ')
     body = draft['body']
     selected = [next((s for s in body['scenes'] if s['id'] == sid), None) for sid in scene_ids]
-    if any(s is None or s['type'] not in ('slide', 'interactive') for s in selected):
+    if quiz_question is not None:
+        sid, qid = quiz_question
+        if (len(selected) != 1 or selected[0] is None or selected[0]['type'] != 'quiz'
+                or selected[0]['id'] != sid or not ID.fullmatch(qid) or interaction_plan is not None or native_widget):
+            raise ValueError('Silent quiz images require one exact quiz scene without gameplay')
+        questions = selected[0]['content']['questions']
+        if not questions or questions[0]['id'] != qid:
+            raise ValueError('Silent quiz images require the first question; no answers are selected')
+        first = questions[0]
+        choices = first.get('options', [])
+        visuals = first.get('optionVisuals', {})
+        if (first.get('type') != 'single' or len(choices) not in (2, 3)
+                or any(visuals.get(option['value'], {}).get('kind') != 'image' for option in choices)
+                or (first.get('visual') or {}).get('kind') not in (None, 'image')):
+            raise ValueError('Silent quiz images require two or three source image options and an optional image prompt')
+    elif any(s is None or s['type'] not in ('slide', 'interactive') for s in selected):
         raise ValueError('Only existing slide/game scenes are supported')
     if interaction_plan is not None:
         interaction_plan = validate_interaction_plan(interaction_plan, body, scene_ids)
@@ -202,6 +242,11 @@ def prepare_source_projection(source, work, draft_sha256, notes_sha256, scene_id
         raise ValueError('Teacher images before input require a standalone public-input recipe')
     if type(demo_before_handoff) is not bool or (demo_before_handoff and interaction_plan is None):
         raise ValueError('Demo before handoff requires an interaction plan')
+    if (interaction_plan is not None and not demo_before_handoff
+            and any('handoffBaseline' in row or 'afterErrorIdleMs' in row
+                    or any(c['phase'] == 'level-complete' for c in row['captures'])
+                    for row in interaction_plan['scenes'])):
+        raise ValueError('A public-start baseline or level completion requires the original authored demo sequence')
     no_input_observe = validate_no_input_observation(no_input_observe, interaction_plan, scene_ids, demo_before_handoff)
     if type(capture_no_input_start) is not bool or (capture_no_input_start and not no_input_observe):
         raise ValueError('No-input start pictures require an explicit bounded no-input observation')
@@ -282,10 +327,22 @@ def prepare_source_projection(source, work, draft_sha256, notes_sha256, scene_id
                 case['handoff'] = authored_handoff(scene)
                 if demo_before_handoff:
                     case['demoSequence'] = authored_demo_sequence(scene)
+                    recipe = next(r for r in interaction_plan['scenes'] if r['sceneId'] == scene['id'])
+                    match = next((g for g in games if g['sceneId'] == scene['id']), {})
+                    if any(c['phase'] == 'level-complete' for c in recipe['captures']):
+                        if (match.get('template'), match.get('version')) != ('platformHop', 1):
+                            raise ValueError('Level completion currently requires approved Classic platformHop v1')
+                        case['observePlatformCompletion'] = True
+                    if 'afterErrorIdleMs' in recipe:
+                        if (match.get('template'), match.get('version')) != ('compareSnake', 1):
+                            raise ValueError('After-error idle evidence requires approved Classic compareSnake v1')
+                        case['observeSnakeWrongStop'] = True
                 if teacher_before_input:
                     case['teacherImageSequence'] = authored_demo_sequence(scene)
-        else:
+        elif scene['type'] == 'slide':
             case['pictureIds'] = [x['id'] for x in scene['content']['canvas']['elements'] if x['type'] == 'image']
+        else:
+            case['questionId'] = quiz_question[1]
         cases.append(case)
     # Only this private memory projection is silenced; frozen actions/recordings are never edited.
     for scene in public['scenes']:
@@ -315,6 +372,8 @@ def main(argv=None):
     for name in ('source', 'work', 'draft-sha256', 'notes-sha256'):
         parser.add_argument('--' + name, required=True)
     parser.add_argument('--scene', action='append', required=True)
+    parser.add_argument('--quiz', metavar='SCENE=FIRST_QUESTION',
+                        help='observe the original first picture quiz question at 640x360 without answering')
     parser.add_argument('--target', action='append', default=[], metavar='SCENE=ELEMENT_ID')
     parser.add_argument('--runtime-port', type=int, choices=(3100, 3116), default=3100)
     parser.add_argument('--device-scale-factor', type=int, choices=(1, 2, 3), default=1,
@@ -333,6 +392,12 @@ def main(argv=None):
                         help='opt in: also retain the real post-handoff start PNG and bind both passive interval images')
     args = parser.parse_args(argv)
     try:
+        quiz_question = None
+        if args.quiz is not None:
+            sid, separator, qid = args.quiz.partition('=')
+            if not separator or not qid or args.target or args.device_scale_factor != 1:
+                raise ValueError('Silent quiz images require SCENE=FIRST_QUESTION at 640x360 with no separate targets')
+            quiz_question = sid, qid
         workspace = Path(os.environ['MIRA_TASK_TMPDIR']).resolve(strict=True)
         if not workspace.is_dir() or workspace.stat().st_mode & 0o077:
             raise ValueError('Run inside a private tools/task_tmp.py workspace')
@@ -352,7 +417,7 @@ def main(argv=None):
         payload, snapshot = prepare_source_projection(args.source, args.work, args.draft_sha256, args.notes_sha256,
             args.scene, workspace, interaction_plan=interaction, demo_before_handoff=args.demo_before_handoff,
             no_input_observe=no_input_observe, capture_no_input_start=args.capture_no_input_start,
-            native_widget=args.native_widget, teacher_before_input=args.teacher_before_input)
+            native_widget=args.native_widget, teacher_before_input=args.teacher_before_input, quiz_question=quiz_question)
         targets = {}
         for spec in args.target:
             sid, sep, element = spec.partition('=')
@@ -369,12 +434,20 @@ def main(argv=None):
         if process.stderr:
             print(process.stderr, file=sys.stderr, end='')
         report = json.loads(process.stdout)
+        if quiz_question is not None and report.get('schemaVersion') != QUIZ_IMAGE_SCHEMA:
+            raise ValueError('Silent quiz report schema does not match the selected mode')
+        if report['ok'] and any('criticalVisualChecks' in row for row in report['observations']):
+            from courseware.tools.passive_text_contribution import verify_passive_text_observation
+            brief = json.loads((Path(args.source) / 'brief.json').read_bytes())
+            for observation in report['observations']:
+                verify_passive_text_observation(observation, payload['classroom']['scenes'], brief, workspace)
         report['sourceUnchanged'] = unchanged(snapshot)
         report['ok'] = bool(report['ok'] and report['sourceUnchanged'])
         if interaction_ref:
             report['interactionPlanUnchanged'] = file_ref(args.interaction_plan) == interaction_ref
             report['ok'] = bool(report['ok'] and report['interactionPlanUnchanged'])
-        filename = ('prevoice-native-teacher-inputs.json' if args.teacher_before_input else
+        filename = ('prevoice-native-quiz-images.json' if quiz_question is not None else
+                    'prevoice-native-teacher-inputs.json' if args.teacher_before_input else
                     'prevoice-native-demo-actions.json' if args.demo_before_handoff else
                     'prevoice-native-actions.json' if args.interaction_plan else 'prevoice-native-images.json')
         out = workspace / filename

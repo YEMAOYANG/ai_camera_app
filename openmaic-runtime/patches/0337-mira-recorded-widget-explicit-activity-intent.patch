@@ -1,0 +1,107 @@
+diff --git a/components/scene-renderers/InteractiveIframeHost.tsx b/components/scene-renderers/InteractiveIframeHost.tsx
+--- a/components/scene-renderers/InteractiveIframeHost.tsx
++++ b/components/scene-renderers/InteractiveIframeHost.tsx
+@@ -567,9 +567,11 @@
+     window.addEventListener('message', caption);
+     return () => window.removeEventListener('message', caption);
+   }, [shown, sceneId, entry.srcDoc]);
+-  // A tap inside the page moves focus into the frame: pause the lecture so the
+-  // child hears the answer to what they did. The play control resumes it.
+-  useEffect(() => {
++  // Old/external frames lack the explicit activity-intent bridge. Keep their
++  // focus fallback. A recorded widget with the bridge already reports native
++  // pointer and keyboard intent; programmatic focus must not interrupt it.
++  useEffect(() => {
++    if (recordedWidget && entry.srcDoc?.includes('<script data-mira-activity-intent>')) return;
+     const onBlur = () =>
+       setTimeout(() => {
+         if (shown && document.hasFocus() && document.activeElement === iframeRef.current) {
+@@ -578,7 +580,7 @@
+       }, 0);
+     window.addEventListener('blur', onBlur);
+     return () => window.removeEventListener('blur', onBlur);
+-  }, [shown]);
++  }, [shown, recordedWidget, entry.srcDoc]);
+   // Keep-alive documents keep running while CSS-hidden. Notify the prerecorded
+   // narration bridge before paint so outgoing audio stops on a scene switch.
+   // Legacy activities simply ignore this additive message. Sandbox null origins
+diff --git a/tests/scene-renderers/interactive-iframe-narration-visibility.test.ts b/tests/scene-renderers/interactive-iframe-narration-visibility.test.ts
+--- a/tests/scene-renderers/interactive-iframe-narration-visibility.test.ts
++++ b/tests/scene-renderers/interactive-iframe-narration-visibility.test.ts
+@@ -12,14 +12,17 @@
+ import { InteractiveIframeHost } from '@/components/scene-renderers/InteractiveIframeHost';
+ import { useInteractiveIframePool } from '@/lib/store/interactive-iframe-pool';
+ import { useStageStore } from '@/lib/store/stage';
+-
++import { patchHtmlForIframe } from '@/lib/utils/iframe';
++
++const studentRuntime = vi.hoisted(() => ({ enabled: false }));
+ vi.mock('@/lib/contexts/mira-student-runtime-context', () => ({
+-  useMiraStudentRuntime: () => false,
++  useMiraStudentRuntime: () => studentRuntime.enabled,
+   useMiraStudentRuntimeEvents: () => null,
+ }));
+ vi.mock('@/lib/mira/student-interaction-bridge', () => ({
+   studentInteractionObjectives: () => [],
+   connectStudentInteractionFrame: vi.fn(),
++  STUDENT_INTERACTION_OBSERVER: '',
+ }));
+ vi.mock('@/lib/hooks/use-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }));
+ 
+@@ -151,8 +154,56 @@
+     });
+   });
+   afterEach(async () => {
++    studentRuntime.enabled = false;
+     await act(async () => root?.unmount()); root = undefined;
+     document.body.replaceChildren(); vi.restoreAllMocks(); vi.unstubAllGlobals(); releasePageNarrationPause();
++  });
++  it('keeps recorded teacher speech running on frame focus and pauses on actual activity intent', async () => {
++    studentRuntime.enabled = true;
++    prepare('one');
++    const pool = useInteractiveIframePool.getState();
++    pool.mount('one', { srcDoc: patchHtmlForIframe('<html><body><div data-courseware-reused-audio></div></body></html>') });
++    pool.setActive('one');
++    await mountHost();
++    const owner = frame();
++    const source = owner.contentWindow!;
++    vi.spyOn(document, 'activeElement', 'get').mockReturnValue(owner);
++    vi.spyOn(document, 'hasFocus').mockReturnValue(true);
++    const scene = { id: 'one', stageId: 'room', order: 1, type: 'interactive',
++      content: { type: 'interactive', html: '<main>game</main>' },
++      actions: [
++        { id: 'intro', type: 'speech', text: '先看。', audioId: 'intro', audioUrl: '/audio/intro.wav' },
++        { id: 'prepare', type: 'widget_setState', state: { demo: true, level: 1, pause: true } },
++        { id: 'next', type: 'speech', text: '看老师怎么做。', audioId: 'next', audioUrl: '/audio/next.wav' },
++      ] } as Scene;
++    let ended: (() => void) | undefined;
++    const audio = { play: vi.fn(async (_id: string, _url?: string) => true), stop: vi.fn(), pause: vi.fn(), isPlaying: vi.fn(() => true),
++      onEnded: vi.fn((callback: () => void) => { ended = callback; }) };
++    const dispatch = vi.fn(async () => {});
++    const engine = new PlaybackEngine([scene],
++      { clearEffects: vi.fn(), execute: dispatch } as unknown as ActionEngine, audio as unknown as AudioPlayer,
++      { onModeChange: mode => setLectureSpeaking(mode === 'playing') });
++    const pause = vi.fn(() => engine.pause());
++    window.addEventListener(ACTIVITY_AUDIO_EVENT, pause);
++    try {
++      await act(async () => engine.start());
++      await act(async () => {
++        window.dispatchEvent(new Event('blur'));
++        await new Promise(resolve => setTimeout(resolve, 0));
++        ended?.();
++      });
++      expect(pause).not.toHaveBeenCalled();
++      expect(engine.getMode()).toBe('playing');
++      expect(dispatch).toHaveBeenCalledWith(scene.actions![1]);
++      expect(audio.play.mock.calls.map(([id]) => id)).toEqual(['intro', 'next']);
++      await act(async () => window.dispatchEvent(new MessageEvent('message',
++        { source, data: { type: 'MIRA_ACTIVITY_INTERACTION' } })));
++      expect(pause).toHaveBeenCalledTimes(1);
++      expect(engine.getMode()).toBe('paused');
++    } finally {
++      window.removeEventListener(ACTIVITY_AUDIO_EVENT, pause);
++      await act(async () => engine.stop());
++    }
+   });
+   it('takes over on every current-frame gesture but rejects other windows, hidden frames and text payloads', async () => {
+     prepare('one'); prepare('two'); useInteractiveIframePool.getState().setActive('one');

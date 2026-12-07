@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "binding": {
+    "editionId": "pep-54-chinese-g1-upper-2022-standard",
+    "revisionId": "directory-75c88883ddde9a0e5b2f4a3f",
+    "nodeId": "7c6c85bd-2660-48f0-be8f-ea3611e91261",
+    "lessonTitle": "语文园地二",
+    "subject": "chinese",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "five_four",
+    "classHours": [],
+    "teachingRevision": "1"
+  },
+  "lessonTitle": "语文园地二",
+  "goals": [
+    "借作业本封面认识本、学、校、班、级、姓、名、王，分清学校、班级与姓名；对照教材临写九、王，家长观察。",
+    "用朝向区别形近声母，联系图词尝试拼读；读三组字，按听到的共同主要声音与教材韵母卡相对照。",
+    "翻到印29读《画》，按远近、季节和动作四条线索解释谜底。",
+    "和大人按印30–31读《小白兔和小灰兔》，比较两只兔子拿到什么、后来做了什么、为什么结果不同。",
+    "读印28四组音节，保持字母音节不变，听清和读准不同声调。"
+  ],
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "authoringStage": "offline-only-original",
+  "games": [
+    {
+      "sceneId": "scene-p07",
+      "templateId": "slideMerge",
+      "version": 1,
+      "knowledgeRule": "pinyin_blend",
+      "entryPoint": "K.gameTemplates.slideMerge",
+      "mustTeach": "找目标听音，判断开头的朝向，整盘滑合。合成后留下完整音节和原来相配的图。",
+      "levels": [
+        [
+          "b",
+          "ǐ",
+          "bǐ"
+        ],
+        [
+          "d",
+          "à",
+          "dà",
+          "f",
+          "ú",
+          "fú"
+        ],
+        [
+          "t",
+          "ī",
+          "tī",
+          "t",
+          "ú",
+          "tú",
+          "d",
+          "ì",
+          "dì"
+        ]
+      ],
+      "artBrief": "整盘操作在右侧，透明图词例图在左侧，不把字母放进图源。",
+      "nonTargetTextCovered": "听目标词后仍看得到字片、韵母、配对目标与方向键。",
+      "demo": {
+        "pausedInitial": true,
+        "anchors": [
+          "目标音节卡",
+          "首关同排字片",
+          "实际方向按钮"
+        ],
+        "teacher": [
+          "听蜡笔的笔。右下有圆肚子的字片是它的开头。",
+          "把它和旁边的韵母连起来，就拼成笔。",
+          "两张字片在同一排。用方向键让同一排一起移动。",
+          "碰在一起以后去看右边，那里会留着拼好的笔。",
+          "现在回到第一关，你听完目标，再自己让字片碰在一起。"
+        ],
+        "waitForDemoResult": true
+      }
+    },
+    {
+      "sceneId": "scene-p08",
+      "templateId": "listenDelivery",
+      "version": 1,
+      "knowledgeRule": "listen_pick_deliver",
+      "entryPoint": "K.gameTemplates.listenDelivery",
+      "mustTeach": "听故事中的对象和收礼人，在两边图片区驾驶配送。操作先拣货后交货，留存所送图物和对象。",
+      "levels": [
+        [
+          [
+            "已收好的白菜",
+            "小灰兔"
+          ]
+        ],
+        [
+          [
+            "菜子",
+            "小白兔"
+          ],
+          [
+            "已收好的白菜",
+            "小灰兔"
+          ]
+        ],
+        [
+          [
+            "菜子",
+            "小白兔"
+          ],
+          [
+            "小白兔种好的白菜",
+            "小灰兔"
+          ]
+        ]
+      ],
+      "voiceLead": true,
+      "stepVoiceLead": true,
+      "nonTargetTextCovered": "听口令，看菜子包、白菜、小灰兔、小白兔辨认取送点。",
+      "demo": {
+        "pausedInitial": true,
+        "anchors": [
+          "当前配送目标图",
+          "车与拣货位置",
+          "实际方向按钮和送达位"
+        ],
+        "teacher": [
+          "听清楚这棵菜给谁。小灰兔这时拿到的是白菜。",
+          "左边两处都有东西。车要先走到整棵白菜那里。",
+          "留心前面的路。等另一辆车过去，再往原来的方向走。",
+          "车带着白菜，再找小灰兔的图。他在道路的另一侧。",
+          "现在你来开。先听谁要什么，拿到了再听送到谁那里。"
+        ],
+        "waitForDemoResult": true
+      },
+      "artBrief": "第三区分老山羊已收好的一篮白菜与小白兔菜地刚拔出的白菜：前者在矮粗编篮里，后者保留泥土和根，两件保持同样易辨大小。菜子装在开口的浅盘里，放大可见菜子。小灰兔、小白兔各自保留毛色与轮廓。正式遮字实播需确认两个白菜领取点不会混淆。"
+    }
+  ],
+  "afterClass": [
+    {
+      "paperTask": "在旧作业本指出学校、班级、姓名，按教材范字写九、王，一起核对笔顺。",
+      "assessment": "家长观察"
+    },
+    {
+      "readingTask": "同读第三十到三十一页，从第一只兔子的礼物说到两只兔子的不同收获。",
+      "assessment": "家长听理由"
+    }
+  ],
+  "artBoardPlan": [
+    "教室、作业本、远近景和季节线索",
+    "菜地、两只兔子、可分切的种植过程和图形题干",
+    "两款游戏的场景、车身透明分帧及同画风的物件图。方格、字片与方向只用代码绘制。"
+  ],
+  "exactOfficialNotesSha256": "7f9668890d2cb0a0fa961fbbb27c0634925dcf972134503b51051354fc2a81a0",
+  "offlineToneCorrection": {
+    "printedPage": 28,
+    "exactTonePairs": [
+      "dǎ–dà",
+      "mō–mǒ",
+      "bí–bǐ",
+      "pǔ–pù"
+    ],
+    "note": "纯代码图示。真实成片需逐音试听；当前无合格原声，不得宣称已完成配音。"
+  }
+}

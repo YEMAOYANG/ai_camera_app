@@ -1,0 +1,690 @@
+{
+  "title": "1.1　1～5的认识",
+  "stage": "original_offline_plan",
+  "lessonsCombined": [
+    "lesson_1"
+  ],
+  "objectives": [
+    "同类物一一数、一物一片，认读对应1至5；不同物个数相同用同一数字。",
+    "同一横档每次保留原珠再添一颗，按顺序读1至5，解释后一数多一。",
+    "逐个示范1至5田格左半、起点、方向和路径，指导按三个一用纸笔规范写数。",
+    "用新图分别数不同类别并连数字或记录，亲子找并说生活中的数。"
+  ],
+  "source": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-one-to-five-original-v3/official-notes.json",
+    "sha256": "23388b242882d6a27d285cd326697ab1b339faa7fd045c2b9e7ff12b79214ad8"
+  },
+  "narrative": "整理自然角，数清木牌和草束，再用数珠和纸笔记录。",
+  "pages": [
+    {
+      "id": "count-one-kind",
+      "action": "同一批木牌、草束、圆片混摆，先数木牌，再看同坐标的一物一片。"
+    },
+    {
+      "id": "same-number",
+      "action": "左三块木牌，右三束草；各一物一片，用同一个数。"
+    },
+    {
+      "id": "count-new-groups",
+      "action": "独立两图逐一数，一块可追溯圆片与五块可追溯木牌；数量、位置由程序确定。"
+    },
+    {
+      "id": "beads-one-two",
+      "action": "同一横杆左端对齐，先一珠再二珠。右侧新珠颜色仅用于指出此步新增一颗。逐图从初态走到新态，读一、二。"
+    },
+    {
+      "id": "beads-three",
+      "action": "右端再添一珠成为三；同杆同一位置核前三颗，复读一、二、三。"
+    },
+    {
+      "id": "beads-four",
+      "action": "三珠保留，指新增的第四颗，数到四。"
+    },
+    {
+      "id": "beads-five",
+      "action": "四珠保留，指新增的第五颗，顺读一至五，问换一类实物怎么验证五。"
+    },
+    {
+      "id": "write-one",
+      "action": "全幅田格说明左右中线，1写左半；红点起沿斜线左下，一笔。"
+    },
+    {
+      "id": "write-two",
+      "action": "同样田格，2从左上向上绕弯，转向左下，接横向右，一笔不断。"
+    },
+    {
+      "id": "write-three",
+      "action": "3的上弯接下弯，路径在左半格，线中段向左内收，沿底弯收向左。"
+    },
+    {
+      "id": "write-four",
+      "action": "4第一次保可见折轨；下一格保第一笔再示第二斜笔，分开起点与结束。"
+    },
+    {
+      "id": "write-five",
+      "action": "5先竖转弯再补顶横，放大每笔红点/方向及保留已写路径。"
+    },
+    {
+      "id": "pair-numbers",
+      "action": "老师真实瞄准与发射，点数卡与数字符号配对，三关换数。结果仍标可见本关的真实卡或只描述命中成立。"
+    },
+    {
+      "id": "follow-number-order",
+      "action": "老师从开始位置跳，按真实落台顺序选下一数；新关变平台次序和起步区间，真实完成后才表扬。"
+    },
+    {
+      "id": "find-at-home",
+      "action": "同一小场景各数一类再写数；家中另找两种实物数给家长，纸笔描写和口述留观察。"
+    }
+  ],
+  "games": [
+    {
+      "page": "pair-numbers",
+      "template": "magnetMarbles",
+      "knowledgeRule": "pair_match",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "follow-number-order",
+      "template": "platformHop",
+      "knowledgeRule": "ordered_route",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.platformHop",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "pictureQuiz": [
+    {
+      "skill": "同类计数",
+      "scope": "新混排图数指定形，干扰物同色"
+    },
+    {
+      "skill": "量与数",
+      "scope": "题图实为目标数字5，选项只变方片数。"
+    },
+    {
+      "skill": "多一",
+      "scope": "新横档上一数加一个后选总数"
+    },
+    {
+      "skill": "同量",
+      "scope": "三幅新排列中选与已给物不同而个数相同的图"
+    },
+    {
+      "skill": "从错例判断数字书写方向",
+      "scope": "原创误写二末尾斜上，在未示范过的纠错情境比较三个同尺度候选，找向右平写的末段。"
+    }
+  ],
+  "assets": "原可溯源ImageGen木牌、草束、装饰圆片与两玩法插画；当前程序画几何、书写轨迹、点卡与珠。",
+  "offlineEvidence": "纸笔实写、摸拿实物、与家长口述均需现场观察。",
+  "schemaVersion": "mira.courseware.brief.v1",
+  "binding": {
+    "editionId": "smartedu-math-six-year-g1-upper-b26657ba",
+    "revisionId": "directory-00cf347683932b7178a95d16",
+    "nodeId": "ad7109c8-8eff-483c-af31-8fc4c83af8e3",
+    "unitId": "784fc293-8bc8-428c-8bf6-2bc6945faf81",
+    "unitTitle": "第1章 1~5数的认识和加减法",
+    "lessonTitle": "1.1　1～5的认识",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1"
+    ],
+    "slug": "qingdao-63-math-g1-upper-recognize-one-to-five-original-v3",
+    "teachingRevision": "3",
+    "officialChapterId": "ad7109c8-8eff-483c-af31-8fc4c83af8e3",
+    "officialMaterialId": "5473cf22-1b37-4f30-8618-edbc7c2510c7",
+    "printedPages": [
+      7,
+      8,
+      9
+    ],
+    "pdfPages": [
+      14,
+      15,
+      16
+    ],
+    "publisher": "青岛出版社"
+  },
+  "lessonTitle": "1～5的认识",
+  "goals": [
+    "同类物一一数、一物一片，认读对应1至5；不同物个数相同用同一数字。",
+    "同一横档每次保留原珠再添一颗，按顺序读1至5，解释后一数多一。",
+    "逐个示范1至5田格左半、起点、方向和路径，指导按三个一用纸笔规范写数。",
+    "用新图分别数不同类别并连数字或记录，亲子找并说生活中的数。"
+  ],
+  "goalMap": [
+    {
+      "goal": 1,
+      "teaching": [
+        "count-one-kind",
+        "same-number",
+        "count-new-groups"
+      ],
+      "assessment": [
+        "qingdao-count-q1",
+        "qingdao-count-q2",
+        "qingdao-count-q4"
+      ],
+      "official": [
+        "印7",
+        "课件3–6"
+      ]
+    },
+    {
+      "goal": 2,
+      "teaching": [
+        "beads-one-two",
+        "beads-three",
+        "beads-four",
+        "beads-five"
+      ],
+      "assessment": [
+        "qingdao-count-q3",
+        "follow-number-order"
+      ],
+      "official": [
+        "印8上半",
+        "课件8"
+      ]
+    },
+    {
+      "goal": 3,
+      "teaching": [
+        "write-one",
+        "write-two",
+        "write-three",
+        "write-four",
+        "write-five"
+      ],
+      "assessment": [
+        "qingdao-count-q5",
+        "纸笔待观察"
+      ],
+      "official": [
+        "印8上半",
+        "课件9–15"
+      ]
+    },
+    {
+      "goal": 4,
+      "teaching": [
+        "pair-numbers",
+        "find-at-home"
+      ],
+      "assessment": [
+        "picture-check",
+        "实际找物与口述待观察"
+      ],
+      "official": [
+        "印9题1–3",
+        "印11题7",
+        "课后练习"
+      ]
+    }
+  ],
+  "visualRevision": "V2 preserves the questions, narration, game mechanics and geometry, draws critical number and dot tokens in the existing canvas coordinates, and enlarges the four two-stroke diagrams on the original five-digit path.",
+  "criticalVisualChecks": [
+    {
+      "id": "pair-live-digit",
+      "sceneId": "scene-pair-numbers",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.461,
+        0.678,
+        0.078,
+        0.125
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          72,
+          77
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 7,
+        "height": 10,
+        "area": 23
+      },
+      "baseline": {
+        "path": "visual-baselines/pair-live-digit.png",
+        "sha256": "4504c2765430d14fd402154f9ef241200163f1afb889c5a148bf609723b9b474",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 原生640静音人工量图和stock四色芯"
+      }
+    },
+    {
+      "id": "pair-live-dots-three-1",
+      "sceneId": "scene-pair-numbers",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.453125,
+        0.2875,
+        0.028125,
+        0.06111111111111111
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          72,
+          77
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 10
+      },
+      "baseline": {
+        "path": "visual-baselines/pair-live-dots-three-1.png",
+        "sha256": "97cfe03121f9f7e20c6af94dc16f509f87d0735144299a77db0a77aac018de1a",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 原生640静音人工量图和stock四色芯"
+      }
+    },
+    {
+      "id": "pair-live-dots-three-2",
+      "sceneId": "scene-pair-numbers",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.4859375,
+        0.2875,
+        0.028125,
+        0.06111111111111111
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          72,
+          77
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 10
+      },
+      "baseline": {
+        "path": "visual-baselines/pair-live-dots-three-2.png",
+        "sha256": "fa83aa3818e6c82bad2f66b94f219245211847c85eb3a6235cd920bd78607738",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 原生640静音人工量图和stock四色芯"
+      }
+    },
+    {
+      "id": "pair-live-dots-three-3",
+      "sceneId": "scene-pair-numbers",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.51875,
+        0.2875,
+        0.028125,
+        0.06111111111111111
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          72,
+          77
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 10
+      },
+      "baseline": {
+        "path": "visual-baselines/pair-live-dots-three-3.png",
+        "sha256": "0e38997a607fd969016a19a7327da759bd2303fece7680b4e2e8d45482cfcd26",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 原生640静音人工量图和stock四色芯"
+      }
+    },
+    {
+      "id": "pair-result-digit",
+      "sceneId": "scene-pair-numbers",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.461,
+        0.445,
+        0.078,
+        0.129
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          72,
+          77
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 7,
+        "height": 10,
+        "area": 23
+      },
+      "actionId": "pair-numbers-8",
+      "speechActionId": "pair-numbers-9",
+      "baseline": {
+        "path": "visual-baselines/pair-result-digit.png",
+        "sha256": "f9af0a7be1569c2e641c5ec5726522dfc4c3723061f80f02faf8ecef06d2400c",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 原生640静音人工量图和stock四色芯"
+      }
+    },
+    {
+      "id": "pair-result-dots-three-1",
+      "sceneId": "scene-pair-numbers",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.453125,
+        0.2875,
+        0.028125,
+        0.06111111111111111
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          72,
+          77
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 10
+      },
+      "actionId": "pair-numbers-8",
+      "speechActionId": "pair-numbers-9",
+      "baseline": {
+        "path": "visual-baselines/pair-result-dots-three-1.png",
+        "sha256": "97cfe03121f9f7e20c6af94dc16f509f87d0735144299a77db0a77aac018de1a",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 原生640静音人工量图和stock四色芯"
+      }
+    },
+    {
+      "id": "pair-result-dots-three-2",
+      "sceneId": "scene-pair-numbers",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.4859375,
+        0.2875,
+        0.028125,
+        0.06111111111111111
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          72,
+          77
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 10
+      },
+      "actionId": "pair-numbers-8",
+      "speechActionId": "pair-numbers-9",
+      "baseline": {
+        "path": "visual-baselines/pair-result-dots-three-2.png",
+        "sha256": "fa83aa3818e6c82bad2f66b94f219245211847c85eb3a6235cd920bd78607738",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 原生640静音人工量图和stock四色芯"
+      }
+    },
+    {
+      "id": "pair-result-dots-three-3",
+      "sceneId": "scene-pair-numbers",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.51875,
+        0.2875,
+        0.028125,
+        0.06111111111111111
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          72,
+          77
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 10
+      },
+      "actionId": "pair-numbers-8",
+      "speechActionId": "pair-numbers-9",
+      "baseline": {
+        "path": "visual-baselines/pair-result-dots-three-3.png",
+        "sha256": "0e38997a607fd969016a19a7327da759bd2303fece7680b4e2e8d45482cfcd26",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 原生640静音人工量图和stock四色芯"
+      }
+    },
+    {
+      "id": "route-first-digit",
+      "sceneId": "scene-follow-number-order",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.218,
+        0.674,
+        0.046,
+        0.129
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          72,
+          77
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 4,
+        "height": 10,
+        "area": 16
+      },
+      "baseline": {
+        "path": "visual-baselines/route-first-digit.png",
+        "sha256": "ac5fcfba0b2a067d7c31c307c2267cbc2d79301ce40d47c2de4e71d699ef160c",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 原生640静音人工量图和stock四色芯"
+      }
+    },
+    {
+      "id": "route-result-first-digit",
+      "sceneId": "scene-follow-number-order",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.218,
+        0.674,
+        0.046,
+        0.129
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          72,
+          77
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 4,
+        "height": 10,
+        "area": 16
+      },
+      "actionId": "follow-number-order-8",
+      "speechActionId": "follow-number-order-9",
+      "baseline": {
+        "path": "visual-baselines/route-result-first-digit.png",
+        "sha256": "ac5fcfba0b2a067d7c31c307c2267cbc2d79301ce40d47c2de4e71d699ef160c",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 原生640静音人工量图和stock四色芯"
+      }
+    },
+    {
+      "id": "four-step-one-tail",
+      "sceneId": "scene-write-four",
+      "phase": "slide-initial",
+      "targetId": "image_left-picture",
+      "region": [
+        0.35,
+        0.53,
+        0.28,
+        0.18
+      ],
+      "colorCore": {
+        "rgb": [
+          189,
+          57,
+          41
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 8,
+        "height": 3,
+        "area": 15
+      },
+      "baseline": {
+        "path": "visual-baselines/four-step-one-tail.png",
+        "sha256": "78a0f4976841b3f4352d1e2dee487327e23a9e9b111ab5afbb4e193146bb3c7e",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 原生640静音人工量图和stock四色芯"
+      }
+    },
+    {
+      "id": "four-step-two-diagonal",
+      "sceneId": "scene-write-four",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.25,
+        0.246,
+        0.27,
+        0.64
+      ],
+      "colorCore": {
+        "rgb": [
+          189,
+          57,
+          41
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 6,
+        "height": 14,
+        "area": 24
+      },
+      "baseline": {
+        "path": "visual-baselines/four-step-two-diagonal.png",
+        "sha256": "f36e95ac73b9badf3f3aa5ba7e27c476dfd934e6a2134da38f4ccd19da6c8823",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 原生640静音人工量图和stock四色芯"
+      }
+    },
+    {
+      "id": "five-step-one-bend",
+      "sceneId": "scene-write-five",
+      "phase": "slide-initial",
+      "targetId": "image_left-picture",
+      "region": [
+        0.23,
+        0.36,
+        0.44,
+        0.49
+      ],
+      "colorCore": {
+        "rgb": [
+          189,
+          57,
+          41
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 10,
+        "height": 12,
+        "area": 26
+      },
+      "baseline": {
+        "path": "visual-baselines/five-step-one-bend.png",
+        "sha256": "d88f4f0b51aeab10913d5f60190c2a42a071e19c6997599e1fbb1dc682325b10",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 原生640静音人工量图和stock四色芯"
+      }
+    },
+    {
+      "id": "five-step-two-horizontal",
+      "sceneId": "scene-write-five",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.28,
+        0.105,
+        0.32,
+        0.15
+      ],
+      "colorCore": {
+        "rgb": [
+          189,
+          57,
+          41
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 10,
+        "height": 3,
+        "area": 17
+      },
+      "baseline": {
+        "path": "visual-baselines/five-step-two-horizontal.png",
+        "sha256": "84683dd01e4f941f6dd7b5c7ad4ec7c9f3f388fd8e17879f75f09ff56dff2efb",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 原生640静音人工量图和stock四色芯"
+      }
+    }
+  ],
+  "criticalVisualBaselineEvidence": {
+    "path": "output/courseware-lessons/qingdao-63-math-g1-upper-recognize-one-to-five/original-v2/prevoice-v2-unregistered/v2-actual-640-registered-pixel-baselines.json",
+    "sha256": "b23c5f28dbc0cfb6da0996fd132871f9f6be5ad66959bb1ea556d099799536f1",
+    "kind": "silent-640",
+    "formalOriginalSpeechOnsetPending": true
+  },
+  "limitedV3Revision": {
+    "kind": "answer_interaction_speech_clarification",
+    "affectedSpeechId": "quiz_speech_3",
+    "priorReceiptSha256": "96991f3abc1e42ffde4a8fc0157de97ff09d3faed93f20d5d972c907d1b5a00b"
+  }
+}

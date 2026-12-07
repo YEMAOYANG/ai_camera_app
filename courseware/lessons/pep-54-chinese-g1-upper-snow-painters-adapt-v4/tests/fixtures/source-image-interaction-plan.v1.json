@@ -1,0 +1,92 @@
+{
+ "schemaVersion": "mira.courseware.prevoice-native-interaction-plan.v1",
+ "scenes": [
+  {
+   "sceneId": "scene-p08",
+   "steps": [
+    {
+     "input": "right",
+     "holdMs": 330,
+     "settleMs": 0
+    },
+    {
+     "input": "action",
+     "holdMs": 90,
+     "settleMs": 1500
+    },
+    {
+     "input": "left",
+     "holdMs": 330,
+     "settleMs": 0
+    },
+    {
+     "input": "action",
+     "holdMs": 90,
+     "settleMs": 1500
+    },
+    {
+     "input": "action",
+     "holdMs": 90,
+     "settleMs": 1500
+    }
+   ],
+   "captures": [
+    {
+     "afterStep": 0,
+     "phase": "player-initial"
+    },
+    {
+     "afterStep": 1,
+     "phase": "before-action"
+    },
+    {
+     "afterStep": 2,
+     "phase": "player-result"
+    },
+    {
+     "afterStep": 5,
+     "phase": "after-two-errors"
+    }
+   ]
+  },
+  {
+   "sceneId": "scene-p09",
+   "steps": [
+    {
+     "input": "left",
+     "holdMs": 1100,
+     "settleMs": 0
+    },
+    {
+     "input": "action",
+     "holdMs": 90,
+     "settleMs": 1500
+    },
+    {
+     "input": "action",
+     "holdMs": 90,
+     "settleMs": 1500
+    },
+    {
+     "input": "right",
+     "holdMs": 90,
+     "settleMs": 90
+    }
+   ],
+   "captures": [
+    {
+     "afterStep": 0,
+     "phase": "player-initial"
+    },
+    {
+     "afterStep": 1,
+     "phase": "before-action"
+    },
+    {
+     "afterStep": 4,
+     "phase": "after-two-errors"
+    }
+   ]
+  }
+ ]
+}

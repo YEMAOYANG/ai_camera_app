@@ -1,0 +1,843 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "我说你做",
+  "description": "按形体、数量和空间位置听指令搭积木，比较不同立体物件的触感和滚动。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用可数积木、实际位置与滚动比较，指导一年级操作和描述立体形体。"
+    }
+  },
+  "images": {
+    "badge": {
+      "file": "assets/badge.png"
+    },
+    "boat": {
+      "file": "assets/boat.png"
+    },
+    "boat-fire": {
+      "file": "assets/boat-fire.png"
+    },
+    "columns": {
+      "file": "assets/columns.png"
+    },
+    "family-gate": {
+      "file": "assets/family-gate.png"
+    },
+    "gate": {
+      "file": "assets/gate.png"
+    },
+    "goods-cube": {
+      "file": "assets/goods-cube.png"
+    },
+    "goods-cuboid": {
+      "file": "assets/goods-cuboid.png"
+    },
+    "goods-cylinder": {
+      "file": "assets/goods-cylinder.png"
+    },
+    "goods-sphere": {
+      "file": "assets/goods-sphere.png"
+    },
+    "object-cube": {
+      "file": "assets/object-cube.png"
+    },
+    "object-cuboid": {
+      "file": "assets/object-cuboid.png"
+    },
+    "object-cylinder": {
+      "file": "assets/object-cylinder.png"
+    },
+    "object-cylinder-side": {
+      "file": "assets/object-cylinder-side.png"
+    },
+    "object-sphere": {
+      "file": "assets/object-sphere.png"
+    },
+    "q1-a": {
+      "file": "assets/q1-a.png"
+    },
+    "q1-b": {
+      "file": "assets/q1-b.png"
+    },
+    "q1-c": {
+      "file": "assets/q1-c.png"
+    },
+    "q1-stem": {
+      "file": "assets/q1-stem.png"
+    },
+    "q2-a": {
+      "file": "assets/q2-a.png"
+    },
+    "q2-b": {
+      "file": "assets/q2-b.png"
+    },
+    "q2-c": {
+      "file": "assets/q2-c.png"
+    },
+    "q2-stem": {
+      "file": "assets/q2-stem.png"
+    },
+    "q3-a": {
+      "file": "assets/q3-a.png"
+    },
+    "q3-b": {
+      "file": "assets/q3-b.png"
+    },
+    "q3-c": {
+      "file": "assets/q3-c.png"
+    },
+    "q3-stem": {
+      "file": "assets/q3-stem.png"
+    },
+    "q4-a": {
+      "file": "assets/q4-a.png"
+    },
+    "q4-b": {
+      "file": "assets/q4-b.png"
+    },
+    "q4-c": {
+      "file": "assets/q4-c.png"
+    },
+    "q4-stem": {
+      "file": "assets/q4-stem.png"
+    },
+    "river": {
+      "file": "assets/river.png"
+    },
+    "robot": {
+      "file": "assets/robot.png"
+    },
+    "robot-roll": {
+      "file": "assets/robot-roll.png"
+    },
+    "roll": {
+      "file": "assets/roll.png"
+    },
+    "solids": {
+      "file": "assets/solids.png"
+    },
+    "touch": {
+      "file": "assets/touch.png"
+    },
+    "work-together": {
+      "file": "assets/work-together.png"
+    },
+    "workshop": {
+      "file": "assets/workshop.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p00",
+      "type": "slide",
+      "title": "请照口令摆一摆",
+      "template": "title-picture",
+      "data": {
+        "title": "请照口令摆一摆",
+        "picture": "work-together",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                108,
+                940,
+                427
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "一人说，另一人来摆。你来做今天的小搭手。"
+        },
+        {
+          "say": "拿错一个，最后搭的样子就可能不一样。"
+        },
+        {
+          "say": "我会说清拿哪种积木，也会说摆几块。"
+        },
+        {
+          "say": "你听到“上面”，要弄清是放在谁的上面。"
+        },
+        {
+          "say": "等一等，先别急着把东西推到一起。"
+        },
+        {
+          "say": "咱们先认一认桌上能用的几种积木。"
+        }
+      ]
+    },
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "听清楚再摆",
+      "template": "title-picture",
+      "data": {
+        "title": "听清楚再摆",
+        "picture": "solids",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                108,
+                940,
+                427
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "桌上有四种积木。听我的话，你能搭出来吗？"
+        },
+        {
+          "say": "想一想，先听摆什么，再听摆在哪儿。"
+        },
+        {
+          "say": "左边的这块长长的，是长方体。"
+        },
+        {
+          "say": "方方正正的这块，是正方体。"
+        },
+        {
+          "say": "还有这个直直的圆筒，它是圆柱。"
+        },
+        {
+          "say": "滚来滚去的圆圆小球，数学里叫球。"
+        },
+        {
+          "say": "搭积木时，用形状的名字说清你拿的是哪块。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "先放两根柱",
+      "template": "title-picture",
+      "data": {
+        "title": "先放两根柱",
+        "picture": "columns",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                108,
+                940,
+                427
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "我们要摆个小门，哪样东西先放？"
+        },
+        {
+          "say": "先找两个圆柱，像两小段直圆筒。"
+        },
+        {
+          "say": "把它们的平圆面贴在桌上。"
+        },
+        {
+          "say": "从正面看，两根柱子要分开一些。"
+        },
+        {
+          "say": "两根挤得太近，中间就没有小球的路。"
+        },
+        {
+          "say": "先把底下两根摆好，等会才有东西托住横梁。"
+        },
+        {
+          "say": "给小球留一道空，它一会儿要从那里经过。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "上面和下面",
+      "template": "title-picture",
+      "data": {
+        "title": "上面和下面",
+        "picture": "gate",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                108,
+                940,
+                427
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两根柱已经立好。长长的一块放在哪里？"
+        },
+        {
+          "say": "把长方体横着放，让它一头搭住一根柱。"
+        },
+        {
+          "say": "再找一个正方体，把它放到横梁上面。"
+        },
+        {
+          "say": "小球的路在哪儿？想想它是从哪边进。"
+        },
+        {
+          "say": "看横梁下面，两根柱中间有一道空。"
+        },
+        {
+          "say": "小球比这道空窄，推一推，就能从下面过。"
+        },
+        {
+          "say": "要是把柱子移近，通道变窄，球就可能卡住。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "slide",
+      "title": "摸到的是哪一个",
+      "template": "title-picture",
+      "data": {
+        "title": "摸到的是哪一个",
+        "picture": "touch",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                108,
+                940,
+                427
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "手里摸到圆圆的东西，就一定是球吗？"
+        },
+        {
+          "say": "摸这个圆柱。顶上和底下有两个平平的圆面。"
+        },
+        {
+          "say": "再摸它身侧。手从旁边绕过去，是弯的。"
+        },
+        {
+          "say": "摸一摸球，哪边都圆，没有一块平平的面。"
+        },
+        {
+          "say": "正方体有平平的面，摸起来方方正正。"
+        },
+        {
+          "say": "请大人把积木放在桌面，让你摸圆柱和正方体。"
+        },
+        {
+          "say": "摸完把柱子立稳，再把正方体摆在它上面。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "type": "slide",
+      "title": "怎么放才会滚",
+      "template": "title-picture",
+      "data": {
+        "title": "怎么放才会滚",
+        "picture": "roll",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                108,
+                940,
+                427
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "同一个圆柱，为什么有时滚，有时不滚？"
+        },
+        {
+          "say": "先让平圆面贴桌。轻轻推，它不会像球那样滚。"
+        },
+        {
+          "say": "把圆柱轻轻放倒，让弯弯的侧面碰到桌。"
+        },
+        {
+          "say": "再从侧边推，圆柱就能沿着弯面滚起来。"
+        },
+        {
+          "say": "球的外面都是弯的。换个方向推也能滚。"
+        },
+        {
+          "say": "物体怎么放，跟它能不能这样滚有关系。"
+        },
+        {
+          "say": "用同一个圆柱试试，先站着，再躺着。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "type": "interactive",
+      "title": "运送搭门用的积木",
+      "widgetType": "courseware",
+      "page": "delivery",
+      "startImage": "workshop",
+      "script": [
+        {
+          "say": "给搭积木的小组备货。先拿，再送。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先找一根圆柱。看下边，有几种积木。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "我选绿色圆柱，认出它上下两个平圆面。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按左箭头走到它旁边，再按方框取货。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "取到了。看右边的货格，里面是刚拿的圆柱。"
+        },
+        {
+          "say": "等路上的车走过，再去听到的工位。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你，先听拿哪种，再听送去哪个格。"
+        },
+        {
+          "say": "先在这边拿圆柱。到积木格，再按取放。"
+        },
+        {
+          "say": "带着积木绕开路上的车，送到圆柱标志那一格。"
+        },
+        {
+          "say": "先在这边拿正方体。到积木格，再按取放。"
+        },
+        {
+          "say": "带着积木绕开路上的车，送到长方体标志那一格。"
+        },
+        {
+          "say": "先在这边拿球。到积木格，再按取放。"
+        },
+        {
+          "say": "带着积木绕开路上的车，送到球形标志那一格。"
+        },
+        {
+          "say": "到那一格再按取放，先听是取还是送。"
+        },
+        {
+          "say": "暂时停一下，看机器人在哪格，再重听。"
+        },
+        {
+          "say": "这一单备料完成。"
+        }
+      ],
+      "gameAudio": {
+        "take-1-1": "p06-14",
+        "place-1-1": "p06-15",
+        "take-2-1": "p06-16",
+        "place-2-1": "p06-17",
+        "take-2-2": "p06-18",
+        "place-2-2": "p06-19",
+        "take-3-1": "p06-18",
+        "place-3-1": "p06-19",
+        "take-3-2": "p06-14",
+        "place-3-2": "p06-15",
+        "hint": "p06-20",
+        "help": "p06-21",
+        "praise": "p06-22"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p07",
+      "type": "interactive",
+      "title": "给会滚的图吹泡泡",
+      "widgetType": "courseware",
+      "page": "rolling-bubbles",
+      "startImage": "river",
+      "script": [
+        {
+          "say": "泡泡小艇要找图里指定的积木。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看这两根圆柱，它们在桌上的放法不同。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这次要找侧面贴着桌、沿侧面能滚的那根。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我按箭头对准侧躺的图，再点圆圈吹泡泡。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "泡泡碰到了侧躺的图，这根贴桌的是弯面。"
+        },
+        {
+          "say": "横放和站着的圆柱都是圆柱，但放法不同。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你，每回合先听要找哪一种放法。"
+        },
+        {
+          "say": "找侧面贴桌、可以沿侧面滚的圆柱。"
+        },
+        {
+          "say": "找哪边都圆、换个方向推也会滚的小球。"
+        },
+        {
+          "say": "找站着、平圆面贴桌的圆柱。"
+        },
+        {
+          "say": "找在桌上朝几个方向都能滚的小球。"
+        },
+        {
+          "say": "找横放的圆柱，看哪一面贴桌。"
+        },
+        {
+          "say": "找站着的圆柱，球和横放的圆柱都不算。"
+        },
+        {
+          "say": "看清哪一面贴着桌，不用急着吹。"
+        },
+        {
+          "say": "先找平面，再用箭头对准要找的图。"
+        },
+        {
+          "say": "找到这幅图啦。"
+        }
+      ],
+      "gameAudio": {
+        "pick-1-1": "p07-14",
+        "pick-1-2": "p07-15",
+        "pick-2-1": "p07-16",
+        "pick-2-2": "p07-17",
+        "pick-3-1": "p07-18",
+        "pick-3-2": "p07-19",
+        "hint": "p07-20",
+        "help": "p07-21",
+        "praise": "p07-22"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "quiz",
+      "type": "quiz",
+      "title": "试试摆和比",
+      "intro": [
+        "听完再看图，试一试。"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "方块已摆在桌上。圆柱放方块上，小球留桌面。哪幅图摆对？",
+          "skill": "听清数量和位置",
+          "answer": [
+            "B"
+          ],
+          "analysis": "要同时满足圆柱在方块上和球在桌面，只有这一幅。",
+          "visual": {
+            "kind": "asset",
+            "image": "q1-stem",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-a",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-b",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-c",
+                "alt": "选项图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question": "把一个方方正正、每个面都是方方的积木放到小台上。",
+          "skill": "辨认固体特征",
+          "answer": [
+            "C"
+          ],
+          "analysis": "只有正方体符合每个面方方且一样大的描述。",
+          "visual": {
+            "kind": "asset",
+            "image": "q2-stem",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-a",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-b",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-c",
+                "alt": "选项图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question": "哪张记录画出了小球朝两个不同方向都滚过？",
+          "skill": "按姿态判断滚动",
+          "answer": [
+            "A"
+          ],
+          "analysis": "球没有平面，可以在桌面朝多个方向滚；同一只球不必换姿态。",
+          "visual": {
+            "kind": "asset",
+            "image": "q3-stem",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-a",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-b",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-c",
+                "alt": "选项图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "q4",
+          "question": "球一样大，柱子间距三种。找球能沿桌面穿过的图。",
+          "skill": "对照实际通道",
+          "answer": [
+            "B"
+          ],
+          "analysis": "球得从两柱之间和横梁下通过，宽度、高度都须留够。",
+          "visual": {
+            "kind": "asset",
+            "image": "q4-stem",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-a",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-b",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-c",
+                "alt": "选项图3"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p08",
+      "type": "slide",
+      "title": "把口令说给伙伴",
+      "template": "title-picture",
+      "data": {
+        "title": "把口令说给伙伴",
+        "picture": "family-gate",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                108,
+                940,
+                427
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "今天轮到你来报口令，伙伴照你说的做。"
+        },
+        {
+          "say": "先放两个正方体做底座，再在每个上面立一根柱。"
+        },
+        {
+          "say": "接着把长方体横跨两柱，最后放上两个球。"
+        },
+        {
+          "say": "说“上面”时，要说清是在谁的上面。"
+        },
+        {
+          "say": "搭完逐层对一对，看看每一步都做了吗？"
+        },
+        {
+          "say": "和大人找找，哪个盒子像长方体，哪个罐子像圆柱。"
+        },
+        {
+          "say": "说出摸到的形状和摆放的诀窍，请大人帮你核对。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "status": "preflight_no_send",
+  "tool": "Codex built-in imagegen",
+  "boards": [
+    {
+      "id": "build-fit-starts",
+      "cols": 2,
+      "rows": 1,
+      "cells": [
+        "sort-cover",
+        "fit-cover"
+      ],
+      "prompt": "Two square cells side by side with a straight narrow gutter. Original first-grade Chinese school activity, child-friendly matte gouache on finely textured paper with clean cut-paper silhouettes, colors deep pine, warm cream, apricot and persimmon. Left cell depicts a friendly little wooden push cart in the lower third outside a quiet toy workshop. Right cell depicts a paper craft worktable, with a half-open blank supply drawer at one side and sunshine. Keep a quiet open middle for the start button. No shapes, geometry samples, quantities, text, letters, digits, school logos or watermark.",
+      "promptSha256": "a72c6a8671692e61ce10c151b3885b8c20186a867b5759f4c93e446941d1c7a0"
+    },
+    {
+      "id": "build-fit-worlds",
+      "cols": 2,
+      "rows": 1,
+      "cells": [
+        "sort-backdrop",
+        "fit-backdrop"
+      ],
+      "prompt": "Two square cells side by side with a straight narrow gutter. Original first-grade Chinese school activity, child-friendly matte gouache on finely textured paper with clean cut-paper silhouettes, colors deep pine, warm cream, apricot and persimmon. Left is a calm toy delivery workshop, darker pine at the extreme sides and a plain sage central area behind a separately rendered delivery grid. Right is a calm craft-paper workbench, plain warm cream central area behind a separately rendered falling-puzzle board, textured paper and trim only at the extreme edges. No individual blocks, pieces, grids, shapes, quantities, foreground character, text or watermark.",
+      "promptSha256": "0008b9fe0c32bd6ad6ce6165f1efc2b9aeb3558cec13232f01ff2133e195b3d7"
+    }
+  ],
+  "reused": [
+    {
+      "asset": "sort-cart",
+      "source": {
+        "path": "courseware/lessons/bnu-math-g1-upper-our-playground-original-v4/assets/sort-cart.png",
+        "sha256": "673e6dd78fcb70681e5515e09d91bcec8a61bc0ed470e4615933e7a0bd3f0c2a"
+      },
+      "imagegenReceipt": {
+        "path": "output/courseware-lessons/bnu-math-g1-upper-our-playground/original-v2/imagegen-receipt.json",
+        "sha256": "593eb8c5e08742318421bf2a0531f8ee8bc50436b7d2fd49042a13e350f54c2b"
+      },
+      "priorPlayEvidence": {
+        "path": "output/courseware-lessons/bnu-math-g1-upper-our-playground/original-v4/terminal-visual-hold.json",
+        "sha256": "0b78e4c921ef82b91eb38f4fa5cda48e9da48b5435484a1b2a475e1c1de78669"
+      }
+    }
+  ],
+  "codeAssets": {
+    "drawing": {
+      "path": "courseware/lessons/jsedu-math-g1-upper-build-and-fit-original-v1/diagrams/draw.py",
+      "sha256": "0ac04d0614c08f7455acfaa9a4b5252ed6f65f332d49d2afbb01578b6399635a"
+    },
+    "scope": "All count, shape and placement images and all fifteen quiz attachments."
+  }
+}

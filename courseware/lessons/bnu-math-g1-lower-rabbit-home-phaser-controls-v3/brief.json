@@ -1,0 +1,172 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lesson": "小兔子安家",
+  "goals": [
+    "从图中数出两群同类对象，解释求总数用加法。",
+    "从一个加数接着数，并解释十个一换成一个十时总数不变。",
+    "把一个加数拆成补十与剩余两部分，比较两种正确拆法，算成十加几。",
+    "在数线上从起点向右先跳到十、再跳剩余格，两跳格数合起来是所加的数。",
+    "有序枚举两房都有人时的分配，解释搬一个使一房多一、另一房少一，总数不变。",
+    "在一个加数保持不变时，解释另一个加数多一，和也多一。",
+    "根据正好够用的总量，从三盒中选两盒，并用加法核对。"
+  ],
+  "keyPoint": "理解进位加法的拆、凑、加，用枝形图和数线表同一个计算；从有序分配区分和不变与一个加数固定两种情况。",
+  "difficultPoint": "分出的两部分完整保留，先凑十再加剩余；搬动与新增的变化机制不同。",
+  "pageSequence": [
+    {
+      "key": "arrival",
+      "title": "小兔子找新家",
+      "type": "slide"
+    },
+    {
+      "key": "regroup",
+      "title": "先凑成一整十",
+      "type": "slide"
+    },
+    {
+      "key": "another-way",
+      "title": "换个起点也可以",
+      "type": "slide"
+    },
+    {
+      "key": "ferry",
+      "title": "凑十摆渡站",
+      "type": "interactive"
+    },
+    {
+      "key": "numberline",
+      "title": "把凑十变成两次跳跃",
+      "type": "slide"
+    },
+    {
+      "key": "branch",
+      "title": "把两步画成枝形图",
+      "type": "slide"
+    },
+    {
+      "key": "glider",
+      "title": "数轴送信员",
+      "type": "interactive"
+    },
+    {
+      "key": "two-homes",
+      "title": "同一群小兔，换一种住法",
+      "type": "slide"
+    },
+    {
+      "key": "move-one",
+      "title": "搬一只，总数变了吗？",
+      "type": "slide"
+    },
+    {
+      "key": "one-more",
+      "title": "新来一只，和也跟着变",
+      "type": "slide"
+    },
+    {
+      "key": "two-boxes",
+      "title": "只选两盒，刚好够用",
+      "type": "slide"
+    },
+    {
+      "key": "check-1",
+      "title": "换一群小兔再试试",
+      "type": "quiz"
+    },
+    {
+      "key": "check-2",
+      "title": "看看移动和跳跃",
+      "type": "quiz"
+    },
+    {
+      "key": "check-3",
+      "title": "用规律解决新问题",
+      "type": "quiz"
+    },
+    {
+      "key": "take-home",
+      "title": "把办法带回家",
+      "type": "slide"
+    }
+  ],
+  "gameSelection": [
+    {
+      "page": "ferry",
+      "knowledgeRules": [
+        "composition",
+        "regrouping"
+      ],
+      "implementation": "Phaser 4.2.1 renderer and Arcade Physics under the existing K.game classroom contract",
+      "why": "实际装载数量决定能否补满十格，或实际落点决定两段数线能否成立。",
+      "progression": "三关由七加六到八加五、六加七，加入障碍或更长的第一跳。",
+      "pilotAuthorization": {
+        "userQuote": "做没有上架的课件，做完直接上架",
+        "ownerPlayed": false,
+        "scope": "本课单次新引擎首课；不冒称已获批通用模板，不批量扩展"
+      }
+    },
+    {
+      "page": "glider",
+      "knowledgeRules": [
+        "number_line",
+        "regrouping"
+      ],
+      "implementation": "Phaser 4.2.1 renderer and Arcade Physics under the existing K.game classroom contract",
+      "why": "实际装载数量决定能否补满十格，或实际落点决定两段数线能否成立。",
+      "progression": "三关由七加六到八加五、六加七，加入障碍或更长的第一跳。",
+      "pilotAuthorization": {
+        "userQuote": "做没有上架的课件，做完直接上架",
+        "ownerPlayed": false,
+        "scope": "本课单次新引擎首课；不冒称已获批通用模板，不批量扩展"
+      }
+    }
+  ],
+  "weeklyReviewSource": {
+    "goals": [
+      "从图中数出两群同类对象，解释求总数用加法。",
+      "从一个加数接着数，并解释十个一换成一个十时总数不变。",
+      "把一个加数拆成补十与剩余两部分，比较两种正确拆法，算成十加几。",
+      "在数线上从起点向右先跳到十、再跳剩余格，两跳格数合起来是所加的数。",
+      "有序枚举两房都有人时的分配，解释搬一个使一房多一、另一房少一，总数不变。",
+      "在一个加数保持不变时，解释另一个加数多一，和也多一。",
+      "根据正好够用的总量，从三盒中选两盒，并用加法核对。"
+    ],
+    "exerciseFocus": [
+      "两群合计",
+      "接着数和换十",
+      "两种拆分凑十",
+      "数线分步",
+      "正数分组、和不变与固定加数变化",
+      "恰好够用的两件组合",
+      "家庭凑11"
+    ],
+    "oralEvidence": "待观察"
+  },
+  "authorModels": [
+    "gpt-6.1-sol"
+  ],
+  "status": "same-node-controls-maintenance-candidate",
+  "binding": {
+    "editionId": "bnu-math-g1-lower-2022-standard",
+    "revisionId": "directory-c4be26f1b4e105927cc4b5a0",
+    "nodeId": "d39b9c94-1130-4a49-bc8b-43086be79585",
+    "teachingRevision": "2"
+  },
+  "audioProductionNote": "原 take-home-4 供应商超时，原回执保留，未重发；删除重复导语。原 ferry-8/9 的429句已由明确的控件示范替代，旧请求保持原样。新增句仅按未提交续作调用。",
+  "uiMaintenance": {
+    "scope": "Controls size, placement, and visible-control collision guards only.",
+    "originalContentKey": "c3d30ee7d4199e9bbe3b5f39beffbac17bf6aefbd009e94c477a3789858fa67e",
+    "originalTeachingRevision": "phaser-v1",
+    "newSpeech": 1,
+    "newImages": 0,
+    "wordsAndGameDataUnchanged": true,
+    "countAsNewIndependentTarget": false,
+    "necessaryClarification": {
+      "id": "ferry-15",
+      "oldText": "接多了，就回左岸，点弯箭头放回。",
+      "text": "接多了，先回左岸，点弯箭头，把船上的兔子都放回，再重新接。",
+      "scope": "Explicit whole-boat return and retry; original capacity, return implementation, level data and all other 140 lines remain unchanged.",
+      "priorReceiptSha256": "3cc93dda3dacbe220e19d29482e94911c4cda94ef8e8ad1aebb631ddb1cbcd47"
+    }
+  }
+}

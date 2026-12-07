@@ -1,0 +1,229 @@
+{
+  "authorModel": "gpt-6.2-sol",
+  "role": "original_v6_bounded_presentation_author",
+  "effort": "low",
+  "reasoningEffort": null,
+  "trace": {
+    "path": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-52-01a22b70-58c2-7f62-af7f-dbff26ee02a7.jsonl",
+    "turnId": "01a24692-83da-7802-8087-ce8a30ff18a6",
+    "lessonWritingCallId": "call_15dd5acc6d234138b3ec998ab469cd60"
+  },
+  "priorAuthorship": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v5/source-authorship.json",
+    "sha256": "e85f2a64144cc33db7e1bcf4d68dd7a97b2ede9d76238960d6f33a06aa14c750"
+  },
+  "draft": {
+    "path": "output/courseware-lessons/qingdao-63-math-g1-upper-add-subtract-six-seven/prevoice-v6-local-frozen/draft.json",
+    "sha256": "c69517b545260a7a9faefa7e6b4cf47286d5fa4187a67d67d2b979edb4cd6e56"
+  },
+  "sourceFiles": [
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/arithmetic_diagrams.py",
+      "sha256": "8d7303808d54fce86f5890ab8dcec1dc6155f3324299520b388b43daee1dc949"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/art-source/exec-d405675d-0716-455f-be3c-40541d762044.png",
+      "sha256": "d8ef4a5635d8b6a8c022cc2cddc5c97ac47bf79e4ef04ed2d4434783a66e3c45"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/art-source/exec-e67f1098-92f0-4960-83f9-4371f374d756.png",
+      "sha256": "66dd75fb91915df176e20eca2da4d8a92eb64c4b0b3deb8b100703d103c6bae3"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/art-source/science-asset-sources.original.json",
+      "sha256": "2b4bbfe35fd292f2b44bed524e69279c9d1e6250f19aa1f12c3689b166dbd826"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/art-source/v4-asset-sources.original.json",
+      "sha256": "f10da911efb98406469407ed5dd490d2ccf10ebf1df159ff81e42ae353851c92"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/apple-story.png",
+      "sha256": "03eb55e3822081f12bc97c430caf4dc16e028467462b8ee41abf80aebcf08e39"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/compare-results.png",
+      "sha256": "e534d3712cc62704ce46ed35b81b490325869bcc7d7b9114c29df9387beef38e"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/equal-six.png",
+      "sha256": "1cab08025a8e7085a2ab5b4c37290c84e7bdcaad562e2843cf8f6d49205c4bc9"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/equal.png",
+      "sha256": "0b1f32c09e6708ae1d2d17eeb466e2a47367b29640ab1603890549cc93206b9b"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/game-background.png",
+      "sha256": "be821c53057ba7fbbf0e2483a3c4f5b18c275efe363945892967f2bacd79dd87"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/greater.png",
+      "sha256": "8f4462d85cfa9fff7e0caf7332824dc02b993bad3120d4e639d4e167e58c5dd8"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/hidden-part.png",
+      "sha256": "849f3ed9c9ace2aeff846995769a35cf0d5580fcb0b8e1942d8d694a3cb3a970"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/home-seven.png",
+      "sha256": "69828d524fd908b64b379af366ff78d85dd44333cad977e5643db78280c9dfb9"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/less.png",
+      "sha256": "3e1c7f9c91b7ccabc4922c2f8e4019f6aa96ab64e032cc46bd90a3ba91a322e3"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/line-add.png",
+      "sha256": "3679b9d96332b76b8048d71f7014ddbd4ea8dddc7c064d6e7a5f5442bed0f9a2"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/line-subtract.png",
+      "sha256": "d12a114f193c5c69894ef2cb10134e1e0a4fad7f38891973464b6714108d6a1f"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/number-0.png",
+      "sha256": "5bd1ee66e54d4661a5b6716368adb7b4953277fedf1cfc5124b5f997f8c05a42"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/number-1.png",
+      "sha256": "72595c461c863e04bd699dc2ac3740b1894b79b9a9454380059e78422b9a5f2c"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/number-2.png",
+      "sha256": "81ce2830a937ee7dde50b694eb5f92d39da925a5e2b66e87f5a822c904cd66f0"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/number-3.png",
+      "sha256": "667a8634af42dd1d4867e2e6cb4ff74382b77f542e084d413ee3e5c5d91976be"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/number-4.png",
+      "sha256": "8f25052cb20ee9940398c1ec90bf1c87f61c9134b9e7703fb72abf4de63078eb"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/number-5.png",
+      "sha256": "592f5942233507fcefc671659884ab5a7433c202c4a3822a90a3244646217a5d"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/number-6.png",
+      "sha256": "86da4bc355dd5b3cd8ae3a5d578e6d6b1e428587d4acb148ebe50a2f525b838d"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/number-7.png",
+      "sha256": "1a8cb526b8efb2b8ec69725c7979c782cf874dd8bee5fb38b71cf1e0c196c9ed"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/orchard-fruit.png",
+      "sha256": "4f0f9094e1c009f6473915dd6471fb24c05e114d6cf1fd51042620c20fdd5ab8"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/quiz-compare.png",
+      "sha256": "eafc9457373d04c09ec1fd22e39d6083963f361075c1f68571badc506c3d10e9"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/quiz-cross.png",
+      "sha256": "6b582f1a7dcec1d097bf052165cdee42b831e37fdddbaf2468af6bbb28e8a64c"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/quiz-matching.png",
+      "sha256": "dc6bc72dee1a191cd6f46960747292f3f2f166add134dd69a960c4508abbffbc"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/quiz-one-hidden.png",
+      "sha256": "a25b9ff312f74cc12dd35cd7abc4b605a8bb021b6ed6f5b1925ed567052c8c8c"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/quiz-stagger.png",
+      "sha256": "45c16c4f6ebbfbae05eeb86a6176a0df9a51ce418202ccd328a1f0c9cc28a8c9"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/same-seven-remove.png",
+      "sha256": "b685e21dff82f14a8a702d9c9f4fdba7aec9e25d8de3230403a1251c196b0247"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/six-fact-family.png",
+      "sha256": "ef2fe1096d28dacabe444cd05576b4caf6aa0d2a9c3ce1a362c9dcbc0585d5a3"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/split-6.png",
+      "sha256": "684e91d0d1ec9ebb0aa6674d4598c90ee8bd526a083eef371a4fefefa001edf9"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/split-7.png",
+      "sha256": "b2b51b167c96f5859e9a030de978e7c132562a1d8e26255e403a5ea897c3bf55"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/two-partitions.png",
+      "sha256": "188ef3d4a64c804190161a55c58edbb2f0ac2e7a7de13a5d6b3e9bc5ef53a482"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/assets/two-stories.png",
+      "sha256": "b04c64f26bf12bd1fd3ce130378bd635ac276727b12ba6fcc69dbf19aca13e77"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/brief.json",
+      "sha256": "9bd688599ee4cfc5336ac8c4c2de440bc332731f8532035e5b11f75859299089"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/lesson.json",
+      "sha256": "5d541e8b019fb41083ff9326ffd9aa7d73069bff6de0bd2b56099ba368beadf3"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/official-notes.json",
+      "sha256": "59b90dda989c57f439629d80d0aeae206cdcaebb38930d03136b72cf9066ad4a"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/pages/fill-baskets.html",
+      "sha256": "2234febce7faddf0c31fd7d874a5302ec9635c10dd1a78241f4329841ac39b19"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/pages/fill-baskets.js",
+      "sha256": "1b72937bd768637dec5517bb054915f08222cddbe12d71ba309ad79c0954a330"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/pages/find-remainder.html",
+      "sha256": "2234febce7faddf0c31fd7d874a5302ec9635c10dd1a78241f4329841ac39b19"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/pages/find-remainder.js",
+      "sha256": "ebd653935045d885f81629858953296c8f0e579f2053b585d1063be56e6d1f92"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/strict-illustration-sources.json",
+      "sha256": "ab4ae4905abddf9ccdf02f0452b3a76ebca0ac2be12b5cb1a3ed2329233908aa"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/visual-baselines/scene-apple-story-initial.png",
+      "sha256": "bf1b38ce851aef6d36d710c411b5e48466ddcd5b097109d3bd89f1dcb785161f"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/visual-baselines/scene-calculate-then-compare-initial.png",
+      "sha256": "846e3b8a18e5ce8d2df60d7b75b21bded93813c64676dd6cb1bcbae1362c850f"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/visual-baselines/scene-fill-baskets-first-result.png",
+      "sha256": "3a3530f18e915ddfcc0fabaf8c8df5768af162967ef5ead3ff1c6e9073bf8e4b"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/visual-baselines/scene-fill-baskets-player-initial.png",
+      "sha256": "86d87312eca84f82e54bee869b1cac35d195274e37de18d289cba49dd099089f"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/visual-baselines/scene-find-remainder-player-initial.png",
+      "sha256": "deadd3e4104d2e52eeed4d80cafe5142cab48cc8b4c1b66e17d85dfbfafbf4c1"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/visual-baselines/scene-line-add-initial.png",
+      "sha256": "ed15057bf3668c31bed991c12a6e54c9dba56350185048cac696265a465b0794"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/visual-baselines/scene-practice-at-home-initial.png",
+      "sha256": "9eaede0962cbd579890afb9ad3c6173c2d70c992589ef58105131ce77d2f1e7f"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-six-seven-original-v6/visual-baselines/scene-six-fact-family-initial.png",
+      "sha256": "baef5b83980513c1002e861072cd2189b5f7517cad259c9ef27c0708fa0e229a"
+    }
+  ]
+}

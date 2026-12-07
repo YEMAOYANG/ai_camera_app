@@ -1,0 +1,50 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from PIL import Image
+
+from render_diagrams import PICTURE_GROUPS, RUST, STROKES, assemble_pictures, opposite_examples, two_time_plans, writing_grid
+
+
+class DiagramTests(unittest.TestCase):
+    def test_each_stroke_has_one_highlighted_stage(self):
+        self.assertEqual({glyph: len(strokes) for glyph, strokes in STROKES.items()},
+                         {"女": 3, "开": 4, "关": 6, "先": 6})
+        red = tuple(bytes.fromhex(RUST[1:]))
+        image = writing_grid()
+        for row, strokes in enumerate(STROKES.values()):
+            top = 12 + row * 128
+            for column in range(7):
+                left = 18 + column * 124
+                cell = image.crop((left, top, left + 106, top + 106))
+                self.assertEqual(red in set(cell.getdata()), 0 < column <= len(strokes))
+
+    def test_montage_preserves_exact_tile_order(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            columns, names = PICTURE_GROUPS["opposites"]
+            for index, name in enumerate(names):
+                Image.new("RGB", (90, 70), (index, 2, 3)).save(root / f"{name}.png")
+            collage = assemble_pictures(root, columns, names)
+            for index in range(len(names)):
+                point = (index % columns * 340 + 170, index // columns * 238 + 119)
+                self.assertEqual(collage.getpixel(point), (index, 2, 3))
+
+    def test_containers_hold_one_inside_and_one_outside_token(self):
+        diagram = opposite_examples("/System/Library/Fonts/Supplemental/Arial Unicode.ttf")
+        red = tuple(bytes.fromhex(RUST[1:]))
+        self.assertEqual(diagram.getpixel((177, 350)), red)
+        self.assertNotEqual(diagram.getpixel((501, 350)), red)
+        self.assertEqual(diagram.getpixel((633, 350)), red)
+
+    def test_time_plans_keep_preparation_and_activity_in_each_row(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            Image.new("RGB", (680, 238), (9, 8, 7)).save(root / "time-plan.png")
+            Image.new("RGB", (90, 70), (1, 2, 3)).save(root / "spring-seeds.png")
+            Image.new("RGB", (90, 70), (4, 5, 6)).save(root / "spring-plot.png")
+            diagram = two_time_plans(root)
+            self.assertEqual(diagram.getpixel((170, 119)), (9, 8, 7))
+            self.assertEqual(diagram.getpixel((170, 357)), (1, 2, 3))
+            self.assertEqual(diagram.getpixel((510, 357)), (4, 5, 6))

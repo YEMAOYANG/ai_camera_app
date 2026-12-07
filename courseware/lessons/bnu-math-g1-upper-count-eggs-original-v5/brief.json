@@ -1,0 +1,475 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "数鸡蛋",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "615170a1-3c46-4de9-8941-2f245ab9df2e",
+    "schoolSystem": "six_year",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "classHour": "complete",
+    "lessonTitle": "数鸡蛋",
+    "unitTitle": "生活中的数",
+    "officialMaterialId": "968d4f7e-49f2-401a-a535-48f61891592b",
+    "textbookResourceId": "e9a3cef0-a95c-4ad6-93c2-eb0aaadc8891",
+    "teacherCode": "mira_math_clear",
+    "teachingRevision": "5"
+  },
+  "officialNotesSha256": "ed963b0a55c743934cf571009117349e45ef0223cd0652801f7f8445e1e5bc62",
+  "pages": [
+    {
+      "key": "count-nine",
+      "kind": "slide",
+      "title": "一格放一个"
+    },
+    {
+      "key": "make-ten",
+      "kind": "slide",
+      "title": "九个添一个"
+    },
+    {
+      "key": "ten-or-tenth",
+      "kind": "slide",
+      "title": "十个和第十个"
+    },
+    {
+      "key": "catch-ten",
+      "kind": "interactive",
+      "title": "接进两个篮，合起来是十"
+    },
+    {
+      "key": "forward-and-back",
+      "kind": "slide",
+      "title": "从一到十，再倒回来"
+    },
+    {
+      "key": "write-ten",
+      "kind": "slide",
+      "title": "格里写十"
+    },
+    {
+      "key": "follow-the-number-path",
+      "kind": "interactive",
+      "title": "走数路，顺数再倒数"
+    },
+    {
+      "key": "quick-math-check",
+      "kind": "quiz",
+      "title": "听题看图找答案"
+    },
+    {
+      "key": "number-at-home",
+      "kind": "slide",
+      "title": "回家找一组十"
+    }
+  ],
+  "goals": [
+    "有顺序地一一对应点数，解释九添一得到十。",
+    "摆、画、点数表示十，区别十个与第十。",
+    "从一顺数到十、从十倒数到一并补邻数。",
+    "认读十和格中左一右零，纸笔书写交成人观察。"
+  ],
+  "keyPoint": "九添一，正确数十、表征十、顺倒数并认读。",
+  "difficultPoint": "区别数量和序号；按相邻规则判断前进和后退而不靠背诵标签。",
+  "afterClass": [
+    "从不同物品分别挑十个，逐一点数核对。",
+    "换一种摆法后解释为什么仍是十。",
+    "顺数一到十再倒数，并请成人观察格中写十。"
+  ],
+  "games": [
+    {
+      "page": "catch-ten",
+      "template": "orchardCatch",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "rule": "exact_quantity"
+    },
+    {
+      "page": "follow-the-number-path",
+      "template": "bubbleMaze",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.bubbleMaze",
+      "rule": "ordered_route"
+    }
+  ],
+  "quiz": [
+    "match-ten",
+    "eighth-place",
+    "count-back-more"
+  ],
+  "observation": "纸笔、口语实际表现需成人观察。",
+  "criticalVisualChecks": [
+    {
+      "id": "tray-filled-slot-1",
+      "sceneId": "scene-count-nine",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.09563758389261745,
+        0.08181818181818182,
+        0.1040268456375839,
+        0.32727272727272727
+      ],
+      "colorCore": {
+        "rgb": [
+          239,
+          208,
+          156
+        ],
+        "tolerance": 16
+      },
+      "minimum": {
+        "width": 10,
+        "height": 14,
+        "area": 110
+      },
+      "baseline": {
+        "path": "visual-baselines/tray-filled-slot-1.png",
+        "sha256": "81f08e5d8939c6c3543dda00a31f3ddf668a6a826873be8493267c8f44702077",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360; unchanged authored tray layout from V2)"
+      }
+    },
+    {
+      "id": "tray-filled-slot-2",
+      "sceneId": "scene-count-nine",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.2701342281879195,
+        0.08181818181818182,
+        0.1040268456375839,
+        0.32727272727272727
+      ],
+      "colorCore": {
+        "rgb": [
+          239,
+          208,
+          156
+        ],
+        "tolerance": 16
+      },
+      "minimum": {
+        "width": 10,
+        "height": 14,
+        "area": 110
+      },
+      "baseline": {
+        "path": "visual-baselines/tray-filled-slot-2.png",
+        "sha256": "92f4608947a015ea2ee0df459c7f0519a48d710c8532df79d7eee10d89e6b1b6",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360; unchanged authored tray layout from V2)"
+      }
+    },
+    {
+      "id": "tray-filled-slot-3",
+      "sceneId": "scene-count-nine",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.4446308724832215,
+        0.08181818181818182,
+        0.1040268456375839,
+        0.32727272727272727
+      ],
+      "colorCore": {
+        "rgb": [
+          239,
+          208,
+          156
+        ],
+        "tolerance": 16
+      },
+      "minimum": {
+        "width": 10,
+        "height": 14,
+        "area": 110
+      },
+      "baseline": {
+        "path": "visual-baselines/tray-filled-slot-3.png",
+        "sha256": "7a3a13d992f52155ee840854b71012c300d839a4df2b111e7a010cbb4d3baed7",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360; unchanged authored tray layout from V2)"
+      }
+    },
+    {
+      "id": "tray-filled-slot-4",
+      "sceneId": "scene-count-nine",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.6191275167785235,
+        0.08181818181818182,
+        0.1040268456375839,
+        0.32727272727272727
+      ],
+      "colorCore": {
+        "rgb": [
+          239,
+          208,
+          156
+        ],
+        "tolerance": 16
+      },
+      "minimum": {
+        "width": 10,
+        "height": 14,
+        "area": 110
+      },
+      "baseline": {
+        "path": "visual-baselines/tray-filled-slot-4.png",
+        "sha256": "25954deaaa40107b20a7ccd798463148d794c78bea11fa08177bdfff2e2762a3",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360; unchanged authored tray layout from V2)"
+      }
+    },
+    {
+      "id": "tray-filled-slot-5",
+      "sceneId": "scene-count-nine",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.7936241610738255,
+        0.08181818181818182,
+        0.1040268456375839,
+        0.32727272727272727
+      ],
+      "colorCore": {
+        "rgb": [
+          239,
+          208,
+          156
+        ],
+        "tolerance": 16
+      },
+      "minimum": {
+        "width": 10,
+        "height": 14,
+        "area": 110
+      },
+      "baseline": {
+        "path": "visual-baselines/tray-filled-slot-5.png",
+        "sha256": "04c1fd19fdfcfbaf2a3d78e6503367482376234251ac9c3c73e950c1d9f81fe8",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360; unchanged authored tray layout from V2)"
+      }
+    },
+    {
+      "id": "tray-filled-slot-6",
+      "sceneId": "scene-count-nine",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.09563758389261745,
+        0.5954545454545455,
+        0.1040268456375839,
+        0.32727272727272727
+      ],
+      "colorCore": {
+        "rgb": [
+          239,
+          208,
+          156
+        ],
+        "tolerance": 16
+      },
+      "minimum": {
+        "width": 10,
+        "height": 14,
+        "area": 110
+      },
+      "baseline": {
+        "path": "visual-baselines/tray-filled-slot-6.png",
+        "sha256": "710c3d5f165f5a4221d3ce3c12ac6a12787f6b0fdaede25a25d193a445ca9c2a",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360; unchanged authored tray layout from V2)"
+      }
+    },
+    {
+      "id": "tray-filled-slot-7",
+      "sceneId": "scene-count-nine",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.2701342281879195,
+        0.5954545454545455,
+        0.1040268456375839,
+        0.32727272727272727
+      ],
+      "colorCore": {
+        "rgb": [
+          239,
+          208,
+          156
+        ],
+        "tolerance": 16
+      },
+      "minimum": {
+        "width": 10,
+        "height": 14,
+        "area": 110
+      },
+      "baseline": {
+        "path": "visual-baselines/tray-filled-slot-7.png",
+        "sha256": "c917fab363023f9ea0abcfe2e17ba956af6ba1f57096f6877909b31d30de2fd4",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360; unchanged authored tray layout from V2)"
+      }
+    },
+    {
+      "id": "tray-filled-slot-8",
+      "sceneId": "scene-count-nine",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.4446308724832215,
+        0.5954545454545455,
+        0.1040268456375839,
+        0.32727272727272727
+      ],
+      "colorCore": {
+        "rgb": [
+          239,
+          208,
+          156
+        ],
+        "tolerance": 16
+      },
+      "minimum": {
+        "width": 10,
+        "height": 14,
+        "area": 110
+      },
+      "baseline": {
+        "path": "visual-baselines/tray-filled-slot-8.png",
+        "sha256": "f4a41c90cdbeff9a88cec07a3905fed3fec3c23d2c9b37fd4bd09be1f831414f",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360; unchanged authored tray layout from V2)"
+      }
+    },
+    {
+      "id": "tray-filled-slot-9",
+      "sceneId": "scene-count-nine",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.6191275167785235,
+        0.5954545454545455,
+        0.1040268456375839,
+        0.32727272727272727
+      ],
+      "colorCore": {
+        "rgb": [
+          239,
+          208,
+          156
+        ],
+        "tolerance": 16
+      },
+      "minimum": {
+        "width": 10,
+        "height": 14,
+        "area": 110
+      },
+      "baseline": {
+        "path": "visual-baselines/tray-filled-slot-9.png",
+        "sha256": "5a594de4b1ab068d15ab35f765a63a09753ccb3c8b40ecdb330f8d54b0118c23",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360; unchanged authored tray layout from V2)"
+      }
+    },
+    {
+      "id": "tray-empty-slot",
+      "sceneId": "scene-count-nine",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.7885906040268457,
+        0.5727272727272728,
+        0.11409395973154363,
+        0.37272727272727274
+      ],
+      "colorCore": {
+        "rgb": [
+          255,
+          250,
+          240
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 17,
+        "height": 21,
+        "area": 280
+      },
+      "baseline": {
+        "path": "visual-baselines/tray-empty-slot.png",
+        "sha256": "ab3bdd788e87240c6661c79a2fa55f4e776e074b6217596c6eca3f399cc3b9c1",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360; unchanged authored tray layout from V2)"
+      }
+    }
+  ],
+  "scopeForAuthorizedV5": {
+    "productionCorrection": "依次点亮原三个提示，随即把聚光拉回任务所用的同一整只蛋托，再播该段原台词。",
+    "changes": [
+      {
+        "pointActionId": "count-nine-1",
+        "pictureActionId": "count-nine-2",
+        "target": "image_picture",
+        "speechActionId": "count-nine-3",
+        "reference": "蛋托及上排从头点"
+      },
+      {
+        "pointActionId": "count-nine-5",
+        "pictureActionId": "count-nine-6",
+        "target": "image_picture",
+        "speechActionId": "count-nine-7",
+        "reference": "上排点完再数下排"
+      },
+      {
+        "pointActionId": "count-nine-9",
+        "pictureActionId": "count-nine-10",
+        "target": "image_picture",
+        "speechActionId": "count-nine-11",
+        "reference": "总数九枚及最后空位"
+      }
+    ],
+    "priorFailure": {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-count-eggs/original-v4/formal-native-v4-640/roi-only-original/formal-roi-only.json",
+      "sha256": "a998b093dc446b8349419507c7028b346249c988c00f2efaad3b1de4e82d75ff"
+    },
+    "standingAuthorization": {
+      "path": "output/courseware-production/authorizations/grade1-three-bounded-remediations-and-standing-execution-20261204.json",
+      "sha256": "e016587a0088bec41bf48d59773fe8f9fa9871a22ac71e8b1a4e63896438a55b"
+    },
+    "orchardSpriteSource": {
+      "assetKey": "egg-token",
+      "original": {
+        "path": "art-source/egg-token-original.png",
+        "sha256": "32bd141cda80b5f8a6851df00a350b2451f5e10be49ce9caf1bd04a8d6e475aa"
+      },
+      "output": {
+        "path": "assets/egg-token-imagegen.png",
+        "sha256": "608faa74796d78c89c95f3b886765171ec678b8f2b2d1b03ac94bb9b8f21dacd"
+      },
+      "providerReceipt": {
+        "path": "art-source/egg-token-imagegen-return.json",
+        "sha256": "4ce2ee5f2ae82d6ceb19997cee51ed31b3c35fe2c1aa1d906d412286fe85e736"
+      },
+      "originBinding": {
+        "path": "art-source/egg-token-atlas-receipt.json",
+        "sha256": "7c1491096768b96d1ee460d91d2f8eb14337c285a84f7f391b2909928a26a7c8"
+      },
+      "crop": [
+        60,
+        80,
+        1180,
+        1200
+      ],
+      "purpose": "一枚鸡蛋的外观；原数量、位置、空格、计分和玩法继续由代码决定。"
+    }
+  }
+}

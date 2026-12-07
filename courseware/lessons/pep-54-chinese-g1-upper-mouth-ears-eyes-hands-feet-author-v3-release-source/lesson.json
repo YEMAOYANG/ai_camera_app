@@ -1,0 +1,1204 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "口耳目手足",
+  "description": "在校园展演里认五个身体部位和站坐，听懂四个姿势比喻，照范字练写。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "温柔亲切的女老师，说话清楚有节奏，喜欢用图画和儿歌带孩子认字读诗；孩子答错时先让孩子再听一遍、再看一眼。"
+    }
+  },
+  "images": {
+    "button-coat": {
+      "file": "assets/button-coat.png"
+    },
+    "cover": {
+      "file": "assets/cover.png"
+    },
+    "drink-cup": {
+      "file": "assets/drink-cup.png"
+    },
+    "fold-bookmark": {
+      "file": "assets/fold-bookmark.png"
+    },
+    "fold-break": {
+      "file": "assets/fold-break.png"
+    },
+    "fold-continuous": {
+      "file": "assets/fold-continuous.png"
+    },
+    "fold-wrong": {
+      "file": "assets/fold-wrong.png"
+    },
+    "hands-and-feet": {
+      "file": "assets/hands-and-feet.png"
+    },
+    "hear-bike-bell": {
+      "file": "assets/hear-bike-bell.png"
+    },
+    "hear-desk-bell": {
+      "file": "assets/hear-desk-bell-marked.png"
+    },
+    "lie-relaxed": {
+      "file": "assets/lie-relaxed.png"
+    },
+    "listen-look-speak": {
+      "file": "assets/listen-look-speak-marked.png"
+    },
+    "look-at-bird": {
+      "file": "assets/look-at-bird.png"
+    },
+    "play-rover": {
+      "file": "assets/play-rover.png"
+    },
+    "play-rover-active": {
+      "file": "assets/play-rover-active.png"
+    },
+    "rush-cup": {
+      "file": "assets/rush-cup.png"
+    },
+    "say-hello": {
+      "file": "assets/say-hello.png"
+    },
+    "see-kite": {
+      "file": "assets/see-kite.png"
+    },
+    "sit-bench": {
+      "file": "assets/sit-bench.png"
+    },
+    "sit-stable": {
+      "file": "assets/sit-stable.png"
+    },
+    "slump-bench": {
+      "file": "assets/slump-bench.png"
+    },
+    "stand-and-sit": {
+      "file": "assets/stand-and-sit.png"
+    },
+    "stand-calm": {
+      "file": "assets/stand-calm.png"
+    },
+    "stand-garden": {
+      "file": "assets/stand-garden.png"
+    },
+    "stroke-ear-hand": {
+      "file": "assets/stroke-ear-hand-progressive.png"
+    },
+    "stroke-mouth-eye": {
+      "file": "assets/stroke-mouth-eye.png"
+    },
+    "walk-and-lie": {
+      "file": "assets/walk-and-lie.png"
+    },
+    "walk-balanced": {
+      "file": "assets/walk-balanced.png"
+    },
+    "walk-cup": {
+      "file": "assets/walk-cup.png"
+    },
+    "walk-steps": {
+      "file": "assets/walk-steps.png"
+    },
+    "quiz-glyph-mouth": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "口"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "quiz-glyph-day": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "日"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "quiz-glyph-eye": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "目"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "校园展演需要三双小帮手",
+      "template": "picture-points",
+      "data": {
+        "title": "校园展演需要三双小帮手",
+        "picture": "cover",
+        "points": [
+          "留意在做什么",
+          "再找用到哪里",
+          "很多部位一起帮忙"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看图，几个小朋友到了校园的故事展边。"
+        },
+        {
+          "say": "有人看展板，有人开口和伙伴打招呼。"
+        },
+        {
+          "say": "我们先别猜字。看看他们用身体做了什么。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "嘴巴可以说话。这个课里的字叫口。"
+        },
+        {
+          "say": "耳是耳朵，目是眼睛。手和足，指手和脚。"
+        },
+        {
+          "say": "先找在身体的哪里，再说它能帮什么忙。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "打招呼会用到口，也会用耳听到朋友的回话。"
+        },
+        {
+          "say": "所以做一件事，常常不止一个身体部位帮忙。"
+        },
+        {
+          "say": "等会儿听一个身体部位，再找它正在帮忙的动作图。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "听声音、看画面、用嘴表达",
+      "template": "picture-points",
+      "data": {
+        "title": "听声音、看画面、用嘴表达",
+        "picture": "listen-look-speak",
+        "points": [
+          "口·嘴巴",
+          "耳·耳朵",
+          "目·眼睛"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                50,
+                103,
+                900,
+                365
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                50,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            },
+            "point-2": {
+              "box": [
+                354,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            },
+            "point-3": {
+              "box": [
+                658,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边的女孩开口和同伴打招呼。看看她的嘴巴。"
+        },
+        {
+          "say": "她把想说的话说出来，这就用到了口。"
+        },
+        {
+          "say": "口是嘴巴的名字。嘴巴也能帮我们吃东西。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "想一想，铃响了，转过脸也能用耳朵听到。"
+        },
+        {
+          "say": "能听声音的是耳朵。课文里就叫耳。"
+        },
+        {
+          "say": "图里铃旁的弯线表示铃声。听声音用耳朵。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "观察枝上的小鸟要用眼睛，所以目对应眼睛。"
+        },
+        {
+          "say": "看鸟嘴是什么颜色，这个细节要用目来观察。"
+        },
+        {
+          "say": "口、耳是第三声。目，第四声。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "手和足让动作做得成",
+      "template": "picture-points",
+      "data": {
+        "title": "手和足让动作做得成",
+        "picture": "hands-and-feet",
+        "points": [
+          "手·拿、折",
+          "足·脚、走",
+          "做事常要一起帮忙"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                50,
+                103,
+                900,
+                365
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                50,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            },
+            "point-2": {
+              "box": [
+                354,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            },
+            "point-3": {
+              "box": [
+                658,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "桌上的纸正拿来折卡片。看看哪些手在扶住纸。"
+        },
+        {
+          "say": "手能拿住纸，手指还能把纸折出一条边。"
+        },
+        {
+          "say": "手，第三声。握手和举手里也有这个手字。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "上矮台阶时，先把一只脚放稳，再抬另一只。"
+        },
+        {
+          "say": "脚能撑住身体，也能带我们往前走。"
+        },
+        {
+          "say": "足，第二声。足球这个词里也有足字。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "折卡片不只有手。你还要用眼睛看纸边对齐。"
+        },
+        {
+          "say": "走台阶也要看前面，足才知道往哪里下脚。"
+        },
+        {
+          "say": "说一个你做过的动作，再说哪个部位帮了忙。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "interactive",
+      "title": "听声对准身体动作",
+      "page": "listen-body",
+      "widgetType": "game",
+      "startImage": "cover",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "听到一个身体部位，就找它正在帮忙做事的图。"
+        },
+        {
+          "say": "先听，口。口是嘴巴，说话要张开嘴。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "找图里正在开口说话的人，再看她在哪边。"
+        },
+        {
+          "say": "先看清图里在做什么，再找对动作图。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用左右箭头挪小艇，让它朝着那张图。"
+        },
+        {
+          "say": "让小艇对着相符的动作图，再按圆圆的吹泡泡键。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "这一回示范结束。现在换你从起点试一试。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "听，口。找主要用到口的动作图。"
+        },
+        {
+          "say": "听，耳。找主要用到耳的动作图。"
+        },
+        {
+          "say": "听，目。找主要用到目的动作图。"
+        },
+        {
+          "say": "听，手。找主要用到手的动作图。"
+        },
+        {
+          "say": "听，足。找主要用到足的动作图。"
+        },
+        {
+          "say": "先重听部位的名字，再仔细看看各图的动作。"
+        },
+        {
+          "say": "看是用嘴、耳朵、眼睛、手还是脚。"
+        },
+        {
+          "say": "这一个动作和听到的身体部位配上了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "body-mouth": "p04-14",
+        "body-ear": "p04-15",
+        "body-eye": "p04-16",
+        "body-hand": "p04-17",
+        "body-foot": "p04-18",
+        "body-help": "p04-19",
+        "body-help-again": "p04-20",
+        "body-yes": "p04-21"
+      }
+    },
+    {
+      "key": "p05",
+      "type": "slide",
+      "title": "看到松和钟，想起站和坐",
+      "template": "picture-points",
+      "data": {
+        "title": "看到松和钟，想起站和坐",
+        "picture": "stand-and-sit",
+        "points": [
+          "站：看到挺直",
+          "坐：看到稳定",
+          "分开读：站、坐"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                50,
+                96,
+                900,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                50,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            },
+            "point-2": {
+              "box": [
+                354,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            },
+            "point-3": {
+              "box": [
+                658,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边的小朋友站着。看看身体怎样立起来。"
+        },
+        {
+          "say": "松树的树干直直向上。把目光再移到孩子的身体。"
+        },
+        {
+          "say": "双脚踩稳，身体自然挺起来，就像树干那样直。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "换成坐，屁股要落在椅面上，脚放稳。"
+        },
+        {
+          "say": "看图里大钟的底座，贴着平面，不往一边倒。"
+        },
+        {
+          "say": "这里用大钟来提醒坐得稳，不是在听钟的声音。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "站，第四声；坐，也是第四声。"
+        },
+        {
+          "say": "在座位上等朋友的时候，是坐，不是站。"
+        },
+        {
+          "say": "指着书听我读：站如松，坐如钟。逗号处短停。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "title": "轻快地走，放松地躺",
+      "template": "picture-points",
+      "data": {
+        "title": "轻快地走，放松地躺",
+        "picture": "walk-and-lie",
+        "points": [
+          "行：自然地走",
+          "卧：侧躺时轻弯",
+          "连读第二对句子"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                50,
+                96,
+                900,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                50,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            },
+            "point-2": {
+              "box": [
+                354,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            },
+            "point-3": {
+              "box": [
+                658,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "风轻轻吹的时候，旁边叶子会轻快地摆。"
+        },
+        {
+          "say": "读到行，就是说走路。看图，步子自然，肩膀放松。"
+        },
+        {
+          "say": "轻快和急跑不同。走得自然，也留意前面的人。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "弓的形状有点弯。换到侧躺图，看看被子的轮廓。"
+        },
+        {
+          "say": "孩子侧躺在床上，被子盖着的地方微微弯起。"
+        },
+        {
+          "say": "卧是躺，不是站或坐。这里是用弓来比形状。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "听我读行如风。三个字连起来，逗号处短短一停。"
+        },
+        {
+          "say": "接着读卧如弓。三个字连起来，句末多停一点。"
+        },
+        {
+          "say": "照这个节奏读纸书上的两组，请家人听一听。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "type": "interactive",
+      "title": "开车串起四张姿势图",
+      "page": "pose-route",
+      "widgetType": "game",
+      "startImage": "cover",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "小车要按儿歌的顺序接动作图，碰到墙就绕一绕。"
+        },
+        {
+          "say": "前一组先站后坐，想想直松树和稳稳的钟。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这次先接站的图。看哪张双脚踩地，没坐到椅子上。"
+        },
+        {
+          "say": "小车要碰到站的图才接得到。不能跳过它先接坐。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我把手放在方向键上，等会儿让小车往站的图开。"
+        },
+        {
+          "say": "等会儿看小车开过去，接好第一张图。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "这一回示范结束。现在换你从起点试一试。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先接站直的那张图。"
+        },
+        {
+          "say": "再接稳稳坐着的那张图。"
+        },
+        {
+          "say": "下一张接的是自然走路。"
+        },
+        {
+          "say": "再接身体放松侧躺的图。"
+        },
+        {
+          "say": "这一段接齐，开到小旗子的出口。"
+        },
+        {
+          "say": "先想想当前应该接哪一种姿势。"
+        },
+        {
+          "say": "还可以点小喇叭，再听这一步。"
+        },
+        {
+          "say": "动作按这一步的顺序接好了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "pose-stand": "p07-14",
+        "pose-sit": "p07-15",
+        "pose-walk": "p07-16",
+        "pose-lie": "p07-17",
+        "pose-exit": "p07-18",
+        "pose-help": "p07-19",
+        "pose-help-more": "p07-20",
+        "pose-praise": "p07-21"
+      }
+    },
+    {
+      "key": "p08",
+      "type": "slide",
+      "title": "口和目都转弯，里面不同",
+      "template": "picture-points",
+      "data": {
+        "title": "口和目都转弯，里面不同",
+        "picture": "stroke-mouth-eye",
+        "points": [
+          "左边先写竖",
+          "横折一笔连住",
+          "目的里面多两横"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "这两个字都有外框。为什么一个像口，一个像目？"
+        },
+        {
+          "say": "写口时先写左边的竖，框的位置就定下来了。"
+        },
+        {
+          "say": "写目也先写左竖。不过目的外框更瘦长一些。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "第二笔横折，先向右写横，然后转向下。"
+        },
+        {
+          "say": "拐弯要连着，笔尖不抬起来，才能算一笔。"
+        },
+        {
+          "say": "写口再加一横合住底边。中间还是空的。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "写目时里面要加两条短横，把中间分开。"
+        },
+        {
+          "say": "两横之间别一条挤一条，留的空要差不多。"
+        },
+        {
+          "say": "再写底下的一横。请在纸上写，和范字对一对。"
+        }
+      ]
+    },
+    {
+      "key": "p09",
+      "type": "slide",
+      "title": "写耳留匀，写手看撇和弯钩",
+      "template": "picture-points",
+      "data": {
+        "title": "写耳留匀，写手看撇和弯钩",
+        "picture": "stroke-ear-hand",
+        "points": [
+          "耳：横之间留匀",
+          "手：上面是撇",
+          "弯钩：尾端抬起"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                50,
+                96,
+                900,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                50,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            },
+            "point-2": {
+              "box": [
+                354,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            },
+            "point-3": {
+              "box": [
+                658,
+                490,
+                292,
+                57
+              ],
+              "fontSize": 20
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "教材第十二页的前三笔是横、左竖、右竖。"
+        },
+        {
+          "say": "看左边第四、五格。两竖之间从上到下添两横。"
+        },
+        {
+          "say": "最后一横在下面。看左边第六格，横与横留空。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "手最上边是一撇，由右边往左下带一点。"
+        },
+        {
+          "say": "撇下面是两横，上面的横短，下面的横长。"
+        },
+        {
+          "say": "两条横留些距离，和撇分开，不糊成一片。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "最后写弯钩。笔往下弯，再从尾端挑起。"
+        },
+        {
+          "say": "往下走和末尾挑，是一笔连起来的。"
+        },
+        {
+          "say": "纸上写一遍。字的笔顺和笔形，请大人帮你看。"
+        }
+      ]
+    },
+    {
+      "key": "p10",
+      "type": "quiz",
+      "title": "小检查",
+      "intro": [
+        "听老师的问题，从图里找到最合适的一张。"
+      ],
+      "questions": [
+        {
+          "id": "hear-the-bell",
+          "question": "哪张图的小朋友正在听见自行车的铃声？",
+          "skill": "辨认耳朵听声音",
+          "answer": [
+            "A"
+          ],
+          "analysis": "自行车边停下来听铃声是在用耳朵。看风筝用眼睛，喝水用嘴。",
+          "options": {
+            "A": {
+              "label": "第一张图",
+              "visual": {
+                "kind": "asset",
+                "image": "hear-bike-bell",
+                "alt": "第一张图"
+              }
+            },
+            "B": {
+              "label": "第二张图",
+              "visual": {
+                "kind": "asset",
+                "image": "see-kite",
+                "alt": "第二张图"
+              }
+            },
+            "C": {
+              "label": "第三张图",
+              "visual": {
+                "kind": "asset",
+                "image": "drink-cup",
+                "alt": "第三张图"
+              }
+            }
+          }
+        },
+        {
+          "id": "put-on-coat",
+          "question": "今天下雨了，哪张图是用手在扣外套？",
+          "skill": "辨认手能抓拿并操作",
+          "answer": [
+            "B"
+          ],
+          "analysis": "用手指把扣子推进扣眼，是用手做事。站着等车和看风筝没有扣外套。",
+          "options": {
+            "A": {
+              "label": "第一张图",
+              "visual": {
+                "kind": "asset",
+                "image": "stand-garden",
+                "alt": "第一张图"
+              }
+            },
+            "B": {
+              "label": "第二张图",
+              "visual": {
+                "kind": "asset",
+                "image": "button-coat",
+                "alt": "第二张图"
+              }
+            },
+            "C": {
+              "label": "第三张图",
+              "visual": {
+                "kind": "asset",
+                "image": "see-kite",
+                "alt": "第三张图"
+              }
+            }
+          }
+        },
+        {
+          "id": "sit-on-a-bench",
+          "question": "等车时，哪张图的姿势最像课文里说的坐如钟？",
+          "skill": "理解坐如钟",
+          "answer": [
+            "C"
+          ],
+          "analysis": "坐得稳时，上身自然挺起，双脚踏地。这张图符合；弯腰低头那张也坐着，但上身没挺起，另一张是在站。",
+          "options": {
+            "A": {
+              "label": "第一张图",
+              "visual": {
+                "kind": "asset",
+                "image": "stand-garden",
+                "alt": "第一张图"
+              }
+            },
+            "B": {
+              "label": "第二张图",
+              "visual": {
+                "kind": "asset",
+                "image": "slump-bench",
+                "alt": "第二张图"
+              }
+            },
+            "C": {
+              "label": "第三张图",
+              "visual": {
+                "kind": "asset",
+                "image": "sit-bench",
+                "alt": "第三张图"
+              }
+            }
+          }
+        },
+        {
+          "id": "walk-with-a-cup",
+          "question": "哪张图的动作最像课文说的行如风？",
+          "skill": "理解行如风是轻快自然地走",
+          "answer": [
+            "A"
+          ],
+          "analysis": "先找走路。飞快跑起来容易失去平衡，站着也不是走；自然迈步那张符合。",
+          "options": {
+            "A": {
+              "label": "第一张图",
+              "visual": {
+                "kind": "asset",
+                "image": "walk-cup",
+                "alt": "第一张图"
+              }
+            },
+            "B": {
+              "label": "第二张图",
+              "visual": {
+                "kind": "asset",
+                "image": "rush-cup",
+                "alt": "第二张图"
+              }
+            },
+            "C": {
+              "label": "第三张图",
+              "visual": {
+                "kind": "asset",
+                "image": "stand-garden",
+                "alt": "第三张图"
+              }
+            }
+          }
+        },
+        {
+          "id": "folding-the-stroke",
+          "question": "哪张练习纸上的箭头可以一笔写出横折？",
+          "skill": "辨认横折是一笔连着写",
+          "answer": [
+            "B"
+          ],
+          "analysis": "横折先向右走，再向下折。折的地方不断开，是一笔。",
+          "options": {
+            "A": {
+              "label": "第一张图",
+              "visual": {
+                "kind": "asset",
+                "image": "fold-break",
+                "alt": "第一张图"
+              }
+            },
+            "B": {
+              "label": "第二张图",
+              "visual": {
+                "kind": "asset",
+                "image": "fold-continuous",
+                "alt": "第二张图"
+              }
+            },
+            "C": {
+              "label": "第三张图",
+              "visual": {
+                "kind": "asset",
+                "image": "fold-wrong",
+                "alt": "第三张图"
+              }
+            }
+          }
+        },
+        {
+          "id": "middle-strokes",
+          "question": "三张新字卡中，哪一张写的是目？",
+          "skill": "辨认目的中间两横",
+          "answer": [
+            "C"
+          ],
+          "analysis": "目字的外框比较瘦长，里面有两横。口里面是空的，日里面有一横。",
+          "options": {
+            "A": {
+              "label": "第一张图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-glyph-mouth",
+                "alt": "第一张图"
+              }
+            },
+            "B": {
+              "label": "第二张图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-glyph-day",
+                "alt": "第二张图"
+              }
+            },
+            "C": {
+              "label": "第三张图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-glyph-eye",
+                "alt": "第三张图"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p11",
+      "type": "slide",
+      "title": "把会用的办法说给家人听",
+      "template": "picture-points",
+      "data": {
+        "title": "把会用的办法说给家人听",
+        "picture": "cover",
+        "points": [
+          "哪一个部位在帮忙",
+          "站坐行卧的四种样子",
+          "纸上写四个范字"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "今天我们找到了身体五个会帮忙的地方。"
+        },
+        {
+          "say": "口说话，耳听声，目看清；手能拿，足能走。"
+        },
+        {
+          "say": "说给家人一件你做过的事，讲讲用到了什么。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再想想讲姿势的两页。松的直帮我们想到站。"
+        },
+        {
+          "say": "钟的稳帮我们想起坐，轻风像自然走路的脚步。"
+        },
+        {
+          "say": "弯弓让我们记得卧是躺，不是把腿硬绷直。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "写字时，口里面留空，目的里面多两横。"
+        },
+        {
+          "say": "写耳注意间距，写手注意撇和弯钩。"
+        },
+        {
+          "say": "翻到书上第十二页看范字。写好再请大人看看。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+diff --git a/components/edit/PlaybackChromeRoot.tsx b/components/edit/PlaybackChromeRoot.tsx
+--- a/components/edit/PlaybackChromeRoot.tsx
++++ b/components/edit/PlaybackChromeRoot.tsx
+@@ -61,6 +61,7 @@
+ import { fixedPageManagedSpeechIds, fixedInteractiveNarrationText, speechAfterActivityGesture, lectureModeOwnsAudio, usesTextbookPageNarration } from '@/lib/mira/page-managed-narration';
+ import { classroomFullscreenRoot } from '@/lib/interactive/classroom-fullscreen-root';
+ import { studentActivityControlsKey } from '@/lib/interactive/student-activity-controls';
++import { isGuidedMediaActivity } from '@/lib/interactive/guided-media-layout';
+ import type { AgentConfig } from '@/lib/orchestration/registry/types';
+ import {
+   AlertDialog,
+@@ -175,15 +176,19 @@
+     );
+ 
+     const fixedTextbook = (stage as { fixedTextbook?: boolean } | null)?.fixedTextbook;
++    const guidedStudentActivity = useMemo(() => studentMode && fixedTextbook === true && mode === 'playback'
++      && currentScene?.type === 'interactive' && currentScene.content.type === 'interactive'
++      && isGuidedMediaActivity(currentScene.content.html), [studentMode, fixedTextbook, mode, currentScene]);
+     const fixedGameCanvas = studentMode && fixedTextbook === true
+       && currentScene?.type === 'interactive'
+       && currentScene.content.type === 'interactive'
+-      && currentScene.content.html?.includes('K.game=function');
++      && (guidedStudentActivity || currentScene.content.html?.includes('K.game=function'));
+     const certifiedStudentGame = Boolean(studentActivityControlsKey(studentMode, stage, currentScene));
+     const compactTeachingSceneId = studentMode && fixedTextbook === true && mode === 'playback'
+       && currentScene?.type === 'slide' && currentScene.content.type === 'slide'
+       ? currentScene.id : undefined;
+-    const compactStudentSideChat = certifiedStudentGame || Boolean(compactTeachingSceneId)
++    const compactStudentActivity = certifiedStudentGame || guidedStudentActivity;
++    const compactStudentSideChat = compactStudentActivity || Boolean(compactTeachingSceneId)
+       || (studentMode && fixedTextbook === true && mode === 'playback' && currentScene?.type === 'quiz');
+     const pictureCourse = studentMode && scenes.some((scene) => Boolean(scene.miraActivity));
+     const [studentSidebarCollapsed, setStudentSidebarCollapsed] = useState(true);
+@@ -1974,10 +1979,10 @@
+         data-mira-playback-shell={studentMode ? 'storybook' : undefined}
+         data-mira-student-quiz={studentMode && !isPresenting && currentScene?.type === 'quiz' ? '' : undefined}
+         data-mira-compact-student-game={
+-          !isPresenting && studentActivityControlsKey(studentMode, stage, currentScene) ? '' : undefined
++          !isPresenting && compactStudentActivity ? '' : undefined
+         }
+         data-mira-fixed-game-landscape={fixedGameCanvas ? '' : undefined}
+-        data-mira-short-game-layout={certifiedStudentGame ? '' : undefined}
++        data-mira-short-game-layout={compactStudentActivity ? '' : undefined}
+         data-mira-compact-student-slide={compactTeachingSceneId ? '' : undefined}
+         data-mira-picture-course={pictureCourse ? 'true' : undefined}
+         className={cn(
+diff --git a/lib/interactive/guided-media-layout.ts b/lib/interactive/guided-media-layout.ts
+new file mode 100644
+--- /dev/null
++++ b/lib/interactive/guided-media-layout.ts
+@@ -0,0 +1,95 @@
++import { parse, type DefaultTreeAdapterTypes } from 'parse5';
++
++import { mapEmbeddedActivityDocument } from '@/lib/mira/activity-checkpoint-adapters';
++
++type Element = DefaultTreeAdapterTypes.Element;
++
++/** Identify the actual guided activity even when assets use the exact Gateway wrapper. */
++export function isGuidedMediaActivity(html?: string): boolean {
++  if (!html?.includes('data-guided-media-activity')) return false;
++  let page = html;
++  for (let depth = 0; depth < 4; depth++) {
++    let inner: string | undefined;
++    mapEmbeddedActivityDocument(page, value => { inner = value; return value; });
++    if (inner === undefined) break;
++    page = inner;
++  }
++  const has = (node: Element, attribute: string) => node.attrs.some(attr => attr.name === attribute);
++  const children = (node: DefaultTreeAdapterTypes.ParentNode) => node.childNodes.filter(
++    (child): child is Element => 'tagName' in child && child.tagName !== 'template',
++  );
++  const element = children(parse(page, { scriptingEnabled: true })).find(node => node.tagName === 'html');
++  const body = element && children(element).find(node => node.tagName === 'body');
++  if (!body) return false;
++  const roots: Element[] = [];
++  const visit = (node: Element) => {
++    if (has(node, 'data-guided-media-activity')) roots.push(node);
++    children(node).forEach(visit);
++  };
++  visit(body);
++  if (roots.length !== 1) return false;
++  const controls = children(roots[0]);
++  return controls.filter(node => node.tagName === 'button' && has(node, 'data-media-trigger')).length === 1
++    && controls.filter(node => (node.tagName === 'audio' || node.tagName === 'video')
++      && has(node, 'data-guided-media')).length === 1
++    && controls.filter(node => has(node, 'data-media-gesture')).length <= 1;
++}
++
++/** Serialized into the widget using the existing trusted classroom scale listener. */
++export function installGuidedTouchLayout(controlSize: number) {
++  let outerScale = 0;
++  type Box = { x: number; y: number; w: number; h: number };
++  const overlap = (a: Box, b: Box) =>
++    a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
++  const update = () => {
++    if (outerScale <= 0) return;
++    const roots = document.querySelectorAll<HTMLElement>('[data-guided-media-activity]');
++    if (roots.length !== 1) return;
++    const root = roots[0];
++    root.removeAttribute('data-mira-guided-touch-layout');
++    const triggers = root.querySelectorAll<HTMLButtonElement>(':scope > button[data-media-trigger]');
++    const gestures = root.querySelectorAll<HTMLElement>(':scope > [data-media-gesture]');
++    const media = root.querySelectorAll(':scope > audio[data-guided-media], :scope > video[data-guided-media]');
++    if (triggers.length !== 1 || gestures.length > 1 || media.length !== 1) return;
++    const controls = gestures[0] ? [gestures[0], triggers[0]] : [triggers[0]];
++    if (controls.some(node => !node.getClientRects().length)) return;
++    const box = root.getBoundingClientRect(), width = root.offsetWidth, height = root.offsetHeight;
++    const inner = Math.min(box.width / width, box.height / height);
++    const scale = inner * outerScale;
++    if (!Number.isFinite(scale) || scale <= 0) return;
++    if (controls.every(node => {
++      const original = node.getBoundingClientRect();
++      return Math.min(original.width, original.height) * outerScale >= controlSize;
++    })) return;
++    const target = Math.ceil(controlSize / scale), edge = Math.ceil(4 / scale);
++    if (width < target + 2 * edge || height < target + 2 * edge) return;
++    const label = document.getElementById(root.getAttribute('aria-labelledby') ?? '');
++    const protectedNodes = [...root.querySelectorAll<HTMLElement>('img[alt]:not([alt=""])')];
++    if (label && root.contains(label)) protectedNodes.push(label);
++    const occupied = protectedNodes.map(node => {
++      const rect = node.getBoundingClientRect();
++      return { x: (rect.left - box.left) / inner, y: (rect.top - box.top) / inner,
++        w: rect.width / inner, h: rect.height / inner };
++    }).filter(rect => rect.w > 0 && rect.h > 0);
++    const placements: Box[] = [];
++    for (const side of gestures[0] ? [-1, 1] : [1]) {
++      const xs = [edge, width - edge - target, Math.round((width - target) / 2)];
++      if (side > 0) [xs[0], xs[1]] = [xs[1], xs[0]];
++      const ys = [height - edge - target, Math.round((height - target) / 2), edge];
++      const candidate = xs.flatMap(x => ys.map(y => ({ x, y, w: target, h: target })))
++        .find(rect => occupied.every(other => !overlap(rect, other)));
++      if (!candidate) return;
++      placements.push(candidate);
++      occupied.push({ x: candidate.x - edge, y: candidate.y - edge, w: target + 2 * edge, h: target + 2 * edge });
++    }
++    controls.forEach((node, index) => {
++      node.style.setProperty('--mira-guided-touch-left', placements[index].x + 'px');
++      node.style.setProperty('--mira-guided-touch-top', placements[index].y + 'px');
++    });
++    root.style.setProperty('--mira-guided-touch-size', target + 'px');
++    root.setAttribute('data-mira-guided-touch-layout', '');
++  };
++  window.addEventListener('resize', update);
++  document.addEventListener('DOMContentLoaded', update, { once: true });
++  return (scale: number) => { outerScale = scale; update(); };
++}
+diff --git a/lib/ui/classroom-controls.ts b/lib/ui/classroom-controls.ts
+--- a/lib/ui/classroom-controls.ts
++++ b/lib/ui/classroom-controls.ts
+@@ -1,3 +1,5 @@
++import { installGuidedTouchLayout } from '@/lib/interactive/guided-media-layout';
++
+ export const CLASSROOM_TOUCH_CONTROL_SIZE = 48;
+ 
+ export const COURSEWARE_GAME_CARD_SCALE_MESSAGE = 'mira:courseware-game-card-scale';
+@@ -10,12 +12,36 @@
+     min-width: var(--mira-game-card-target) !important;
+     min-height: var(--mira-game-card-target) !important;
+   }
++  [data-guided-media-activity][data-mira-guided-touch-layout] > :is([data-media-gesture], button[data-media-trigger]) {
++    position: absolute !important;
++    box-sizing: border-box !important;
++    inset: var(--mira-guided-touch-top) auto auto var(--mira-guided-touch-left) !important;
++    width: var(--mira-guided-touch-size) !important;
++    height: var(--mira-guided-touch-size) !important;
++    min-width: var(--mira-guided-touch-size) !important;
++    min-height: var(--mira-guided-touch-size) !important;
++  }
++  [data-mira-guided-touch-layout] > button[data-media-trigger] {
++    font-size: calc(var(--mira-guided-touch-size) / 3) !important;
++    padding: 0 !important;
++    line-height: 1 !important;
++  }
++  [data-mira-guided-touch-layout] > [data-media-gesture] > :first-child {
++    width: 72% !important;
++    height: 72% !important;
++  }
++  [data-mira-guided-touch-layout] > [data-media-gesture] svg {
++    width: 70% !important;
++    height: 70% !important;
++  }
+ </style><script>
++  const syncGuidedTouchLayout = (${installGuidedTouchLayout.toString()})(${CLASSROOM_TOUCH_CONTROL_SIZE});
+   window.addEventListener('message', function(event) {
+     const data = event.data;
+     if (event.source !== window.parent || !event.isTrusted || data?.type !== ${JSON.stringify(COURSEWARE_GAME_CARD_SCALE_MESSAGE)}
+         || !Number.isFinite(data.scale) || data.scale <= 0) return;
+     document.documentElement.style.setProperty('--mira-widget-scale', String(data.scale));
++    syncGuidedTouchLayout(data.scale);
+   });
+ </script>`;
+ 
+diff --git a/tests/scene-renderers/guided-media-layout.test.ts b/tests/scene-renderers/guided-media-layout.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/scene-renderers/guided-media-layout.test.ts
+@@ -0,0 +1,79 @@
++// @vitest-environment jsdom
++import { describe, expect, it, vi } from 'vitest';
++
++import { isGuidedMediaActivity, installGuidedTouchLayout } from '@/lib/interactive/guided-media-layout';
++import { coursewareGameCardControls } from '@/lib/ui/classroom-controls';
++
++const activity = '<section data-guided-media-activity aria-labelledby="title">'
++  + '<img alt="Flag"><h1 id="title">Listen</h1><div data-media-gesture></div>'
++  + '<button data-media-trigger disabled>Start</button><audio data-guided-media></audio></section>';
++const shell = '<!doctype html><html><head><meta charset="utf-8"></head><body><script>';
++const trailer = ';for(const asset of assets){const binary=atob(asset.base64);const bytes=new Uint8Array(binary.length);'
++  + 'for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);'
++  + 'const url=URL.createObjectURL(new Blob([bytes],{type:asset.mimeType}));page=page.split(asset.path).join(url);}'
++  + 'document.open();document.write(page);document.close();})();</script></body></html>';
++
++function rect(x: number, y: number, width: number, height: number) {
++  return { left: x, top: y, x, y, width, height, bottom: y + height, right: x + width, toJSON() {} };
++}
++function fixedGeometry() {
++  document.body.innerHTML = activity;
++  const root = document.querySelector<HTMLElement>('[data-guided-media-activity]')!;
++  const rope = root.querySelector<HTMLElement>('[data-media-gesture]')!;
++  const button = root.querySelector<HTMLButtonElement>('button')!;
++  const flag = root.querySelector('img')!;
++  const title = root.querySelector('h1')!;
++  Object.defineProperties(root, {offsetWidth: {value:1280}, offsetHeight: {value:720}});
++  vi.spyOn(root,'getBoundingClientRect').mockReturnValue(rect(0,0,640,360));
++  vi.spyOn(flag,'getBoundingClientRect').mockReturnValue(rect(115,187.5,121.5,81));
++  vi.spyOn(title,'getBoundingClientRect').mockReturnValue(rect(270,21,264,40));
++  vi.spyOn(rope,'getBoundingClientRect').mockReturnValue(rect(80,197.5,52.5,56));
++  vi.spyOn(button,'getBoundingClientRect').mockReturnValue(rect(167.5,269,138,48));
++  for (const control of [rope,button]) vi.spyOn(control,'getClientRects')
++    .mockReturnValue([control.getBoundingClientRect()] as unknown as DOMRectList);
++  return { root, rope, button };
++}
++
++describe('guided media small-screen contract', () => {
++  it('recognizes only a body activity or the exact opaque Gateway wrapper', () => {
++    expect(isGuidedMediaActivity(activity)).toBe(true);
++    const wrapped = shell + '(function(){const assets=[];let page='
++      + JSON.stringify(activity).replace(/</g,'\\u003c') + trailer;
++    expect(isGuidedMediaActivity(wrapped)).toBe(true);
++    expect(isGuidedMediaActivity(wrapped.replace('document.close()', 'document.write(page)'))).toBe(false);
++    expect(isGuidedMediaActivity('<template>'+activity+'</template>')).toBe(false);
++    expect(isGuidedMediaActivity('<!--'+activity+'-->')).toBe(false);
++    expect(isGuidedMediaActivity(activity+activity)).toBe(false);
++    expect(isGuidedMediaActivity(activity.replace('data-media-trigger','data-another-trigger'))).toBe(false);
++  });
++
++  it('sizes original controls across both scale layers without touching the flag or activation state', () => {
++    const { root, rope, button } = fixedGeometry();
++    const listener = vi.fn();
++    button.addEventListener('click', listener);
++    const sync = installGuidedTouchLayout(48);
++    sync(.4);
++    expect(root.hasAttribute('data-mira-guided-touch-layout')).toBe(true);
++    const size = parseInt(root.style.getPropertyValue('--mira-guided-touch-size'));
++    expect(size * .5 * .4).toBeGreaterThanOrEqual(48);
++    const read = (el: HTMLElement) => [parseInt(el.style.getPropertyValue('--mira-guided-touch-left')),
++      parseInt(el.style.getPropertyValue('--mira-guided-touch-top'))];
++    const [rx, ry] = read(rope), [bx, by] = read(button);
++    expect(rx).toBe(20);
++    expect(ry+size).toBeLessThanOrEqual(375);
++    expect(bx).toBeGreaterThanOrEqual(473);
++    expect(by+size).toBeLessThanOrEqual(720);
++    expect(root.querySelector('button')).toBe(button);
++    expect(button.disabled).toBe(true);
++    expect(listener).not.toHaveBeenCalled();
++    sync(.08);
++    expect(root.hasAttribute('data-mira-guided-touch-layout')).toBe(false);
++  });
++
++  it('keeps the existing iframe message trust gate and applies the shared guided stylesheet', () => {
++    expect(coursewareGameCardControls).toContain('event.source !== window.parent || !event.isTrusted');
++    expect(coursewareGameCardControls).toContain('syncGuidedTouchLayout(data.scale)');
++    expect(coursewareGameCardControls).toContain('[data-guided-media-activity][data-mira-guided-touch-layout]');
++    expect(coursewareGameCardControls).toContain('button.btn.xl:is(#g-next, #g-retry)');
++  });
++});

@@ -1,0 +1,1416 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "乌鸦喝水",
+  "description": "跟着小语老师找出两条喝不着水的线索，用同一只瓶子的图观察水面变化，再按故事顺序复述。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#377d6c",
+      "persona": "用孩子熟悉的动作和画面带着观察、认字、复述。"
+    }
+  },
+  "images": {
+    "boat-right-blow": {
+      "file": "assets/boat-right-blow.png"
+    },
+    "boat-right-idle": {
+      "file": "assets/boat-right-idle.png"
+    },
+    "channel-backdrop": {
+      "file": "assets/channel-backdrop.png"
+    },
+    "film-cart": {
+      "file": "assets/film-cart.png"
+    },
+    "film-sticker": {
+      "file": "assets/film-sticker.png"
+    },
+    "look-close": {
+      "file": "assets/look-close.png"
+    },
+    "opening-crow": {
+      "file": "assets/opening-crow.png"
+    },
+    "projection-backdrop": {
+      "file": "assets/projection-backdrop.png"
+    },
+    "q1-a": {
+      "file": "assets/q1-a.png"
+    },
+    "q1-b": {
+      "file": "assets/q1-b.png"
+    },
+    "q1-c": {
+      "file": "assets/q1-c.png"
+    },
+    "q2-a": {
+      "file": "assets/q2-a.png"
+    },
+    "q2-b": {
+      "file": "assets/q2-b.png"
+    },
+    "q2-c": {
+      "file": "assets/q2-c.png"
+    },
+    "q3-a": {
+      "file": "assets/q3-a.png"
+    },
+    "q3-b": {
+      "file": "assets/q3-b.png"
+    },
+    "q3-c": {
+      "file": "assets/q3-c.png"
+    },
+    "q4-a": {
+      "file": "assets/q4-a.png"
+    },
+    "q4-b": {
+      "file": "assets/q4-b.png"
+    },
+    "q4-c": {
+      "file": "assets/q4-c.png"
+    },
+    "q5-a": {
+      "file": "assets/q5-a.png"
+    },
+    "q5-b": {
+      "file": "assets/q5-b.png"
+    },
+    "q5-c": {
+      "file": "assets/q5-c.png"
+    },
+    "q6-a": {
+      "file": "assets/q6-a.png"
+    },
+    "q6-b": {
+      "file": "assets/q6-b.png"
+    },
+    "q6-c": {
+      "file": "assets/q6-c.png"
+    },
+    "radical-cards": {
+      "file": "assets/radical-cards.png"
+    },
+    "steps-story": {
+      "file": "assets/steps-story.png"
+    },
+    "stone-one": {
+      "file": "assets/stone-one.png"
+    },
+    "story-drink": {
+      "file": "assets/story-drink.png"
+    },
+    "story-drop": {
+      "file": "assets/story-drop.png"
+    },
+    "story-dry": {
+      "file": "assets/story-dry.png"
+    },
+    "story-search": {
+      "file": "assets/story-search.png"
+    },
+    "story-stone": {
+      "file": "assets/story-stone.png"
+    },
+    "story-take": {
+      "file": "assets/story-take.png"
+    },
+    "stroke-first": {
+      "file": "assets/stroke-first.png"
+    },
+    "stroke-last": {
+      "file": "assets/stroke-last-five-four.png"
+    },
+    "vessel-high": {
+      "file": "assets/vessel-high.png"
+    },
+    "vessel-low": {
+      "file": "assets/vessel-low.png"
+    },
+    "vessel-mouth": {
+      "file": "assets/vessel-mouth.png"
+    },
+    "vessel-process": {
+      "file": "assets/vessel-process.png"
+    },
+    "recognition-1": {
+      "file": "assets/recognition-1.png"
+    },
+    "recognition-2": {
+      "file": "assets/recognition-2.png"
+    },
+    "recognition-3": {
+      "file": "assets/recognition-3.png"
+    },
+    "recognition-4": {
+      "file": "assets/recognition-4.png"
+    },
+    "crow-search-two-directions-five-four": {
+      "file": "assets/crow-search-two-directions-five-four.png"
+    },
+    "stone-fits-bottle-five-four": {
+      "file": "assets/stone-fits-bottle-five-four.png"
+    },
+    "dry-and-many-stones-five-four": {
+      "file": "assets/dry-and-many-stones-five-four.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "story-stage",
+      "type": "slide",
+      "title": "故事放映台",
+      "template": "picture-points",
+      "data": {
+        "title": "故事放映台",
+        "picture": "opening-crow",
+        "points": [
+          "一只乌鸦",
+          "到处",
+          "找水"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "放映台收到一段没讲完的故事。先来看看图。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图里的小家伙走走停停，眼睛在看哪里？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "这是一只乌鸦。图里只有一只，我们用只来数鸟。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "到处，就是这儿看看，那儿也看看。处在这里说的是地方。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "乌鸦口渴了。它要找水，你能指给我看它在看哪里吗？"
+        },
+        {
+          "say": "找，是想把还没看见的东西寻到。这里找的是水。"
+        },
+        {
+          "say": "听，找。眼睛往周围看，要找到水。"
+        },
+        {
+          "say": "找到水，能不能马上喝到？先把这个问题留在心里。"
+        },
+        {
+          "say": "打开纸书，看看这故事的题目。我们再来把三幕接起来。"
+        }
+      ]
+    },
+    {
+      "key": "read-and-recognize",
+      "type": "slide",
+      "title": "从三幕里认字",
+      "template": "picture-points",
+      "data": {
+        "title": "从三幕里认字",
+        "picture": "steps-story",
+        "points": [
+          "喝不着",
+          "许多　石子　想出办法",
+          "放进　升高　喝水"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "这本书里的故事有三段。我们先看卡片猜每段的大意。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "第一段找水却喝不着。第二段见石子想办法。末两张是第三段，投石喝到水。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边，乌鸦的嘴碰不到水，就是喝不着。着在这里读第二声。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再看第二张。石子就是地上那样硬硬的小石头。"
+        },
+        {
+          "say": "听，石。找找哪幅画有小石子。"
+        },
+        {
+          "say": "纸书上说许多石子。许多是很多，不是只有一颗。"
+        },
+        {
+          "say": "刚才还不知道怎么办，现在有了主意，这叫想出办法。"
+        },
+        {
+          "say": "办法就是解决难题的做法。乌鸦想用小石子把水面抬高。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "第三张图，手捏着石子停在瓶口上。跟着我张开两指。"
+        },
+        {
+          "say": "顺箭头看，石子从瓶口外来到瓶里。往里去，就是进。"
+        },
+        {
+          "say": "比较第一张和最后一张，蓝色水面往上变高了。"
+        },
+        {
+          "say": "最后一张，水碰到嘴。把水送进嘴里，就是喝。"
+        },
+        {
+          "say": "喝的左边有个口，提醒我们用了嘴。再指图说说乌鸦什么时候喝到了水。"
+        },
+        {
+          "say": "指着最后两张。先发生的是放石子，后发生的是喝到水。"
+        }
+      ]
+    },
+    {
+      "key": "recognition-1",
+      "type": "slide",
+      "title": "一只乌鸦，到处找水",
+      "template": "two-columns",
+      "data": {
+        "title": "一只乌鸦，到处找水",
+        "left": {
+          "heading": "看故事图",
+          "body": "听老师说正在发生什么"
+        },
+        "left_picture": "crow-search-two-directions-five-four",
+        "right": {
+          "heading": "只　处　找",
+          "body": "看清原字，再放回词语中读"
+        },
+        "right_picture": "recognition-1"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先看乌鸦找水的图。一只乌鸦，眼睛向四周看。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "左边是一只鸟的只，读第一声。上面是口，下面两笔分开。"
+        },
+        {
+          "say": "一只乌鸦、两只小鸟。数鸟的时候，我们就用这个只。"
+        },
+        {
+          "say": "中间是处。处，第四声。到处，就是这里看看，那里也看看。"
+        },
+        {
+          "say": "看处字。左边末笔是一捺，右边有一竖和一点。对着字卡指给我看。"
+        },
+        {
+          "say": "右边是找。找，第三声。左边是提手旁，右边能看到斜钩。"
+        },
+        {
+          "say": "乌鸦还没有发现水，正在寻找。看图，再读找水的找。"
+        },
+        {
+          "say": "把三个字连回图里说：一只乌鸦，到处找水。每个字都有自己的意思。"
+        }
+      ]
+    },
+    {
+      "key": "recognition-2",
+      "type": "slide",
+      "title": "喝不着，旁边有许多石子",
+      "template": "two-columns",
+      "data": {
+        "title": "喝不着，旁边有许多石子",
+        "left": {
+          "heading": "看故事图",
+          "body": "听老师说正在发生什么"
+        },
+        "left_picture": "dry-and-many-stones-five-four",
+        "right": {
+          "heading": "喝　着　许",
+          "body": "喝用口　渴想喝水"
+        },
+        "right_picture": "recognition-2"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先看嘴和水之间的距离。瓶里有水，乌鸦却还够不到。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "左边是喝。喝水的喝，第一声。左边的口提醒我们要用嘴。"
+        },
+        {
+          "say": "喝水要用嘴，所以喝的左边是口。口渴是想喝水。"
+        },
+        {
+          "say": "渴左边三点水。乌鸦想找水，是口渴；把水送进嘴里，才是在喝水。"
+        },
+        {
+          "say": "水真正进了嘴里，才是喝到了。现在嘴还够不到，所以喝不着。"
+        },
+        {
+          "say": "中间的字放在喝不着里，读第二声，表示还没有喝到。"
+        },
+        {
+          "say": "看清着字下面的目，里面有两横。边听喝不着，边找这个字。"
+        },
+        {
+          "say": "再看右边的许。许，第三声。许字左边是言字旁，右边是午。"
+        },
+        {
+          "say": "纸书里说许多小石子。不是只有一颗，而是有很多颗。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "眼睛回到左边的故事图。那一组小石子有很多颗。跟我再说，许多石子。"
+        }
+      ]
+    },
+    {
+      "key": "recognition-3",
+      "type": "slide",
+      "title": "石子和办法，放进瓶里",
+      "template": "two-columns",
+      "data": {
+        "title": "石子和办法，放进瓶里",
+        "left": {
+          "heading": "看故事图",
+          "body": "听老师说正在发生什么"
+        },
+        "left_picture": "story-drop",
+        "right": {
+          "heading": "石　法　放",
+          "body": "看清原字，再放回词语中读"
+        },
+        "right_picture": "recognition-3"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "图里的手还捏着石子。我们学乌鸦，先捏好，再张开两指。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "左边是石。石，第二声。上面横和撇，下面一个口。"
+        },
+        {
+          "say": "石子就是图里这些小石头。看清石字，再说小石子。"
+        },
+        {
+          "say": "中间是法。法，第三声。左边三个小点，右边是去。"
+        },
+        {
+          "say": "乌鸦想用石子让水面升高，这就是它想到的办法。办法是解决难题的做法。"
+        },
+        {
+          "say": "右边是放。放，第四声。左边是方，右边的末笔往右下伸。"
+        },
+        {
+          "say": "松开一颗小石子，让它往瓶里落，这是放。不是把整把石子一起倒下去。"
+        },
+        {
+          "say": "三个字各有意思：看见石子，想出办法，再一颗一颗放。"
+        }
+      ]
+    },
+    {
+      "key": "recognition-4",
+      "type": "slide",
+      "title": "放进、想出，水面升高",
+      "template": "two-columns",
+      "data": {
+        "title": "放进、想出，水面升高",
+        "left": {
+          "heading": "看故事图",
+          "body": "听老师说正在发生什么"
+        },
+        "left_picture": "vessel-process",
+        "right": {
+          "heading": "进　出　高",
+          "body": "看清原字，再放回词语中读"
+        },
+        "right_picture": "recognition-4"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "对着这三个过程图，先记住最左边原来的水线。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "左边是进。进，第四声。中间是井，左下托着它的是走之。"
+        },
+        {
+          "say": "石子从瓶外来到瓶里，就是进。顺着瓶口的方向，再说放进。"
+        },
+        {
+          "say": "中间是出。出，第一声。中间一根长竖，穿过上下两处开口。"
+        },
+        {
+          "say": "故事里说想出了办法：先没有主意，后来有了主意。把出放回这句话读。"
+        },
+        {
+          "say": "右边是高。高，第一声。上面是点和横，下面能看到两个小口。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左边过程图的最后一个瓶子。瓶颈旁是现在的水面，瓶身里的虚线标的是旧水位。"
+        },
+        {
+          "say": "连着事情认字：乌鸦想出办法，把石子放进瓶里，水面逐步升高。"
+        }
+      ]
+    },
+    {
+      "key": "read-radical",
+      "type": "slide",
+      "title": "一个字，听听两种读法",
+      "template": "two-columns",
+      "data": {
+        "title": "一个字，听听两种读法",
+        "left": {
+          "heading": "喝不着／沿着",
+          "body": "喝不着：还喝不到"
+        },
+        "left_picture": "story-dry",
+        "right": {
+          "heading": "进和出",
+          "body": "进字左下是走之"
+        },
+        "right_picture": "radical-cards"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "同一个着，放进不同的词里，读起来会一样吗？"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "听，喝不着。这个着是第二声，表示没能喝到。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "乌鸦试了，嘴却碰不到水。你能说出喝不着吗？"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "再听，沿着小路走。这回着轻轻带过，读轻声。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "瓶口可以让合适的东西进，也可以让它出。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右边这个进字，左下的部件叫走之。"
+        },
+        {
+          "say": "走之像托着上面的字。你能在进字里把它指给我吗？"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "放进。小石子从瓶口往瓶子里面去。"
+        },
+        {
+          "say": "取出。小石子从瓶里往瓶口外面来。"
+        }
+      ]
+    },
+    {
+      "key": "the-bottle-problem",
+      "type": "slide",
+      "title": "水就在眼前，怎么喝不到？",
+      "template": "two-columns",
+      "data": {
+        "title": "水就在眼前，怎么喝不到？",
+        "left": {
+          "heading": "先看水面",
+          "body": "水少，水面很低"
+        },
+        "left_picture": "story-dry",
+        "right": {
+          "heading": "再看瓶口",
+          "body": "瓶口窄，头伸不进去"
+        },
+        "right_picture": "vessel-mouth"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "看，乌鸦找到一瓶水。它为什么还在发愁？"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "眼睛顺着乌鸦的嘴往下看，找到蓝色的水线。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "嘴离水面还有一截。瓶里水少，水面在下面。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "低。水面离瓶口还很远。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "再找第二条线索。瓶口和下面，哪一处更窄？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "瓶口窄，乌鸦的头不能伸进去，嘴就够不到。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "水少和口小，是它这一回喝不着的两个原因。"
+        },
+        {
+          "say": "跟我问一问，怎么才能喝到呢？把最后的语气扬起来。"
+        },
+        {
+          "say": "先说水在哪里，再说瓶口是什么样。两条理由都要讲出来。"
+        },
+        {
+          "say": "听老师读纸书第一段的长句。逗号处短短停一停。"
+        },
+        {
+          "say": "但是，瓶子里水不多，瓶口又小，乌鸦喝不着水。"
+        },
+        {
+          "say": "听见水不多了吗？停一小拍。听见瓶口又小，再停一小拍，接着读结果。"
+        },
+        {
+          "say": "手指点到两条原因后面的逗号。照这个停顿读一遍，把结果读完整。"
+        }
+      ]
+    },
+    {
+      "key": "word-scenes",
+      "title": "词语泡泡船",
+      "type": "interactive",
+      "page": "word-scenes",
+      "widgetType": "courseware_game",
+      "startImage": "channel-backdrop",
+      "gameAudio": {
+        "crow-word-search": "word-scenes-15",
+        "crow-word-stone": "word-scenes-16",
+        "crow-word-drop": "word-scenes-17",
+        "crow-word-take": "word-scenes-18",
+        "crow-word-high": "word-scenes-19",
+        "crow-word-low": "word-scenes-20",
+        "crow-words-hint": "word-scenes-21",
+        "crow-words-help": "word-scenes-22",
+        "crow-words-praise": "word-scenes-23"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#crow-boat-listen"
+        },
+        {
+          "say": "小艇要找对一张图。左边的喇叭可以重听。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先听这个词：找。看图卡里的乌鸦，是朝两边看，还是低头喝？"
+        },
+        {
+          "say": "先听清动作，再看嘴和眼睛在哪儿。换一张图也这样找。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我要把小艇开到想要的图卡下面。"
+        },
+        {
+          "highlight": "#crow-boat-action"
+        },
+        {
+          "say": "等小艇对准图卡，再按圆圈键吹泡泡。也能按空格。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "对准一张图卡再吹泡泡。开始前先听清词，再看这一轮的图卡。"
+        },
+        {
+          "say": "轮到你啦，先听清词，图卡动了就等它过来。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "听词：找。"
+        },
+        {
+          "say": "听词：石。"
+        },
+        {
+          "say": "听词：放进。"
+        },
+        {
+          "say": "听词：取出。"
+        },
+        {
+          "say": "听词：高。"
+        },
+        {
+          "say": "听词：低。"
+        },
+        {
+          "say": "再听一次这个词。想想它说的是哪个动作或样子。"
+        },
+        {
+          "say": "等图卡慢下来，把船开到亮起的卡下面。"
+        },
+        {
+          "say": "这回声音和画面配上了，接着听新的词。"
+        }
+      ],
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "write-first-two",
+      "type": "slide",
+      "title": "纸笔练一练，只和石",
+      "template": "title-picture",
+      "data": {
+        "title": "纸笔练一练，只和石",
+        "picture": "stroke-first",
+        "caption": "先观察在格里的位置，再照笔顺写"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "请拿出纸和笔。先看格子，手指慢慢跟着走。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先写只。上面的口要收小，留出下面的位置。"
+        },
+        {
+          "say": "先竖，再横折、横。口的最后一横把下面合起来。"
+        },
+        {
+          "say": "口下面先写撇，再写点。两边分开，像小脚站稳。"
+        },
+        {
+          "say": "再写石。长横在上面，撇从上面往左下走。"
+        },
+        {
+          "say": "下方的口靠右。竖、横折、横，最后封住。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "可以暂停，在纸上各写一个，再比一比占位。"
+        },
+        {
+          "say": "请回到纸书第九十七页，读第一段，再练只和石。"
+        }
+      ]
+    },
+    {
+      "key": "look-around",
+      "type": "slide",
+      "title": "看见了什么，可以用吗？",
+      "template": "picture-points",
+      "data": {
+        "title": "看见了什么，可以用吗？",
+        "picture": "stone-fits-bottle-five-four",
+        "points": [
+          "回想两个困难",
+          "发现小石子",
+          "先猜办法"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "我们再回来看看。乌鸦喝不着，哪两处能看出来？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "故事里，乌鸦看见了许多小石子。我们用这张图试想，这一颗能不能放进瓶里？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "这张图的蓝色水面在瓶身下面。再找上面椭圆形的瓶口。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "新图把一颗小石子放到瓶口上方，让我们看清它们的宽窄。"
+        },
+        {
+          "say": "石子左右两头都在瓶口边缘里面。这一颗小石子能穿过去。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "如果拿一颗小石子放进去，你猜水线会不会动？"
+        },
+        {
+          "say": "你可以先指一指旧水线。下一页我们看图验证。"
+        },
+        {
+          "say": "先想石子能不能放进。接着看水面会不会改变。"
+        }
+      ]
+    },
+    {
+      "key": "see-it-rise",
+      "type": "slide",
+      "title": "对着旧线，看水面怎么变",
+      "template": "picture-points",
+      "data": {
+        "title": "对着旧线，看水面怎么变",
+        "picture": "vessel-process",
+        "points": [
+          "左：还没放",
+          "中：逐颗放入",
+          "右：又高了一点"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "这三幅示意图画的是同一只瓶子。你能一路指着蓝色水面的上边吗？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先看左边第一张。瓶子没放石子，蓝线离瓶口还有一段。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看中间和右边，最下面的虚线都记着一开始的水位。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "中间放进一些小石子。蓝线比旧虚线高，我们就看见了变化。"
+        },
+        {
+          "say": "故事里的乌鸦一回只放一颗，下一回再放一颗。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "右边上面那条虚线记着中间水位。现在蓝线又高过它。"
+        },
+        {
+          "say": "一小步一小步变高，课文用渐渐来讲。"
+        },
+        {
+          "say": "原来水面离嘴远。现在靠近了，所以乌鸦喝着水了。"
+        },
+        {
+          "say": "跟我读，喝着水。着念第二声，喝着水就是已经喝到了。"
+        },
+        {
+          "say": "把放进去、水线升高、喝到水三件事连起来说。"
+        }
+      ]
+    },
+    {
+      "key": "retell-route",
+      "title": "开车找回故事卡",
+      "type": "interactive",
+      "page": "retell-route",
+      "widgetType": "courseware_game",
+      "startImage": "projection-backdrop",
+      "gameAudio": {
+        "crow-route-dry": "retell-route-14",
+        "crow-route-stone": "retell-route-15",
+        "crow-route-drop": "retell-route-16",
+        "crow-route-drink": "retell-route-17",
+        "crow-route-exit": "retell-route-18",
+        "crow-route-hint": "retell-route-19",
+        "crow-route-help": "retell-route-20",
+        "crow-route-praise": "retell-route-21"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "放映车来收图啦。方向键让车往前或往旁边开。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先找故事的开头。这张图里，水面离嘴还很远。"
+        },
+        {
+          "say": "开头遇到困难，所以先到这一站。"
+        },
+        {
+          "highlight": "#crow-film-exit"
+        },
+        {
+          "say": "小旗是出口。收好故事卡以后再来这里。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "小车到了第一站。收到的开头卡是乌鸦够不到水。"
+        },
+        {
+          "say": "现在轮到你。每到一站，先听下一句再走。"
+        },
+        {
+          "say": "有挡板时，对准它按圆圈键。最后照图讲给家人听。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先找乌鸦的嘴还碰不到水的画。"
+        },
+        {
+          "say": "再找乌鸦发现小石子的画。"
+        },
+        {
+          "say": "找手拿一颗石子往瓶里放的画。瓶里已经有几颗了。"
+        },
+        {
+          "say": "找水面升高、乌鸦喝到水的画。"
+        },
+        {
+          "say": "收齐故事卡以后，沿路开到小旗那里。"
+        },
+        {
+          "say": "重听这句话，想想这时候发生了什么。"
+        },
+        {
+          "say": "沿能走的路去亮起来的那一站。"
+        },
+        {
+          "say": "故事卡按先后接好了。记住刚才收卡的顺序。"
+        }
+      ],
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "write-last-three",
+      "type": "slide",
+      "title": "纸笔练一练，多、办、出",
+      "template": "title-picture",
+      "data": {
+        "title": "纸笔练一练，多、办、出",
+        "picture": "stroke-last",
+        "caption": "红色是每一步刚写的那一笔"
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "最后来看多、办、出。先观察它们在格子里的位置。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看上排的多。上面的夕收一点，下面舒展些。"
+        },
+        {
+          "say": "先写一撇、横撇、一点。下面也按这三个动作写。"
+        },
+        {
+          "say": "看中排的办。横折钩先向右，再折下收个小钩。"
+        },
+        {
+          "say": "第二笔撇从上往左下斜，随后先点左边，再点右边。"
+        },
+        {
+          "say": "下排是出。先上方竖折和短竖，再写中间的长竖。"
+        },
+        {
+          "say": "最后是下面的竖折和竖。下半部稍宽，两个部分都居中。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "跟着红笔比划一遍，再在纸上写。请家人看一看笔顺。"
+        }
+      ]
+    },
+    {
+      "key": "say-the-story",
+      "type": "slide",
+      "title": "用四张卡讲给家人听",
+      "template": "picture-points",
+      "data": {
+        "title": "用四张卡讲给家人听",
+        "picture": "steps-story",
+        "points": [
+          "先遇到了什么",
+          "看到了什么，怎么做",
+          "最后怎么样"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "如果家人没听过这故事，你想从哪一张开始讲？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "我指着四张卡，用自己的话讲一遍。你听怎样接起来。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "乌鸦口渴，找到了一个瓶子。瓶口窄，水又少，它够不到水。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "它发现旁边有石子，想出了主意，把小石子一颗一颗放进瓶中。"
+        },
+        {
+          "say": "每放一些，水线就高一点。接着放，水线又往上升。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "等水面升到嘴边，乌鸦就能喝到水。你也来连起来讲。"
+        },
+        {
+          "say": "你可以用因为和后来接上句子，再讲给身边的人听。"
+        },
+        {
+          "say": "如果少了一步，可以再指图补一句。"
+        },
+        {
+          "say": "这张图用手演示放进，故事里是乌鸦在做。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "放映台小检查",
+      "intro": [
+        "我来读六道小题。每次先听完，再想该怎么答。",
+        "听清题目请你找什么。想好了，再回答。"
+      ],
+      "questions": [
+        {
+          "id": "paintbrush-goes-in",
+          "question": "听“放进篮子”。哪张图画的是画笔要放进去？",
+          "skill": "recognize-and-write",
+          "answer": [
+            "A"
+          ],
+          "analysis": "放进要由外到里，箭头朝篮子里面。",
+          "options": {
+            "A": {
+              "label": "画笔沿向下箭头进入篮口",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-a",
+                "alt": "画笔沿向下箭头进入篮口"
+              }
+            },
+            "B": {
+              "label": "画笔沿向上箭头离开篮口",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-b",
+                "alt": "画笔沿向上箭头离开篮口"
+              }
+            },
+            "C": {
+              "label": "画笔在篮子左侧朝旁边去",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-c",
+                "alt": "画笔在篮子左侧朝旁边去"
+              }
+            }
+          }
+        },
+        {
+          "id": "toy-bird-reaches",
+          "question": "小木鸟够着了纸星。哪张图和这句话相合？",
+          "skill": "recognize-and-write",
+          "answer": [
+            "B"
+          ],
+          "analysis": "这里的“着”读第二声。“够着”说明已经碰到了。",
+          "options": {
+            "A": {
+              "label": "纸星挂得高，木鸟嘴碰不到",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-a",
+                "alt": "纸星挂得高，木鸟嘴碰不到"
+              }
+            },
+            "B": {
+              "label": "木鸟嘴刚好碰到垂下来的纸星",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-b",
+                "alt": "木鸟嘴刚好碰到垂下来的纸星"
+              }
+            },
+            "C": {
+              "label": "纸星在右边，离木鸟嘴还有空隙",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-c",
+                "alt": "纸星在右边，离木鸟嘴还有空隙"
+              }
+            }
+          }
+        },
+        {
+          "id": "narrow-mouth-low-water",
+          "question": "哪张图的瓶口又窄，里面的水又少？",
+          "skill": "why-no-water",
+          "answer": [
+            "C"
+          ],
+          "analysis": "口小、水少，画里的嘴够不到水。",
+          "options": {
+            "A": {
+              "label": "瓶口宽，水面低",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-a",
+                "alt": "瓶口宽，水面低"
+              }
+            },
+            "B": {
+              "label": "瓶口窄，水面高",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-b",
+                "alt": "瓶口窄，水面高"
+              }
+            },
+            "C": {
+              "label": "瓶口窄，水面也低",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-c",
+                "alt": "瓶口窄，水面也低"
+              }
+            }
+          }
+        },
+        {
+          "id": "water-changes-gradually",
+          "question": "只看图，从左向右找。哪组小瓶的水线在渐渐升高？",
+          "skill": "stones-and-water-line",
+          "answer": [
+            "B"
+          ],
+          "analysis": "从左往右，水线先升一点，再升一点。",
+          "options": {
+            "A": {
+              "label": "左中两幅水线不变，最后一下变高",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-a",
+                "alt": "左中两幅水线不变，最后一下变高"
+              }
+            },
+            "B": {
+              "label": "水线从左到右一次比一次高",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-b",
+                "alt": "水线从左到右一次比一次高"
+              }
+            },
+            "C": {
+              "label": "水线从左到右一次比一次低",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-c",
+                "alt": "水线从左到右一次比一次低"
+              }
+            }
+          }
+        },
+        {
+          "id": "rescue-steps-order",
+          "question": "球掉进池里了。你想用网捞出来，哪组图的顺序对？",
+          "skill": "retell-in-order",
+          "answer": [
+            "A"
+          ],
+          "analysis": "先看到可用的网，再动手，最后才取回球。",
+          "options": {
+            "A": {
+              "label": "落水、看到网、动手捞、取回球",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-a",
+                "alt": "落水、看到网、动手捞、取回球"
+              }
+            },
+            "B": {
+              "label": "看到网、球落水、动手捞、取回球",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-b",
+                "alt": "看到网、球落水、动手捞、取回球"
+              }
+            },
+            "C": {
+              "label": "球落水、取回球、看网、动手捞",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-c",
+                "alt": "球落水、取回球、看网、动手捞"
+              }
+            }
+          }
+        },
+        {
+          "id": "action-and-result",
+          "question": "要看见怎样捞、捞成了什么，选哪两幅图？",
+          "skill": "retell-in-order",
+          "answer": [
+            "C"
+          ],
+          "analysis": "一幅看得出怎样做，另一幅看得出做成了什么。",
+          "options": {
+            "A": {
+              "label": "球落水、看见网",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-a",
+                "alt": "球落水、看见网"
+              }
+            },
+            "B": {
+              "label": "看见网、球在网里已经取回",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-b",
+                "alt": "看见网、球在网里已经取回"
+              }
+            },
+            "C": {
+              "label": "用网去兜球、网把球取回",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-c",
+                "alt": "用网去兜球、网把球取回"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "closing",
+      "type": "slide",
+      "title": "把发现带回纸书",
+      "template": "summary",
+      "data": {
+        "title": "把发现带回纸书",
+        "items": [
+          "先观察困难",
+          "再讲办法",
+          "最后说结果",
+          "读纸书，纸上练"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "say": "放映结束啦。今天我们用三步，把一个故事讲清楚了。"
+        },
+        {
+          "spotlight": "item-1"
+        },
+        {
+          "say": "遇到困难，先看水在哪儿、口有多窄。"
+        },
+        {
+          "spotlight": "item-2"
+        },
+        {
+          "say": "找到小石子，说明每次放几颗、往哪里放。"
+        },
+        {
+          "spotlight": "item-3"
+        },
+        {
+          "say": "看到水线从低到高，就能解释后来为什么喝到了。"
+        },
+        {
+          "say": "你也可以试着用上渐渐，说说你看到了怎样的变化。"
+        },
+        {
+          "spotlight": "item-4"
+        },
+        {
+          "say": "请打开五四制语文书第九十七和第九十八页。"
+        },
+        {
+          "say": "翻到第九十七页第一段，找以“但是”开头的长句。"
+        },
+        {
+          "say": "读到“水不多”和“瓶口又小”，这两个原因后面各停一下。"
+        },
+        {
+          "say": "先读通长句，再按顺序出声读三个自然段。家人听完再提醒。"
+        },
+        {
+          "say": "然后合上书，讲清放了什么、水面怎么变、为什么喝着了。"
+        },
+        {
+          "say": "把只、石、多、办、出各写一个，请家人留意顺序和位置。"
+        }
+      ]
+    }
+  ]
+}

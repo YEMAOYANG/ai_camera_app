@@ -11,7 +11,10 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 from content.courseware_release import build_release
-from content.textbook_catalog import canonical, digest
+from content.textbook_catalog import (
+    PERIOD_GROUP_PIN, canonical, digest, publication_directory_aliases, reviewed_directory_period_group,
+    lesson_release_aliases,
+)
 from repositories.textbook_repository import TextbookRepository
 from services.courseware_publish_service import CoursewarePublishService
 from tests.test_courseware_release import sample_inputs, refresh_receipts, waive_g7
@@ -382,6 +385,150 @@ class CoursewarePublishDatabaseTests(unittest.TestCase):
         for apply in (False, True):
             with self.subTest(apply=apply), self.assertRaisesRegex(ValueError, 'directory_alias_conflict'):
                 self.service.publish(self.lesson, apply=apply)
+
+    def _reviewed_period_group(self):
+        manifest = self.inputs['manifest']
+        unit = manifest['units'][0]
+        members = [lesson['nodeId'] for lesson in unit['lessons'][:2]]
+        group = {'editionId': manifest['editionId'], 'revisionId': manifest['revisionId'],
+            'alignmentManifestSha256': digest(manifest), 'unitId': unit['unitId'],
+            'officialDirectoryResourceId': manifest['source']['resourceId'], 'nodeIds': members,
+            'officialTeachingMaterialId': 'verified-book', 'reviewedSourceSha256': 'a' * 64,
+            'reviewedBy': 'official-source-reviewer',
+            'officialPeriods': [{'nodeId': member, 'periodIndex': index,
+                'activityId': f'verified-activity-{index}', 'activitySha256': f'{index:064x}',
+                'officialTeachingMaterialId': 'verified-book', 'planSha256': f'{2 * index:064x}',
+                'planLocation': 'Teaching plan page 1, course heading'}
+                for index, member in enumerate(members, 1)]}
+        return manifest, group, members
+
+    def test_reviewed_period_aliases_require_primary_with_full_aliases_in_empty_directory(self):
+        from services.textbook_directory_access import published_node_directory_entries, published_release
+
+        manifest, group, (first, second) = self._reviewed_period_group()
+        identity = self.inputs['identity']
+        with patch('content.textbook_catalog.directory_period_groups', return_value=(group,)):
+            identity['nodeId'] = second
+            for apply in (False, True):
+                write_lesson(self.lesson, self.inputs)
+                with self.assertRaisesRegex(ValueError, 'directory_period_group_primary_required'):
+                    self.service.publish(self.lesson, apply=apply)
+            identity['nodeId'] = first
+            write_lesson(self.lesson, self.inputs)
+            with self.assertRaisesRegex(ValueError, 'directory_aliases_invalid'):
+                self.service.publish(self.lesson)
+            identity['directoryAliasNodeIds'] = [second]
+            identity[PERIOD_GROUP_PIN] = digest(group)
+            write_lesson(self.lesson, self.inputs)
+            with self.assertRaisesRegex(ValueError, 'directory_period_group_pin_server_generated'):
+                self.service.publish(self.lesson)
+            del identity[PERIOD_GROUP_PIN]
+
+            result = self.publish('1')
+            child = {'grade_code': manifest['gradeCode']}
+            entries = published_node_directory_entries(self.repo, child,
+                self.repo.directory_builds(self.db, manifest['editionId'], manifest['revisionId']), manifest)
+            for member in (first, second):
+                self.assertEqual(entries[member][0]['content_key'], result['contentKey'])
+            _, release, _, _ = published_release(self.repo, self.db, result['contentKey'], child)
+            self.assertEqual(release['classroomId'], result['classroomId'])
+            row = self.repo.get_build(self.db, result['contentKey'])
+            frozen_identity = self.repo.parse(row['input_json'])['identity']
+            self.assertEqual(frozen_identity[PERIOD_GROUP_PIN], digest(group))
+            with self.assertRaisesRegex(ValueError, 'directory_aliases_invalid'):
+                lesson_release_aliases(manifest, first, {**frozen_identity, PERIOD_GROUP_PIN: '0' * 64})
+            self.assertEqual(self.db.execute('SELECT COUNT(*) AS count FROM learning_courses').fetchone()['count'], 1)
+            self.assertFalse(self.publish('1')['created'])
+
+    def test_reviewed_period_aliases_preserve_an_existing_independent_publication(self):
+        from services.textbook_directory_access import published_release
+
+        manifest, group, (first, second) = self._reviewed_period_group()
+        for published in (first, second):
+            with self.subTest(published=published):
+                self.inputs['identity']['nodeId'] = published
+                result = self.publish('1')
+                with patch('content.textbook_catalog.directory_period_groups', return_value=(group,)):
+                    self.inputs['identity'].update(nodeId=first, directoryAliasNodeIds=[second])
+                    write_lesson(self.lesson, self.inputs)
+                    with self.assertRaisesRegex(ValueError, 'directory_alias_conflict'):
+                        self.service.publish(self.lesson)
+                    _, release, _, _ = published_release(self.repo, self.db, result['contentKey'],
+                        {'grade_code': manifest['gradeCode']})
+                    self.assertEqual(release['classroomId'], result['classroomId'])
+                del self.inputs['identity']['directoryAliasNodeIds']
+
+    def test_reviewed_period_group_keeps_frozen_pin_readable_after_metadata_correction(self):
+        from services.textbook_directory_access import published_node_directory_entries, published_release
+
+        manifest, initial, (first, second) = self._reviewed_period_group()
+        previous_pin = digest(initial)
+        self.inputs['identity']['directoryAliasNodeIds'] = [second]
+        with patch('content.textbook_catalog.directory_period_groups', return_value=(initial,)):
+            published = self.publish('1')
+
+        current = deepcopy(initial)
+        current['reviewedBy'] = 'corrected-reviewer'
+        current['officialPeriods'][0]['planLocation'] += ', line 4'
+        current_pin = digest(current)
+        self.assertNotEqual(current_pin, previous_pin)
+        child = {'grade_code': manifest['gradeCode']}
+        old_identity = {PERIOD_GROUP_PIN: previous_pin, 'directoryAliasNodeIds': [second]}
+        with patch('content.textbook_catalog.directory_period_groups', return_value=(current,)):
+            for history in ({}, {previous_pin: current}):
+                with patch('content.textbook_catalog.directory_period_group_history', return_value=history):
+                    with self.assertRaisesRegex(ValueError, 'directory_aliases_invalid'):
+                        lesson_release_aliases(manifest, first, old_identity)
+                    with self.assertRaisesRegex(ValueError, 'directory_(alias_conflict|period_group_invalid)'):
+                        self.service.publish(self.lesson)
+            with patch('content.textbook_catalog.directory_period_group_history',
+                    return_value={previous_pin: initial}):
+                entries = published_node_directory_entries(self.repo, child,
+                    self.repo.directory_builds(self.db, manifest['editionId'], manifest['revisionId']), manifest)
+                self.assertEqual(entries[second][0]['content_key'], published['contentKey'])
+                _, release, _, _ = published_release(self.repo, self.db, published['contentKey'], child)
+                self.assertEqual(release['classroomId'], published['classroomId'])
+                with self.assertRaisesRegex(ValueError, 'directory_period_group_invalid'):
+                    lesson_release_aliases({**manifest, 'revisionId': 'another-revision'}, first, old_identity)
+                with self.assertRaisesRegex(ValueError, 'directory_aliases_invalid'):
+                    lesson_release_aliases(manifest, first, {**old_identity, 'directoryAliasNodeIds': []})
+                revised = self.publish('2')
+                prepared = self.repo.get_build(self.db, revised['contentKey'])
+                identity = self.repo.parse(prepared['input_json'])['identity']
+                self.assertEqual(identity[PERIOD_GROUP_PIN], current_pin)
+                self.assertEqual(lesson_release_aliases(manifest, first, old_identity), (second,))
+                self.assertEqual(lesson_release_aliases(manifest, first, identity), (second,))
+
+    def test_reviewed_period_group_rejects_wrong_scope_order_source_and_overlap(self):
+        manifest, group, (first, second) = self._reviewed_period_group()
+        reverse = deepcopy(group)
+        reverse['nodeIds'].reverse()
+        book = deepcopy(group)
+        book['officialPeriods'][1]['officialTeachingMaterialId'] = 'another-book'
+        evidence = deepcopy(group)
+        evidence['officialPeriods'].pop()
+        reordered = deepcopy(manifest)
+        separator = deepcopy(reordered['units'][0]['lessons'][0])
+        separator['nodeId'] = 'intervening-node'
+        reordered['units'][0]['lessons'].insert(1, separator)
+        separate_unit = deepcopy(manifest)
+        separate_unit['units'].append({**deepcopy(separate_unit['units'][0]),
+            'unitId': 'another-unit', 'lessons': [separate_unit['units'][0]['lessons'].pop(1)]})
+        for candidate, groups in [
+            (manifest, ({**group, 'alignmentManifestSha256': '0' * 64},)),
+            (manifest, ({**group, 'unitId': 'foreign-unit'},)),
+            (manifest, (reverse,)), (manifest, (book,)), (manifest, (evidence,)),
+            (manifest, (group, group)),
+            (reordered, ({**group, 'alignmentManifestSha256': digest(reordered)},)),
+            (separate_unit, ({**group, 'alignmentManifestSha256': digest(separate_unit)},)),
+        ]:
+            with self.subTest(groups=groups), patch('content.textbook_catalog.directory_period_groups',
+                    return_value=groups), self.assertRaisesRegex(ValueError, 'directory_period_group_invalid'):
+                reviewed_directory_period_group(candidate, first)
+        with patch('content.textbook_catalog.directory_period_groups',
+                return_value=({**group, 'revisionId': 'another-revision'},)):
+            with self.assertRaisesRegex(ValueError, 'directory_aliases_invalid'):
+                publication_directory_aliases(manifest, first, {'directoryAliasNodeIds': [second]})
 
     def test_retires_only_same_node_and_counts_open_sessions(self):
         old = self.publish('1')

@@ -1,0 +1,1165 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "认识11～19",
+  "description": "一个十和几个一，连接计数、拨珠、读写、顺序和比较。",
+  "grade": 1,
+  "images": {
+    "digit-16": {
+      "file": "assets/digit-16.png"
+    },
+    "paper-estimate": {
+      "file": "assets/paper-estimate.png"
+    },
+    "digit-17": {
+      "file": "assets/digit-17.png"
+    },
+    "quiz-neighbor": {
+      "file": "assets/quiz-neighbor.png"
+    },
+    "digit-15": {
+      "file": "assets/digit-15.png"
+    },
+    "digit-14": {
+      "file": "assets/digit-14.png"
+    },
+    "same": {
+      "file": "assets/same.png"
+    },
+    "digit-11": {
+      "file": "assets/digit-11.png"
+    },
+    "digit-13": {
+      "file": "assets/digit-13.png"
+    },
+    "digit-12": {
+      "file": "assets/digit-12.png"
+    },
+    "series-17": {
+      "file": "assets/series-17.png"
+    },
+    "series-14": {
+      "file": "assets/series-14.png"
+    },
+    "form-two-sums": {
+      "file": "assets/form-two-sums.png"
+    },
+    "quantity-18": {
+      "file": "assets/quantity-18.png"
+    },
+    "series-11": {
+      "file": "assets/series-11.png"
+    },
+    "compare-four-eight": {
+      "file": "assets/compare-four-eight.png"
+    },
+    "quantity-19": {
+      "file": "assets/quantity-19.png"
+    },
+    "number-distance": {
+      "file": "assets/number-distance.png"
+    },
+    "quiz-near": {
+      "file": "assets/quiz-near.png"
+    },
+    "quantity-17": {
+      "file": "assets/quantity-17.png"
+    },
+    "left": {
+      "file": "assets/left.png"
+    },
+    "quantity-16": {
+      "file": "assets/quantity-16.png"
+    },
+    "quantity-14": {
+      "file": "assets/quantity-14.png"
+    },
+    "quantity-15": {
+      "file": "assets/quantity-15.png"
+    },
+    "quantity-11": {
+      "file": "assets/quantity-11.png"
+    },
+    "quantity-12": {
+      "file": "assets/quantity-12.png"
+    },
+    "number-order": {
+      "file": "assets/number-order.png"
+    },
+    "quantity-13": {
+      "file": "assets/quantity-13.png"
+    },
+    "count-eleven": {
+      "file": "assets/count-eleven.png"
+    },
+    "one-ten": {
+      "file": "assets/one-ten.png"
+    },
+    "quiz-compare": {
+      "file": "assets/quiz-compare.png"
+    },
+    "digit-19": {
+      "file": "assets/digit-19.png"
+    },
+    "digit-18": {
+      "file": "assets/digit-18.png"
+    },
+    "right": {
+      "file": "assets/right.png"
+    },
+    "quiz-count": {
+      "file": "assets/quiz-count.png"
+    },
+    "quiz-abacus": {
+      "file": "assets/quiz-abacus.png"
+    },
+    "market": {
+      "file": "assets/market.png"
+    },
+    "trail": {
+      "file": "assets/trail.png"
+    },
+    "traveler": {
+      "file": "assets/traveler.png"
+    },
+    "token-award": {
+      "file": "assets/token-award.png"
+    },
+    "eleven-pieces": {
+      "file": "assets/eleven-pieces.png"
+    },
+    "eleven-rods": {
+      "file": "assets/eleven-rods.png"
+    },
+    "sixteen-pieces": {
+      "file": "assets/sixteen-pieces.png"
+    },
+    "sixteen-rods": {
+      "file": "assets/sixteen-rods.png"
+    }
+  },
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "以清楚可见的圆片、数位和等距格说明十几，每步先让孩子找到真实参照。"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "十个一可以合成一个十",
+      "data": {
+        "title": "十个一可以合成一个十",
+        "picture": "one-ten",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先看左半边。每个圆片都是一个一。"
+        },
+        {
+          "say": "从上排的左边开始，一片只数一次。"
+        },
+        {
+          "say": "上面五个，下面接着数到十。"
+        },
+        {
+          "say": "再看右半边，还是那十片，只多了一个框。"
+        },
+        {
+          "say": "不必把右边数成一个圆片。它是一个十。"
+        },
+        {
+          "say": "十个一合在一起，数量没变，只是换了数法。"
+        },
+        {
+          "say": "用手边的圆片摆一遍，再用手给它们圈成一组。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "一框十个，再数框外的一个",
+      "data": {
+        "title": "一框十个，再数框外的一个",
+        "picture": "count-eleven",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左边，这次不先圈，从第一片连续数到最后。"
+        },
+        {
+          "say": "两排各有五片，最下面还有一片，一共有十一片。"
+        },
+        {
+          "say": "再看右边，把先数出的十片用一个框围住。"
+        },
+        {
+          "say": "框外只有一片。先报十，再接着数十一就行。"
+        },
+        {
+          "say": "左右两种摆法，最后都数到十一。"
+        },
+        {
+          "say": "框里的十片不能再逐片加一次，框外的一片也不能漏。"
+        },
+        {
+          "say": "一个十和一个一合起来是十一。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "template": "two-columns",
+      "title": "同样的一个，放到不同的位置",
+      "data": {
+        "title": "同样的一个，放到不同的位置",
+        "left": {
+          "heading": "左图",
+          "body": "圆片"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "拨珠"
+        },
+        "left_picture": "eleven-pieces",
+        "right_picture": "eleven-rods",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                45,
+                183,
+                442,
+                214
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                442,
+                214
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图，一框是十片，框外是一片。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边有两根杆。先看左杆，也就是十位。"
+        },
+        {
+          "say": "左杆的一颗珠对应整个框，所以它表示十。"
+        },
+        {
+          "say": "右杆是个位。它的一颗珠只对应那片散片。"
+        },
+        {
+          "say": "在十位下面写一，在个位下面也写一。"
+        },
+        {
+          "say": "合写成十一。左边的一表示一个十，右边的一是一个一。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "回到左图下边。十一等于十加一，说的是这组圆片。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "十位不变，个位一点点增加",
+      "data": {
+        "title": "十位不变，个位一点点增加",
+        "picture": "series-11",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左图是刚学过的十一，看看有几个框外散片。"
+        },
+        {
+          "say": "往中间看，一框十片不动，框外添了一片。"
+        },
+        {
+          "say": "框外从一个变成两个，合起来十二。"
+        },
+        {
+          "say": "计数器上也只给右边的个位添一颗。"
+        },
+        {
+          "say": "右图又多了一片，所以右杆有三颗，读十三。"
+        },
+        {
+          "say": "三图的左杆始终只有一颗，它一直表示一个十。"
+        },
+        {
+          "say": "每次只添一个一，写下的整个数就大一。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "十四、十五、十六也这样表示",
+      "data": {
+        "title": "十四、十五、十六也这样表示",
+        "picture": "series-14",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "接着看。这三个数都有一个相同的十。"
+        },
+        {
+          "say": "左图框外四片，右杆四颗，十和四合起来读十四。"
+        },
+        {
+          "say": "中间多一片，右杆添到五颗，读十五。"
+        },
+        {
+          "say": "再添一片，右杆六颗，读十六。"
+        },
+        {
+          "say": "写数时先看左杆写一，再看右杆写几。"
+        },
+        {
+          "say": "十位的一个十仍没有动，变化的是个位。"
+        },
+        {
+          "say": "把每幅图的框外散片、右杆珠和写下的个位一一对照。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "从十七数到十九",
+      "data": {
+        "title": "从十七数到十九",
+        "picture": "series-17",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左边。同一框十个，框外一共有七片。"
+        },
+        {
+          "say": "左杆一颗，右杆七颗。写成十七。"
+        },
+        {
+          "say": "中间框外有八片，右杆也有八颗，读十八。"
+        },
+        {
+          "say": "右边再添一片，个位有九颗，读十九。"
+        },
+        {
+          "say": "记住不是所有珠子一起逐颗数，先看每一根杆的单位。"
+        },
+        {
+          "say": "十一到十九的十位都写一。它们都有一个十。"
+        },
+        {
+          "say": "再看看框外有几个一，数字右边就写几。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "type": "slide",
+      "template": "two-columns",
+      "title": "从十六回到珠子和散片",
+      "data": {
+        "title": "从十六回到珠子和散片",
+        "left": {
+          "heading": "左图",
+          "body": "写数"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "拨珠"
+        },
+        "left_picture": "sixteen-pieces",
+        "right_picture": "sixteen-rods",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                45,
+                183,
+                442,
+                214
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                442,
+                214
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先看左图上边的十六。左边的一记在十位。"
+        },
+        {
+          "say": "右边的六记在个位，表示六个一。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "反过来画计数器，给左杆拨一颗，给右杆拨六颗。"
+        },
+        {
+          "say": "左杆不能拨十颗，因为一颗本来就代表一个十。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "回到左图下边，框里十片，框外六片，合起来还是十六。"
+        },
+        {
+          "say": "十六可以写成十加六。也可以一片一片数成十六片。"
+        },
+        {
+          "say": "你可在纸上写一个十六，再请大人指一指哪个是一十。"
+        }
+      ]
+    },
+    {
+      "key": "p12",
+      "title": "听数找一个十和几个一",
+      "type": "interactive",
+      "page": "quantity",
+      "widgetType": "phaser",
+      "startImage": "market",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先听我说十三。十三里面有一个十，还有三个一。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "看点卡。小框里的十就是一个十，框外的点才会不同。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "框外三个的卡在中间。发射器正朝着它，按发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才配成的是一个十和框外的三个点。"
+        },
+        {
+          "say": "碰对的点卡已经退下。再听下一个数，从框外重新数。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "轮到你。先听数，再数框外点，最后发射。"
+        },
+        {
+          "say": "先想这个数是一个十和几个一。"
+        },
+        {
+          "say": "只数框外的点，框里已经有十个。"
+        },
+        {
+          "say": "这一关各张点卡已经找齐。"
+        },
+        {
+          "say": "请找表示十二的点卡。"
+        },
+        {
+          "say": "请找表示十四的点卡。"
+        },
+        {
+          "say": "请找表示十五的点卡。"
+        },
+        {
+          "say": "请找表示十六的点卡。"
+        },
+        {
+          "say": "请找表示十七的点卡。"
+        },
+        {
+          "say": "请找表示十九的点卡。"
+        }
+      ],
+      "gameAudio": {
+        "hint": "p12-13",
+        "retry": "p12-14",
+        "praise": "p12-15",
+        "heard-12": "p12-16",
+        "heard-14": "p12-17",
+        "heard-15": "p12-18",
+        "heard-16": "p12-19",
+        "heard-17": "p12-20",
+        "heard-19": "p12-21"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p08",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "等距数线上，从十接着找",
+      "data": {
+        "title": "等距数线上，从十接着找",
+        "picture": "number-order",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看上排数线，相邻刻线之间一样长。"
+        },
+        {
+          "say": "零开始往右，越往右数越大。十一到十九都在十的右边。"
+        },
+        {
+          "say": "十往右一格到十一，再一格到十二。每次多一。"
+        },
+        {
+          "say": "从十九往左读，十八、十七、十六，每格少一。"
+        },
+        {
+          "say": "也可以隔一格读，十一、十三、十五、十七、十九。"
+        },
+        {
+          "say": "下排空格前面一个是十二，后面一个是十四。"
+        },
+        {
+          "say": "空格填十三。再用同样的方法找到十六与十八之间的数。"
+        }
+      ]
+    },
+    {
+      "key": "p13",
+      "title": "向右跳，接着数",
+      "type": "interactive",
+      "page": "order",
+      "widgetType": "phaser",
+      "startImage": "trail",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先看左边的起点。起点牌是十一，它不算下一块。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "十一右边接着是十二。先辨清两个数字，再找相邻的台。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用右键向右，用跳跃键跳。看我跳到十二。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才从十一跳到了十二。向右一台，数就多一。"
+        },
+        {
+          "say": "走到一台再想它的下一个数，不能跳过接着的数。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "换到你的起点。看上方当前起点牌，再向右接着数。"
+        },
+        {
+          "say": "先看脚下刚走对的是几，再想它的下一个。"
+        },
+        {
+          "say": "从目前这个数向右多一，看清相邻牌再跳。"
+        },
+        {
+          "say": "这一关的数已经按顺序走完。"
+        },
+        {
+          "say": "这一关从十四出发，向右接着数。"
+        },
+        {
+          "say": "这一关从十六出发，向右接着数。"
+        },
+        {
+          "say": "这一关从十五出发，向右接着数。"
+        }
+      ],
+      "gameAudio": {
+        "hint": "p13-13",
+        "retry": "p13-14",
+        "praise": "p13-15",
+        "base-14": "p13-16",
+        "base-16": "p13-17",
+        "base-15": "p13-18"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p09",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "哪边离得近，数中间的格",
+      "data": {
+        "title": "哪边离得近，数中间的格",
+        "picture": "number-distance",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看上条线。十二往左走到十，跨两个绿格。"
+        },
+        {
+          "say": "十二往右走到十九，跨七个黄格。"
+        },
+        {
+          "say": "同一条线每个格一样长，不能把起点刻线也数成一格。"
+        },
+        {
+          "say": "两格比七格少，所以十二离十更近。"
+        },
+        {
+          "say": "看下条线，这回从十七出发，向右到十九只跨两个绿格。"
+        },
+        {
+          "say": "再从十七向左到十，黄格要跨七个。"
+        },
+        {
+          "say": "同一对参照，换了起点，哪个更近就可能改变。"
+        }
+      ]
+    },
+    {
+      "key": "p10",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "两个十几，先比十再比一",
+      "data": {
+        "title": "两个十几，先比十再比一",
+        "picture": "compare-four-eight",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看上面两组，左图和右图的框里都是十片。"
+        },
+        {
+          "say": "一样的框内十片先不用再比。"
+        },
+        {
+          "say": "只数框外，左边四片，右边八片。"
+        },
+        {
+          "say": "所以十四小于十八。右边框外多了四片。"
+        },
+        {
+          "say": "下边也能验证。两根十位杆都一颗，可以直接比较个位。"
+        },
+        {
+          "say": "左边个位四颗，右边个位八颗，结论和刚才一样。"
+        },
+        {
+          "say": "用相同理由，你也可以比较十五和十九。"
+        }
+      ]
+    },
+    {
+      "key": "p11",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "十加几，也能把几放前面",
+      "data": {
+        "title": "十加几，也能把几放前面",
+        "picture": "form-two-sums",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左图，框里一个十，框外三个一。"
+        },
+        {
+          "say": "十和三合起来是十三，可以写成十三等于十加三。"
+        },
+        {
+          "say": "看右图，散着的七片画在框的左边。"
+        },
+        {
+          "say": "先写七，再加上框里一个十，就是十七。"
+        },
+        {
+          "say": "先说散片，也要把整个十框算进去。"
+        },
+        {
+          "say": "两式里都有一个十和几个一，所以得数都是十几。"
+        },
+        {
+          "say": "自己摆一个新的十几，按你说的顺序写下一个算式。"
+        }
+      ]
+    },
+    {
+      "key": "p14",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "先估一估，再用手数一数",
+      "data": {
+        "title": "先估一估，再用手数一数",
+        "picture": "paper-estimate",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图上三叠纸从薄到厚。左边十张，右边十八张。"
+        },
+        {
+          "say": "请在大人旁边真的数出十张同样的纸，轻轻捏一捏。"
+        },
+        {
+          "say": "再数十八张，和那十张摆在一起，比较厚薄。"
+        },
+        {
+          "say": "中间问号这一小叠要估出十四张。先取一小叠，不先数。"
+        },
+        {
+          "say": "再一张一张数。如果比十四多，就拿掉多出来的。"
+        },
+        {
+          "say": "如果还没到十四，就接着添。实际数完再说接近吗。"
+        },
+        {
+          "say": "回家找十几件物品。先圈十再数余量，讲给家人听。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "title": "换图试一试",
+      "type": "quiz",
+      "intro": [
+        "听清问题，再从图片里选答案。"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "这张新点卡里，框里的和框外的合起来是几？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-count",
+            "alt": "本题数量图"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-13",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-15",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-16",
+                "alt": "选项图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "框里有十片，框外五片。一十和五个一合起来是十五。",
+          "skill": "新排列按十和一数组合"
+        },
+        {
+          "id": "q2",
+          "question": "左杆是十位，右杆是个位。图里的计数器表示几？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-abacus",
+            "alt": "本题数量图"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-17",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-19",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-11",
+                "alt": "选项图"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "左杆一颗表示一十，右杆七颗表示七个一，合成十七。",
+          "skill": "按数位读数"
+        },
+        {
+          "id": "q3",
+          "question": "从十开始往右读，这个空格应该写几？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-neighbor",
+            "alt": "本题数量图"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-18",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-15",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-16",
+                "alt": "选项图"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "十五往右一格是十六，十六往右一格是十七。",
+          "skill": "等距数线补缺"
+        },
+        {
+          "id": "q4",
+          "question": "两边都先圈了十片。哪一边其实更多？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-compare",
+            "alt": "本题数量图"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "left",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "right",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "same",
+                "alt": "选项图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "左边两个散片，右边五个散片，两框相同，所以右边更多。",
+          "skill": "同十位比较余量"
+        },
+        {
+          "id": "q5",
+          "question": "从红点下面的数出发，走到哪个数用的格数最少？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-near",
+            "alt": "本题数量图"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-15",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-11",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-18",
+                "alt": "选项图"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "红点在十四上方。到十五一格，到十一三格，到十八四格。",
+          "skill": "按等距单位计算远近"
+        }
+      ]
+    }
+  ]
+}

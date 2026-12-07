@@ -1,0 +1,1110 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "我们的教室",
+  "description": "观察方向、相对位置和生活里的布置",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "带领学生先定朝向，再用明确参照描述教室、标志和家里的位置。"
+    }
+  },
+  "images": {
+    "actor-and-stairs": {
+      "file": "assets/actor-and-stairs.png"
+    },
+    "arrow-left": {
+      "file": "assets/arrow-left.png"
+    },
+    "arrow-right": {
+      "file": "assets/arrow-right.png"
+    },
+    "arrow-up": {
+      "file": "assets/arrow-up.png"
+    },
+    "board-plan": {
+      "file": "assets/board-plan.png"
+    },
+    "board-revised": {
+      "file": "assets/board-revised.png"
+    },
+    "front-wall": {
+      "file": "assets/front-wall.png"
+    },
+    "home-sketch": {
+      "file": "assets/home-sketch.png"
+    },
+    "home": {
+      "file": "assets/home.png"
+    },
+    "icon-cat": {
+      "file": "assets/icon-cat.png"
+    },
+    "icon-duck": {
+      "file": "assets/icon-duck.png"
+    },
+    "icon-fox": {
+      "file": "assets/icon-fox.png"
+    },
+    "icon-frame": {
+      "file": "assets/icon-frame.png"
+    },
+    "icon-lamp": {
+      "file": "assets/icon-lamp.png"
+    },
+    "icon-plant": {
+      "file": "assets/icon-plant.png"
+    },
+    "lanes": {
+      "file": "assets/lanes.png"
+    },
+    "neutral-game": {
+      "file": "assets/neutral-game.png"
+    },
+    "new-home": {
+      "file": "assets/new-home.png"
+    },
+    "new-queue": {
+      "file": "assets/new-queue.png"
+    },
+    "new-turn": {
+      "file": "assets/new-turn.png"
+    },
+    "new-wall": {
+      "file": "assets/new-wall.png"
+    },
+    "queue": {
+      "file": "assets/queue.png"
+    },
+    "rear-wall-and-turn": {
+      "file": "assets/rear-wall-and-turn.png"
+    },
+    "relation-above": {
+      "file": "assets/relation-above.png"
+    },
+    "relation-below": {
+      "file": "assets/relation-below.png"
+    },
+    "relation-level": {
+      "file": "assets/relation-level.png"
+    },
+    "room-map": {
+      "file": "assets/room-map.png"
+    },
+    "turn-left": {
+      "file": "assets/turn-left.png"
+    },
+    "turn-right": {
+      "file": "assets/turn-right.png"
+    },
+    "turn-straight": {
+      "file": "assets/turn-straight.png"
+    },
+    "result-star": {
+      "file": "assets/result-star.png"
+    },
+    "delivery-card": {
+      "file": "assets/delivery-card.png"
+    },
+    "delivery-clock": {
+      "file": "assets/delivery-clock.png"
+    },
+    "delivery-lamp": {
+      "file": "assets/delivery-lamp.png"
+    },
+    "delivery-plant": {
+      "file": "assets/delivery-plant.png"
+    },
+    "delivery-frame": {
+      "file": "assets/delivery-frame.png"
+    },
+    "home-sketch-revised": {
+      "file": "assets/home-sketch-revised.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "先在中间，再看四面墙",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先在中间，再看四面墙",
+        "picture": "room-map",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先站在教室中间，面朝黑板。看小人脚底的箭头。"
+        },
+        {
+          "say": "箭头指向他看的地方。"
+        },
+        {
+          "say": "他面前是前墙，背后是后墙。左手边有窗，右手边有门。"
+        },
+        {
+          "say": "先说中间的桌子。"
+        },
+        {
+          "say": "再按前、右、后、左看四面墙。"
+        },
+        {
+          "say": "绕一圈，每面墙都能说到。"
+        },
+        {
+          "say": "先说你面朝哪面墙，再看墙上的物品。"
+        },
+        {
+          "say": "要是人站原地转过身，他面前换成后墙。"
+        },
+        {
+          "say": "教室的后墙还在原地。"
+        },
+        {
+          "say": "顺图指一次，先中间，再走到你刚刚还没说过的一面墙。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "面对前墙，先找参照",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "面对前墙，先找参照",
+        "picture": "front-wall",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这张图是人面朝前墙时看到的样子。"
+        },
+        {
+          "say": "先指中间那块黑板，我们从它说起。"
+        },
+        {
+          "say": "黑板上方有一只钟。找到钟再往下看，下面是黑板。"
+        },
+        {
+          "say": "物品都没动。刚才从黑板说起说上面。"
+        },
+        {
+          "say": "这次从钟说起说下面。"
+        },
+        {
+          "say": "从黑板往左看是图卡，往右看是红音箱。"
+        },
+        {
+          "say": "如果从红音箱说起，对着同一面墙，黑板便在它的左边。"
+        },
+        {
+          "say": "挑一对物品说给大人听。先报参照物的名字。"
+        },
+        {
+          "say": "再说另一件物品在它哪儿。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "转身看后墙，重新定左右",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "转身看后墙，重新定左右",
+        "picture": "rear-wall-and-turn",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "小人刚才朝着前墙，现在转过身面对后墙。看他脚下。"
+        },
+        {
+          "say": "两次的箭头方向相反。"
+        },
+        {
+          "say": "教室的前墙和后墙各自在原地。变化的是人面朝哪一面。"
+        },
+        {
+          "say": "面朝后墙时，从活动板说起，绿色画框在左。"
+        },
+        {
+          "say": "橙色作品袋在右。"
+        },
+        {
+          "say": "不改变朝向，换作品袋当参照。活动板在作品袋左边。"
+        },
+        {
+          "say": "再看小人转身前后的两只手。"
+        },
+        {
+          "say": "他的左手换到了房间的另一侧。"
+        },
+        {
+          "say": "说位置时先说你朝哪里。换墙重新看。"
+        },
+        {
+          "say": "再说哪件东西在参照物哪一边。"
+        }
+      ]
+    },
+    {
+      "key": "p11",
+      "title": "瞄准墙面图卡",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "wall-bay",
+      "startImage": "neutral-game",
+      "script": [
+        {
+          "say": "先听口令，再让弹珠碰对图卡。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "听到让钟在黑板上边，先认出作为参照的长黑板。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "看到钟和黑板排成一列，再比钟是在上还是在下。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "钟在黑板上面的图卡在中间。看我瞄准。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看中间的小星记号。它记录刚才的命中。"
+        },
+        {
+          "say": "每发一次，仍用当前听到的方位找目标。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先试刚才这一步。下次换口令要重新找。"
+        },
+        {
+          "say": "先停一下，认出图中的长黑板。"
+        },
+        {
+          "say": "以黑板为参照，再看钟在哪儿。"
+        },
+        {
+          "say": "这一轮的图卡都找到了。"
+        },
+        {
+          "say": "请找钟在黑板上边的图卡。"
+        },
+        {
+          "say": "请找钟在黑板下边的图卡。"
+        },
+        {
+          "say": "请找钟和黑板在同一排的图卡。"
+        }
+      ],
+      "gameAudio": {
+        "hint": "p11-14",
+        "help": "p11-15",
+        "praise": "p11-16",
+        "above": "p11-17",
+        "below": "p11-18",
+        "level": "p11-19"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p04",
+      "title": "板报先想、画，再说给伙伴听",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "板报先想、画，再说给伙伴听",
+        "picture": "board-plan",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "想布置一块活动板，先想要用什么。我选一张剪纸。"
+        },
+        {
+          "say": "一张画和一只作品袋。"
+        },
+        {
+          "say": "这次让剪纸在中间当参照。我要把画放在它左边。"
+        },
+        {
+          "say": "作品袋放在右边。"
+        },
+        {
+          "say": "接着画个小草稿。用三种不同形状代表三件作品。"
+        },
+        {
+          "say": "先定中间再排两侧。"
+        },
+        {
+          "say": "看草稿，再说一遍：画在剪纸左边，袋在剪纸右边。"
+        },
+        {
+          "say": "把话说完整，伙伴闭着眼听。"
+        },
+        {
+          "say": "也知道你从哪件东西开始说。"
+        },
+        {
+          "say": "现在可以在纸上画你自己的版面，把三件东西换掉。"
+        },
+        {
+          "say": "再说左右或上下。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "title": "听清建议，再画一版",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "听清建议，再画一版",
+        "picture": "board-revised",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "伙伴看过草稿，提议让画的下边空出来。"
+        },
+        {
+          "say": "这样以后还可以贴别的作品。"
+        },
+        {
+          "say": "我先听清参照是谁。是那张画，而不是中间的剪纸。"
+        },
+        {
+          "say": "看前后的两幅草稿。我把空位留在画的下边。"
+        },
+        {
+          "say": "让别的作品仍在原来的位置。"
+        },
+        {
+          "say": "当伙伴问怎么改过。"
+        },
+        {
+          "say": "我就指着画说：我在这张画下边留了位置。"
+        },
+        {
+          "say": "如果两个人意见不同，先各说清参照和方向。"
+        },
+        {
+          "say": "再比较两份草稿。"
+        },
+        {
+          "say": "可以跟伙伴轮流讲和改。在纸上想好后。"
+        },
+        {
+          "say": "再由大家挑选和实际布置。"
+        }
+      ]
+    },
+    {
+      "key": "p12",
+      "title": "从参照桌取卡送卡",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "board-delivery",
+      "startImage": "neutral-game",
+      "script": [
+        {
+          "say": "送卡车先在下排取卡，再到上排送。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先找到带钟的桌。两排都有钟，取卡要看下边这一排。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "听到钟的左边，就在同一排往左看一格。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我用左箭头走到旁边，再按方框键取卡。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看右边小格。车已经取到卡了。"
+        },
+        {
+          "say": "再听后续口令，送到哪边要按上排的钟重新找。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先试刚才这一步。下次换口令要重新找。"
+        },
+        {
+          "say": "先弄清口令说的是哪一排。"
+        },
+        {
+          "say": "先用钟当参照，再在同一排看方向。"
+        },
+        {
+          "say": "这轮要取和要送的卡都完成了。"
+        },
+        {
+          "say": "下排，以钟为参照，去它左边取卡。"
+        },
+        {
+          "say": "下排，以钟为参照，去它右边取卡。"
+        },
+        {
+          "say": "上排，从钟往左找收件桌。"
+        },
+        {
+          "say": "上排，从钟往右找收件桌。"
+        }
+      ],
+      "gameAudio": {
+        "hint": "p12-14",
+        "help": "p12-15",
+        "praise": "p12-16",
+        "take-left": "p12-17",
+        "take-right": "p12-18",
+        "send-left": "p12-19",
+        "send-right": "p12-20"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p06",
+      "title": "在队伍里先找队首",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "在队伍里先找队首",
+        "picture": "queue",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看小队员一起朝哪个方向。"
+        },
+        {
+          "say": "箭头朝左，队伍一起朝左走。"
+        },
+        {
+          "say": "小旗旁边就是队首。"
+        },
+        {
+          "say": "队首是这支队伍最前面的那个人。先指他。"
+        },
+        {
+          "say": "从他开始数一。"
+        },
+        {
+          "say": "顺着同一列往后数，接下来是二，再后面是三。"
+        },
+        {
+          "say": "第三位拿着蓝色水杯。"
+        },
+        {
+          "say": "如果从队尾开始数，起头的人就换了。"
+        },
+        {
+          "say": "原来的人仍在原地。"
+        },
+        {
+          "say": "讲第几个时，把从哪一端数也讲出来。"
+        },
+        {
+          "say": "别人才能找到同一个人。"
+        },
+        {
+          "say": "换到一条真实队伍试一次。先找到队首。"
+        },
+        {
+          "say": "再说从前往后哪个人排第三。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "title": "用行动者自己的手定转向",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "用行动者自己的手定转向",
+        "picture": "actor-and-stairs",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两个人面对面站着。先看穿绿衣的人。"
+        },
+        {
+          "say": "这次只按他自己的方向说。"
+        },
+        {
+          "say": "他右手有个红点。对面的人看他时，红点在画面左边。"
+        },
+        {
+          "say": "请他往自己有红点的右手一侧转。"
+        },
+        {
+          "say": "画面的左边，正是他自己的右边。"
+        },
+        {
+          "say": "遇到人跟你迎面走来，各自按自己的右手一侧走。"
+        },
+        {
+          "say": "不跟着对面的人伸手。"
+        },
+        {
+          "say": "楼梯一来一去的人各靠自己的右边。"
+        },
+        {
+          "say": "所以走在两条不同的边。"
+        },
+        {
+          "say": "你可以站在大人对面试一试。先各找自己的右手。"
+        },
+        {
+          "say": "再转给对方看。"
+        }
+      ]
+    },
+    {
+      "key": "p08",
+      "title": "看同朝向的车道",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "看同朝向的车道",
+        "picture": "lanes",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看下边三辆车。车头都朝画面的上方。"
+        },
+        {
+          "say": "先沿车头向前看，定下我们看哪边。"
+        },
+        {
+          "say": "再看车道上较长的箭头。"
+        },
+        {
+          "say": "中间那支一直向前，所以中间是直行道。"
+        },
+        {
+          "say": "左边的箭头伸向左边，表示左转。"
+        },
+        {
+          "say": "右边的箭头伸向右边，表示右转。"
+        },
+        {
+          "say": "三辆车现在朝同一边。"
+        },
+        {
+          "say": "箭头告诉我们每条车道接下来怎么走。"
+        },
+        {
+          "say": "以后看指示图，先和大人一起定朝向。"
+        }
+      ]
+    },
+    {
+      "key": "p09",
+      "title": "在家中找新参照",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "在家中找新参照",
+        "picture": "home",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这间房间是老师的观察示例。"
+        },
+        {
+          "say": "先把手放在门边，从箭头方向看。"
+        },
+        {
+          "say": "上边一幅，灯在书架右边。"
+        },
+        {
+          "say": "看有凳腿的小凳，它在书架左边。"
+        },
+        {
+          "say": "如果从灯说起，书架在灯的左边。"
+        },
+        {
+          "say": "看下面的长桌，桌面上放着飞机模型。"
+        },
+        {
+          "say": "从飞机模型说起，桌子正好在它下面。"
+        },
+        {
+          "say": "请到你家一个安全的角落，选两件现有摆设。"
+        },
+        {
+          "say": "跟大人站同一边，说清你们面朝哪儿。"
+        },
+        {
+          "say": "先说参照物，再说另一件东西在哪边。"
+        },
+        {
+          "say": "让大人指给你看，听得对不对。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "title": "换幅图，听清方位",
+      "type": "quiz",
+      "intro": [
+        "听完再看图，试一试。"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "面对这面墙，钟的正下方是什么？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "从钟往下看，沿同一列是画框。",
+          "skill": "面对同一面墙按参照找上下",
+          "visual": {
+            "kind": "asset",
+            "image": "new-wall",
+            "alt": "位置图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "icon-plant",
+                "alt": "位置图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "icon-frame",
+                "alt": "位置图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "icon-lamp",
+                "alt": "位置图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question": "从队首往后数，谁排第二？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "先数队首一，再沿队伍找下一位小狐狸。",
+          "skill": "从指定起边找序位",
+          "visual": {
+            "kind": "asset",
+            "image": "new-queue",
+            "alt": "位置图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "icon-duck",
+                "alt": "位置图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "icon-cat",
+                "alt": "位置图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "icon-fox",
+                "alt": "位置图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question": "只看绿衣人的右手。他该往哪边转？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "绿衣人正朝你，他自己的右手最靠图的左边。",
+          "skill": "用行动者自己的左右手确定转向",
+          "visual": {
+            "kind": "asset",
+            "image": "new-turn",
+            "alt": "位置图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "turn-left",
+                "alt": "位置图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "turn-right",
+                "alt": "位置图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "turn-straight",
+                "alt": "位置图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q4",
+          "question": "以灯为参照，杯子在灯同排的哪边？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "将灯当参照，在同一排从灯往左能找到杯子。",
+          "skill": "用新布局找同排的相对位置",
+          "visual": {
+            "kind": "asset",
+            "image": "new-home",
+            "alt": "位置图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "arrow-up",
+                "alt": "位置图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "arrow-left",
+                "alt": "位置图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "arrow-right",
+                "alt": "位置图"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p10",
+      "title": "画房间，请人听一听",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "画房间，请人听一听",
+        "picture": "home-sketch",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "我从门边朝箭头方向看。"
+        },
+        {
+          "say": "先想好想放什么，再画一个简单草稿。"
+        },
+        {
+          "say": "我画了一张有抽屉的书桌。"
+        },
+        {
+          "say": "画个带提手的篮子，放在书桌左边。"
+        },
+        {
+          "say": "把有轮子的玩具车画在篮子上方的搁板上。"
+        },
+        {
+          "say": "我介绍时先说，我从门边朝屋里看。"
+        },
+        {
+          "say": "再说提篮在书桌左边。"
+        },
+        {
+          "say": "现在请伙伴对这个草稿提一个具体建议。"
+        }
+      ]
+    },
+    {
+      "key": "p10b",
+      "title": "听到建议，摆放哪里变了",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "听到建议，摆放哪里变了",
+        "picture": "home-sketch-revised",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "伙伴说，桌右边有一块空地。"
+        },
+        {
+          "say": "她建议把玩具车放到桌子右边。"
+        },
+        {
+          "say": "看两幅草稿，右边这一幅是改好的。"
+        },
+        {
+          "say": "书桌和提篮都没挪。只有玩具车换了位置。"
+        },
+        {
+          "say": "再从同一边看。现在车在书桌右边。"
+        },
+        {
+          "say": "这样玩具车在地上，不用从搁板往下拿。"
+        },
+        {
+          "say": "请画你的草稿，让大人听你介绍。"
+        },
+        {
+          "say": "听一条建议，改出一处，再说明改了什么。"
+        }
+      ]
+    }
+  ]
+}

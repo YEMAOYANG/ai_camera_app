@@ -1,0 +1,1500 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "认识1～5",
+  "description": "按类逐个数，数珠逐次添一，练读写数字。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/instructor.png",
+      "color": "#386c56",
+      "persona": "用孩子看得见的物件、数珠与笔迹教数学。"
+    }
+  },
+  "images": {
+    "beads-1": {
+      "file": "assets/beads-1.png"
+    },
+    "beads-2": {
+      "file": "assets/beads-2.png"
+    },
+    "beads-3": {
+      "file": "assets/beads-3.png"
+    },
+    "beads-4": {
+      "file": "assets/beads-4.png"
+    },
+    "beads-5": {
+      "file": "assets/beads-5.png"
+    },
+    "digit-1": {
+      "file": "assets/digit-1.png"
+    },
+    "digit-2": {
+      "file": "assets/digit-2.png"
+    },
+    "digit-3": {
+      "file": "assets/digit-3.png"
+    },
+    "digit-4": {
+      "file": "assets/digit-4.png"
+    },
+    "digit-5": {
+      "file": "assets/digit-5.png"
+    },
+    "dots-1": {
+      "file": "assets/dots-1.png"
+    },
+    "dots-2": {
+      "file": "assets/dots-2.png"
+    },
+    "dots-3": {
+      "file": "assets/dots-3.png"
+    },
+    "dots-4": {
+      "file": "assets/dots-4.png"
+    },
+    "dots-5": {
+      "file": "assets/dots-5.png"
+    },
+    "plain-grid": {
+      "file": "assets/plain-grid.png"
+    },
+    "squares-1": {
+      "file": "assets/squares-1.png"
+    },
+    "squares-2": {
+      "file": "assets/squares-2.png"
+    },
+    "squares-3": {
+      "file": "assets/squares-3.png"
+    },
+    "squares-4": {
+      "file": "assets/squares-4.png"
+    },
+    "squares-5": {
+      "file": "assets/squares-5.png"
+    },
+    "triangles-1": {
+      "file": "assets/triangles-1.png"
+    },
+    "triangles-2": {
+      "file": "assets/triangles-2.png"
+    },
+    "triangles-3": {
+      "file": "assets/triangles-3.png"
+    },
+    "triangles-4": {
+      "file": "assets/triangles-4.png"
+    },
+    "triangles-5": {
+      "file": "assets/triangles-5.png"
+    },
+    "write-1-full": {
+      "file": "assets/write-1-full.png"
+    },
+    "write-2-full": {
+      "file": "assets/write-2-full.png"
+    },
+    "write-3-full": {
+      "file": "assets/write-3-full.png"
+    },
+    "write-4-first": {
+      "file": "assets/write-4-first.png"
+    },
+    "write-4-full": {
+      "file": "assets/write-4-full.png"
+    },
+    "write-5-first": {
+      "file": "assets/write-5-first.png"
+    },
+    "write-5-full": {
+      "file": "assets/write-5-full.png"
+    },
+    "nature-story": {
+      "file": "assets/nature-story.png"
+    },
+    "marble-cover": {
+      "file": "assets/marble-cover.png"
+    },
+    "hop-cover": {
+      "file": "assets/hop-cover.png"
+    },
+    "marble-background": {
+      "file": "assets/marble-background.png"
+    },
+    "hop-background": {
+      "file": "assets/hop-background.png"
+    },
+    "marble-sprite": {
+      "file": "assets/marble-sprite.png"
+    },
+    "hop-idle": {
+      "file": "assets/hop-idle.png"
+    },
+    "hop-run": {
+      "file": "assets/hop-run.png"
+    },
+    "hop-jump": {
+      "file": "assets/hop-jump.png"
+    },
+    "number-sticker": {
+      "file": "assets/number-sticker.png"
+    },
+    "same-kind-discs-1": {
+      "file": "assets/same-kind-discs-1.png"
+    },
+    "same-kind-discs-2": {
+      "file": "assets/same-kind-discs-2.png"
+    },
+    "review-beads-3": {
+      "file": "assets/review-beads-3.png"
+    },
+    "review-beads-4": {
+      "file": "assets/review-beads-4.png"
+    },
+    "review-beads-5": {
+      "file": "assets/review-beads-5.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "look",
+      "title": "观察角有几个",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "观察角有几个",
+        "picture": "nature-story",
+        "points": [
+          "先看圆片",
+          "再看木牌",
+          "最后看草束"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                20,
+                103,
+                740,
+                440
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                785,
+                105,
+                185,
+                122
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                785,
+                245,
+                185,
+                122
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                785,
+                385,
+                185,
+                122
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "小满在观察角记录东西。不同种类要分开数。"
+        },
+        {
+          "say": "左边只数圆片。手指向这一片，读一。"
+        },
+        {
+          "say": "没有第二片。圆片的数量用一表示。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "中间只数木牌。从左到右，一，二。"
+        },
+        {
+          "say": "每块只点一次。最后读到二，就是两块。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "右边看草束。一，二，三，正好三束。"
+        },
+        {
+          "say": "三不是草的名字，它只告诉我们有几束。"
+        },
+        {
+          "say": "换一种东西，只要三件，也可以用三来记。"
+        }
+      ]
+    },
+    {
+      "key": "one-two",
+      "type": "slide",
+      "title": "一颗再添一颗",
+      "template": "two-columns",
+      "data": {
+        "title": "一颗再添一颗",
+        "left": {
+          "heading": "原来的数量",
+          "body": "同一根数珠线"
+        },
+        "right": {
+          "heading": "添一颗以后",
+          "body": "同一根数珠线"
+        },
+        "left_picture": "beads-1",
+        "right_picture": "beads-2"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边的珠子已经放好一颗。"
+        },
+        {
+          "say": "每颗只数一次。现在一颗，其他位置还空着。"
+        },
+        {
+          "say": "看左边那颗实心珠。它等会儿还在。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右边。第一颗还在原来位置。"
+        },
+        {
+          "say": "旁边新添了一颗红珠。"
+        },
+        {
+          "say": "现在从头读，一、二。数到了二，说明共两颗。"
+        },
+        {
+          "say": "我们只添了一颗，原有的一颗没有动。"
+        }
+      ]
+    },
+    {
+      "key": "two-three",
+      "type": "slide",
+      "title": "两颗再添一颗",
+      "template": "two-columns",
+      "data": {
+        "title": "两颗再添一颗",
+        "left": {
+          "heading": "原来的数量",
+          "body": "同一根数珠线"
+        },
+        "right": {
+          "heading": "添一颗以后",
+          "body": "同一根数珠线"
+        },
+        "left_picture": "beads-2",
+        "right_picture": "beads-3"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看看左边的两颗实心珠。先读一、二。"
+        },
+        {
+          "say": "这两颗在第一、第二个位置。"
+        },
+        {
+          "say": "现在想一想，再添一颗要放到哪个空位？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边第一、第二颗都还在。"
+        },
+        {
+          "say": "第三个位置新添一颗，拿手指逐个数。"
+        },
+        {
+          "say": "一、二、三。刚好三颗，数字往后走了一格。"
+        },
+        {
+          "say": "说一遍：二后面接三。"
+        }
+      ]
+    },
+    {
+      "key": "three-four",
+      "type": "slide",
+      "title": "三颗再添一颗",
+      "template": "two-columns",
+      "data": {
+        "title": "三颗再添一颗",
+        "left": {
+          "heading": "原来的数量",
+          "body": "同一根数珠线"
+        },
+        "right": {
+          "heading": "添一颗以后",
+          "body": "同一根数珠线"
+        },
+        "left_picture": "beads-3",
+        "right_picture": "beads-4"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边已有几颗实心珠？从头数，一、二、三。"
+        },
+        {
+          "say": "这三颗连成一排，最右边两个位置还空着。"
+        },
+        {
+          "say": "要添一颗，只填紧挨着三颗的那个空位。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边新增一颗，前三颗都留在原来的位置。"
+        },
+        {
+          "say": "从左边开始读，一、二、三、四。"
+        },
+        {
+          "say": "最后读四，这一排就有四颗。"
+        },
+        {
+          "say": "在别的地方看到四件东西，也可以用四表示。"
+        }
+      ]
+    },
+    {
+      "key": "four-five",
+      "type": "slide",
+      "title": "四颗再添一颗",
+      "template": "two-columns",
+      "data": {
+        "title": "四颗再添一颗",
+        "left": {
+          "heading": "原来的数量",
+          "body": "同一根数珠线"
+        },
+        "right": {
+          "heading": "添一颗以后",
+          "body": "同一根数珠线"
+        },
+        "left_picture": "beads-4",
+        "right_picture": "beads-5"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左边，四颗珠已经放在这根线上。"
+        },
+        {
+          "say": "我们把第五个位置留空，先数原来的四颗。"
+        },
+        {
+          "say": "一、二、三、四。每颗只数一次。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边新珠到最右边，原来的四颗一个也没少。"
+        },
+        {
+          "say": "仔细从左到右读，一、二、三、四、五。"
+        },
+        {
+          "say": "最后读到五，所以有五颗。"
+        },
+        {
+          "say": "从一拨到五，每回只多一颗，数就到下一个。"
+        }
+      ]
+    },
+    {
+      "key": "match-quantity",
+      "type": "interactive",
+      "title": "听数打点格",
+      "widgetType": "match-quantity",
+      "page": "match-quantity",
+      "startImage": "marble-cover",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "heard-1": "match-quantity-12",
+        "heard-2": "match-quantity-13",
+        "heard-3": "match-quantity-14",
+        "heard-4": "match-quantity-15",
+        "heard-5": "match-quantity-16",
+        "match-hint": "match-quantity-17",
+        "match-retry": "match-quantity-18",
+        "match-done": "match-quantity-19"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先听：找两个圆点。不要急着打。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "看点格，从一边数，每个点只数一次。数到二就是两个。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向调整弹珠的路线，对着它发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "离开这张图之前，可以再数一次核对。"
+        },
+        {
+          "say": "换你。听新的数量。每次只打一个合适的格。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "请找一个圆点。"
+        },
+        {
+          "say": "请找两个圆点。"
+        },
+        {
+          "say": "请找三个圆点。"
+        },
+        {
+          "say": "请找四个圆点。"
+        },
+        {
+          "say": "请找五个圆点。"
+        },
+        {
+          "say": "重听数字。从左边逐个点数。"
+        },
+        {
+          "say": "每个圆点只数一回，末尾的数是总数。"
+        },
+        {
+          "say": "圆点个数和你听到的一样。"
+        }
+      ]
+    },
+    {
+      "key": "write-one",
+      "title": "日字格写一",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "日字格写一",
+        "picture": "write-1-full",
+        "points": [
+          "找起点",
+          "跟笔向",
+          "自己描"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                20,
+                103,
+                740,
+                440
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                785,
+                105,
+                185,
+                122
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                785,
+                245,
+                185,
+                122
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                785,
+                385,
+                185,
+                122
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "认数量还要会写记号。先看格子。"
+        },
+        {
+          "say": "在格里靠右上找橙色起点。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "从那里往左下斜走。沿深色线到下边附近。"
+        },
+        {
+          "say": "一条线走完，不抬笔回来描第二次。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "请准备纸和笔。先比划一遍，再在纸上照着写。"
+        },
+        {
+          "say": "写完和图对照：是否从右上走向左下？"
+        },
+        {
+          "say": "有没有在格里停住，没有滑出边线？"
+        }
+      ]
+    },
+    {
+      "key": "write-two",
+      "title": "日字格写二",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "日字格写二",
+        "picture": "write-2-full",
+        "points": [
+          "找到起点",
+          "弧线和转折",
+          "最后向右"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                20,
+                103,
+                740,
+                440
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                785,
+                105,
+                185,
+                122
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                785,
+                245,
+                185,
+                122
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                785,
+                385,
+                185,
+                122
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "还是用同一个写字格。这回要写二。"
+        },
+        {
+          "say": "靠左上的橙点是起笔。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "先绕出上方的小弧，弯向右边。"
+        },
+        {
+          "say": "接着斜向左下到格底附近，中间不断开。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "贴着底边方向往右，看到箭头就收。"
+        },
+        {
+          "say": "先绕、再斜、最后横，一笔做完。"
+        },
+        {
+          "say": "拿纸照着描，再看看自己的底下一段。"
+        }
+      ]
+    },
+    {
+      "key": "write-three",
+      "title": "日字格写三",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "日字格写三",
+        "picture": "write-3-full",
+        "points": [
+          "从上面起",
+          "接着下弧",
+          "看收笔"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                20,
+                103,
+                740,
+                440
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                785,
+                105,
+                185,
+                122
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                785,
+                245,
+                185,
+                122
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                785,
+                385,
+                185,
+                122
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "请找格里的橙点，三从靠左上开始。"
+        },
+        {
+          "say": "先写一个小弧。绕到右侧再回到中线边。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "不抬笔。继续向右弯，写出下面的弧。"
+        },
+        {
+          "say": "下弧收回来，顺着箭头往左侧落。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "看上弧接下弧，一条路完成。"
+        },
+        {
+          "say": "伸手跟一下，再拿纸描一遍。"
+        },
+        {
+          "say": "写完问身边大人，两段弧是不是连起来了？"
+        }
+      ]
+    },
+    {
+      "key": "write-4",
+      "type": "slide",
+      "title": "分两笔写4",
+      "template": "two-columns",
+      "data": {
+        "title": "分两笔写4",
+        "left": {
+          "heading": "第一笔",
+          "body": "日字格"
+        },
+        "right": {
+          "heading": "加上第二笔",
+          "body": "日字格"
+        },
+        "left_picture": "write-4-first",
+        "right_picture": "write-4-full",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                78,
+                182,
+                374,
+                280
+              ]
+            },
+            "right-picture": {
+              "box": [
+                548,
+                182,
+                374,
+                280
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                66,
+                466,
+                398,
+                60
+              ],
+              "fontSize": 21
+            },
+            "right-body": {
+              "box": [
+                536,
+                466,
+                398,
+                60
+              ],
+              "fontSize": 21
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这是写四的第一笔。先找格里左上起点。"
+        },
+        {
+          "say": "先斜向左下到中线附近，再朝右走一段。"
+        },
+        {
+          "say": "第一笔到横段末端收住，再抬笔。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右格。深色第一笔还在，第二笔用红色。"
+        },
+        {
+          "say": "换到右上附近的起笔点，再斜着往下走。"
+        },
+        {
+          "say": "穿过横的一段，直到格底附近。"
+        },
+        {
+          "say": "这一斜才是第二笔。请用纸在格里试两笔。"
+        }
+      ]
+    },
+    {
+      "key": "write-5",
+      "type": "slide",
+      "title": "分两笔写5",
+      "template": "two-columns",
+      "data": {
+        "title": "分两笔写5",
+        "left": {
+          "heading": "第一笔",
+          "body": "日字格"
+        },
+        "right": {
+          "heading": "加上第二笔",
+          "body": "日字格"
+        },
+        "left_picture": "write-5-first",
+        "right_picture": "write-5-full",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                78,
+                182,
+                374,
+                280
+              ]
+            },
+            "right-picture": {
+              "box": [
+                548,
+                182,
+                374,
+                280
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                66,
+                466,
+                398,
+                60
+              ],
+              "fontSize": 21
+            },
+            "right-body": {
+              "box": [
+                536,
+                466,
+                398,
+                60
+              ],
+              "fontSize": 21
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "写五也先看橙色起笔点。"
+        },
+        {
+          "say": "从上边靠左往下，接着弯出下面的半圆。"
+        },
+        {
+          "say": "走到下端朝左收。先把这一笔完整写好。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "深色的第一笔保留，红线是第二笔。"
+        },
+        {
+          "say": "抬笔回到上面，从左向右补一横。"
+        },
+        {
+          "say": "红色横线写在弧的上方，不写在中间。"
+        },
+        {
+          "say": "先写下半弯所在的一笔，再把上横补上。"
+        }
+      ]
+    },
+    {
+      "key": "number-order",
+      "type": "interactive",
+      "title": "数字跳台",
+      "widgetType": "number-order",
+      "page": "number-order",
+      "startImage": "hop-cover",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "order-first": "number-order-12",
+        "order-after-one": "number-order-13",
+        "order-hint": "number-order-14",
+        "order-retry": "number-order-15",
+        "order-done": "number-order-16"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "站在起点。想想我们拨珠先放一颗。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "第一块找数字一。下一块比这块多一，跟拨珠添一一样。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按方向跑向跳台，再按跳跃落到台面。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "站稳后才算到了。下一步再找下一个数。"
+        },
+        {
+          "say": "换你。落脚以前先看下一块是几。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "从一开始，按顺序跳。"
+        },
+        {
+          "say": "你在一的起点，下一步找二。"
+        },
+        {
+          "say": "按添一的顺序想，先找下一块。"
+        },
+        {
+          "say": "跑近一点，再跳到下一块台面。"
+        },
+        {
+          "say": "顺着数字次序跳完了。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "type": "quiz",
+      "title": "认数，读图",
+      "intro": [
+        "先听题，再看图。",
+        "每题只选一张。"
+      ],
+      "questions": [
+        {
+          "id": "know-q1",
+          "question": "数一数三角片。它们能用哪个数字表示？",
+          "visual": {
+            "kind": "asset",
+            "image": "triangles-4",
+            "alt": "数量或书写图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-2",
+                "alt": "数量或书写图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-4",
+                "alt": "数量或书写图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "数量或书写图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "点数并记录总量",
+          "analysis": "从左往右，四个三角片，用数字四。"
+        },
+        {
+          "id": "know-q2",
+          "question": "按听到的四，选一组方片。",
+          "visual": {
+            "kind": "asset",
+            "image": "plain-grid",
+            "alt": "数量或书写图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "squares-4",
+                "alt": "数量或书写图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "squares-2",
+                "alt": "数量或书写图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "squares-5",
+                "alt": "数量或书写图"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "听数选相同数量",
+          "analysis": "左图是四块；另两张只有两块或有五块。"
+        },
+        {
+          "id": "know-q3",
+          "question": "原来两块方片。再放一块，会变成哪组？",
+          "visual": {
+            "kind": "asset",
+            "image": "squares-2",
+            "alt": "数量或书写图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "squares-5",
+                "alt": "数量或书写图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "squares-4",
+                "alt": "数量或书写图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "squares-3",
+                "alt": "数量或书写图"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "在同一组上添一",
+          "analysis": "原来两块，再放一块是三块。"
+        },
+        {
+          "id": "know-q4",
+          "question": "要凑到五块。图中已经三块，还要补哪组？",
+          "visual": {
+            "kind": "asset",
+            "image": "squares-3",
+            "alt": "数量或书写图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-1",
+                "alt": "数量或书写图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-2",
+                "alt": "数量或书写图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "数量或书写图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "按目标补足缺量",
+          "analysis": "从三往后读四、五，要添两块。"
+        },
+        {
+          "id": "know-q5",
+          "question": "选和图里方片一样多的三角片。",
+          "visual": {
+            "kind": "asset",
+            "image": "squares-5",
+            "alt": "数量或书写图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "triangles-5",
+                "alt": "数量或书写图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "triangles-2",
+                "alt": "数量或书写图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "triangles-3",
+                "alt": "数量或书写图"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "辨不同物类同量",
+          "analysis": "两个种类不同，但都能从头数到五。"
+        },
+        {
+          "id": "know-q6",
+          "question": "哪张图是写四的第一笔？",
+          "visual": {
+            "kind": "asset",
+            "image": "plain-grid",
+            "alt": "数量或书写图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "write-3-full",
+                "alt": "数量或书写图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "write-5-first",
+                "alt": "数量或书写图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "write-4-first",
+                "alt": "数量或书写图"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "识别数字四第一笔路径",
+          "analysis": "先斜向左下，再沿中线朝右。只有右边图这样写。"
+        }
+      ]
+    },
+    {
+      "key": "same-kind",
+      "type": "slide",
+      "title": "颜色和大小不同，也能是同一类",
+      "template": "two-columns",
+      "data": {
+        "title": "颜色和大小不同，也能是同一类",
+        "left": {
+          "heading": "原来",
+          "body": "只数圆片"
+        },
+        "right": {
+          "heading": "多一片",
+          "body": "还是只数圆片"
+        },
+        "left_picture": "same-kind-discs-1",
+        "right_picture": "same-kind-discs-2"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "只数圆片。左图有大的绿圆片，手指向它，数一。"
+        },
+        {
+          "say": "旁边的方片和三角片不是圆片，这次都先不数。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图。绿圆片还在，旁边多了一片小的红圆片。"
+        },
+        {
+          "say": "红片虽然小，颜色也不同，可它和绿片一样是圆的。"
+        },
+        {
+          "say": "还是只数圆片。绿圆片数一，红圆片数二。"
+        },
+        {
+          "say": "一片添一片，圆片就有两片。方片和三角片没有算进去。"
+        }
+      ]
+    },
+    {
+      "key": "review",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "要补到五颗，先数已有的珠",
+      "data": {
+        "title": "要补到五颗，先数已有的珠",
+        "picture": "review-beads-3",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                129,
+                940,
+                395
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "我们要让这根线上有五颗珠。现在还差几颗？"
+        },
+        {
+          "say": "先数已经放好的实心珠。从最左边开始，数一。"
+        },
+        {
+          "say": "接着指旁边的实心珠，数二。再指第三颗，数三。"
+        },
+        {
+          "say": "读到三就停，说明线上已经有三颗。"
+        },
+        {
+          "say": "再找空位。右边两个空圈只给珠子留位置。"
+        },
+        {
+          "say": "空圈里还没有珠。先给挨着第三颗的空圈补一颗。"
+        }
+      ]
+    },
+    {
+      "key": "review-add-four",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "先补第四颗，还留一个空位",
+      "data": {
+        "title": "先补第四颗，还留一个空位",
+        "picture": "review-beads-4",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                129,
+                940,
+                395
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "前三颗还在原处。看红珠，它刚放在第四个位置。"
+        },
+        {
+          "say": "前三颗已经数过了。接着数新来的这一颗，读四。"
+        },
+        {
+          "say": "所以现在有四颗。我们只添了一颗，总数多一。"
+        },
+        {
+          "say": "最右边还有一个空圈，它里面还没有珠。"
+        },
+        {
+          "say": "我们要有五颗，四后面就是五，所以还差一颗。"
+        },
+        {
+          "say": "下一步补最右边的空位。前面这四颗都不动。"
+        }
+      ]
+    },
+    {
+      "key": "review-add-five",
+      "type": "slide",
+      "template": "title-picture",
+      "title": "再补第五颗，数一遍就知道",
+      "data": {
+        "title": "再补第五颗，数一遍就知道",
+        "picture": "review-beads-5",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                129,
+                940,
+                395
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看最右边。原来最后一个空位里，现在也有红珠了。"
+        },
+        {
+          "say": "刚才有四颗，接着数这次新放的那颗，读五。"
+        },
+        {
+          "say": "为了核对，从左边开始，每颗只指一次。"
+        },
+        {
+          "say": "一、二、三、四、五。读到五，线上有五颗。"
+        },
+        {
+          "say": "第一次补一颗成了四颗。再补一颗，才正好五颗。"
+        },
+        {
+          "say": "在家找几块积木，放在桌上排成一行，逐块数。"
+        },
+        {
+          "say": "用数字记下有几块，请家人听你数，也看你写。"
+        }
+      ]
+    }
+  ]
+}

@@ -6,16 +6,21 @@ import path from 'node:path';
 import { readFile, writeFile } from 'node:fs/promises';
 import { previewBackend, packageUpstream, listen, close, createGateway, runtimeToken, chromium,
   openScene, ensureNativeChatOpen, collectAuthoredVisualBounds } from './prepublish_gateway_preview.mjs';
-import { measureStudentMinimum, measureStudentTarget, measureVisibleElement,
+import { measureStudentMinimum, measureStudentTarget, measureVisibleElement, measureStudentClassroomProfile,
   studentMinimumViewport, studentMinimumHeaderHeight } from './student_viewport_measurement.mjs';
-import { readParentProjection, projectBrowserInput } from './projected_browser_input.mjs';
+import { projectBrowserInput } from './projected_browser_input.mjs';
+import { observeClassroomSceneDescriptor } from './classroom_scene_descriptor_witness.mjs';
+import { loadCriticalVisualChecks, observeSlideCriticalVisualChecks } from './critical_visual_checks.mjs';
+import { observeSilentPictureQuiz } from './picture_quiz_acceptance.mjs';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
 const paidPath = /\/(?:api\/(?:generate|chat|completions|responses|tts|image|agent-chat)|v1\/(?:chat|responses|audio|images))(?:\/|$)/i;
 const ACTION_SCHEMA = 'mira.courseware.prevoice-native-actions.v1';
 const SEQUENCE_SCHEMA = 'mira.courseware.prevoice-native-demo-actions.v1';
 const TEACHER_INPUT_SCHEMA = 'mira.courseware.prevoice-native-teacher-inputs.v1';
+const QUIZ_IMAGE_SCHEMA = 'mira.courseware.prevoice-native-quiz-images.v1';
 const SEQUENCE_CONTRACT = 'mira.courseware.authored-demo-handoff-sequence.v1';
+const PUBLIC_START_BASELINE = 'trusted-public-start';
 
 // Observer metadata never changes a game world. Epochs come from this one child
 // document; source commands below are the exact frozen widget states.
@@ -38,6 +43,18 @@ async function sequenceState(game) {
   const state=await game.evaluate(()=>window.__prevoiceSequenceObserver.read());
   assert.equal(state.gameIdentityStable,true,'Sequence game/document changed');
   state.worldSha256=sha(state.worldJson);return state;
+}
+
+async function watchFreshLearnerStart(button) {
+  // The original button handler calls K.begin and resets the board synchronously.
+  // Reading in the next animation frame would compare an already advancing world.
+  await button.evaluate(element => {
+    const observer = window.__prevoiceSequenceObserver;
+    element.addEventListener('click', event => {
+      observer.freshStart = {click: {trusted: event.isTrusted, ms: performance.now()},
+        state: observer.read()};
+    }, {once: true});
+  });
 }
 
 async function observedSequenceFrames(game) {
@@ -77,7 +94,7 @@ function sequenceWindow(before,after,item) {
     gameIdentityStable:true,startEpochMs:before.epochMs,endEpochMs:after.epochMs};
 }
 
-export function validateDemoHandoffSequence(sequence,expected) {
+export function validateDemoHandoffSequence(sequence,expected,baselineMode,setupInput) {
   assert.equal(sequence.schemaVersion,SEQUENCE_CONTRACT);
   assert.deepEqual(sequence.authored,expected,'Wrong authored sequence source');
   assert.match(expected.throughHandoffActionsSha256,/^[a-f0-9]{64}$/,'Missing full original action span');
@@ -111,7 +128,35 @@ export function validateDemoHandoffSequence(sequence,expected) {
   at(handoff.after,false,0);assert.equal(handoff.after.paused,false);
   assert.equal(handoff.after.status.state,'play');assert.equal(handoff.after.status.misses,0);
   assert.equal(handoff.after.score,0);
-  assert.equal(handoff.after.worldSha256,prepare.after.worldSha256,'Authored handoff did not reset the actual world');
+  const learnerStart=sequence.freshLearnerStart;
+  assert.equal(baselineMode,learnerStart?.mode,'Wrong handoff baseline selection');
+  let resetWorld=prepare.after.worldJson;
+  if (baselineMode===PUBLIC_START_BASELINE) {
+    const {click,state: fresh,rendered,window,target,playfield}=learnerStart;
+    const {down,up}=validateTrustedPointerTrace(setupInput.events);
+    assert.deepEqual(setupInput.events,[setupInput.down,setupInput.up]);
+    assert.deepEqual([down,up],[setupInput.down,setupInput.up]);
+    assert.equal(setupInput.before.status.state,'ready','Start did not begin from a fresh game');
+    assert.ok(target.visible.width>=44&&target.visible.height>=44&&target.samplePointsHit===true,
+      'Fresh Start was not visible and hittable');
+    assert.ok(playfield.visible.width>0&&playfield.visible.height>0&&playfield.samplePointsHit===true,
+      'Fresh learner board was not visible through its parent frames');
+    state(fresh);state(rendered);
+    for (const row of [fresh,rendered]) {
+      at(row,false,0);
+      assert.equal(row.status.state,'play');assert.equal(row.status.misses,0);
+      assert.equal(row.status.levelMisses,0);assert.equal(row.score,0);assert.equal(row.paused,false);
+    }
+    assert.equal(rendered.observedAnimationFrames,2);
+    assert.deepEqual(window,sequenceWindow(fresh,rendered,
+      {id:expected.sceneId,sourceContentSha256:expected.sourceContentSha256}));
+    assert.ok(click.trusted===true&&Number.isFinite(click.ms)&&up.ms<=click.ms
+      &&frameIdentity.timeOrigin+click.ms<=fresh.epochMs
+      &&rendered.epochMs<=prepare.before.epochMs,'Fresh Start is outside the trusted sequence');
+    assert.equal(handoff.after.status.levelMisses,0);
+    resetWorld=fresh.worldJson;
+  } else assert.equal(learnerStart,undefined,'Undeclared handoff baseline');
+  assert.equal(handoff.after.worldJson,resetWorld,'Authored handoff did not reset the actual world');
   at(handoffRendered,false,0);assert.equal(handoffRendered.score,0);assert.equal(handoffRendered.status.misses,0);
   for(const [capture,phase,progress]of [[initial,'initial',0],[firstResult,'first-result',1]]){
     assert.equal(capture.phase,phase,'Relabelled teacher capture');
@@ -145,14 +190,33 @@ export function validateTrustedPointerTrace(events) {
   return { down, up };
 }
 
+export const classicNextLevelButton = '#gcard button#g-next, body > button#g-next[data-mira-student-activity-card-action]';
+
 export function validatePlayerCapture(phase, state, trace) {
-  assert.ok(['player-initial','player-result','after-two-errors','before-action'].includes(phase), 'Unknown player capture phase');
+  const newLevel = /^level-([23])-initial$/.exec(phase);
+  assert.ok(newLevel || ['player-initial','player-result','after-two-errors','before-action','level-complete'].includes(phase),
+    'Unknown player capture phase');
   assert.ok(state.status?.auto === false && Number.isInteger(state.status.misses)
     && state.status.misses >= 0, 'Player capture requires a real non-auto status counter');
   assert.ok(Array.isArray(trace) && trace.every(t => t.trusted === true
     && t.down?.trusted === true && t.up?.trusted === true), 'Untrusted player trace');
   if (phase !== 'player-initial') assert.ok(trace.length, 'Player result requires observed input');
   if (phase === 'after-two-errors') assert.ok(state.status.misses >= 2, 'Two real errors have not been observed');
+  if (phase === 'level-complete') {
+    const finish=state.levelCompletion;
+    assert.ok(finish?.template==='platformHop'&&finish.version===1&&state.status.state==='between'
+      &&Number.isInteger(finish.routeLength)&&finish.routeLength>0
+      &&finish.routeIndex===finish.routeLength&&state.progress===finish.routeLength,
+      'Level completion requires the live approved route goal before reset');
+  }
+  if (newLevel) {
+    const level = Number(newLevel[1]), transition = trace.at(-1);
+    assert.ok(transition?.input === 'next-level' && transition.before?.status?.level === level - 1
+      && transition.before.status.state === 'between' && transition.after?.status?.level === level
+      && transition.after.status.state === 'play' && state.status.level === level
+      && state.status.state === 'play' && state.status.levelMisses === 0 && state.progress === 0,
+    'Initial evidence does not follow a trusted entry to the declared level');
+  }
   return { failures: state.status.misses, failureSource: 'K.game.status().misses' };
 }
 
@@ -384,8 +448,29 @@ async function observePlayerInputs(page, native, game, scene, item, recipe, opti
   const startTarget = await measureStudentTarget(page,game,start,startProfile.frames);
   assert.ok(startTarget.visible.width>=44 && startTarget.visible.height>=44 && startTarget.samplePointsHit,
     'Public Start must be visible and hittable through every parent');
+  const publicStartBaseline=recipe.handoffBaseline===PUBLIC_START_BASELINE;
+  let sequence;
+  if(publicStartBaseline){
+    assert.ok(item.demoSequence,'Public Start baseline requires the authored sequence');
+    sequence={schemaVersion:SEQUENCE_CONTRACT,authored:structuredClone(item.demoSequence),commands:[],
+      frameIdentity:await installSequenceObserver(game)};
+    observation.demoBeforeHandoff=sequence;
+    await watchFreshLearnerStart(start);
+  }
   observation.setupInput = await trustedPress(page,game,start,cdp,{holdMs:90,settleMs:100});
   observation.setup.publicStart = true;
+  if(publicStartBaseline){
+    const observed=await game.evaluate(()=>window.__prevoiceSequenceObserver.freshStart);
+    assert.ok(observed,'Missing synchronous fresh learner world from public Start');
+    observed.state.worldSha256=sha(observed.state.worldJson);
+    const rendered=await observedSequenceFrames(game);
+    const freshProfile=await measureStudentMinimum(page,native,game);
+    assert.equal(freshProfile.passed,true,freshProfile.error);
+    sequence.freshLearnerStart={mode:PUBLIC_START_BASELINE,...observed,rendered,
+      window:sequenceWindow(observed.state,rendered,item),target:{visible:startTarget.visible,
+        samplePointsHit:startTarget.samplePointsHit},playfield:{visible:freshProfile.canvas.visible,
+        samplePointsHit:freshProfile.boardParentHit.samplePointsHit}};
+  }
   const expected = item.nativeWidget ? {contentSha256:item.sourceContentSha256}
     : release.studentActivityControls.scenes.find(row=>row.sceneId===scene.id);
   if(item.teacherImageSequence) {
@@ -399,8 +484,10 @@ async function observePlayerInputs(page, native, game, scene, item, recipe, opti
     assert.ok(initial.ok&&firstResult.ok,'Teacher images failed their actual render/geometry checks');
   }
   if(item.demoSequence){
-    observation.demoBeforeHandoff={schemaVersion:SEQUENCE_CONTRACT,authored:structuredClone(item.demoSequence),commands:[]};
-    await observeDemoBeforeHandoff(page,native,game,scene,item,options,descriptor,release,expected,observation.demoBeforeHandoff);
+    observation.demoBeforeHandoff=sequence??{schemaVersion:SEQUENCE_CONTRACT,
+      authored:structuredClone(item.demoSequence),commands:[]};
+    await observeDemoBeforeHandoff(page,native,game,scene,item,options,descriptor,release,expected,
+      observation.demoBeforeHandoff,recipe.handoffBaseline,observation.setupInput);
   }else{
     // This is the exact frozen author handoff, not a user reset or a world edit.
     await game.evaluate(state=>window.K.onState(state),item.handoff.state);
@@ -412,9 +499,15 @@ async function observePlayerInputs(page, native, game, scene, item, recipe, opti
   async function capture(afterStep) {
     let last;
     for(const spec of recipe.captures.filter(row=>row.afterStep===afterStep)) {
-      const picture = item.demoSequence
-        ? await sequenceSnapshot(page,native,game,scene,item,options,spec.phase,'trusted-operator',descriptor,release,expected)
-        : await gameSnapshot(page,native,game,scene,options,spec.phase,descriptor,release.sha256,expected.contentSha256,!!item.nativeWidget);
+      const snapshot=(phase,execution='trusted-operator') => item.demoSequence
+        ? sequenceSnapshot(page,native,game,scene,item,options,phase,execution,descriptor,release,expected)
+        : gameSnapshot(page,native,game,scene,options,phase,descriptor,release.sha256,expected.contentSha256,!!item.nativeWidget);
+      let picture;
+      if(spec.phase==='after-two-errors'&&recipe.afterErrorIdleMs){
+        const {end,evidence}=await observeSnakeWrongStop(page,native,game,item,recipe.afterErrorIdleMs,trace,snapshot);
+        observation.afterErrorIdle=evidence;
+        picture=end;
+      }else picture=await snapshot(spec.phase);
       picture.trustedInputs=structuredClone(trace);captures.push(picture);
       last=picture;
       try {
@@ -434,10 +527,13 @@ async function observePlayerInputs(page, native, game, scene, item, recipe, opti
     assert.equal(observation.noInputObservation.passed,true,observation.noInputObservation.error);
   }else await capture(0);
   for(const [index,step] of recipe.steps.entries()) {
-    const selector=item.nativeWidget ? (step.input==='action'?'[data-phaser-action]':
+    const next=step.input==='next-level';
+    assert.ok(!next || !item.nativeWidget,'Next-level recipes require the stock Classic result button');
+    const selector=next ? classicNextLevelButton : item.nativeWidget ? (step.input==='action'?'[data-phaser-action]':
       '[data-phaser-direction="'+step.input+'"],[data-phaser-adjust="'+(step.input==='left'?-1:1)+'"]')
       : 'button.arc-key[data-arc-input="'+step.input+'"]';
     const target=game.locator(selector);
+    if(next) await target.waitFor({state:'visible',timeout:15000});
     assert.equal(await target.count(),1,'A unique public direction/action button is required');
     await game.waitForFunction(selector=>[...document.querySelectorAll(selector)]
       .some(b=>!b.disabled && !b.closest('[inert]')),selector,{timeout:15000});
@@ -448,7 +544,16 @@ async function observePlayerInputs(page, native, game, scene, item, recipe, opti
       'Public input must be visible and hittable through every parent');
     try {
       const before=item.demoSequence?await sequenceState(game):null;
+      const current=next ? (await playerState(game)).status : null;
+      if(next) assert.ok(current.state==='between' && current.auto===false && current.level<current.levels,
+        'Next level requires the genuine player result screen');
       const row={input:step.input,...await trustedPress(page,game,target,cdp,step)};
+      if(next) {
+        const advanced=row.after.status;
+        assert.ok(row.before.status.state==='between' && row.before.status.level===current.level
+          && advanced.state==='play' && advanced.auto===false && advanced.level===current.level+1,
+          'Trusted next-level tap did not advance one level');
+      }
       if(before)row.sequenceWindow=sequenceWindow(before,await sequenceState(game),item);
       trace.push(row);
     }
@@ -470,17 +575,82 @@ async function observePlayerInputs(page, native, game, scene, item, recipe, opti
   return observation;
 }
 
+async function observeSnakeWrongStop(page,native,game,item,durationMs,trace,snapshot){
+  assert.ok(item.observeSnakeWrongStop&&trace.length,'Missing exact source and prior trusted input for the wrong stop');
+  const watchers=[];
+  let before,after,start,end,samples;
+  try{
+    for(const [surface,frame] of [['student-shell',page.mainFrame()],['native',native],['game',game]]){
+      const token=randomUUID();
+      const initial=await frame.evaluate(installNoInputObserver,{token,observeVisibility:true});
+      watchers.push({surface,frame,token,before:initial});
+    }
+    before=await sequenceState(game);
+    const stopped=JSON.parse(before.worldJson);
+    assert.ok(stopped.moving===false&&before.status.state==='play'&&before.status.auto===false
+      &&before.status.level===1&&before.status.misses>=2&&!before.paused,'No actual stopped snake after two errors');
+    start=await snapshot('after-error-idle-start','passive-observation');
+    samples=await game.evaluate(async ({world,identity,startEpochMs,durationMs})=>{
+      const results=[];
+      return new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(new Error('Stopped snake animations did not run')),durationMs+2000);
+        const sample=()=>{
+          const s=window.__prevoiceSequenceObserver.read();
+          if(!s.gameIdentityStable||s.frameIdentity.documentToken!==identity.documentToken
+            ||s.frameIdentity.timeOrigin!==identity.timeOrigin||s.worldJson!==world||results.length>=1000){
+            clearTimeout(timer);
+            return reject(new Error('The stopped snake world changed during the idle interval'));
+          }
+          results.push(s.epochMs);
+          if(s.epochMs>=startEpochMs+durationMs){clearTimeout(timer);resolve(results);}
+          else requestAnimationFrame(sample);
+        };
+        requestAnimationFrame(sample);
+      });
+    },{world:before.worldJson,identity:before.frameIdentity,startEpochMs:start.sequenceFrame.endEpochMs,durationMs});
+    end=await snapshot('after-two-errors');
+    after=await sequenceState(game);
+    assert.equal(after.worldSha256,before.worldSha256,'Stopped world changed before the next direction');
+    for(const capture of [start,end]){
+      assert.ok(capture.ok&&capture.state.world.moving===false,'Missing visible stopped board');
+      capture.trustedInputs=structuredClone(trace);
+      Object.assign(capture.state,validatePlayerCapture('after-two-errors',capture.state,trace));
+    }
+  }finally{
+    for(const watch of watchers){
+      watch.after=await watch.frame.evaluate(token=>{
+        const observer=window.__prevoiceNoInputObserver;
+        if(observer?.token!==token)throw new Error('Idle observation document changed');
+        return observer.finish();
+      },watch.token);
+    }
+  }
+  for(const watcher of watchers){
+    assert.deepEqual(watcher.after.events,[],'Input occurred during the snake stop');
+    assert.deepEqual(watcher.after.invalidations,[],'The stopped board became unavailable');
+  }
+  return {end,evidence:{schemaVersion:'mira.courseware.prevoice-after-error-idle.v1',durationMs,
+    before,after,startCapture:start,endCaptureSha256:end.screenshot.sha256,samples,
+    surfaces:watchers.map(({frame,token,...watch})=>watch)}};
+}
+
 async function sequenceSnapshot(page,native,game,scene,item,options,phase,execution,descriptor,release,expected){
   const before=await sequenceState(game);
+  if(phase==='level-complete')assert.ok(item.observePlatformCompletion&&before.status.state==='between',
+    'Level completion requires a bound result before reset');
   const picture=await gameSnapshot(page,native,game,scene,options,phase,descriptor,release.sha256,expected.contentSha256);
   const after=await sequenceState(game);
+  if(phase==='level-complete')assert.ok(before.worldSha256===after.worldSha256
+    &&before.progress===picture.state.progress&&after.progress===picture.state.progress
+    &&before.status.level===picture.state.status.level&&after.status.level===picture.state.status.level
+    &&after.status.state==='between','The complete level changed while it was photographed');
   picture.sequenceFrame={...sequenceWindow(before,after,item),phase,execution};
   if(options.captureNoInputStart)picture.state.paused=after.paused;
   return picture;
 }
 
-async function observeDemoBeforeHandoff(page,native,game,scene,item,options,descriptor,release,expected,sequence){
-  sequence.frameIdentity=await installSequenceObserver(game);
+async function observeDemoBeforeHandoff(page,native,game,scene,item,options,descriptor,release,expected,sequence,baselineMode,setupInput){
+  sequence.frameIdentity??=await installSequenceObserver(game);
   sequence.commands.push(await applySequenceState(game,'prepare',item.demoSequence.prepare));
   sequence.prepareRendered=await observedSequenceFrames(game);
   sequence.initial=await sequenceSnapshot(page,native,game,scene,item,options,'initial','autopilot',descriptor,release,expected);
@@ -491,11 +661,11 @@ async function observeDemoBeforeHandoff(page,native,game,scene,item,options,desc
   sequence.firstResult=await sequenceSnapshot(page,native,game,scene,item,options,'first-result','autopilot',descriptor,release,expected);
   sequence.commands.push(await applySequenceState(game,'handoff',item.demoSequence.handoff));
   sequence.handoffRendered=await observedSequenceFrames(game);
-  validateDemoHandoffSequence(sequence,item.demoSequence);
+  validateDemoHandoffSequence(sequence,item.demoSequence,baselineMode,setupInput);
   return sequence;
 }
 
-export function createSilentGuard(origins, classroomId) {
+export function createSilentGuard(origins, classroomId, { quizOrigin } = {}) {
   const allowed = new Set(origins);
   const counts = { paidRequestsSent: 0, paidAttemptsBlocked: 0, audioRequestsBlocked: 0,
     unexpectedRequestsBlocked: 0, attempts: [] };
@@ -508,7 +678,8 @@ export function createSilentGuard(origins, classroomId) {
     else if (/\.(?:wav|mp3|ogg|m4a)(?:$|\?)/i.test(url.pathname) || /\/audio\//.test(url.pathname)) reason = 'silent-audio';
     else if (!(/^\/(?:$|classroom\/|_next\/static\/|avatars\/|icons\/|images\/|fonts\/|favicon.ico$)/.test(url.pathname)
       || ['/api/classroom', '/api/server-providers', '/api/access-code/status', '/mira/runtime-events', '/mira/activity-state'].includes(url.pathname)
-      || url.pathname.startsWith('/api/classroom-media/' + classroomId + '/media/'))) reason = 'unexpected-path';
+      || url.pathname.startsWith('/api/classroom-media/' + classroomId + '/media/')
+      || (url.origin === quizOrigin && url.pathname === '/mira/textbook-quiz' && !url.search && method === 'GET'))) reason = 'unexpected-path';
     if (!reason) return true;
     if (reason === 'paid' || reason === 'paid-capable-mutation') counts.paidAttemptsBlocked++;
     else if (reason === 'silent-audio') counts.audioRequestsBlocked++;
@@ -553,23 +724,7 @@ export function checkRenderChain(markers, expected) {
     && expected.descriptor?.contentSha256 === expected.contentSha;
 }
 
-export async function nativeProfile(page, native) {
-  assert.ok(native.parentFrame() === page.mainFrame(), 'Native must be inside the Student Web equivalent');
-  assert.deepEqual(await page.evaluate(() => [innerWidth, innerHeight]), studentMinimumViewport);
-  assert.deepEqual(await native.evaluate(() => [innerWidth, innerHeight]), [640, 300]);
-  const owner = await native.frameElement();
-  try {
-    assert.ok(await owner.evaluate(node => node.classList.contains('textbook-classroom-frame')));
-    const projection = await owner.evaluate(readParentProjection, { viewport: { width: 640, height: 300 }, measureOnly: true });
-    assert.ok(projection, 'Native content box must have a supported projection');
-    const box = projection.contentBox;
-    for (const [key, expected] of Object.entries({ left: 0, top: studentMinimumHeaderHeight, width: 640, height: 300 })) {
-      assert.ok(Math.abs(box[key] - expected) < .5, 'Native content box mismatch: ' + key);
-    }
-    return { mode: 'private-student-web-equivalent', passed: true, outerViewport: [640, 360],
-      frames: [{ childViewport: [640, 300], contentBox: box, visibleContentBox: box, classroomIframe: true }] };
-  } finally { await owner.dispose(); }
-}
+export const nativeProfile = measureStudentClassroomProfile;
 
 async function screenshot(page, workspace, sceneId, phase) {
   const filename = path.join(workspace, sceneId + '-' + phase + '.png');
@@ -821,7 +976,7 @@ async function gameSnapshot(page, native, game, scene, options, phase, descripto
   const owner = await game.frameElement();
   const iframeTitle = await owner.getAttribute('title');
   await owner.dispose();
-  const state = await game.evaluate(() => {
+  const state = await game.evaluate(includeLevelCompletion => {
     const g = window.K.game.current;
     const simple = (value, depth = 0) => {
       if (value === null || ['number', 'boolean'].includes(typeof value)) return value;
@@ -833,11 +988,13 @@ async function gameSnapshot(page, native, game, scene, options, phase, descripto
     };
     return { status: window.K.game.status(), log: window.K.log.slice(-20), errors: window.K.errs,
       progress: g.data.progress, score: g.data.total, world: simple(g.data.w),
+      ...(includeLevelCompletion ? {levelCompletion:{template:'platformHop',version:1,
+        routeLength:g.data.level.route.length,routeIndex:g.data.w.i}} : {}),
       iframePatch: !!document.querySelector('style[data-iframe-patch]'),
       storageShim: !!document.querySelector('script[data-iframe-storage-shim]'),
       nativeWidgetBinding: JSON.parse(document.querySelector('meta[name="mira-private-widget"]')?.content || 'null'),
       rails: document.querySelectorAll('[data-mira-student-activity-rails]').length };
-  });
+  },phase==='level-complete');
   const renderChain = checkRenderChain({ iframeTitle, ...state }, { sceneId: scene.id, descriptor, fixtureSha, contentSha, nativeWidget });
   const controls = [], targets = [];
   if (profile.frames) {
@@ -862,7 +1019,7 @@ async function gameSnapshot(page, native, game, scene, options, phase, descripto
   } finally { await images.dispose(); }
 }
 
-async function observeSlide(page, native, scene, item, options) {
+async function observeSlide(page, native, scene, item, options, criticalChecks) {
   const initial = { screenshot: await screenshot(page, options.workspace, scene.id, 'initial') };
   initial.profile = await nativeProfile(page, native);
   initial.pictures = [];
@@ -876,8 +1033,23 @@ async function observeSlide(page, native, scene, item, options) {
   }
   // Re-take only after original PNGs decoded; no substitute image or audio is introduced.
   initial.screenshot = await screenshot(page, options.workspace, scene.id, 'initial');
+  const criticalVisualChecks = criticalChecks.length
+    ? await observeSlideCriticalVisualChecks(page, native, initial.profile, scene.id, criticalChecks, {
+      slide: scene, textScreenshotPath: criticalChecks.some(check => check.targetType === 'text')
+        ? path.join(options.workspace, `${scene.id}-critical-text.png`) : undefined,
+    }) : undefined;
   return { sceneId: scene.id, type: 'slide', initial, firstResult: null,
-    imageSemantics: 'author inspection required', ok: initial.pictures.every(p => p.geometry.visible.width > 0 && p.geometry.visible.height > 0 && p.geometry.samplePointsHit) };
+    ...(criticalVisualChecks ? { criticalVisualChecks } : {}), imageSemantics: 'author inspection required',
+    ok: (criticalVisualChecks?.passed ?? true) && initial.pictures.every(p =>
+      p.geometry.visible.width > 0 && p.geometry.visible.height > 0 && p.geometry.samplePointsHit) };
+}
+
+export async function provePrevoiceGameDescriptor(observer, release, expected, reads) {
+  assert.ok(expected, 'Silent preview game has no checked student activity descriptor');
+  await Promise.all(reads.map(({ read }) => read));
+  return observer.prove({ schemaVersion: release.studentActivityControls.schemaVersion,
+    releaseSha256: release.sha256, contentSha256: expected.contentSha256,
+    template: expected.template, version: expected.version }, reads.map(({ row }) => row));
 }
 
 export async function observeSourceImages(work, input) {
@@ -886,10 +1058,16 @@ export async function observeSourceImages(work, input) {
     ok: false, formalGatesEvaluated: false, formalVoicedG6: false, actualStudentAcceptance: false,
     realDatabaseWrites: 0, paidRequestsSent: 0, sourceBinding, observations: [], errors: [] };
   let browser, gateway, upstream, backend, shell;
-  const descriptors = new Map();
   const loadedAssets=[],pendingAssets=[];
   try {
+    const slideChecks = sourceBinding?.source
+      ? await loadCriticalVisualChecks(sourceBinding.source, { phase: 'slide-initial' }) : [];
     assert.ok([3100, 3116].includes(options.runtimePort));
+    const quiz = cases.some(item => item.type === 'quiz');
+    if (quiz) {
+      assert.ok(cases.length === 1 && !interactionPlan && (options.deviceScaleFactor ?? 1) === 1);
+      report.schemaVersion = QUIZ_IMAGE_SCHEMA;
+    }
     assert.ok(!demoBeforeHandoff||interactionPlan,'Demo before handoff requires an interaction plan');
     if(interactionPlan) {
       report.schemaVersion=input.teacherBeforeInput?TEACHER_INPUT_SCHEMA:demoBeforeHandoff?SEQUENCE_SCHEMA:ACTION_SCHEMA;
@@ -926,21 +1104,37 @@ export async function observeSourceImages(work, input) {
     assert.ok([1,2,3].includes(density),'Unsupported pixel density');
     const context = await browser.newContext({ viewport: { width: 640, height: 360 }, deviceScaleFactor: density, hasTouch: true });
     if(density!==1)report.captureDeviceScaleFactor=density;
-    const guard = createSilentGuard([origin, shellOrigin], release.classroomId);
+    const guard = createSilentGuard([origin, shellOrigin], release.classroomId, { quizOrigin: quiz ? origin : undefined });
     report.network = guard.counts;
     await context.route('**/*', guard.route);
     await context.addInitScript(silentBrowserPolicy);
     await context.addCookies([{ name: 'mira_openmaic_runtime', value: runtimeToken, url: origin, httpOnly: true, sameSite: 'Lax' }]);
     const page = await context.newPage();
+    const observers = new Map(cases.filter(item => item.type === 'interactive' && !item.nativeWidget).map(item => [
+      item.id, observeClassroomSceneDescriptor(gateway, page, { origin, classroomId: release.classroomId, sceneId: item.id }),
+    ]));
+    const jsonReads = new Map([...observers.keys()].map(id => [id, []]));
+    const quizMediaReads = new Map(), quizGetStatuses = [];
+    const quizPaths = new Set(quiz ? release.media.map(asset => asset.path) : []);
     page.on('pageerror', error => { if (!/Minified React error #418/.test(error.message)) report.errors.push(error.message); });
     page.on('response', async response => {
       const url = new URL(response.url());
+      if (quiz && url.origin === origin && response.request().method() === 'GET') {
+        if (quizPaths.has(url.pathname)) quizMediaReads.set(url.pathname, response.body().then(raw => ({
+          href: url.href, status: response.status(), sha256: sha(raw), byteSize: raw.length,
+        })).catch(() => null));
+        if (url.pathname === '/mira/textbook-quiz' && !url.search) quizGetStatuses.push(response.status());
+      }
       if(interactionPlan && url.origin===origin && /^\/_next\/static\/.+\.(?:js|css)$/.test(url.pathname)) {
         pendingAssets.push(response.body().then(raw=>loadedAssets.push({path:url.pathname,status:response.status(),sha256:sha(raw)})));
       }
-      if (url.origin === origin && url.pathname === '/api/classroom' && url.searchParams.has('scene') && response.ok()) {
-        const { scene } = await response.json().catch(() => ({}));
-        if (scene?.miraStudentActivityControls) descriptors.set(scene.id, scene.miraStudentActivityControls);
+      if (url.origin === origin && url.pathname === '/api/classroom' && url.searchParams.size === 2
+          && url.searchParams.get('id') === release.classroomId) {
+        const reads = jsonReads.get(url.searchParams.get('scene'));
+        if (!reads) return;
+        const row = { href: url.href, status: response.status(), jsonError: null };
+        const read = response.json().catch(error => { row.jsonError = error.message; });
+        reads.push({ row, read });
       }
     });
     assert.equal((await page.goto(shellOrigin)).status(), 200);
@@ -952,19 +1146,33 @@ export async function observeSourceImages(work, input) {
       const scene = classroom.scenes.find(row => row.id === item.id);
       try {
         await openScene(native, scene);
-        if (item.type === 'slide') { report.observations.push(await observeSlide(page, native, scene, item, options)); continue; }
+        if (item.type === 'slide') {
+          const checks = slideChecks.filter(check => check.sceneId === scene.id);
+          report.observations.push(await observeSlide(page, native, scene, item, options, checks));
+          continue;
+        }
+        if (item.type === 'quiz') {
+          const observed = await observeSilentPictureQuiz({ page, native, scene, item, release, origin,
+            mediaReads: quizMediaReads, picture: () => screenshot(page, options.workspace, scene.id, 'first-question') });
+          assert.ok(quizGetStatuses.length && quizGetStatuses.every(status => status === 200), 'silent_quiz_fixture_read_failed');
+          report.observations.push({ ...observed, readOnlyQuizStatuses: [...quizGetStatuses] });
+          continue;
+        }
         await ensureNativeChatOpen(native);
         const owner = await native.locator(`iframe[title=${JSON.stringify('Interactive Scene ' + scene.id)}]`).elementHandle();
         const game = await owner.contentFrame(); await owner.dispose();
         await game.waitForFunction(custom => window.K?.game?.current && (custom || document.querySelector('[data-mira-student-activity-rails]')), !!item.nativeWidget, { timeout: 20000 });
-        const descriptor = descriptors.get(scene.id);
         const expected = item.nativeWidget ? {contentSha256: item.sourceContentSha256}
           : release.studentActivityControls.scenes.find(row => row.sceneId === scene.id);
+        const descriptorWitness = item.nativeWidget ? undefined : await provePrevoiceGameDescriptor(
+          observers.get(scene.id), release, expected, jsonReads.get(scene.id));
+        const descriptor = descriptorWitness?.descriptor;
         if(interactionPlan) {
-          report.observations.push(await observePlayerInputs(page,native,game,scene,item,
+          const observed = await observePlayerInputs(page,native,game,scene,item,
             interactionPlan.scenes.find(row=>row.sceneId===scene.id),input.noInputObserveMs?.[scene.id]
               ?{...options,noInputObserveMs:input.noInputObserveMs[scene.id],
-                ...(input.captureNoInputStart?{captureNoInputStart:true}:{})}:options,descriptor,release,cdp));
+                ...(input.captureNoInputStart?{captureNoInputStart:true}:{})}:options,descriptor,release,cdp);
+          report.observations.push({ ...observed, ...(descriptorWitness ? { descriptorWitness } : {}) });
           continue;
         }
         await game.evaluate(state => { window.K.game.current.setAuto(true, true); window.K.begin(); window.K.onState(state); }, item.prepare);
@@ -973,9 +1181,11 @@ export async function observeSourceImages(work, input) {
         await game.waitForFunction(() => window.K.game.status().state === 'between' && window.K.log.includes('demo:action:1'), null, { timeout: 35000 });
         const firstResult = await gameSnapshot(page, native, game, scene, options, 'first-result', descriptor, release.sha256, expected.contentSha256, !!item.nativeWidget);
         report.observations.push({ sceneId: scene.id, type: 'game', execution: 'autopilot', initial, firstResult,
-          imageSemantics: 'author inspection required', ok: initial.ok && firstResult.ok });
+          imageSemantics: 'author inspection required', ok: initial.ok && firstResult.ok,
+          ...(descriptorWitness ? { descriptorWitness } : {}) });
       } catch (error) {
         report.observations.push({ sceneId: item.id, type: item.type, ok: false, error: error.message,
+          ...(error.descriptorWitness ? { descriptorWitness: error.descriptorWitness } : {}),
           diagnosticScreenshot: await screenshot(page, options.workspace, item.id, 'error') });
       }
     }
@@ -996,6 +1206,7 @@ export async function observeSourceImages(work, input) {
     if (report.blockedTransports.length) report.errors.push('Bypassing transports were attempted and blocked: ' + report.blockedTransports.join(', '));
     report.ok = report.observations.length === cases.length && report.observations.every(row => row.ok)
       && report.errors.length === 0 && guard.counts.paidAttemptsBlocked === 0 && guard.counts.unexpectedRequestsBlocked === 0;
+    if (quiz) report.ok &&= guard.counts.audioRequestsBlocked === 0;
     if (guard.counts.paidAttemptsBlocked) report.errors.push('Paid-capable requests were attempted and blocked; source image rehearsal failed');
   } catch (error) { report.errors.push(error.message); }
   finally {

@@ -1,0 +1,727 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "快乐读书吧 读书真快乐",
+  "description": "五四上册读书真快乐。看懂共读、分享、找书与求助，挑一次自己想做的阅读。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "说话亲切清楚。先看人物怎么读和怎么做，再带孩子选一本书和读法。"
+    }
+  },
+  "images": {
+    "art-room": {
+      "file": "assets/art-room.png"
+    },
+    "ask-adult": {
+      "file": "assets/ask-adult.png"
+    },
+    "book-rover": {
+      "file": "assets/book-rover.png"
+    },
+    "book-rover-active": {
+      "file": "assets/book-rover-active.png"
+    },
+    "co-reading-board": {
+      "file": "assets/co-reading-board.png"
+    },
+    "echo-read": {
+      "file": "assets/echo-read.png"
+    },
+    "hide-book": {
+      "file": "assets/hide-book.png"
+    },
+    "paper-before": {
+      "file": "assets/paper-before.png"
+    },
+    "paper-bridge-board": {
+      "file": "assets/paper-bridge-board.png"
+    },
+    "paper-cross": {
+      "file": "assets/paper-cross.png"
+    },
+    "paper-fold": {
+      "file": "assets/paper-fold.png"
+    },
+    "playground": {
+      "file": "assets/playground.png"
+    },
+    "read-together": {
+      "file": "assets/read-together.png"
+    },
+    "reading-corner": {
+      "file": "assets/reading-corner.png"
+    },
+    "reading-desk": {
+      "file": "assets/reading-desk.png"
+    },
+    "reading-letter-help": {
+      "file": "assets/reading-letter-help.png"
+    },
+    "reading-places-board": {
+      "file": "assets/reading-places-board.png"
+    },
+    "reading-plan": {
+      "file": "assets/reading-plan.png"
+    },
+    "reading-shop": {
+      "file": "assets/reading-shop.png"
+    },
+    "return-book": {
+      "file": "assets/return-book.png"
+    },
+    "show-story-detail": {
+      "file": "assets/show-story-detail.png"
+    },
+    "take-turns": {
+      "file": "assets/take-turns.png"
+    },
+    "tell-friend": {
+      "file": "assets/tell-friend.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "looking-at-books",
+      "type": "slide",
+      "title": "今天选一本书",
+      "template": "picture-points",
+      "data": {
+        "title": "今天选一本书",
+        "picture": "reading-desk",
+        "points": [
+          "看封面",
+          "说理由",
+          "有伴也能读"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "今天读书角开门。三本书的封面图都不一样。"
+        },
+        {
+          "say": "我先指有两只小鸡的这本。它们正抱着长纸条。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "我想知道小鸡要拿纸条做什么，所以选它。"
+        },
+        {
+          "say": "你也可以指一本，说说哪幅图让你想读。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "我们能自己翻书，也能找爸爸妈妈或伙伴一起读。"
+        },
+        {
+          "say": "一会儿看看两个人怎样轮流读。"
+        }
+      ]
+    },
+    {
+      "key": "adult-reading",
+      "type": "slide",
+      "title": "两个人可以怎样读",
+      "template": "picture-points",
+      "data": {
+        "title": "两个人可以怎样读",
+        "picture": "co-reading-board",
+        "points": [
+          "跟读",
+          "轮读",
+          "分角色"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "还读不熟时，请家人先读一小句。"
+        },
+        {
+          "say": "听她把一句读完，再跟着读同一句。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "两个人都能读几句。读完一页，把书转给对方。"
+        },
+        {
+          "say": "我读这一页，你读下一页。我们轮着读。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "故事里有不同人物说话，可以各选一个。"
+        },
+        {
+          "say": "家人读小鸡的话，我读小象的话。读到谁，谁开口。"
+        }
+      ]
+    },
+    {
+      "key": "reading-places",
+      "type": "slide",
+      "title": "到哪里找书",
+      "template": "picture-points",
+      "data": {
+        "title": "到哪里找书",
+        "picture": "reading-places-board",
+        "points": [
+          "班级图书角",
+          "图书馆",
+          "书店"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "在教室里想找一本绘本，可以看看班级图书角。"
+        },
+        {
+          "say": "借走以前，先问清班上的借书办法。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "图书馆有书架和借还的地方。找不到可以请人帮忙。"
+        },
+        {
+          "say": "借回家的书轻轻翻。看完，按约定还回去。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "在书店可以看封面，找想读的书。"
+        },
+        {
+          "say": "请大人问清哪里可以翻看、怎样购买。"
+        }
+      ]
+    },
+    {
+      "key": "choose-reading-picture",
+      "type": "interactive",
+      "title": "听线索找读书办法",
+      "page": "choose-reading-picture",
+      "widgetType": "game",
+      "startImage": "reading-desk",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先听老师怎么说，再看对应的动作。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "家里的人和孩子一起拿着一本书。看这张图。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用左右箭头挪小艇。对准图，再按发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "示范停在这里。换你从头玩。"
+        },
+        {
+          "say": "轮到你时，先听这一轮的线索。"
+        },
+        {
+          "say": "想一想哪个动作对得上，再发泡泡。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "找孩子和家人一起看一本书的图。"
+        },
+        {
+          "say": "找孩子拿着书，正把故事讲给同伴听的图。"
+        },
+        {
+          "say": "找班级里摆着一本本书的图书角。"
+        },
+        {
+          "say": "找把书递进图书馆还书处的图。"
+        },
+        {
+          "say": "找大人先读，孩子接着读同一行的图。"
+        },
+        {
+          "say": "找两人轮流读，一人读一页的图。"
+        },
+        {
+          "say": "找孩子指着书上的字向大人求助的图。"
+        },
+        {
+          "say": "重听一遍，先看看图里的人手上在做什么。"
+        },
+        {
+          "say": "有人一起读，有人转手递书，留意动作的区别。"
+        },
+        {
+          "say": "听到的事情和这幅图对上了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "read-together": "choose-reading-picture-13",
+        "tell-friend": "choose-reading-picture-14",
+        "reading-corner": "choose-reading-picture-15",
+        "return-book": "choose-reading-picture-16",
+        "echo-read": "choose-reading-picture-17",
+        "take-turns": "choose-reading-picture-18",
+        "ask-adult": "choose-reading-picture-19",
+        "find-clue": "choose-reading-picture-20",
+        "find-clue-again": "choose-reading-picture-21",
+        "pick-yes": "choose-reading-picture-22"
+      }
+    },
+    {
+      "key": "share-a-book",
+      "type": "slide",
+      "title": "把一件事讲给伙伴",
+      "template": "picture-points",
+      "data": {
+        "title": "把一件事讲给伙伴",
+        "picture": "paper-bridge-board",
+        "points": [
+          "看起因",
+          "接着怎么样",
+          "说清一点"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "小鸡抱着长纸条，要给小象搭一座纸桥。"
+        },
+        {
+          "say": "最初是一张平纸条，盒子还没连起来。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "小鸡用纸褶搭桥。蓝纸折出一条条棱。"
+        },
+        {
+          "say": "后面小象推玩具车。车轮压在纸桥上。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "我推荐《小鸡的纸桥》。我喜欢折纸搭桥的办法。"
+        },
+        {
+          "say": "你可以挑喜欢的一件事，讲给身边的人听。"
+        }
+      ]
+    },
+    {
+      "key": "pinyin-helper",
+      "type": "slide",
+      "title": "遇到一个还不认识的字",
+      "template": "picture-points",
+      "data": {
+        "title": "遇到一个还不认识的字",
+        "picture": "reading-letter-help",
+        "points": [
+          "先看图",
+          "再核实",
+          "继续往下读"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左页画着一把小伞。右页有个我不认识的字。"
+        },
+        {
+          "say": "我指着右页这个字问大人，该怎么读？"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "大人可以读给我听，帮我看看刚才猜对没有。"
+        },
+        {
+          "say": "以后学过这个字的拼音，我也可以借拼音试着读。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "没学过拼音也能看图，请别人读，或问一问。"
+        },
+        {
+          "say": "听清这个字怎么读，再继续读书。"
+        }
+      ]
+    },
+    {
+      "key": "retell-picture-order",
+      "type": "interactive",
+      "title": "把三张故事图送回顺序",
+      "page": "retell-picture-order",
+      "widgetType": "game",
+      "startImage": "paper-bridge-board",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "给故事里的图排顺序。先回想发生了什么。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "最先拿着长纸条，后来才折它。先找长纸条图。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按箭头开泡泡车。遇到矮挡板，可用泡泡打开。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "示范停在这里。换你从头玩。"
+        },
+        {
+          "say": "小鸡手里的纸还平平的。"
+        },
+        {
+          "say": "看到纸折出一条条弯，已经是后来的事。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先找到小鸡抱着长纸条的图。"
+        },
+        {
+          "say": "再找小鸡把纸条折起来的图。"
+        },
+        {
+          "say": "最后找小象把玩具车推过桥的图。"
+        },
+        {
+          "say": "这轮的图接好了。开到小旗处。"
+        },
+        {
+          "say": "回想事情先后。哪幅图应该在现在这张后面？"
+        },
+        {
+          "say": "小鸡先拿纸，再折纸。小车最后才过桥。"
+        },
+        {
+          "say": "这轮的图按发生的先后接好了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "first-event": "retell-picture-order-13",
+        "next-event": "retell-picture-order-14",
+        "last-event": "retell-picture-order-15",
+        "drive-exit": "retell-picture-order-16",
+        "order-hint": "retell-picture-order-17",
+        "order-hint-more": "retell-picture-order-18",
+        "order-done": "retell-picture-order-19"
+      }
+    },
+    {
+      "key": "choose-next-reading",
+      "type": "slide",
+      "title": "给自己约一次读书",
+      "template": "picture-points",
+      "data": {
+        "title": "给自己约一次读书",
+        "picture": "reading-plan",
+        "points": [
+          "选书",
+          "选伙伴或地点",
+          "留画或讲一句"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "想读哪一本？摸摸封面，挑一个你好奇的地方。"
+        },
+        {
+          "say": "如果一本太难，可以先和家人看其中一页。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "你可以请家人轮读，也能在图书角坐一会儿。"
+        },
+        {
+          "say": "借来的书记好归还的日子。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "读完可以把喜欢的一幕画下来。"
+        },
+        {
+          "say": "也可以说说书名和你喜欢的一件事，请大人听。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "听题挑行动图",
+      "intro": [
+        "听问题，从三张图里找最合适的做法。"
+      ],
+      "questions": [
+        {
+          "id": "match-echo",
+          "question": "家人先读一句，孩子跟着读同一句，选哪幅图？",
+          "skill": "辨认先听后跟的共读方式",
+          "answer": [
+            "B"
+          ],
+          "analysis": "大人先念同一句，孩子才跟着读。这是跟读。",
+          "options": {
+            "A": {
+              "label": "两人轮着读不同页",
+              "visual": {
+                "kind": "asset",
+                "image": "take-turns",
+                "alt": "两人轮着读不同页"
+              }
+            },
+            "B": {
+              "label": "大人先读孩子读同一句",
+              "visual": {
+                "kind": "asset",
+                "image": "echo-read",
+                "alt": "大人先读孩子读同一句"
+              }
+            },
+            "C": {
+              "label": "举书讲给伙伴听",
+              "visual": {
+                "kind": "asset",
+                "image": "tell-friend",
+                "alt": "举书讲给伙伴听"
+              }
+            }
+          }
+        },
+        {
+          "id": "look-for-corner",
+          "question": "在教室边想找班上的绘本，可以到哪儿？",
+          "skill": "认识班级图书角的用途",
+          "answer": [
+            "C"
+          ],
+          "analysis": "图书角的矮书架放着班里的绘本，可以先去看看。",
+          "options": {
+            "A": {
+              "label": "美术用品桌",
+              "visual": {
+                "kind": "asset",
+                "image": "art-room",
+                "alt": "美术用品桌"
+              }
+            },
+            "B": {
+              "label": "室外运动场",
+              "visual": {
+                "kind": "asset",
+                "image": "playground",
+                "alt": "室外运动场"
+              }
+            },
+            "C": {
+              "label": "班级图书角",
+              "visual": {
+                "kind": "asset",
+                "image": "reading-corner",
+                "alt": "班级图书角"
+              }
+            }
+          }
+        },
+        {
+          "id": "return-on-time",
+          "question": "从图书馆借的书读完了，到约好的日子怎么做？",
+          "skill": "辨认借书归还场景",
+          "answer": [
+            "A"
+          ],
+          "analysis": "把那本借来的书按时送回借还台，别人也能借到。",
+          "options": {
+            "A": {
+              "label": "把书递到借还台",
+              "visual": {
+                "kind": "asset",
+                "image": "return-book",
+                "alt": "把书递到借还台"
+              }
+            },
+            "B": {
+              "label": "和家人坐在一起看书",
+              "visual": {
+                "kind": "asset",
+                "image": "read-together",
+                "alt": "和家人坐在一起看书"
+              }
+            },
+            "C": {
+              "label": "到书架前看别的封面",
+              "visual": {
+                "kind": "asset",
+                "image": "reading-shop",
+                "alt": "到书架前看别的封面"
+              }
+            }
+          }
+        },
+        {
+          "id": "show-a-detail",
+          "question": "想告诉同伴你为什么喜欢这本书，哪幅做法最合适？",
+          "skill": "选择分享一个具体书中细节",
+          "answer": [
+            "B"
+          ],
+          "analysis": "指着图中的折纸桥，并说自己喜欢小鸡把平纸折出棱的办法。这样同伴就听得到你喜欢的具体地方。",
+          "options": {
+            "A": {
+              "label": "合上书放进包",
+              "visual": {
+                "kind": "asset",
+                "image": "hide-book",
+                "alt": "合上书放进包"
+              }
+            },
+            "B": {
+              "label": "指着纸桥一幕向同伴说",
+              "visual": {
+                "kind": "asset",
+                "image": "show-story-detail",
+                "alt": "指着纸桥一幕向同伴说"
+              }
+            },
+            "C": {
+              "label": "在书架前看封面",
+              "visual": {
+                "kind": "asset",
+                "image": "reading-shop",
+                "alt": "在书架前看封面"
+              }
+            }
+          }
+        },
+        {
+          "id": "check-a-word",
+          "question": "有个没学过的字，想知道读音，可以怎样做？",
+          "skill": "识别遇陌生字的可靠求助",
+          "answer": [
+            "C"
+          ],
+          "analysis": "指着没学过的字问大人，听清怎么读，再把这一句连起来。",
+          "options": {
+            "A": {
+              "label": "到书架前看封面",
+              "visual": {
+                "kind": "asset",
+                "image": "reading-shop",
+                "alt": "到书架前看封面"
+              }
+            },
+            "B": {
+              "label": "把书装进书包",
+              "visual": {
+                "kind": "asset",
+                "image": "hide-book",
+                "alt": "把书装进书包"
+              }
+            },
+            "C": {
+              "label": "指着字向大人求助",
+              "visual": {
+                "kind": "asset",
+                "image": "ask-adult",
+                "alt": "指着字向大人求助"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

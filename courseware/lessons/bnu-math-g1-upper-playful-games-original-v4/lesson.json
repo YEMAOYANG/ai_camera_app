@@ -1,0 +1,690 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "好玩的游戏",
+  "description": "听清口令，凑够一组，再从几种物品中辨认圆圆的形状。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "从身边的图和小动作讲数量、形状与理由。"
+    }
+  },
+  "images": {
+    "group-4-3-4": {
+      "file": "assets/group-4-3-4.png"
+    },
+    "round-choices": {
+      "file": "assets/round-choices.png"
+    },
+    "round-transfer": {
+      "file": "assets/round-transfer.png"
+    },
+    "ball": {
+      "file": "assets/ball.png"
+    },
+    "orange": {
+      "file": "assets/orange.png"
+    },
+    "box": {
+      "file": "assets/box.png"
+    },
+    "book": {
+      "file": "assets/book.png"
+    },
+    "flower": {
+      "file": "assets/flower.png"
+    },
+    "flag-blue": {
+      "file": "assets/flag-blue.png"
+    },
+    "flag-yellow": {
+      "file": "assets/flag-yellow.png"
+    },
+    "flag-green": {
+      "file": "assets/flag-green.png"
+    },
+    "new-dots-5": {
+      "file": "assets/new-dots-5.png"
+    },
+    "new-dots-6": {
+      "file": "assets/new-dots-6.png"
+    },
+    "new-dots-7": {
+      "file": "assets/new-dots-7.png"
+    },
+    "new-dots-8": {
+      "file": "assets/new-dots-8.png"
+    },
+    "plum": {
+      "file": "assets/plum.png"
+    },
+    "green-marble": {
+      "file": "assets/green-marble.png"
+    },
+    "group-before-after": {
+      "file": "assets/group-before-after.png"
+    },
+    "playful-school-opening": {
+      "file": "assets/playful-school-opening.png"
+    },
+    "playful-home-try": {
+      "file": "assets/playful-home-try.png"
+    },
+    "flower-garden-backdrop": {
+      "file": "assets/flower-garden-backdrop.png"
+    },
+    "round-cargo-backdrop": {
+      "file": "assets/round-cargo-backdrop.png"
+    },
+    "flower-cart": {
+      "file": "assets/flower-cart.png"
+    },
+    "round-cargo-cart": {
+      "file": "assets/round-cargo-cart.png"
+    },
+    "round-cargo-cart-loaded": {
+      "file": "assets/round-cargo-cart-loaded.png"
+    },
+    "two-games-reward": {
+      "file": "assets/two-games-reward.png"
+    },
+    "flower-rail": {
+      "file": "assets/flower-rail.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "playful-school-opening",
+      "type": "slide",
+      "title": "先听一听才开始",
+      "template": "picture-points",
+      "data": {
+        "title": "先听一听才开始",
+        "picture": "playful-school-opening",
+        "points": [
+          "听清",
+          "轮到自己",
+          "再行动"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "活动室里，小伙伴听到今天要玩两种游戏。"
+        },
+        {
+          "say": "游戏什么时候开始？先听清老师说什么。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "听完可以问，这一轮要几个人，还是要哪些物品？"
+        },
+        {
+          "say": "发现自己没听清，可以请同伴再说一遍。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "等大家都听清，再按同一个要求开始。"
+        },
+        {
+          "say": "接下来看看，第一轮要怎样围好一组。"
+        }
+      ]
+    },
+    {
+      "key": "hear-the-group",
+      "type": "slide",
+      "title": "听清要几人",
+      "template": "picture-points",
+      "data": {
+        "title": "听清要几人",
+        "picture": "group-4-3-4",
+        "points": [
+          "先听口令",
+          "一人点一次",
+          "发现不够"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "几个朋友想围成花圈。听清，老师说每圈四人。"
+        },
+        {
+          "say": "先在心里记住四，等大家站好再一起点数。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "指着左边这一圈。顺着边数，一、二、三、四。"
+        },
+        {
+          "say": "最后数到四，说明一共四人，和口令刚好一样。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "再看中间这一圈，只有三个朋友站好。"
+        },
+        {
+          "say": "再来一人就能补住空位。你来找另一圈有几人。"
+        }
+      ]
+    },
+    {
+      "key": "complete-the-circle",
+      "type": "slide",
+      "title": "还差几个空位",
+      "template": "picture-points",
+      "data": {
+        "title": "还差几个空位",
+        "picture": "group-before-after",
+        "points": [
+          "看还差多少",
+          "一人占一位",
+          "换口令再数"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "小南问，左边这三个人，已经够一组了吗？"
+        },
+        {
+          "say": "这一轮要四人，形状围得像，也要先数人数。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "数左边，一、二、三。还有一个位置空着。"
+        },
+        {
+          "say": "看右边，补上一人。再数，刚好有四人。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "换一轮，口令也会换。不能每轮都照刚才的四人。"
+        },
+        {
+          "say": "先听要几人，再数已经有几人，最后看还有几个空位。"
+        }
+      ]
+    },
+    {
+      "key": "fill-the-flower-rings",
+      "type": "interactive",
+      "title": "接花填满两个花圈",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "听清两个花圈都要四朵。每一个空位放一朵。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这一束有三朵。左边花圈放得下整束吗？"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我用左右键挪小车。按换篮键能换另一边。"
+        },
+        {
+          "say": "跟着落点来接，接到就看看这一圈还空几格。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "三朵花进了左边。看，左边还留一个空位。"
+        },
+        {
+          "say": "现在换你。先听口令，两个花圈都要刚好。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "听口令，每个花圈要四朵。"
+        },
+        {
+          "say": "听口令，每个花圈要三朵。"
+        },
+        {
+          "say": "听口令，每个花圈要五朵。"
+        },
+        {
+          "say": "伸手指着空位，数一数还能放几朵。"
+        },
+        {
+          "say": "一束不能拆。先看看哪个篮放得下这一整束。"
+        },
+        {
+          "say": "两边空位都填满了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "count-four": "fill-the-flower-rings-13",
+        "count-three": "fill-the-flower-rings-14",
+        "count-five": "fill-the-flower-rings-15",
+        "count-hint": "fill-the-flower-rings-16",
+        "count-help": "fill-the-flower-rings-17",
+        "count-done": "fill-the-flower-rings-18"
+      },
+      "page": "fill-the-flower-rings",
+      "widgetType": "game"
+    },
+    {
+      "key": "find-round-things",
+      "type": "slide",
+      "title": "听清圆圆的",
+      "template": "picture-points",
+      "data": {
+        "title": "听清圆圆的",
+        "picture": "round-choices",
+        "points": [
+          "先听再选",
+          "看看方盒",
+          "比较另外两个"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "这一次要送圆圆的物品。三幅图里可以选谁？"
+        },
+        {
+          "say": "先用眼睛沿着外边看一圈，留意是不是弯弯的。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "左边盒子的边是直直的，还能看见转角。"
+        },
+        {
+          "say": "它和刚才听见的圆圆的样子不一样。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "中间的球和右边的橙子，看起来外边都圆圆的。"
+        },
+        {
+          "say": "物品名字可以不一样。听清这次点到谁，再去拿。"
+        }
+      ]
+    },
+    {
+      "key": "deliver-the-round-goods",
+      "type": "interactive",
+      "title": "听令运送圆圆的物品",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "听清要运什么，先比一比这个物品的外边。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "第一回要送蓝球。看看取货格上圆圆的蓝球。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按方向键开到取货格，按拿取键把物品拿上车。"
+        },
+        {
+          "say": "开到旗子所在的格子，再按一次，把物品交过去。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "蓝球拿到了。下一步才是送到指定的旗子。"
+        },
+        {
+          "say": "换你从起点来。先听口令，等路空了再开。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "找圆圆的蓝球。"
+        },
+        {
+          "say": "把已拿到的物品送去蓝旗。"
+        },
+        {
+          "say": "找圆圆的橙子。"
+        },
+        {
+          "say": "把已拿到的物品送去黄旗。"
+        },
+        {
+          "say": "把已拿到的物品送去绿旗。"
+        },
+        {
+          "say": "停一停，重听这一回要取什么，还是要送到哪儿。"
+        },
+        {
+          "say": "取货看外形，送货就找口令里说的旗子。"
+        },
+        {
+          "say": "物品送到了指定的旗子。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "get-ball": "deliver-the-round-goods-13",
+        "send-blue": "deliver-the-round-goods-14",
+        "get-orange": "deliver-the-round-goods-15",
+        "send-yellow": "deliver-the-round-goods-16",
+        "send-green": "deliver-the-round-goods-17",
+        "truck-hint": "deliver-the-round-goods-18",
+        "truck-help": "deliver-the-round-goods-19",
+        "truck-done": "deliver-the-round-goods-20"
+      },
+      "page": "deliver-the-round-goods",
+      "widgetType": "game"
+    },
+    {
+      "key": "check-the-game-rules",
+      "type": "quiz",
+      "title": "听一听，找一找",
+      "questions": [
+        {
+          "id": "exact-group",
+          "question": "一盘需要六枚棋子。哪一盘刚刚好？",
+          "skill": "对照口令核对组人数",
+          "answer": [
+            "B"
+          ],
+          "analysis": "一枚点一次，数到六就和口令一样。",
+          "options": {
+            "A": {
+              "label": "五枚棋子",
+              "visual": {
+                "kind": "asset",
+                "alt": "五枚棋子",
+                "image": "new-dots-5"
+              }
+            },
+            "B": {
+              "label": "六枚棋子",
+              "visual": {
+                "kind": "asset",
+                "alt": "六枚棋子",
+                "image": "new-dots-6"
+              }
+            },
+            "C": {
+              "label": "七枚棋子",
+              "visual": {
+                "kind": "asset",
+                "alt": "七枚棋子",
+                "image": "new-dots-7"
+              }
+            }
+          }
+        },
+        {
+          "id": "still-short",
+          "question": "盘里要七枚棋子。哪一盘还缺一枚？",
+          "skill": "判断少一个",
+          "answer": [
+            "C"
+          ],
+          "analysis": "这一盘只有六枚，再放一枚就够七枚。",
+          "options": {
+            "A": {
+              "label": "八枚棋子",
+              "visual": {
+                "kind": "asset",
+                "alt": "八枚棋子",
+                "image": "new-dots-8"
+              }
+            },
+            "B": {
+              "label": "七枚棋子",
+              "visual": {
+                "kind": "asset",
+                "alt": "七枚棋子",
+                "image": "new-dots-7"
+              }
+            },
+            "C": {
+              "label": "六枚棋子",
+              "visual": {
+                "kind": "asset",
+                "alt": "六枚棋子",
+                "image": "new-dots-6"
+              }
+            }
+          }
+        },
+        {
+          "id": "pick-round",
+          "question": "想拿圆圆的果子，选哪一个？",
+          "skill": "根据形状描述找物",
+          "answer": [
+            "A"
+          ],
+          "analysis": "这颗李子外边弯弯的，看上去圆圆的。",
+          "options": {
+            "A": {
+              "label": "李子",
+              "visual": {
+                "kind": "asset",
+                "alt": "李子",
+                "image": "plum"
+              }
+            },
+            "B": {
+              "label": "长盒",
+              "visual": {
+                "kind": "asset",
+                "image": "box",
+                "alt": "长盒"
+              }
+            },
+            "C": {
+              "label": "书",
+              "visual": {
+                "kind": "asset",
+                "image": "book",
+                "alt": "书"
+              }
+            }
+          }
+        },
+        {
+          "id": "same-shape",
+          "question": "要找到圆圆的绿色弹珠，选哪一个？",
+          "skill": "从同色或同类干扰中按两条线索选物",
+          "answer": [
+            "C"
+          ],
+          "analysis": "先看外边圆不圆，再看颜色。绿色弹珠符合这两点。",
+          "options": {
+            "A": {
+              "label": "书",
+              "visual": {
+                "kind": "asset",
+                "alt": "书",
+                "image": "book"
+              }
+            },
+            "B": {
+              "label": "紫色李子",
+              "visual": {
+                "kind": "asset",
+                "alt": "紫色李子",
+                "image": "plum"
+              }
+            },
+            "C": {
+              "label": "绿色弹珠",
+              "visual": {
+                "kind": "asset",
+                "alt": "绿色弹珠",
+                "image": "green-marble"
+              }
+            }
+          }
+        }
+      ],
+      "intro": [
+        "先听老师说，再看图找合适的一张。"
+      ]
+    },
+    {
+      "key": "playful-home-try",
+      "type": "slide",
+      "title": "试着做一次发令的人",
+      "template": "picture-points",
+      "data": {
+        "title": "试着做一次发令的人",
+        "picture": "playful-home-try",
+        "points": [
+          "让家人听",
+          "公平地检查",
+          "换一轮"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "在家里，轮到你发口令。先让家人安静听完。"
+        },
+        {
+          "say": "说清每组要几枚纽扣。用笔画两排等多的圆圈。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "家人把纽扣摆进圆圈。每个圈只放一枚。"
+        },
+        {
+          "say": "逐个点数两组的纽扣。少一枚，就找出哪个圈还空着。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "再交换角色，让家人换一个口令。"
+        },
+        {
+          "say": "这回你来摆。和家人把两组都数一遍。"
+        }
+      ]
+    },
+    {
+      "key": "home-game",
+      "type": "slide",
+      "title": "把口令游戏带回家",
+      "template": "picture-points",
+      "data": {
+        "title": "把口令游戏带回家",
+        "picture": "round-transfer",
+        "points": [
+          "先听",
+          "看特征",
+          "一起轮换"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "花圈游戏先听需要几人，再一个一个地点数。"
+        },
+        {
+          "say": "数完和口令比一比，说说人数刚好还是少了。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "送物品时，先听它要什么样，再沿着物品外边看。"
+        },
+        {
+          "say": "球的外边看上去绕得很顺，方盒有直边和转角。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "和家人轮流出口令，摆两组纽扣，再逐组点数。"
+        },
+        {
+          "say": "再从家里拿一样圆圆的东西，指着它说说你怎么看的。"
+        }
+      ]
+    }
+  ]
+}

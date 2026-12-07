@@ -1,0 +1,1066 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "做个减法表",
+  "description": "整理减法卡，找表里的行、列和斜线。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用图示解释每个数。"
+    }
+  },
+  "images": {
+    "eq-4-0": {
+      "file": "assets/eq-4-0.png"
+    },
+    "eq-4-1": {
+      "file": "assets/eq-4-1.png"
+    },
+    "eq-5-0": {
+      "file": "assets/eq-5-0.png"
+    },
+    "eq-5-2": {
+      "file": "assets/eq-5-2.png"
+    },
+    "eq-6-2": {
+      "file": "assets/eq-6-2.png"
+    },
+    "eq-6-5": {
+      "file": "assets/eq-6-5.png"
+    },
+    "eq-7-0": {
+      "file": "assets/eq-7-0.png"
+    },
+    "eq-7-3": {
+      "file": "assets/eq-7-3.png"
+    },
+    "eq-7-4": {
+      "file": "assets/eq-7-4.png"
+    },
+    "eq-7-5": {
+      "file": "assets/eq-7-5.png"
+    },
+    "eq-7-6": {
+      "file": "assets/eq-7-6.png"
+    },
+    "eq-7-7": {
+      "file": "assets/eq-7-7.png"
+    },
+    "eq-8-4": {
+      "file": "assets/eq-8-4.png"
+    },
+    "eq-8-5": {
+      "file": "assets/eq-8-5.png"
+    },
+    "eq-8-6": {
+      "file": "assets/eq-8-6.png"
+    },
+    "eq-8-7": {
+      "file": "assets/eq-8-7.png"
+    },
+    "eq-8-8": {
+      "file": "assets/eq-8-8.png"
+    },
+    "eq-9-5": {
+      "file": "assets/eq-9-5.png"
+    },
+    "eq-9-6": {
+      "file": "assets/eq-9-6.png"
+    },
+    "eq-9-7": {
+      "file": "assets/eq-9-7.png"
+    },
+    "eq-9-8": {
+      "file": "assets/eq-9-8.png"
+    },
+    "eq-9-9": {
+      "file": "assets/eq-9-9.png"
+    },
+    "fixed-result": {
+      "file": "assets/fixed-result.png"
+    },
+    "fixed-start": {
+      "file": "assets/fixed-start.png"
+    },
+    "table-directions": {
+      "file": "assets/table-directions.png"
+    },
+    "table-missing": {
+      "file": "assets/table-missing.png"
+    },
+    "eq-9-3": {
+      "file": "assets/eq-9-3.png"
+    },
+    "math-workshop-cards": {
+      "file": "assets/math-workshop-cards.png"
+    },
+    "depot-court": {
+      "file": "assets/depot-court.png"
+    },
+    "maze-yard": {
+      "file": "assets/maze-yard.png"
+    },
+    "depot-cart": {
+      "file": "assets/depot-cart.png"
+    },
+    "depot-cart-active": {
+      "file": "assets/depot-cart-active.png"
+    },
+    "maze-satchel": {
+      "file": "assets/maze-satchel.png"
+    },
+    "recess-award": {
+      "file": "assets/recess-award.png"
+    },
+    "whole-table-axes": {
+      "file": "assets/whole-table-axes.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "sort-the-desk",
+      "type": "slide",
+      "title": "把减法卡分组",
+      "template": "picture-points",
+      "data": {
+        "title": "把减法卡分组",
+        "picture": "math-workshop-cards",
+        "points": [
+          "先看两个数",
+          "按左数挑",
+          "按得数挑"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                34,
+                98,
+                932,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "桌上一排是减法卡。今天要按条件分组。"
+        },
+        {
+          "say": "卡上减号左边表示开始有多少。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "找八减二和八减五。左边都是八。"
+        },
+        {
+          "say": "减掉的数不同，它们也可以先放一组。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "另看六减四和八减二，想一想得数。"
+        },
+        {
+          "say": "前一张得二，后一张得六，要分开放。"
+        },
+        {
+          "say": "两个条件不同，选卡之前先说清要看什么。"
+        }
+      ]
+    },
+    {
+      "key": "same-start",
+      "type": "slide",
+      "title": "开始数相同",
+      "template": "picture-points",
+      "data": {
+        "title": "开始数相同",
+        "picture": "fixed-start",
+        "points": [
+          "找共同点",
+          "顺着排",
+          "看得数变"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                34,
+                98,
+                932,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这几张，减号左边都是六。"
+        },
+        {
+          "say": "先收在一起，然后看右边的数。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "从左到右，依次减五、四、三、二。"
+        },
+        {
+          "say": "拿走的每次少一个，先想剩下什么。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "依次数，剩一、二、三、四。"
+        },
+        {
+          "say": "开始都是六，拿走少一个，留下多一个。"
+        },
+        {
+          "say": "用这条规律猜下一张，再算一次来检查。"
+        }
+      ]
+    },
+    {
+      "key": "same-result",
+      "type": "slide",
+      "title": "得数相同",
+      "template": "picture-points",
+      "data": {
+        "title": "得数相同",
+        "picture": "fixed-result",
+        "points": [
+          "先算得数",
+          "比较两边",
+          "想新一张"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                34,
+                98,
+                932,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这些卡片不一样。我们先算它们的得数。"
+        },
+        {
+          "say": "十减三是七，九减二也是七。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "接着八减一、七减零，得数还是七。"
+        },
+        {
+          "say": "从一张到下一张，两边都各少一个。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "少一份起始量，也少拿走一份。"
+        },
+        {
+          "say": "所以留下的量没变，这些卡能排在一起。"
+        },
+        {
+          "say": "想一想，如果只让左边少一，差还能不变吗？"
+        }
+      ]
+    },
+    {
+      "key": "sort-depot",
+      "type": "interactive",
+      "title": "把同得数的卡运回去",
+      "page": "sort-depot",
+      "widgetType": "sortingDepot",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "每块托盘有一张算式。先算它的得数。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "把得数相同的卡送到同类托盘。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向键开小车。看老师怎样把卡送进去。"
+        },
+        {
+          "say": "七减四得三。八减五也得三，就送到它的托盘。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "七减四进了托盘。盘上现在只显示送进来的卡。"
+        },
+        {
+          "say": "轮到你，先算一张，再选它要去的地方。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "算卡片和托盘，得数一样就归一组。"
+        },
+        {
+          "say": "先看卡的得数，再看托盘的得数。"
+        },
+        {
+          "say": "算完两张卡再比较。得数不同时换一盘。"
+        },
+        {
+          "say": "该送的卡都归组了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "sort-depot-13",
+        "hint": "sort-depot-14",
+        "help": "sort-depot-15",
+        "praise": "sort-depot-16"
+      },
+      "startImage": "depot-court"
+    },
+    {
+      "key": "read-whole-table",
+      "type": "slide",
+      "title": "先读整张减法表",
+      "template": "picture-points",
+      "data": {
+        "title": "先读整张减法表",
+        "picture": "whole-table-axes",
+        "points": [
+          "上面读得数",
+          "左边读开始数",
+          "用第一行核对"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                17,
+                101,
+                966,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "从上往下看。每一列的得数不变。"
+        },
+        {
+          "say": "上面是得数，从零排到十。指着放大的四。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左侧行标，从十往下是一行比一行少一。"
+        },
+        {
+          "say": "横着看同一行，减号左边总是这个行标。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "沿着十的引线看第一行。这一行都是十减几。"
+        },
+        {
+          "say": "四的引线交在第一行。顺线读：十减六等于四。"
+        },
+        {
+          "say": "下一页放大九减几的一行，也用行和列来找。"
+        }
+      ]
+    },
+    {
+      "key": "find-a-cell",
+      "type": "slide",
+      "title": "找到一个空格",
+      "template": "picture-points",
+      "data": {
+        "title": "找到一个空格",
+        "picture": "table-missing",
+        "points": [
+          "横看找行",
+          "竖看找列",
+          "算一次检查"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                17,
+                101,
+                966,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左图圈住整表一角。右图放大圈内算式。"
+        },
+        {
+          "say": "上排是得数。每一横行的算式左数相同。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看橙色的九减几这一行，再找得四那列。"
+        },
+        {
+          "say": "这两个方向交在方框。那里缺一张卡。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "九减几等于四？从九往回去掉五。"
+        },
+        {
+          "say": "填九减五。口算得四，正好在四这一列。"
+        }
+      ]
+    },
+    {
+      "key": "directions",
+      "type": "slide",
+      "title": "横、竖、斜着看",
+      "template": "picture-points",
+      "data": {
+        "title": "横、竖、斜着看",
+        "picture": "table-directions",
+        "points": [
+          "横看同起始",
+          "竖看同得数",
+          "橙斜线同减数"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                17,
+                101,
+                966,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先横着找八减几。左边总是八。"
+        },
+        {
+          "say": "右边每少一，得数就多一。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "再竖着看得数四这一列。得数不变。"
+        },
+        {
+          "say": "往下走，减号两边的数都各少一。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "沿橙线向左下走，减掉的数都一样。"
+        },
+        {
+          "say": "左边少一，得数也少一；拿走一直是四。"
+        },
+        {
+          "say": "每换一个方向，先指两张相邻卡来验证。"
+        }
+      ]
+    },
+    {
+      "key": "order-maze",
+      "type": "interactive",
+      "title": "沿路读出减法卡",
+      "page": "order-maze",
+      "widgetType": "bubbleMaze",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "这条路线用同一个开始数。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "从得零的算式先走。想一想要减几个。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "每到一张卡，再找得数多一的卡。"
+        },
+        {
+          "say": "方向键带小车走。看老师先到得零的卡。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "第一张收到了。找得数多一的才继续。"
+        },
+        {
+          "say": "你来开车，按得数零、一、二的顺序走。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先找得零，再找得一，最后找得二。"
+        },
+        {
+          "say": "先算面前的卡，别穿错顺序。"
+        },
+        {
+          "say": "相同的两个数相减得零。接着减数少一。"
+        },
+        {
+          "say": "三张卡都按得数的顺序收到了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "order-maze-13",
+        "hint": "order-maze-14",
+        "help": "order-maze-15",
+        "praise": "order-maze-16"
+      },
+      "startImage": "maze-yard"
+    },
+    {
+      "key": "check-table",
+      "type": "quiz",
+      "title": "减法表小检查",
+      "intro": [
+        "听老师说清要找的卡，再选一张。"
+      ],
+      "questions": [
+        {
+          "id": "same-answer-as-six",
+          "question": "哪张减法卡的得数是六？",
+          "skill": "按同一得数挑选算式",
+          "answer": [
+            "B"
+          ],
+          "analysis": "九减三得六。六减五只得一，九减七得二。",
+          "options": {
+            "A": {
+              "label": "6减5",
+              "visual": {
+                "kind": "asset",
+                "image": "eq-6-5",
+                "alt": "6减5"
+              }
+            },
+            "B": {
+              "label": "9减3",
+              "visual": {
+                "kind": "asset",
+                "image": "eq-9-3",
+                "alt": "9减3"
+              }
+            },
+            "C": {
+              "label": "9减7",
+              "visual": {
+                "kind": "asset",
+                "image": "eq-9-7",
+                "alt": "9减7"
+              }
+            }
+          }
+        },
+        {
+          "id": "locate-cell",
+          "question": "减法表中，哪张卡在四减几这一行、得数四这一列？",
+          "skill": "用起始数和得数定位减法表",
+          "answer": [
+            "C"
+          ],
+          "analysis": "左边是四，而且得数要是四。四减零符合这两个条件。",
+          "options": {
+            "A": {
+              "label": "7减0",
+              "visual": {
+                "kind": "asset",
+                "image": "eq-7-0",
+                "alt": "7减0"
+              }
+            },
+            "B": {
+              "label": "5减0",
+              "visual": {
+                "kind": "asset",
+                "image": "eq-5-0",
+                "alt": "5减0"
+              }
+            },
+            "C": {
+              "label": "4减0",
+              "visual": {
+                "kind": "asset",
+                "image": "eq-4-0",
+                "alt": "4减0"
+              }
+            }
+          }
+        },
+        {
+          "id": "same-first-number",
+          "question": "要找一张五开头、得数是三的卡，该拿哪张？",
+          "skill": "根据两个条件补减法表",
+          "answer": [
+            "A"
+          ],
+          "analysis": "五减二得三；四减一开头是四；六减二等于四。",
+          "options": {
+            "A": {
+              "label": "5减2",
+              "visual": {
+                "kind": "asset",
+                "image": "eq-5-2",
+                "alt": "5减2"
+              }
+            },
+            "B": {
+              "label": "4减1",
+              "visual": {
+                "kind": "asset",
+                "image": "eq-4-1",
+                "alt": "4减1"
+              }
+            },
+            "C": {
+              "label": "6减2",
+              "visual": {
+                "kind": "asset",
+                "image": "eq-6-2",
+                "alt": "6减2"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "take-home",
+      "type": "slide",
+      "title": "把规律讲给家人",
+      "template": "picture-points",
+      "data": {
+        "title": "把规律讲给家人",
+        "picture": "table-directions",
+        "points": [
+          "从表上找",
+          "读一组",
+          "说出依据"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                17,
+                101,
+                966,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 34
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "回家可以把十以内的减法写成卡片。"
+        },
+        {
+          "say": "请找齐得数是六的减法卡，给家人看看。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先读每张，再按减号左边从大到小排。"
+        },
+        {
+          "say": "同一组里，指给家人看哪两个数一起变。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "回到表上，先横着指两张相邻卡，再斜着指两张相邻卡。"
+        },
+        {
+          "say": "先说往哪边看，再说哪个数字没变。"
+        }
+      ]
+    }
+  ]
+}

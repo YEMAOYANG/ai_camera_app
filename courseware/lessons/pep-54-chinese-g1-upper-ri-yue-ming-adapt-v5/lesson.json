@@ -1,0 +1,1896 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "6 日月明",
+  "description": "看清字片怎样排，借生活图和朗读理解会意字，照五四版田字格练写。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "用实物图、字格和生活故事陪一年级小朋友认字读词，讲清理由再动手。"
+    }
+  },
+  "images": {
+    "studio": {
+      "file": "assets/studio.png"
+    },
+    "sun-moon": {
+      "file": "assets/sun-moon.png"
+    },
+    "field-pull": {
+      "file": "assets/field-pull.png"
+    },
+    "tip-cone": {
+      "file": "assets/tip-cone.png"
+    },
+    "dust-beam": {
+      "file": "assets/dust-beam.png"
+    },
+    "people-follow": {
+      "file": "assets/people-follow.png"
+    },
+    "people-group": {
+      "file": "assets/people-group.png"
+    },
+    "paired-hands": {
+      "file": "assets/paired-hands.png"
+    },
+    "tree-grove": {
+      "file": "assets/tree-grove.png"
+    },
+    "forest-view": {
+      "file": "assets/forest-view.png"
+    },
+    "tears": {
+      "file": "assets/tears.png"
+    },
+    "seedling-bed": {
+      "file": "assets/seedling-bed.png"
+    },
+    "tilted-frame": {
+      "file": "assets/tilted-frame.png"
+    },
+    "strip-ribbon": {
+      "file": "assets/strip-ribbon.png"
+    },
+    "care-help": {
+      "file": "assets/care-help.png"
+    },
+    "gold-leaves": {
+      "file": "assets/gold-leaves.png"
+    },
+    "paper-build": {
+      "file": "assets/paper-build.png"
+    },
+    "paper-built": {
+      "file": "assets/paper-built.png"
+    },
+    "mailbox-flat": {
+      "file": "assets/mailbox-flat.png"
+    },
+    "mailbox-point": {
+      "file": "assets/mailbox-point.png"
+    },
+    "mailbox-round": {
+      "file": "assets/mailbox-round.png"
+    },
+    "heart-left-dot": {
+      "file": "assets/heart-left-dot.png"
+    },
+    "heart-middle-dot": {
+      "file": "assets/heart-middle-dot.png"
+    },
+    "heart-hook": {
+      "file": "assets/heart-hook.png"
+    },
+    "from-card": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "从"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "grove-card": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "林"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "forest-card": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "森"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "pair-card": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "双"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "crowd-card": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "众"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "heart-card": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "心"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dust-card": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "尘"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tears-card": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "泪"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "sprout-card": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          480,
+          480
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "苗"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-sun": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "日"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-moon": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "月"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-bright": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "明"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-field": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "田"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-force": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "力"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-man": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "男"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-person": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "人"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-follow": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "从"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-small": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "小"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-big": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "大"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-sharp": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "尖"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-soil": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "土"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-dust": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "尘"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-tree": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "木"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tile-grove": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          160,
+          160
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "林"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "play-rover": {
+      "file": "assets/play-rover.png"
+    },
+    "play-rover-active": {
+      "file": "assets/play-rover-active.png"
+    },
+    "progressive-force": {
+      "file": "assets/progressive-force.png"
+    },
+    "progressive-man": {
+      "file": "assets/progressive-man.png"
+    },
+    "progressive-soil": {
+      "file": "assets/progressive-soil.png"
+    },
+    "progressive-wood": {
+      "file": "assets/progressive-wood.png"
+    },
+    "progressive-heart": {
+      "file": "assets/progressive-heart.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "light-and-power",
+      "type": "slide",
+      "title": "字里有亮，也有力",
+      "template": "two-columns",
+      "data": {
+        "title": "字里有亮，也有力",
+        "left": {
+          "heading": "明",
+          "body": "左边日，右边月"
+        },
+        "left_picture": "sun-moon",
+        "right": {
+          "heading": "男",
+          "body": "上面田，下面力"
+        },
+        "right_picture": "field-pull"
+      },
+      "script": [
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "明，第二声。左边是日，右边是月。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "白天太阳照得亮，夜里月光也能照亮路。"
+        },
+        {
+          "say": "想起这两种光，就能记住明亮的明。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "男，第二声。上面的田像分好格子的田地。"
+        },
+        {
+          "say": "下面是力，第四声，表示使劲。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看图，田边有人拉车。要把车拉动，需要力气。"
+        },
+        {
+          "say": "这幅图让我们想到田地，也想到干活要用力。"
+        },
+        {
+          "say": "男孩的男，上面写田，下面写力。记住两片的位置。"
+        },
+        {
+          "say": "人使出的劲叫力气，大家都能出力帮忙。"
+        },
+        {
+          "say": "遇到一个新字，可以先找熟悉的小部件。"
+        }
+      ]
+    },
+    {
+      "key": "tips-and-dust",
+      "type": "slide",
+      "title": "同一个小，下面不同",
+      "template": "two-columns",
+      "data": {
+        "title": "同一个小，下面不同",
+        "left": {
+          "heading": "尖",
+          "body": "小在上，大在下"
+        },
+        "left_picture": "tip-cone",
+        "right": {
+          "heading": "尘",
+          "body": "小在上，土在下"
+        },
+        "right_picture": "dust-beam"
+      },
+      "script": [
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "尖，第一声。上面小，下面大。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看纸锥从下往上慢慢变细，顶头小小的。"
+        },
+        {
+          "say": "那一点叫尖，削好的铅笔也有个笔尖。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "尘，第二声。它上面也是小，下面换成土。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "阳光照进屋时，光里会看见细小的尘土。"
+        },
+        {
+          "say": "一看见下面的土，就能想起那些小小的土粒。"
+        },
+        {
+          "say": "分不清尖和尘，就先找它们不一样的下半边。"
+        }
+      ]
+    },
+    {
+      "key": "people-and-pairs",
+      "type": "slide",
+      "title": "跟着走，聚在一起",
+      "template": "two-columns",
+      "data": {
+        "title": "跟着走，聚在一起",
+        "left": {
+          "heading": "从",
+          "body": "两个人一前一后"
+        },
+        "left_picture": "people-follow",
+        "right": {
+          "heading": "众",
+          "body": "上面一人，下面两人"
+        },
+        "right_picture": "people-group"
+      },
+      "script": [
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "从，第二声。字里有两个人的样子。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "你在前面走，我在后面跟，就叫跟从。"
+        },
+        {
+          "say": "先看前后的脚步，再把它和从字联系起来。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "众，第四声。上一个人，下面还有两个人。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "图里这么多人聚在一起，可以叫众人。"
+        },
+        {
+          "say": "三个部件是记字的线索，众人可以有更多。"
+        },
+        {
+          "say": "双，第一声。伸出左手和右手，合起来是一双手。"
+        },
+        {
+          "say": "双现在写成两个又的样子，帮我想到一对。"
+        },
+        {
+          "say": "两个相配，才好说一双。想想你的一双鞋。"
+        }
+      ]
+    },
+    {
+      "key": "woods",
+      "type": "slide",
+      "title": "树林和森林",
+      "template": "two-columns",
+      "data": {
+        "title": "树林和森林",
+        "left": {
+          "heading": "林",
+          "body": "两个木并排"
+        },
+        "left_picture": "tree-grove",
+        "right": {
+          "heading": "森",
+          "body": "上一木，下面并排两木"
+        },
+        "right_picture": "forest-view"
+      },
+      "script": [
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "林，第二声。左边一个木，右边还有一个木。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看树挨着树长成一片，我们常说树林。"
+        },
+        {
+          "say": "两个木挨在一起，像一片树相邻长着。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "森，第一声。上面一个木，下面两个木。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "这里的树长得很密，往远处还有一层层树。"
+        },
+        {
+          "say": "许多树长成很大片，我们常说森林。"
+        },
+        {
+          "say": "木的个数帮助记字。真正的树可以有很多棵。"
+        },
+        {
+          "say": "看到林和森，先数木，再看木是怎样排的。"
+        }
+      ]
+    },
+    {
+      "key": "make-word-cards",
+      "title": "推卡片拼出新字",
+      "type": "interactive",
+      "page": "make-word-cards",
+      "widgetType": "game",
+      "startImage": "studio",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "桌上少了一张明字卡。看看明用了哪两片。"
+        },
+        {
+          "say": "日和月都有，才可以拼成明。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先找日和月，看看它们是不是在同一排。"
+        },
+        {
+          "say": "这两张如果在同排，向一边滑就能相遇。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "等会儿按下方向键，字片会沿格子一起滑。"
+        },
+        {
+          "say": "合成后看看明字卡。日排在左边，月排在右边。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "示范先停在这里。轮到你从起点自己试一试。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "用日和月拼出明。"
+        },
+        {
+          "say": "再试试田和力、两个相随的人。"
+        },
+        {
+          "say": "看清一个小要和哪张卡相遇。"
+        },
+        {
+          "say": "先找能拼在一起的两片，再看看它们的方向。"
+        },
+        {
+          "say": "日和月拼明；小和大拼尖，小和土拼尘。"
+        },
+        {
+          "say": "字片合在一起，成了一张完整的字卡。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "words-first": "make-word-cards-14",
+        "words-second": "make-word-cards-15",
+        "words-third": "make-word-cards-16",
+        "words-hint": "make-word-cards-17",
+        "words-more": "make-word-cards-18",
+        "words-yes": "make-word-cards-19"
+      }
+    },
+    {
+      "key": "picture-meaning",
+      "type": "slide",
+      "title": "先看部件，再对照生活",
+      "template": "two-columns",
+      "data": {
+        "title": "先看部件，再对照生活",
+        "left": {
+          "heading": "泪",
+          "body": "左边三点水，右边目"
+        },
+        "left_picture": "tears",
+        "right": {
+          "heading": "苗",
+          "body": "上面草字头，下面田"
+        },
+        "right_picture": "seedling-bed"
+      },
+      "script": [
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "泪，第四声。三点水让我想到水，目是眼睛。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "眼睛里流出了水，这就对上了眼泪的泪。"
+        },
+        {
+          "say": "先用字形猜，再看真实的样子能不能对上。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "苗，第二声。看到草字头，我先猜它和植物有关。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看下面的田，田里长出了一株株小苗。"
+        },
+        {
+          "say": "草字头和田都能给我线索，帮我记住苗字。"
+        },
+        {
+          "say": "只猜一次还不够，再找一个生活例子确认。"
+        }
+      ]
+    },
+    {
+      "key": "find-word-picture",
+      "title": "用泡泡给字找到图",
+      "type": "interactive",
+      "page": "find-word-picture",
+      "widgetType": "game",
+      "startImage": "studio",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "有些字没见过，也能从里面的两个部分猜一猜。"
+        },
+        {
+          "say": "先听今天的字。泪有水，另一边是眼睛。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "图中有歪着的框，也有眼角流下一滴水。"
+        },
+        {
+          "say": "眼里的水是眼泪，所以我先找眼睛和泪珠。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "左右挪小艇，等漂动的那张图快到正前方。"
+        },
+        {
+          "say": "泡泡会向上飞。等对准时，再用圆键发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "示范先停在这里。轮到你从起点自己试一试。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "听，泪。想想三点水和眼睛能给你什么线索。"
+        },
+        {
+          "say": "听，苗。想想田里刚长出来的绿色小植物。"
+        },
+        {
+          "say": "听，歪。想想不正是什么样子。"
+        },
+        {
+          "say": "听，尘。想想土里很小很轻的颗粒。"
+        },
+        {
+          "say": "听，尖。想想一端很细的形状。"
+        },
+        {
+          "say": "听，森。看看哪张图里聚了很多树。"
+        },
+        {
+          "say": "再听这个字。想想部件合在一起是什么意思。"
+        },
+        {
+          "say": "用眼睛找一个能看得见的线索，再对准。"
+        },
+        {
+          "say": "找到了这个字在生活里的一个例子。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "guess-tears": "find-word-picture-14",
+        "guess-seedling": "find-word-picture-15",
+        "guess-tilt": "find-word-picture-16",
+        "guess-dust": "find-word-picture-17",
+        "guess-sharp": "find-word-picture-18",
+        "guess-forest": "find-word-picture-19",
+        "guess-hint": "find-word-picture-20",
+        "guess-more": "find-word-picture-21",
+        "guess-praise": "find-word-picture-22"
+      }
+    },
+    {
+      "key": "not-and-ribbon",
+      "type": "slide",
+      "title": "不正是歪，长长可用条",
+      "template": "two-columns",
+      "data": {
+        "title": "不正是歪，长长可用条",
+        "left": {
+          "heading": "不与歪",
+          "body": "不正，想一想歪"
+        },
+        "left_picture": "tilted-frame",
+        "right": {
+          "heading": "条",
+          "body": "一条布带"
+        },
+        "right_picture": "strip-ribbon"
+      },
+      "script": [
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "单说不，是第四声。它表示没有或不愿意。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "画框一边高一边低，和旁边直直的窗边不同。"
+        },
+        {
+          "say": "把不和正上下看，能帮助记住歪的意思。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "条，第二声。长长的一根布带，可以数一条。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "沿布带从一头看到另一头，它细长还会弯。"
+        },
+        {
+          "say": "我们还可以说一条小路，因为它也长长的。"
+        },
+        {
+          "say": "再找一件能用条来数的东西，说给大人听。"
+        }
+      ]
+    },
+    {
+      "key": "heart-and-gold",
+      "type": "slide",
+      "title": "心情、关心和金黄",
+      "template": "two-columns",
+      "data": {
+        "title": "心情、关心和金黄",
+        "left": {
+          "heading": "心",
+          "body": "关心 · 开心"
+        },
+        "left_picture": "care-help",
+        "right": {
+          "heading": "金",
+          "body": "金黄"
+        },
+        "right_picture": "gold-leaves"
+      },
+      "script": [
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "心，第一声。想别人的感受，也是把他放在心上。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "图里小朋友看见伙伴冷了，就递一条围巾。"
+        },
+        {
+          "say": "她想让伙伴暖和一点，这样的做法叫关心。"
+        },
+        {
+          "say": "做成一件喜欢的事，心里高兴，就叫开心。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "金，第一声。金黄的金，可以帮我们说一种颜色。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "这些叶子亮亮的、黄黄的，可以说金黄。"
+        },
+        {
+          "say": "说叶子金黄，是在说它看起来是什么颜色。"
+        }
+      ]
+    },
+    {
+      "key": "read-all-chars",
+      "type": "slide",
+      "title": "十一字，跟拼音读",
+      "template": "summary",
+      "data": {
+        "title": "十一字，跟拼音读",
+        "items": [
+          "尖 jiān　双 shuāng　森 sēn　心 xīn　金 jīn",
+          "尘 chén　林 lín　条 tiáo",
+          "力 lì　众 zhòng　不 bù"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "item-1"
+        },
+        {
+          "say": "先看拼音上面的小记号，它会告诉我们声调。"
+        },
+        {
+          "say": "第一行是第一声。跟我读，尖、双、森、心、金。"
+        },
+        {
+          "say": "声音平平地走，像笔尖的尖，尖，第一声。"
+        },
+        {
+          "spotlight": "item-2"
+        },
+        {
+          "say": "第二行是第二声。跟我读，尘、林、条。"
+        },
+        {
+          "say": "读尘土的尘，声音从低往高扬。"
+        },
+        {
+          "spotlight": "item-3"
+        },
+        {
+          "say": "第三行是第四声。跟我读，力、众、不。"
+        },
+        {
+          "say": "读力气的力，声音往下落。"
+        },
+        {
+          "say": "先借拼音读准，再看字形，想想它在词里说什么。"
+        }
+      ]
+    },
+    {
+      "key": "read-all-words",
+      "type": "slide",
+      "title": "八个词，连起来读",
+      "template": "picture-points",
+      "data": {
+        "title": "八个词，连起来读",
+        "picture": "paper-build",
+        "points": [
+          "力气　尘土",
+          "双手　金黄",
+          "树林　森林",
+          "关心　开心"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "第一组，力气，尘土。词里的两个字连着读。"
+        },
+        {
+          "say": "用力扶住纸墙，需要力气。细小的灰就是尘土。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "第二组，双手，金黄。两个词中间轻轻停。"
+        },
+        {
+          "say": "两手一起扶，是双手。亮黄的秋叶是金黄。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "第三组，树林，森林。林的声音都往上扬。"
+        },
+        {
+          "say": "树林和森林都有成片的树。森林也住着许多动植物。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "第四组，关心，开心。两个词都把心连着读。"
+        },
+        {
+          "say": "想着伙伴需要什么是关心，心里高兴是开心。"
+        },
+        {
+          "say": "再读这四组，读词连起来，换下一个词再停。"
+        }
+      ]
+    },
+    {
+      "key": "work-together",
+      "type": "slide",
+      "title": "几双手，做成一件事",
+      "template": "two-columns",
+      "data": {
+        "title": "几双手，做成一件事",
+        "left": {
+          "heading": "先分工",
+          "body": "扶住墙，再对齐屋顶"
+        },
+        "left_picture": "paper-build",
+        "right": {
+          "heading": "再合力",
+          "body": "扶稳同一座纸房"
+        },
+        "right_picture": "paper-built"
+      },
+      "script": [
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "同心就是大家朝着同一个目标做事。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "比如纸墙站不稳，一个伙伴先把墙扶住。"
+        },
+        {
+          "say": "另一个人贴屋顶，手就不用同时去扶墙。"
+        },
+        {
+          "say": "一个伙伴管屋顶，另一个递胶带，大家做不同的事。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "各做不同的一步，最后合成一座纸房。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "人多只是条件。大家肯配合，才更容易做成。"
+        },
+        {
+          "say": "课文说黄土变成金，是把合作的成果比作金子。"
+        },
+        {
+          "say": "泥土不会真变成金。这里是说一起做成的事很宝贵。"
+        }
+      ]
+    },
+    {
+      "key": "reading-beats",
+      "type": "slide",
+      "title": "短句连起来，句末停一停",
+      "template": "picture-points",
+      "data": {
+        "title": "短句连起来，句末停一停",
+        "picture": "paired-hands",
+        "points": [
+          "第一、二行 · 三字一停",
+          "第三、四行 · 三字一停",
+          "第五、六句 · 五字一停",
+          "按标点连着读"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "请翻到第七十四页。摸摸第一行的逗号，那里停一下。"
+        },
+        {
+          "say": "指着书，跟我读：日月明，田力男。逗号短停。"
+        },
+        {
+          "say": "指读第二行。先读逗号前的三个字。"
+        },
+        {
+          "say": "到逗号停一下，再连着读后三个字。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "第三行说人。指着书，连着读前三个字。"
+        },
+        {
+          "say": "读到逗号短停。接着指读后三个字，到句号多停一下。"
+        },
+        {
+          "say": "第四行说树。先读前三个字，再读逗号后的三个字。"
+        },
+        {
+          "say": "第四行也在逗号短停、句号多停。我等你指着书再试。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "手指移到第五行。这一行五个字，到逗号短停。"
+        },
+        {
+          "say": "听我读：一人不成众，独木不成林。换行时短停。"
+        },
+        {
+          "say": "手指移到第七行。读完五个字，短停，再指到第八行。"
+        },
+        {
+          "say": "跟我读：众人一条心，黄土变成金。每组五个字。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "前四行每半组三个字，后两组每半句五个字。"
+        },
+        {
+          "say": "试着从书上第一行指到末句。逗号短停，句号多停。"
+        },
+        {
+          "say": "读给家人听，请他留意你停的位置；屏幕不会评分。"
+        }
+      ]
+    },
+    {
+      "key": "show-force",
+      "type": "slide",
+      "title": "写力：先横折钩再撇",
+      "template": "picture-points",
+      "data": {
+        "title": "写力：先横折钩再撇",
+        "points": [
+          "第一格 · 横折钩",
+          "第二格 · 撇向左下",
+          "对照田字格"
+        ],
+        "picture": "progressive-force"
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看第一格的新笔，先向右写横。"
+        },
+        {
+          "say": "到右边折向下，最后往里轻轻钩起来。"
+        },
+        {
+          "say": "这几个动作连着写，合起来是横折钩。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "第二格保留刚才的钩，橙色线是新写的撇。"
+        },
+        {
+          "say": "从上半格起，向左下写出去。两笔不要挤在一道。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先写横折钩，再写撇。每格的小圆圈是新一笔的起笔处。"
+        },
+        {
+          "say": "请用笔在纸上写一遍，再让家人帮你对照。"
+        }
+      ]
+    },
+    {
+      "key": "show-man",
+      "type": "slide",
+      "title": "写男：先田再力",
+      "template": "picture-points",
+      "data": {
+        "title": "写男：先田再力",
+        "points": [
+          "第1–2格 · 左竖和横折",
+          "第3–5格 · 先横后竖再封底",
+          "第6–7格 · 横折钩和撇"
+        ],
+        "picture": "progressive-man"
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "男上面是田，下面是力。先给上半格留地方。"
+        },
+        {
+          "say": "第一格竖在左边。第二格向右写横，再向下折。"
+        },
+        {
+          "say": "这时底下还开着，里面还要写笔画。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "第三格先写里面的横。第四格再写里面的竖。"
+        },
+        {
+          "say": "第五格补底横，把上面的田合起来。"
+        },
+        {
+          "say": "请对照课本小图，先看第三格里的横，再看第四格的竖。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "第六格开始写下面的力，先写横折钩。"
+        },
+        {
+          "say": "最后向左下撇。上面的田收紧些，下面的力留开。"
+        },
+        {
+          "say": "按图从第一格写到第七格，纸上写得怎样请大人观察。"
+        }
+      ]
+    },
+    {
+      "key": "show-soil",
+      "type": "slide",
+      "title": "写土：底横长",
+      "template": "picture-points",
+      "data": {
+        "title": "写土：底横长",
+        "points": [
+          "第一格 · 短横",
+          "第二格 · 中间竖",
+          "第三格 · 底横长"
+        ],
+        "picture": "progressive-soil"
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "土最上面有一条短横。看第一格，短横偏上。"
+        },
+        {
+          "say": "从左往右写，把上下的空都留出来。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "第二格的新笔是竖。竖从上向下走，靠中线。"
+        },
+        {
+          "say": "它穿过上面的横，也给下面的长横找到了中间。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "第三格写长横，把竖托住。长横比上面的横长。"
+        },
+        {
+          "say": "两个横之间留些空。看三格顺序，在纸上试一遍。"
+        }
+      ]
+    },
+    {
+      "key": "show-wood",
+      "type": "slide",
+      "title": "写木：撇和捺散开",
+      "template": "picture-points",
+      "data": {
+        "title": "写木：撇和捺散开",
+        "points": [
+          "第一、二格 · 横和竖",
+          "第三格 · 左撇",
+          "第四格 · 右捺"
+        ],
+        "picture": "progressive-wood"
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "木的第一格先写横，横在格子上半部。"
+        },
+        {
+          "say": "第二格写竖，竖沿中线下去，像树干站稳。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "第三格从交叉的位置往左下写撇。"
+        },
+        {
+          "say": "撇慢慢甩出去，左边才不挤在竖旁。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "第四格向右下写捺。左右两笔像展开的枝。"
+        },
+        {
+          "say": "请先指每一格的新笔，再到纸上写一遍。"
+        },
+        {
+          "say": "记住横、竖写在前面，左撇和右捺接在后面。"
+        }
+      ]
+    },
+    {
+      "key": "show-heart",
+      "type": "slide",
+      "title": "写心：一笔卧钩",
+      "template": "picture-points",
+      "data": {
+        "title": "写心：一笔卧钩",
+        "points": [
+          "第一格 · 左点",
+          "第二格 · 卧钩",
+          "第三、四格 · 两点"
+        ],
+        "picture": "progressive-heart"
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先找第一格的左点。左点很短，在左下。"
+        },
+        {
+          "say": "看第二格：新写的卧钩在左点右边，两笔中间留一点空。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "第二格橙色的是卧钩。先向下弯，再往右走。"
+        },
+        {
+          "say": "到右边，把尾端轻轻挑起来，像躺着的小钩。"
+        },
+        {
+          "say": "从起笔到出钩不能抬笔，所以它是一笔。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "第三格先在中间添一点。第四格把右点添上。"
+        },
+        {
+          "say": "两个点落在卧钩上面，别和钩粘在一起。"
+        },
+        {
+          "say": "按四格在纸上写。请大人留意第二笔是不是一条线。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "小检查",
+      "intro": [
+        "老师会读出每一道题。",
+        "先听完整的问题，再看三张图。",
+        "选好以后，一起看看为什么。"
+      ],
+      "questions": [
+        {
+          "id": "mailbox-roof",
+          "question": "给信箱选一个尖尖的顶。看哪一张？",
+          "skill": "从生活形状理解尖",
+          "answer": [
+            "B"
+          ],
+          "analysis": "斜边向上靠拢成一点的是尖顶。平顶和圆顶都没有尖尖的那一点。",
+          "options": {
+            "A": {
+              "label": "平顶信箱",
+              "visual": {
+                "kind": "asset",
+                "image": "mailbox-flat",
+                "alt": "平顶信箱"
+              }
+            },
+            "B": {
+              "label": "尖顶信箱",
+              "visual": {
+                "kind": "asset",
+                "image": "mailbox-point",
+                "alt": "尖顶信箱"
+              }
+            },
+            "C": {
+              "label": "圆顶信箱",
+              "visual": {
+                "kind": "asset",
+                "image": "mailbox-round",
+                "alt": "圆顶信箱"
+              }
+            }
+          }
+        },
+        {
+          "id": "mountain-sign",
+          "question": "给山谷步道做标记。哪张字卡里有三个木？",
+          "skill": "从木部件数量分辨森与林",
+          "answer": [
+            "C"
+          ],
+          "analysis": "森有三个木，上面一个，下面并排两个。林只有两个木，从用的是人形。",
+          "options": {
+            "A": {
+              "label": "从",
+              "visual": {
+                "kind": "asset",
+                "image": "from-card",
+                "alt": "从"
+              }
+            },
+            "B": {
+              "label": "林",
+              "visual": {
+                "kind": "asset",
+                "image": "grove-card",
+                "alt": "林"
+              }
+            },
+            "C": {
+              "label": "森",
+              "visual": {
+                "kind": "asset",
+                "image": "forest-card",
+                "alt": "森"
+              }
+            }
+          }
+        },
+        {
+          "id": "carry-carton",
+          "question": "两手托纸盒。双手的双是哪一张？",
+          "skill": "识记双与成对数量",
+          "answer": [
+            "A"
+          ],
+          "analysis": "相配的左手和右手是一双。双可以表示这样配成一对的两个。",
+          "options": {
+            "A": {
+              "label": "双",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-card",
+                "alt": "双"
+              }
+            },
+            "B": {
+              "label": "众",
+              "visual": {
+                "kind": "asset",
+                "image": "crowd-card",
+                "alt": "众"
+              }
+            },
+            "C": {
+              "label": "心",
+              "visual": {
+                "kind": "asset",
+                "image": "heart-card",
+                "alt": "心"
+              }
+            }
+          }
+        },
+        {
+          "id": "laughing-tears",
+          "question": "笑得流眼泪了。哪张字卡有水和眼睛的线索？",
+          "skill": "用氵和目解释泪",
+          "answer": [
+            "B"
+          ],
+          "analysis": "泪左边有三点水，右边是目。目能让我们想到眼睛。尘和苗没有这一对部件。",
+          "options": {
+            "A": {
+              "label": "尘",
+              "visual": {
+                "kind": "asset",
+                "image": "dust-card",
+                "alt": "尘"
+              }
+            },
+            "B": {
+              "label": "泪",
+              "visual": {
+                "kind": "asset",
+                "image": "tears-card",
+                "alt": "泪"
+              }
+            },
+            "C": {
+              "label": "苗",
+              "visual": {
+                "kind": "asset",
+                "image": "sprout-card",
+                "alt": "苗"
+              }
+            }
+          }
+        },
+        {
+          "id": "hook-clue",
+          "question": "找一找，哪一张图把心的卧钩标红了？",
+          "skill": "识别心的卧钩和笔形",
+          "answer": [
+            "C"
+          ],
+          "analysis": "卧钩是第二笔，弯着躺在下半格，末端往上钩。其他图标红的是点。",
+          "options": {
+            "A": {
+              "label": "红色在左点",
+              "visual": {
+                "kind": "asset",
+                "image": "heart-left-dot",
+                "alt": "红色在左点"
+              }
+            },
+            "B": {
+              "label": "红色在中点",
+              "visual": {
+                "kind": "asset",
+                "image": "heart-middle-dot",
+                "alt": "红色在中点"
+              }
+            },
+            "C": {
+              "label": "红色在卧钩",
+              "visual": {
+                "kind": "asset",
+                "image": "heart-hook",
+                "alt": "红色在卧钩"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "recap",
+      "type": "slide",
+      "title": "字有部件，大家有分工",
+      "template": "summary",
+      "data": {
+        "title": "字有部件，大家有分工",
+        "items": [
+          "先找部件，看看怎么排",
+          "对照图景，再确认意思",
+          "读词连起来，句末停",
+          "先分工，再一起完成",
+          "先看起笔和占格"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "item-1"
+        },
+        {
+          "say": "日和月在左右，田和力在上下。部件都有位置。"
+        },
+        {
+          "say": "林和森还要数一数，看看几个木怎样排。"
+        },
+        {
+          "spotlight": "item-2"
+        },
+        {
+          "say": "遇到生字先猜一猜，再用身边的样子证实。"
+        },
+        {
+          "spotlight": "item-3"
+        },
+        {
+          "say": "回原书朗读，词读连一点，句号处多停一下。"
+        },
+        {
+          "spotlight": "item-4"
+        },
+        {
+          "say": "大家朝同一个目标配合，就能合力做成事。"
+        },
+        {
+          "spotlight": "item-5"
+        },
+        {
+          "say": "写力、男、土、木、心，要看起笔和横竖中线。"
+        },
+        {
+          "say": "心的第二笔是卧钩。写完请大人看顺序和字形。"
+        },
+        {
+          "say": "也请大人听你读课文，说说你怎样认出一个字。"
+        }
+      ]
+    }
+  ]
+}

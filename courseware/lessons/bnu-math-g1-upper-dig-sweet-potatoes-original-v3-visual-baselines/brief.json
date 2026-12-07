@@ -1,0 +1,456 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "scope": "offline planning, no artwork, audio, live input or review claimed",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "unitId": "03026b1a-805d-4b4e-9f2a-4e6b30561f07",
+    "nodeId": "5a92a774-faaa-4e58-8975-32c1c885fab7",
+    "gradeCode": "primary_1",
+    "subject": "math",
+    "volume": "upper"
+  },
+  "notesSha256": "1a5b620f43aa9b15253c6533a8944560d5b175e08291f1183a1006be8a96f3a6",
+  "goals": [
+    "用一一对应比较10以内的两个量，由未配对的部分说明差多少。",
+    "操作两个量，使较少一边添、较多一边减，或将一个从较多一边转到较少一边，并说明两边变化。",
+    "用等号表达等量。分别求两边结果，理解等号两边可以是数或算式。",
+    "用折纸数量、等式填空和等量积木天平迁移并口头表述。"
+  ],
+  "sceneStructure": [
+    {
+      "scene": "opening",
+      "type": "slide",
+      "teaching": "Two harvest baskets with pairable, horizontally aligned markers. Children count 6 and 4 and notice two unmatched pieces, then describe how they know."
+    },
+    {
+      "scene": "add-or-remove",
+      "type": "slide",
+      "teaching": "On separate 6 and 4 models, first add 2 to the shorter row and verify 6 each; then reset, take 2 from the longer row and verify 4 each. The basket and off-board bucket make movement explicit."
+    },
+    {
+      "scene": "share-one",
+      "type": "slide",
+      "teaching": "Reset 6 and 4, move one from long to short, verify 5 each, and make 6−1=4+1 truthful by lighting each side in order. Explain why giving two reverses which row is longer."
+    },
+    {
+      "scene": "align-rows",
+      "type": "interactive",
+      "template": "compareSnake",
+      "version": 1,
+      "goal": "Compare marker quantities independently through count bars and matching number of dots. Do not require symbol reading for the click; use narration.",
+      "levels": [
+        {
+          "anchor": 3,
+          "relation": "eq",
+          "correct": 3,
+          "distractors": [
+            2,
+            5
+          ]
+        },
+        {
+          "anchor": 4,
+          "relation": "gt",
+          "correct": 6,
+          "distractors": [
+            3,
+            4
+          ]
+        },
+        {
+          "anchor": 6,
+          "relation": "lt",
+          "correct": 5,
+          "distractors": [
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "two-sides",
+      "type": "slide",
+      "teaching": "Use identical blocks to compare 7 and 5 without invoking a weight inference. Match a verified equal expression of each distinct form (two numbers, expression and number, two expressions)."
+    },
+    {
+      "scene": "match-equal",
+      "type": "interactive",
+      "template": "magnetMarbles",
+      "version": 1,
+      "goal": "Match a moving picture rail with an identical numerical quantity from a distinct starting construction; use stock ID pairs, separate visible dot/rod chunks and unambiguous single accepted IDs.",
+      "levels": [
+        {
+          "cueGroup": [
+            2,
+            2
+          ],
+          "candidateTotals": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "cueGroup": [
+            3,
+            3
+          ],
+          "candidateTotals": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "cueGroup": [
+            4,
+            3
+          ],
+          "candidateTotals": [
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "picture-quiz",
+      "type": "quiz",
+      "sixChecks": [
+        "one-to-one 5 vs 4",
+        "add 3 to 4 to match 7",
+        "remove 2 from 8 to match 6",
+        "transfer one from 7 to 5",
+        "match results of two arithmetic descriptions",
+        "balance identical blocks"
+      ]
+    },
+    {
+      "scene": "spoken-recap",
+      "type": "slide",
+      "teaching": "Invite parent observation of child explaining a next original pair of collections. Separate a spoken explanation from click-derived evidence."
+    }
+  ],
+  "weeklyPractice": [
+    "represent two rows with counters",
+    "choose a single-side adjustment",
+    "move one across rows and check both quantities",
+    "verify both sides of an equation"
+  ],
+  "visualSources": "Original teaching framing; all counts, positions and mathematical marks drawn in code, and any later raster treatment independent from official figures.",
+  "criticalVisualChecks": [
+    {
+      "id": "snake-reference",
+      "sceneId": "scene-align-rows",
+      "phase": "handoff",
+      "targetId": "quantity-rail-reference",
+      "region": [
+        0.05,
+        0.12,
+        0.9,
+        0.77
+      ],
+      "colorCore": {
+        "rgb": [
+          39,
+          76,
+          67
+        ],
+        "tolerance": 19
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 23
+      },
+      "baseline": {
+        "path": "visual-baselines/snake-reference.png",
+        "sha256": "0a3b61717027b619e133d4aa4347d483dd479c51a73005775bff31d4e81786d0",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；实际640×360静音画面审核"
+      }
+    },
+    {
+      "id": "snake-left-candidate",
+      "sceneId": "scene-align-rows",
+      "phase": "handoff",
+      "targetId": "quantity-rail-cell-22",
+      "region": [
+        0.05,
+        0.12,
+        0.9,
+        0.77
+      ],
+      "colorCore": {
+        "rgb": [
+          39,
+          76,
+          67
+        ],
+        "tolerance": 19
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 23
+      },
+      "baseline": {
+        "path": "visual-baselines/snake-left-candidate.png",
+        "sha256": "1242e5c2d3c251979c4ca93224a023c8121dabf517751428130b4763a4dd11ec",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；实际640×360静音画面审核"
+      }
+    },
+    {
+      "id": "marble-left-group",
+      "sceneId": "scene-match-equal",
+      "phase": "handoff",
+      "targetId": "quantity-rail-current",
+      "region": [
+        0.04,
+        0.12,
+        0.43,
+        0.76
+      ],
+      "colorCore": {
+        "rgb": [
+          39,
+          76,
+          67
+        ],
+        "tolerance": 19
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 23
+      },
+      "baseline": {
+        "path": "visual-baselines/marble-left-group.png",
+        "sha256": "bee189909c753ff7f81b09ec35cb56c0efafa2ecc45a87e0c26342c7e8c1550d",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；实际640×360静音画面审核"
+      }
+    },
+    {
+      "id": "marble-right-group",
+      "sceneId": "scene-match-equal",
+      "phase": "handoff",
+      "targetId": "quantity-rail-current",
+      "region": [
+        0.53,
+        0.12,
+        0.43,
+        0.76
+      ],
+      "colorCore": {
+        "rgb": [
+          39,
+          76,
+          67
+        ],
+        "tolerance": 19
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 23
+      },
+      "baseline": {
+        "path": "visual-baselines/marble-right-group.png",
+        "sha256": "6d3fa5f8072874abff5dea3dd4ae50696f3f9365e81c31e5eace6ebc1114e718",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；实际640×360静音画面审核"
+      }
+    },
+    {
+      "id": "marble-far-candidate",
+      "sceneId": "scene-match-equal",
+      "phase": "handoff",
+      "targetId": "quantity-rail-dots-5",
+      "region": [
+        0.05,
+        0.12,
+        0.9,
+        0.77
+      ],
+      "colorCore": {
+        "rgb": [
+          39,
+          76,
+          67
+        ],
+        "tolerance": 19
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 23
+      },
+      "baseline": {
+        "path": "visual-baselines/marble-far-candidate.png",
+        "sha256": "d1341b520bc02ca99b7c8245676a6a4224b0bce1245220a9e2fb76301d8541b4",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；实际640×360静音画面审核"
+      }
+    },
+    {
+      "id": "add-paired-post-state",
+      "sceneId": "scene-add-remove",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.53,
+        0.1,
+        0.38,
+        0.32
+      ],
+      "colorCore": {
+        "rgb": [
+          151,
+          66,
+          88
+        ],
+        "tolerance": 23
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 24
+      },
+      "baseline": {
+        "path": "visual-baselines/add-paired-post-state.png",
+        "sha256": "32101dbc082cf240cd7d0f931bfd028c23f33ca76e6521a814c409ab866ff2d4",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；实际640×360静音画面审核"
+      }
+    },
+    {
+      "id": "remove-paired-post-state",
+      "sceneId": "scene-add-remove",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.53,
+        0.57,
+        0.24,
+        0.29
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          112,
+          94
+        ],
+        "tolerance": 23
+      },
+      "minimum": {
+        "width": 5,
+        "height": 4,
+        "area": 23
+      },
+      "baseline": {
+        "path": "visual-baselines/remove-paired-post-state.png",
+        "sha256": "fac41a27af6e4ed0dbc549faaf514a85a58606a5a475574f8393d2b88d431855",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；实际640×360静音画面审核"
+      }
+    },
+    {
+      "id": "transfer-post-state",
+      "sceneId": "scene-share-one",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.55,
+        0.42,
+        0.37,
+        0.28
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          112,
+          94
+        ],
+        "tolerance": 23
+      },
+      "minimum": {
+        "width": 6,
+        "height": 5,
+        "area": 30
+      },
+      "baseline": {
+        "path": "visual-baselines/transfer-post-state.png",
+        "sha256": "b34ccc40c95d9a6f903893c084cd015cce3988e08a107fe105812e714ea85408",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；实际640×360静音画面审核"
+      }
+    },
+    {
+      "id": "scale-equal-left-block",
+      "sceneId": "scene-two-sides",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.55,
+        0.32,
+        0.2,
+        0.35
+      ],
+      "colorCore": {
+        "rgb": [
+          151,
+          66,
+          88
+        ],
+        "tolerance": 23
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 23
+      },
+      "baseline": {
+        "path": "visual-baselines/scale-equal-left-block.png",
+        "sha256": "106c94dd7d318796a55b6df4bcde737ef44345f181ce812b9bf2511d256a58a6",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；实际640×360静音画面审核"
+      }
+    },
+    {
+      "id": "scale-equal-right-block",
+      "sceneId": "scene-two-sides",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.78,
+        0.32,
+        0.19,
+        0.35
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          112,
+          94
+        ],
+        "tolerance": 23
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 23
+      },
+      "baseline": {
+        "path": "visual-baselines/scale-equal-right-block.png",
+        "sha256": "2f376c5a7fcd58333dca7509ef654d2d0ee34cb8dada72392f481971d8eee334",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；实际640×360静音画面审核"
+      }
+    }
+  ]
+}

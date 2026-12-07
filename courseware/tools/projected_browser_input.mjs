@@ -118,3 +118,28 @@ export async function clickProjectedBrowserInput(page, frame, locator) {
     await element.dispose();
   }
 }
+
+// Validate the endpoint in each frame's own coordinates before continuing the
+// gesture in the outer page. visibleContentBox is measured in the parent view.
+export function projectVerticalDragEndpoint({ layers }, frames, leafDistance, margin = 2) {
+  if (!Number.isFinite(leafDistance) || leafDistance <= 0 || layers.length !== frames.length + 1) {
+    throw new Error('Invalid projected drag geometry');
+  }
+  let distance = leafDistance;
+  for (const [index, layer] of layers.entries()) {
+    const x = layer.point.x;
+    const y = layer.point.y + distance;
+    const clip = index ? frames[index - 1].visibleContentBox : {
+      left: 0, top: 0, width: layer.viewport.width, height: layer.viewport.height,
+    };
+    if (!clip || ![x, y, clip.left, clip.top, clip.width, clip.height].every(Number.isFinite)
+        || x < clip.left + margin || x >= clip.left + clip.width - margin
+        || y < clip.top + margin || y >= clip.top + clip.height - margin
+        || x >= layer.viewport.width - margin || y >= layer.viewport.height - margin) {
+      throw new Error('Projected drag endpoint exits a visible frame');
+    }
+    const parent = layers[index + 1];
+    if (!parent) return { x, y };
+    distance *= parent.contentBox.height / layer.viewport.height;
+  }
+}

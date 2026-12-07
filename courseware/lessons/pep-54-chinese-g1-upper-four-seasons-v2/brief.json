@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "binding": {
+    "editionId": "pep-54-chinese-g1-upper-2022-standard",
+    "revisionId": "directory-75c88883ddde9a0e5b2f4a3f",
+    "nodeId": "10b61a1c-18d4-4b30-96cc-13038fb6633b"
+  },
+  "lessonTitle": "四季",
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "goals": [
+    "识别四种诗中景物及其样子",
+    "区分说话者、听众和动作，结合阅读仿说",
+    "结合认字语境和字形认识教材要求的字",
+    "从教材范字学纸笔练写五字"
+  ],
+  "pageSequence": [
+    {
+      "key": "p01",
+      "title": "四季送来四幅画",
+      "type": "slide"
+    },
+    {
+      "key": "p02",
+      "title": "草芽和荷叶在跟谁说",
+      "type": "slide"
+    },
+    {
+      "key": "p03",
+      "title": "谷穗和雪人怎样说",
+      "type": "slide"
+    },
+    {
+      "key": "p04",
+      "title": "把生字放回画和话里",
+      "type": "slide"
+    },
+    {
+      "key": "p05",
+      "title": "看看字边的小线索",
+      "type": "slide"
+    },
+    {
+      "key": "p06",
+      "title": "四季画片回到展台",
+      "type": "interactive"
+    },
+    {
+      "key": "p07",
+      "title": "图画信送给听众",
+      "type": "interactive"
+    },
+    {
+      "key": "p08",
+      "title": "试着仿说一句",
+      "type": "slide"
+    },
+    {
+      "key": "p09",
+      "title": "五个字都有落脚处",
+      "type": "slide"
+    },
+    {
+      "key": "p10",
+      "title": "小检查：换一组看图线索",
+      "type": "quiz"
+    },
+    {
+      "key": "p11",
+      "title": "带着画面回原书",
+      "type": "slide"
+    }
+  ],
+  "games": [
+    {
+      "template": "sortingDepot",
+      "version": 1,
+      "rule": "classification",
+      "scene": "p06",
+      "progression": "从开阔直推两幅画，到转弯三幅，到绕柱四幅"
+    },
+    {
+      "template": "listenDelivery",
+      "version": 1,
+      "rule": "listen_pick_deliver",
+      "scene": "p07",
+      "progression": "从一条慢车道一封信，到两封信并改站点，再增加车道及状态变化"
+    }
+  ],
+  "pictureQuiz": [
+    {
+      "id": "seasons-round",
+      "skill": "通过叠词辨别形状",
+      "question": "池边小虾想找一把圆圆的绿伞。哪张图的形状最合适？"
+    },
+    {
+      "id": "seasons-bow",
+      "skill": "理解怎样说的动作线索",
+      "question": "哪位小朋友做出了诗里谷穗那样的动作？"
+    },
+    {
+      "id": "seasons-winter",
+      "skill": "观察季节画面线索",
+      "question": "你想给一张冬天的画配句子。哪张图上能看到下雪后的景象？"
+    },
+    {
+      "id": "seasons-audience",
+      "skill": "辨别说话者和听众",
+      "question": "小兔从外面朝雪地窗户说早上好。哪位伙伴在窗里面听？"
+    },
+    {
+      "id": "seasons-autumn",
+      "skill": "从轮廓找到秋天的诗中意象",
+      "question": "画一张卡片提醒大家读到秋天想起弯弯的样子，哪张卡合适？"
+    },
+    {
+      "id": "seasons-color",
+      "skill": "从形象选仿说内容",
+      "question": "你听见有人仿说，春天的花瓣粉粉的。哪张图能帮你想出画面？"
+    }
+  ],
+  "illustrations": {
+    "park": "四幅并列公园",
+    "spring": "草芽和小鸟",
+    "summer": "荷叶和青蛙",
+    "autumn": "弯谷穗",
+    "winter": "挺肚子雪人",
+    "shoot": "尖尖草芽",
+    "lotus": "圆圆荷叶",
+    "grain": "弯弯谷穗",
+    "snowman": "雪人",
+    "bird": "小鸟",
+    "frog": "青蛙",
+    "moon": "细弯月亮",
+    "cart": "送信小车",
+    "peach": "春日粉桃花",
+    "watermelon": "西瓜",
+    "persimmon": "枝头橙色柿子",
+    "scarf": "积雪旁红围巾",
+    "shrimp": "池边小虾",
+    "rabbit": "外面的小兔",
+    "cat": "窗里面的猫",
+    "girl-bow": "小孩弯身行礼",
+    "girl-wave": "小孩挥手问好",
+    "girl-hop": "小孩屈膝跳起",
+    "writing-all": "四小鸟是天五个田字格",
+    "characters-a": "八格认字图：突出雪人旁完整的冬；教材印67",
+    "characters-b": "地的两种语境与三偏旁"
+  },
+  "afterClass": {
+    "sourceTasks": [
+      "朗读课文",
+      "仿照课文说喜欢的季节",
+      "观察原书范字并练写"
+    ],
+    "destination": "本课目标、图题和课后练习作周测题源，口语和纸笔均请家长观察。"
+  },
+  "evidenceBoundary": "只记录实际操作、原音播放和图题；不认定孩子会朗读、仿说或书写。",
+  "officialNotesPath": "courseware/lessons/pep-54-chinese-g1-upper-four-seasons-v2/official-notes.json",
+  "officialNotesSha256": "4613a1cddd59d294c5de42bcea1b58eff3c6ae6890a3bba02dc1db7e7b397860",
+  "gameCatalogSha256": "1f04d478644e68af67bc264bf46227ece3d94d9c4070e8a8dd219846a48f4753"
+}

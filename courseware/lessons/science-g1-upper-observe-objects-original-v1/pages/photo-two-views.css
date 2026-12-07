@@ -1,0 +1,24 @@
+#photo-observation-rail[hidden] {
+  display: none;
+}
+#photo-observation-rail {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 4px;
+  position: fixed;
+  z-index: 4;
+  pointer-events: none;
+}
+#photo-observation-rail img {
+  box-sizing: border-box;
+  width: 56px;
+  height: 33px;
+  object-fit: contain;
+  border: 2px solid #679174;
+  background: #fff8e8;
+  border-radius: 4px;
+}
+#photo-observation-rail img[data-phase="target"] {
+  border-color: #b36d27;
+}

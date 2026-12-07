@@ -1,0 +1,181 @@
+diff --git a/components/scene-renderers/InteractiveIframeHost.tsx b/components/scene-renderers/InteractiveIframeHost.tsx
+--- a/components/scene-renderers/InteractiveIframeHost.tsx
++++ b/components/scene-renderers/InteractiveIframeHost.tsx
+@@ -422,9 +422,12 @@
+     if (!visible || !rect || !clip
+         || !controlsKey || controlsKey !== entry.studentActivityControlsKey
+         || (!compactViewport && !studentActivityControlsBelowTouchTarget(rect))) return null;
++    // Directory and notes can make a medium nested classroom as tight as a
++    // phone. Once a certified game needs physical touch targets, fit its rails
++    // to the measured visible slot rather than to the window breakpoint.
+     return planStudentActivityControls(rect, intersectClientBoxes(clip, {
+       left: 0, top: 0, width: window.innerWidth, height: window.innerHeight,
+-    }), controlsKey, compactViewport);
++    }), controlsKey, true);
+   }, [visible, compactViewport, rect, clip, controlsKey, entry.studentActivityControlsKey]);
+   const viewportMode = controlsPlan ? 'responsive' : authoredViewportMode;
+   const viewport = rect ? fitGenUiViewport(rect, viewportMode) : null;
+diff --git a/tests/scene-renderers/student-activity-controls.test.ts b/tests/scene-renderers/student-activity-controls.test.ts
+--- a/tests/scene-renderers/student-activity-controls.test.ts
++++ b/tests/scene-renderers/student-activity-controls.test.ts
+@@ -643,6 +643,26 @@
+     expect(frame.getAttribute('data-mira-student-activity-layout')).toBeNull();
+     const layouts = send.mock.calls.filter(([data]) => data.type === STUDENT_ACTIVITY_CONTROLS_MESSAGE);
+     expect(layouts.at(-1)).toEqual([{ type: STUDENT_ACTIVITY_CONTROLS_MESSAGE, key, plan: null }, '*']);
++  });
++
++  it('reflows certified Classic inputs in a clipped-height medium Student Web slot', async () => {
++    const scene = gameFor('shutterScout');
++    const sceneKey = studentActivityControlsKey(true, stage, scene)!;
++    const { send, frame, resize } = await setup(scene);
++    const originalSrc = frame.getAttribute('srcdoc');
++    await resize(1000, 503, 135);
++    const middle = { left: 228, top: 56, width: 444, height: 135 };
++    await act(async () => useInteractiveIframePool.getState().setRect(scene.id, middle));
++    expect(planStudentActivityControls(middle, middle, sceneKey)).toBeNull();
++    const reflow = planStudentActivityControls(middle, middle, sceneKey, true);
++    expect(reflow?.compact).toBeDefined();
++    expect(reflow?.canvas.width).toBeGreaterThanOrEqual(160);
++    expect(frame.getAttribute('data-mira-student-activity-layout')).toBe('side-rails');
++    expect(frame.style.width).toBe('444px');
++    expect(frame.style.transform).toBe('none');
++    expect(send).toHaveBeenCalledWith({ type: STUDENT_ACTIVITY_CONTROLS_MESSAGE, key: sceneKey, plan: reflow }, '*');
++    expect(document.querySelector('iframe')).toBe(frame);
++    expect(frame.getAttribute('srcdoc')).toBe(originalSrc);
+   });
+ 
+   it('deactivates and restores a narrower profile without replacing its source document', async () => {
+diff --git a/tests/scene-renderers/student-activity-controls.browser.test.ts b/tests/scene-renderers/student-activity-controls.browser.test.ts
+--- a/tests/scene-renderers/student-activity-controls.browser.test.ts
++++ b/tests/scene-renderers/student-activity-controls.browser.test.ts
+@@ -5,8 +5,10 @@
+   injectStudentActivityControls,
+   planStudentActivityControls,
+   STUDENT_ACTIVITY_CONTROLS_MESSAGE,
++  studentActivityControlsBelowTouchTarget,
+ } from '@/lib/interactive/student-activity-controls';
+ import { patchHtmlForIframe } from '@/lib/utils/iframe';
++import { fitGenUiViewport } from '@/lib/interactive/logical-viewport';
+ 
+ const compact = { width: 640, height: 360, boardHeight: 191 };
+ const medium = { width: 1000, height: 563, boardHeight: 283 };
+@@ -48,8 +50,17 @@
+     try {
+       const page = await browser.newPage({ viewport: { width, height }, hasTouch: true });
+       page.setDefaultTimeout(5000);
+-      await page.setContent('<main></main><div id="toolbar" style="position:absolute;inset:'
+-        + (slot.top + slot.height) + 'px 0 auto;height:48px"></div>');
++      // Chrome requires a committed site before an opaque sandboxed srcdoc
++      // is attached. An intercepted response gives the fixture that origin
++      // without allowing a network fetch or changing the child sandbox.
++      const fixtureUrl = 'http://127.0.0.1:32187/classroom-fixture';
++      await page.route('**/*', route => route.request().url() === fixtureUrl && route.request().method() === 'GET'
++        ? route.fulfill({ contentType: 'text/html', body:
++            '<main></main><div id="toolbar" style="position:absolute;inset:'
++              + (slot.top + slot.height) + 'px 0 auto;height:48px"></div>' })
++        : route.abort());
++      expect((await page.goto(fixtureUrl))?.status()).toBe(200);
++      expect(page.url()).toBe(fixtureUrl);
+       await page.evaluate(({ html, slot }) => {
+         const frame = document.createElement('iframe');
+         frame.sandbox.add('allow-scripts');
+@@ -117,4 +128,99 @@
+       await browser.close();
+     }
+   }, 25000);
++  it.each([
++    { width: 640, height: 360, slot: { left: 8, top: 54, width: 448, height: 192 }, reflow: true },
++    { width: 1000, height: 563, slot: { left: 228, top: 56, width: 444, height: 135 }, reflow: true },
++    { width: 1280, height: 720, slot: { left: 60, top: 56, width: 1060, height: 380 }, reflow: false },
++  ])('projects actual Classic touch targets through two $width×$height frame layers',
++    async ({ width, height, slot, reflow }) => {
++      const key = ['a'.repeat(64), 'b'.repeat(64), 'shutterScout', 1].join(':');
++      const inputs = ['left', 'right', 'up', 'down', 'action'];
++      const needsRails = width === 640 || studentActivityControlsBelowTouchTarget(slot);
++      const plan = needsRails ? planStudentActivityControls(slot, slot, key, true) : null;
++      expect(!!plan).toBe(reflow);
++      const fit = fitGenUiViewport(slot, plan ? 'responsive' : 'fixed');
++      const boardHeight = plan ? Math.min(slot.height, slot.width * 720 / 1280) : 720;
++      const authored = authoredPage(inputs, boardHeight).replace('</style>', '.arc-pad{display:flex;gap:4px}</style>');
++      const html = patchHtmlForIframe(injectStudentActivityControls(authored, key));
++      const browser = await chromium.launch({
++        executablePath: process.env.MIRA_FORMAL_QA_BROWSER_PATH ||
++          (process.platform === 'darwin' ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' : undefined),
++      });
++      try {
++        const page = await browser.newPage({ viewport: { width, height }, hasTouch: true });
++        await page.setContent('<iframe id="native" style="position:absolute;top:60px;left:0;width:100vw;height:calc(100vh - 60px);border:0"></iframe>');
++        await page.locator('#native').evaluate(frame => {
++          (frame as HTMLIFrameElement).srcdoc = '<body data-test-native style="margin:0"></body>';
++        });
++        const native = page.frameLocator('#native');
++        await native.locator('body[data-test-native]').evaluate((body, data) => {
++          const child = body.ownerDocument.createElement('iframe');
++          child.id = 'game';
++          child.sandbox.add('allow-scripts');
++          child.style.cssText = 'position:absolute;border:0;transform-origin:top left';
++          Object.assign(child.style, { left: data.fit.box.left + 'px', top: data.fit.box.top + 'px',
++            width: (data.plan ? data.fit.box.width : 1280) + 'px',
++            height: (data.plan ? data.fit.box.height : 720) + 'px',
++            transform: 'scale(' + data.fit.scale + ')' });
++          child.addEventListener('load', () => child.contentWindow?.postMessage({
++            type: data.message, key: data.key, plan: data.plan,
++          }, '*'));
++          child.srcdoc = data.html;
++          body.append(child);
++        }, { fit, plan, html, key, message: STUDENT_ACTIVITY_CONTROLS_MESSAGE });
++        const game = native.frameLocator('#game');
++        await game.locator('#cv').waitFor();
++        if (reflow) await game.locator(target).first().waitFor();
++        // Playwright's outer locator box is not reliable through a sandboxed,
++        // transformed iframe. Read each real DOM box in its own coordinate space.
++        const geometry = (node: Element) => ({
++          box: node.getBoundingClientRect().toJSON() as DOMRect,
++          viewport: { width: innerWidth, height: innerHeight },
++        });
++        const outer = (await page.locator('#native').evaluate(geometry)).box;
++        const surface = (await native.locator('#game').evaluate(geometry)).box;
++        const { box: board, viewport: gameViewport } = await game.locator('#cv').evaluate(geometry);
++        const { viewport: nativeViewport } = await native.locator('body').evaluate(geometry);
++        const surfaceScale = { x: surface.width / gameViewport.width, y: surface.height / gameViewport.height };
++        const outerScale = { x: outer.width / nativeViewport.width, y: outer.height / nativeViewport.height };
++        const overlaps = (a: DOMRect, b: DOMRect) =>
++          a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
++        const boxes: DOMRect[] = [];
++        for (const role of inputs) {
++          const control = game.locator('[data-arc-input="' + role + '"]');
++          const { box } = await control.evaluate(geometry);
++          const sx = surfaceScale.x * outerScale.x, sy = surfaceScale.y * outerScale.y;
++          expect(Math.min(box.width * sx, box.height * sy), role).toBeGreaterThanOrEqual(44);
++          if (reflow) expect(overlaps(box, board), role).toBe(false);
++          for (const other of boxes) expect(overlaps(box, other), role).toBe(false);
++          boxes.push(box);
++          for (const [x, y] of [[1, .5], [.5, 1], [.5, .5]]) {
++            const childPoint = {
++              x: box.left + (x === 1 ? box.width - 2 / sx : box.width * x),
++              y: box.top + (y === 1 ? box.height - 2 / sy : box.height * y),
++            };
++            const nativePoint = { x: surface.left + childPoint.x * surfaceScale.x,
++              y: surface.top + childPoint.y * surfaceScale.y };
++            const outerPoint = { x: outer.left + nativePoint.x * outerScale.x,
++              y: outer.top + nativePoint.y * outerScale.y };
++            expect(await control.evaluate((button, point) =>
++              button.contains(button.ownerDocument.elementFromPoint(point.x, point.y)), childPoint),
++            role + ' inner point ' + JSON.stringify(childPoint)).toBe(true);
++            expect(await native.locator('body').evaluate((body, point) =>
++              body.ownerDocument.elementFromPoint(point.x, point.y)?.id, nativePoint),
++            role + ' native point ' + JSON.stringify(nativePoint)).toBe('game');
++            expect(await page.evaluate(point => document.elementFromPoint(point.x, point.y)?.id, outerPoint),
++              role + ' outer point ' + JSON.stringify(outerPoint)).toBe('native');
++          }
++        }
++        expect(board.left).toBeGreaterThanOrEqual(-1);
++        expect(board.top).toBeGreaterThanOrEqual(-1);
++        expect(board.right).toBeLessThanOrEqual(gameViewport.width + 1);
++        expect(board.bottom).toBeLessThanOrEqual(gameViewport.height + 1);
++      } finally {
++        await browser.close();
++      }
++    }, 25000);
++
+ });

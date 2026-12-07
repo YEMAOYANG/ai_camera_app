@@ -1,0 +1,69 @@
+{
+  "authorModel": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "role": "original_v1_author",
+  "trace": {
+    "path": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a2460c-5daf-75b1-9139-9f0e93632901",
+    "lessonWritingCallId": "call_0b86aca486e24deba792c3578a6e2b1b",
+    "turnContext": {
+      "ordinal": 18388,
+      "rawLine": 18389,
+      "rawLineSha256": "d8df903b2bc64bd5f7920c7c6abfe0fa6956665f92ddfe2194fecae8ee51b821",
+      "turnId": "01a2460c-5daf-75b1-9139-9f0e93632901",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    "writingCalls": {
+      "official_notes": {
+        "ordinal": 18660,
+        "rawLine": 18661,
+        "sha256": "b03a0f297e2622953dce6c41f3c0ecb446a26a2d0f78512cde43705a0b9fa1a5",
+        "callId": "call_5076b3f6d2a84103b250b19419b9dc55"
+      },
+      "original_script": {
+        "ordinal": 18811,
+        "rawLine": 18812,
+        "sha256": "1878825c81159c3bf81df54cd8ba698b2d4bf5fd9c990ff638741677a070c6f1",
+        "callId": "call_0b86aca486e24deba792c3578a6e2b1b"
+      },
+      "count_renderer": {
+        "ordinal": 18857,
+        "rawLine": 18858,
+        "sha256": "8ab337d998c986216912cfc243bec50286571c24e9abee9bb50fe19cb9a20cb6",
+        "callId": "call_9f093a467438446fa75647b91658d476"
+      }
+    }
+  },
+  "sourceFiles": [
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-addition-within5-original-v1/lesson.json",
+      "sha256": "4145633cd390aeffc8b64e2a8415bdedccfce5446dbd854a3012b9033b318ecb"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-addition-within5-original-v1/brief.json",
+      "sha256": "eb69aae14f54e332ec1d7e4a9b7e25ebc4e1efce7ed30d5694dc33284ff5cd5e"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-addition-within5-original-v1/official-notes.json",
+      "sha256": "c102335aeff6564922e4bbcd629d9af4b7c3d6f94b60c3f95e3647fe76164341"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-addition-within5-original-v1/render_diagrams.py",
+      "sha256": "242e1d3e03ad19663edd1223bd3b692183b599f15838ae3fe47cea27671f879c"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-addition-within5-original-v1/pages/building-pair.js",
+      "sha256": "f8b81ba42d64c71931b5722cd4f9fff2ec413e43b1ab9d3ca71d46a854cb625b"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-addition-within5-original-v1/pages/launch-to-match.js",
+      "sha256": "eee8faf7d8f9f53dc311502dcf27b52b2dac7dadf77caef6209a8da1d9cdbd80"
+    }
+  ],
+  "unsubmittedQuizClarification": {
+    "priorLessonSha256": "e90fbbda63d3392d71dbdc81f6759d23a21ab00812c780260d1c15be270e10e6",
+    "priorDraftSha256": "a88d9d0726731db4206a98426ede76bed52904b9452b84d08ecddfa27340e235",
+    "changes": "Q1以图上圆点为准；Q3仅按可见箭头及相反记录次序，检验各类数量守恒，图和答案不改。"
+  }
+}

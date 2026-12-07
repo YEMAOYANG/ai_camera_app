@@ -1,0 +1,106 @@
+{
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "unitId": "7f715d6c-c41b-4fef-a7d0-e7258ee0299e",
+    "nodeId": "2a7ac62d-b8ee-4135-88b9-86d89d997362",
+    "gradeCode": "primary_1",
+    "subject": "math",
+    "volume": "upper",
+    "teachingRevision": "original-v6",
+    "teacherCode": "mira_math_clear"
+  },
+  "approvedGames": [
+    "sortingDepot@1 classification",
+    "magnetMarbles@1 pair_match"
+  ],
+  "standard": "明确按用途归位并检查，每件一次。迁移到飞行特征、真实书包后，让家人听分类理由。",
+  "artStatus": "18 actual ImageGen source crops with code-only cabinet layouts. Human smallest-view acceptance pending.",
+  "visualGrounding": "正式图中同时显示麻雀、蝴蝶和兔子；放大柜格和动物图，仍沿用已登记原图。",
+  "smallScreenVisualPlan": {
+    "status": "two measured authored private learner handoff baselines registered; formal voiced evaluation required",
+    "handoffCandidates": [
+      {
+        "sceneId": "scene-closet",
+        "targetId": "organize-room-rail-tray-1",
+        "content": "上衣样品轮廓，非当前答题选择。"
+      },
+      {
+        "sceneId": "scene-room-match",
+        "targetId": "organize-room-rail-quantity",
+        "content": "当前帽子物品及边缘。"
+      }
+    ],
+    "note": "候选非已启用关键视觉检查。必须在真正学生等效画面截取当版 ROI 后再核实。"
+  },
+  "criticalVisualChecks": [
+    {
+      "id": "closet-shirt-sample",
+      "sceneId": "scene-closet",
+      "phase": "handoff",
+      "targetId": "organize-room-rail-tray-1",
+      "region": [
+        0.140625,
+        0.08333333333333333,
+        0.734375,
+        0.875
+      ],
+      "colorCore": {
+        "rgb": [
+          147,
+          171,
+          108
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 33,
+        "height": 32,
+        "area": 650
+      },
+      "baseline": {
+        "path": "visual-baselines/closet-shirt-sample.png",
+        "sha256": "9fcaab930d3dbbc7e81e5ad7bdd0c96a0b13752c317fe8bb93d476c271d26500",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (current actual 640×360 learner handoff crop)"
+      }
+    },
+    {
+      "id": "match-visible-hat",
+      "sceneId": "scene-room-match",
+      "phase": "handoff",
+      "targetId": "organize-room-rail-quantity",
+      "region": [
+        0.1625,
+        0.11538461538461539,
+        0.675,
+        0.7115384615384616
+      ],
+      "colorCore": {
+        "rgb": [
+          240,
+          138,
+          82
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 27,
+        "height": 24,
+        "area": 420
+      },
+      "baseline": {
+        "path": "visual-baselines/match-visible-hat.png",
+        "sha256": "df902bae020ab5a3930044ba95913f4a7356c3b2630069e3438c762569d60dca",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (current actual 640×360 learner handoff crop)"
+      }
+    }
+  ],
+  "schemaVersion": "mira.courseware.brief.v1",
+  "goals": [
+    "按给定的一个规则识别共同特点，把同类物品归位，不把随手摆得整齐当作分类。",
+    "用可辨的理由说明一个物品为什么属于某类，按顺序检查所有物品都归过，无漏无重。",
+    "把同一规则迁移到新房间、会飞的动物和自己的书包，口头说明整理思路。"
+  ]
+}

@@ -1,0 +1,752 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "做个加法表",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "teacher-math",
+      "color": "#E8A22F",
+      "persona": "让孩子先指格子，再用自己的话说一种规律。"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "先说为什么放一组",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先说为什么放一组",
+        "picture": "two-criteria",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                100,
+                940,
+                340
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "卡片商店里有好多加法卡。我们先定一个整理办法。"
+        },
+        {
+          "say": "看二加二和一加三。两个得数都是四，可以放一组。"
+        },
+        {
+          "say": "看四加零和一加四。得数不同，两张都含四。"
+        },
+        {
+          "say": "同一张卡能合两个条件。要先说按得数还是按含数。"
+        },
+        {
+          "say": "四加四见到两个四，但它是一张卡，只放一次。"
+        },
+        {
+          "say": "请家人选一个标准。你说说两张卡为什么能一起放。"
+        },
+        {
+          "say": "换一个标准，刚才的那组也可能需要重新挑。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "有序排才不漏",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "有序排才不漏",
+        "picture": "same-column-six",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                100,
+                940,
+                340
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "给得六的卡排好队。先读图中上边的六加零。"
+        },
+        {
+          "say": "从六加零往下。左边拿走一粒，右边添上一粒。"
+        },
+        {
+          "say": "下一格是五加一。没添没丢，一起仍然是六。"
+        },
+        {
+          "say": "一直排到零加六。零表示这一边一粒也没有。"
+        },
+        {
+          "say": "如果从下往上看，变化就反过来，和仍然是六。"
+        },
+        {
+          "say": "用图中的两格指给大人看。说清哪边少哪边多。"
+        },
+        {
+          "say": "把一张摆好的卡盖住，用上下两格找回它。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "看和，把算式送到对应托盘",
+      "type": "interactive",
+      "page": "p03",
+      "widgetType": "game",
+      "startImage": "card-workshop",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "车旁有两张算式卡，右边有按得数分的托盘。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "四加二是六，它要送到有六的托盘。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "从卡片后面按方向箭头推。一格一格对着托盘走。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "四加二已经停在六的托盘里，和图上标记一致。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "你先跟着推同一张，学会看托盘和控制小车。"
+        },
+        {
+          "say": "下一张先算和。只看开头的一，还不知道得数。"
+        },
+        {
+          "say": "托盘说的是整张卡的结果。把两个数合起来才知道。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "title": "在表里换方向",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "在表里换方向",
+        "picture": "table-three-directions",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                100,
+                940,
+                340
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "现在把卡放进表里。上面标着每一列的得数。"
+        },
+        {
+          "say": "六这列向下看。左边少一右边多一，和一直是六。"
+        },
+        {
+          "say": "再看第二个数是一的那横行。向右走，左数每次少一。"
+        },
+        {
+          "say": "从五加零向左下看。左边总是五，右边每步加一。"
+        },
+        {
+          "say": "横着右边的一没变，所以和跟着左边变小。"
+        },
+        {
+          "say": "沿图中左下那条线，右边每步加一，和也每步加一。"
+        },
+        {
+          "say": "换方向要重新找哪个数不动。先指格子，再说规律。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "title": "按一列的顺序找到卡",
+      "type": "interactive",
+      "page": "p05",
+      "widgetType": "game",
+      "startImage": "card-workshop",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "车要把一列的式子按顺序接走。三张都是和为六。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "从左边数最大的卡开始。先走到六加零那里。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "看小车，按箭头走到那张卡。踩进它所在格才算收好。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "六加零已经收到了。现在要找左边少一的下一张。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "你先跟着找到六加零。后面用规律自己找。"
+        },
+        {
+          "say": "左边变成五，右边就从零变成一。合起来仍是六。"
+        },
+        {
+          "say": "找到后再看下一张，顺次收完这段竖列。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "title": "回家做一列新的",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "回家做一列新的",
+        "picture": "family-table",
+        "points": [
+          "选一个得数",
+          "摆成一列",
+          "换方向看"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                100,
+                940,
+                340
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                30,
+                451,
+                310,
+                80
+              ],
+              "fontSize": 24
+            },
+            "point-2": {
+              "box": [
+                348,
+                451,
+                310,
+                80
+              ],
+              "fontSize": 24
+            },
+            "point-3": {
+              "box": [
+                666,
+                451,
+                310,
+                80
+              ],
+              "fontSize": 24
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "桌上有两组空卡。可以请家人和你轮流摆卡。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "换一个和，比如九。先摆九和零。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "每次把一粒移到另一边，再写成同一列的下一格。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "跟家人一起指一格，解释左右两个数怎样变。"
+        },
+        {
+          "say": "再找横行里第二个数没变的两格，说出和怎样变。"
+        },
+        {
+          "say": "最后找同一第一加数的一条左下斜线，说说右边。"
+        },
+        {
+          "say": "在纸上圈出一次方向，画线并写出你找到的两张卡。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "title": "听题，指给我看",
+      "type": "quiz",
+      "intro": [
+        "先听要看哪个方向，再从图里找。"
+      ],
+      "questions": [
+        {
+          "id": "same-total",
+          "question": "哪张算式卡也得四？",
+          "visual": {
+            "kind": "asset",
+            "image": "add-1-3",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "1号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-3-2",
+                "alt": "加法算式卡"
+              }
+            },
+            "B": {
+              "label": "2号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-4-0",
+                "alt": "加法算式卡"
+              }
+            },
+            "C": {
+              "label": "3号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-1-2",
+                "alt": "加法算式卡"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "一加三与四加零都得四。",
+          "skill": "整理十以内加法式并找有序关系"
+        },
+        {
+          "id": "has-five",
+          "question": "哪张算式卡含五？",
+          "visual": {
+            "kind": "asset",
+            "image": "number-5",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "1号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-3-4",
+                "alt": "加法算式卡"
+              }
+            },
+            "B": {
+              "label": "2号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-2-3",
+                "alt": "加法算式卡"
+              }
+            },
+            "C": {
+              "label": "3号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-5-2",
+                "alt": "加法算式卡"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "五加二的第一加数是五。",
+          "skill": "整理十以内加法式并找有序关系"
+        },
+        {
+          "id": "next-column",
+          "question": "竖着向下一格，下一张是哪张？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-column-next",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "1号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-2-5",
+                "alt": "加法算式卡"
+              }
+            },
+            "B": {
+              "label": "2号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-5-2",
+                "alt": "加法算式卡"
+              }
+            },
+            "C": {
+              "label": "3号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-3-3",
+                "alt": "加法算式卡"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "从三加四向下一格，第一加数减一，第二加数加一。",
+          "skill": "整理十以内加法式并找有序关系"
+        },
+        {
+          "id": "same-row",
+          "question": "向右走一个格，下一张是哪张？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-row-next",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "1号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-2-2",
+                "alt": "加法算式卡"
+              }
+            },
+            "B": {
+              "label": "2号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-4-2",
+                "alt": "加法算式卡"
+              }
+            },
+            "C": {
+              "label": "3号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-3-3",
+                "alt": "加法算式卡"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "第二加数二不动，第一加数由三变二。",
+          "skill": "整理十以内加法式并找有序关系"
+        },
+        {
+          "id": "diagonal",
+          "question": "沿箭头往左下一格，找下一张。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-diagonal-next",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "1号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-3-2",
+                "alt": "加法算式卡"
+              }
+            },
+            "B": {
+              "label": "2号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-2-3",
+                "alt": "加法算式卡"
+              }
+            },
+            "C": {
+              "label": "3号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-4-3",
+                "alt": "加法算式卡"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "第一加数二不动，第二加数由二变三。",
+          "skill": "整理十以内加法式并找有序关系"
+        },
+        {
+          "id": "zero",
+          "question": "和是五的一列，另一头缺哪张？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-zero-end",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "1号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-1-5",
+                "alt": "加法算式卡"
+              }
+            },
+            "B": {
+              "label": "2号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-5-1",
+                "alt": "加法算式卡"
+              }
+            },
+            "C": {
+              "label": "3号卡",
+              "visual": {
+                "kind": "asset",
+                "image": "add-0-5",
+                "alt": "加法算式卡"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "另一头的左边变成零，右边就是五。",
+          "skill": "整理十以内加法式并找有序关系"
+        }
+      ]
+    }
+  ],
+  "images": {
+    "add-0-4": {
+      "file": "assets/add-0-4.png"
+    },
+    "add-0-5": {
+      "file": "assets/add-0-5.png"
+    },
+    "add-1-2": {
+      "file": "assets/add-1-2.png"
+    },
+    "add-1-3": {
+      "file": "assets/add-1-3.png"
+    },
+    "add-1-5": {
+      "file": "assets/add-1-5.png"
+    },
+    "add-1-6": {
+      "file": "assets/add-1-6.png"
+    },
+    "add-2-2": {
+      "file": "assets/add-2-2.png"
+    },
+    "add-2-3": {
+      "file": "assets/add-2-3.png"
+    },
+    "add-2-5": {
+      "file": "assets/add-2-5.png"
+    },
+    "add-3-2": {
+      "file": "assets/add-3-2.png"
+    },
+    "add-3-3": {
+      "file": "assets/add-3-3.png"
+    },
+    "add-3-4": {
+      "file": "assets/add-3-4.png"
+    },
+    "add-3-5": {
+      "file": "assets/add-3-5.png"
+    },
+    "add-4-0": {
+      "file": "assets/add-4-0.png"
+    },
+    "add-4-1": {
+      "file": "assets/add-4-1.png"
+    },
+    "add-4-2": {
+      "file": "assets/add-4-2.png"
+    },
+    "add-4-3": {
+      "file": "assets/add-4-3.png"
+    },
+    "add-5-0": {
+      "file": "assets/add-5-0.png"
+    },
+    "add-5-1": {
+      "file": "assets/add-5-1.png"
+    },
+    "add-5-2": {
+      "file": "assets/add-5-2.png"
+    },
+    "add-6-0": {
+      "file": "assets/add-6-0.png"
+    },
+    "add-6-1": {
+      "file": "assets/add-6-1.png"
+    },
+    "add-6-3": {
+      "file": "assets/add-6-3.png"
+    },
+    "add-7-0": {
+      "file": "assets/add-7-0.png"
+    },
+    "card-cart": {
+      "file": "assets/card-cart.png"
+    },
+    "card-workshop": {
+      "file": "assets/card-workshop.png"
+    },
+    "depot-room": {
+      "file": "assets/depot-room.png"
+    },
+    "family-table": {
+      "file": "assets/family-table.png"
+    },
+    "maze-room": {
+      "file": "assets/maze-room.png"
+    },
+    "number-4": {
+      "file": "assets/number-4.png"
+    },
+    "number-5": {
+      "file": "assets/number-5.png"
+    },
+    "number-6": {
+      "file": "assets/number-6.png"
+    },
+    "number-7": {
+      "file": "assets/number-7.png"
+    },
+    "number-8": {
+      "file": "assets/number-8.png"
+    },
+    "number-9": {
+      "file": "assets/number-9.png"
+    },
+    "quiz-column-next": {
+      "file": "assets/quiz-column-next.png"
+    },
+    "quiz-diagonal-next": {
+      "file": "assets/quiz-diagonal-next.png"
+    },
+    "quiz-row-next": {
+      "file": "assets/quiz-row-next.png"
+    },
+    "quiz-zero-end": {
+      "file": "assets/quiz-zero-end.png"
+    },
+    "same-column-six": {
+      "file": "assets/same-column-six.png"
+    },
+    "table-three-directions": {
+      "file": "assets/table-three-directions.png"
+    },
+    "two-criteria": {
+      "file": "assets/two-criteria.png"
+    }
+  },
+  "description": "整理十以内加法式，沿表格的竖、横和左下方向找规律。"
+}

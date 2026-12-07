@@ -21,7 +21,9 @@ import time
 
 from content import g7_owner_decisions
 from content.courseware_release import build_release, require, validate_light_release
-from content.textbook_catalog import digest, lesson_section_nodes
+from content.textbook_catalog import (
+    PERIOD_GROUP_PIN, digest, lesson_release_aliases, lesson_section_nodes, reviewed_directory_period_group,
+)
 from content.textbook_release import validate_release
 
 
@@ -44,7 +46,7 @@ class CoursewarePublishService:
         self.apply_g7_owner_waiver = check_module.apply_g7_owner_waiver
         self.clock = clock or (lambda: int(time.time() * 1000))
 
-    def _inputs(self, lesson_dir, confirmation):
+    def _inputs(self, lesson_dir, confirmation, *, restored_source_root=None):
         root = Path(lesson_dir).resolve()
 
         def read(name):
@@ -90,12 +92,29 @@ class CoursewarePublishService:
             media[path.name] = path.read_bytes()
         if adjudication_requested:
             adjudication = g7_owner_decisions.validate(raw, reviewed, identity, media_dir)
+        if restored_source_root is not None:
+            inputs['restoredSourceRoot'] = Path(restored_source_root)
         inputs['media'] = media
         grade = manifest.get('gradeCode', '')
         grade = int(grade.split('_')[1]) if grade.startswith('primary_') and grade.split('_')[1].isdigit() else None
+        marked_voice_options = {}
+        marked_path = root / 'marked-classroom-voice'
+        if 'markedClassroomVoice' in identity or marked_path.exists() or marked_path.is_symlink():
+            from courseware.tools import marked_classroom_voice as recorded
+            require('markedClassroomVoice' in identity, 'marked_voice_evidence_unrequested')
+            try:
+                recorded_voice = recorded.validate_bundle(marked_path, inputs['body'], media_dir,
+                    identity=identity, source_root=restored_source_root, now_ms=self.clock())
+            except (OSError, ValueError, KeyError, TypeError, recorded.marked.ApiError,
+                    recorded.marked.transport_tools.PronunciationProbeError):
+                raise ValueError('marked_voice_evidence_invalid') from None
+            require(identity['markedClassroomVoice'] == digest(recorded_voice.playback_metadata),
+                    'marked_voice_evidence_identity_mismatch')
+            marked_voice_options['marked_voice'] = recorded_voice
+            inputs['markedVoice'] = recorded_voice.playback_metadata
         issues = self.checker(inputs['body'], media_dir, notes=inputs['notes'], roster=inputs['roster'],
             receipt=inputs['receipt'], play_receipt=inputs['playReceipt'], verification=inputs['verification'],
-            grade=grade, teaching=True, require_play=True)
+            grade=grade, teaching=True, require_play=True, **marked_voice_options)
         if adjudication is None:
             inputs['gateIssues'] = self.apply_g7_owner_waiver(
                 issues, inputs['ownerWaiver'], inputs['body'], inputs['notes'], inputs['verification'])
@@ -104,10 +123,10 @@ class CoursewarePublishService:
             inputs['ownerAdjudication'] = adjudication
         return inputs
 
-    def check(self, lesson_dir, *, confirmation=None):
+    def check(self, lesson_dir, *, confirmation=None, restored_source_root=None):
         inputs = None
         try:
-            inputs = self._inputs(lesson_dir, confirmation)
+            inputs = self._inputs(lesson_dir, confirmation, restored_source_root=restored_source_root)
             prepared = build_release(inputs)
             errors = validate_light_release(prepared, inputs['manifest'])
         except (OSError, ValueError, KeyError, TypeError) as exc:
@@ -145,6 +164,23 @@ class CoursewarePublishService:
     def _require_directory_ownership(self, conn, frozen, manifest):
         binding = frozen['textbookBinding']
         node_id = binding['nodeId']
+        group = reviewed_directory_period_group(manifest, node_id)
+        if group is not None:
+            require(node_id == group['nodeIds'][0], 'directory_period_group_primary_required')
+            members = group['nodeIds']
+            placeholders = ','.join('?' for _ in members)
+            rows = conn.execute('SELECT node_id,input_json FROM learning_textbook_course_builds '
+                "WHERE edition_id=? AND part_index=1 AND status='published' "
+                f'AND node_id IN ({placeholders})', (binding['editionId'], *members)).fetchall()
+            for row in rows:
+                identity = self.repository.parse(row['input_json']).get('identity') or {}
+                require(row['node_id'] == node_id and PERIOD_GROUP_PIN in identity, 'directory_alias_conflict')
+                try:
+                    prior_aliases = lesson_release_aliases(manifest, node_id, identity)
+                except ValueError:
+                    raise ValueError('directory_alias_conflict') from None
+                require(prior_aliases == tuple(members[1:]), 'directory_alias_conflict')
+            return
         siblings = [node for node in lesson_section_nodes(manifest, node_id) if node != node_id]
         if not siblings:
             return

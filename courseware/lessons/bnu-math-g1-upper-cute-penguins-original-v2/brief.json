@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lessonTitle": "可爱的企鹅",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "7da28b2e-24f1-4602-8f69-7a7996341073",
+    "unitId": "03026b1a-805d-4b4e-9f2a-4e6b30561f07",
+    "officialChapterId": "7da28b2e-24f1-4602-8f69-7a7996341073",
+    "officialMaterialId": "968d4f7e-49f2-401a-a535-48f61891592b",
+    "subject": "math",
+    "volume": "upper",
+    "gradeCode": "primary_1",
+    "lessonTitle": "可爱的企鹅",
+    "publisher": "北京师范大学出版社",
+    "slug": "bnu-math-g1-upper-cute-penguins-original-v2",
+    "printedPages": [
+      62,
+      63
+    ],
+    "pdfPages": [
+      66,
+      67
+    ],
+    "teachingRevision": "2"
+  },
+  "goals": [
+    "按四幅图说清总数、最后看见的数量和问的数量。",
+    "用可数实物或图把整体分成看得见和藏起来两部分，用10以内加减解释。",
+    "能从两次变化找每批，并用不同数量或生活图提出、解决同类问题。"
+  ],
+  "pageSequence": [
+    {
+      "sceneId": "scene-p01",
+      "title": "冰山后是谁",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p02",
+      "title": "拿掉看得见的",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p03",
+      "title": "从两只补到八",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p04",
+      "title": "两批一起算",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p05",
+      "title": "送进两个鱼篮",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-p06",
+      "title": "吹泡泡找藏着的",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-quiz",
+      "title": "冰岸小检查",
+      "type": "quiz"
+    },
+    {
+      "sceneId": "scene-p07",
+      "title": "同样的办法找积木",
+      "type": "slide"
+    }
+  ],
+  "games": [
+    {
+      "page": "fish-baskets",
+      "templateId": "orchardCatch",
+      "version": 1,
+      "knowledgeRule": "split_quantity",
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "nativeMapping": "student activity controls source certification"
+    },
+    {
+      "page": "hidden-penguins",
+      "templateId": "wordBubbles",
+      "version": 1,
+      "knowledgeRule": "listen_match",
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.wordBubbles",
+      "nativeMapping": "student activity controls source certification"
+    }
+  ],
+  "pictureQuiz": [
+    "q01",
+    "q02",
+    "q03",
+    "q04"
+  ],
+  "familyTask": "请大人盖住几块积木，说出已知的总数和露出几块。先猜并说理由，再掀开核对。",
+  "sourceSha256": "7240bb8ae4853454a2f4d3a7e5ddd1909724cfd9654964b80cd6bb950693ab7b"
+}

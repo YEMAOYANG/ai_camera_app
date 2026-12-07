@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "status": "no-send-one-batch-two-sheets",
+  "nodeId": "0579e937-3419-4b50-a8be-c1c115ca7e14",
+  "template": "paper-cut gouache, approved reference is style only",
+  "requests": [
+    {
+      "name": "eight-nine-props",
+      "prompt": {
+        "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/art-source/eight-nine-props.prompt.txt",
+        "sha256": "caeeb341f8313cfc8c5fc3c083ccc07e0ce73d8a2fac125ea9391e2b8b358e93",
+        "byteSize": 1471
+      },
+      "references": [
+        {
+          "path": "courseware/lessons/qingdao-63-math-g1-upper-addition-within5-original-v4/art-source/addition-component-sheet.original.png",
+          "sha256": "08188b01316c7d27e54078049195a0773f7c409e82abc33e547768f3b6deee6f",
+          "byteSize": 1901332
+        }
+      ],
+      "resultTarget": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/art-source/eight-nine-props.original.png",
+      "transparentBackground": true,
+      "attempt": 1
+    },
+    {
+      "name": "eight-nine-backdrop",
+      "prompt": {
+        "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/art-source/eight-nine-backdrop.prompt.txt",
+        "sha256": "40b0f9666e0ccbc5cc0de13e0a9260805280cde97bd9b2467cbc9d4d9a815d4f",
+        "byteSize": 1018
+      },
+      "references": [
+        {
+          "path": "courseware/lessons/qingdao-63-math-g1-upper-addition-within5-original-v4/art-source/addition-workshop-backdrop.original.png",
+          "sha256": "14a0c5a938ff3169004be3e3eb82de80146567fd7c8af7a85bd718ec417539f5",
+          "byteSize": 2350012
+        }
+      ],
+      "resultTarget": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/art-source/eight-nine-backdrop.original.png",
+      "transparentBackground": false,
+      "attempt": 1
+    }
+  ]
+}

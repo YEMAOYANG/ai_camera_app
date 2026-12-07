@@ -1,0 +1,115 @@
+{
+  "lesson": "guess-character-riddles",
+  "mode": "built-in image_gen first-only per board",
+  "referenceUse": "Read-only in-workspace approved art style/character reference. Generate new art, no existing asset or frozen receipt modified. Source provenance registry checked.",
+  "references": [
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v4/assets/cotton-child-ready.png",
+      "sha256": "46c57357375c9fece4ec448522787cbcdc26348d1f0cce6ea5f17196ec6fd6ee",
+      "originalImageGenAtlas": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v4/art-source/cotton-arcade-b.png",
+      "originalImageGenAtlasSha256": "d142766b88f2e1078b0a3b2bbcbdc7706dc7636d9080cc835ce4bbd73e07bf9c",
+      "sourceCrop": [
+        1173,
+        397,
+        1398,
+        674
+      ]
+    },
+    {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v4/assets/cotton-opening.png",
+      "sha256": "dc01dfff1cc0646325b10c2df085884cc74eaabb90c8853d541097023f252b42",
+      "originalImageGenAtlas": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v4/art-source/cotton-story-a.png",
+      "originalImageGenAtlasSha256": "ed712972735faf6aa814ae167460238c554cfecbe08f226f186874dbeb5f905a",
+      "sourceCrop": [
+        6,
+        6,
+        412,
+        412
+      ]
+    }
+  ],
+  "referenceProvenance": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v4/asset-sources.json",
+    "sha256": "cd5b006fbf706020fd51956cb4f1a0d97f2f9e149d11bad383ddc41826271847"
+  },
+  "boards": [
+    {
+      "id": "riddle-pictures-a",
+      "firstRequestOnly": true,
+      "columns": 4,
+      "rows": 3,
+      "positionOrder": "row-major",
+      "prompt": "Create an entirely new bitmap atlas for a first-grade Chinese classroom. Use the references only for the existing white/ivory cut-paper, detailed soft gouache grain, restrained sage/brick/aubergine palette and the same East Asian child character design: short dark-brown bob, warm light-brown complexion, round friendly face, dark sage green pinafore over a cream long-sleeve blouse, cream socks, a small orange scarf, and deep brown shoes. No textbook art, no existing composition copied. Show understandable concrete actions at child scale, with clear silhouettes and calm low-contrast surroundings. Each panel completely isolated; no touching panels; 7% internal safe area; no dense scenery. No writing, glyphs, digits, letters, logos, badges, speech bubbles, arrows, borders or UI. Every exact character, crop frame, item count, relative position and geometric ray will be added separately from code. The atlas must be a landscape 4-column by 3-row uniform equal-cell contact sheet, every cell with its own illustration; intact panel contents, no shared perspective, no grid decoration. Use a plain cream separator gutter, making locations easy to crop. Exact row-major panel content: Cell 1: Green cereal seedling growing upright beside smaller soil shoots, falling raindrops clearly reaching it. Cell 2: One small red campfire is visibly quenched by a stream of water from the right, small subdued flame and rising steam. Cell 3: A first grader politely asks a classmate for a book, head turned to clearly address the classmate, open empty receiving hand. Cell 4: A classmate helps a child get up from the floor, a touch on the arm and warm relieved expression. Cell 5: A bright yellow sun has emerged from behind a small grey cloud above a clean horizon. Cell 6: Clear still water in a shallow stream, rounded stones visibly seen below the transparent surface. Cell 7: An alternate scene: a child with empty hands asks a classmate holding a blue book, seen at waist height from the side. Cell 8: An alternate close interaction: a child consoles a sad friend seated on a stool, a gentle hand on a shoulder. Cell 9: An alternate view: clouds moving off a round sun outside the edge of a classroom window, no text or numbers. Cell 10: An alternate view: clear water in a shallow bowl, several smooth stones can be directly seen through it. Cell 11: Small person leaning sideways against the trunk of a tree, relaxing under its foliage. Cell 12: A classroom window seen close up, with no motifs, no labels and quiet blank space for programmatic placement of sun and moon diagrams.",
+      "promptSha256": "9d881335d4d0aae5e79e46160a777a3118113b60543ef4d6a1de2924dd9bf64e",
+      "panels": [
+        "Green cereal seedling growing upright beside smaller soil shoots, falling raindrops clearly reaching it.",
+        "One small red campfire is visibly quenched by a stream of water from the right, small subdued flame and rising steam.",
+        "A first grader politely asks a classmate for a book, head turned to clearly address the classmate, open empty receiving hand.",
+        "A classmate helps a child get up from the floor, a touch on the arm and warm relieved expression.",
+        "A bright yellow sun has emerged from behind a small grey cloud above a clean horizon.",
+        "Clear still water in a shallow stream, rounded stones visibly seen below the transparent surface.",
+        "An alternate scene: a child with empty hands asks a classmate holding a blue book, seen at waist height from the side.",
+        "An alternate close interaction: a child consoles a sad friend seated on a stool, a gentle hand on a shoulder.",
+        "An alternate view: clouds moving off a round sun outside the edge of a classroom window, no text or numbers.",
+        "An alternate view: clear water in a shallow bowl, several smooth stones can be directly seen through it.",
+        "Small person leaning sideways against the trunk of a tree, relaxing under its foliage.",
+        "A classroom window seen close up, with no motifs, no labels and quiet blank space for programmatic placement of sun and moon diagrams."
+      ],
+      "transparentBackground": false,
+      "saveOriginal": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-guess-character-riddles-original-v1/art-source/riddle-pictures-a.png",
+      "saveReceipt": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-guess-character-riddles-original-v1/art-source/riddle-pictures-a.receipt.json",
+      "reviewThreshold": "Inspect each board and actual crops at <=800 px; only then bind."
+    },
+    {
+      "id": "riddle-pictures-b",
+      "firstRequestOnly": true,
+      "columns": 4,
+      "rows": 3,
+      "positionOrder": "row-major",
+      "prompt": "Create an entirely new bitmap atlas for a first-grade Chinese classroom. Use the references only for the existing white/ivory cut-paper, detailed soft gouache grain, restrained sage/brick/aubergine palette and the same East Asian child character design: short dark-brown bob, warm light-brown complexion, round friendly face, dark sage green pinafore over a cream long-sleeve blouse, cream socks, a small orange scarf, and deep brown shoes. No textbook art, no existing composition copied. Show understandable concrete actions at child scale, with clear silhouettes and calm low-contrast surroundings. Each panel completely isolated; no touching panels; 7% internal safe area; no dense scenery. No writing, glyphs, digits, letters, logos, badges, speech bubbles, arrows, borders or UI. Every exact character, crop frame, item count, relative position and geometric ray will be added separately from code. The atlas must be a landscape 4-column by 3-row uniform equal-cell contact sheet, every cell with its own illustration; intact panel contents, no shared perspective, no grid decoration. Use a plain cream separator gutter, making locations easy to crop. Exact row-major panel content: Cell 1: A curious student holding one plain face-down card beside a closed small box, thinking rather than looking into it. Cell 2: A clearly visible cup next to the outer edge of a table, the edge visible in perspective without a caption. Cell 3: A child pulls her shoulders up in a cool breeze at an open door, hand near collar. Cell 4: A child smiling at a simple landscape paper picture she holds in both hands. Cell 5: Two children at a classroom workbench laying blank cards before a lesson begins. Cell 6: A child puts hands over ears, startled by a banging drum being struck nearby. Cell 7: Two children in plain sports clothes with a football; foreground athlete runs toward an open goal in an attack. Cell 8: A teacher gives a short spoken instruction with an ordinary open-hand gesture; the children look toward her. Cell 9: Close clear image of one classmate helping a fallen friend rise by extending a hand. Cell 10: A paper card visibly moving as a small hand slides it across a tabletop, nearby edge supports the scene. Cell 11: Warm widely scattered lantern-like lights at dusk in the distance, many but no count display or numbers. Cell 12: An empty schoolyard with clean path and benches, no people or animals.",
+      "promptSha256": "66ff43758ddcdd8447340caf85f51f3c5898d0a8fbebe9df8999334b03ee91fa",
+      "panels": [
+        "A curious student holding one plain face-down card beside a closed small box, thinking rather than looking into it.",
+        "A clearly visible cup next to the outer edge of a table, the edge visible in perspective without a caption.",
+        "A child pulls her shoulders up in a cool breeze at an open door, hand near collar.",
+        "A child smiling at a simple landscape paper picture she holds in both hands.",
+        "Two children at a classroom workbench laying blank cards before a lesson begins.",
+        "A child puts hands over ears, startled by a banging drum being struck nearby.",
+        "Two children in plain sports clothes with a football; foreground athlete runs toward an open goal in an attack.",
+        "A teacher gives a short spoken instruction with an ordinary open-hand gesture; the children look toward her.",
+        "Close clear image of one classmate helping a fallen friend rise by extending a hand.",
+        "A paper card visibly moving as a small hand slides it across a tabletop, nearby edge supports the scene.",
+        "Warm widely scattered lantern-like lights at dusk in the distance, many but no count display or numbers.",
+        "An empty schoolyard with clean path and benches, no people or animals."
+      ],
+      "transparentBackground": false,
+      "saveOriginal": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-guess-character-riddles-original-v1/art-source/riddle-pictures-b.png",
+      "saveReceipt": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-guess-character-riddles-original-v1/art-source/riddle-pictures-b.receipt.json",
+      "reviewThreshold": "Inspect each board and actual crops at <=800 px; only then bind."
+    },
+    {
+      "id": "riddle-workshop-c",
+      "firstRequestOnly": true,
+      "columns": 3,
+      "rows": 3,
+      "positionOrder": "row-major",
+      "prompt": "Create an entirely new bitmap atlas for a first-grade Chinese classroom. Use the references only for the existing white/ivory cut-paper, detailed soft gouache grain, restrained sage/brick/aubergine palette and the same East Asian child character design: short dark-brown bob, warm light-brown complexion, round friendly face, dark sage green pinafore over a cream long-sleeve blouse, cream socks, a small orange scarf, and deep brown shoes. No textbook art, no existing composition copied. Show understandable concrete actions at child scale, with clear silhouettes and calm low-contrast surroundings. Each panel completely isolated; no touching panels; 7% internal safe area; no dense scenery. No writing, glyphs, digits, letters, logos, badges, speech bubbles, arrows, borders or UI. Every exact character, crop frame, item count, relative position and geometric ray will be added separately from code. The atlas must be a landscape 3-column by 3-row uniform equal-cell contact sheet, every cell with its own illustration; intact panel contents, no shared perspective, no grid decoration. Use a plain cream separator gutter, making locations easy to crop. Exact row-major panel content: Cell 1: Wide child-level composition of a school riddle-card workshop with the recurring child, blank paper cards and a clean workbench, room for crop. Cell 2: Wide empty low-contrast pale sage workbench background with subtle paper texture, no printed lines or cards, reserve central 75 percent blank for a coded game board. Cell 3: Wide warm off-white quiet workshop wall for an arcade game, gentle ivory with faint grain, reserve central 75 percent blank for layout. Cell 4: Isolated recurring child standing still full-body facing slightly right, clear side silhouette on uniform solid ivory. Cell 5: Isolated exact same recurring child playing one step toward the right, equivalent size and same proportions and outfit on solid ivory. Cell 6: Isolated little cart profile, brick red wood body and two dark wheels, no child, on plain ivory. Cell 7: One native deciduous tree with a narrow trunk and sparse sage crown on plain ivory, full silhouette, no scenery. Cell 8: A different fuller tree with a broad crown, on plain ivory, full silhouette, same palette. Cell 9: One isolated small child standing calmly with arms slightly open; no equipment or distracting objects, on solid ivory.",
+      "promptSha256": "92d00a5e31b340dfa5b7aff254ec55ae06dd738fa1220b85a35cba858c33871c",
+      "panels": [
+        "Wide child-level composition of a school riddle-card workshop with the recurring child, blank paper cards and a clean workbench, room for crop.",
+        "Wide empty low-contrast pale sage workbench background with subtle paper texture, no printed lines or cards, reserve central 75 percent blank for a coded game board.",
+        "Wide warm off-white quiet workshop wall for an arcade game, gentle ivory with faint grain, reserve central 75 percent blank for layout.",
+        "Isolated recurring child standing still full-body facing slightly right, clear side silhouette on uniform solid ivory.",
+        "Isolated exact same recurring child playing one step toward the right, equivalent size and same proportions and outfit on solid ivory.",
+        "Isolated little cart profile, brick red wood body and two dark wheels, no child, on plain ivory.",
+        "One native deciduous tree with a narrow trunk and sparse sage crown on plain ivory, full silhouette, no scenery.",
+        "A different fuller tree with a broad crown, on plain ivory, full silhouette, same palette.",
+        "One isolated small child standing calmly with arms slightly open; no equipment or distracting objects, on solid ivory."
+      ],
+      "transparentBackground": false,
+      "saveOriginal": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-guess-character-riddles-original-v1/art-source/riddle-workshop-c.png",
+      "saveReceipt": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-guess-character-riddles-original-v1/art-source/riddle-workshop-c.receipt.json",
+      "reviewThreshold": "Inspect each board and actual crops at <=800 px; only then bind."
+    }
+  ]
+}

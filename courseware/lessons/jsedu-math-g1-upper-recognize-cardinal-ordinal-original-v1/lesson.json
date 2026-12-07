@@ -1,0 +1,805 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "认识几和第几",
+  "grade": 1,
+  "description": "区分物件总数与按方向数出的序次，换起点和离队后重新数。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "teacher-math",
+      "color": "#E8A22F",
+      "persona": "指着同一排实图讲清一共有几张和第几张。"
+    }
+  },
+  "images": {
+    "after-fourth": {
+      "file": "assets/after-fourth.png"
+    },
+    "before-fifth": {
+      "file": "assets/before-fifth.png"
+    },
+    "dock-1": {
+      "file": "assets/dock-1.png"
+    },
+    "dock-2": {
+      "file": "assets/dock-2.png"
+    },
+    "dock-3": {
+      "file": "assets/dock-3.png"
+    },
+    "dock-4": {
+      "file": "assets/dock-4.png"
+    },
+    "dock-5": {
+      "file": "assets/dock-5.png"
+    },
+    "dots-1": {
+      "file": "assets/dots-1.png"
+    },
+    "dots-2": {
+      "file": "assets/dots-2.png"
+    },
+    "dots-3": {
+      "file": "assets/dots-3.png"
+    },
+    "dots-4": {
+      "file": "assets/dots-4.png"
+    },
+    "dots-5": {
+      "file": "assets/dots-5.png"
+    },
+    "family-after": {
+      "file": "assets/family-after.png"
+    },
+    "family-before": {
+      "file": "assets/family-before.png"
+    },
+    "fifth-left": {
+      "file": "assets/fifth-left.png"
+    },
+    "front-behind": {
+      "file": "assets/front-behind.png"
+    },
+    "q-before": {
+      "file": "assets/q-before.png"
+    },
+    "q-bottom": {
+      "file": "assets/q-bottom.png"
+    },
+    "q-changed": {
+      "file": "assets/q-changed.png"
+    },
+    "q-choose-1": {
+      "file": "assets/q-choose-1.png"
+    },
+    "q-choose-2": {
+      "file": "assets/q-choose-2.png"
+    },
+    "q-choose-3": {
+      "file": "assets/q-choose-3.png"
+    },
+    "q-count": {
+      "file": "assets/q-count.png"
+    },
+    "q-right": {
+      "file": "assets/q-right.png"
+    },
+    "q-third": {
+      "file": "assets/q-third.png"
+    },
+    "queue-start": {
+      "file": "assets/queue-start.png"
+    },
+    "same-from-left": {
+      "file": "assets/same-from-left.png"
+    },
+    "same-from-right": {
+      "file": "assets/same-from-right.png"
+    },
+    "total-five": {
+      "file": "assets/total-five.png"
+    },
+    "depot-cart": {
+      "file": "assets/depot-cart.png"
+    },
+    "delivery-truck": {
+      "file": "assets/delivery-truck.png"
+    },
+    "traffic-car": {
+      "file": "assets/traffic-car.png"
+    },
+    "depots-background": {
+      "file": "assets/depots-background.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "几个，还是第几个？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "几个，还是第几个？",
+        "left": {
+          "heading": "几个",
+          "body": "数一共多少"
+        },
+        "right": {
+          "heading": "第几个",
+          "body": "按顺序找一件"
+        },
+        "left_picture": "total-five",
+        "right_picture": "fifth-left",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                31,
+                173,
+                444,
+                250
+              ]
+            },
+            "right-picture": {
+              "box": [
+                525,
+                173,
+                444,
+                250
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图，下面的长括号抱住了整排。我们数一共有几张。"
+        },
+        {
+          "say": "手指碰一张就说一个数。从左往右，一、二、三、四、五。"
+        },
+        {
+          "say": "数到最后是五，所以整排一共有五张。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图。同样五张卡，从小旗这一头开始数位置。"
+        },
+        {
+          "say": "紧挨小旗的是第一张，接着第二、第三、第四，最后第五。"
+        },
+        {
+          "say": "末尾橙点那张是第五，只找到一张。说有五张，是把整排都算进去。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "同一张卡，从哪头数？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "同一张卡，从哪头数？",
+        "left": {
+          "heading": "从左数",
+          "body": "先找小旗"
+        },
+        "right": {
+          "heading": "从右数",
+          "body": "卡没有换位置"
+        },
+        "left_picture": "same-from-left",
+        "right_picture": "same-from-right",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                31,
+                173,
+                444,
+                250
+              ]
+            },
+            "right-picture": {
+              "box": [
+                525,
+                173,
+                444,
+                250
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图，橙点卡要找它排第几。旗在左，就先数左头的卡。"
+        },
+        {
+          "say": "从左头点，一、二、三、四。第四次点到橙点卡。"
+        },
+        {
+          "say": "数到它就停。右边剩下一张不算进这次的位置。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图卡没动，小旗到了右头。现在就从右头碰第一张。"
+        },
+        {
+          "say": "接着碰橙点这张，说二。从右往左，它是第二张。"
+        },
+        {
+          "say": "两图括号里一直是五张，换了起点，位置的说法会变，总数不变。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "点点卡进货位",
+      "type": "interactive",
+      "page": "p03",
+      "widgetType": "game",
+      "startImage": "total-five",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看带点的货位图。进哪格，要先数手里卡上有几个点。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "货位里的点摆得不一样，只有一样多才配得上。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "现在看小车。用箭头站到卡片后面，朝同样多的货位推。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看，一张卡进了和它点数一样多的货位。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "交给你时会重新开始。先跟我推第一张卡，再数另外一张。"
+        },
+        {
+          "say": "进格之前先两边各数一次，点的位置不同，只要总数相同就能进。"
+        },
+        {
+          "say": "请数卡片上的点，推到点数一样多的货位。"
+        },
+        {
+          "say": "一根手指点一个。先数卡，再数货位里的点。"
+        },
+        {
+          "say": "先停下来比点数，想好再推。"
+        },
+        {
+          "say": "货位里的点数配对了。"
+        }
+      ],
+      "gameAudio": {
+        "goal": "p03-13",
+        "hint": "p03-14",
+        "help": "p03-15",
+        "praise": "p03-16"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p04",
+      "title": "队首走了，再数一次",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "队首走了，再数一次",
+        "left": {
+          "heading": "原来",
+          "body": "从门口这一端数"
+        },
+        "right": {
+          "heading": "现在",
+          "body": "走开的卡不在队里"
+        },
+        "left_picture": "before-fifth",
+        "right_picture": "after-fourth",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                31,
+                173,
+                444,
+                250
+              ]
+            },
+            "right-picture": {
+              "box": [
+                525,
+                173,
+                444,
+                250
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图小旗在队首。先找有橙点的那张卡，它在最后面。"
+        },
+        {
+          "say": "数灯亮的四张，都在它前面。再数到它，是第五张。"
+        },
+        {
+          "say": "若指第四张，它后面只有一张。前后都按这条队的方向看。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图最先那张走到下面了。再找橙点卡，仍然是同一张。"
+        },
+        {
+          "say": "从左头的新第一张重新数，有三张在它前面。"
+        },
+        {
+          "say": "数前三张再数它自己，一、二、三、四。现在它排第四，离队那张不数。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "title": "听清站序再送货",
+      "type": "interactive",
+      "page": "p05",
+      "widgetType": "game",
+      "startImage": "queue-start",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "上下各有一排站。从小红旗那一端开始，只数画着卡的站。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这次下排旗在左。先数左头站是一，再数第二站取货。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用箭头把小车开到站前，按拿取或交付。先看我取一次。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "车上有货了。刚才从小旗开始数到第二站，按一下才取到。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "轮到你时车上没有货，先听清从哪头数和第几站。"
+        },
+        {
+          "say": "取到以后再听上排的口令。不要把路上的空格当成站。"
+        },
+        {
+          "say": "从下排左边小旗起，到第二个站取货。"
+        },
+        {
+          "say": "从上排右边小旗起，到第三个站交货。"
+        },
+        {
+          "say": "从下排右边小旗起，到第三个站取货。"
+        },
+        {
+          "say": "从上排左边小旗起，到第二个站交货。"
+        },
+        {
+          "say": "从下排左边小旗起，到第四个站取货。"
+        },
+        {
+          "say": "从上排右边小旗起，到第二个站交货。"
+        },
+        {
+          "say": "先看小旗在哪头。只数有卡的站。"
+        },
+        {
+          "say": "停一停，重听这一步口令，再从有旗的一头数。"
+        },
+        {
+          "say": "这单已送到按口令数出的站。"
+        }
+      ],
+      "gameAudio": {
+        "take1": "p05-13",
+        "drop1": "p05-14",
+        "take2": "p05-15",
+        "drop2": "p05-16",
+        "take3": "p05-17",
+        "drop3": "p05-18",
+        "hint": "p05-19",
+        "help": "p05-20",
+        "praise": "p05-21"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p06",
+      "title": "自己摆一排，给家人讲",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "自己摆一排，给家人讲",
+        "left": {
+          "heading": "先摆",
+          "body": "从右边小旗数"
+        },
+        "right": {
+          "heading": "换一张",
+          "body": "其余三张不动"
+        },
+        "left_picture": "family-before",
+        "right_picture": "family-after",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                31,
+                173,
+                444,
+                250
+              ]
+            },
+            "right-picture": {
+              "box": [
+                525,
+                173,
+                444,
+                250
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图有四张小卡。家里可摆四张纸片，把一支红笔放队伍右头。"
+        },
+        {
+          "say": "从靠红笔的那张起，先数一，再数二。用手指按住第二张。"
+        },
+        {
+          "say": "把按住的第二张拿起，换成一张画过星星的纸片。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图星星就在从右数的第二位，另外三张都没动。总数还是四张。"
+        },
+        {
+          "say": "请你再摆一排给家人看，指给他看从哪端数，说一共有几张。"
+        },
+        {
+          "say": "请家人指一张，你从约定起点数，说它第几，再画下你摆的队。"
+        },
+        {
+          "say": "也可以请家人移走第一张。把队伍画一画，再说现在的位置。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "title": "看图分清几个和第几个",
+      "type": "quiz",
+      "intro": [
+        "先听清是问整组几个，还是某一张在第几个。"
+      ],
+      "questions": [
+        {
+          "id": "total",
+          "question": "括号里一共有几张？",
+          "visual": {
+            "kind": "asset",
+            "image": "q-count",
+            "alt": "作答所需的数量和位置图"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "作答所需的数量和位置图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "作答所需的数量和位置图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-5",
+                "alt": "作答所需的数量和位置图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "把括号里四张都数进来。",
+          "skill": "数全组总量"
+        },
+        {
+          "id": "one-third",
+          "question": "从旗这端数，哪张图只圈出第三张？",
+          "visual": {
+            "kind": "asset",
+            "image": "queue-start",
+            "alt": "作答所需的数量和位置图"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "q-choose-2",
+                "alt": "作答所需的数量和位置图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "q-choose-3",
+                "alt": "作答所需的数量和位置图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "q-choose-1",
+                "alt": "作答所需的数量和位置图"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "从左数第三张才涂色，其余不涂。",
+          "skill": "按方向定位一项"
+        },
+        {
+          "id": "right-start",
+          "question": "从右头小旗数，橙点卡是第几张？",
+          "visual": {
+            "kind": "asset",
+            "image": "q-right",
+            "alt": "作答所需的数量和位置图"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-2",
+                "alt": "作答所需的数量和位置图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "作答所需的数量和位置图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "作答所需的数量和位置图"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "右头先数最右一张，再数到橙点卡。",
+          "skill": "同队列右侧数序"
+        },
+        {
+          "id": "bottom-start",
+          "question": "从下面沿箭头数，橙点卡是第几张？",
+          "visual": {
+            "kind": "asset",
+            "image": "q-bottom",
+            "alt": "作答所需的数量和位置图"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-2",
+                "alt": "作答所需的数量和位置图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "作答所需的数量和位置图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "作答所需的数量和位置图"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "从最下面数第三次才到橙点卡。",
+          "skill": "明确竖列的起点"
+        },
+        {
+          "id": "in-front",
+          "question": "从旗这端看，橙点卡前面有几张？",
+          "visual": {
+            "kind": "asset",
+            "image": "q-before",
+            "alt": "作答所需的数量和位置图"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "作答所需的数量和位置图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "作答所需的数量和位置图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-5",
+                "alt": "作答所需的数量和位置图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "从旗到橙点以前共有四张；橙点卡自己不算。",
+          "skill": "数目标前方的数量"
+        },
+        {
+          "id": "after-leaving",
+          "question": "下面那张已经走开。现在橙点卡在第几？",
+          "visual": {
+            "kind": "asset",
+            "image": "q-changed",
+            "alt": "作答所需的数量和位置图"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "作答所需的数量和位置图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "作答所需的数量和位置图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-2",
+                "alt": "作答所需的数量和位置图"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "离队的一张不数，从旗端重数第三张是橙点卡。",
+          "skill": "队首移除后按原方向重数"
+        }
+      ]
+    }
+  ]
+}

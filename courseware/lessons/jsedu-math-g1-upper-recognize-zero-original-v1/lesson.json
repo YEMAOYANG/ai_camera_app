@@ -1,0 +1,1121 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "认识0",
+  "description": "从一个也没有到从零开始。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "teacher-math",
+      "color": "#E8A22F",
+      "persona": "结合真实可见的物件、刻线和书写轨迹解释零。"
+    }
+  },
+  "images": {
+    "digit-0": {
+      "file": "assets/digit-0.png"
+    },
+    "digit-1": {
+      "file": "assets/digit-1.png"
+    },
+    "digit-2": {
+      "file": "assets/digit-2.png"
+    },
+    "digit-3": {
+      "file": "assets/digit-3.png"
+    },
+    "digit-4": {
+      "file": "assets/digit-4.png"
+    },
+    "digit-5": {
+      "file": "assets/digit-5.png"
+    },
+    "fill-five": {
+      "file": "assets/fill-five.png"
+    },
+    "fill-four": {
+      "file": "assets/fill-four.png"
+    },
+    "mass-zero": {
+      "file": "assets/mass-zero.png"
+    },
+    "quiz-empty": {
+      "file": "assets/quiz-empty.png"
+    },
+    "ruler-gap-new": {
+      "file": "assets/ruler-gap-new.png"
+    },
+    "ruler-gap": {
+      "file": "assets/ruler-gap.png"
+    },
+    "ruler": {
+      "file": "assets/ruler.png"
+    },
+    "sample-0": {
+      "file": "assets/sample-0.png"
+    },
+    "sample-1": {
+      "file": "assets/sample-1.png"
+    },
+    "sample-2": {
+      "file": "assets/sample-2.png"
+    },
+    "sample-3": {
+      "file": "assets/sample-3.png"
+    },
+    "sample-4": {
+      "file": "assets/sample-4.png"
+    },
+    "sample-5": {
+      "file": "assets/sample-5.png"
+    },
+    "tray-0": {
+      "file": "assets/tray-0.png"
+    },
+    "tray-1": {
+      "file": "assets/tray-1.png"
+    },
+    "tray-2": {
+      "file": "assets/tray-2.png"
+    },
+    "tray-3": {
+      "file": "assets/tray-3.png"
+    },
+    "tray-4": {
+      "file": "assets/tray-4.png"
+    },
+    "tray-5": {
+      "file": "assets/tray-5.png"
+    },
+    "write-close": {
+      "file": "assets/write-close.png"
+    },
+    "write-start": {
+      "file": "assets/write-start.png"
+    },
+    "write-turn": {
+      "file": "assets/write-turn.png"
+    },
+    "marble-workshop": {
+      "file": "assets/marble-workshop.png"
+    },
+    "rabbit-bank": {
+      "file": "assets/rabbit-bank.png"
+    },
+    "reward-leaf": {
+      "file": "assets/reward-leaf.png"
+    },
+    "marble-frame": {
+      "file": "assets/marble-frame.png"
+    },
+    "rabbit-ready": {
+      "file": "assets/rabbit-ready.png"
+    },
+    "rabbit-run": {
+      "file": "assets/rabbit-run.png"
+    },
+    "rabbit-jump": {
+      "file": "assets/rabbit-jump.png"
+    },
+    "quiz-one": {
+      "file": "assets/quiz-one.png"
+    },
+    "quiz-two": {
+      "file": "assets/quiz-two.png"
+    },
+    "quiz-none": {
+      "file": "assets/quiz-none.png"
+    },
+    "quiz-curve-open": {
+      "file": "assets/quiz-curve-open.png"
+    },
+    "quiz-curve-closed": {
+      "file": "assets/quiz-curve-closed.png"
+    },
+    "quiz-curve-short": {
+      "file": "assets/quiz-curve-short.png"
+    },
+    "quiz-ruler": {
+      "file": "assets/quiz-ruler.png"
+    },
+    "quiz-scale": {
+      "file": "assets/quiz-scale.png"
+    },
+    "quiz-no-target": {
+      "file": "assets/quiz-no-target.png"
+    },
+    "quiz-number-display": {
+      "file": "assets/quiz-number-display.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "empty",
+      "type": "slide",
+      "title": "一个也没有，怎样记？",
+      "template": "two-columns",
+      "data": {
+        "title": "一个也没有，怎样记？",
+        "left": {
+          "heading": "先看左盘",
+          "body": "看图想一想"
+        },
+        "right": {
+          "heading": "再看右盘",
+          "body": "看图想一想"
+        },
+        "left_picture": "tray-1",
+        "right_picture": "tray-0",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图的蓝边盘。只数盘里的圆片。"
+        },
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "旁边的橙色块在盘外，数圆片时不把它算进去。"
+        },
+        {
+          "say": "左盘有一个圆片，盘下面写的数字是一。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图。橙色块还在，可是盘里的圆片一个也没有。"
+        },
+        {
+          "say": "一个也没有，用下面这个数字零来记。"
+        },
+        {
+          "say": "看见零时先问自己，数的是哪一类东西。"
+        }
+      ]
+    },
+    {
+      "key": "fewer",
+      "type": "slide",
+      "title": "一张接一张看少了几个",
+      "template": "two-columns",
+      "data": {
+        "title": "一张接一张看少了几个",
+        "left": {
+          "heading": "左边三枚",
+          "body": "看图想一想"
+        },
+        "right": {
+          "heading": "右边两枚",
+          "body": "看图想一想"
+        },
+        "left_picture": "tray-3",
+        "right_picture": "tray-2",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先看左盘，沿着一排圆片数。一、二、三。"
+        },
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "三枚都要数进去，每枚只数一次。"
+        },
+        {
+          "say": "看下面，三这个数记下这一盘的圆片个数。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再对照右盘，盘里数到二，旁边的橙色块还是在盘外。"
+        },
+        {
+          "say": "右盘比左盘少一枚。两幅图对照，就能看见数量怎样变。"
+        },
+        {
+          "say": "下一页先看看两枚和一枚，再找出到底少了哪一个。"
+        }
+      ]
+    },
+    {
+      "key": "fewer-middle",
+      "type": "slide",
+      "title": "两枚到一枚",
+      "template": "two-columns",
+      "data": {
+        "title": "两枚到一枚",
+        "left": {
+          "heading": "两枚",
+          "body": "看图想一想"
+        },
+        "right": {
+          "heading": "一枚",
+          "body": "看图想一想"
+        },
+        "left_picture": "tray-2",
+        "right_picture": "tray-1",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "接着看左图，盘里有两枚圆片，照刚才一样从左往右数。"
+        },
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "先数第一枚，再数挨着它的第二枚，两枚都在盘里。"
+        },
+        {
+          "say": "盘下面的二只记录圆片，盘外那一块依然不数。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右盘只有一枚圆片。左边的圆片还在，右边少了一枚。"
+        },
+        {
+          "say": "对照左盘和右盘，从两枚到一枚，中间只少一个。"
+        },
+        {
+          "say": "下一页再对照一枚和没有圆片的盘，看看最后一步。"
+        }
+      ]
+    },
+    {
+      "key": "last",
+      "type": "slide",
+      "title": "比一比，最后一枚没了",
+      "template": "two-columns",
+      "data": {
+        "title": "比一比，最后一枚没了",
+        "left": {
+          "heading": "一枚",
+          "body": "看图想一想"
+        },
+        "right": {
+          "heading": "零枚",
+          "body": "看图想一想"
+        },
+        "left_picture": "tray-1",
+        "right_picture": "tray-0",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图只剩一枚圆片。把它当作最后要数的那一件。"
+        },
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "左图盘里还能数到一，盘下面也写着一。"
+        },
+        {
+          "say": "橙色块仍在盘外，我们这次数的是盘里的圆片。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图的空盘。对着左图仔细看，最后一枚圆片不在了。"
+        },
+        {
+          "say": "现在连第一枚也找不到，所以这里记作零。"
+        },
+        {
+          "say": "零说的是盘内这类物品的个数。盘子和旁边的块还在。"
+        }
+      ]
+    },
+    {
+      "key": "match",
+      "title": "给数量卡找同样多的盘",
+      "type": "interactive",
+      "page": "match",
+      "startImage": "tray-0",
+      "widgetType": "phaser",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "弹珠上的数字是这次要配的数量。看清它，再看上方的盘。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "每个盘要单独数，看盘里有几个圆片。一个也没有时用零。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向转动发射器。对准合适的盘，再按发射，看我试一次。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看，刚配对的目标显示了完成标记。下一次还要看新的数字。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "现在清掉示范进度交给你。看数字，转动，再发射。"
+        },
+        {
+          "say": "没配上先别急。只数盘内的圆片，对好再试一次。"
+        },
+        {
+          "say": "把数字发到同样多的盘。"
+        },
+        {
+          "say": "每个盘单独数，盘外的东西不算。"
+        },
+        {
+          "say": "零要找一个也没有的盘。"
+        },
+        {
+          "say": "这次的数字和盘里的数量配对了。"
+        }
+      ],
+      "gameAudio": {
+        "goal": "match-13",
+        "hint": "match-14",
+        "help": "match-15",
+        "praise": "match-16"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "ruler",
+      "type": "slide",
+      "title": "从尺的哪儿开始？",
+      "template": "two-columns",
+      "data": {
+        "title": "从尺的哪儿开始？",
+        "left": {
+          "heading": "尺面",
+          "body": "看图想一想"
+        },
+        "right": {
+          "heading": "同样的刻线",
+          "body": "看图想一想"
+        },
+        "left_picture": "ruler",
+        "right_picture": "ruler-gap",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图左边。红色的零在第一条加粗刻线下。"
+        },
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "从这条刻线起，向右走到下一条长刻线，就是一。"
+        },
+        {
+          "say": "再向右一格是二。继续一格一格看，数就不会跳过。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图的刻线间距没有改变。找到左边的零，先轻轻读出来。"
+        },
+        {
+          "say": "顺着零往右，先是一。空格紧跟在一右边，想想接下来该读几。"
+        },
+        {
+          "say": "再看空格右边的三。这个空格夹在一和三中间。"
+        },
+        {
+          "say": "三右边紧挨的两条长刻线下，一条写四，再下一条写五。"
+        },
+        {
+          "say": "从第一条开始，照着刻线一路读到五，中间不要漏掉任何一格。"
+        }
+      ]
+    },
+    {
+      "key": "jump",
+      "title": "从零开始向右走",
+      "type": "interactive",
+      "page": "order",
+      "startImage": "ruler",
+      "widgetType": "phaser",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "看兔子脚下的零。它现在正站在起点，右边还有几块台。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "看兔子朝右。紧挨零台的下一块台是一，不能先去更远的台。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "看我方向键朝右，同时按跳，让脚落在下一块台面。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "第一块台已经落稳。这一步必须先落在一，接着才可以找二。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "进度已经复原。你从零台开始，朝右找相邻的下一块。"
+        },
+        {
+          "say": "如果没有进展，就看看当前的台和右边一块，再重新跳。"
+        },
+        {
+          "say": "从零台开始，逐块向右落脚。"
+        },
+        {
+          "say": "先看脚下，再找紧挨着的下一块。"
+        },
+        {
+          "say": "朝右跳到下一块台上。"
+        },
+        {
+          "say": "脚落在按顺序要去的台面上。"
+        }
+      ],
+      "gameAudio": {
+        "goal": "jump-13",
+        "hint": "jump-14",
+        "help": "jump-15",
+        "praise": "jump-16"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "write-start",
+      "type": "slide",
+      "title": "看清起笔和转弯",
+      "template": "two-columns",
+      "data": {
+        "title": "看清起笔和转弯",
+        "left": {
+          "heading": "起笔点",
+          "body": "看图想一想"
+        },
+        "right": {
+          "heading": "往下绕",
+          "body": "看图想一想"
+        },
+        "left_picture": "write-start",
+        "right_picture": "write-turn",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左边格里的红点，红点挨着竖中线的上端。"
+        },
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "先把笔尖放在标出的红点。旁边的细线帮助看位置。"
+        },
+        {
+          "say": "起笔以后往左下弯，转弯应当顺着走，不用折成角。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图，已经画出的黑线从红点弯向左下。"
+        },
+        {
+          "say": "黑线靠左边往下走，在底下转弯。这里先看清线路。"
+        },
+        {
+          "say": "沿着这一笔继续绕，上去时还要回到起笔红点。"
+        }
+      ]
+    },
+    {
+      "key": "write-close",
+      "type": "slide",
+      "title": "同一笔绕回来",
+      "template": "two-columns",
+      "data": {
+        "title": "同一笔绕回来",
+        "left": {
+          "heading": "已经画到一半",
+          "body": "看图想一想"
+        },
+        "right": {
+          "heading": "回到起点",
+          "body": "看图想一想"
+        },
+        "left_picture": "write-turn",
+        "right_picture": "write-close",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先认左图的红点。黑线从这儿出发，往左下弯。"
+        },
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "走到底下要往右转，别把线画成尖角。"
+        },
+        {
+          "say": "这只是前半段，底下还没有连回上面的红点。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图，线过了底下又往右上走，最后贴回原来的红点。"
+        },
+        {
+          "say": "整条线合在一起，格里看见一个稍斜的长圆圈。"
+        },
+        {
+          "say": "可以在纸格里慢慢试一遍。起笔在哪里，最后就回哪里。"
+        }
+      ]
+    },
+    {
+      "key": "fill",
+      "type": "slide",
+      "title": "数的是哪一类格子？",
+      "template": "two-columns",
+      "data": {
+        "title": "数的是哪一类格子？",
+        "left": {
+          "heading": "先看这一排",
+          "body": "看图想一想"
+        },
+        "right": {
+          "heading": "再看这一排",
+          "body": "看图想一想"
+        },
+        "left_picture": "fill-four",
+        "right_picture": "fill-five",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左边这一排。有五个格，蓝色已经填了四格。"
+        },
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "这次只数没有涂颜色的格。最右边那个白格要算进去。"
+        },
+        {
+          "say": "白格只有一个，下面的数字一是没有涂色的格数。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右边这一排，格子没有少，最右一格也已经涂了。"
+        },
+        {
+          "say": "这次还是数没涂色的格，连一个白格也没有，所以写零。"
+        },
+        {
+          "say": "零只记录这次要数的白格个数，整排仍有五格。"
+        }
+      ]
+    },
+    {
+      "key": "life",
+      "type": "slide",
+      "title": "零要放回场景里看",
+      "template": "two-columns",
+      "data": {
+        "title": "零要放回场景里看",
+        "left": {
+          "heading": "看秤盘",
+          "body": "看图想一想"
+        },
+        "right": {
+          "heading": "看尺面",
+          "body": "看图想一想"
+        },
+        "left_picture": "mass-zero",
+        "right_picture": "ruler",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图秤盘上没有要称的东西，显示窗上是零克。"
+        },
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "这一次秤盘上没放要称的物品，所以显示零克。"
+        },
+        {
+          "say": "秤本身还在。读这个零时，得先知道在称什么。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图，尺最前面的零在刻线旁。它标出读刻度的起点。"
+        },
+        {
+          "say": "两处都写零，可是一个在称重，一个在标起点。"
+        },
+        {
+          "say": "回家找一处没见过的零。请说它在哪里，给你什么信息。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "title": "看图想一想",
+      "type": "quiz",
+      "intro": [
+        "先听清老师要你找什么，再看图。"
+      ],
+      "questions": [
+        {
+          "id": "count-empty",
+          "question": "蓝边盒子里的圆片有几个？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-0",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-2",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "只数蓝边盒子里的圆片。外面的装饰块不算，盒里没有圆片。",
+          "skill": "辨认空集合的数量",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-no-target",
+            "alt": "本题图卡"
+          }
+        },
+        {
+          "id": "choose-two",
+          "question": "选一张盘里正好有两个圆片的图。",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-one",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-two",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-none",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "在每个盘内单独数，两个圆片都要算进去。",
+          "skill": "用数字与实际数量配对"
+        },
+        {
+          "id": "zero-gap",
+          "question": "看尺样的刻线。空框里应填哪个数？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-4",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-1",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-0",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "空框在一左边紧挨的一条长刻线。",
+          "skill": "确定以零为起点的刻线",
+          "visual": {
+            "kind": "asset",
+            "image": "ruler-gap-new",
+            "alt": "本题图卡"
+          }
+        },
+        {
+          "id": "closed",
+          "question": "哪张图里的零已经写完整了？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-curve-open",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-curve-closed",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-curve-short",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "完整的线绕到起笔位置并闭合。",
+          "skill": "辨认数字零的完整笔形"
+        },
+        {
+          "id": "meaning",
+          "question": "三幅图都写着零。哪幅图用零告诉你从哪里开始读？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-ruler",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-number-display",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-scale",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "小尺旁的零对着第一条刻线，沿这个方向依次读其它刻线。",
+          "skill": "区分情境中零的意思"
+        }
+      ]
+    }
+  ]
+}

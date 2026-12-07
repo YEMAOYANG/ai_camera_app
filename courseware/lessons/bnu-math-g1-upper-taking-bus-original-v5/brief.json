@@ -1,0 +1,341 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "9265605d-5ee4-4514-a25c-26a455c43418",
+    "unitId": "03026b1a-805d-4b4e-9f2a-4e6b30561f07",
+    "unitTitle": "第四单元 10以内数加与减",
+    "lessonTitle": "乘车",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1",
+      "lesson_2"
+    ],
+    "teachingRevision": "1"
+  },
+  "goals": [
+    "用原有、第一次变化、第二次变化的三态图读懂连加、连减与加减混合。",
+    "先算前两个数，再用中间得数继续算，能说清中间数量对应哪个场景。",
+    "在公交之外按不同分组看图、提出可解问题，选择合适式子并核对结果。"
+  ],
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "pageSequence": [
+    {
+      "id": "p01",
+      "title": "每站都有人上来",
+      "type": "slide"
+    },
+    {
+      "id": "p02",
+      "title": "下了车，再有人上车",
+      "type": "slide"
+    },
+    {
+      "id": "p03",
+      "title": "两次下车都要减",
+      "type": "slide"
+    },
+    {
+      "id": "p04",
+      "title": "站牌迷宫：先到第一站",
+      "type": "interactive"
+    },
+    {
+      "id": "p05",
+      "title": "节拍球：找每次变化后的点组",
+      "type": "interactive"
+    },
+    {
+      "id": "p06",
+      "title": "合唱团能提出两个问题",
+      "type": "slide"
+    },
+    {
+      "id": "check",
+      "title": "听题看图",
+      "type": "quiz",
+      "position": "before p07"
+    },
+    {
+      "id": "p07",
+      "title": "回家试着画三幅图",
+      "type": "slide"
+    }
+  ],
+  "games": [
+    {
+      "sceneId": "scene-p04",
+      "page": "station-maze",
+      "template": "bubbleMaze@1",
+      "version": 1,
+      "knowledgeRule": "ordered_route"
+    },
+    {
+      "sceneId": "scene-p05",
+      "page": "beat-counts",
+      "template": "magnetMarbles@1",
+      "version": 1,
+      "knowledgeRule": "pair_match"
+    }
+  ],
+  "weeklyPracticeSource": "用十件以内物品模拟两次增加或拿走。每次停住画一格并说明这个时候有几件，再列式。纸笔、复述与生活活动待观察。",
+  "officialNotesSha256": "85b9b5ce34a2c377a4b38e3bfc3aff09387f93ada061023b2eec52e97d70c16e",
+  "manuscriptSha256": "3726c7234172e76123e93754886e5e443493347bd9fbf568bb55bea4d2146013",
+  "v2SmallScreenDiagramRepair": {
+    "priorMeasuredVisual": {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-taking-bus/original-v1/candidate-v1-ready/runtime-evidence/teaching/prevoice-native-images.json",
+      "sha256": "d5db5e18626ffe8dc0f66aac0865f2ee3b870a70169bec8587821d399b82b0cc"
+    },
+    "actualAffectedScenes": [
+      "scene-p01",
+      "scene-p02",
+      "scene-p03",
+      "scene-p06",
+      "scene-p07"
+    ],
+    "scope": "放大五张讲解的三态布局，数目、圈、划去、算式同样代码化，原课程正文/讨论/题图未改。",
+    "newMeasurementsPending": true,
+    "measurementEvidence": {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-taking-bus/original-v1/candidate-v2-prevoice/runtime-evidence/teaching/prevoice-native-images.json",
+      "sha256": "e1010d7eaa1ecaee98e25b30b2c6610e2f413f0196f328b12ca074a32bc917b3"
+    },
+    "criticalRegionalMeasurement": "从当前 640外层真图取 7 个正色芯，保留图示量和游戏指令定位；算式、人数及运动含义另由人工逐页看图。"
+  },
+  "criticalVisualChecks": [
+    {
+      "id": "scene-p01-count-panel",
+      "sceneId": "scene-p01",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture-detail",
+      "region": [
+        0.08,
+        0.09,
+        0.51,
+        0.54
+      ],
+      "colorCore": {
+        "rgb": [
+          229,
+          237,
+          209
+        ],
+        "tolerance": 14
+      },
+      "minimum": {
+        "width": 42,
+        "height": 15,
+        "area": 420
+      },
+      "baseline": {
+        "path": "critical-visual-baselines/scene-p01-count-panel.png",
+        "sha256": "a3531b8810e59588f81147e97175e5950c13841aa1a0befe8bc84e8a0a206821",
+        "approved": true,
+        "reviewedBy": "course-owner gpt-6.2-sol"
+      }
+    },
+    {
+      "id": "scene-p02-count-panel",
+      "sceneId": "scene-p02",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture-detail",
+      "region": [
+        0.08,
+        0.09,
+        0.51,
+        0.54
+      ],
+      "colorCore": {
+        "rgb": [
+          229,
+          237,
+          209
+        ],
+        "tolerance": 14
+      },
+      "minimum": {
+        "width": 42,
+        "height": 15,
+        "area": 420
+      },
+      "baseline": {
+        "path": "critical-visual-baselines/scene-p02-count-panel.png",
+        "sha256": "a3531b8810e59588f81147e97175e5950c13841aa1a0befe8bc84e8a0a206821",
+        "approved": true,
+        "reviewedBy": "course-owner gpt-6.2-sol"
+      }
+    },
+    {
+      "id": "scene-p03-count-panel",
+      "sceneId": "scene-p03",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture-detail",
+      "region": [
+        0.08,
+        0.09,
+        0.51,
+        0.54
+      ],
+      "colorCore": {
+        "rgb": [
+          229,
+          237,
+          209
+        ],
+        "tolerance": 14
+      },
+      "minimum": {
+        "width": 42,
+        "height": 15,
+        "area": 420
+      },
+      "baseline": {
+        "path": "critical-visual-baselines/scene-p03-count-panel.png",
+        "sha256": "abbb6f1b2bf1a71dec8daae24ff191477c02ae02ed91e224835e4c3239fd72a8",
+        "approved": true,
+        "reviewedBy": "course-owner gpt-6.2-sol"
+      }
+    },
+    {
+      "id": "scene-p06-count-panel",
+      "sceneId": "scene-p06",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture-detail",
+      "region": [
+        0.55,
+        0.07,
+        0.41,
+        0.59
+      ],
+      "colorCore": {
+        "rgb": [
+          229,
+          237,
+          209
+        ],
+        "tolerance": 14
+      },
+      "minimum": {
+        "width": 31,
+        "height": 15,
+        "area": 210
+      },
+      "baseline": {
+        "path": "critical-visual-baselines/scene-p06-count-panel.png",
+        "sha256": "b6d4f687efcf9d5f88085f70e58686fa6e5d2774ca5fde9e6871706383b5fa2d",
+        "approved": true,
+        "reviewedBy": "course-owner gpt-6.2-sol"
+      }
+    },
+    {
+      "id": "scene-p07-count-panel",
+      "sceneId": "scene-p07",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture-detail",
+      "region": [
+        0.08,
+        0.09,
+        0.51,
+        0.54
+      ],
+      "colorCore": {
+        "rgb": [
+          229,
+          237,
+          209
+        ],
+        "tolerance": 14
+      },
+      "minimum": {
+        "width": 42,
+        "height": 15,
+        "area": 420
+      },
+      "baseline": {
+        "path": "critical-visual-baselines/scene-p07-count-panel.png",
+        "sha256": "f4326df791bcbf1d4ad9c35ec91870e7c32b3bccb39ab83b76ba986e8b2addae",
+        "approved": true,
+        "reviewedBy": "course-owner gpt-6.2-sol"
+      }
+    },
+    {
+      "id": "station-sequence",
+      "sceneId": "scene-p04",
+      "phase": "handoff",
+      "targetId": "station-sequence",
+      "region": [
+        0.05,
+        0.2,
+        0.23,
+        0.6
+      ],
+      "colorCore": {
+        "rgb": [
+          37,
+          75,
+          61
+        ],
+        "tolerance": 23
+      },
+      "minimum": {
+        "width": 4,
+        "height": 5,
+        "area": 14
+      },
+      "baseline": {
+        "path": "critical-visual-baselines/station-sequence.png",
+        "sha256": "e8f640ecc3a6edd9d971655aecf891bf31bc5158782e3bf1b34551006867ae21",
+        "approved": true,
+        "reviewedBy": "course-owner gpt-6.2-sol"
+      }
+    },
+    {
+      "id": "beat-sequence",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "beat-sequence",
+      "region": [
+        0.05,
+        0.2,
+        0.36,
+        0.65
+      ],
+      "colorCore": {
+        "rgb": [
+          37,
+          75,
+          61
+        ],
+        "tolerance": 23
+      },
+      "minimum": {
+        "width": 4,
+        "height": 5,
+        "area": 14
+      },
+      "baseline": {
+        "path": "critical-visual-baselines/beat-sequence.png",
+        "sha256": "6211bd8e5ce2a28569010b36347e884c75040dad14fef2835d8f79fa89a4a191",
+        "approved": true,
+        "reviewedBy": "course-owner gpt-6.2-sol"
+      }
+    }
+  ],
+  "openingVisualAction": {
+    "scenes": [
+      "p01",
+      "p02",
+      "p03",
+      "p06",
+      "p07"
+    ],
+    "action": "laser",
+    "target": "left-picture",
+    "reason": "起始同屏保留全部数图的亮度；用不压暗其他图的指示指向先讲的左侧起始状态。"
+  }
+}

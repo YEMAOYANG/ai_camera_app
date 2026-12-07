@@ -1,0 +1,1342 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "5以内数的大小比较",
+  "description": "把两组一对一摆齐，比较多少，读写大于号、小于号、等号。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/instructor.png",
+      "color": "#386c56",
+      "persona": "借一一对应，让孩子用摆法解释更多、更少和一样多。"
+    }
+  },
+  "images": {
+    "five-against-three": {
+      "file": "assets/five-against-three.png"
+    },
+    "four-greater-two": {
+      "file": "assets/four-greater-two.png"
+    },
+    "garden-snake": {
+      "file": "assets/garden-snake.png"
+    },
+    "home-compare": {
+      "file": "assets/home-compare.png"
+    },
+    "line-up": {
+      "file": "assets/line-up.png"
+    },
+    "marble-background": {
+      "file": "assets/marble-background.png"
+    },
+    "marble-cover": {
+      "file": "assets/marble-cover.png"
+    },
+    "marble-sprite": {
+      "file": "assets/marble-sprite.png"
+    },
+    "one-and-two-less-than-three": {
+      "file": "assets/one-and-two-less-than-three.png"
+    },
+    "pairs-all-filled": {
+      "file": "assets/pairs-all-filled.png"
+    },
+    "quiz-equal-22": {
+      "file": "assets/quiz-equal-22.png"
+    },
+    "quiz-equal-24": {
+      "file": "assets/quiz-equal-24.png"
+    },
+    "quiz-equal-52": {
+      "file": "assets/quiz-equal-52.png"
+    },
+    "quiz-limit-12": {
+      "file": "assets/quiz-limit-12.png"
+    },
+    "quiz-limit-15": {
+      "file": "assets/quiz-limit-15.png"
+    },
+    "quiz-limit-34": {
+      "file": "assets/quiz-limit-34.png"
+    },
+    "quiz-limit": {
+      "file": "assets/quiz-limit.png"
+    },
+    "quiz-reverse": {
+      "file": "assets/quiz-reverse.png"
+    },
+    "quiz-slot-25": {
+      "file": "assets/quiz-slot-25.png"
+    },
+    "quiz-slot-33": {
+      "file": "assets/quiz-slot-33.png"
+    },
+    "quiz-slot-53": {
+      "file": "assets/quiz-slot-53.png"
+    },
+    "quiz-stamp": {
+      "file": "assets/quiz-stamp.png"
+    },
+    "shot-13": {
+      "file": "assets/shot-13.png"
+    },
+    "shot-21": {
+      "file": "assets/shot-21.png"
+    },
+    "shot-22": {
+      "file": "assets/shot-22.png"
+    },
+    "shot-25": {
+      "file": "assets/shot-25.png"
+    },
+    "shot-31": {
+      "file": "assets/shot-31.png"
+    },
+    "shot-44": {
+      "file": "assets/shot-44.png"
+    },
+    "shot-53": {
+      "file": "assets/shot-53.png"
+    },
+    "sign-equal": {
+      "file": "assets/sign-equal.png"
+    },
+    "sign-greater": {
+      "file": "assets/sign-greater.png"
+    },
+    "sign-less": {
+      "file": "assets/sign-less.png"
+    },
+    "slot-results": {
+      "file": "assets/slot-results.png"
+    },
+    "slots-alone": {
+      "file": "assets/slots-alone.png"
+    },
+    "snake-stage": {
+      "file": "assets/snake-stage.png"
+    },
+    "spread-same-counts": {
+      "file": "assets/spread-same-counts.png"
+    },
+    "three-against-three": {
+      "file": "assets/three-against-three.png"
+    },
+    "two-less-four": {
+      "file": "assets/two-less-four.png"
+    },
+    "two-less-than-three": {
+      "file": "assets/two-less-than-three.png"
+    },
+    "write-equal": {
+      "file": "assets/write-equal.png"
+    },
+    "write-greater": {
+      "file": "assets/write-greater.png"
+    },
+    "write-less": {
+      "file": "assets/write-less.png"
+    },
+    "quiz-pair-task": {
+      "file": "assets/quiz-pair-task.png"
+    },
+    "quiz-capacity-task": {
+      "file": "assets/quiz-capacity-task.png"
+    },
+    "large-spread-circles": {
+      "file": "assets/large-spread-circles.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "match-places",
+      "title": "一人一片找搭档",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "一人一片找搭档",
+        "left": {
+          "heading": "队员牌",
+          "body": "每人用一片"
+        },
+        "right": {
+          "heading": "一一配对",
+          "body": "看谁还有剩"
+        },
+        "left_picture": "spread-same-counts",
+        "right_picture": "line-up",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                181,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                181,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                40,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            },
+            "right-body": {
+              "box": [
+                539,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "活动开始前，两队的小朋友要一人找一名搭档。"
+        },
+        {
+          "say": "先用方片表示一队，用圆片表示另一队。"
+        },
+        {
+          "say": "每片只表示一个小朋友。请分别点着数。"
+        },
+        {
+          "say": "上排有四片，下排有两片。哪队人更多？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图，把两色的片从同一边排起。"
+        },
+        {
+          "say": "一片方片和一片圆片上下对正，算一对。"
+        },
+        {
+          "say": "两片圆片都有搭档，还有两片方片没配上。"
+        },
+        {
+          "say": "所以方片表示的这队人数更多。"
+        }
+      ]
+    },
+    {
+      "key": "compare-spacing",
+      "title": "排得长就多吗",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "排得长就多吗",
+        "left": {
+          "heading": "分开摆",
+          "body": "间隔有大有小"
+        },
+        "right": {
+          "heading": "对齐摆",
+          "body": "每列配一对"
+        },
+        "left_picture": "large-spread-circles",
+        "right_picture": "line-up",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                181,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                181,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                40,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            },
+            "right-body": {
+              "box": [
+                539,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "还是四片方片和两片圆片。先看下排。"
+        },
+        {
+          "say": "圆片画得大，隔得也远，下排反而更长。"
+        },
+        {
+          "say": "个头大或摆得长，就一定片数多吗？"
+        },
+        {
+          "say": "大圆片也只算一片。要比较片数，得一对一来配。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图排整齐，第一片对第一片。"
+        },
+        {
+          "say": "下一片也一样，只配它正对的那一片。"
+        },
+        {
+          "say": "都配完了，再看哪边有片没有搭档。"
+        },
+        {
+          "say": "方片还剩两片，所以四片仍然比两片多。"
+        }
+      ]
+    },
+    {
+      "key": "read-both-ways",
+      "title": "换位置，换读法",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "换位置，换读法",
+        "left": {
+          "heading": "先读四",
+          "body": "从左向右"
+        },
+        "right": {
+          "heading": "先读二",
+          "body": "从左向右"
+        },
+        "left_picture": "four-greater-two",
+        "right_picture": "two-less-four",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                181,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                181,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                40,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            },
+            "right-body": {
+              "box": [
+                539,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图，上排四片和下排两片一一配。"
+        },
+        {
+          "say": "四片这边有剩，所以四比二多。"
+        },
+        {
+          "say": "把四写在左边，二写在右边。"
+        },
+        {
+          "say": "开口朝左边的四。我们读，四大于二。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图还是这两组，现在先说两片。"
+        },
+        {
+          "say": "把二写在左边，四写在右边。"
+        },
+        {
+          "say": "二比四少，尖头对二，开口还朝四。"
+        },
+        {
+          "say": "这次读，二小于四。两句话说的是同一件事。"
+        }
+      ]
+    },
+    {
+      "key": "now-equal",
+      "title": "刚好每人都有伴",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "刚好每人都有伴",
+        "left": {
+          "heading": "补齐之前",
+          "body": "两片没有搭档"
+        },
+        "right": {
+          "heading": "补齐之后",
+          "body": "两排谁也不剩"
+        },
+        "left_picture": "four-greater-two",
+        "right_picture": "pairs-all-filled",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                181,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                181,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                40,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            },
+            "right-body": {
+              "box": [
+                539,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图还是原来的两队，上排有四片。"
+        },
+        {
+          "say": "下排只有两片，没办法把四片都配上。"
+        },
+        {
+          "say": "如果下面这队也有四个人，会怎样？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图，上排仍是四片，下面也有四片。"
+        },
+        {
+          "say": "从头一对一地配，每一片都有搭档。"
+        },
+        {
+          "say": "两队都没有剩，这叫一样多。"
+        },
+        {
+          "say": "中间写两条一样长的短横，读四等于四。"
+        },
+        {
+          "say": "等号两边的四表示两队人数一样。"
+        }
+      ]
+    },
+    {
+      "key": "write-three-signs",
+      "title": "认清开口与尖头",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "认清开口与尖头",
+        "left": {
+          "heading": "大于号",
+          "body": "开口在左"
+        },
+        "right": {
+          "heading": "小于号",
+          "body": "开口在右"
+        },
+        "left_picture": "write-greater",
+        "right_picture": "write-less",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                181,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                181,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                40,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            },
+            "right-body": {
+              "box": [
+                539,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图的田字格。比号描在左半格。"
+        },
+        {
+          "say": "大于号是两条斜线接成的角。左边开，右边尖。"
+        },
+        {
+          "say": "当左边的数较大，就让开口朝左。"
+        },
+        {
+          "say": "可以照着左格描一遍，再读一次大于号。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右格是小于号。你看看，它哪边开口？"
+        },
+        {
+          "say": "这回开口朝右，尖头朝左。"
+        },
+        {
+          "say": "右边的数较大，开口还是朝较大的数。"
+        },
+        {
+          "say": "在纸上各描一个，再用手指分别指出开口。"
+        }
+      ]
+    },
+    {
+      "key": "write-equal",
+      "title": "两条短横是等号",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "两条短横是等号",
+        "picture": "write-equal",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                55,
+                101,
+                890,
+                423
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左半格的两条红线。等号没有开口，也没有尖头。"
+        },
+        {
+          "say": "上面一条短横，下面也有一条同样长的短横。"
+        },
+        {
+          "say": "两条线都平平的，中间留一点小空。"
+        },
+        {
+          "say": "当左数和右数一样，才用这两横把它们连起来。"
+        },
+        {
+          "say": "请用纸笔照着描两横。写好先比一比长短。"
+        },
+        {
+          "say": "再请大人听你说，什么情况才用等号。"
+        }
+      ]
+    },
+    {
+      "key": "make-a-group",
+      "title": "比三少，还能怎样摆",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "比三少，还能怎样摆",
+        "left": {
+          "heading": "摆一片也行",
+          "body": "拿一片比三片"
+        },
+        "right": {
+          "heading": "摆两片也行",
+          "body": "拿两片比三片"
+        },
+        "left_picture": "one-and-two-less-than-three",
+        "right_picture": "two-less-than-three",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                181,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                181,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                40,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            },
+            "right-body": {
+              "box": [
+                539,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "下面三片不动，把它当作每次比较的准数。"
+        },
+        {
+          "say": "想摆得比三片少，先猜可以摆几片。"
+        },
+        {
+          "say": "左图上排只摆一片，它能和下排一片配上。"
+        },
+        {
+          "say": "下排还有圆片没配到，所以一小于三。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图下面仍是三片，上面改成两片。"
+        },
+        {
+          "say": "从一头配，下面还有一片没有搭档。"
+        },
+        {
+          "say": "所以二小于三。一片和两片都符合条件。"
+        },
+        {
+          "say": "要是想摆成一样多，就摆三片。"
+        },
+        {
+          "say": "想比三片多，也可以画四片或五片。"
+        }
+      ]
+    },
+    {
+      "key": "more-or-equal-three",
+      "title": "比三相等或更多",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "比三相等或更多",
+        "left": {
+          "heading": "刚好一样多",
+          "body": "都配齐"
+        },
+        "right": {
+          "heading": "摆得更多",
+          "body": "上面有剩"
+        },
+        "left_picture": "three-against-three",
+        "right_picture": "five-against-three",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                181,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                181,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                40,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            },
+            "right-body": {
+              "box": [
+                539,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "换一组图形，下面还是三片，准数不动。"
+        },
+        {
+          "say": "如果上面也摆三片，一对一正好全配满。"
+        },
+        {
+          "say": "没有剩的片，读三等于三。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图下面仍是三片，上面摆了五片。"
+        },
+        {
+          "say": "三对都配好以后，上面还剩两片。"
+        },
+        {
+          "say": "所以五大于三。四片也能比三片多，请你试着画。"
+        },
+        {
+          "say": "每次只改上面的摆法，拿它跟原来的三片比。"
+        }
+      ]
+    },
+    {
+      "key": "one-per-pouch",
+      "title": "一格放一片，装得下吗",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "一格放一片，装得下吗",
+        "left": {
+          "heading": "先看东西和格",
+          "body": "一个格只放一片"
+        },
+        "right": {
+          "heading": "一物进一格",
+          "body": "看剩下哪一个"
+        },
+        "left_picture": "slots-alone",
+        "right_picture": "slot-results",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                181,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                181,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                40,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            },
+            "right-body": {
+              "box": [
+                539,
+                456,
+                385,
+                68
+              ],
+              "fontSize": 21
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "来收活动牌。上面是四块菱形牌。"
+        },
+        {
+          "say": "下面画着三个空格，一格只收一块。"
+        },
+        {
+          "say": "先别只看长短。愿不愿意试着一块配一格？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图，每条线表示这块牌能用一个格。"
+        },
+        {
+          "say": "一、二、三，三个空格都已经有牌可放。"
+        },
+        {
+          "say": "上排还有一块牌没找到格子，说明装不下。"
+        },
+        {
+          "say": "记录时读，四大于三。四块牌比三个格多。"
+        },
+        {
+          "say": "要是有四个格，每块牌才刚好都有位置。"
+        }
+      ]
+    },
+    {
+      "key": "snake-compare",
+      "type": "interactive",
+      "title": "小蛇找合适的数",
+      "widgetType": "snake-compare",
+      "page": "snake-compare",
+      "startImage": "snake-stage",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "want-more": "snake-compare-12",
+        "want-less": "snake-compare-13",
+        "want-equal": "snake-compare-14",
+        "snake-hint": "snake-compare-15",
+        "snake-retry": "snake-compare-16",
+        "snake-praise": "snake-compare-17"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看右边的二。这一回，小蛇要吃比二大的卡。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "前面有四、二和一。哪张比二大？四比二大。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用右边的方向键转弯，让小蛇靠近四的卡。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "小蛇吃到了四的卡。右边的参照牌从二变成了四。"
+        },
+        {
+          "say": "现在换你。先照刚才这一题练，后面的题再自己比。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "这一关，每一口都找比右边的数大的卡。"
+        },
+        {
+          "say": "这一关，每一口都找比右边的数小的卡。"
+        },
+        {
+          "say": "这一关，每一口都找和右边一样的数。"
+        },
+        {
+          "say": "先看右边的数，再一个个比较场上的卡。"
+        },
+        {
+          "say": "记住现在要找的是大、小，还是一样。"
+        },
+        {
+          "say": "做得好！每次先看参照，再选合适的卡。"
+        }
+      ]
+    },
+    {
+      "key": "shoot-relation",
+      "type": "interactive",
+      "title": "给两组点配上符号",
+      "widgetType": "shoot-relation",
+      "page": "shoot-relation",
+      "startImage": "marble-cover",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "shot-goal": "shoot-relation-12",
+        "shot-hint": "shoot-relation-13",
+        "shot-retry": "shoot-relation-14",
+        "shot-praise": "shoot-relation-15"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看下方两组点，左边一个，右边有三个。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "左边少，右边多。找开口朝右的靶。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向键瞄准，再按发射。我们试一次。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看，左边一点、右边三点，配上了小于号。"
+        },
+        {
+          "say": "现在换你。先用刚才这两组点练，后面的题再自己比。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "数下方左右两组点，把弹珠发向合适的比号。"
+        },
+        {
+          "say": "先想左边多还是右边多，再找那个符号。"
+        },
+        {
+          "say": "开口朝点更多的一边。一样多就找两条横线。"
+        },
+        {
+          "say": "做得好！先数清两组点，再选合适的符号。"
+        }
+      ]
+    },
+    {
+      "key": "compare-at-home",
+      "title": "两组物品，谁多谁少",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "两组物品，谁多谁少",
+        "picture": "home-compare",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                55,
+                101,
+                890,
+                423
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看图，把两种牌从同一头一块对一块。"
+        },
+        {
+          "say": "没有配上的在上面，说明上面的一组多。"
+        },
+        {
+          "say": "从上面先说是三大于二；先说下面是二小于三。"
+        },
+        {
+          "say": "记得开口朝较多的一边，尖头朝较少的一边。"
+        },
+        {
+          "say": "要是两组每一块都配到了，就用等号。"
+        },
+        {
+          "say": "回家和大人比手指，找两组安全小物也行。"
+        },
+        {
+          "say": "请把两组物品各画一排，再写两个数和中间的符号。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "看图比一比",
+      "intro": [
+        "先听题，再数图里的东西。",
+        "每题只选一张。"
+      ],
+      "questions": [
+        {
+          "id": "compare-1",
+          "question": "哪张图的两个队伍，配完后谁也没有剩？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-pair-task",
+            "alt": "看图比较"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-equal-22",
+                "alt": "看图比较"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-equal-24",
+                "alt": "看图比较"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-equal-52",
+                "alt": "看图比较"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "一一对应判断同样多",
+          "analysis": "两个圆环和两个三角片正好配完，两组都不剩。"
+        },
+        {
+          "id": "compare-2",
+          "question": "看环和三角的个数。先说上面一组，选合适的符号。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-stamp",
+            "alt": "看图比较"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "sign-equal",
+                "alt": "看图比较"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "sign-less",
+                "alt": "看图比较"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "sign-greater",
+                "alt": "看图比较"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "根据两组数量选符号",
+          "analysis": "上面三个环，下面五个三角片。三小于五。"
+        },
+        {
+          "id": "compare-3",
+          "question": "图上左边是五，右边是一。把两数对调，选哪个符号？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-reverse",
+            "alt": "看图比较"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "sign-greater",
+                "alt": "看图比较"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "sign-equal",
+                "alt": "看图比较"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "sign-less",
+                "alt": "看图比较"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "交换叙述次序判断符号",
+          "analysis": "对调后一在左，五在右，开口向右。读一小于五。"
+        },
+        {
+          "id": "compare-4",
+          "question": "一个空格放一片方片。哪张图的方片放不下？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-capacity-task",
+            "alt": "看图比较"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-slot-53",
+                "alt": "看图比较"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-slot-33",
+                "alt": "看图比较"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-slot-25",
+                "alt": "看图比较"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "用一一配对判断容量",
+          "analysis": "五片方片只有三个格，三个格都用完，还剩两片。"
+        },
+        {
+          "id": "compare-5",
+          "question": "上面给出四块菱形片。选两排都比四块少的图。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-limit",
+            "alt": "看图比较"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-limit-15",
+                "alt": "看图比较"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-limit-12",
+                "alt": "看图比较"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-limit-34",
+                "alt": "看图比较"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "固定比较基准的多解",
+          "analysis": "一块和两块都比四块少。四一样多，五更多。"
+        }
+      ]
+    }
+  ]
+}

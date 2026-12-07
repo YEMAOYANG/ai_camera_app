@@ -1,0 +1,1241 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "加减混合",
+  "lessonTitle": "加减混合",
+  "binding": {
+    "editionId": "smartedu-math-six-year-g1-upper-b26657ba",
+    "revisionId": "directory-00cf347683932b7178a95d16",
+    "nodeId": "9ca5472e-59e1-471d-9cd7-370821e556f6",
+    "unitId": "c49e414d-fc4c-46c0-9d9e-0cc4727bcb2b",
+    "unitTitle": "第2章  6~10数的认识和加减法",
+    "lessonTitle": "2.10　加减混合",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1"
+    ],
+    "slug": "qingdao-63-math-g1-upper-mixed-add-subtract-original-v2-registered",
+    "teachingRevision": "2",
+    "officialChapterId": "9ca5472e-59e1-471d-9cd7-370821e556f6",
+    "officialMaterialId": "5473cf22-1b37-4f30-8618-edbc7c2510c7",
+    "printedPages": [
+      54,
+      55,
+      56,
+      57
+    ],
+    "publisher": "青岛出版社"
+  },
+  "source": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-mixed-add-subtract-original-v2-registered/official-notes.json",
+    "sha256": "aa508b0387461d8ab25a20de2ed095fa789a1ca13d20bdcfc983497d39068549"
+  },
+  "goals": [
+    "从有先后顺序的生活图说出原来量、两次变化和所问，按事件顺序列出10以内先加后减或先减后加的算式。",
+    "结合图中量随事件的变化，先从左计算前两个数，保留中间数；再用中间数加减第三个数，说明每一步在算什么。",
+    "看图选符号和顺序、算中间数与结果、按正确得数匹配，覆盖含0事例，并能解释不能跳过第一步。",
+    "找一个生活中两次改变且有加有减的故事，摆或画三种状态，写式并讲给家人听；线下是否完成待观察。"
+  ],
+  "narrative": "用三格记录同一批图形片先后变化，从保留下来的中间数接到第二步。",
+  "pages": [
+    {
+      "id": "remove-arrive",
+      "action": "先拿走，再添来"
+    },
+    {
+      "id": "remove-arrive-steps",
+      "action": "四是第一步的得数"
+    },
+    {
+      "id": "arrive-remove",
+      "action": "先添来，再拿走"
+    },
+    {
+      "id": "arrive-remove-steps",
+      "action": "八接着减去三"
+    },
+    {
+      "id": "compare-orders",
+      "action": "两种都从左往右算"
+    },
+    {
+      "id": "aim-two-results",
+      "action": "找到这一步的得数"
+    },
+    {
+      "id": "zero-empty",
+      "action": "最后全拿走也能算"
+    },
+    {
+      "id": "drop-to-result",
+      "action": "让算式和得数相邻"
+    },
+    {
+      "id": "family-example",
+      "action": "把你的故事讲给家人"
+    },
+    {
+      "id": "picture-check",
+      "action": "看图想一想"
+    }
+  ],
+  "games": [
+    {
+      "page": "aim-two-results",
+      "template": "magnetMarbles",
+      "knowledgeRule": "pair_match",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "drop-to-result",
+      "template": "fallingTiles",
+      "knowledgeRule": "pair_match",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.fallingTiles",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "goalMap": [
+    {
+      "goal": 1,
+      "teaching": [
+        "remove-arrive",
+        "arrive-remove"
+      ],
+      "assessment": [
+        "expression"
+      ],
+      "official": [
+        "印54",
+        "印57题8–9"
+      ]
+    },
+    {
+      "goal": 2,
+      "teaching": [
+        "remove-arrive-steps",
+        "arrive-remove-steps",
+        "compare-orders",
+        "aim-two-results"
+      ],
+      "assessment": [
+        "middle",
+        "missing"
+      ],
+      "official": [
+        "印54",
+        "教案2–3"
+      ]
+    },
+    {
+      "goal": 3,
+      "teaching": [
+        "zero-empty",
+        "drop-to-result"
+      ],
+      "assessment": [
+        "final",
+        "zero"
+      ],
+      "official": [
+        "印55题1–4",
+        "印56题5–7"
+      ]
+    },
+    {
+      "goal": 4,
+      "teaching": [
+        "family-example"
+      ],
+      "assessment": [
+        "线下待观察"
+      ],
+      "official": [
+        "印57题9",
+        "作业练习第1页"
+      ]
+    }
+  ],
+  "pictureQuiz": [
+    {
+      "id": "final",
+      "scope": "根据首次增加和随后减少求最后得数"
+    },
+    {
+      "id": "middle",
+      "scope": "辨认先减后加的中间数"
+    },
+    {
+      "id": "expression",
+      "scope": "按不同方向的真实先后列出算式"
+    },
+    {
+      "id": "zero",
+      "scope": "认识两步混合计算可以得到零"
+    },
+    {
+      "id": "missing",
+      "scope": "用新故事的中间量选择第二步"
+    }
+  ],
+  "afterClassExercise": {
+    "prompt": "摆或画真实生活中有加有减的三种状态，记录算式，向家人解释第二步从哪个数开始。",
+    "observation": "待观察"
+  },
+  "objectives": [
+    "从有先后顺序的生活图说出原来量、两次变化和所问，按事件顺序列出10以内先加后减或先减后加的算式。",
+    "结合图中量随事件的变化，先从左计算前两个数，保留中间数；再用中间数加减第三个数，说明每一步在算什么。",
+    "看图选符号和顺序、算中间数与结果、按正确得数匹配，覆盖含0事例，并能解释不能跳过第一步。",
+    "找一个生活中两次改变且有加有减的故事，摆或画三种状态，写式并讲给家人听；线下是否完成待观察。"
+  ],
+  "lessonsCombined": [
+    "lesson_1"
+  ],
+  "criticalVisualChecks": [
+    {
+      "id": "after-remove-four",
+      "sceneId": "scene-remove-arrive",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.45416666666666666,
+        0.7287735849056604,
+        0.09479166666666666,
+        0.13443396226415094
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/after-remove-four.png",
+        "sha256": "b6ce67ce1aa1a7873f1ef104a0bb84b62d2eff4d9182d8939be64fd7ff8c18ac",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "last-added-orange",
+      "sceneId": "scene-remove-arrive",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.7864583333333334,
+        0.3136792452830189,
+        0.053125,
+        0.11320754716981132
+      ],
+      "colorCore": {
+        "rgb": [
+          172,
+          77,
+          38
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 8,
+        "area": 35
+      },
+      "baseline": {
+        "path": "visual-baselines/last-added-orange.png",
+        "sha256": "e407e010c3818831c7423316e0a8d86b0c25207a35cd9b114df1ff8d1c9a08d2",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "intermediate-four",
+      "sceneId": "scene-remove-arrive-steps",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.3333333333333333,
+        0.7264150943396226,
+        0.06354166666666666,
+        0.17688679245283018
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/intermediate-four.png",
+        "sha256": "b7c6b148e73cfc17a623e2b47dce27ec0936622aa2cef21a613af7295c89a66d",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "reuse-four",
+      "sceneId": "scene-remove-arrive-steps",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.6208333333333333,
+        0.7264150943396226,
+        0.06041666666666667,
+        0.1792452830188679
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/reuse-four.png",
+        "sha256": "a5431120c7b1e75ff25a3cd64832d0b9b0d716ce5bf3cd99a3056cd8bd97cec9",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "middle-orange-triangle",
+      "sceneId": "scene-arrive-remove",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.5322916666666667,
+        0.15566037735849056,
+        0.05625,
+        0.11320754716981132
+      ],
+      "colorCore": {
+        "rgb": [
+          172,
+          77,
+          38
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 8,
+        "area": 32
+      },
+      "baseline": {
+        "path": "visual-baselines/middle-orange-triangle.png",
+        "sha256": "817ad5e7ceced1d3954ead51db70b513242e906ec040b5f71989de69c528857f",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "intermediate-eight",
+      "sceneId": "scene-arrive-remove-steps",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.3333333333333333,
+        0.7264150943396226,
+        0.06354166666666666,
+        0.17688679245283018
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/intermediate-eight.png",
+        "sha256": "cb1a9c7b387e01e14da0d08d144380da9c265e87e8aeef18e95972d7310d004f",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "reuse-eight",
+      "sceneId": "scene-arrive-remove-steps",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.6208333333333333,
+        0.7264150943396226,
+        0.06041666666666667,
+        0.1792452830188679
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/reuse-eight.png",
+        "sha256": "181df792bae4b71e5a2bda3840dc37cc0121e6cfe61ee2325642ad05363a76d1",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "left-first-minus",
+      "sceneId": "scene-compare-orders",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.16145833333333334,
+        0.16745283018867924,
+        0.06041666666666667,
+        0.16037735849056603
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 2,
+        "area": 16
+      },
+      "baseline": {
+        "path": "visual-baselines/left-first-minus.png",
+        "sha256": "be21e18a7d163a5f5563b04bab99d4e60ac0abe7f0535b8c507650955c4ef6ec",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "right-first-plus",
+      "sceneId": "scene-compare-orders",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.659375,
+        0.16745283018867924,
+        0.06041666666666667,
+        0.16037735849056603
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 20
+      },
+      "baseline": {
+        "path": "visual-baselines/right-first-plus.png",
+        "sha256": "65ffd51f933e8450a9bafbf92193fd0bda5ba82bf0a1259273f92b0e0a6dbb21",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "last-zero",
+      "sceneId": "scene-zero-empty",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.83125,
+        0.7264150943396226,
+        0.06458333333333334,
+        0.1792452830188679
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/last-zero.png",
+        "sha256": "1c4c95a53b310686dce5eb2c2d8359c95140ecc248fd1cb9de2568bd0e633477",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "family-middle-six",
+      "sceneId": "scene-family-example",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.45416666666666666,
+        0.7287735849056604,
+        0.09479166666666666,
+        0.13443396226415094
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/family-middle-six.png",
+        "sha256": "286771943defb01c370e430881977cdf24cf93529b56ff83a38dd949b2af1e9e",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "family-last-five",
+      "sceneId": "scene-family-example",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.78125,
+        0.7287735849056604,
+        0.09375,
+        0.13443396226415094
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/family-last-five.png",
+        "sha256": "45627125063e4cf571609ab0bb670330bac475d041e96c88b35fb06b6bea7749",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "aim-result-nine",
+      "sceneId": "scene-aim-two-results",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.6645047169811321,
+        0.4570230607966457,
+        0.08136792452830188,
+        0.16142557651991615
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/aim-result-nine.png",
+        "sha256": "1ab20a8a110702007b9d9c7034c4023588316d013c2e7a54fcda3d854bb809ec",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      },
+      "actionId": "aim-two-results-9",
+      "speechActionId": "aim-two-results-10"
+    },
+    {
+      "id": "aim-first-four",
+      "sceneId": "scene-aim-two-results",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.24941037735849056,
+        0.04612159329140461,
+        0.07193396226415094,
+        0.16142557651991615
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/aim-first-four.png",
+        "sha256": "aa0a67991c7157d6862a6402689157903c53d2fd7947f9ea6dfab2be025f7d86",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      },
+      "actionId": "aim-two-results-9",
+      "speechActionId": "aim-two-results-10"
+    },
+    {
+      "id": "aim-first-plus",
+      "sceneId": "scene-aim-two-results",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.34375,
+        0.04612159329140461,
+        0.0625,
+        0.16142557651991615
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 20
+      },
+      "baseline": {
+        "path": "visual-baselines/aim-first-plus.png",
+        "sha256": "fdf6f8127fb3846a73272f503bd0eeaaf5328647e3f7300e97006c19cc9ad3dd",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      },
+      "actionId": "aim-two-results-9",
+      "speechActionId": "aim-two-results-10"
+    },
+    {
+      "id": "aim-first-five",
+      "sceneId": "scene-aim-two-results",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.423938679245283,
+        0.04612159329140461,
+        0.07193396226415094,
+        0.16142557651991615
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/aim-first-five.png",
+        "sha256": "13d4935ea6b7136f8eb1b55b3d1038051e150bf6ac18b545089928a779581a8a",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      },
+      "actionId": "aim-two-results-9",
+      "speechActionId": "aim-two-results-10"
+    },
+    {
+      "id": "aim-handoff-seven",
+      "sceneId": "scene-aim-two-results",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.2824292452830189,
+        0.23060796645702306,
+        0.07665094339622641,
+        0.16142557651991615
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/aim-handoff-seven.png",
+        "sha256": "87635af4e849f044c0da000e0657491495b90b1760db73d2fa085b68723dd60c",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "aim-handoff-nine",
+      "sceneId": "scene-aim-two-results",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.46639150943396224,
+        0.23060796645702306,
+        0.07665094339622641,
+        0.16142557651991615
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/aim-handoff-nine.png",
+        "sha256": "3bddf4a818468626f7d1886ce01e1db2a320905e9ef4e9c8625133f069aee726",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "aim-handoff-six",
+      "sceneId": "scene-aim-two-results",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.6456367924528302,
+        0.23060796645702306,
+        0.07665094339622641,
+        0.16142557651991615
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/aim-handoff-six.png",
+        "sha256": "3c4fc3795dd2fde8f5c5464da91bc69c87b8eb15a3a5baf119a83ee0252d4367",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "aim-handoff-plus",
+      "sceneId": "scene-aim-two-results",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.33903301886792453,
+        0.04612159329140461,
+        0.07193396226415094,
+        0.16142557651991615
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 20
+      },
+      "baseline": {
+        "path": "visual-baselines/aim-handoff-plus.png",
+        "sha256": "067d61dfae1c886c55cc708f48cc6bfb2c9458f456b2f57d647c0193fbafa316",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "drop-equation-first-five",
+      "sceneId": "scene-drop-to-result",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.6975235849056604,
+        0.40670859538784065,
+        0.05778301886792453,
+        0.13626834381551362
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/drop-equation-first-five.png",
+        "sha256": "7eb909e19b9ea28855fc377fc424a81d806414637c473f41aeaa1447a5b10a59",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      },
+      "actionId": "drop-to-result-9",
+      "speechActionId": "drop-to-result-10"
+    },
+    {
+      "id": "drop-equation-minus",
+      "sceneId": "scene-drop-to-result",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.7446933962264151,
+        0.42348008385744235,
+        0.07665094339622641,
+        0.0859538784067086
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 1,
+        "area": 10
+      },
+      "baseline": {
+        "path": "visual-baselines/drop-equation-minus.png",
+        "sha256": "3826920431450d97bd8b8f776ea12a29ceac178560eb099fa86f3305efa73f0f",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      },
+      "actionId": "drop-to-result-9",
+      "speechActionId": "drop-to-result-10"
+    },
+    {
+      "id": "drop-equation-plus",
+      "sceneId": "scene-drop-to-result",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.84375,
+        0.41509433962264153,
+        0.06721698113207547,
+        0.1278825995807128
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 20
+      },
+      "baseline": {
+        "path": "visual-baselines/drop-equation-plus.png",
+        "sha256": "9153fbfd1b421e1dab1481c2a058a6535976341c9b4f7d75799f7e682f02eff4",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      },
+      "actionId": "drop-to-result-9",
+      "speechActionId": "drop-to-result-10"
+    },
+    {
+      "id": "drop-equation-final-seven",
+      "sceneId": "scene-drop-to-result",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.8390330188679245,
+        0.5408805031446541,
+        0.07665094339622641,
+        0.16142557651991615
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/drop-equation-final-seven.png",
+        "sha256": "30b305d0391f3cb4afe4e125a5b68de0c44288c582b3ccb30ba81964eabfa906",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      },
+      "actionId": "drop-to-result-9",
+      "speechActionId": "drop-to-result-10"
+    },
+    {
+      "id": "drop-handoff-subtrahend-two",
+      "sceneId": "scene-drop-to-result",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.15507075471698112,
+        0.20545073375262055,
+        0.05778301886792453,
+        0.1278825995807128
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/drop-handoff-subtrahend-two.png",
+        "sha256": "4d991ff07b4a9e910f236e6e289e1a4985f9630e6333432bafb640d96b610f26",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "drop-handoff-first-five",
+      "sceneId": "scene-drop-to-result",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.04186320754716981,
+        0.20545073375262055,
+        0.05778301886792453,
+        0.1278825995807128
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/drop-handoff-first-five.png",
+        "sha256": "f059de4c2387dd0495c30b1d7a11c0b03bd962f83005458183516d93585fb744",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "drop-handoff-last-four",
+      "sceneId": "scene-drop-to-result",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.25884433962264153,
+        0.1970649895178197,
+        0.05778301886792453,
+        0.1530398322851153
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/drop-handoff-last-four.png",
+        "sha256": "1dcab868e7a87f00cecc22f25b2dd68b0a604ae92174176da7dd52d9e009cfdb",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "drop-handoff-minus",
+      "sceneId": "scene-drop-to-result",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.09846698113207547,
+        0.23060796645702306,
+        0.0625,
+        0.06079664570230608
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 2,
+        "area": 16
+      },
+      "baseline": {
+        "path": "visual-baselines/drop-handoff-minus.png",
+        "sha256": "d213d5b9f69f5380cf4207cd912364a45c8ba07d6cd7e0cdbcb1ad50df32b6e7",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "drop-handoff-plus",
+      "sceneId": "scene-drop-to-result",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.20224056603773585,
+        0.20545073375262055,
+        0.0625,
+        0.13626834381551362
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 20
+      },
+      "baseline": {
+        "path": "visual-baselines/drop-handoff-plus.png",
+        "sha256": "f369c453e10db3c2ebffc2ba8af2eea661b236108b7b17fd905bf6c16a3817ed",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "drop-handoff-seven",
+      "sceneId": "scene-drop-to-result",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.23525943396226415,
+        0.8511530398322851,
+        0.09551886792452831,
+        0.11949685534591195
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/drop-handoff-seven.png",
+        "sha256": "d0cab5c559b95f620b01df4ada755f94dd61c5bcc508b2cea99789d596c7ddb8",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "drop-handoff-six",
+      "sceneId": "scene-drop-to-result",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.6692216981132075,
+        0.8511530398322851,
+        0.08608490566037735,
+        0.11949685534591195
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/drop-handoff-six.png",
+        "sha256": "4e95e7af4c9a7f33ecf0e80de64addbe182faee7a112225bc6e70df4afdcc368",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "drop-handoff-nine",
+      "sceneId": "scene-drop-to-result",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.8201650943396226,
+        0.8511530398322851,
+        0.07665094339622641,
+        0.11949685534591195
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/drop-handoff-nine.png",
+        "sha256": "c7ca96284d8b531a3be78315c8ab230916dceef593fef66e4b6b49b71fba5082",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    },
+    {
+      "id": "drop-bottom-closed",
+      "sceneId": "scene-drop-to-result",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.23525943396226415,
+        0.9685534591194969,
+        0.09551886792452831,
+        0.027253668763102725
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 14,
+        "height": 1,
+        "area": 14
+      },
+      "baseline": {
+        "path": "visual-baselines/drop-bottom-closed.png",
+        "sha256": "2bf8f854d91c36487823c8e1a1ff18cf7874876a7cab2637206ee7cd099d9f5a",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons · actual Native student 640 frame"
+      }
+    }
+  ]
+}

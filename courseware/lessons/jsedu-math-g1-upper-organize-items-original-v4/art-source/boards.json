@@ -1,0 +1,21 @@
+{
+  "style": "沿用已批准的低年级暖色手绘纸感。清楚的轮廓，少用背景纹样。三板沿用同一个浅青工作围裙角色和同一笔触。无文字、数字、答案提示或教育品牌。",
+  "boards": [
+    {
+      "id": "station",
+      "prompt": "16:9 landscape sheet for a child's community craft station. Left half: one empty open wood workbench, wall simple pale sage, broad clean interior, no tools or objects arranged for a lesson. Right half divided into two equal isolated pale blank areas: small red push cart side view on one, small girl in pale teal apron and dark short hair facing front on the other. Wide blank gutters and uncut outlines. Gentle flat cut-paper picture-book texture, warm chestnut lines, soft late-morning light. No writing, labels, number, examples of sorting, people in background or graphic frames.",
+      "expectedSlices": ["game-backdrop", "game-cart", "workshop-child"]
+    },
+    {
+      "id": "craft-objects",
+      "prompt": "A 2 by 3 isolated sticker sprite raster sheet on totally plain warm cream, strictly one isolated object per equally sized cell, ordered row-major: broad short paintbrush, spool of thread, chunky foam painting roller, closed cushion sewing case without exposed needle, round brush-and-pigment pot, cloth swatch with a few stitched edges. Paper cutout children's illustration, same wood and pale sage motif as station, strong silhouettes with margins. No words, digits, shadows crossing cell borders, overlapping, text or decorative symbols.",
+      "expectedSlices": ["paint-brush", "thread-roll", "paint-sponge", "needle-case", "paint-tray", "sew-tray"]
+    },
+    {
+      "id": "home-and-school-bag",
+      "prompt": "16:9 clean raster props sheet with equally sized 2 by 3 isolated cells and wide cream gutters. Row-major: empty home hallway with a low two-column cubby organizer, school bag with broad clearly visible outer side pouch, short water bottle, closed pencil case, toy wooden pinwheel, folded sweater. Warm flat cut-paper first-grade picture book, rounded edges, restrained neutral color, legible silhouettes. No lettering, numbers, category codes, extra objects, collage bleed, or pointers.",
+      "expectedSlices": ["home-backdrop", "school-bag", "bottle", "pencil-case", "toy", "sweater"]
+    }
+  ],
+  "drawWithCode": "All books, their cover and spine features, abacus/leaf markers, size comparison, shelves, trays, grouping partitions, orientation and counts. Crop each returned sprite before composition and use unchanged asset identity in all book layouts."
+}

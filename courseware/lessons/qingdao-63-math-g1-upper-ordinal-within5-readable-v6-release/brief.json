@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "identity": {
+    "editionId": "smartedu-math-six-year-g1-upper-b26657ba",
+    "revisionId": "directory-00cf347683932b7178a95d16",
+    "nodeId": "20722fd6-47a0-4dc2-a35e-481f6fa8e11f",
+    "teachingRevision": "1",
+    "teacherCode": "mira_math_clear"
+  },
+  "sourceAdaptation": {
+    "sourceLesson": "qingdao-54-math-g1-upper-ordinal-within5",
+    "lessonSha256": "57b09787d8c424935ced50b3c4050800d9d174d75d11bb618df2d4af8424cd8c",
+    "sourceProvenanceSha256": "d888bd48b82a57b0d297405da102cd13e8e62d18b25d70e0f036e8155438ee55",
+    "preserved": [
+      "声音博物馆原创情境",
+      "五种乐器及数量/位置、方向、范围概念",
+      "两张可追溯imagegen背景"
+    ],
+    "changed": [
+      "目标六三制准确官方资料独立审读，修正同页比较边界",
+      "重写具体推理和完整示范；旧点选页改成目录批准的实时操控游戏",
+      "乐器及角色改为本轮imagegen图，题目与精确位置图全部新编",
+      "无旧声音缓存，不冒称复用旧PCM"
+    ]
+  },
+  "objectives": [
+    "区分数量与序位",
+    "按起点方向在五以内找第几",
+    "换端重数且位次可能相同",
+    "按上下方向找第几",
+    "前后和之间只数指定范围"
+  ],
+  "games": [
+    {
+      "outlineId": "maze",
+      "template": "bubbleMaze",
+      "version": 1,
+      "knowledgeRule": "ordered_route",
+      "why": "先按口令的起点、方向和第几定位五扇固定展窗，再开车避巡游与打通小墙。去错窗不能点灯。",
+      "progression": "三关依次左起、右起、带巡游的混合序位；窗位和原物不移动，结果依实际world.i保留。",
+      "teacherDemo": "首关首个真实点灯后停，再清零交接。",
+      "levels": 3,
+      "page": "maze"
+    },
+    {
+      "outlineId": "delivery",
+      "template": "listenDelivery",
+      "version": 1,
+      "knowledgeRule": "listen_order",
+      "why": "听底排门票和顶排观众的序位，实时开车、等车道空隙并取送，不能只按相同图片配对绕过序位。",
+      "progression": "四以内一单、两单换方向、双车道两单；同一接收者不靠物品匹配。",
+      "teacherDemo": "首关真实取票后保货格结果，再清空交接。",
+      "levels": 3,
+      "page": "delivery"
+    }
+  ],
+  "pageOrder": [
+    {
+      "key": "quantity",
+      "title": "几件和第几件",
+      "type": "slide"
+    },
+    {
+      "key": "origin",
+      "title": "先找起点和方向",
+      "type": "slide"
+    },
+    {
+      "key": "maze",
+      "title": "展窗点灯小车",
+      "type": "interactive"
+    },
+    {
+      "key": "reverse",
+      "title": "换一边，要重新数",
+      "type": "slide"
+    },
+    {
+      "key": "vertical",
+      "title": "上下也要先定起点",
+      "type": "slide"
+    },
+    {
+      "key": "front-back",
+      "title": "前面和后面数哪一段",
+      "type": "slide"
+    },
+    {
+      "key": "between",
+      "title": "两件之间，不数两头",
+      "type": "slide"
+    },
+    {
+      "key": "delivery",
+      "title": "门票送给第几位",
+      "type": "interactive"
+    },
+    {
+      "key": "quiz",
+      "title": "位置小检查",
+      "type": "quiz"
+    },
+    {
+      "key": "summary",
+      "title": "把位置说清楚",
+      "type": "slide"
+    }
+  ],
+  "weeklyQuestionSource": {
+    "skills": [
+      "数量和序位",
+      "按方向定位",
+      "换端重数",
+      "上下序位",
+      "范围数量"
+    ],
+    "homeTask": "大人摆四五张纸卡，孩子说明从哪边数排第几，口语表现待成人观察。"
+  },
+  "authorModels": [
+    "deepseek-v4-pro",
+    "gpt-6.1-sol"
+  ],
+  "reviewModel": "gpt-6.1-terra",
+  "presentationRevision": {
+    "version": 5,
+    "sourceBase": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/qingdao-63-math-g1-upper-ordinal-within5-adapt-v1",
+    "scope": "Picture pixels, layout and rules remain the accepted V5 presentation. V6 only clarified two game-only help sentences; current126 PCM are124 exact reused target-edition successes plus2 normal first successes. Source alias is uniquely bound by this release brief.",
+    "priorMinimumEvidence": "mira-task-ordinal-v3-native-minimum-o4a1yhp2/ab2c3c2522433d87b2ac30b356abb7c04c45b235d7f74ac479ca4812fc4e81f2",
+    "requiresBoundNativeAcceptance": true
+  },
+  "goals": [
+    "区分数量与序位",
+    "按起点方向在五以内找第几",
+    "换端重数且位次可能相同",
+    "按上下方向找第几",
+    "前后和之间只数指定范围"
+  ],
+  "releaseSource": {
+    "directory": "qingdao-63-math-g1-upper-ordinal-within5-readable-v6-release",
+    "revision": "v6-release",
+    "scope": "Release metadata only. Current126 spoken lines, pictures, page code and game rules are exactly the V6 frozen source;124 exact previously successful PCM plus2 normal first successful hint recordings.",
+    "parentBrief": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/qingdao-63-math-g1-upper-ordinal-within5-readable-v6/brief.json",
+      "sha256": "3a8730328fd27e667855ebaf8cecbf0cb1d8900b8b1e105b7ae2f013f6a3f236",
+      "byteSize": 4557
+    }
+  }
+}

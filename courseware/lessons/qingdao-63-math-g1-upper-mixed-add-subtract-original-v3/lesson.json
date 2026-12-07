@@ -1,0 +1,819 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "加减混合",
+  "grade": 1,
+  "description": "看清两次不同的变化，先从左算，再用中间数接着算。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "先用图说清前后的变化，再从中间数接着算。"
+    }
+  },
+  "images": {
+    "arrive-remove-steps": {
+      "file": "assets/arrive-remove-steps.png"
+    },
+    "arrive-remove": {
+      "file": "assets/arrive-remove.png"
+    },
+    "compare-orders": {
+      "file": "assets/compare-orders.png"
+    },
+    "exp-3m1p5": {
+      "file": "assets/exp-3m1p5.png"
+    },
+    "exp-3m2": {
+      "file": "assets/exp-3m2.png"
+    },
+    "exp-3p1p5": {
+      "file": "assets/exp-3p1p5.png"
+    },
+    "exp-3p2": {
+      "file": "assets/exp-3p2.png"
+    },
+    "exp-3p5m1": {
+      "file": "assets/exp-3p5m1.png"
+    },
+    "exp-8p2": {
+      "file": "assets/exp-8p2.png"
+    },
+    "family-example": {
+      "file": "assets/family-example.png"
+    },
+    "game-background": {
+      "file": "assets/game-background.png"
+    },
+    "num-0": {
+      "file": "assets/num-0.png"
+    },
+    "num-1": {
+      "file": "assets/num-1.png"
+    },
+    "num-3": {
+      "file": "assets/num-3.png"
+    },
+    "num-4": {
+      "file": "assets/num-4.png"
+    },
+    "num-6": {
+      "file": "assets/num-6.png"
+    },
+    "num-7": {
+      "file": "assets/num-7.png"
+    },
+    "num-8": {
+      "file": "assets/num-8.png"
+    },
+    "quiz-expression": {
+      "file": "assets/quiz-expression.png"
+    },
+    "quiz-final": {
+      "file": "assets/quiz-final.png"
+    },
+    "quiz-middle": {
+      "file": "assets/quiz-middle.png"
+    },
+    "quiz-missing": {
+      "file": "assets/quiz-missing.png"
+    },
+    "quiz-zero": {
+      "file": "assets/quiz-zero.png"
+    },
+    "remove-arrive-steps": {
+      "file": "assets/remove-arrive-steps.png"
+    },
+    "remove-arrive": {
+      "file": "assets/remove-arrive.png"
+    },
+    "zero-empty": {
+      "file": "assets/zero-empty.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "remove-arrive",
+      "title": "先拿走，再添来",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先拿走，再添来",
+        "picture": "remove-arrive",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左格，原来有七块蓝方片。"
+        },
+        {
+          "say": "先拿走三块。中间这格只留下四块蓝方片。"
+        },
+        {
+          "say": "再放进两块橙方片。右格同时有蓝片和橙片。"
+        },
+        {
+          "say": "三格记录同一组方片的先后变化。原来七块，然后变少，后来又变多。"
+        },
+        {
+          "say": "拿走三块先写减三。后来添两块，再写加二。"
+        },
+        {
+          "say": "照这个故事的顺序，完整算式读作七减三加二。"
+        }
+      ]
+    },
+    {
+      "key": "remove-arrive-steps",
+      "title": "四是第一步的得数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "四是第一步的得数",
+        "picture": "remove-arrive-steps",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先看左边。七块方片拿走三块，图上剩下四块。"
+        },
+        {
+          "say": "先算七减三等于四。四是第一次变化后还在的数量。"
+        },
+        {
+          "say": "右边开头还是这四块蓝片。它们从前一步接过来。"
+        },
+        {
+          "say": "添进两块橙片，所以接着算四加二等于六。"
+        },
+        {
+          "say": "四是中间数，六才是两次变化后的最后得数。"
+        },
+        {
+          "say": "如果一开始就给七块添两块，图就说成另一个顺序了。"
+        }
+      ]
+    },
+    {
+      "key": "arrive-remove",
+      "title": "先添来，再拿走",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先添来，再拿走",
+        "picture": "arrive-remove",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左格原来有两块蓝三角片。"
+        },
+        {
+          "say": "后来添来六块橙三角片。看中格，两块蓝片还在。"
+        },
+        {
+          "say": "再拿走三块橙三角片。右格中橙片少了，蓝片还在。"
+        },
+        {
+          "say": "第一回是添来，先用加法；第二回是拿走，再用减法。"
+        },
+        {
+          "say": "按这三格的先后，算式读作二加六减三。"
+        },
+        {
+          "say": "最后一格有蓝片和橙片。数最后有几块时，两种都要数。"
+        }
+      ]
+    },
+    {
+      "key": "arrive-remove-steps",
+      "title": "八接着减去三",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "八接着减去三",
+        "picture": "arrive-remove-steps",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先把原有的两块和添来的六块合在一起。"
+        },
+        {
+          "say": "左边的算式表示二加六等于八。八是还没拿走时的总数。"
+        },
+        {
+          "say": "右边从这八块开始。每块原来的蓝片也还在。"
+        },
+        {
+          "say": "再从八块里拿走三块，接着算八减三等于五。"
+        },
+        {
+          "say": "两个得数用在不同地方。八是中间数，五是最后数。"
+        },
+        {
+          "say": "不能直接用六去减三，因为添来的六块还要和原有两块合起来。"
+        }
+      ]
+    },
+    {
+      "key": "compare-orders",
+      "title": "两种都从左往右算",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "两种都从左往右算",
+        "picture": "compare-orders",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这两道算式都同时有加号和减号。"
+        },
+        {
+          "say": "左边先算七减三，所以第一步是减法。"
+        },
+        {
+          "say": "右边先算二加六，所以第一步是加法。"
+        },
+        {
+          "say": "从左往右看，先算左边相邻的两个数。先算什么由这一小段的符号决定。"
+        },
+        {
+          "say": "得到中间数后，再让这个数和第三个数接着算。"
+        },
+        {
+          "say": "这样做，左边用四加二，右边用八减三。两次改变的顺序各自对应图中的故事。"
+        }
+      ]
+    },
+    {
+      "key": "aim-two-results",
+      "title": "找到这一步的得数",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "aim-two-results",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "aim-two-results-13",
+        "help": "aim-two-results-14",
+        "praise": "aim-two-results-15",
+        "goal0": "aim-two-results-16",
+        "step0": "aim-two-results-17",
+        "goal1": "aim-two-results-18",
+        "step1": "aim-two-results-19",
+        "goal2": "aim-two-results-20",
+        "step2": "aim-two-results-21"
+      },
+      "script": [
+        {
+          "say": "先只找第一步得数。第二步再用找到的得数。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "上方算式是四加五。先把这两个数加起来。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "横排有三张得数卡。想好答案，再选卡。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "左右键可以转动发射口。方向对准了，再按发射键。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "弹珠配中九，右下留下九。九是第一步的得数。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "现在从第一关再做。先选第一步得数，再听下一步怎样算。"
+        },
+        {
+          "say": "先看上面的这一小步，慢一点算。再转向对应的数字。"
+        },
+        {
+          "say": "从算式第一个数开始。是加号就数着添，是减号就数着取走。"
+        },
+        {
+          "say": "两步都完成了。刚才你用第一步的得数接着算。"
+        },
+        {
+          "say": "先算四加五。用弹珠配到第一步的得数。"
+        },
+        {
+          "say": "刚才得到九。从九减去三，配到这一步的得数。"
+        },
+        {
+          "say": "先算八减三。用弹珠配到第一步的得数。"
+        },
+        {
+          "say": "刚才得到五。用五加二，配到最后得数。"
+        },
+        {
+          "say": "先算二加四。用弹珠配到第一步的得数。"
+        },
+        {
+          "say": "刚才得到六。从六减去四，配到最后得数。"
+        }
+      ]
+    },
+    {
+      "key": "zero-empty",
+      "title": "最后全拿走也能算",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "最后全拿走也能算",
+        "picture": "zero-empty",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左边起初只有一枚蓝圆片。添来三枚橙圆片。"
+        },
+        {
+          "say": "第一步算一加三等于四。此时蓝片和橙片一共有四枚。"
+        },
+        {
+          "say": "右边开头还是这四枚。现在四枚都拿走了。"
+        },
+        {
+          "say": "空框表示一枚也没有，得数可以是零。"
+        },
+        {
+          "say": "第二步算四减四等于零。这里用第一步的四来减。"
+        },
+        {
+          "say": "把两步连起来读，一加三减四等于零。图从有东西变成空框，和式子说的是一件事。"
+        }
+      ]
+    },
+    {
+      "key": "drop-to-result",
+      "title": "让算式和得数相邻",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "drop-to-result",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "drop-to-result-13",
+        "help": "drop-to-result-14",
+        "praise": "drop-to-result-15",
+        "goal0": "drop-to-result-16",
+        "step0": "drop-to-result-17",
+        "goal1": "drop-to-result-18",
+        "step1": "drop-to-result-19",
+        "goal2": "drop-to-result-20",
+        "step2": "drop-to-result-21"
+      },
+      "script": [
+        {
+          "say": "这一回算完两步，把算式送到得数的旁边。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "左边大卡是五减二加四。先算五减二得三，再算三加四。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "底下的数卡各指着自己的格。要和得数落在同一排，左右挨着。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "左右键挪动落块。选好位置，再按快速落下的键。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "配成后，右边结果卡留下五减二加四等于七。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "从第一关自己练。听完整算式，先算好两步，再让两卡挨着。"
+        },
+        {
+          "say": "先算前两个数，再把得数带到第二步。"
+        },
+        {
+          "say": "找到最后得数对应的底格。再把算式往那格旁边的空位移。"
+        },
+        {
+          "say": "这关的算式都配上了。记得把中间数带到第二步。"
+        },
+        {
+          "say": "算五减二加四。把算式送到最后得数旁边。"
+        },
+        {
+          "say": "现在算三加五减二。看底格，选它的最后得数。"
+        },
+        {
+          "say": "算十减七加一。把算式送到最后得数旁边。"
+        },
+        {
+          "say": "现在算五加四减一。两步算完，再选最后得数。"
+        },
+        {
+          "say": "算六减五加二。把算式送到最后得数旁边。"
+        },
+        {
+          "say": "现在算二加三减五。不要跳过第一步，算完再配。"
+        }
+      ]
+    },
+    {
+      "key": "family-example",
+      "title": "把你的故事讲给家人",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "把你的故事讲给家人",
+        "picture": "family-example",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先看看我的记录。左框原有四枚蓝圆片。"
+        },
+        {
+          "say": "我添两枚橙片，中框就有六枚。六是中间数。"
+        },
+        {
+          "say": "再取走一枚橙片，右框还剩五枚。"
+        },
+        {
+          "say": "我用三格记下先后，算式是四加二减一等于五。"
+        },
+        {
+          "say": "回家找一件有加有减的小事。用十件以内的物品摆或画，在纸上写出你的算式。"
+        },
+        {
+          "say": "指着三格告诉家人：原来多少，先改变多少，接着怎样变，最后剩多少。"
+        },
+        {
+          "say": "请家人帮你数每一格，再听你说一说第二步为什么从中间数开始。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "看图想一想",
+      "type": "quiz",
+      "intro": [
+        "先听题，再看图选答案。"
+      ],
+      "questions": [
+        {
+          "id": "final",
+          "question": "原来六块三角片，先添两块，又拿走五块。最后剩多少块？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "六加二得八。八是中间数，再用八减五得三。",
+          "skill": "根据首次增加和随后减少求最后得数",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-final",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "num-3",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "num-1",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "num-8",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "middle",
+          "question": "原来九块方片，先拿走两块，再添一块。第一次改变后有多少块？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第一次改变只算九减二，得到七。添一块是第二次。",
+          "skill": "辨认先减后加的中间数",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-middle",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "num-8",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "num-7",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "num-6",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "expression",
+          "question": "原来三枚圆片，先取走一枚，再添五枚。选出符合先后顺序的完整算式。",
+          "answer": [
+            "C"
+          ],
+          "analysis": "先取走，所以先写减一；再添五，所以后写加五。",
+          "skill": "按不同方向的真实先后列出算式",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-expression",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "exp-3p1p5",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "exp-3p5m1",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "exp-3m1p5",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "zero",
+          "question": "方片有四块，先添一块，又取走五块。最后剩几块？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "先得五块。再把这五块全取走，最后是零块。",
+          "skill": "认识两步混合计算可以得到零",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-zero",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "num-1",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "num-0",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "num-4",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "missing",
+          "question": "有八块三角片，先拿走五块，再添两块。第二步应该怎么算？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "先得三块。添两块是从三块继续加，所以算三加二。",
+          "skill": "用新故事的中间量选择第二步",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-missing",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "exp-3p2",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "exp-8p2",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "exp-3m2",
+                "alt": "数学图示"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,616 @@
+{
+  "title": "可爱的校园",
+  "grade": 1,
+  "subject": "math",
+  "fullLesson": true,
+  "identity": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "1be9a7ff-c003-4b5a-a090-16e1a535d71a",
+    "teachingRevision": "4"
+  },
+  "officialHours": [
+    "lesson_1"
+  ],
+  "notes": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/bnu-math-g1-upper-lovely-campus-teaching-v4/official-notes.json",
+    "sha256": "f74679a1766fac4bd70e966a08c463bef92bd09cf2e2c7d9c4699956c0bd8b59",
+    "bytes": 28778
+  },
+  "status": "V5 two independent-review wording fixes; 94 exact voice reuse and two ordinary first recordings pending",
+  "goals": [
+    "有序观察校园里的数与形",
+    "十以内一一对应点数",
+    "用标记防止重复与遗漏",
+    "感知圆圆的与长长方方的外观",
+    "在熟悉环境中说出数学发现"
+  ],
+  "pages": [
+    {
+      "key": "welcome",
+      "type": "slide",
+      "goal": "campus-order",
+      "play": "用三幅实际图依次指教室一本练习本、操场边两个球、花园三只蝶，比较数量和外观，再解释按区域看为什么不易漏。"
+    },
+    {
+      "key": "count-birds",
+      "type": "slide",
+      "goal": "campus-count",
+      "play": "一只对应一个数"
+    },
+    {
+      "key": "catch-birds",
+      "type": "interactive",
+      "goal": "campus-count",
+      "play": "一鸟一格"
+    },
+    {
+      "key": "mark-butterflies",
+      "type": "slide",
+      "goal": "campus-mark",
+      "play": "数过就做标记"
+    },
+    {
+      "key": "shape-look",
+      "type": "slide",
+      "goal": "campus-shape",
+      "play": "沿着外边看一看"
+    },
+    {
+      "key": "shape-sort",
+      "type": "interactive",
+      "goal": "campus-shape",
+      "play": "外形搬运站"
+    },
+    {
+      "key": "nearby",
+      "type": "slide",
+      "goal": "campus-transfer",
+      "play": "在身边继续找"
+    },
+    {
+      "key": "check",
+      "type": "quiz",
+      "goal": "campus-count,campus-shape",
+      "play": "图片小检查"
+    },
+    {
+      "key": "summary",
+      "type": "slide",
+      "goal": "all",
+      "play": "把方法带回家"
+    }
+  ],
+  "gamePages": [
+    {
+      "sceneId": "scene-catch-birds",
+      "source": "catch-birds",
+      "templateId": "orchardCatch",
+      "templateVersion": 1,
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "exact_quantity",
+      "levelCount": 4,
+      "sourceData": "game-data.json",
+      "teacherDemo": "only first action of first level, original engine demoOnce; actual result drawn before following line; handoff restarts level1 with zero score/progress",
+      "reason": "每只鸟对应一个公开格，所有批次都是单只，不教分拆或算式。",
+      "knowledgeDecidesOutcome": [
+        {
+          "level": 1,
+          "publicCapacitySlots": [
+            1,
+            1
+          ],
+          "actualBatches": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "quantityRule": "每只只占一个格；累计数量不能超过选中篮的公开空格。落空不增加progress，选满篮会miss/reset，两个篮都刚好填满才完关。",
+          "scopeBoundary": "只一只对一格，不要求求和、分拆或读算式。"
+        },
+        {
+          "level": 2,
+          "publicCapacitySlots": [
+            1,
+            2
+          ],
+          "actualBatches": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "quantityRule": "每只只占一个格；累计数量不能超过选中篮的公开空格。落空不增加progress，选满篮会miss/reset，两个篮都刚好填满才完关。",
+          "scopeBoundary": "只一只对一格，不要求求和、分拆或读算式。"
+        },
+        {
+          "level": 3,
+          "publicCapacitySlots": [
+            2,
+            2
+          ],
+          "actualBatches": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "quantityRule": "每只只占一个格；累计数量不能超过选中篮的公开空格。落空不增加progress，选满篮会miss/reset，两个篮都刚好填满才完关。",
+          "scopeBoundary": "只一只对一格，不要求求和、分拆或读算式。"
+        },
+        {
+          "level": 4,
+          "publicCapacitySlots": [
+            2,
+            3
+          ],
+          "actualBatches": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "quantityRule": "每只只占一个格；累计数量不能超过选中篮的公开空格。落空不增加progress，选满篮会miss/reset，两个篮都刚好填满才完关。",
+          "scopeBoundary": "只一只对一格，不要求求和、分拆或读算式。"
+        }
+      ]
+    },
+    {
+      "sceneId": "scene-shape-sort",
+      "source": "shape-sort",
+      "templateId": "sortingDepot",
+      "templateVersion": 1,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "classification",
+      "levelCount": 3,
+      "sourceData": "game-data.json",
+      "teacherDemo": "only first action of first level, original engine demoOnce; actual result drawn before following line; handoff restarts level1 with zero score/progress",
+      "reason": "比较物品的真实外边与轮廓；不同组不能入盘，按方向推箱而非选择题。",
+      "knowledgeDecidesOutcome": [
+        {
+          "level": 1,
+          "actualItems": [
+            {
+              "x": 3,
+              "y": 2,
+              "token": "ball",
+              "group": "round"
+            },
+            {
+              "x": 3,
+              "y": 3,
+              "token": "book",
+              "group": "long"
+            }
+          ],
+          "actualDocks": [
+            {
+              "x": 5,
+              "y": 2,
+              "sample": "round-outline",
+              "group": "round"
+            },
+            {
+              "x": 5,
+              "y": 3,
+              "sample": "long-outline",
+              "group": "long"
+            }
+          ],
+          "knowledgeRule": "比较实物图片外边与托盘的圆圈/长方轮廓，不按物品名称或颜色。只有item.group与dock.group相同才真实停入并award；不同轮廓miss且不入盘；走近或推一步本身不加完成分。",
+          "nonReadingEvidence": "托盘只画同色轮廓，不画同一物件、组名或答案文字。球和书的颜色不能区分两种同色托盘。",
+          "officialBoundary": "lesson_1/teachingDesign-04.jpg中观察生活物品圆圆/长长方方的外观；不教平面/立体图形定义。"
+        },
+        {
+          "level": 2,
+          "actualItems": [
+            {
+              "x": 4,
+              "y": 2,
+              "token": "ball",
+              "group": "round"
+            },
+            {
+              "x": 4,
+              "y": 4,
+              "token": "book",
+              "group": "long"
+            },
+            {
+              "x": 3,
+              "y": 3,
+              "token": "book",
+              "group": "long"
+            }
+          ],
+          "actualDocks": [
+            {
+              "x": 6,
+              "y": 2,
+              "sample": "round-outline",
+              "group": "round"
+            },
+            {
+              "x": 7,
+              "y": 4,
+              "sample": "long-outline",
+              "group": "long"
+            },
+            {
+              "x": 6,
+              "y": 3,
+              "sample": "long-outline",
+              "group": "long"
+            }
+          ],
+          "knowledgeRule": "比较实物图片外边与托盘的圆圈/长方轮廓，不按物品名称或颜色。只有item.group与dock.group相同才真实停入并award；不同轮廓miss且不入盘；走近或推一步本身不加完成分。",
+          "nonReadingEvidence": "托盘只画同色轮廓，不画同一物件、组名或答案文字。球和书的颜色不能区分两种同色托盘。",
+          "officialBoundary": "lesson_1/teachingDesign-04.jpg中观察生活物品圆圆/长长方方的外观；不教平面/立体图形定义。"
+        },
+        {
+          "level": 3,
+          "actualItems": [
+            {
+              "x": 4,
+              "y": 3,
+              "token": "ball",
+              "group": "round"
+            },
+            {
+              "x": 7,
+              "y": 4,
+              "token": "ball",
+              "group": "round"
+            },
+            {
+              "x": 4,
+              "y": 2,
+              "token": "book",
+              "group": "long"
+            },
+            {
+              "x": 4,
+              "y": 5,
+              "token": "book",
+              "group": "long"
+            }
+          ],
+          "actualDocks": [
+            {
+              "x": 7,
+              "y": 3,
+              "sample": "round-outline",
+              "group": "round"
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "sample": "round-outline",
+              "group": "round"
+            },
+            {
+              "x": 8,
+              "y": 2,
+              "sample": "long-outline",
+              "group": "long"
+            },
+            {
+              "x": 7,
+              "y": 5,
+              "sample": "long-outline",
+              "group": "long"
+            }
+          ],
+          "knowledgeRule": "比较实物图片外边与托盘的圆圈/长方轮廓，不按物品名称或颜色。只有item.group与dock.group相同才真实停入并award；不同轮廓miss且不入盘；走近或推一步本身不加完成分。",
+          "nonReadingEvidence": "托盘只画同色轮廓，不画同一物件、组名或答案文字。球和书的颜色不能区分两种同色托盘。",
+          "officialBoundary": "lesson_1/teachingDesign-04.jpg中观察生活物品圆圆/长长方方的外观；不教平面/立体图形定义。"
+        }
+      ],
+      "officialEvidence": {
+        "resourceId": "9662ef80-4816-3b20-a371-7b682175f099",
+        "supportDocumentPage": 4,
+        "file": {
+          "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/g1-math-1c9a598fd65c828e/official/lesson_1/teachingDesign-04.jpg",
+          "sha256": "f9a274b19df3057ab79a7e54b302abf4a584e73b93d79dfba4e6a2e452cc0383",
+          "bytes": 197654
+        },
+        "isTextbookPrintedPage": false,
+        "currentTextbookPrintedBoundary": [
+          2,
+          3
+        ],
+        "learningGoal": "campus-shape：用日常话感知物品外观",
+        "practiceIsOriginalApplication": true
+      }
+    }
+  ],
+  "workedExamples": [
+    {
+      "page": "welcome",
+      "orderedRegions": [
+        {
+          "region": "教室",
+          "asset": "nearby-book",
+          "selectedObjects": "同一本练习本",
+          "count": 1,
+          "appearance": "长长方方的封面"
+        },
+        {
+          "region": "操场边",
+          "asset": "campus-two-balls",
+          "selectedObjects": "皮球",
+          "count": 2,
+          "appearance": "圆圆的外边"
+        },
+        {
+          "region": "花坛边",
+          "asset": "campus-three-butterflies",
+          "selectedObjects": "蝴蝶",
+          "count": 3
+        }
+      ],
+      "why": "每次聚焦一个地方和一组同类物品，再按教室、操场边、花坛边换下一个地方，记住顺序更不易漏看。"
+    },
+    {
+      "page": "count-birds",
+      "problem": "怎样数清这组三只鸟",
+      "reason": "一次对应一个数，圈标区分数过和没数过，最后的三表示整组数量。",
+      "actualCount": 3,
+      "diagramStages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "page": "mark-butterflies",
+      "actualCount": 10,
+      "reason": "同一组分在两幅连续图里，从左边一接着数到右边十，不重新从一数；每只留下圈防重复遗漏。"
+    },
+    {
+      "page": "shape-look",
+      "objects": [
+        "ball",
+        "book"
+      ],
+      "reason": "只比较实际可见外边，不引入形体定义。"
+    },
+    {
+      "page": "nearby",
+      "actualCount": 1,
+      "object": "book",
+      "reason": "同一桌面图中先找练习本，再点数，再比较封面外观，完整说出有什么、有多少、什么样。"
+    }
+  ],
+  "quiz": [
+    {
+      "id": "campus-q1",
+      "skill": "campus-count",
+      "target": "点数六个点并匹配同样多个点",
+      "answer": "B"
+    },
+    {
+      "id": "campus-q2",
+      "skill": "campus-count",
+      "target": "点数八个点并匹配同样多个点",
+      "answer": "C"
+    },
+    {
+      "id": "campus-q3",
+      "skill": "campus-shape",
+      "target": "在新物品中辨认圆圆的钟面",
+      "answer": "A"
+    },
+    {
+      "id": "campus-q4",
+      "skill": "campus-shape",
+      "target": "在新物品中辨认长长方方的黑板外观",
+      "answer": "B"
+    }
+  ],
+  "afterClass": {
+    "task": "请大人陪同，在熟悉的家中或校园选一组十以内物品，按顺序数一数，再找一个圆圆的和一个长长方方的外观，说出自己的发现。",
+    "evidence": "实地观察、数数和口头表达待观察，不用点击代替。",
+    "source": "lesson_1/afterClassExercise-01.jpg"
+  },
+  "weeklyQuestionSource": [
+    "十以内不同排列的一一对应点数",
+    "数后标记的防重复与遗漏",
+    "新生活物品的直观外形",
+    "观察并描述有什么、有多少、什么样"
+  ],
+  "visualPolicy": "鸟/蝴蝶只各生成一个；数量、圈、序号、轮廓和桌上恰好一本由可编辑代码排布，不让生成模型决定数量或几何。",
+  "lowReading": "所有游戏对象为登记图片，轮廓/格/圈为精确知识图示；遮掉非目标文字仍可听原音、看图并操控。实际Student640×360→Native640×300与完整父链触控须在根授窗口后实测。",
+  "voiceReuse": {
+    "policy": "Exact unchanged text, Ethan, original parameters and successful native claim/response/WAV identity",
+    "plannedExactReuse": 94,
+    "normalFirstIds": [
+      "catch-birds-10",
+      "shape-sort-16"
+    ],
+    "parentComposition": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/bnu-math-g1-upper-lovely-campus/teaching-v4/owner-evidence/voice-compose-exact-96.json",
+      "sha256": "be563201e898a322f2d1896184056dbd60bf576dbd8ba18a5bff3abf5e1ed6d9",
+      "bytes": 78354
+    },
+    "unknownResubmissions": 0
+  },
+  "reviewPlan": {
+    "model": "gpt-6.1-terra",
+    "speechContextVersion": 3,
+    "priorEvidence": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/bnu-math-g1-upper-lovely-campus/teaching-v4/voiced/verification-evidence-runtime.json",
+      "sha256": "afbdd5999f2eaec4045a10055de02e49d7e973ee7fc27adfae60677197b2eef8",
+      "bytes": 609665
+    },
+    "scope": "Stock delta dependencies of the two actual wording changes; no manual trimming",
+    "oldRuntimeIsNotNewAudioEvidence": true
+  },
+  "evidenceLimits": [
+    "普通图是原创教材依据讲解，不是实播。",
+    "游戏自动通关不代表孩子完成。",
+    "家庭点数与口头描述仍待成人观察。"
+  ],
+  "authorModels": [
+    "gpt-6.1-sol"
+  ],
+  "authorCurrentContext": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/bnu-math-g1-upper-lovely-campus/teaching-v5/owner-evidence/author-dialogue-revision-turn-context.original.json",
+    "sha256": "b75d722439c99c8a340fa03546c7cfc0ea9e72f2dddd6aa8cce458374142fc92",
+    "bytes": 720
+  },
+  "legacyAttribution": {
+    "packageIdentity": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-packages/g1-math-1c9a598fd65c828e-release-v1/identity.json",
+      "sha256": "9a54a7e36e885fbde2cf28fe3b09e8a7ab1d71e33de78a8e2392d72c2704a4c4",
+      "bytes": 25390
+    },
+    "originalSource": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/g1-math-1c9a598fd65c828e/lesson.json",
+      "sha256": "3a84552ee3d0b7dc2bf7154769f7d232424d804351ce6eb892e4d7f8054118a2",
+      "bytes": 9656
+    },
+    "authorModels": [
+      "gpt-6.1-sol"
+    ],
+    "frozenRecordIsLegalHistoricalAuthorship": true,
+    "imageSourceReplaced": "七张旧OpenMAIC插画不作为当前正式图。"
+  },
+  "imagePreparation": {
+    "logicalAssets": 9,
+    "plannedBuiltInCalls": 3,
+    "boards": [
+      "campus-desk-board",
+      "living-and-cart-board",
+      "classroom-objects-board"
+    ],
+    "status": "three-builtin-boards-generated-nine-source-assets-reviewed",
+    "exactCountAndPosition": "只生成单体，3鸟/10蝶/圈/数字/桌上恰1书由semantic_diagrams.py排布。",
+    "actualBuiltinCalls": 3,
+    "regenerations": 0,
+    "provenance": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/bnu-math-g1-upper-lovely-campus-teaching-v2/imagegen-provenance.json",
+      "sha256": "403ad2e3efa05d2fe4ea986ebc3539a4fbc4f02f99213511e9059e3afe3b9df3",
+      "bytes": 25203
+    },
+    "codeVisualRevision": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/bnu-math-g1-upper-lovely-campus-teaching-v3/code-visual-provenance-v3.json",
+      "sha256": "5b81e905ea78187f2b0d8e7ba9ad371e84524bdc2d849631f47fa84bc1e3e43a",
+      "bytes": 2044
+    }
+  },
+  "officialPageNumberNamespaces": {
+    "textbookPrintedPages": {
+      "resourceId": "e9a3cef0-a95c-4ad6-93c2-eb0aaadc8891",
+      "thisLesson": [
+        2,
+        3
+      ],
+      "excludedNextLessonPage": 4,
+      "nextLessonTitle": "认识新同学"
+    },
+    "supportingTeachingDesign": {
+      "resourceId": "9662ef80-4816-3b20-a371-7b682175f099",
+      "numbering": "本课教学设计PDF转图序号，非教材印页",
+      "page": 4,
+      "file": {
+        "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/g1-math-1c9a598fd65c828e/official/lesson_1/teachingDesign-04.jpg",
+        "sha256": "f9a274b19df3057ab79a7e54b302abf4a584e73b93d79dfba4e6a2e452cc0383",
+        "bytes": 197654
+      },
+      "sourceUrl": "https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/lesson_plandesign/9662ef80-4816-3b20-a371-7b682175f099.t/zh-CN/1742811412223/transcode/image/4.jpg",
+      "actualContent": "从球、眼镜、牌子等观察圆圆的外边；从本子、木条、班牌等观察长长方方的外边。仅感知生活外观，不作平面或立体图形定义。"
+    },
+    "supportingCourseware": {
+      "resourceId": "0246c046-8022-0a0b-d658-7640bfc54693",
+      "numbering": "本课配套课件转图页序，非教材印页",
+      "shapePages": [
+        24,
+        25,
+        26
+      ]
+    },
+    "originalPracticeBoundary": "sortingDepot的group只把上述外观比较变成原创练习的入盘条件；不是引入下一课，也不把正式图形分类、材料分类、加减或分拆列为本课目标。"
+  },
+  "assessmentScope": "家庭口述和实地观察状态仅保存在本字段、afterClass和evidenceLimits；不把评估用语给孩子播放。",
+  "revisionParent": {
+    "source": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/bnu-math-g1-upper-lovely-campus-teaching-v4",
+    "lesson": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/bnu-math-g1-upper-lovely-campus-teaching-v4/lesson.json",
+      "sha256": "784c9a1b3075e283e9a10d17446c65f5fa0f51bc54462695d1e57c045b1a677c",
+      "bytes": 28094
+    },
+    "verification": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/bnu-math-g1-upper-lovely-campus/teaching-v4/voiced/verification.json",
+      "sha256": "bcf08c802dfaec90c0c2eba05bf3a79e0a4721dbab06561a3b4b2b1b9e18edc9",
+      "bytes": 1482
+    },
+    "evidence": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/output/courseware-lessons/bnu-math-g1-upper-lovely-campus/teaching-v4/voiced/verification-evidence-runtime.json",
+      "sha256": "afbdd5999f2eaec4045a10055de02e49d7e973ee7fc27adfae60677197b2eef8",
+      "bytes": 609665
+    }
+  },
+  "presentationRevision": {
+    "scope": "Only two spoken clauses clarified: future first demonstration and hypothetical undo; no action/image/game-rule changes",
+    "retainedLogicalStageId": "bnu-math-g1-upper-lovely-campus-teaching-v4",
+    "changes": [
+      {
+        "scene": "catch-birds",
+        "before": "小鸟向左边落，按左箭头接住它。",
+        "after": "接下来，老师向左移车，接住左边这只小鸟。"
+      },
+      {
+        "scene": "shape-sort",
+        "before": "推偏了，用弯箭头撤回一步。",
+        "after": "如果推偏了，就用弯箭头撤回一步。"
+      }
+    ],
+    "all96Lines": true,
+    "exactExistingRecordings": 94,
+    "normalFirstRecordings": 2
+  }
+}

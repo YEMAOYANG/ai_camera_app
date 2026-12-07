@@ -1,0 +1,637 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "围“草地”",
+  "grade": 1,
+  "description": "用同一尺度比较围形内部，用同起终点的拉直绳比较路线。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "teacher-math",
+      "color": "#E8A22F",
+      "persona": "让孩子指着同一尺度的图说出理由。"
+    }
+  },
+  "images": {
+    "lawn-reference": {
+      "file": "assets/lawn-reference.png"
+    },
+    "lawn-large": {
+      "file": "assets/lawn-large.png"
+    },
+    "lawn-equal": {
+      "file": "assets/lawn-equal.png"
+    },
+    "lawn-open": {
+      "file": "assets/lawn-open.png"
+    },
+    "lawn-square-big": {
+      "file": "assets/lawn-square-big.png"
+    },
+    "lawn-thin": {
+      "file": "assets/lawn-thin.png"
+    },
+    "lawn-triangle": {
+      "file": "assets/lawn-triangle.png"
+    },
+    "route-straight": {
+      "file": "assets/route-straight.png"
+    },
+    "route-turn": {
+      "file": "assets/route-turn.png"
+    },
+    "route-around": {
+      "file": "assets/route-around.png"
+    },
+    "lawn-overview": {
+      "file": "assets/lawn-overview.png"
+    },
+    "more-lawn": {
+      "file": "assets/more-lawn.png"
+    },
+    "route-overview": {
+      "file": "assets/route-overview.png"
+    },
+    "keep-marker": {
+      "file": "assets/keep-marker.png"
+    },
+    "change-marker": {
+      "file": "assets/change-marker.png"
+    },
+    "family-grid": {
+      "file": "assets/family-grid.png"
+    },
+    "lawn-open-mirror": {
+      "file": "assets/lawn-open-mirror.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "有缺口，先接起来",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "有缺口，先接起来",
+        "picture": "lawn-overview",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                435
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左边那圈，四条边都接上了。"
+        },
+        {
+          "say": "右边这条线少了一段，里面还没围住。"
+        },
+        {
+          "say": "手指沿右图的边走。走到哪里就断了？"
+        },
+        {
+          "say": "中间虽然更长，里面很窄。长边不能单独决定大小。"
+        },
+        {
+          "say": "用左图一样大的小格去比。两张都圈住同样多。"
+        },
+        {
+          "say": "想要围得更大，先接好线，再看里面。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "比里面围住的范围",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "比里面围住的范围",
+        "picture": "more-lawn",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                435
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "三个钉板上的钉点间隔一样大。"
+        },
+        {
+          "say": "沿着左图的边看，里面正好放四个同样格。"
+        },
+        {
+          "say": "中间多出一列，里边能放六个同样格。"
+        },
+        {
+          "say": "右图一条边拉得长，斜着收起来，里面反而少。"
+        },
+        {
+          "say": "我们比里面，不用拿一条边来猜。"
+        },
+        {
+          "say": "拿纸盖一盖中间多出来的一列，复核看到的差别。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "把围好的图送到工作台",
+      "type": "interactive",
+      "page": "p03",
+      "widgetType": "game",
+      "startImage": "more-lawn",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "要把确实更大的草地送到对勾处。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "开口或里面没变大的，送到修改桌。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "站在图卡背后，按箭头把卡推过去。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "送入对应的工作桌后，进度多一格。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "跟做第一张。下一张由你比较里面。"
+        },
+        {
+          "say": "先沿边走一圈，再和原草地比较里面。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "title": "同两座小屋，比较路线",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "同两座小屋，比较路线",
+        "picture": "route-overview",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                435
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "三个图是同两座小屋。出发和到达都不换。"
+        },
+        {
+          "say": "看左图先向下再折向右。中间直接连。"
+        },
+        {
+          "say": "右图多绕了一次。沿每张图走一遍，不抄近路。"
+        },
+        {
+          "say": "每条拿一根线，贴着各自路线摆。"
+        },
+        {
+          "say": "把三根线拉直，不拉长，左头都对齐。"
+        },
+        {
+          "say": "看右头，伸得最少的那条最短。它是中间的路。"
+        },
+        {
+          "say": "若先没对齐，先改摆法，再看哪条短。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "title": "用拉直的路绳找更短",
+      "type": "interactive",
+      "page": "p05",
+      "widgetType": "game",
+      "startImage": "route-overview",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "单独放着的那张路绳卡，是这一轮拿来比的。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "卡片下边有拉直的绳。比一比，找个更短的。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用箭头引小蛇去那一张短路线卡。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "正确取到一张之后，它会变成下一轮的基准。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "第一轮先跟做，下面每轮先看新基准。"
+        },
+        {
+          "say": "只在两个小屋相同的图里比长短。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "title": "在家试一种新围法",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "在家试一种新围法",
+        "picture": "family-grid",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                435
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "准备两张一样的点纸，摆成图里的左、右两张。"
+        },
+        {
+          "say": "请家人用左纸围一块，再指给你看他怎么围的。"
+        },
+        {
+          "say": "你等家人讲完，再指着左纸说一遍他的围法。"
+        },
+        {
+          "say": "现在轮到你。请在右纸换一种围法，先把边接上。"
+        },
+        {
+          "say": "请家人看你围的形。说说你改变了哪条边。"
+        },
+        {
+          "say": "再用同样大小的小格比里面，看看有没有变大。"
+        },
+        {
+          "say": "也可以像小屋图那样比路。拿两个积木当起点和终点。"
+        },
+        {
+          "say": "请家人先摆一条路，听他讲。你再摆一条，两头别换。"
+        },
+        {
+          "say": "一条路用一根绳，从一头贴着整条路摆到另一头。"
+        },
+        {
+          "say": "两根绳各夹个记号，记住哪根是家人的，哪根是你的。"
+        },
+        {
+          "say": "取下贴着路的那一截绳，拉直，不拉长。两个起头对齐。"
+        },
+        {
+          "say": "看另一头，伸得少的绳更短。指给家人看是哪条路。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "title": "看图，照同一办法比",
+      "type": "quiz",
+      "intro": [
+        "先听是比里面还是比小路。"
+      ],
+      "questions": [
+        {
+          "id": "closed",
+          "question": "哪张把草地真正围起来了？",
+          "visual": {
+            "kind": "asset",
+            "image": "lawn-open",
+            "alt": "题目示意"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "lawn-open",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "lawn-reference",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "lawn-open-mirror",
+                "alt": "选项图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "中间四边全部相接，两侧的路线都有缺口。",
+          "skill": "比较同钉距围形内部范围、比较同端点路线长度"
+        },
+        {
+          "id": "larger",
+          "question": "哪张围的地方更大？",
+          "visual": {
+            "kind": "asset",
+            "image": "lawn-reference",
+            "alt": "题目示意"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "lawn-thin",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "lawn-large",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "lawn-equal",
+                "alt": "选项图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "中间是三列两行，比示例两列两行多一列。",
+          "skill": "比较同钉距围形内部范围、比较同端点路线长度"
+        },
+        {
+          "id": "border-trap",
+          "question": "哪张里面比它大？",
+          "visual": {
+            "kind": "asset",
+            "image": "lawn-reference",
+            "alt": "题目示意"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "lawn-square-big",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "lawn-triangle",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "lawn-thin",
+                "alt": "选项图"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "第一张围住的方格更多，第二张一边虽长却窄。",
+          "skill": "比较同钉距围形内部范围、比较同端点路线长度"
+        },
+        {
+          "id": "longer",
+          "question": "哪张路线绕得最多，也是最长？",
+          "visual": {
+            "kind": "asset",
+            "image": "route-straight",
+            "alt": "题目示意"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "route-turn",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "route-straight",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "route-around",
+                "alt": "选项图"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "第三条多绕了一次。对齐三条绳的左头，它的尾端最远。",
+          "skill": "比较同钉距围形内部范围、比较同端点路线长度"
+        },
+        {
+          "id": "shorter",
+          "question": "哪条路比题图这条短？",
+          "visual": {
+            "kind": "asset",
+            "image": "route-turn",
+            "alt": "题目示意"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "route-around",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "route-turn",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "route-straight",
+                "alt": "选项图"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "两头相同，直着连接两屋的这条最短。",
+          "skill": "比较同钉距围形内部范围、比较同端点路线长度"
+        },
+        {
+          "id": "equal",
+          "question": "哪张虽长些，围的地方和题图一样大？",
+          "visual": {
+            "kind": "asset",
+            "image": "lawn-reference",
+            "alt": "题目示意"
+          },
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "lawn-equal",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "lawn-triangle",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "lawn-large",
+                "alt": "选项图"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "第一张一行四格和题图两行各两格一样。",
+          "skill": "比较同钉距围形内部范围、比较同端点路线长度"
+        }
+      ]
+    }
+  ]
+}

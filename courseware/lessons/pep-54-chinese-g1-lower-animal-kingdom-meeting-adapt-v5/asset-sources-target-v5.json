@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "mira.courseware.asset-sources.v1",
+  "generator": {
+    "path": "diagrams.py",
+    "sha256": "4c5f8d4fdfe75428b999da8b3b7895e45d29c91d3dce571587e1412e6b2d016b"
+  },
+  "assets": [
+    {
+      "path": "assets/retelling-example-board.png",
+      "sha256": "5c5684d47fecf32540cea42787cc3541d3b24c78b458c3974e94ec28c15cc78e",
+      "source": "composition of registered ImageGen panels and exact clock diagram",
+      "drawingSource": "diagrams.py",
+      "function": "render_retelling_example",
+      "components": [
+        {
+          "path": "assets/dock-date.png",
+          "sha256": "7f37fd4afc3124f4657bd1d9fcbd57e4a7c16b064320f1c5a92cb9ba4bed791c"
+        },
+        {
+          "path": "assets/big-tree.png",
+          "sha256": "492aa2ec3bda25085023088a833dddfcc879796c1d85d689e1d3a9249f07db23"
+        },
+        {
+          "path": "assets/exchange-paper.png",
+          "sha256": "4e559a5ea498e37a6a548abe9d996e802493e2d3ff7177281377cdb0c98c72ab"
+        }
+      ],
+      "authoredScenario": {
+        "relativeDay": "明天",
+        "time": "下午三点",
+        "place": "大树下",
+        "activity": "交换画纸"
+      }
+    }
+  ]
+}

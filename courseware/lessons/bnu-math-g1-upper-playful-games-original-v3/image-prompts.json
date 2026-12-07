@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "mira.courseware.image-plan.v1",
+  "tool": "Codex built-in imagegen",
+  "status": "not_submitted",
+  "boardCount": 2,
+  "boards": [
+    {
+      "id": "school-story-and-boards",
+      "cols": 2,
+      "rows": 2,
+      "cells": [
+        "playful-school-opening",
+        "playful-home-try",
+        "flower-garden-backdrop",
+        "round-cargo-backdrop"
+      ],
+      "prompt": "Warm matte gouache and paper texture for the original Beijing Normal University first-grade mathematics picture-book lane; pine green, warm ochre, soft watermelon. Keep existing approved classroom style: clear shapes, large gestures, soft dimensional light. Distinct unfamiliar pupils with the classroom continuity of Xiaocheng (dark bob, one small orange hair clip and a sage pullover) and Xiaoyu (short dark curls, ochre pullover). These are original characters. No copied textbook art, typography, writing, target counting figures, exact groups, arrows, numbers, labels, watermark or instructional shapes. Produce four horizontally framed independent rectangle illustrations, exact even 2 columns × 2 rows and neutral straight gutters. Top left: Xiaocheng and Xiaoyu listening to a smiling teacher before the warm-up in a school activity room. Keep only these principal subjects and avoid anything that teaches or hints at a quantity. Top right: the same child and one trusted adult by a low home table, looking toward each other and getting ready to take turns, no counted objects on the table. Bottom left: an open school flower-festival courtyard; faint leaves at the very outside edges, pale warm cream plain field through the entire central 82%, no flowers or visual counts in that playing field. Bottom right: a quiet play-transport course with faint indoor gym walls and sidelines at outer edges, very pale sage uncluttered central 82%, no playable route, flags, quantities, boxes or geometric instruction. Rendering supplies scenery only; the lesson engine draws all groups, positions and geometry."
+    },
+    {
+      "id": "game-vehicles-and-reward",
+      "cols": 2,
+      "rows": 2,
+      "cells": [
+        "flower-cart",
+        "round-cargo-cart",
+        "round-cargo-cart-loaded",
+        "two-games-reward"
+      ],
+      "prompt": "Warm matte gouache and paper texture for the original Beijing Normal University first-grade mathematics picture-book lane; pine green, warm ochre, soft watermelon. Keep existing approved classroom style: clear shapes, large gestures, soft dimensional light. Distinct unfamiliar pupils with the classroom continuity of Xiaocheng (dark bob, one small orange hair clip and a sage pullover) and Xiaoyu (short dark curls, ochre pullover). These are original characters. No copied textbook art, typography, writing, target counting figures, exact groups, arrows, numbers, labels, watermark or instructional shapes. Exactly even 2-by-2 atlas, identical straight gutters. Entirely flat vivid magenta #ff00b8 individual panels for alpha extraction, no gradient, no shadows on the background. Each prop centered, large, wide, with clean edges and generous padding, no cropping. Top left one low orange flower-festival cart with a wide open tray, straight front view, friendly robust silhouette, empty tray without flowers. Top right one short rounded moss-green delivery cart, recognizable profile pointing right, empty basket. Bottom left the same green cart with a simple closed canvas basket flap, same perspective, dimensions and graphic proportions, no visible goods. Bottom right one standalone pale cream decorative hand-wave ribbon badge; no teaching symbols, writing or repeated countable elements. These sprites carry no arithmetic data."
+    }
+  ],
+  "uses": {
+    "playful-school-opening": "short classroom opening slide before existing exact group diagram",
+    "playful-home-try": "supporting scene for after-class transition while retaining exact picture example",
+    "flower-garden-backdrop": "orchardCatch backdrop under exact code baskets and falling counts",
+    "round-cargo-backdrop": "listenDelivery backdrop below exact fixed lanes/item flags",
+    "flower-cart": "orchardCatch art.frames[0]",
+    "round-cargo-cart": "listenDelivery art.frames[0]",
+    "round-cargo-cart-loaded": "listenDelivery art.frames[1]",
+    "two-games-reward": "each game art.sticker"
+  },
+  "review": [
+    "Never obtain a quantity/shape answer from generated pixels.",
+    "Inspect downscaled contact sheets and crops up to 800 pixels, and measure exact quiz cues and game controls in real 640×360.",
+    "Preserve original model output and exact prompts. Crop/key simple backgrounds; no unrelated regenerations.",
+    "Do not call after workspace or temp falls below 5 GiB."
+  ]
+}

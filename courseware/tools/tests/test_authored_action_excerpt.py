@@ -73,6 +73,33 @@ class OriginalExcerptPreparationTests(unittest.TestCase):
         for row in payload['originalRecordings']:
             self.assertEqual(row['servedAudioPath'], '/api/classroom-media/' + payload['release']['classroomId'] + '/audio/' + row['wave']['sha256'] + '.wav')
 
+    def test_first_goal_projection_keeps_registration_order_and_original_source_bytes(self):
+        path = self.source / 'lesson.json'
+        lesson = json.loads(path.read_bytes())
+        scene = lesson['scenes'][1]
+        scene['script'].extend([{'say': 'Find the first card.'}, {'say': 'This round is complete.'}])
+        scene['gameAudioVersion'] = 2
+        scene['gameAudio'] = {'later-card': 'play-8', 'first-card': 'play-9', 'round-done': 'play-10'}
+        path.write_text(json.dumps(lesson))
+        self.draft = build.prepare(self.source, self.work, stage_id='fixture-source', now_ms=123)
+        filename = next((self.voiced / 'media').glob('*.wav')).name
+        self.body = build.finish(self.draft, self.voiced, {line['id']: filename for line in self.draft['lines']})
+        plan = {'schemaVersion': excerpt.prevoice.INTERACTION_SCHEMA, 'scenes': [{'sceneId': 'scene-play',
+            'steps': [{'input': 'left', 'holdMs': 90, 'settleMs': 380}],
+            'captures': [{'afterStep': 0, 'phase': 'player-initial'}]}]}
+        before = {str(p): p.read_bytes() for p in self.root.rglob('*') if p.is_file()}
+        payload = self.prepare(interaction_plan=plan, capture_success_cues=[('scene-play', 'round-done')],
+                               first_game_goals=[('scene-play', 'first-card')])
+        case = payload['cases'][0]
+        self.assertEqual(case['firstGameGoal']['goalOrdinal'], 9)
+        self.assertEqual(case['firstGameGoal']['linearExcludedActionIds'], ['play-8'])
+        self.assertEqual(case['originalScene'], self.body['scenes'][1])
+        public_scene = next(s for s in payload['classroom']['scenes'] if s['id'] == 'scene-play')
+        self.assertEqual([a['id'] for a in public_scene['actions']], [a['id'] for a in case['originalScene']['actions']])
+        self.assertEqual({row['actionId'] for row in payload['originalRecordings']},
+                         {'play-1', 'play-4', 'play-6', 'play-8', 'play-9', 'play-10'})
+        self.assertEqual({str(p): p.read_bytes() for p in self.root.rglob('*') if p.is_file()}, before)
+
     def test_no_configuration_database_or_provider_construction(self):
         database = types.ModuleType('core.database'); database.Database = Mock(side_effect=AssertionError('DB'))
         config = types.ModuleType('core.config'); config.AppConfig = Mock(side_effect=AssertionError('config'))

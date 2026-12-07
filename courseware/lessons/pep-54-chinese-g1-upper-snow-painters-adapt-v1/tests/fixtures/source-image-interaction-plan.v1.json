@@ -1,0 +1,65 @@
+{
+ "schemaVersion": "mira.courseware.prevoice-native-interaction-plan.v1",
+ "scenes": [
+  {
+   "sceneId": "scene-p08",
+   "steps": [
+    {
+     "input": "left",
+     "holdMs": 60,
+     "settleMs": 0
+    },
+    {
+     "input": "action",
+     "holdMs": 90,
+     "settleMs": 1500
+    },
+    {
+     "input": "action",
+     "holdMs": 90,
+     "settleMs": 1500
+    }
+   ],
+   "captures": [
+    {
+     "afterStep": 0,
+     "phase": "player-initial"
+    },
+    {
+     "afterStep": 3,
+     "phase": "after-two-errors"
+    }
+   ]
+  },
+  {
+   "sceneId": "scene-p09",
+   "steps": [
+    {
+     "input": "left",
+     "holdMs": 650,
+     "settleMs": 0
+    },
+    {
+     "input": "action",
+     "holdMs": 90,
+     "settleMs": 1500
+    },
+    {
+     "input": "action",
+     "holdMs": 90,
+     "settleMs": 1500
+    }
+   ],
+   "captures": [
+    {
+     "afterStep": 0,
+     "phase": "player-initial"
+    },
+    {
+     "afterStep": 3,
+     "phase": "after-two-errors"
+    }
+   ]
+  }
+ ]
+}

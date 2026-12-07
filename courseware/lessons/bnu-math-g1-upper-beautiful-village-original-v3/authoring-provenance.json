@@ -1,0 +1,54 @@
+{
+  "authorModel": "gpt-6.2-sol",
+  "source": {
+    "path": "courseware/lessons/bnu-math-g1-upper-beautiful-village-original-v3/lesson.json",
+    "sha256": "f7629668daddd99118fcc1f0f8b238f22cb29fc2e72c94397faa3d0849847203"
+  },
+  "officialNotes": {
+    "path": "courseware/lessons/bnu-math-g1-upper-beautiful-village-original-v3/official-notes.json",
+    "sha256": "9a65f79095bd09766912145d42e1feb16286c8161fa2416d755bd550d8d4dfcb"
+  },
+  "parent": {
+    "path": "courseware/lessons/bnu-math-g1-upper-beautiful-village-original-v2/authoring-provenance.json",
+    "sha256": "7eec45395769afb6b2b3e8c9501b3817f3e7fff19e1d220a0d45e4775dbb5bd7"
+  },
+  "newGame": "sortingDepot@1 / classification with same-count wood square/circle sample, three original layouts and teacher demo.",
+  "scope": "Reuses stock template unchanged; first game unchanged; ordinal remains explicitly taught and assessed. V1 quiz journal remains frozen.",
+  "authoredFiles": [
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-beautiful-village-original-v3/brief.json",
+      "sha256": "8531e2ad2d9d702e5a14abf9cc8fbec8c6557e3ddd47ae14d73d37cff5868b2b"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-beautiful-village-original-v3/diagrams.py",
+      "sha256": "1f88bed159c7dc54ba651dd2abe79404568353f63f8b39c6f76583c30d7f0744"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-beautiful-village-original-v3/pages/equal-quantity-depot.js",
+      "sha256": "6dd43a056ebc79091595c402389fe4b7bb3ce4a90e1c2f53b1bb4d2a43243ae6"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-beautiful-village-original-v3/pages/equal-quantity-depot.html",
+      "sha256": "59d871ebf8a31c4f571e5939474d3b57567f5e7213214d19254e41d3186392f1"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-beautiful-village-original-v3/tests/depot-template.test.mjs",
+      "sha256": "34c372911d21cd01700d5d806b9e5854df370689a9481ca8ba2a6ad5dc51c1bb"
+    }
+  ],
+  "tests": "Both stock physics/pilots passed levels 1–3 twice in headless JS VM without a real browser. Stock prevoice had no issues; paid quiz request fingerprints and attachments unchanged.",
+  "imageBinding": {
+    "path": "output/courseware-lessons/bnu-math-g1-upper-beautiful-village/imagegen-v3/bound-art-receipt.json",
+    "sha256": "b0d6f59d1fb8bf9af01bd02c4163614feaccd1d9c8e123ccaf3cc17582047662"
+  },
+  "boundGamePageScripts": [
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-beautiful-village-original-v3/pages/pair-quantity.js",
+      "sha256": "171babdb54d3cfd5dcc6605082e6d09d32a0014a2e1a718d676bb76ed9fdd64a"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-beautiful-village-original-v3/pages/equal-quantity-depot.js",
+      "sha256": "6dd43a056ebc79091595c402389fe4b7bb3ce4a90e1c2f53b1bb4d2a43243ae6"
+    }
+  ]
+}

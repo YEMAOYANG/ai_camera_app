@@ -1,4 +1,5 @@
 import json
+import sys
 import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
@@ -56,6 +57,94 @@ class PackageTests(unittest.TestCase):
         self.assertEqual((identity['title'], identity['objective'], identity['teachingRevision'], identity['estimatedMinutes']),
                          ('本课', '认识6；会数数', '1', 10))
         self.assertEqual(identity['authorModels'], ['gpt-6.1-terra', 'claude-sonnet-5-5'])
+
+    def test_normal_identity_keeps_legacy_bytes(self):
+        self.run_package()
+        self.assertEqual((self.out / 'identity.json').read_text(), '''{
+  "editionId": "e",
+  "revisionId": "r",
+  "nodeId": "n",
+  "teachingRevision": "1",
+  "title": "本课",
+  "objective": "认识6；会数数",
+  "teacherCode": "mira_x",
+  "authorModels": [
+    "gpt-6.1-terra",
+    "claude-sonnet-5-5"
+  ],
+  "estimatedMinutes": 10
+}
+''')
+
+    def test_managed_group_package_is_accepted_by_release_builder_and_gets_server_pin(self):
+        backend = str(Path(package.__file__).resolve().parents[2] / 'backend')
+        with patch.object(sys, 'path', [backend, *sys.path]):
+            from content import textbook_catalog as catalog
+            from content.courseware_release import build_release, validate_light_release
+            from backend.tests.test_courseware_release import sample_inputs
+
+            group = catalog.directory_period_groups()[0]
+            manifest = catalog.validate_manifest(json.loads((package.OFFICIAL_DIRECTORY_ROOT /
+                f"{group['editionId']}.{group['revisionId']}.json").read_bytes()))
+            inputs = sample_inputs()
+            for name, value in [('body.json', inputs['body']), ('roster.json', inputs['roster']),
+                    ('audit-receipt.json', inputs['receipt']), ('play-receipt.json', inputs['playReceipt']),
+                    ('verification.json', inputs['verification'])]:
+                (self.build / name).write_text(json.dumps(value, ensure_ascii=False))
+            for name, data in inputs['media'].items():
+                (self.build / 'media' / name).write_bytes(data)
+            (self.lesson / 'official-notes.json').write_text(json.dumps(inputs['notes'], ensure_ascii=False))
+            (self.lesson / 'brief.json').write_text(json.dumps(inputs['brief'], ensure_ascii=False))
+            self.ids.update(edition_id=group['editionId'], revision_id=group['revisionId'],
+                node_id=group['nodeIds'][0], teacher_code=inputs['identity']['teacherCode'],
+                author_models=inputs['identity']['authorModels'], confirmation=inputs['confirmation'])
+
+            identity = self.run_package()
+            self.assertNotIn(catalog.PERIOD_GROUP_PIN, identity)
+            self.assertEqual(identity['directoryAliasNodeIds'], group['nodeIds'][1:])
+            self.assertEqual(json.loads((self.out / 'identity.json').read_bytes()), identity)
+            prepared = build_release({**inputs, 'manifest': manifest, 'identity': identity})
+            self.assertEqual(validate_light_release(prepared, manifest), [])
+            frozen = prepared['frozen']['identity']
+            self.assertEqual(frozen[catalog.PERIOD_GROUP_PIN], catalog.digest(group))
+            self.assertEqual(catalog.lesson_release_aliases(manifest, identity['nodeId'], frozen),
+                tuple(group['nodeIds'][1:]))
+
+    def test_reviewed_group_refuses_alias_node_altered_manifest_and_symlink_before_output(self):
+        backend = str(Path(package.__file__).resolve().parents[2] / 'backend')
+        with patch.object(sys, 'path', [backend, *sys.path]):
+            from content import textbook_catalog as catalog
+
+            group = catalog.directory_period_groups()[0]
+            self.ids.update(edition_id=group['editionId'], revision_id=group['revisionId'],
+                node_id=group['nodeIds'][1])
+            with self.assertRaisesRegex(package.PackageError, 'directory_period_group_primary_required'):
+                self.run_package()
+            self.assertFalse(self.out.exists())
+
+            self.ids['node_id'] = group['nodeIds'][0]
+            wrong_unit = {**group, 'unitId': 'wrong-unit'}
+            with patch.object(catalog, 'directory_period_groups', return_value=(wrong_unit,)):
+                with self.assertRaisesRegex(package.PackageError, 'directory_period_group_invalid'):
+                    self.run_package()
+                self.assertFalse(self.out.exists())
+
+            copied = self.out.parent / 'catalog'
+            copied.mkdir()
+            filename = f"{group['editionId']}.{group['revisionId']}.json"
+            source = package.OFFICIAL_DIRECTORY_ROOT / filename
+            manifest = json.loads(source.read_bytes())
+            manifest['title'] += ' (changed)'
+            (copied / filename).write_text(json.dumps(manifest))
+            with patch.object(package, 'OFFICIAL_DIRECTORY_ROOT', copied):
+                with self.assertRaisesRegex(package.PackageError, 'directory_period_group_invalid'):
+                    self.run_package()
+                self.assertFalse(self.out.exists())
+                (copied / filename).unlink()
+                (copied / filename).symlink_to(source)
+                with self.assertRaisesRegex(package.PackageError, 'directory_period_group_manifest_invalid'):
+                    self.run_package()
+                self.assertFalse(self.out.exists())
 
     def test_package_excludes_media_left_by_an_incremental_build(self):
         current = body()
@@ -126,6 +215,29 @@ class PackageTests(unittest.TestCase):
         with self.assertRaises(package.PackageError) as caught:
             self.run_package()
         self.assertEqual(caught.exception.args[0], 'brief_goals_missing')
+
+    def test_objectives_supply_goals_when_the_older_brief_has_no_goals_key(self):
+        raw = '{"objectives": ["比较多少", "按顺序数"]}\n'.encode()
+        (self.lesson / 'brief.json').write_bytes(raw)
+
+        self.assertEqual(self.run_package()['objective'], '比较多少；按顺序数')
+        self.assertEqual((self.out / 'brief.json').read_bytes(), raw)
+
+    def test_explicit_goals_take_precedence_over_objectives(self):
+        (self.lesson / 'brief.json').write_text(
+            '{"goals": ["数到五"], "objectives": ["其他陈述"]}', encoding='utf-8')
+
+        self.assertEqual(self.run_package()['objective'], '数到五')
+
+    def test_invalid_explicit_goals_do_not_fall_back_to_objectives(self):
+        for value in (None, [], [''], '不是数组', [1]):
+            with self.subTest(goals=value):
+                (self.lesson / 'brief.json').write_text(
+                    json.dumps({'goals': value, 'objectives': ['比较多少']}), encoding='utf-8')
+                with self.assertRaises(package.PackageError) as caught:
+                    self.run_package()
+                self.assertEqual(caught.exception.args[0], 'brief_goals_missing')
+                self.assertFalse(self.out.exists())
 
     def test_cli_reports_errors_with_exit_code_one(self):
         argv = ['--lesson', str(self.lesson), '--build', str(self.build), '--out', str(self.out), '--edition-id', 'e', '--revision-id', 'r',

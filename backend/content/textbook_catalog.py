@@ -246,7 +246,125 @@ def lesson_section_nodes(manifest, node_id):
     return [sibling['nodeId'] for sibling in unit['lessons'] if sibling.get('sectionTitle') == section]
 
 
+PERIOD_GROUP_PIN = 'directoryPeriodGroupSha256'
+PERIOD_GROUP_SCHEMA = 'mira.learning.textbook-directory-period-groups.v1'
+
+
+@lru_cache(maxsize=1)
+def _directory_period_registry():
+    source = Path(__file__).with_name('textbook_directory_period_groups.v1.json')
+    data = json.loads(source.read_text(encoding='utf-8'))
+    if (data.get('schemaVersion') != PERIOD_GROUP_SCHEMA or not isinstance(data.get('groups'), list)
+            or not isinstance(data.get('history', {}), dict)):
+        raise ValueError('directory_period_group_invalid')
+    return data
+
+
+def directory_period_groups():
+    return tuple(_directory_period_registry()['groups'])
+
+
+def directory_period_group_history():
+    """When an approval changes, retain the original group under its frozen digest."""
+    return _directory_period_registry().get('history', {})
+
+
+def _period_group_scope(group):
+    return group.get('editionId'), group.get('revisionId')
+
+
+def _validate_period_group(manifest, group):
+    if _period_group_scope(group) != (manifest['editionId'], manifest['revisionId']):
+        raise ValueError('directory_period_group_invalid')
+    members = group['nodeIds']
+    if (not isinstance(members, list) or len(members) < 2
+            or not all(identifier(member) for member in members)):
+        raise ValueError('directory_period_group_invalid')
+    try:
+        unit, _ = lesson_by_id(manifest, members[0])
+    except ApiError:
+        raise ValueError('directory_period_group_invalid') from None
+    siblings = unit['lessons']
+    start = next(i for i, lesson in enumerate(siblings) if lesson['nodeId'] == members[0])
+    window = siblings[start:start + len(members)]
+    evidence = group['officialPeriods']
+    if (len(set(members)) != len(members)
+            or group['alignmentManifestSha256'] != digest(manifest) or group['unitId'] != unit['unitId']
+            or group['officialDirectoryResourceId'] != manifest['source']['resourceId']
+            or [lesson['nodeId'] for lesson in window] != members
+            or any(lesson.get('sectionTitle') for lesson in window)
+            or not identifier(group['officialTeachingMaterialId'])
+            or not re.fullmatch('[0-9a-f]{64}', group['reviewedSourceSha256'])
+            or not group['reviewedBy'] or [period['nodeId'] for period in evidence] != members
+            or [period['periodIndex'] for period in evidence] != list(range(1, len(members) + 1))
+            or len({period['activityId'] for period in evidence}) != len(members)
+            or len({period['planSha256'] for period in evidence}) != len(members)
+            or any(not identifier(period['activityId']) or not period['planLocation']
+                   or period['officialTeachingMaterialId'] != group['officialTeachingMaterialId']
+                   or not re.fullmatch('[0-9a-f]{64}', period['activitySha256'])
+                   or not re.fullmatch('[0-9a-f]{64}', period['planSha256']) for period in evidence)):
+        raise ValueError('directory_period_group_invalid')
+    return members
+
+
+def reviewed_directory_period_group(manifest, node_id):
+    """Resolve current approval. Historical metadata does not claim a second group."""
+    claimed = set()
+    match = None
+    scope = (manifest['editionId'], manifest['revisionId'])
+    for group in directory_period_groups():
+        if _period_group_scope(group) != scope:
+            continue
+        members = _validate_period_group(manifest, group)
+        if claimed.intersection(members):
+            raise ValueError('directory_period_group_invalid')
+        claimed.update(members)
+        if node_id in members:
+            match = group
+    for pin, prior in directory_period_group_history().items():
+        if _period_group_scope(prior) == scope and node_id in prior['nodeIds']:
+            if (pin != digest(prior) or match is None
+                    or _validate_period_group(manifest, prior) != match['nodeIds']):
+                raise ValueError('directory_period_group_invalid')
+    return match
+
+
+def _frozen_directory_period_group(manifest, pin):
+    history = directory_period_group_history()
+    group = history.get(pin)
+    if group is None:
+        group = next((group for group in directory_period_groups() if digest(group) == pin), None)
+    if group is None or digest(group) != pin:
+        raise ValueError('directory_aliases_invalid')
+    _validate_period_group(manifest, group)
+    return group
+
+
+def publication_directory_aliases(manifest, node_id, identity):
+    """Accept explicit aliases only from the reviewed group's first node."""
+    if PERIOD_GROUP_PIN in identity:
+        raise ValueError('directory_period_group_pin_server_generated')
+    group = reviewed_directory_period_group(manifest, node_id)
+    if group is None:
+        return lesson_release_aliases(manifest, node_id, identity), None
+    if group['nodeIds'][0] != node_id:
+        raise ValueError('directory_period_group_primary_required')
+    aliases = group['nodeIds'][1:]
+    if identity.get('directoryAliasNodeIds') != aliases:
+        raise ValueError('directory_aliases_invalid')
+    return tuple(aliases), digest(group)
+
+
 def lesson_release_aliases(manifest, node_id, identity):
+    if isinstance(identity, dict) and PERIOD_GROUP_PIN in identity:
+        pin = identity[PERIOD_GROUP_PIN]
+        if not isinstance(pin, str):
+            raise ValueError('directory_aliases_invalid')
+        group = _frozen_directory_period_group(manifest, pin)
+        if (group['nodeIds'][0] != node_id
+                or identity.get('directoryAliasNodeIds') != group['nodeIds'][1:]):
+            raise ValueError('directory_aliases_invalid')
+        return tuple(group['nodeIds'][1:])
     if not isinstance(identity, dict) or 'directoryAliasNodeIds' not in identity:
         return ()
     section_nodes = lesson_section_nodes(manifest, node_id)

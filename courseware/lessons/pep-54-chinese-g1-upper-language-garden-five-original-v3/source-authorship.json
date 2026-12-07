@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "mira.courseware.source-authorship.v1",
+  "stage": "original-offline-design",
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "currentAuthor": {
+    "agent": "/root/snow_painters",
+    "model": "gpt-6.2-sol",
+    "actualTurnContext": {
+      "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+      "turnId": "01a22c28-e550-7132-8c05-f1f66283d5f6",
+      "timestamp": "2026-11-30T11:13:27.419Z",
+      "rawLineSha256WithLF": "8e68fff5568434afc79e202922a6804317d5bb57b8f774fee82806ee186e2599"
+    }
+  },
+  "historicalReuse": {
+    "enabled": false,
+    "sourceNode": "u5-l5",
+    "sourceContentKey": "11bfb7ab0805147cf8c7e3e3c9e6357e642c96f494c9fe9986d02f51d601883b",
+    "why": "仅见旧版发布键；工作坊作者模型和 PCM 对应未核实。无沿用。"
+  },
+  "sourceInputRefs": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/official-notes.json",
+      "sha256": "026fa1424c9deceedc6d89fd314eca23d1cfce83445a7e68dfc9956623033518"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/brief.json",
+      "sha256": "9d08cbd00aaf14dcb2e4c5bbaca559e78bdc6ce4adb07bc3bc2571f71ba9183d"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/lesson.json",
+      "sha256": "1e3e8d181d1e55442e6a946c45215918259a66ab8b8cd4a649ec8aae73421779"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-bubbles.html",
+      "sha256": "f2053d49bb254d174bd51fcb02ee199ef5fe99c900c519903099c03b66eea353"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-bubbles.js",
+      "sha256": "3d37d5207d4bd90d71c71389504e44c116f69f7575149ae32146e8b4b2c50cbf"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-depot.html",
+      "sha256": "f2053d49bb254d174bd51fcb02ee199ef5fe99c900c519903099c03b66eea353"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-depot.js",
+      "sha256": "c3d8495e6f3c64640afc25ca74c58e34e0c31bff9c38bb46cb69cb635ebc0c40"
+    }
+  ],
+  "additionalAuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22c2b-7d6c-7da1-9dc2-600b0850f137",
+    "timestamp": "2026-11-30T11:16:17.450Z",
+    "rawLineSha256WithLF": "49a90b76ee9e78b4da660fdd4f347eebfab7b7bff57be40759f18bc9409cd23a",
+    "scope": "原创教学源、游戏数据和看图小检查。"
+  },
+  "successor": {
+    "teachingRevision": "3",
+    "precedingSourceAuthorshipSha256": "14d2e6313786e35e962a485113e696c49300415e5e4e3828ac776beb8fea8a56",
+    "scope": "Compact matched no-answer picture rails and deterministic original boat pre-rotation. Narration, quiz options, and stock mechanisms unchanged.",
+    "currentSourcePins": {
+      "lesson.json": "b8f2d853331e91636a0cc1f837362a6d3518775958283516327ccc20ceebd064",
+      "official-notes.json": "026fa1424c9deceedc6d89fd314eca23d1cfce83445a7e68dfc9956623033518",
+      "brief.json": "c563f1a601d566384caa12e94b84d3557a1874f09deef05a66f45d016dd0bbbd",
+      "assets/bubble-boat.png": "d6e8e8cf13f4df5f7057aba131ad939a148df7ecb5d6399f5470134416d2f2d4",
+      "pages/garden-five-bubbles.css": "18f7b58d76f0f213389d80d0032c616540c34301931e42248f99e73d26433d35",
+      "pages/garden-five-bubbles.html": "0eca02f6709da424075a94fa55bb95bcb15745eb4df8111e3b4eba71192a876f",
+      "pages/garden-five-bubbles.js": "fd4b854ec2ff948ecbfed6ce381f07448a1033e6ab6d289bea97c95c8cb253d7",
+      "pages/garden-five-depot.css": "f7beee6f31887202b1fef563b0edd3b52c99dc3f8602f81c9a58709121d72da6",
+      "pages/garden-five-depot.html": "71a4672bb3f939f3e23c3f1ce7a021bd0defb153b3696a4573bb70ebc93cefb1",
+      "pages/garden-five-depot.js": "3ca52043f7fd281010e89f128674cff179bed650f7d8e561f071d72193f9a54d"
+    }
+  }
+}

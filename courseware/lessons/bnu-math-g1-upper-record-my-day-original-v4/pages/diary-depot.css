@@ -1,0 +1,7 @@
+#day-reading-rail { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+#day-reading-rail[hidden] { display: none; }
+#day-reading-rail canvas { position: absolute; inset: 0; }
+#day-reading-rail img {
+  position: absolute; width: 63px; height: 63px; box-sizing: border-box;
+  object-fit: contain; border: 2px solid #fff3d7; border-radius: 5px; background: #fff3d7;
+}

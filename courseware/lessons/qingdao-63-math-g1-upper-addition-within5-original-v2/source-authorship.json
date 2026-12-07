@@ -1,0 +1,75 @@
+{
+  "authorModel": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "role": "original_v1_author",
+  "trace": {
+    "path": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a2460c-5daf-75b1-9139-9f0e93632901",
+    "lessonWritingCallId": "call_0b86aca486e24deba792c3578a6e2b1b",
+    "turnContext": {
+      "ordinal": 18388,
+      "rawLine": 18389,
+      "rawLineSha256": "d8df903b2bc64bd5f7920c7c6abfe0fa6956665f92ddfe2194fecae8ee51b821",
+      "turnId": "01a2460c-5daf-75b1-9139-9f0e93632901",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    "writingCalls": {
+      "official_notes": {
+        "ordinal": 18660,
+        "rawLine": 18661,
+        "sha256": "b03a0f297e2622953dce6c41f3c0ecb446a26a2d0f78512cde43705a0b9fa1a5",
+        "callId": "call_5076b3f6d2a84103b250b19419b9dc55"
+      },
+      "original_script": {
+        "ordinal": 18811,
+        "rawLine": 18812,
+        "sha256": "1878825c81159c3bf81df54cd8ba698b2d4bf5fd9c990ff638741677a070c6f1",
+        "callId": "call_0b86aca486e24deba792c3578a6e2b1b"
+      },
+      "count_renderer": {
+        "ordinal": 18857,
+        "rawLine": 18858,
+        "sha256": "8ab337d998c986216912cfc243bec50286571c24e9abee9bb50fe19cb9a20cb6",
+        "callId": "call_9f093a467438446fa75647b91658d476"
+      }
+    }
+  },
+  "sourceFiles": [
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-addition-within5-original-v2/lesson.json",
+      "sha256": "4145633cd390aeffc8b64e2a8415bdedccfce5446dbd854a3012b9033b318ecb"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-addition-within5-original-v2/brief.json",
+      "sha256": "3b0082cbba8a291f5857da0e93fce70e2e9f6fa3ca47546c6082e3ae7e908e13"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-addition-within5-original-v2/official-notes.json",
+      "sha256": "c102335aeff6564922e4bbcd629d9af4b7c3d6f94b60c3f95e3647fe76164341"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-addition-within5-original-v2/render_diagrams.py",
+      "sha256": "242e1d3e03ad19663edd1223bd3b692183b599f15838ae3fe47cea27671f879c"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-addition-within5-original-v2/pages/building-pair.js",
+      "sha256": "68d4d4cebdccfb94b6f3d776a30bca3ec14640871053fa1c9217667dd7d288e3"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-addition-within5-original-v2/pages/launch-to-match.js",
+      "sha256": "44fea65fab872e1d9563339d1133e638581744aa50f7b285983e3622e94a7b62"
+    }
+  ],
+  "unsubmittedQuizClarification": {
+    "priorLessonSha256": "e90fbbda63d3392d71dbdc81f6759d23a21ab00812c780260d1c15be270e10e6",
+    "priorDraftSha256": "a88d9d0726731db4206a98426ede76bed52904b9452b84d08ecddfa27340e235",
+    "changes": "Q1以图上圆点为准；Q3仅按可见箭头及相反记录次序，检验各类数量守恒，图和答案不改。"
+  },
+  "v2RenderRepair": {
+    "reason": "V1 640真实两游戏报 game: Classic is not defined，保留原已观察失败；V2课程图层通过公开 K.draw 和公开锚点边框。",
+    "priorAuthorshipSha256": "0df6f266fe3ef2bae6b54d119b86aa5d6f8ecc572a0664301ae7c6194a59001a",
+    "priorGamePreviewSha256": "07e5107e9df7a13972981a8667ecd5686d01e33c5ffe41c90e11400ed1b83c5c",
+    "unchangedLessonSha256": "4145633cd390aeffc8b64e2a8415bdedccfce5446dbd854a3012b9033b318ecb"
+  }
+}

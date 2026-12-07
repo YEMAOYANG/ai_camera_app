@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "好玩的游戏",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "7c8e1980-45fa-4360-9ed5-b1a83a2eee2e",
+    "gradeCode": "primary_1",
+    "subject": "math",
+    "volume": "upper",
+    "classHour": "complete",
+    "schoolSystem": "six_year",
+    "teacherCode": "mira_math_clear",
+    "teachingRevision": "1",
+    "lessonTitle": "好玩的游戏",
+    "unitTitle": "我上学啦",
+    "officialMaterialId": "968d4f7e-49f2-401a-a535-48f61891592b",
+    "textbookResourceId": "e9a3cef0-a95c-4ad6-93c2-eb0aaadc8891"
+  },
+  "officialNotesSha256": "54fdeb2aa47cd8413a93454ad8149a26f8a5476fb92cb4b4c65fd7b55577ffa1",
+  "goals": [
+    "听清每组要几人，逐一点数每组。判断是不是刚好，并用再补一人的例子说理由。",
+    "听清取物特征，从几种外形的物品中找圆圆的物品，回到指定位置并说出自己的观察。",
+    "和同伴轮流发口令、做检查，知道先听清再行动；用手势或物品摆一摆向家人展示。"
+  ],
+  "keyPoint": "按口令组织恰好人数、按轮廓特征取物。",
+  "difficultPoint": "数清一组并凭可见空位解释少几人；在干扰物中指出圆圆的理由。",
+  "afterClass": [
+    "和家人轮流报每组人数，用纽扣摆两组并逐个检查是否刚好。",
+    "从家中挑一样外形圆圆的物品，指出哪个方向看起来很圆；成人听孩子说明，不以点击代替口头说明。"
+  ],
+  "pages": [
+    {
+      "key": "hear-the-group",
+      "kind": "slide",
+      "title": "听清要几人"
+    },
+    {
+      "key": "complete-the-circle",
+      "kind": "slide",
+      "title": "还差几个空位"
+    },
+    {
+      "key": "fill-the-flower-rings",
+      "kind": "interactive",
+      "title": "接花填满两个花圈"
+    },
+    {
+      "key": "find-round-things",
+      "kind": "slide",
+      "title": "听清圆圆的"
+    },
+    {
+      "key": "deliver-the-round-goods",
+      "kind": "interactive",
+      "title": "听令运送圆圆的物品"
+    },
+    {
+      "key": "check-the-game-rules",
+      "kind": "quiz",
+      "title": "听一听，找一找"
+    },
+    {
+      "key": "home-game",
+      "kind": "slide",
+      "title": "把口令游戏带回家"
+    }
+  ],
+  "games": [
+    {
+      "page": "fill-the-flower-rings",
+      "template": "orchardCatch",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "rule": "exact_quantity"
+    },
+    {
+      "page": "deliver-the-round-goods",
+      "template": "listenDelivery",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.listenDelivery",
+      "rule": "listen_pick_deliver"
+    }
+  ],
+  "quiz": [
+    "exact-group",
+    "still-short",
+    "pick-round",
+    "same-shape"
+  ],
+  "metrics": {
+    "claims": "只验证选择和游戏行为；口头解释需成人观察。"
+  }
+}

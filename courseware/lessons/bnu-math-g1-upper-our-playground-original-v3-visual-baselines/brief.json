@@ -1,0 +1,375 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lessonTitle": "我们的操场",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "11f9ef60-4e4a-455e-81bc-c6059d9c1abf",
+    "unitId": "8695c0a2-c978-472b-b635-695644a2c162",
+    "officialChapterId": "11f9ef60-4e4a-455e-81bc-c6059d9c1abf",
+    "officialMaterialId": "968d4f7e-49f2-401a-a535-48f61891592b",
+    "subject": "math",
+    "volume": "upper",
+    "gradeCode": "primary_1",
+    "lessonTitle": "我们的操场",
+    "publisher": "北京师范大学出版社",
+    "slug": "bnu-math-g1-upper-our-playground-original-v1",
+    "printedPages": [
+      6,
+      7
+    ],
+    "pdfPages": [
+      11,
+      12
+    ],
+    "textbookSource": {
+      "url": "https://basic.smartedu.cn/tchMaterial/detail?contentType=assets_document&contentId=e9a3cef0-a95c-4ad6-93c2-eb0aaadc8891&catalogType=tchMaterial&subCatalog=tchMaterial",
+      "resourceId": "e9a3cef0-a95c-4ad6-93c2-eb0aaadc8891"
+    },
+    "teachingRevision": 3
+  },
+  "goals": [
+    "从操场活动中说清比较的是人数、高度、长度还是从起点到落点的距离。",
+    "比较高矮时先让脚或物体底端放在同一水平面，再比较顶部。",
+    "比较绳长时先拉直，对齐一端，再比较另一端。",
+    "沿户外同一条影子的方向连续排列同一种等长单位，端接端不留空，把结果说成这种单位有几个；了解同一影子可换一种单位量。",
+    "比较跳远时使用同一起跳线，按从起跳线到落点的距离判断。"
+  ],
+  "pageSequence": [
+    {
+      "sceneId": "scene-p01",
+      "title": "操场上有什么",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p02",
+      "title": "比高矮先看脚下",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p03",
+      "title": "比绳长要拉直",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p04",
+      "title": "开船找合适的比较图",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-p05",
+      "title": "沿影子的方向量",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p06",
+      "title": "从同一起跳线比远近",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p07",
+      "title": "推车整理比较卡",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-p08",
+      "title": "看图找比较的办法",
+      "type": "quiz"
+    },
+    {
+      "sceneId": "scene-p09",
+      "title": "在家也能公平比",
+      "type": "slide"
+    }
+  ],
+  "games": [
+    {
+      "page": "rope-bubbles",
+      "templateId": "wordBubbles",
+      "version": 1,
+      "knowledgeRule": "listen_match",
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.wordBubbles",
+      "nativeMapping": "student activity controls source certification"
+    },
+    {
+      "page": "fair-depot",
+      "templateId": "sortingDepot",
+      "version": 1,
+      "knowledgeRule": "classification",
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "nativeMapping": "student activity controls source certification"
+    }
+  ],
+  "pictureQuiz": [
+    "height-fair",
+    "rope-ready",
+    "rope-result",
+    "shadow-units",
+    "jump-start",
+    "tug-pair"
+  ],
+  "familyTask": "成人共同在平地同线比高矮、两绳拉直同端比长短，有安全地点再试同起点跳远。让儿童讲清使用的基准。",
+  "sourceSha256": "247bd0cb2cc359844d4f49a1e4cbab8f4fb04f0c4b99e8bf5ed18d55d2b566fb",
+  "criticalVisualChecks": [
+    {
+      "id": "rope-left",
+      "sceneId": "scene-p04",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.2584905660377359,
+        0.02033542976939213,
+        0.22358490566037736,
+        0.20461215932914045
+      ],
+      "colorCore": {
+        "rgb": [
+          44,
+          120,
+          85
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 14,
+        "height": 1,
+        "area": 14
+      },
+      "baseline": {
+        "path": "visual-baselines/rope-left.png",
+        "sha256": "a2916bd9364a3b51f34548f862a844a2cf9f841cbad57835881269a5832d848a",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private Classic 640×360 actual learner handoff)",
+        "sourceScreenshotSha256": "9a1966ec35b06e45565e2ad4ee03336721f49df32a031fc6d464840d096c68d5",
+        "cropPixels": [
+          181,
+          153,
+          228,
+          177
+        ],
+        "observedColorCore": {
+          "width": 16,
+          "height": 1,
+          "area": 16
+        }
+      }
+    },
+    {
+      "id": "rope-right",
+      "sceneId": "scene-p04",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.5179245283018868,
+        0.02033542976939213,
+        0.22358490566037736,
+        0.20461215932914045
+      ],
+      "colorCore": {
+        "rgb": [
+          44,
+          120,
+          85
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 29,
+        "height": 1,
+        "area": 29
+      },
+      "baseline": {
+        "path": "visual-baselines/rope-right.png",
+        "sha256": "cd9c9acf067b738fc997003a7317d9408231300f7c8013b9eecea98327bf800d",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private Classic 640×360 actual learner handoff)",
+        "sourceScreenshotSha256": "9a1966ec35b06e45565e2ad4ee03336721f49df32a031fc6d464840d096c68d5",
+        "cropPixels": [
+          236,
+          153,
+          283,
+          177
+        ],
+        "observedColorCore": {
+          "width": 31,
+          "height": 1,
+          "area": 31
+        }
+      }
+    },
+    {
+      "id": "loose-top",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.008490566037735835,
+        0.07064989517819716,
+        0.1811320754716981,
+        0.22138364779874212
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          124,
+          155
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 2,
+        "height": 8,
+        "area": 17
+      },
+      "baseline": {
+        "path": "visual-baselines/loose-top.png",
+        "sha256": "52c67a06fd5324abb2c5e7a75dc3fc19af901fef637adc2fd7065b1a7871c76f",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private Classic 640×360 actual learner handoff)",
+        "sourceScreenshotSha256": "9a3ce155c10ec92cd355af6de8b4f7604eee6c60adf525e1bc2fee8c8729e128",
+        "cropPixels": [
+          128,
+          159,
+          166,
+          185
+        ],
+        "observedColorCore": {
+          "width": 3,
+          "height": 10,
+          "area": 29
+        }
+      }
+    },
+    {
+      "id": "loose-bottom",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.008490566037735835,
+        0.30545073375262066,
+        0.1811320754716981,
+        0.22138364779874212
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          124,
+          155
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 2,
+        "height": 8,
+        "area": 17
+      },
+      "baseline": {
+        "path": "visual-baselines/loose-bottom.png",
+        "sha256": "97f2ac41f1c4562ff5feadcc8c505f7eabb521cdafcb948be7a17090efcb319a",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private Classic 640×360 actual learner handoff)",
+        "sourceScreenshotSha256": "9a3ce155c10ec92cd355af6de8b4f7604eee6c60adf525e1bc2fee8c8729e128",
+        "cropPixels": [
+          128,
+          187,
+          166,
+          213
+        ],
+        "observedColorCore": {
+          "width": 3,
+          "height": 10,
+          "area": 28
+        }
+      }
+    },
+    {
+      "id": "dock-top",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.8056603773584906,
+        0.07064989517819716,
+        0.18584905660377357,
+        0.22138364779874212
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          124,
+          155
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 2,
+        "height": 8,
+        "area": 16
+      },
+      "baseline": {
+        "path": "visual-baselines/dock-top.png",
+        "sha256": "7a507f98633244a7097b0a64143b1d9bc16d033c75bc5ebff2a40d52b1e5f18a",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private Classic 640×360 actual learner handoff)",
+        "sourceScreenshotSha256": "9a3ce155c10ec92cd355af6de8b4f7604eee6c60adf525e1bc2fee8c8729e128",
+        "cropPixels": [
+          297,
+          159,
+          336,
+          185
+        ],
+        "observedColorCore": {
+          "width": 2,
+          "height": 10,
+          "area": 20
+        }
+      }
+    },
+    {
+      "id": "dock-bottom",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.8056603773584906,
+        0.30545073375262066,
+        0.18584905660377357,
+        0.22138364779874212
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          124,
+          155
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 2,
+        "height": 8,
+        "area": 16
+      },
+      "baseline": {
+        "path": "visual-baselines/dock-bottom.png",
+        "sha256": "e7c0c334926f768aad66da8f981b7bfa1dd55836af610568b857a12b763bd480",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private Classic 640×360 actual learner handoff)",
+        "sourceScreenshotSha256": "9a3ce155c10ec92cd355af6de8b4f7604eee6c60adf525e1bc2fee8c8729e128",
+        "cropPixels": [
+          297,
+          187,
+          336,
+          213
+        ],
+        "observedColorCore": {
+          "width": 2,
+          "height": 10,
+          "area": 20
+        }
+      }
+    }
+  ]
+}

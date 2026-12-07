@@ -1,0 +1,1314 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "小兔子安家",
+  "description": "摆渡凑十、数轴分两跳，帮小兔安排新家，并分清搬动和新增。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/teachers/ashu-math-v1.png",
+      "color": "#355e4a",
+      "persona": "温和地顺着实际画面解释每一步，先示范原因，再把操作交给孩子。"
+    }
+  },
+  "images": {
+    "opening": {
+      "file": "assets/opening.png"
+    },
+    "make-ten": {
+      "file": "assets/make-ten.png"
+    },
+    "other-way": {
+      "file": "assets/other-way.png"
+    },
+    "line-example": {
+      "file": "assets/line-example.png"
+    },
+    "homes-one": {
+      "file": "assets/homes-one.png"
+    },
+    "homes-two": {
+      "file": "assets/homes-two.png"
+    },
+    "add-one": {
+      "file": "assets/add-one.png"
+    },
+    "packing": {
+      "file": "assets/packing.png"
+    },
+    "recap": {
+      "file": "assets/recap.png"
+    },
+    "q1-stem": {
+      "file": "assets/q1-stem.png"
+    },
+    "q1-a": {
+      "file": "assets/q1-a.png"
+    },
+    "q1-b": {
+      "file": "assets/q1-b.png"
+    },
+    "q1-c": {
+      "file": "assets/q1-c.png"
+    },
+    "q2-stem": {
+      "file": "assets/q2-stem.png"
+    },
+    "q2-a": {
+      "file": "assets/q2-a.png"
+    },
+    "q2-b": {
+      "file": "assets/q2-b.png"
+    },
+    "q2-c": {
+      "file": "assets/q2-c.png"
+    },
+    "q3-stem": {
+      "file": "assets/q3-stem.png"
+    },
+    "q3-a": {
+      "file": "assets/q3-a.png"
+    },
+    "q3-b": {
+      "file": "assets/q3-b.png"
+    },
+    "q3-c": {
+      "file": "assets/q3-c.png"
+    },
+    "q4-a": {
+      "file": "assets/q4-a.png"
+    },
+    "q4-b": {
+      "file": "assets/q4-b.png"
+    },
+    "q4-c": {
+      "file": "assets/q4-c.png"
+    },
+    "q5-stem": {
+      "file": "assets/q5-stem.png"
+    },
+    "q5-a": {
+      "file": "assets/q5-a.png"
+    },
+    "q5-b": {
+      "file": "assets/q5-b.png"
+    },
+    "q5-c": {
+      "file": "assets/q5-c.png"
+    },
+    "q6-a": {
+      "file": "assets/q6-a.png"
+    },
+    "q6-b": {
+      "file": "assets/q6-b.png"
+    },
+    "q6-c": {
+      "file": "assets/q6-c.png"
+    },
+    "q7-stem": {
+      "file": "assets/q7-stem.png"
+    },
+    "q7-a": {
+      "file": "assets/q7-a.png"
+    },
+    "q7-b": {
+      "file": "assets/q7-b.png"
+    },
+    "q7-c": {
+      "file": "assets/q7-c.png"
+    },
+    "background": {
+      "file": "assets/background.png"
+    },
+    "rabbit": {
+      "file": "assets/rabbit.png"
+    },
+    "boat": {
+      "file": "assets/boat.png"
+    },
+    "glider": {
+      "file": "assets/glider.png"
+    },
+    "buoy": {
+      "file": "assets/buoy.png"
+    },
+    "star": {
+      "file": "assets/star.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "arrival",
+      "type": "slide",
+      "title": "小兔子找新家",
+      "template": "picture-points",
+      "data": {
+        "title": "小兔子找新家",
+        "picture": "opening",
+        "points": [
+          "左边7只",
+          "右边5只",
+          "合起来有多少？"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "今天，小兔子要搬到湖边的新家。"
+        },
+        {
+          "say": "先看左边，这一队有七只小兔子。"
+        },
+        {
+          "say": "七只已经数过，先把这个数记住。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再看右边，还有五只小兔子。"
+        },
+        {
+          "say": "两队合起来，一共有多少只呢？"
+        },
+        {
+          "say": "合起来求总数，我们可以用加法。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "七加五，就把这两队都算进去。"
+        },
+        {
+          "say": "也可以从七往后，接着数五个数。"
+        },
+        {
+          "say": "八、九、十、十一、十二，一共十二只。"
+        },
+        {
+          "say": "数清了，我们再找个更好数的办法。"
+        }
+      ]
+    },
+    {
+      "key": "regroup",
+      "type": "slide",
+      "title": "先凑成一整十",
+      "template": "picture-points",
+      "data": {
+        "title": "先凑成一整十",
+        "picture": "make-ten",
+        "points": [
+          "7还差3到10",
+          "5分成3和2",
+          "10加2得12"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "上面的两队，左边七只，右边五只。"
+        },
+        {
+          "say": "左边的七，还差三就够十。"
+        },
+        {
+          "say": "所以从右边五只中，分出三只。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "沿着箭头看，这三只到了左边。"
+        },
+        {
+          "say": "下面左边满十，右边还剩两只。"
+        },
+        {
+          "say": "移过去的三只，已经算进十里。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "十再加剩下的二，一共十二。"
+        },
+        {
+          "say": "小兔只换了位置，总数没有变。"
+        },
+        {
+          "say": "十只合成一整组，就是一个十。"
+        },
+        {
+          "say": "这一整组十只，再加两只就是十二只。"
+        },
+        {
+          "say": "先凑成十，再加剩下的，就更好数了。"
+        }
+      ]
+    },
+    {
+      "key": "another-way",
+      "type": "slide",
+      "title": "换个起点也可以",
+      "template": "picture-points",
+      "data": {
+        "title": "换个起点也可以",
+        "picture": "other-way",
+        "points": [
+          "把5凑成10",
+          "7分成5和2",
+          "仍然是12只"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "刚才把七凑成十，换个起点行吗？"
+        },
+        {
+          "say": "这张图把原来的五只摆在左边。"
+        },
+        {
+          "say": "五只再来五只，也能凑成十。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "就把另一队七只，分成五只和两只。"
+        },
+        {
+          "say": "看箭头，五只移到左边那队。"
+        },
+        {
+          "say": "左边成了十，右边还剩两只。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "十和二合起来，仍然是十二。"
+        },
+        {
+          "say": "两种拆法，都没有添减小兔子。"
+        },
+        {
+          "say": "你可以选自己容易看清的一种。"
+        },
+        {
+          "say": "先想凑谁，再决定从另一队分几只。"
+        }
+      ]
+    },
+    {
+      "key": "ferry",
+      "type": "interactive",
+      "title": "凑十摆渡站",
+      "page": "ferry",
+      "widgetType": "game",
+      "startImage": "background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "ferry-goal-1": "ferry-18",
+        "ferry-goal-2": "ferry-19",
+        "ferry-goal-3": "ferry-20",
+        "ferry-hint": "ferry-21",
+        "ferry-help": "ferry-22",
+        "ferry-praise": "ferry-23"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#phaser-goal"
+        },
+        {
+          "say": "这次用小船送小兔子过小河。"
+        },
+        {
+          "say": "右边的新家有十格，已经住着七只。"
+        },
+        {
+          "say": "还有三格空着，正好再住三只。"
+        },
+        {
+          "highlight": "#phaser-origin"
+        },
+        {
+          "say": "左边有五只，小船去接它们。"
+        },
+        {
+          "highlight": "#phaser-origin"
+        },
+        {
+          "highlight": "#phaser-controls"
+        },
+        {
+          "say": "船靠近小兔，它就会坐上船。"
+        },
+        {
+          "say": "按住方向箭头，让小船往箭头的方向走。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看，三只到了新家，十格正好满。"
+        },
+        {
+          "say": "左边留下的两只，也要算进总数。"
+        },
+        {
+          "say": "接多了，先回左岸，点弯箭头，把船上的兔子都放回，再重新接。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "现在换一队小兔，你来试着凑十。"
+        },
+        {
+          "say": "七加六。先把新家的七只凑成十。"
+        },
+        {
+          "say": "八加五。先把新家的八只凑成十。"
+        },
+        {
+          "say": "六加七。先把新家的六只凑成十。"
+        },
+        {
+          "say": "看看新家的空格，再决定接几只。"
+        },
+        {
+          "say": "每个空格住一只。接多了可以放回。"
+        },
+        {
+          "say": "十格补满了，剩下的小兔也保留着。"
+        }
+      ]
+    },
+    {
+      "key": "numberline",
+      "type": "slide",
+      "title": "把凑十变成两次跳跃",
+      "template": "picture-points",
+      "data": {
+        "title": "把凑十变成两次跳跃",
+        "picture": "line-example",
+        "points": [
+          "从7出发",
+          "先跳3格到10",
+          "再跳2格到12"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "回到老师演示的七加五。"
+        },
+        {
+          "say": "把三只换到七只那边，总数还是十二只。"
+        },
+        {
+          "say": "同一个七加五，也能画在数线上。"
+        },
+        {
+          "say": "下面一个小格，就是向前加一。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "从七出发，向右先走三格。"
+        },
+        {
+          "say": "八、九、十，正好走到十。"
+        },
+        {
+          "say": "五格还没有走完，只走了其中三格。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "五格分成三格和两格，还剩两格。"
+        },
+        {
+          "say": "从十再走两格，就到了十二。"
+        },
+        {
+          "say": "两段合起来还是五格，没有多走。"
+        },
+        {
+          "say": "数线也把先凑十、再加剩下的画出来了。"
+        }
+      ]
+    },
+    {
+      "key": "branch",
+      "type": "slide",
+      "title": "把两步画成枝形图",
+      "template": "picture-points",
+      "data": {
+        "title": "把两步画成枝形图",
+        "picture": "recap",
+        "points": [
+          "5分成3和2",
+          "7和3先合成10",
+          "再加剩下的2"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "这张图还是七加五，先看上面的五。"
+        },
+        {
+          "say": "五向下连着两条枝，分别指向三和二。"
+        },
+        {
+          "say": "这表示把五分成三和二，两部分都保留。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "沿着下面的连线，七和三先凑成十。"
+        },
+        {
+          "say": "二没有被移走，还要加在十的后面。"
+        },
+        {
+          "say": "所以十加二得十二，正好算完七加五。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "数线先走三格到十，再走两格到十二。"
+        },
+        {
+          "say": "枝形图和数线，都把五分成了三和二。"
+        }
+      ]
+    },
+    {
+      "key": "glider",
+      "type": "interactive",
+      "title": "数轴送信员",
+      "page": "glider",
+      "widgetType": "game",
+      "startImage": "background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "glider-goal-1": "glider-17",
+        "glider-goal-2": "glider-18",
+        "glider-goal-3": "glider-19",
+        "glider-hint": "glider-20",
+        "glider-help": "glider-21",
+        "glider-praise": "glider-22"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#phaser-origin"
+        },
+        {
+          "say": "小滑翔机要把信送到数线上的新家。"
+        },
+        {
+          "say": "它现在停在七，要向右走五格。"
+        },
+        {
+          "say": "先把五格分成三格和两格。"
+        },
+        {
+          "highlight": "#phaser-target"
+        },
+        {
+          "say": "第一跳先去十，因为七加三等于十。"
+        },
+        {
+          "highlight": "#phaser-origin"
+        },
+        {
+          "highlight": "#phaser-controls"
+        },
+        {
+          "say": "用左右箭头选落点，再点送出。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看，第一跳落在十，已经走了三格。"
+        },
+        {
+          "say": "后面还要走两格，才把五格走完。"
+        },
+        {
+          "say": "你来时，也先落在十，再走剩下的格。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "这次要走的格数换了，仍然先找到十。"
+        },
+        {
+          "say": "从七向右走六格。先到十，再走剩下的。"
+        },
+        {
+          "say": "从八向右走五格。分两跳送到新家。"
+        },
+        {
+          "say": "从六向右走七格。先凑到十，再走完。"
+        },
+        {
+          "say": "看看现在的起点，先想这一跳要去哪里。"
+        },
+        {
+          "say": "第一跳先到十，第二跳走还没走完的格。"
+        },
+        {
+          "say": "两跳合起来，正好走完要加的格数。"
+        }
+      ]
+    },
+    {
+      "key": "two-homes",
+      "type": "slide",
+      "title": "同一群小兔，换一种住法",
+      "template": "picture-points",
+      "data": {
+        "title": "同一群小兔，换一种住法",
+        "picture": "homes-one",
+        "points": [
+          "一共12只",
+          "两家都住小兔",
+          "先从1和11开始"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "十二只小兔找到了两间房子。"
+        },
+        {
+          "say": "我们想给它们安排不同的住法。"
+        },
+        {
+          "say": "这次说好，两间房都要住着小兔。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "先让左屋住一只，右屋就住十一只。"
+        },
+        {
+          "say": "把一只和十一只合起来，还是十二只。"
+        },
+        {
+          "say": "这只说明一种住法，还有别的吗？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "可以每次从右屋搬一只到左屋。"
+        },
+        {
+          "say": "左屋多一只，右屋就会少一只。"
+        },
+        {
+          "say": "小兔只是在搬家，没有新来的，也没走丢。"
+        },
+        {
+          "say": "我们按顺序记，就能少漏掉一些住法。"
+        }
+      ]
+    },
+    {
+      "key": "move-one",
+      "type": "slide",
+      "title": "搬一只，总数变了吗？",
+      "template": "picture-points",
+      "data": {
+        "title": "搬一只，总数变了吗？",
+        "picture": "homes-two",
+        "points": [
+          "左屋2只",
+          "右屋10只",
+          "合起来仍是12"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看这张新图，左屋现在是两只。"
+        },
+        {
+          "say": "因为从右屋搬来了一只，左屋多一。"
+        },
+        {
+          "say": "右屋原来十一只，现在就少了一只。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "十一少一是十，右屋还有十只。"
+        },
+        {
+          "say": "两只和十只合起来，仍然是十二只。"
+        },
+        {
+          "say": "搬去的那只，只能数在左屋一次。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "再搬一只，就会变成三只和九只。"
+        },
+        {
+          "say": "接着是四和八、五和七、六和六。"
+        },
+        {
+          "say": "两边一样多时，这一对只记一次。"
+        },
+        {
+          "say": "把两屋的数量交换，总数也不会改变。"
+        }
+      ]
+    },
+    {
+      "key": "one-more",
+      "type": "slide",
+      "title": "新来一只，和也跟着变",
+      "template": "picture-points",
+      "data": {
+        "title": "新来一只，和也跟着变",
+        "picture": "add-one",
+        "points": [
+          "左边的7不变",
+          "右边5变6",
+          "总数12变13"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "刚才搬家，总数一直没有变。"
+        },
+        {
+          "say": "这张图换了一种情况，右边新来一只。"
+        },
+        {
+          "say": "上面七只和五只，合起来是十二只。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "下面左边还是七只，一只也没动。"
+        },
+        {
+          "say": "右边由五只变成六只，是多了一只。"
+        },
+        {
+          "say": "这次不是从左边搬来，而是新来了。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "原来的十二只，加上新来的一只。"
+        },
+        {
+          "say": "所以七加六比七加五的结果多一。"
+        },
+        {
+          "say": "中间的总数，从十二变成了十三。"
+        },
+        {
+          "say": "一个加数不变，另一个多一，和也多一。"
+        }
+      ]
+    },
+    {
+      "key": "two-boxes",
+      "type": "slide",
+      "title": "只选两盒，刚好够用",
+      "template": "picture-points",
+      "data": {
+        "title": "只选两盒，刚好够用",
+        "picture": "packing",
+        "points": [
+          "需要14盏",
+          "选两盒合起来",
+          "不能多也不能少"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "十四只小兔，每只需要一盏小灯。"
+        },
+        {
+          "say": "图里有三盒，每一盒的数量都摆出来了。"
+        },
+        {
+          "say": "我们只拿两盒，还要正好十四盏。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "五盏和七盏合起来是十二盏，还不够。"
+        },
+        {
+          "say": "七盏和九盏合起来是十六盏，又多了。"
+        },
+        {
+          "say": "再试五盏和九盏，合起来是多少？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "可以把五分成一和四，先让九凑十。"
+        },
+        {
+          "say": "十再加四，就是十四，正好够用。"
+        },
+        {
+          "say": "所以选五盏和九盏这两盒。"
+        },
+        {
+          "say": "选完还要加起来核对，不能只看某一盒。"
+        }
+      ]
+    },
+    {
+      "key": "check-1",
+      "type": "quiz",
+      "title": "换一群小兔再试试",
+      "intro": [
+        "听清问题，再点一张图。"
+      ],
+      "questions": [
+        {
+          "id": "new-total",
+          "question": "八只和六只合起来，哪张图的总数一样？",
+          "skill": "两群合计",
+          "answer": [
+            "A"
+          ],
+          "analysis": "八加六可以先把八凑成十，六分成二和四，十加四是十四。",
+          "visual": {
+            "kind": "asset",
+            "image": "q1-stem",
+            "alt": "题目数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-a",
+                "alt": "数量或步骤图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-b",
+                "alt": "数量或步骤图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-c",
+                "alt": "数量或步骤图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "new-split",
+          "question": "五只和八只。哪张移动图把五只正好凑成十？",
+          "skill": "拆分凑十",
+          "answer": [
+            "B"
+          ],
+          "analysis": "五还差五到十，从八只中移来五只，还剩三只。",
+          "visual": {
+            "kind": "asset",
+            "image": "q2-stem",
+            "alt": "题目数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-a",
+                "alt": "数量或步骤图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-b",
+                "alt": "数量或步骤图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-c",
+                "alt": "数量或步骤图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "alternate-split",
+          "question": "九只和六只。想先把九凑成十，六要怎样分？",
+          "skill": "理解另一种拆分",
+          "answer": [
+            "C"
+          ],
+          "analysis": "九只还缺一只，六分成一和五，先九加一，再加剩下的五。",
+          "visual": {
+            "kind": "asset",
+            "image": "q3-stem",
+            "alt": "题目数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-a",
+                "alt": "数量或步骤图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-b",
+                "alt": "数量或步骤图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-c",
+                "alt": "数量或步骤图3"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "check-2",
+      "type": "quiz",
+      "title": "看看移动和跳跃",
+      "intro": [
+        "听清问题，再点一张图。"
+      ],
+      "questions": [
+        {
+          "id": "two-jumps",
+          "question": "从八向右走七格，先到十。哪张两跳图是对的？",
+          "skill": "数线分步",
+          "answer": [
+            "B"
+          ],
+          "analysis": "八到十走了两格，七格还剩五格，从十再走五格到十五。",
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-a",
+                "alt": "数量或步骤图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-b",
+                "alt": "数量或步骤图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-c",
+                "alt": "数量或步骤图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "move-conservation",
+          "question": "十四只住两屋。从右屋搬一只到左屋，哪张图对？",
+          "skill": "有序分配与和不变",
+          "answer": [
+            "A"
+          ],
+          "analysis": "左屋三只多一只成为四只，右屋十一只少一只成为十只，总数仍是十四只。",
+          "visual": {
+            "kind": "asset",
+            "image": "q5-stem",
+            "alt": "题目数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-a",
+                "alt": "数量或步骤图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-b",
+                "alt": "数量或步骤图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "q5-c",
+                "alt": "数量或步骤图3"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "check-3",
+      "type": "quiz",
+      "title": "用规律解决新问题",
+      "intro": [
+        "听清问题，再点一张图。"
+      ],
+      "questions": [
+        {
+          "id": "fixed-change",
+          "question": "九加六得十五。九不变，六变成七，结果是哪张数量图？",
+          "skill": "固定一个加数观察变化",
+          "answer": [
+            "C"
+          ],
+          "analysis": "一个加数九不变，另一个加数由六增加到七，总数也比十五多一，是十六。",
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-a",
+                "alt": "数量或步骤图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-b",
+                "alt": "数量或步骤图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-c",
+                "alt": "数量或步骤图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "exact-two-boxes",
+          "question": "需要十八盏小灯，只拿两盒。哪两盒刚好够？",
+          "skill": "恰好够用的两件组合",
+          "answer": [
+            "B"
+          ],
+          "analysis": "八盏和十盏合起来是十八盏，正好够用。七加十是十七，七加八是十五，都不够。",
+          "visual": {
+            "kind": "asset",
+            "image": "q7-stem",
+            "alt": "题目数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "q7-a",
+                "alt": "数量或步骤图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "q7-b",
+                "alt": "数量或步骤图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "q7-c",
+                "alt": "数量或步骤图3"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "take-home",
+      "type": "slide",
+      "title": "把办法带回家",
+      "template": "picture-points",
+      "data": {
+        "title": "把办法带回家",
+        "picture": "recap",
+        "points": [
+          "先凑十，再加剩下的",
+          "分两步，数量不漏算",
+          "搬家和新来不一样"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "title"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先把一队凑成十，再加另一队剩下的。"
+        },
+        {
+          "say": "也能换个起点凑十，总数仍然相同。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "数线先跳到十，再跳还没走完的格。"
+        },
+        {
+          "say": "分两步时，两段合起来要等于原来的步数。"
+        },
+        {
+          "say": "分小兔住两屋，可以按顺序慢慢找住法。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "搬一只，一边多一、一边少一，总数不变。"
+        },
+        {
+          "say": "如果是新来一只，总数才跟着多一。"
+        },
+        {
+          "say": "回家拿十一件小物品，和家人试着分两组。"
+        },
+        {
+          "say": "每换一种分法，就说一说加法算式。"
+        },
+        {
+          "say": "能不能讲清为什么，请家人帮忙观察。"
+        }
+      ]
+    }
+  ]
+}

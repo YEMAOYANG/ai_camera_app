@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "mira.courseware.phonics-audio-preflight.v1",
+  "status": "not_dispatched",
+  "selectedSource": null,
+  "sourcePolicy": "优先核对确有权限的本仓库已审听普通话原生范音，再逐项对比要读的韵母、音节、声调、自然停顿、声源与 SHA。历史发布标识缺少实际范音绑定，不复用；普通话合成念字母或单字的结果不能先记读准。",
+  "recordings": [
+    {
+      "target": "ie、üe、er；ye、yue 的独立音和各四声",
+      "kind": "phonics-model",
+      "currentEvidence": "尚无本课已知合规录音字节或实际可复核 WAV，待比对经过人工听辨的合格原音，不提交未知旧请求。"
+    },
+    {
+      "target": "例词、题干、步骤、图题反馈与课后一齐读",
+      "kind": "ordinary-lesson-narration",
+      "currentEvidence": "编辑源候选。以自然汉字词语表述，配音前须经过完整独审，未曾发送。"
+    },
+    {
+      "target": "学习朗读、听辨后表达与纸笔",
+      "kind": "manual-performance",
+      "currentEvidence": "画面和点击可观测辨认或匹配。实际读准、写对只能由真实听众或观察者核验。"
+    }
+  ],
+  "priorEdition": {
+    "node": "u4-l3",
+    "contentKey": "1ff9ff4cfb5c41a56c361eea084a8d270fec091cdbe1dde2faad7579092d8557",
+    "reusable": false,
+    "reason": "只查到已发布身份，找不到可编辑作者原稿或可定位的音频、作者双证。"
+  },
+  "sourceDraftSha256": "555085cfc6fe47640370e7e33a80f7f10caedcf7909a303ca4d8a57a42cbc24f",
+  "pendingAssetBindings": [
+    "coast-intro",
+    "mouth-ie",
+    "mouth-ue-er",
+    "tone-paths",
+    "keep-or-drop",
+    "whole-syllables",
+    "writing-grid",
+    "snow-reading",
+    "four-bends-board",
+    "letter-track-setting",
+    "moon",
+    "earphones",
+    "plum",
+    "snow",
+    "night",
+    "stream",
+    "school-road",
+    "bubble-coast"
+  ],
+  "requiredPronunciationLandingScenes": [
+    "ie-mouth",
+    "ue-er-mouth",
+    "tone-lanes",
+    "blend-track",
+    "whole-card",
+    "rhythm-bubble"
+  ],
+  "compilableForFormalUse": false
+}

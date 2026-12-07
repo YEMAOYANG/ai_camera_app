@@ -15,11 +15,14 @@ import tempfile
 
 from courseware.tools import game_audio
 from courseware.tools import verify_action_context
+from courseware.tools import verify_assessment_context as assessment
 from courseware.tools import verify_playback_context, verify_linked_context
 from courseware.tools.check import body_hash, valid_objectives
 
 
 VERIFIER_MODEL = 'gpt-6.1-terra'
+GEMINI_VERIFIER_MODEL = 'gemini-pro'
+APPROVED_VERIFIER_MODELS = (VERIFIER_MODEL, GEMINI_VERIFIER_MODEL)
 VERIFIER_EFFORT = 'low'
 PROMPT = Path(__file__).parent / 'prompts' / 'verify.v1.md'
 ANALYSIS_PROMPT = Path(__file__).parent / 'prompts' / 'verify_analysis.v1.md'
@@ -237,6 +240,37 @@ def _compact_playback_prompt(kind, batch):
 
 
 def _request(kind, batch, notes, *, images=(), narration=None, speech_context_version=0):
+    if any('officialMaterial' in item for item in batch):
+        if kind != 'speech' or speech_context_version != 3:
+            raise ValueError('Official material requires ordinary context-v3 speech')
+        from courseware.tools import verify_official_material_supplement as official
+        clean = deepcopy(batch)
+        for item in clean:
+            item.pop('officialMaterial', None)
+            if 'pictures' in item:
+                item['pictures'] = [p for p in item['pictures'] if official.MARKER not in p]
+        request = _request(kind, clean, notes, images=images, narration=narration,
+                           speech_context_version=speech_context_version)
+        request['items'] = batch
+        request['officialMaterialVersion'] = next(item['officialMaterial']['version'] for item in batch
+                                                  if 'officialMaterial' in item)
+        request['prompt'] += official.prompt(batch)
+        return request
+    if any('authoredContextLinks' in item for item in batch):
+        if kind != 'speech' or speech_context_version != 3:
+            raise ValueError('Authored context links require context-v3 ordinary speech')
+        from courseware.tools import verify_authored_context_links as authored
+        clean = deepcopy(batch)
+        for item in clean:
+            item.pop('authoredContextLinks', None)
+            if 'pictures' in item:
+                item['pictures'] = [p for p in item['pictures'] if authored.PICTURE_MARKER not in p]
+        request = _request(kind, clean, notes, images=images, narration=narration,
+                           speech_context_version=speech_context_version)
+        request['items'] = batch
+        request['authoredContextLinksVersion'] = 1
+        request['prompt'] += authored.prompt(batch)
+        return request
     if any('runtimeSupplement' in item for item in batch):
         if kind not in ('speech', 'teaching') or speech_context_version != 3:
             raise ValueError('Runtime supplements require context-v3 speech or teaching')
@@ -265,6 +299,10 @@ def _request(kind, batch, notes, *, images=(), narration=None, speech_context_ve
         prompt = prompt.replace('$NARRATION', json.dumps(narration, ensure_ascii=False))
     prompt_items = _compact_playback_prompt(kind, batch) if speech_context_version in (2, 3) and kind in ('speech', 'teaching') else batch
     prompt = prompt.replace('$KIND', kind).replace('$ITEMS', json.dumps(prompt_items, ensure_ascii=False, sort_keys=True))
+    if any(assessment.FIELD in item for item in batch):
+        if kind != 'teaching' or speech_context_version != 3:
+            raise ValueError('Teaching assessment needs context-v3 teaching')
+        prompt += '\n\n' + assessment.PROMPT.read_text(encoding='utf-8')
     request = {'kind': kind, 'items': batch, 'prompt': prompt, 'images': list(images)}
     if speech_context_version and (kind == 'speech' or kind == 'teaching' and speech_context_version in (2, 3)):
         request['speechContextVersion'] = speech_context_version
@@ -272,13 +310,20 @@ def _request(kind, batch, notes, *, images=(), narration=None, speech_context_ve
 
 
 def build_requests(body, notes, *, batch_size=40, media=None, teaching=False, check_files=True, strict_media=False,
-                   speech_context_version=0, runtime_supplement=None):
+                   speech_context_version=0, runtime_supplement=None, assessment_goal=None):
     if type(batch_size) is not int or batch_size < 1:
         raise ValueError('batch_size must be a positive integer')
+    if assessment_goal is not None and not teaching:
+        raise ValueError('Teaching assessment needs a teaching review')
     teaching_items = _teaching_review_items(body, notes, speech_context_version) if teaching else []
+    review_items = _items(body, speech_context_version=speech_context_version)
+    if assessment_goal is not None:
+        if speech_context_version != 3:
+            raise ValueError('Teaching assessment needs context-v3 teaching')
+        assessment.enrich(teaching_items, body, review_items[1], assessment_goal)
     requests = []
     for kind, items in zip(('speech', 'question_solve', 'question_analysis'),
-                           _items(body, speech_context_version=speech_context_version)):
+                           review_items):
         size = min(batch_size, 4) if kind != 'speech' else batch_size
         for start in range(0, len(items), size):
             batch = items[start:start + size]
@@ -291,7 +336,9 @@ def build_requests(body, notes, *, batch_size=40, media=None, teaching=False, ch
         images = []
         if speech_context_version in (2, 3):
             teaching_items, images = _picture_batch(teaching_items, media, check_files=check_files,
-                                                    strict_media=strict_media, deduplicate=True)
+                                                    strict_media=strict_media or assessment_goal is not None, deduplicate=True)
+        if assessment_goal is not None and check_files:
+            assessment.check_files(teaching_items, images)
         requests.append(_request('teaching', teaching_items, notes, images=images,
                                  narration=_narration(body, speech_context_version=speech_context_version),
                                  speech_context_version=speech_context_version))
@@ -420,7 +467,12 @@ def build_receipt(body, notes, requests, verdicts, stored_answers, *, model, eff
         requests = runtime.plain_requests(requests, runtime_supplement, body, notes)
     version = _request_context_version(requests)
     speeches, questions, analyses = _items(body, speech_context_version=version)
+    annotated = [item['id'] for request in requests for item in request['items'] if assessment.FIELD in item]
+    if len(annotated) > 1:
+        raise ValueError('Teaching assessment needs one reviewed goal')
     goals = _teaching_review_items(body, notes, version) if any(request['kind'] == 'teaching' for request in requests) else []
+    if annotated:
+        assessment.enrich(goals, body, questions, annotated[0])
     expected = {'speech': speeches, 'question_solve': questions, 'question_analysis': analyses, 'teaching': goals}
     offsets = dict.fromkeys(expected, 0)
     for request in requests:
@@ -547,17 +599,28 @@ def verification_from_evidence(body, notes, requests, answers, evidence, *, mode
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('body', 'notes', 'out'):
+    for name in ('body', 'notes'):
         parser.add_argument('--' + name, required=True)
+    parser.add_argument('--out')
     parser.add_argument('--media')
     parser.add_argument('--runtime-supplement', type=Path,
                         help='opt-in bound private runtime bundle for selected context-v3 speech/goals')
+    parser.add_argument('--authored-context-links', type=Path,
+                        help='bound earlier-scene authoring references; not runtime evidence')
     parser.add_argument('--model', default=VERIFIER_MODEL)
     parser.add_argument('--effort', default=VERIFIER_EFFORT)
     parser.add_argument('--jobs', type=int, choices=(1, 2), default=1,
                         help='run independent verifier requests concurrently, returning verdicts in request order')
     parser.add_argument('--no-retry', action='store_true',
                         help='invoke the model once per request when running a new review')
+    parser.add_argument('--dispatch-journal-config', type=Path,
+                        help='pin a fresh context-v3 plan and earlier journals; reuse exact settled '
+                             'batches and persist first-only requests before dispatch')
+    quiz = parser.add_mutually_exclusive_group()
+    quiz.add_argument('--emit-quiz-journal-plan', action='store_true',
+                      help='print the canonical first-review quiz partition without making model calls')
+    quiz.add_argument('--quiz-journal-only', action='store_true',
+                      help='dispatch the pinned quiz partition into its journal, without emitting a G7 receipt')
     parser.add_argument('--speech-context-version', type=int, choices=(0, 1, 2, 3),
                         help='new reviews default to v3 linked ordered playback/visual teaching context; '
                              'recorded evidence always replays its original input policy')
@@ -566,8 +629,31 @@ def main():
                                   help='save authentic model verdicts for the identical lesson after audio binding')
     evidence_options.add_argument('--reuse-evidence', type=Path,
                                   help='validate and reuse recorded model verdicts without a second model call')
+    parser.add_argument('--export-requests', type=Path,
+                        help='export canonical verifier requests and input hash to JSON without invoking codex exec')
+    parser.add_argument('--verdicts-file', type=Path,
+                        help='validate per-request JSON responses from an external independent verifier (e.g. gemini-pro)')
     args = parser.parse_args()
     try:
+        quiz_mode = args.emit_quiz_journal_plan or args.quiz_journal_only
+        if args.export_requests is not None:
+            if args.out or args.reuse_evidence or args.verdicts_file or quiz_mode or args.dispatch_journal_config:
+                raise ValueError('--export-requests cannot be combined with review execution or replay flags')
+        elif quiz_mode:
+            if (args.out or args.save_evidence or args.reuse_evidence or args.runtime_supplement
+                    or args.authored_context_links or args.jobs != 1 or args.verdicts_file
+                    or args.speech_context_version not in (None, CURRENT_CONTEXT_VERSION)
+                    or bool(args.dispatch_journal_config) != args.quiz_journal_only):
+                raise ValueError('Quiz journaling needs a plain context-v3 plan, one worker, and a pinned '
+                                 'config only for dispatch; receipt and evidence outputs are unavailable')
+        elif not args.out:
+            parser.error('--out is required for a complete review or replay')
+        if args.dispatch_journal_config is not None and (
+                args.reuse_evidence or args.authored_context_links
+                or args.jobs != 1 or args.speech_context_version not in (None, CURRENT_CONTEXT_VERSION)
+                or (not args.save_evidence and not args.quiz_journal_only)):
+            raise ValueError('The verification journal requires a new context-v3 review, '
+                             'one worker and a new --save-evidence path')
         body = json.loads(Path(args.body).read_text(encoding='utf-8'))
         if 'stage' not in body and 'body' in body and 'lines' in body:
             body = body['body']
@@ -576,6 +662,9 @@ def main():
         from courseware.tools import verify_runtime_supplement as runtime
         supplement = (runtime.install(runtime.load_bundle(args.runtime_supplement, body, notes), Path(media).resolve().parent)
                       if args.runtime_supplement is not None else None)
+        if args.authored_context_links is not None:
+            from courseware.tools import verify_authored_context_links as authored
+            supplement = authored.load(args.authored_context_links, body, notes, media, supplement)
         answers = {q['id']: q['answer'] for scene in body.get('scenes', []) if scene.get('type') == 'quiz'
                    for q in scene.get('content', {}).get('questions', [])}
         if args.reuse_evidence:
@@ -602,13 +691,60 @@ def main():
         else:
             context_version = CURRENT_CONTEXT_VERSION if args.speech_context_version is None else args.speech_context_version
             requests = build_requests(body, notes, media=media, teaching=True,
+                                      strict_media=args.dispatch_journal_config is not None or quiz_mode,
                                       speech_context_version=context_version, runtime_supplement=supplement)
+            if args.export_requests is not None:
+                exported = {
+                    'schemaVersion': 'mira.courseware.verification-requests.v1',
+                    'inputSha256': evidence_input_hash(body, requests),
+                    'speechContextVersion': context_version,
+                    'requests': [
+                        {
+                            'index': idx,
+                            'kind': req['kind'],
+                            'prompt': req['prompt'],
+                            'images': list(req.get('images', ())),
+                            'schema': _schema(req['kind']),
+                            'items': req['items'],
+                        }
+                        for idx, req in enumerate(requests)
+                    ],
+                }
+                args.export_requests.write_text(json.dumps(exported, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+                print(json.dumps({'exportedRequests': len(requests), 'inputSha256': exported['inputSha256']}, ensure_ascii=False))
+                return 0
+            if quiz_mode:
+                from courseware.tools import verify_dispatch_preflight as guard
+                options = {'model': args.model, 'effort': args.effort}
+                if args.emit_quiz_journal_plan:
+                    plan = guard.quiz_plan(args.body, args.notes, body, requests, **options)
+                    print(json.dumps(plan, ensure_ascii=False))
+                else:
+                    count = guard.run_guarded_quiz(args.dispatch_journal_config, args.body, args.notes, body,
+                                                   requests, runner=default_runner, **options)
+                    print(json.dumps({'journaledQuizBatches': count}))
+                return 0
             if args.save_evidence and (args.save_evidence.exists() or args.save_evidence.resolve() == Path(args.out).resolve()):
                 raise ValueError('Verification evidence requires a new file distinct from the receipt')
-            input_hash = evidence_input_hash(body, requests) if args.save_evidence else None
-            runner_options = {'runner': partial(default_runner, attempts=1)} if args.no_retry else {}
-            verdicts = run_requests(requests, model=args.model, effort=args.effort, jobs=args.jobs,
-                                    **runner_options)
+            input_hash = evidence_input_hash(body, requests) if args.save_evidence or args.verdicts_file else None
+            if args.verdicts_file is not None:
+                raw_payload = json.loads(args.verdicts_file.read_text(encoding='utf-8'))
+                if isinstance(raw_payload, dict) and 'inputSha256' in raw_payload:
+                    if raw_payload['inputSha256'] != input_hash:
+                        raise ValueError('External verifier verdicts inputSha256 does not match current requests')
+                responses = raw_payload['responses'] if isinstance(raw_payload, dict) and 'responses' in raw_payload else raw_payload
+                if not isinstance(responses, list) or len(responses) != len(requests):
+                    raise ValueError('External verifier responses must match the exact number of requests')
+                verdicts = [verdict for request, response in zip(requests, responses) for verdict in _validate(request, response)]
+            elif args.dispatch_journal_config is None:
+                runner_options = {'runner': partial(default_runner, attempts=1)} if args.no_retry else {}
+                verdicts = run_requests(requests, model=args.model, effort=args.effort, jobs=args.jobs,
+                                        **runner_options)
+            else:
+                from courseware.tools import verify_dispatch_preflight
+                verdicts = verify_dispatch_preflight.run_guarded(
+                    args.dispatch_journal_config, args.body, args.notes, body, requests,
+                    model=args.model, effort=args.effort, runner=default_runner)
             ran_at = datetime.now(timezone.utc).isoformat()
             receipt = build_receipt(body, notes, requests, verdicts, answers, model=args.model,
                                     effort=args.effort, ran_at=ran_at, runtime_supplement=supplement)

@@ -63,6 +63,35 @@ class SilentSourceProjectionTests(unittest.TestCase):
             self.prepare()
         self.assertEqual((self.work / 'draft.json').read_bytes(), before)
 
+    def test_quiz_requires_the_real_first_question_and_keeps_frozen_image_choices(self):
+        source = self.source / 'lesson.json'
+        lesson = json.loads(source.read_bytes())
+        quiz = next(item for item in lesson['scenes'] if item['type'] == 'quiz')
+        first = quiz['questions'][0]
+        for option in first['options'].values():
+            option['visual'] = {'kind': 'asset', 'image': 'picture', 'alt': option['label']}
+        source.write_text(json.dumps(lesson))
+        draft = build.prepare(self.source, self.work, stage_id='fixture-source', now_ms=123)
+        quiz_id, question_id = 'scene-' + quiz['key'], first['id']
+        with self.assertRaisesRegex(ValueError, 'first question'):
+            self.prepare((quiz_id,), quiz_question=(quiz_id, 'incorrect-question'))
+        with self.assertRaisesRegex(ValueError, 'existing slide/game'):
+            self.prepare((quiz_id,))
+        payload, snapshot = self.prepare((quiz_id,), quiz_question=(quiz_id, question_id))
+        self.assertTrue(preview.unchanged(snapshot))
+        projected = next(scene for scene in payload['classroom']['scenes'] if scene['id'] == quiz_id)
+        actual = projected['content']['questions'][0]
+        self.assertNotIn('answer', actual)
+        self.assertNotIn('questionAudioUrl', actual)
+        self.assertEqual(payload['cases'][0]['questionId'], question_id)
+        self.assertEqual(payload['cases'][0]['sourceContentSha256'], preview.digest(preview.canonical(
+            next(scene['content'] for scene in draft['body']['scenes'] if scene['id'] == quiz_id))))
+        refs = {row['path']: row for row in payload['release']['media']}
+        for visual in actual['optionVisuals'].values():
+            self.assertEqual(visual['kind'], 'image')
+            self.assertIn(visual['src'], refs)
+            self.assertTrue(visual['src'].startswith('/api/classroom-media/' + payload['classroom']['id'] + '/media/'))
+
     def test_finished_work_may_omit_unreferenced_registered_picture(self):
         lesson_file = self.source / 'lesson.json'
         lesson = json.loads(lesson_file.read_bytes())

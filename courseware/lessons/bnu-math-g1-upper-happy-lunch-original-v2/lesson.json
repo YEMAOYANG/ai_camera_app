@@ -1,0 +1,789 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "快乐的午餐",
+  "description": "用一一对应比较十以内的两组或三组数量。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用操场图示教一年级孩子看清比较的基准。"
+    }
+  },
+  "images": {
+    "cup-v1": {
+      "file": "assets/cup-v1.png"
+    },
+    "cup-v2": {
+      "file": "assets/cup-v2.png"
+    },
+    "cup-v3": {
+      "file": "assets/cup-v3.png"
+    },
+    "dish-2": {
+      "file": "assets/dish-2.png"
+    },
+    "dish-3": {
+      "file": "assets/dish-3.png"
+    },
+    "dish-4": {
+      "file": "assets/dish-4.png"
+    },
+    "dish-5": {
+      "file": "assets/dish-5.png"
+    },
+    "dish-6": {
+      "file": "assets/dish-6.png"
+    },
+    "eq-plate-2": {
+      "file": "assets/eq-plate-2.png"
+    },
+    "eq-plate-4": {
+      "file": "assets/eq-plate-4.png"
+    },
+    "eq-plate-6": {
+      "file": "assets/eq-plate-6.png"
+    },
+    "few-spoon-2": {
+      "file": "assets/few-spoon-2.png"
+    },
+    "few-spoon-4": {
+      "file": "assets/few-spoon-4.png"
+    },
+    "few-spoon-6": {
+      "file": "assets/few-spoon-6.png"
+    },
+    "kits-a": {
+      "file": "assets/kits-a.png"
+    },
+    "kits-b": {
+      "file": "assets/kits-b.png"
+    },
+    "kits-c": {
+      "file": "assets/kits-c.png"
+    },
+    "more-cup-2": {
+      "file": "assets/more-cup-2.png"
+    },
+    "more-cup-4": {
+      "file": "assets/more-cup-4.png"
+    },
+    "more-cup-6": {
+      "file": "assets/more-cup-6.png"
+    },
+    "order-meal": {
+      "file": "assets/order-meal.png"
+    },
+    "person-pairs": {
+      "file": "assets/person-pairs.png"
+    },
+    "plate-4": {
+      "file": "assets/plate-4.png"
+    },
+    "plate-5": {
+      "file": "assets/plate-5.png"
+    },
+    "plate-6": {
+      "file": "assets/plate-6.png"
+    },
+    "pup-4": {
+      "file": "assets/pup-4.png"
+    },
+    "pup-5": {
+      "file": "assets/pup-5.png"
+    },
+    "pup-6": {
+      "file": "assets/pup-6.png"
+    },
+    "seat-2": {
+      "file": "assets/seat-2.png"
+    },
+    "seat-3": {
+      "file": "assets/seat-3.png"
+    },
+    "seat-4": {
+      "file": "assets/seat-4.png"
+    },
+    "seat-5": {
+      "file": "assets/seat-5.png"
+    },
+    "seat-6": {
+      "file": "assets/seat-6.png"
+    },
+    "shoes-2": {
+      "file": "assets/shoes-2.png"
+    },
+    "shoes-3": {
+      "file": "assets/shoes-3.png"
+    },
+    "shoes-4": {
+      "file": "assets/shoes-4.png"
+    },
+    "show-equal": {
+      "file": "assets/show-equal.png"
+    },
+    "show-less": {
+      "file": "assets/show-less.png"
+    },
+    "show-more": {
+      "file": "assets/show-more.png"
+    },
+    "table-counts-a": {
+      "file": "assets/table-counts-a.png"
+    },
+    "table-counts-b": {
+      "file": "assets/table-counts-b.png"
+    },
+    "table-counts-c": {
+      "file": "assets/table-counts-c.png"
+    },
+    "lunch-scene": {
+      "file": "assets/lunch-scene.png"
+    },
+    "pantry-background": {
+      "file": "assets/pantry-background.png"
+    },
+    "pond-background": {
+      "file": "assets/pond-background.png"
+    },
+    "boat": {
+      "file": "assets/boat.png"
+    },
+    "lunch-sticker": {
+      "file": "assets/lunch-sticker.png"
+    }
+  },
+  "scenes": [
+    {
+      "type": "slide",
+      "key": "p01",
+      "title": "每位客人摆一份",
+      "template": "picture-points",
+      "data": {
+        "title": "每位客人摆一份",
+        "picture": "lunch-scene",
+        "points": [
+          "准备午餐",
+          "每位先配一个"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "小松鼠在林边准备午饭。我们来看看桌边。"
+        },
+        {
+          "say": "你能一个一个指给我看，有几位小客人吗？"
+        },
+        {
+          "say": "今天要给每位小客人摆一个盘子。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "如果给同一位摆两个，可能有人没分到。"
+        },
+        {
+          "say": "所以先配好一位，再转向下一位。"
+        },
+        {
+          "say": "都分过以后，看看有没有客人没分到。"
+        }
+      ]
+    },
+    {
+      "type": "slide",
+      "key": "p02",
+      "title": "六位客人，盘子刚刚好",
+      "template": "title-picture",
+      "data": {
+        "title": "六位客人，盘子刚刚好",
+        "picture": "table-counts-a"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图上排是小客人，下排是盘子。"
+        },
+        {
+          "say": "从左边第一列看。一个客人配一个盘子。"
+        },
+        {
+          "say": "第二列再配一对。前面的盘子已经分出去了。"
+        },
+        {
+          "say": "把后面的也一列一列配到最右边。"
+        },
+        {
+          "say": "每位客人都配上了，也没多出一个盘子。"
+        },
+        {
+          "say": "六位客人配六个盘子，一样多，正好够。"
+        }
+      ]
+    },
+    {
+      "type": "interactive",
+      "key": "p03",
+      "title": "把同样多的图卡配在一起",
+      "page": "lunch-tiles",
+      "widgetType": "courseware",
+      "startImage": "lunch-sticker",
+      "gameAudio": {
+        "tile-start": "p03-12",
+        "tile-step": "p03-13",
+        "tile-hint": "p03-14",
+        "tile-help": "p03-15",
+        "tile-win": "p03-16"
+      },
+      "gameAudioVersion": 2,
+      "script": [
+        {
+          "say": "先看下落的盘子卡，再看底排的客人卡。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "落下来的卡上有两个盘子。底排哪张卡也是两个？"
+        },
+        {
+          "say": "每个小客人配一个盘子。两个都配上，这一组刚刚好。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用箭头移到贴着客人卡的空格，再按落下键。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才两个盘子和两个客人配成一对。两张图卡都消去了。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你了。先看盘子有几个，再找一样多的客人。"
+        },
+        {
+          "say": "把盘子卡落在客人数一样多的图卡旁边。"
+        },
+        {
+          "say": "还有别的客人没有配到。找和当前盘子一样多的客人。"
+        },
+        {
+          "say": "先找盘子卡，再逐个和客人卡对一遍。"
+        },
+        {
+          "say": "把卡移到匹配图卡的左右邻格，有空位再落下。"
+        },
+        {
+          "say": "每张客人卡都配到了同样多的盘子。"
+        }
+      ]
+    },
+    {
+      "type": "slide",
+      "key": "p04",
+      "title": "勺子不够，杯子有剩",
+      "template": "title-picture",
+      "data": {
+        "title": "勺子不够，杯子有剩",
+        "picture": "table-counts-b"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "还是每位小客人配一把勺。"
+        },
+        {
+          "say": "从左边配。头五列，每位客人都有一把。"
+        },
+        {
+          "say": "看最右边的客人。它下面没有勺子。"
+        },
+        {
+          "say": "没人拿了两把，都分过一遍还是差一把。"
+        },
+        {
+          "say": "勺子比客人少一把，这时就说不够。"
+        },
+        {
+          "say": "给最右边添一把，刚才空着的那列就配齐了。"
+        }
+      ]
+    },
+    {
+      "type": "slide",
+      "key": "p05",
+      "title": "杯子够用，多一个",
+      "template": "title-picture",
+      "data": {
+        "title": "杯子够用，多一个",
+        "picture": "table-counts-c"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "白天吃午饭，还要给每位客人一个杯。"
+        },
+        {
+          "say": "用刚才的配法，从最左边一列列配过去。"
+        },
+        {
+          "say": "每位客人都有杯，客人这排全都配上了。"
+        },
+        {
+          "say": "再看下排的右端，一个杯的上面没有客人。"
+        },
+        {
+          "say": "多出的杯还是杯，不能把它再配给别人。"
+        },
+        {
+          "say": "杯比人多一个。够用了，但还有一个剩下。"
+        }
+      ]
+    },
+    {
+      "type": "slide",
+      "key": "p06",
+      "title": "三种餐具，比最多和最少",
+      "template": "title-picture",
+      "data": {
+        "title": "三种餐具，比最多和最少",
+        "picture": "order-meal"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图的最上排是杯子，中间是盘子。"
+        },
+        {
+          "say": "最下排是勺子。三排的左端都对齐了。"
+        },
+        {
+          "say": "从第一列开始，一列一列看三排。"
+        },
+        {
+          "say": "到第五列，最下排最后一把勺出现了。"
+        },
+        {
+          "say": "再看右端。盘子多出一列，杯还多一列。"
+        },
+        {
+          "say": "杯子最多，勺子最少，盘子的数量在中间。"
+        }
+      ]
+    },
+    {
+      "type": "interactive",
+      "key": "p07",
+      "title": "开艇找有剩余的图卡",
+      "page": "lunch-bubbles",
+      "widgetType": "courseware",
+      "startImage": "lunch-sticker",
+      "gameAudio": {
+        "find-equal": "p07-12",
+        "find-few": "p07-13",
+        "find-more": "p07-14",
+        "boat-hint": "p07-15",
+        "boat-help": "p07-16",
+        "boat-win": "p07-17"
+      },
+      "gameAudioVersion": 2,
+      "script": [
+        {
+          "say": "先看图上排的客人，再看下排的餐具。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "左右两张图都从同一列开始配。一位客人配一件餐具。"
+        },
+        {
+          "say": "找刚好够的图。每位都有，也没有多出来。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "左右键移艇对准图卡，再按圆圈发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚捕到的图中，每一列都配上了。这张图是刚好够。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你了。先看哪一边有没配上的，再移动开船。"
+        },
+        {
+          "say": "找餐具刚刚好够的图。每列都配上。"
+        },
+        {
+          "say": "找餐具不够的图。看谁这一列没有餐具。"
+        },
+        {
+          "say": "找餐具多出一个的图。看餐具这一排右边多出的一个。"
+        },
+        {
+          "say": "别看每个图案有多大。沿着每列找对应的一件。"
+        },
+        {
+          "say": "先看没配上的一边，再把小艇移到那张图的下方。"
+        },
+        {
+          "say": "你用有没有剩余的物品，分清刚好、不够和有多。"
+        }
+      ]
+    },
+    {
+      "type": "slide",
+      "key": "p08",
+      "title": "每人一双，按整双来配",
+      "template": "title-picture",
+      "data": {
+        "title": "每人一双，按整双来配",
+        "picture": "person-pairs"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "现在帮小朋友拿筷子。每人要一双。"
+        },
+        {
+          "say": "图上两根靠在一起，合看成一双筷子。"
+        },
+        {
+          "say": "第一列一位小朋友配一双。后面的也一样。"
+        },
+        {
+          "say": "数人的时候按个数，数筷子时按双数。"
+        },
+        {
+          "say": "四位小朋友配四双，两边都没有剩余。"
+        },
+        {
+          "say": "换成画图，还可以给每顶帽子画一个方块。"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "key": "p09",
+      "title": "午餐小检查",
+      "intro": [
+        "先听题，再看每幅图想一想怎样一对一地配。"
+      ],
+      "questions": [
+        {
+          "id": "plates-for-five",
+          "question": "五位小客人坐下了。选一张盘子卡，每位一个，刚刚好。",
+          "skill": "逐一配成一样多",
+          "answer": [
+            "B"
+          ],
+          "analysis": "给五位客人每位一个盘子，五个都用上。四个不够，六个还会多一个。",
+          "options": {
+            "A": {
+              "label": "第1幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "plate-4",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "第2幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "plate-5",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "第3幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "plate-6",
+                "alt": "选项图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "cup-left",
+          "question": "每位小客人配一个杯。哪张图会有一个杯子剩下？",
+          "skill": "用剩余解释杯子多",
+          "answer": [
+            "A"
+          ],
+          "analysis": "五个杯子分别配到五位客人，第六个杯没有同列客人，所以多一个杯。",
+          "options": {
+            "A": {
+              "label": "第1幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "cup-v2",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "第2幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "cup-v1",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "第3幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "cup-v3",
+                "alt": "选项图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "three-groups",
+          "question": "选一张图，里面勺子最多、杯子最少。",
+          "skill": "比较三组数量",
+          "answer": [
+            "C"
+          ],
+          "analysis": "同一起点从左往右一列列比。勺子伸到最右，杯子最先用完。",
+          "options": {
+            "A": {
+              "label": "第1幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "kits-a",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "第2幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "kits-b",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "第3幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "kits-c",
+                "alt": "选项图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "pairs-per-person",
+          "question": "每位小朋友一双筷子。选一张刚刚好够的图。",
+          "skill": "按每人一双逐一配对",
+          "answer": [
+            "B"
+          ],
+          "analysis": "三个小朋友配三双筷子。两根靠在一起才是一双。两双不够，四双有剩余。",
+          "options": {
+            "A": {
+              "label": "第1幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "shoes-2",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "第2幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "shoes-3",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "第3幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "shoes-4",
+                "alt": "选项图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "dogs-one-bone",
+          "question": "小狗们每只领一根骨头。哪张图能领完还剩下一根？",
+          "skill": "从余项判断多一个",
+          "answer": [
+            "C"
+          ],
+          "analysis": "五根骨头分别配给五只小狗，六根才会多出一根。",
+          "options": {
+            "A": {
+              "label": "第1幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "pup-4",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "第2幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "pup-5",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "第3幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "pup-6",
+                "alt": "选项图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "make-fewer",
+          "question": "要画三角形比小熊少。哪张画对了？",
+          "skill": "画出满足少于的数量",
+          "answer": [
+            "A"
+          ],
+          "analysis": "每个三角形配一个小熊。只画四个，六只小熊中还会有两只没有配上。",
+          "options": {
+            "A": {
+              "label": "第1幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "show-less",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "第2幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "show-equal",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "第3幅图",
+              "visual": {
+                "kind": "asset",
+                "image": "show-more",
+                "alt": "选项图3"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "slide",
+      "key": "p10",
+      "title": "把配对方法带回家",
+      "template": "picture-points",
+      "data": {
+        "title": "把配对方法带回家",
+        "picture": "lunch-sticker",
+        "points": [
+          "选两组东西",
+          "指着剩下的说",
+          "再比三组"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "回家和大人找两组文具或两组玩具。"
+        },
+        {
+          "say": "两组都从同一边开始，每次拿两边各一件。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "一件只配一次。已经配好的就留在原处。"
+        },
+        {
+          "say": "先指给大人看没配上的东西，再说谁多。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "如果两边都没剩下，就说两组一样多。"
+        },
+        {
+          "say": "加上第三组，再说哪一组最多、哪组最少。"
+        }
+      ]
+    }
+  ]
+}

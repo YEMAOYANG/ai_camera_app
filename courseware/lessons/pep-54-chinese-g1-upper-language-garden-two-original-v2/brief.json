@@ -1,0 +1,404 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "binding": {
+    "editionId": "pep-54-chinese-g1-upper-2022-standard",
+    "revisionId": "directory-75c88883ddde9a0e5b2f4a3f",
+    "nodeId": "7c6c85bd-2660-48f0-be8f-ea3611e91261",
+    "lessonTitle": "语文园地二",
+    "subject": "chinese",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "five_four",
+    "classHours": [],
+    "teachingRevision": "2"
+  },
+  "lessonTitle": "语文园地二",
+  "goals": [
+    "借作业本封面认识本、学、校、班、级、姓、名、王，分清学校、班级与姓名；对照教材临写九、王，家长观察。",
+    "用朝向区别形近声母，联系图词尝试拼读；读三组字，按听到的共同主要声音与教材韵母卡相对照。",
+    "翻到印29读《画》，按远近、季节和动作四条线索解释谜底。",
+    "和大人按印30–31读《小白兔和小灰兔》，比较两只兔子拿到什么、后来做了什么、为什么结果不同。",
+    "读印28四组音节，保持字母音节不变，听清和读准不同声调。"
+  ],
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "authoringStage": "offline-only-original",
+  "games": [
+    {
+      "sceneId": "scene-p07",
+      "templateId": "slideMerge",
+      "version": 1,
+      "knowledgeRule": "pinyin_blend",
+      "entryPoint": "K.gameTemplates.slideMerge",
+      "mustTeach": "找目标听音，判断开头的朝向，整盘滑合。合成后留下完整音节和原来相配的图。",
+      "levels": [
+        [
+          "b",
+          "ǐ",
+          "bǐ"
+        ],
+        [
+          "d",
+          "à",
+          "dà",
+          "f",
+          "ú",
+          "fú"
+        ],
+        [
+          "t",
+          "ī",
+          "tī",
+          "t",
+          "ú",
+          "tú",
+          "d",
+          "ì",
+          "dì"
+        ]
+      ],
+      "artBrief": "整盘操作在右侧，透明图词例图在左侧，不把字母放进图源。",
+      "nonTargetTextCovered": "听目标词后仍看得到字片、韵母、配对目标与方向键。",
+      "demo": {
+        "pausedInitial": true,
+        "anchors": [
+          "目标音节卡",
+          "首关同排字片",
+          "实际方向按钮"
+        ],
+        "teacher": [
+          "听蜡笔的笔。右下有圆肚子的字片是它的开头。",
+          "把它和旁边的韵母连起来，就拼成笔。",
+          "两张字片在同一排。用方向键让同一排一起移动。",
+          "碰在一起以后去看右边，那里会留着拼好的笔。",
+          "现在回到第一关，你听完目标，再自己让字片碰在一起。"
+        ],
+        "waitForDemoResult": true
+      }
+    },
+    {
+      "sceneId": "scene-p08",
+      "templateId": "listenDelivery",
+      "version": 1,
+      "knowledgeRule": "listen_pick_deliver",
+      "entryPoint": "K.gameTemplates.listenDelivery",
+      "mustTeach": "听故事中的对象和收礼人，在两边图片区驾驶配送。操作先拣货后交货，留存所送图物和对象。",
+      "levels": [
+        [
+          [
+            "已收好的白菜",
+            "小灰兔"
+          ]
+        ],
+        [
+          [
+            "菜子",
+            "小白兔"
+          ],
+          [
+            "已收好的白菜",
+            "小灰兔"
+          ]
+        ],
+        [
+          [
+            "菜子",
+            "小白兔"
+          ],
+          [
+            "小白兔种好的白菜",
+            "小灰兔"
+          ]
+        ]
+      ],
+      "voiceLead": true,
+      "stepVoiceLead": true,
+      "nonTargetTextCovered": "听口令，看菜子包、白菜、小灰兔、小白兔辨认取送点。",
+      "demo": {
+        "pausedInitial": true,
+        "anchors": [
+          "当前配送目标图",
+          "车与拣货位置",
+          "实际方向按钮和送达位"
+        ],
+        "teacher": [
+          "听清楚这棵菜给谁。小灰兔这时拿到的是白菜。",
+          "左边两处都有东西。车要先走到整棵白菜那里。",
+          "留心前面的路。等另一辆车过去，再往原来的方向走。",
+          "车带着白菜，再找小灰兔的图。他在道路的另一侧。",
+          "现在你来开。先听谁要什么，拿到了再听送到谁那里。"
+        ],
+        "waitForDemoResult": true
+      },
+      "artBrief": "第三区分老山羊已收好的一篮白菜与小白兔菜地刚拔出的白菜：前者在矮粗编篮里，后者保留泥土和根，两件保持同样易辨大小。菜子装在开口的浅盘里，放大可见菜子。小灰兔、小白兔各自保留毛色与轮廓。正式遮字实播需确认两个白菜领取点不会混淆。"
+    }
+  ],
+  "afterClass": [
+    {
+      "paperTask": "在旧作业本指出学校、班级、姓名，按教材范字写九、王，一起核对笔顺。",
+      "assessment": "家长观察"
+    },
+    {
+      "readingTask": "同读第三十到三十一页，从第一只兔子的礼物说到两只兔子的不同收获。",
+      "assessment": "家长听理由"
+    }
+  ],
+  "artBoardPlan": [
+    "教室、作业本、远近景和季节线索",
+    "菜地、两只兔子、可分切的种植过程和图形题干",
+    "两款游戏的场景、车身透明分帧及同画风的物件图。方格、字片与方向只用代码绘制。"
+  ],
+  "exactOfficialNotesSha256": "7f9668890d2cb0a0fa961fbbb27c0634925dcf972134503b51051354fc2a81a0",
+  "offlineToneCorrection": {
+    "printedPage": 28,
+    "exactTonePairs": [
+      "dǎ–dà",
+      "mō–mǒ",
+      "bí–bǐ",
+      "pǔ–pù"
+    ],
+    "note": "纯代码图示。真实成片需逐音试听；当前无合格原声，不得宣称已完成配音。"
+  },
+  "handoffVisualRepair": {
+    "current": "V2 authored rail only, deterministic crop; flashcard sounds unchanged",
+    "priorDraft": {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-two/target-original-v1/prevoice/draft.json",
+      "sha256": "89eaef4deeb9b7e106e9b597ec4ad3a7f5eca3439702f89b87b5747c5dc15fdf",
+      "bytes": 191263
+    },
+    "prior640Sha256": "331bf3e2f0a417f1406cf7f9c46997b05fd93c32237841a9d1780bcfc6acf9b2",
+    "targets": [
+      "garden-merge-piece-0",
+      "garden-merge-piece-1",
+      "garden-merge-shelf-0",
+      "garden-delivery-recipient-0",
+      "garden-delivery-recipient-1",
+      "garden-delivery-goods-0",
+      "garden-delivery-goods-1"
+    ],
+    "actualPrivateHandoff": {
+      "sourceReceiptSha256": "f7ca4b10b8637423550287c8828af0e4b126cafa68957ed883ba2798d08ce3c7",
+      "basis": "当前冻结表真 640 无声首次交接画面，经作者实际查看；发布前按实际环境重复检查。"
+    }
+  },
+  "criticalVisualChecks": [
+    {
+      "id": "garden-two-piece-b-640",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "garden-merge-piece-0",
+      "region": [
+        0.23809523809523808,
+        0.19444444444444445,
+        0.5238095238095238,
+        0.6111111111111112
+      ],
+      "colorCore": {
+        "rgb": [
+          25,
+          61,
+          49
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 9,
+        "height": 13,
+        "area": 62
+      },
+      "baseline": {
+        "path": "visual-baselines/piece-b-640.png",
+        "sha256": "d60d4d34d7f22a3d0aa83a2a06cf4e3b8c8f0fa44c998c3862a122a5c1c7b5de",
+        "approved": true,
+        "reviewedBy": "/root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "garden-two-piece-tone-640",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "garden-merge-piece-1",
+      "region": [
+        0.30952380952380953,
+        0.16666666666666666,
+        0.38095238095238093,
+        0.19444444444444445
+      ],
+      "colorCore": {
+        "rgb": [
+          25,
+          61,
+          49
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 4,
+        "height": 2,
+        "area": 7
+      },
+      "baseline": {
+        "path": "visual-baselines/piece-tone-640.png",
+        "sha256": "fb5535e00573d3e1949254025ccf4501530da4d7de68e7ab6f3e9c1be175a611",
+        "approved": true,
+        "reviewedBy": "/root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "garden-two-shelf-tone-640",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "garden-merge-shelf-0",
+      "region": [
+        0.5476190476190477,
+        0.16666666666666666,
+        0.2857142857142857,
+        0.19444444444444445
+      ],
+      "colorCore": {
+        "rgb": [
+          25,
+          61,
+          49
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 4,
+        "height": 2,
+        "area": 7
+      },
+      "baseline": {
+        "path": "visual-baselines/shelf-tone-640.png",
+        "sha256": "a2cafaa17416241e50420de91626f6b0381894cf9a0890b75a4d165b39811f19",
+        "approved": true,
+        "reviewedBy": "/root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "garden-two-recipient-gray-640",
+      "sceneId": "scene-p08",
+      "phase": "handoff",
+      "targetId": "garden-delivery-recipient-0",
+      "region": [
+        0.22727272727272727,
+        0.5555555555555556,
+        0.4318181818181818,
+        0.3888888888888889
+      ],
+      "colorCore": {
+        "rgb": [
+          174,
+          167,
+          160
+        ],
+        "tolerance": 15
+      },
+      "minimum": {
+        "width": 9,
+        "height": 8,
+        "area": 53
+      },
+      "baseline": {
+        "path": "visual-baselines/recipient-gray-640.png",
+        "sha256": "3ad441d5f587ddb7dc6be81d17898a059e48b52015001598ffc24a987953cf91",
+        "approved": true,
+        "reviewedBy": "/root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "garden-two-recipient-white-640",
+      "sceneId": "scene-p08",
+      "phase": "handoff",
+      "targetId": "garden-delivery-recipient-1",
+      "region": [
+        0.2727272727272727,
+        0.05555555555555555,
+        0.38636363636363635,
+        0.3055555555555556
+      ],
+      "colorCore": {
+        "rgb": [
+          237,
+          220,
+          199
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 7,
+        "height": 6,
+        "area": 26
+      },
+      "baseline": {
+        "path": "visual-baselines/recipient-white-640.png",
+        "sha256": "d274f1e1411ebe13fd7456902410f0ae11eb4e69166429092cad3110988cfc7d",
+        "approved": true,
+        "reviewedBy": "/root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "garden-two-goods-cabbage-640",
+      "sceneId": "scene-p08",
+      "phase": "handoff",
+      "targetId": "garden-delivery-goods-0",
+      "region": [
+        0.5681818181818182,
+        0.19444444444444445,
+        0.3409090909090909,
+        0.3611111111111111
+      ],
+      "colorCore": {
+        "rgb": [
+          150,
+          170,
+          66
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 5,
+        "area": 17
+      },
+      "baseline": {
+        "path": "visual-baselines/goods-cabbage-640.png",
+        "sha256": "4b3a69ef9e31de873050129ad90083211475955024e77fa78cd5f41240c765c2",
+        "approved": true,
+        "reviewedBy": "/root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "garden-two-goods-seeds-640",
+      "sceneId": "scene-p08",
+      "phase": "handoff",
+      "targetId": "garden-delivery-goods-1",
+      "region": [
+        0.06818181818181818,
+        0.16666666666666666,
+        0.8636363636363636,
+        0.6388888888888888
+      ],
+      "colorCore": {
+        "rgb": [
+          245,
+          185,
+          115
+        ],
+        "tolerance": 15
+      },
+      "minimum": {
+        "width": 27,
+        "height": 14,
+        "area": 170
+      },
+      "baseline": {
+        "path": "visual-baselines/goods-seeds-640.png",
+        "sha256": "d249f5116f430397079fa256abab793bacf6c985b32cb09e84e9b26093e7977f",
+        "approved": true,
+        "reviewedBy": "/root/all_versions_inventory"
+      }
+    }
+  ]
+}

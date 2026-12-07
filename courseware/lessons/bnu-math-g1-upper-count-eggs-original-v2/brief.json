@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "数鸡蛋",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "615170a1-3c46-4de9-8941-2f245ab9df2e",
+    "schoolSystem": "six_year",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "classHour": "complete",
+    "lessonTitle": "数鸡蛋",
+    "unitTitle": "生活中的数",
+    "officialMaterialId": "968d4f7e-49f2-401a-a535-48f61891592b",
+    "textbookResourceId": "e9a3cef0-a95c-4ad6-93c2-eb0aaadc8891",
+    "teacherCode": "mira_math_clear",
+    "teachingRevision": "2"
+  },
+  "officialNotesSha256": "ed963b0a55c743934cf571009117349e45ef0223cd0652801f7f8445e1e5bc62",
+  "pages": [
+    {
+      "key": "count-nine",
+      "kind": "slide",
+      "title": "一格放一个"
+    },
+    {
+      "key": "make-ten",
+      "kind": "slide",
+      "title": "九个添一个"
+    },
+    {
+      "key": "ten-or-tenth",
+      "kind": "slide",
+      "title": "十个和第十个"
+    },
+    {
+      "key": "catch-ten",
+      "kind": "interactive",
+      "title": "接进两个篮，合起来是十"
+    },
+    {
+      "key": "forward-and-back",
+      "kind": "slide",
+      "title": "从一到十，再倒回来"
+    },
+    {
+      "key": "write-ten",
+      "kind": "slide",
+      "title": "格里写十"
+    },
+    {
+      "key": "follow-the-number-path",
+      "kind": "interactive",
+      "title": "走数路，顺数再倒数"
+    },
+    {
+      "key": "quick-math-check",
+      "kind": "quiz",
+      "title": "听题看图找答案"
+    },
+    {
+      "key": "number-at-home",
+      "kind": "slide",
+      "title": "回家找一组十"
+    }
+  ],
+  "goals": [
+    "有顺序地一一对应点数，解释九添一得到十。",
+    "摆、画、点数表示十，区别十个与第十。",
+    "从一顺数到十、从十倒数到一并补邻数。",
+    "认读十和格中左一右零，纸笔书写交成人观察。"
+  ],
+  "keyPoint": "九添一，正确数十、表征十、顺倒数并认读。",
+  "difficultPoint": "区别数量和序号；按相邻规则判断前进和后退而不靠背诵标签。",
+  "afterClass": [
+    "从不同物品分别挑十个，逐一点数核对。",
+    "换一种摆法后解释为什么仍是十。",
+    "顺数一到十再倒数，并请成人观察格中写十。"
+  ],
+  "games": [
+    {
+      "page": "catch-ten",
+      "template": "orchardCatch",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "rule": "exact_quantity"
+    },
+    {
+      "page": "follow-the-number-path",
+      "template": "bubbleMaze",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.bubbleMaze",
+      "rule": "ordered_route"
+    }
+  ],
+  "quiz": [
+    "match-ten",
+    "eighth-place",
+    "count-back-more"
+  ],
+  "observation": "纸笔、口语实际表现需成人观察。"
+}

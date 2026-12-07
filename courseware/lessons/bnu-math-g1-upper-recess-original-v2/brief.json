@@ -1,0 +1,384 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "课间",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "b3c0eb71-81cf-4300-9b97-90143733901a",
+    "schoolSystem": "six_year",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "classHour": "complete",
+    "lessonTitle": "课间",
+    "unitTitle": "10以内数加与减",
+    "officialMaterialId": "968d4f7e-49f2-401a-a535-48f61891592b",
+    "textbookResourceId": "e9a3cef0-a95c-4ad6-93c2-eb0aaadc8891",
+    "teacherCode": "mira_math_clear",
+    "teachingRevision": "2"
+  },
+  "officialNotesSha256": "8880ac35ed872b41eccfad15dd0ec92bbf2e5d5e86d30e8a72e0c34fab55cf66",
+  "pages": [
+    {
+      "key": "join-two-roles",
+      "kind": "slide",
+      "title": "两组人合起来"
+    },
+    {
+      "key": "change-how-to-group",
+      "kind": "slide",
+      "title": "换个角度分八人"
+    },
+    {
+      "key": "ordered-eight",
+      "kind": "slide",
+      "title": "八个怎样有序分"
+    },
+    {
+      "key": "fill-to-eight",
+      "kind": "slide",
+      "title": "画到刚好八个"
+    },
+    {
+      "key": "share-eight",
+      "kind": "interactive",
+      "title": "把八个分进两篮"
+    },
+    {
+      "key": "nine-square",
+      "kind": "slide",
+      "title": "九格涂色分两组"
+    },
+    {
+      "key": "ordered-nine",
+      "kind": "slide",
+      "title": "依次移动一个"
+    },
+    {
+      "key": "fill-to-nine",
+      "kind": "slide",
+      "title": "从五个补到九个"
+    },
+    {
+      "key": "pair-nine",
+      "kind": "interactive",
+      "title": "开弹珠找凑九伙伴"
+    },
+    {
+      "key": "picture-check",
+      "kind": "quiz",
+      "title": "听题，看图选"
+    },
+    {
+      "key": "home-transfer",
+      "kind": "slide",
+      "title": "把分法讲给家人"
+    }
+  ],
+  "goals": [
+    "根据现场两类物品的组别写出合起来和从整体去一部分的对应算式，说明每个数表示什么。",
+    "用配对、画图和从0开始依次移动一个的方法，整理8的分合并求未知的一部分。",
+    "通过9格涂色和分9个物品，用同一整体与两部分写对应加减算式，并完整有序列举9的分法。",
+    "在图意活动与开放算式盒中用总量核对缺数及上下文，向家人解释至少一组加减对应。"
+  ],
+  "keyPoint": "8和9的有序分合、整体与两个部分、由加想到减；每一步都从看得见的分组或移动解释。",
+  "difficultPoint": "在两类人数或两种标记中对准所问组别；保留总数，根据有序移动写加法和对应减法。",
+  "afterClass": [
+    "分8个物品，左组从空开始，每次移一个并读两组数量。",
+    "用9支笔或九宫格做同样的有序分法，把同一张图写成一加一减并解释。"
+  ],
+  "games": [
+    {
+      "page": "share-eight",
+      "template": "orchardCatch",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "rule": "split_quantity",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "pair-nine",
+      "template": "magnetMarbles",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "rule": "sum_pair",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "officialHourPlan": [
+    {
+      "hour": 1,
+      "pages": [
+        "join-two-roles",
+        "change-how-to-group",
+        "ordered-eight",
+        "fill-to-eight",
+        "share-eight"
+      ],
+      "scope": "8"
+    },
+    {
+      "hour": 2,
+      "pages": [
+        "nine-square",
+        "ordered-nine",
+        "fill-to-nine",
+        "pair-nine",
+        "picture-check",
+        "home-transfer"
+      ],
+      "scope": "9 and transfer"
+    }
+  ],
+  "visualStatus": "正式情境/游戏素材继续沿用。窄屏增加原状态的放大显示，真实尺寸与语音仍待当前版复验。",
+  "criticalVisualChecks": [
+    {
+      "id": "recess-falling-counters",
+      "sceneId": "scene-share-eight",
+      "phase": "handoff",
+      "targetId": "recess-falling-group",
+      "region": [
+        0.25961538461538464,
+        0.12,
+        0.16346153846153846,
+        0.76
+      ],
+      "colorCore": {
+        "rgb": [
+          154,
+          202,
+          175
+        ],
+        "tolerance": 16
+      },
+      "minimum": {
+        "width": 8,
+        "height": 8,
+        "area": 68
+      },
+      "baseline": {
+        "path": "visual-baselines/recess-falling-counters.png",
+        "sha256": "a57c9ea6340f243c87e7a71b86458ab1130d492235e8901f4bb347b4f329e17f",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静音)"
+      }
+    },
+    {
+      "id": "recess-basket-empty-hole",
+      "sceneId": "scene-share-eight",
+      "phase": "handoff",
+      "targetId": "recess-right-basket",
+      "region": [
+        0.11538461538461539,
+        0.12,
+        0.15384615384615385,
+        0.8
+      ],
+      "colorCore": {
+        "rgb": [
+          255,
+          249,
+          232
+        ],
+        "tolerance": 4
+      },
+      "minimum": {
+        "width": 8,
+        "height": 11,
+        "area": 65
+      },
+      "baseline": {
+        "path": "visual-baselines/recess-basket-empty-hole.png",
+        "sha256": "e9c6a84bee01cb93ac9b7503707d9a5a4a72aac399fe5baee80fc944b644ace9",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静音)"
+      }
+    },
+    {
+      "id": "recess-marbles-one-current",
+      "sceneId": "scene-pair-nine",
+      "phase": "handoff",
+      "targetId": "recess-marble-active",
+      "region": [
+        0.3,
+        0.16129032258064516,
+        0.4,
+        0.6774193548387096
+      ],
+      "colorCore": {
+        "rgb": [
+          35,
+          59,
+          52
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 8,
+        "height": 12,
+        "area": 58
+      },
+      "baseline": {
+        "path": "visual-baselines/recess-marbles-one-current.png",
+        "sha256": "92a4cb1d46785a8d77449ddea387b21ec836685e3c711dcf2209c89df4687c47",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静音)"
+      }
+    },
+    {
+      "id": "recess-marbles-nine-target",
+      "sceneId": "scene-pair-nine",
+      "phase": "handoff",
+      "targetId": "recess-marble-goal",
+      "region": [
+        0.3448275862068966,
+        0.12903225806451613,
+        0.3103448275862069,
+        0.7419354838709677
+      ],
+      "colorCore": {
+        "rgb": [
+          255,
+          243,
+          214
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 8,
+        "height": 12,
+        "area": 66
+      },
+      "baseline": {
+        "path": "visual-baselines/recess-marbles-nine-target.png",
+        "sha256": "9a6d5c746011298fe09a0d0a857734f818dc197aff0f56ec7ca358942d53e64b",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静音)"
+      }
+    },
+    {
+      "id": "recess-marbles-board-card",
+      "sceneId": "scene-pair-nine",
+      "phase": "handoff",
+      "targetId": "recess-marble-targets",
+      "region": [
+        0.5471698113207547,
+        0.12903225806451613,
+        0.08962264150943396,
+        0.7741935483870968
+      ],
+      "colorCore": {
+        "rgb": [
+          35,
+          59,
+          52
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 8,
+        "height": 12,
+        "area": 37
+      },
+      "baseline": {
+        "path": "visual-baselines/recess-marbles-board-card.png",
+        "sha256": "078584d2e23c15768920ba3d1c197f3a1420219f0b02eb47cd0f5ad4f3a7a0a5",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静音)"
+      }
+    },
+    {
+      "id": "recess-two-roles-one-green",
+      "sceneId": "scene-join-two-roles",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.24547511312217193,
+        0.14814814814814814,
+        0.05429864253393665,
+        0.17777777777777778
+      ],
+      "colorCore": {
+        "rgb": [
+          154,
+          202,
+          175
+        ],
+        "tolerance": 17
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 34
+      },
+      "baseline": {
+        "path": "visual-baselines/recess-two-roles-one-green.png",
+        "sha256": "3c8598262ca1a7c3e0246e7619fc2fa19662205292839454d7ac3ebf18028103",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静音)"
+      }
+    },
+    {
+      "id": "recess-two-roles-one-orange",
+      "sceneId": "scene-join-two-roles",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.6561085972850679,
+        0.14814814814814814,
+        0.053167420814479636,
+        0.17777777777777778
+      ],
+      "colorCore": {
+        "rgb": [
+          227,
+          152,
+          97
+        ],
+        "tolerance": 17
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 34
+      },
+      "baseline": {
+        "path": "visual-baselines/recess-two-roles-one-orange.png",
+        "sha256": "4383899d72fcfd5c7dde2fcba671911a6926b71c81b14baa892da513d7eb2cd0",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静音)"
+      }
+    },
+    {
+      "id": "recess-nine-grid-filled",
+      "sceneId": "scene-nine-square",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.07763157894736843,
+        0.1037037037037037,
+        0.09210526315789473,
+        0.25925925925925924
+      ],
+      "colorCore": {
+        "rgb": [
+          154,
+          202,
+          175
+        ],
+        "tolerance": 17
+      },
+      "minimum": {
+        "width": 12,
+        "height": 12,
+        "area": 130
+      },
+      "baseline": {
+        "path": "visual-baselines/recess-nine-grid-filled.png",
+        "sha256": "bda097620e864d7197d082dbd115bc6940e97b113278a9ae78f3b776ab5c6555",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (真实私有640×360静音)"
+      }
+    }
+  ]
+}

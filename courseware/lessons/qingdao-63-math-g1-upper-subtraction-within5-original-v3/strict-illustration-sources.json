@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "mira.courseware.strict-illustration-sources.v1",
+  "receipts": {
+    "prop-bun": {
+      "path": "art-source/subtraction-props-atlas.receipt.json",
+      "sha256": "7ae3cbed2318033fb66e4d2d17d95e1be8cea096aa4ea047e943716a6f94b2a0"
+    }
+  },
+  "diagrams": {
+    "pack-workshop": {
+      "kind": "exact-diagram",
+      "image": "pack-workshop-cover",
+      "sha256": "80a266668df9fd18fa946c449ec78135ec5c4db1ae4ddbe7bca3ddead053ad60",
+      "renderer": {
+        "path": "render_diagrams.py",
+        "sha256": "0b5242342d44f634dc6023bf2b25b2516703dbe0684b374edfcf25dd85256dc1"
+      }
+    },
+    "match-tool-count": {
+      "kind": "exact-diagram",
+      "image": "match-tool-count-cover",
+      "sha256": "6b4eaf37725649754643f9a4c678f0c8031d98d4774de5e601f2e224ac8498f4",
+      "renderer": {
+        "path": "render_diagrams.py",
+        "sha256": "0b5242342d44f634dc6023bf2b25b2516703dbe0684b374edfcf25dd85256dc1"
+      }
+    }
+  }
+}

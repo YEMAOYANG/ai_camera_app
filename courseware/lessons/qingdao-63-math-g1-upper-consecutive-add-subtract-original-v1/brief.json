@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "连加连减",
+  "lessonTitle": "2.8　连加",
+  "binding": {
+    "editionId": "smartedu-math-six-year-g1-upper-b26657ba",
+    "revisionId": "directory-00cf347683932b7178a95d16",
+    "nodeId": "383f473c-be8a-4dc1-9fe2-da3d61e94222",
+    "unitId": "c49e414d-fc4c-46c0-9d9e-0cc4727bcb2b",
+    "unitTitle": "第2章  6~10数的认识和加减法",
+    "lessonTitle": "2.8　连加",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1",
+      "lesson_2"
+    ],
+    "coveredNodeId": "0d12e61f-3482-495e-b643-d4ada6764fdf",
+    "slug": "qingdao-63-math-g1-upper-consecutive-add-subtract-original-v1",
+    "teachingRevision": "1",
+    "officialChapterId": "383f473c-be8a-4dc1-9fe2-da3d61e94222",
+    "officialMaterialId": "5473cf22-1b37-4f30-8618-edbc7c2510c7",
+    "printedPages": [
+      50,
+      51,
+      52,
+      53
+    ],
+    "publisher": "青岛出版社"
+  },
+  "source": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-consecutive-add-subtract-original-v1/official-notes.json",
+    "sha256": "74fec34814848775435a6b8cc1b76e9a742d848277552c951134fe3ee6de6800"
+  },
+  "narrative": "从同一事物分次添、分次去，走到记住中间结果，再用数轴核对起点、方向、距离。",
+  "lessonsCombined": [
+    "lesson_1",
+    "lesson_2"
+  ],
+  "goals": [
+    "结合连续到来或连续离开的画面，口述原有量、两次改变、所问总量或剩量，并列出10以内连加或连减算式。",
+    "用同一组物品或小棒解释先算前两个数，保留中间结果，再用中间结果加或减第三个数，正确得到结果。",
+    "结合从0向右连续跳和从给定数向左连续跳的数轴图，把方向、格数、中间落点对应到算式。",
+    "从生活中找一个真正经历两次变化的例子，画或摆出先后数量、写算式，并向家人讲清中间结果；线下实际完成待观察。"
+  ],
+  "objectives": [
+    "结合连续到来或连续离开的画面，口述原有量、两次改变、所问总量或剩量，并列出10以内连加或连减算式。",
+    "用同一组物品或小棒解释先算前两个数，保留中间结果，再用中间结果加或减第三个数，正确得到结果。",
+    "结合从0向右连续跳和从给定数向左连续跳的数轴图，把方向、格数、中间落点对应到算式。",
+    "从生活中找一个真正经历两次变化的例子，画或摆出先后数量、写算式，并向家人讲清中间结果；线下实际完成待观察。"
+  ],
+  "goalMap": [
+    {
+      "goal": 1,
+      "teaching": [
+        "three-arrivals",
+        "two-departures"
+      ],
+      "assessment": [
+        "beads-total",
+        "tickets-first",
+        "ribbons-expression"
+      ],
+      "official": [
+        "印50",
+        "印51题1–3"
+      ]
+    },
+    {
+      "goal": 2,
+      "teaching": [
+        "add-first",
+        "subtract-first",
+        "zero-change"
+      ],
+      "assessment": [
+        "gather-three",
+        "two-step-target",
+        "stamp-second"
+      ],
+      "official": [
+        "印50",
+        "印51题4"
+      ]
+    },
+    {
+      "goal": 3,
+      "teaching": [
+        "jump-right",
+        "jump-left"
+      ],
+      "assessment": [
+        "steps-end"
+      ],
+      "official": [
+        "印52题7"
+      ]
+    },
+    {
+      "goal": 4,
+      "teaching": [
+        "at-home"
+      ],
+      "assessment": [
+        "线下待观察"
+      ],
+      "official": [
+        "两课时原课后练习",
+        "印53题10"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "three-arrivals",
+      "action": "花片怎样越来越多"
+    },
+    {
+      "id": "add-first",
+      "action": "先合成一小组"
+    },
+    {
+      "id": "two-departures",
+      "action": "站台上的小车少了"
+    },
+    {
+      "id": "subtract-first",
+      "action": "从第一次剩下的继续减"
+    },
+    {
+      "id": "jump-right",
+      "action": "沿数轴向右跳"
+    },
+    {
+      "id": "jump-left",
+      "action": "沿数轴向左跳"
+    },
+    {
+      "id": "zero-change",
+      "action": "遇到零也按顺序"
+    },
+    {
+      "id": "gather-three",
+      "action": "三串果子分次接"
+    },
+    {
+      "id": "two-step-target",
+      "action": "先找中间数"
+    },
+    {
+      "id": "at-home",
+      "action": "画出两次变化"
+    },
+    {
+      "id": "picture-check",
+      "action": "看图想一想"
+    }
+  ],
+  "games": [
+    {
+      "page": "gather-three",
+      "template": "orchardCatch",
+      "knowledgeRule": "exact_quantity",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "two-step-target",
+      "template": "magnetMarbles",
+      "knowledgeRule": "listen_match",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "pictureQuiz": [
+    {
+      "id": "beads-total",
+      "scope": "看新三组图求连加总数"
+    },
+    {
+      "id": "tickets-first",
+      "scope": "区分第一次剩下与最终剩下"
+    },
+    {
+      "id": "steps-end",
+      "scope": "按新数轴初始、方向和步长推终点"
+    },
+    {
+      "id": "ribbons-expression",
+      "scope": "在空箱新例中认识加零的意义"
+    },
+    {
+      "id": "stamp-second",
+      "scope": "从中间量做第二次扣除"
+    }
+  ],
+  "afterClassExercise": {
+    "prompt": "画或摆一个在生活中连续添两次或拿走两次的故事，按时间说中间数和最后结果。",
+    "observation": "待观察"
+  },
+  "criticalVisualChecks": []
+}

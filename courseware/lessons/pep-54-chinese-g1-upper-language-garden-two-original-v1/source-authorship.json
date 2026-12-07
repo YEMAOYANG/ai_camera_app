@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "mira.courseware.source-authorship.v1",
+  "stage": "v1-offline-textbook-original",
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "currentAuthor": {
+    "agent": "/root/snow_painters",
+    "model": "gpt-6.2-sol",
+    "actualTurnContext": {
+      "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+      "turnId": "01a22bd8-b706-7542-b21d-cf0097857fd9",
+      "timestamp": "2026-11-30T09:46:31.372Z",
+      "rawLineSha256WithLF": "bf266b3114940696a2c53252e7298d47348072a441e6f94e91e40bc2642c2e65"
+    },
+    "scope": "准确教材资料审读、原创讲解与练习设计"
+  },
+  "datedAt": "2026-11-30T09:48:28.175636+00:00",
+  "sourceInputRefs": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/official-notes.json",
+      "sha256": "dc49a21b2036795ab93c2b3aaaab7e99d9664bd6b504fa5b8e94906d1fdc0a18"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/lesson.json",
+      "sha256": "2b0cb80f5032fa87bb3f051a017818a19f5c989be0b5acca724662c7259820f3"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/brief.json",
+      "sha256": "b93f3a12af41fbce2f15f00cca768bc997d9c7bf0701f94e2d74c0f0915602df"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/pages/garden-pinyin-slide.html",
+      "sha256": "f2053d49bb254d174bd51fcb02ee199ef5fe99c900c519903099c03b66eea353"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/pages/garden-pinyin-slide.js",
+      "sha256": "535adac4a4b1223f5f4e27ad7c10d6ad2e76a4e3cc814587cb491776e8a286d8"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/pages/garden-story-delivery.html",
+      "sha256": "f2053d49bb254d174bd51fcb02ee199ef5fe99c900c519903099c03b66eea353"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/pages/garden-story-delivery.js",
+      "sha256": "16c9c754118454500c2d6110204e474d1d5525e8352799ecd63f5fbbd6a59d1d"
+    }
+  ],
+  "historicalReuse": {
+    "enabled": false,
+    "sourceNode": "u2-l5",
+    "why": "六年制既有课堂的生成与补丁缺实际作者模型绑定，本课不引用旧台词、图、配音或题目。"
+  },
+  "additionalAuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22bdc-5656-75d3-897b-1c0be3c92d73",
+    "timestamp": "2026-11-30T09:49:50.075Z",
+    "rawLineSha256WithLF": "7052e43cd498f7e8af95561a7089f2f1578d7b8eeaece3bd6b0c14a8a117a557",
+    "scope": "配置本课两款已批准游戏、示范台词、离线逻辑测试。"
+  },
+  "resumeAuthor": {
+    "agent": "/root/all_versions_inventory",
+    "model": "gpt-6.2-sol",
+    "scope": "续做已读教材的声调对比、代码图示和图片题无泄露标签。",
+    "recordedAt": "2026-11-30T12:24:11.451714+00:00",
+    "priorProof": {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-two/target-original-v1/pre-transfer-source/source-authorship.json",
+      "sha256": "a2d5b966d6b29b4798e933a9fbfc950fa5d1928dbe897cf7ae5d84a482649868",
+      "bytes": 2905
+    },
+    "currentFiles": [
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/official-notes.json",
+        "sha256": "7f9668890d2cb0a0fa961fbbb27c0634925dcf972134503b51051354fc2a81a0",
+        "bytes": 9881
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/lesson.json",
+        "sha256": "45d567b5200a3b52da1e52b6f19f8c5799ea95a8436773105686a0343f68ffdf",
+        "bytes": 22723
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/brief.json",
+        "sha256": "08e8086987004da63b91a5327cd277e96787b79f739d7bcb31cc52ac954ad132",
+        "bytes": 5783
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/diagrams/render_literacy.py",
+        "sha256": "5236793f5eaa9dfe07570dc737e7998529f64ff3c97f027e23a3514b199ff5a4",
+        "bytes": 4370
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/diagrams/assemble_illustrations.py",
+        "sha256": "7df4496aed3de9e7e995c5184a91e6bd99a2cd761bd5a3b1e738917b45195ac8",
+        "bytes": 3751
+      }
+    ]
+  }
+}

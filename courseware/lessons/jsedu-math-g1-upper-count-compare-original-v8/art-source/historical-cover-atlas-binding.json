@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "mira.courseware.image-atlas-receipt.v1",
+  "atlasId": "count-compare-exact-historical-covers",
+  "background": "cream",
+  "sheetPixels": [
+    1536,
+    1024
+  ],
+  "assets": [
+    {
+      "assetKey": "marble-cover",
+      "path": "assets/marble-cover.png",
+      "sha256": "6f8484b7b00740b46b05b363110348aae989b3f9f20692e5e39cf60842d6e84d",
+      "width": 709,
+      "height": 465,
+      "source": "Codex built-in image_gen",
+      "generatedSource": "art-source/covers-backdrops.original.png",
+      "generatedSourceSha256": "ac7841f234ca402e29c5f0f13bfd2dc4ea22c3c706eb70765f0584eb34af4176",
+      "prompt": "一张横向2列×2行独立插画场景拼板，四周和各格之间明显奶油色留白，细纸纹、哑光水粉、干净剪纸轮廓，贴合中国一年级数学課件。左上：小朵朵在原创玻璃展台前拿着一枚琥珀圆玻璃，表情专注，展台背景少、宽松。右上：友善的深绿小蛇在公园小路入口望向自己的前方，略从上往下看，背景无其他动物。左下：空的低对比展台游戏背景，中心大比例净空，纸纹细淡，从无任何点、靶、数量、球或格子，周围边缘允许轻微架子装饰。右下：低对比公园小路游戏背景，净空为主，只在角边有几片叶，绝无可误作游戏目标的圆点或道路格。任何格均不含数字、字母、Logo、水印，勿有箭头或答题标记。",
+      "promptSha256": "05941e12aa82afe36cc49e8720674ba01964f34802e07ff2683b4d8a414c0b57",
+      "sourceCrop": [
+        31,
+        28,
+        740,
+        493
+      ],
+      "usedBy": [
+        "listen-count"
+      ],
+      "visualReview": "historical approved cover asset; exact crop verified byte-for-byte by pixels"
+    },
+    {
+      "assetKey": "snake-cover",
+      "path": "assets/snake-cover.png",
+      "sha256": "aa4b350151dab2af5dd0c14f2428e17bcb999bd06c7be741dd8e78ca0691484d",
+      "width": 710,
+      "height": 463,
+      "source": "Codex built-in image_gen",
+      "generatedSource": "art-source/covers-backdrops.original.png",
+      "generatedSourceSha256": "ac7841f234ca402e29c5f0f13bfd2dc4ea22c3c706eb70765f0584eb34af4176",
+      "prompt": "一张横向2列×2行独立插画场景拼板，四周和各格之间明显奶油色留白，细纸纹、哑光水粉、干净剪纸轮廓，贴合中国一年级数学課件。左上：小朵朵在原创玻璃展台前拿着一枚琥珀圆玻璃，表情专注，展台背景少、宽松。右上：友善的深绿小蛇在公园小路入口望向自己的前方，略从上往下看，背景无其他动物。左下：空的低对比展台游戏背景，中心大比例净空，纸纹细淡，从无任何点、靶、数量、球或格子，周围边缘允许轻微架子装饰。右下：低对比公园小路游戏背景，净空为主，只在角边有几片叶，绝无可误作游戏目标的圆点或道路格。任何格均不含数字、字母、Logo、水印，勿有箭头或答题标记。",
+      "promptSha256": "05941e12aa82afe36cc49e8720674ba01964f34802e07ff2683b4d8a414c0b57",
+      "sourceCrop": [
+        794,
+        29,
+        1504,
+        492
+      ],
+      "usedBy": [
+        "compare-count"
+      ],
+      "visualReview": "historical approved cover asset; exact crop verified byte-for-byte by pixels"
+    }
+  ],
+  "reconstructedFromOriginalPins": [
+    {
+      "path": "art-source/covers-backdrops.intent.json",
+      "sha256": "d19255c3c85a0b6ae2ac9edbd512e54820ec29517fa83466864d9aee407ea052"
+    },
+    {
+      "path": "art-source/covers-backdrops.result.json",
+      "sha256": "5fa6c5059db5b4d120f0eb7204e652f471bd3c87e5cdbf0fa3d6ab71e9693355"
+    },
+    {
+      "path": "art-source/first-round-bound-assets.json",
+      "sha256": "0b7a9b78d0d65017bc4fa2f96b8e2e606dda9bdb355a444cb4cc332c9c46ca0a"
+    },
+    {
+      "path": "art-source/imagegen-v1-first-only-plan.json",
+      "sha256": "8371c02a8c1d70c8045056a51900dec3e4221eab953bf5d94ff77b5a1b994fd5"
+    }
+  ]
+}

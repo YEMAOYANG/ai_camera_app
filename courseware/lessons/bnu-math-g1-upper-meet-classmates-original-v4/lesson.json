@@ -1,0 +1,751 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "认识新同学",
+  "description": "用一条身边的数学事实介绍自己，听清同学说的是什么。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用具体课堂情境引导孩子倾听、观察和解释数学线索。"
+    }
+  },
+  "images": {
+    "bead-pattern": {
+      "file": "assets/bead-pattern.png"
+    },
+    "cart-cover": {
+      "file": "assets/cart-cover.png"
+    },
+    "class-sticker": {
+      "file": "assets/class-sticker.png"
+    },
+    "family-recap": {
+      "file": "assets/family-recap.png"
+    },
+    "game-board": {
+      "file": "assets/game-board.png"
+    },
+    "game-classroom": {
+      "file": "assets/game-classroom.png"
+    },
+    "line-clock-table": {
+      "file": "assets/line-clock-table.png"
+    },
+    "meet-table": {
+      "file": "assets/meet-table.png"
+    },
+    "paper-train": {
+      "file": "assets/paper-train.png"
+    },
+    "pencil-groups": {
+      "file": "assets/pencil-groups.png"
+    },
+    "pencil-token": {
+      "file": "assets/pencil-token.png"
+    },
+    "quiz-clock-11": {
+      "file": "assets/quiz-clock-11.png"
+    },
+    "quiz-clock-7": {
+      "file": "assets/quiz-clock-7.png"
+    },
+    "quiz-clock-9": {
+      "file": "assets/quiz-clock-9.png"
+    },
+    "quiz-line-0": {
+      "file": "assets/quiz-line-0.png"
+    },
+    "quiz-line-1": {
+      "file": "assets/quiz-line-1.png"
+    },
+    "quiz-line-2": {
+      "file": "assets/quiz-line-2.png"
+    },
+    "quiz-pattern-blue": {
+      "file": "assets/quiz-pattern-blue.png"
+    },
+    "quiz-pattern-coral": {
+      "file": "assets/quiz-pattern-coral.png"
+    },
+    "quiz-pattern-gold": {
+      "file": "assets/quiz-pattern-gold.png"
+    },
+    "quiz-pencils-2": {
+      "file": "assets/quiz-pencils-2.png"
+    },
+    "quiz-pencils-3": {
+      "file": "assets/quiz-pencils-3.png"
+    },
+    "quiz-pencils-5": {
+      "file": "assets/quiz-pencils-5.png"
+    },
+    "quiz-shape-long": {
+      "file": "assets/quiz-shape-long.png"
+    },
+    "quiz-shape-round": {
+      "file": "assets/quiz-shape-round.png"
+    },
+    "quiz-shape-triangle": {
+      "file": "assets/quiz-shape-triangle.png"
+    },
+    "school-cart": {
+      "file": "assets/school-cart.png"
+    },
+    "shape-cover": {
+      "file": "assets/shape-cover.png"
+    },
+    "shape-model": {
+      "file": "assets/shape-model.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "hello",
+      "type": "slide",
+      "title": "一条数学线索认识我",
+      "template": "picture-points",
+      "data": {
+        "title": "一条数学线索认识我",
+        "picture": "meet-table",
+        "points": [
+          "先说是谁",
+          "说清一个数",
+          "听清再转述"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "今天班里来了新朋友。怎样让人记住你说的一件事？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "小澄说，你好，我叫小澄。先说名字，朋友就知道是谁。"
+        },
+        {
+          "say": "如果只说六，别人不知道六说的是年龄，还是物品。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "小澄接着说，我今年六岁。六岁说的是她的年龄。"
+        },
+        {
+          "say": "小宇也能介绍六支画笔。两个六说的是不同的事。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "同桌可以说，小澄今年六岁。名字和数学线索都说清。"
+        },
+        {
+          "say": "现在想一件身边的事，等会儿说给旁边的大人听。"
+        }
+      ]
+    },
+    {
+      "key": "count",
+      "type": "slide",
+      "title": "数的是谁的什么",
+      "template": "picture-points",
+      "data": {
+        "title": "数的是谁的什么",
+        "picture": "pencil-groups",
+        "points": [
+          "先定对象",
+          "手指依次点",
+          "再说完整一句"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图里两组彩笔用框分开。小宇想说清橙框里有几支。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先看橙框里面。蓝框里的笔留给下一次数。"
+        },
+        {
+          "say": "我们数的是彩笔，一支算一个，两组要分开数。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "从靠左的一支开始，顺着这一行，一支只点一次。"
+        },
+        {
+          "say": "一、二、三、四。最后数到四，所以橙框有四支。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "介绍时可以说，我带了四支彩笔。数和对象要一起说。"
+        },
+        {
+          "say": "换到蓝框也一样。先说数哪一组，再一支一支数。"
+        }
+      ]
+    },
+    {
+      "key": "count-game",
+      "title": "帮值日生取刚好的文具",
+      "type": "interactive",
+      "page": "count-game",
+      "widgetType": "courseware",
+      "startImage": "cart-cover",
+      "script": [
+        {
+          "say": "一串画笔飘下来，小车接住它，给两个篮子装文具。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先看篮子的空位。左篮空三格，右篮空两格。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这一串两支，手指数两下。整串接住，不拆开。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按住左或右箭头，把小车移到画笔落下的地方。"
+        },
+        {
+          "say": "现在选中左篮。两支落进三格里，还会空一格。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "这一串进了左篮。下回合还要再看篮里剩多少格。"
+        },
+        {
+          "say": "轮到你时篮子从空的开始。按换篮键能切换左右篮。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先数要接的一串，再看哪个篮子放得下。"
+        },
+        {
+          "say": "别急着换篮，先数空格。"
+        },
+        {
+          "say": "整串不能拆；比一比空格和这一串的个数。"
+        },
+        {
+          "say": "两个篮里都没有空格了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "count-goal": "count-game-14",
+        "count-hint": "count-game-15",
+        "count-help": "count-game-16",
+        "count-praise": "count-game-17"
+      }
+    },
+    {
+      "key": "shape",
+      "type": "slide",
+      "title": "从教室物品认形状",
+      "template": "picture-points",
+      "data": {
+        "title": "从教室物品认形状",
+        "picture": "shape-model",
+        "points": [
+          "一圈圆圆的",
+          "四条直边",
+          "转一转再比较"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "从正前面看教室物品，只看那一面的边围成什么样。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边看的是圆钟的外边。边弯弯地围成一圈，没有角。"
+        },
+        {
+          "say": "看外边围出的样子，就知道整个钟面是圆形。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右边看的是展板的正面。它有四条直边和四个直角。"
+        },
+        {
+          "say": "两条长边相对，两条短边相对，板面是长方形。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "横放和竖放的长方形，长短边的位置可以换。"
+        },
+        {
+          "say": "直边和角还在，所以摆放方向改变，外形种类不变。"
+        }
+      ]
+    },
+    {
+      "key": "shape-game",
+      "title": "跟着同类外形走",
+      "type": "interactive",
+      "page": "shape-game",
+      "widgetType": "courseware",
+      "startImage": "shape-cover",
+      "script": [
+        {
+          "say": "纸车要找同一类外形。先看参照，再找路。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "右边参照图的边是弯的，一圈没有角，是圆形。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "场上这个图也弯弯地围成一圈，同样没有角。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "让纸车离开底下的起点，沿大箭头走到同类图。"
+        },
+        {
+          "say": "别去碰长方形。它的直边和角，与圆形不一样。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "第一张配对了。参照会变成刚碰到的图，再比较轮廓。"
+        },
+        {
+          "say": "轮到你时从第一张参照图重新开始。看好路再出发。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先看参照的边和角，再去找同类外形。"
+        },
+        {
+          "say": "再看看哪一个外形和参照同类。"
+        },
+        {
+          "say": "转方向也看边和角，别只盯着图摆的方向。"
+        },
+        {
+          "say": "这一关的同类外形都找齐了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "shape-goal": "shape-game-14",
+        "shape-hint": "shape-game-15",
+        "shape-help": "shape-game-16",
+        "shape-praise": "shape-game-17"
+      }
+    },
+    {
+      "key": "patterns",
+      "type": "slide",
+      "title": "两种颜色照样排",
+      "template": "picture-points",
+      "data": {
+        "title": "两种颜色照样排",
+        "picture": "bead-pattern",
+        "points": [
+          "找重复的一小段",
+          "用同一顺序接",
+          "圈一组再说明"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "小宇带了彩珠。顺着一行从左往右看颜色怎么换。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "第一颗橙色，第二颗蓝色。接下来又是橙色、蓝色。"
+        },
+        {
+          "say": "每次都是橙色在前、蓝色在后。这两颗是一组。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "第三组先排了橙色珠。按这个顺序，橙色后面接蓝色。"
+        },
+        {
+          "say": "所以空位放蓝色。不能只因为喜欢某个颜色就选它。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "用手指比划着分组。每两颗一组，看看顺序一样吗。"
+        },
+        {
+          "say": "第二组如果变成先蓝后橙，就和第一组的顺序不一样。"
+        }
+      ]
+    },
+    {
+      "key": "where-when",
+      "type": "slide",
+      "title": "听懂前后，再看钟表和课表",
+      "template": "picture-points",
+      "data": {
+        "title": "听懂前后，再看钟表和课表",
+        "picture": "line-clock-table",
+        "points": [
+          "先看面朝哪边",
+          "用钟面说时间",
+          "找课表的交会"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "认识新朋友时，还可以听他说排队、几点或第几节。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左画里的同学朝门口排队。离门最近的同学在最前面。"
+        },
+        {
+          "say": "第三个同学身后还有一人。说谁在前，要先看队伍朝向。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "中间钟面长针指十二，短针指八，刚好是八点。"
+        },
+        {
+          "say": "小宇说他八点到教室。数字八说的是时间。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "右边课表先沿上边找星期二，再沿左边找第二节。"
+        },
+        {
+          "say": "沿这一列和这一行找到共同的格子。有小画板，是美术。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "type": "quiz",
+      "title": "换一组图来检查",
+      "intro": [
+        "听清题目，再选一张。"
+      ],
+      "questions": [
+        {
+          "id": "new-count",
+          "skill": "exact_quantity",
+          "question": "小夏说，她有五支蓝色画笔。哪一张图能说明她说的话？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "每支画笔只数一次，第二张数到五，正好五支。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-pencils-2",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-pencils-5",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-pencils-3",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "new-clock",
+          "skill": "classroom_time",
+          "question": "小夏说她九点到图书角。哪一个钟面指的是九点？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "第一张长针向上指十二，短针指九，所以是九点。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-clock-9",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-clock-11",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-clock-7",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "new-pattern",
+          "skill": "repeat_pattern",
+          "question": "看前面的珠子，哪一张的最后一颗接得对？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "这里一组是红色、黄色。最后一组只有红色，后面应该接黄色。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-pattern-coral",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-pattern-blue",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-pattern-gold",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "new-shape",
+          "skill": "shape_outline",
+          "question": "哪一幅图的外边没有角，还弯弯地围成一圈？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二张是圆形。外边一圈是弯的，没有尖角。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-shape-triangle",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-shape-round",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-shape-long",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "new-line",
+          "skill": "relative_position",
+          "question": "大家都朝门口走。哪一张图里，红衣同学排在最前面？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "门在队伍的右侧。红衣同学离门最近，所以他走在最前面。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-line-2",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-line-0",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-line-1",
+                "alt": "3号图"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "tell-family",
+      "type": "slide",
+      "title": "我来介绍一位新同学",
+      "template": "picture-points",
+      "data": {
+        "title": "我来介绍一位新同学",
+        "picture": "family-recap",
+        "points": [
+          "先提名字",
+          "再讲你发现的数学",
+          "留时间说给人听"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "回到家里，怎么把今天认识的一位同学介绍给家人？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先告诉家人那位同学是谁。要说你确实听到的消息。"
+        },
+        {
+          "say": "例如，小澄说她六岁。把说的人和数字指的事一起告诉家人。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再说一件你观察到的事。比如，我今天带了三本书。"
+        },
+        {
+          "say": "钟面、展板、排列和队伍里，也能找出一条有依据的发现。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "请把你想到的一件事说给家人，再听听他怎么复述。"
+        },
+        {
+          "say": "大人听到你说的内容，才知道你能否说清楚。"
+        }
+      ]
+    }
+  ]
+}

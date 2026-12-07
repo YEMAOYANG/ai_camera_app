@@ -1,0 +1,889 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "10的加减法",
+  "lessonTitle": "10的加减法",
+  "binding": {
+    "editionId": "smartedu-math-six-year-g1-upper-b26657ba",
+    "revisionId": "directory-00cf347683932b7178a95d16",
+    "nodeId": "c6d27832-c901-44db-a79d-233dcdcaf253",
+    "unitId": "c49e414d-fc4c-46c0-9d9e-0cc4727bcb2b",
+    "unitTitle": "第2章  6~10数的认识和加减法",
+    "lessonTitle": "10的加减法",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1"
+    ],
+    "slug": "qingdao-63-math-g1-upper-add-subtract-ten-original-v1",
+    "teachingRevision": "1"
+  },
+  "source": {
+    "classHours": [
+      "lesson_1"
+    ],
+    "sourceManifest": "output/courseware-lessons/qingdao-63-math-g1-upper-add-subtract-ten/official/reviewed-source-manifest.json",
+    "sourceManifestSha256": "0e8c93dd8bfab14b07d83718784e52b3d9174b517a0edf75da2c23dc9b8ca53c"
+  },
+  "lessonsCombined": [
+    "lesson_1"
+  ],
+  "narrative": "先摆、记两部分，再用同图找加减关系，最后把10的组成用到接物、搭档和生活故事里。",
+  "goals": [
+    "把10个物件有序分成两份，保持总数不变，在表格里记录全部五种不重复的搭配。",
+    "用同一幅两部分和总数的图写加法与减法，理解换序、从总数去一部分找另一部分；解释5和5只有两道不同算式。",
+    "借助10的组成练习口算和找缺项，辨别凑10与复习凑9，并比较一道式子的结果和给定数。",
+    "在真实可说的生活情境中区分原有、移走、剩余，选加减并说理由；与家人做10的搭配或编新题。"
+  ],
+  "objectives": [
+    "把10个物件有序分成两份，保持总数不变，在表格里记录全部五种不重复的搭配。",
+    "用同一幅两部分和总数的图写加法与减法，理解换序、从总数去一部分找另一部分；解释5和5只有两道不同算式。",
+    "借助10的组成练习口算和找缺项，辨别凑10与复习凑9，并比较一道式子的结果和给定数。",
+    "在真实可说的生活情境中区分原有、移走、剩余，选加减并说理由；与家人做10的搭配或编新题。"
+  ],
+  "pages": [
+    {
+      "id": "split-ten",
+      "action": "十个圆片，分到两张垫子"
+    },
+    {
+      "id": "record-ten",
+      "action": "一列写一种搭配"
+    },
+    {
+      "id": "read-four",
+      "action": "一张图，读出四道算式"
+    },
+    {
+      "id": "equal-groups",
+      "action": "两个五，为什么只有两道不同的式"
+    },
+    {
+      "id": "mental-pairs",
+      "action": "先想哪两个合起来"
+    },
+    {
+      "id": "basket-ten",
+      "action": "接果串，装满两篮"
+    },
+    {
+      "id": "pair-ten",
+      "action": "瞄准搭档，两个数凑十"
+    },
+    {
+      "id": "take-away",
+      "action": "拿走的是哪一部分"
+    },
+    {
+      "id": "say-story",
+      "action": "回家换一幅图编题"
+    },
+    {
+      "id": "picture-check",
+      "action": "听题，看图找根据"
+    }
+  ],
+  "games": [
+    {
+      "page": "basket-ten",
+      "template": "orchardCatch",
+      "knowledgeRule": "split_quantity",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "pair-ten",
+      "template": "magnetMarbles",
+      "knowledgeRule": "sum_pair",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "goalMap": [
+    {
+      "goal": 1,
+      "teaching": [
+        "split-ten",
+        "record-ten"
+      ],
+      "assessment": [
+        "basket-ten"
+      ],
+      "official": [
+        "印45–46",
+        "课件3–12"
+      ]
+    },
+    {
+      "goal": 2,
+      "teaching": [
+        "read-four",
+        "equal-groups"
+      ],
+      "assessment": [
+        "basket-ten",
+        "picture-check"
+      ],
+      "official": [
+        "教案2–3",
+        "课件5–9、14"
+      ]
+    },
+    {
+      "goal": 3,
+      "teaching": [
+        "mental-pairs",
+        "record-ten"
+      ],
+      "assessment": [
+        "pair-ten",
+        "picture-check"
+      ],
+      "official": [
+        "课件12–15",
+        "印47–48"
+      ]
+    },
+    {
+      "goal": 4,
+      "teaching": [
+        "take-away",
+        "say-story"
+      ],
+      "assessment": [
+        "picture-check",
+        "say-story"
+      ],
+      "official": [
+        "课件15–16",
+        "附件6",
+        "印49"
+      ]
+    }
+  ],
+  "pictureQuiz": [
+    {
+      "id": "seats",
+      "skill": "看图合成10",
+      "visualAnswer": "B"
+    },
+    {
+      "id": "cubby",
+      "skill": "已知总数与一部分",
+      "visualAnswer": "B"
+    },
+    {
+      "id": "lantern",
+      "skill": "用已有总量和去掉量求剩余",
+      "visualAnswer": "A"
+    },
+    {
+      "id": "shells",
+      "skill": "计算后比较",
+      "visualAnswer": "C"
+    }
+  ],
+  "afterClassExercise": [
+    "按总和10对数并说明理由；另用生活物件编新的加减故事，向伙伴或家人说出信息、所求和理由。",
+    "印49延伸：用10个安全代用小物摆两队，至少说两种分法，离屏完成待观察。"
+  ],
+  "criticalVisualChecks": [
+    {
+      "id": "split-disk-moved-left-one",
+      "sceneId": "scene-split-ten",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.5751655531396623,
+        0.37207621972114346,
+        0.056087241098053166,
+        0.11982149359525833
+      ],
+      "colorCore": {
+        "rgb": [
+          89,
+          145,
+          119
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 6,
+        "area": 36
+      },
+      "baseline": {
+        "path": "visual-baselines/split-disk-moved-left-one.png",
+        "sha256": "a772281e8cf153cc2aaf8bf6cfd67366b6c922af3a1d009253103b1d72bb311d",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "split-disk-moved-left-two",
+      "sceneId": "scene-split-ten",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.6289018320360007,
+        0.37207621972114346,
+        0.056087241098053166,
+        0.11982149359525833
+      ],
+      "colorCore": {
+        "rgb": [
+          89,
+          145,
+          119
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 6,
+        "area": 36
+      },
+      "baseline": {
+        "path": "visual-baselines/split-disk-moved-left-two.png",
+        "sha256": "995bf6990a68a2e5df77183cc0cb638484c317a2e24f820ecba7254ddfa604ba",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "split-change-arrow",
+      "sceneId": "scene-split-ten",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.46097596048494327,
+        0.37207621972114346,
+        0.06616279339111661,
+        0.12699643333150135
+      ],
+      "colorCore": {
+        "rgb": [
+          188,
+          107,
+          80
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 6,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/split-change-arrow.png",
+        "sha256": "05f483ebeff7ee27ffd8548a1aee75c6af78390ba9e684855434d9b3086697b4",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "record-last-upper-five",
+      "sceneId": "scene-record-ten",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.8472054650523753,
+        0.22140248526004014,
+        0.06952131082213776,
+        0.2059207704301745
+      ],
+      "colorCore": {
+        "rgb": [
+          41,
+          72,
+          61
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 9,
+        "height": 14,
+        "area": 75
+      },
+      "baseline": {
+        "path": "visual-baselines/record-last-upper-five.png",
+        "sha256": "bb5dfde09cf12a377993dbcff54e0e1247abf40a9d3f6bb6026a554cd3690aa1",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "record-last-lower-five",
+      "sceneId": "scene-record-ten",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.8472054650523753,
+        0.5586246528634619,
+        0.06952131082213776,
+        0.2059207704301745
+      ],
+      "colorCore": {
+        "rgb": [
+          41,
+          72,
+          61
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 9,
+        "height": 14,
+        "area": 75
+      },
+      "baseline": {
+        "path": "visual-baselines/record-last-lower-five.png",
+        "sha256": "9a7cea0f94f56746c1334567105de9bf0e8f173f694e1e77ea7c822ae7d0561a",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "family-plus",
+      "sceneId": "scene-read-four",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.15199235683099777,
+        0.5084000747097607,
+        0.04937020623601087,
+        0.14134631280398738
+      ],
+      "colorCore": {
+        "rgb": [
+          41,
+          72,
+          61
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 8,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/family-plus.png",
+        "sha256": "7503ea2283356dff95624ba2c7600e0d52f43af4840ad7b2d4eca9025549c851",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "family-equals-upper",
+      "sceneId": "scene-read-four",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.23595529260652645,
+        0.5370998336547328,
+        0.05272872366703202,
+        0.04089715649658518
+      ],
+      "colorCore": {
+        "rgb": [
+          41,
+          72,
+          61
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 1,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/family-equals-upper.png",
+        "sha256": "a833f66068976c49069fa18306e259e7606e3a051b7e5ddc0d6665d1b382b827",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "family-equals-lower",
+      "sceneId": "scene-read-four",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.23595529260652645,
+        0.5801494720721909,
+        0.05272872366703202,
+        0.04089715649658518
+      ],
+      "colorCore": {
+        "rgb": [
+          41,
+          72,
+          61
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 1,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/family-equals-lower.png",
+        "sha256": "6dad2cc1bf5c732b43be96a82a0d80f7f775a9d7dc586deb95d4974b30383bd0",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "family-subtract",
+      "sceneId": "scene-read-four",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.7095062503805082,
+        0.5370998336547328,
+        0.05272872366703202,
+        0.06959691544155723
+      ],
+      "colorCore": {
+        "rgb": [
+          41,
+          72,
+          61
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 1,
+        "area": 10
+      },
+      "baseline": {
+        "path": "visual-baselines/family-subtract.png",
+        "sha256": "75653709a34cf94b5e58afc72b1b3b3a0bd495a1490da2a4e83d60f37e7d23d8",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "equal-groups-equals-upper",
+      "sceneId": "scene-equal-groups",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.7229403201045929,
+        0.20705260578755413,
+        0.056087241098053166,
+        0.06242197570531422
+      ],
+      "colorCore": {
+        "rgb": [
+          41,
+          72,
+          61
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 1,
+        "area": 13
+      },
+      "baseline": {
+        "path": "visual-baselines/equal-groups-equals-upper.png",
+        "sha256": "40cdf6204f031690b2cee01ad317ca30d1b862289fcef6879855588834fb6932",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "equal-groups-equals-lower",
+      "sceneId": "scene-equal-groups",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.7229403201045929,
+        0.26445212367749826,
+        0.056087241098053166,
+        0.048072096232828196
+      ],
+      "colorCore": {
+        "rgb": [
+          41,
+          72,
+          61
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 1,
+        "area": 13
+      },
+      "baseline": {
+        "path": "visual-baselines/equal-groups-equals-lower.png",
+        "sha256": "3a3e4e713e11a4d17efaf190bf6d0b063d0257c599c9f6504f9306878ff0be40",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "equal-groups-minus",
+      "sceneId": "scene-equal-groups",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.679279593501318,
+        0.5370998336547328,
+        0.05272872366703202,
+        0.06242197570531422
+      ],
+      "colorCore": {
+        "rgb": [
+          41,
+          72,
+          61
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 1,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/equal-groups-minus.png",
+        "sha256": "49a53536e4cf7ceed797fc94f53ed3f5063eb0fba3bf940d2f84d49e32b6b717",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "mental-comparison-greater",
+      "sceneId": "scene-mental-pairs",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.8136202907421638,
+        0.8169224833682102,
+        0.05272872366703202,
+        0.10547161412277231
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          84,
+          70
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 7,
+        "area": 23
+      },
+      "baseline": {
+        "path": "visual-baselines/mental-comparison-greater.png",
+        "sha256": "ae5c28625bf1ce12a849764f2c2331d3c1332f40743b9693afa33d0b28d8c858",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "basket-demo-filled-1",
+      "sceneId": "scene-basket-ten",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.059669811320754745,
+        0.17002096436058706,
+        0.05047169811320754,
+        0.11488469601677148
+      ],
+      "colorCore": {
+        "rgb": [
+          173,
+          72,
+          75
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 6,
+        "area": 29
+      },
+      "actionId": "basket-ten-9",
+      "speechActionId": "basket-ten-10",
+      "baseline": {
+        "path": "visual-baselines/basket-demo-filled-1.png",
+        "sha256": "2e590bee1f6f6e86bd2d1011fd14a29ac9b42098c47888ecbaf0d089d055f7b7",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "basket-demo-filled-2",
+      "sceneId": "scene-basket-ten",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.10683962264150947,
+        0.17002096436058706,
+        0.05047169811320754,
+        0.11488469601677148
+      ],
+      "colorCore": {
+        "rgb": [
+          173,
+          72,
+          75
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 6,
+        "area": 29
+      },
+      "actionId": "basket-ten-9",
+      "speechActionId": "basket-ten-10",
+      "baseline": {
+        "path": "visual-baselines/basket-demo-filled-2.png",
+        "sha256": "206ab9d0cad7e4c4dad75080ddf29cecbcbac2fa1134a5170f3af114a15bd0de",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "basket-demo-filled-3",
+      "sceneId": "scene-basket-ten",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.1540094339622642,
+        0.17002096436058706,
+        0.04575471698113207,
+        0.11488469601677148
+      ],
+      "colorCore": {
+        "rgb": [
+          173,
+          72,
+          75
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 6,
+        "area": 29
+      },
+      "actionId": "basket-ten-9",
+      "speechActionId": "basket-ten-10",
+      "baseline": {
+        "path": "visual-baselines/basket-demo-filled-3.png",
+        "sha256": "e4679f6bb2d7f9c14cc0bd968ae20b4eb6747ad1b3251aef6d89935a94466aec",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "basket-demo-filled-4",
+      "sceneId": "scene-basket-ten",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.19646226415094342,
+        0.17002096436058706,
+        0.05047169811320754,
+        0.11488469601677148
+      ],
+      "colorCore": {
+        "rgb": [
+          173,
+          72,
+          75
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 6,
+        "area": 29
+      },
+      "actionId": "basket-ten-9",
+      "speechActionId": "basket-ten-10",
+      "baseline": {
+        "path": "visual-baselines/basket-demo-filled-4.png",
+        "sha256": "503b7fbcf570f453056e009746d0714a7778eddce4215e8d30dabed3919a91b8",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "basket-handoff-left-empty",
+      "sceneId": "scene-basket-ten",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.059669811320754745,
+        0.1616352201257862,
+        0.055188679245283014,
+        0.12327044025157233
+      ],
+      "colorCore": {
+        "rgb": [
+          226,
+          211,
+          183
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 24
+      },
+      "baseline": {
+        "path": "visual-baselines/basket-handoff-left-empty.png",
+        "sha256": "5330585e161b66b23e776a4242181e37f542b46d93c2ca12ccc20b2f381dddf1",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "basket-handoff-right-empty",
+      "sceneId": "scene-basket-ten",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.8191037735849056,
+        0.21194968553459123,
+        0.055188679245283014,
+        0.10649895178197065
+      ],
+      "colorCore": {
+        "rgb": [
+          226,
+          211,
+          183
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 5,
+        "area": 19
+      },
+      "baseline": {
+        "path": "visual-baselines/basket-handoff-right-empty.png",
+        "sha256": "971961c489e5706685e3caf6cc78eb27755a1e90b6dc879d79a0e2b2fff0f5d5",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "marble-handoff-launch-four",
+      "sceneId": "scene-pair-ten",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.4653301886792453,
+        0.6731656184486373,
+        0.06933962264150943,
+        0.14842767295597484
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          84,
+          70
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 7,
+        "area": 13
+      },
+      "baseline": {
+        "path": "visual-baselines/marble-handoff-launch-four.png",
+        "sha256": "a60ffa07d5b1c0d42663ef6b74d2598c98eec8c1baae02929e833bb83c7f08b8",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "marble-handoff-center-six",
+      "sceneId": "scene-pair-ten",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.4700471698113208,
+        0.2454926624737946,
+        0.059905660377358484,
+        0.13165618448637317
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          84,
+          70
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 7,
+        "area": 17
+      },
+      "baseline": {
+        "path": "visual-baselines/marble-handoff-center-six.png",
+        "sha256": "e9ec5195cef6c4e3237ddcbca01e0105a859b58f39ca2b6a4247f0650e9d60d5",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "marble-demo-other-eight",
+      "sceneId": "scene-pair-ten",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.2766509433962264,
+        0.25387840670859546,
+        0.06462264150943396,
+        0.12327044025157233
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          84,
+          70
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 7,
+        "area": 17
+      },
+      "actionId": "pair-ten-9",
+      "speechActionId": "pair-ten-10",
+      "baseline": {
+        "path": "visual-baselines/marble-demo-other-eight.png",
+        "sha256": "87cb87b096d7fadbf4f93f873f80dcdc97f08bd961641f58913f7930a18f4dbe",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    }
+  ]
+}

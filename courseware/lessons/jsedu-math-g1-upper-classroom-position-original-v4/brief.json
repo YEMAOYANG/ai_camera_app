@@ -1,0 +1,693 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "binding": {
+    "editionId": "jsedu-math-g1-upper-2022-standard",
+    "revisionId": "directory-9d19e596f40fcc7287c3653d",
+    "nodeId": "0a1ba578-32cb-4bc0-9225-bee11643405b",
+    "unitId": "bec2d1f0-2f11-4c3c-b9fe-b2b54070ce32",
+    "officialChapterId": "0a1ba578-32cb-4bc0-9225-bee11643405b",
+    "officialMaterialId": "c25c89ae-4df4-4959-8353-dc7114049fdd",
+    "subject": "math",
+    "volume": "upper",
+    "gradeCode": "primary_1",
+    "lessonTitle": "我在教室里的位置",
+    "publisher": "江苏凤凰教育出版社",
+    "slug": "jsedu-math-g1-upper-classroom-position-original-v4",
+    "printedPages": [
+      32,
+      33
+    ],
+    "pdfPages": [
+      38,
+      39
+    ],
+    "teachingRevision": "4"
+  },
+  "sourceSha256": "56f4201987404ea3d48e33bb258dc3268b55722944b989a5fb6ef750564ce334",
+  "lessonTitle": "我在教室里的位置",
+  "goals": [
+    "面对同一方位，以自己或给定同学为参照说前后左右，并在交换参照后说明互相的位置。",
+    "先找参照人，再按方位反找指定同学；用图和新例练习同一参照两侧。",
+    "同一座位从前往后、后往前、左往右、右往左数并解释起边及数向；迁移到真实队伍的口头描述。"
+  ],
+  "pageSequence": [
+    {
+      "sceneId": "scene-p01",
+      "title": "先跟他朝一边",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p02",
+      "title": "先找参照人，再找邻座",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p03",
+      "title": "换参照，位置不动",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p03b",
+      "title": "改从小船的位置说",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p04",
+      "title": "线索里先找谁",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p05",
+      "title": "从前往后数",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p05b",
+      "title": "从后往前数",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p06",
+      "title": "从左往右数",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p06b",
+      "title": "从右往左数",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p07",
+      "title": "帮座位送图卡",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-p08",
+      "title": "按数向走过座位",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-quiz",
+      "title": "换个地方找位置",
+      "type": "quiz"
+    },
+    {
+      "sceneId": "scene-p09",
+      "title": "在队伍里说位置",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p09b",
+      "title": "人真移动，就重新找",
+      "type": "slide"
+    }
+  ],
+  "games": [
+    {
+      "page": "desk-delivery",
+      "templateId": "listenDelivery",
+      "version": 1,
+      "knowledgeRule": "listen_pick_deliver",
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.listenDelivery",
+      "nativeMapping": "student activity controls source certification"
+    },
+    {
+      "page": "count-maze",
+      "templateId": "bubbleMaze",
+      "version": 1,
+      "knowledgeRule": "ordered_route",
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.bubbleMaze",
+      "nativeMapping": "student activity controls source certification"
+    }
+  ],
+  "pictureQuiz": [
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+  ],
+  "familyTask": "搭一个真实队伍说明位置、交换起边和参照；口述未验证时标待观察。",
+  "criticalVisualChecks": [
+    {
+      "id": "boat-hull",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.4108490566037736,
+        0.6872881355932203,
+        0.05778301886792453,
+        0.1038135593220339
+      ],
+      "colorCore": {
+        "rgb": [
+          86,
+          124,
+          164
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 5,
+        "height": 2,
+        "area": 9
+      },
+      "baseline": {
+        "path": "visual-baselines/boat-hull.png",
+        "sha256": "6826b6962b9f35c006d479776f47457a61a25686a764466acd2935b755cfa09b",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "141cd1e3dac41375099dbafa845da9168b0ca47a62657b2890d31b4a83fece59",
+        "cropPixels": [
+          213,
+          232,
+          225,
+          244
+        ],
+        "observedColorCore": {
+          "width": 7,
+          "height": 2,
+          "area": 13
+        }
+      }
+    },
+    {
+      "id": "tree-lower",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.47688679245283017,
+        0.6872881355932203,
+        0.05306603773584906,
+        0.08686440677966102
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          121,
+          91
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 5,
+        "height": 4,
+        "area": 15
+      },
+      "baseline": {
+        "path": "visual-baselines/tree-lower.png",
+        "sha256": "dd31ba87db774720cc15a657ef13d47db2a641a25da353aec097e2b2194a97be",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "141cd1e3dac41375099dbafa845da9168b0ca47a62657b2890d31b4a83fece59",
+        "cropPixels": [
+          227,
+          232,
+          238,
+          242
+        ],
+        "observedColorCore": {
+          "width": 6,
+          "height": 5,
+          "area": 21
+        }
+      }
+    },
+    {
+      "id": "moon-lower",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.5287735849056604,
+        0.6872881355932203,
+        0.07193396226415094,
+        0.1038135593220339
+      ],
+      "colorCore": {
+        "rgb": [
+          173,
+          121,
+          71
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/moon-lower.png",
+        "sha256": "da5fa1f8f4a784cd0b72cf064fbad1c5b3e05d4fe214b0fb31fa9ae458a4607f",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "141cd1e3dac41375099dbafa845da9168b0ca47a62657b2890d31b4a83fece59",
+        "cropPixels": [
+          238,
+          232,
+          253,
+          244
+        ],
+        "observedColorCore": {
+          "width": 8,
+          "height": 9,
+          "area": 38
+        }
+      }
+    },
+    {
+      "id": "tree-upper",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.4674528301886792,
+        0.20423728813559322,
+        0.06721698113207547,
+        0.12076271186440678
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          121,
+          91
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 5,
+        "height": 4,
+        "area": 15
+      },
+      "baseline": {
+        "path": "visual-baselines/tree-upper.png",
+        "sha256": "c0ae45fea9b1626e949035ee182034b3cab61b070a2b89a6f45994adefcdea65",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "141cd1e3dac41375099dbafa845da9168b0ca47a62657b2890d31b4a83fece59",
+        "cropPixels": [
+          225,
+          175,
+          239,
+          189
+        ],
+        "observedColorCore": {
+          "width": 6,
+          "height": 5,
+          "area": 21
+        }
+      }
+    },
+    {
+      "id": "route-arrow",
+      "sceneId": "scene-p08",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.3731132075471698,
+        0.2974576271186441,
+        0.2134433962264151,
+        0.09533898305084745
+      ],
+      "colorCore": {
+        "rgb": [
+          36,
+          94,
+          86
+        ],
+        "tolerance": 14
+      },
+      "minimum": {
+        "width": 34,
+        "height": 2,
+        "area": 36
+      },
+      "baseline": {
+        "path": "visual-baselines/route-arrow.png",
+        "sha256": "e7162f7b972e4bc7f54c92b0ff52fa3fe26ca2574c7c68c6d2a918d3c159ffd2",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "a3a53456fe0ce6a722c5632cb066d4dc984f98aa5af1d56a3f272d204e6b68f2",
+        "cropPixels": [
+          205,
+          186,
+          250,
+          197
+        ],
+        "observedColorCore": {
+          "width": 39,
+          "height": 3,
+          "area": 43
+        }
+      }
+    },
+    {
+      "id": "seat-one",
+      "sceneId": "scene-p08",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.3683962264150943,
+        0.3991525423728814,
+        0.05306603773584906,
+        0.07838983050847458
+      ],
+      "colorCore": {
+        "rgb": [
+          243,
+          200,
+          149
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 5,
+        "area": 39
+      },
+      "baseline": {
+        "path": "visual-baselines/seat-one.png",
+        "sha256": "5ba20df51bb620dc7611d0a6d18ba41ede4c3a169c1f8ccca425a4af03830826",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "a3a53456fe0ce6a722c5632cb066d4dc984f98aa5af1d56a3f272d204e6b68f2",
+        "cropPixels": [
+          204,
+          198,
+          215,
+          207
+        ],
+        "observedColorCore": {
+          "width": 9,
+          "height": 7,
+          "area": 51
+        }
+      }
+    },
+    {
+      "id": "seat-two",
+      "sceneId": "scene-p08",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.4202830188679245,
+        0.3991525423728814,
+        0.05306603773584906,
+        0.07838983050847458
+      ],
+      "colorCore": {
+        "rgb": [
+          243,
+          200,
+          149
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 5,
+        "area": 39
+      },
+      "baseline": {
+        "path": "visual-baselines/seat-two.png",
+        "sha256": "75b79b08393ac5156075e44133f32d95b3c276f68344a6bd680b979f774d9c1e",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "a3a53456fe0ce6a722c5632cb066d4dc984f98aa5af1d56a3f272d204e6b68f2",
+        "cropPixels": [
+          215,
+          198,
+          226,
+          207
+        ],
+        "observedColorCore": {
+          "width": 9,
+          "height": 7,
+          "area": 51
+        }
+      }
+    },
+    {
+      "id": "seat-three",
+      "sceneId": "scene-p08",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.4721698113207547,
+        0.3991525423728814,
+        0.05306603773584906,
+        0.07838983050847458
+      ],
+      "colorCore": {
+        "rgb": [
+          243,
+          200,
+          149
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 5,
+        "area": 37
+      },
+      "baseline": {
+        "path": "visual-baselines/seat-three.png",
+        "sha256": "efa09b30b43d7b9132dcce2de952424e1036e15a5ffc5eeddcee87db09d48aa3",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "a3a53456fe0ce6a722c5632cb066d4dc984f98aa5af1d56a3f272d204e6b68f2",
+        "cropPixels": [
+          226,
+          198,
+          237,
+          207
+        ],
+        "observedColorCore": {
+          "width": 8,
+          "height": 6,
+          "area": 48
+        }
+      }
+    },
+    {
+      "id": "seat-four",
+      "sceneId": "scene-p08",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.5240566037735849,
+        0.3991525423728814,
+        0.05778301886792453,
+        0.07838983050847458
+      ],
+      "colorCore": {
+        "rgb": [
+          243,
+          200,
+          149
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 5,
+        "area": 37
+      },
+      "baseline": {
+        "path": "visual-baselines/seat-four.png",
+        "sha256": "86dc10f40403cc903f6871f813ce3b9a5639a6371da5ecd20411803c0a4a6fcf",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "a3a53456fe0ce6a722c5632cb066d4dc984f98aa5af1d56a3f272d204e6b68f2",
+        "cropPixels": [
+          237,
+          198,
+          249,
+          207
+        ],
+        "observedColorCore": {
+          "width": 8,
+          "height": 6,
+          "area": 48
+        }
+      }
+    },
+    {
+      "id": "front-ward-stroke",
+      "sceneId": "scene-p05",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.3212264150943396,
+        0.12474226804123711,
+        0.05306603773584906,
+        0.48711340206185566
+      ],
+      "colorCore": {
+        "rgb": [
+          36,
+          94,
+          86
+        ],
+        "tolerance": 14
+      },
+      "minimum": {
+        "width": 2,
+        "height": 34,
+        "area": 43
+      },
+      "baseline": {
+        "path": "visual-baselines/front-ward-stroke.png",
+        "sha256": "b293fb0979989a00a5a8425b3769b9ae79ec4f0512fd4d531726bbc6fc06ff37",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "ee34fbc2023800f7da33a7c4645e3330d52d20461aeb1d13997987ba92654eef",
+        "cropPixels": [
+          281,
+          155,
+          292,
+          202
+        ],
+        "observedColorCore": {
+          "width": 5,
+          "height": 45,
+          "area": 98
+        }
+      }
+    },
+    {
+      "id": "back-ward-stroke",
+      "sceneId": "scene-p05b",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.3212264150943396,
+        0.568041237113402,
+        0.05306603773584906,
+        0.37371134020618557
+      ],
+      "colorCore": {
+        "rgb": [
+          36,
+          94,
+          86
+        ],
+        "tolerance": 14
+      },
+      "minimum": {
+        "width": 2,
+        "height": 24,
+        "area": 33
+      },
+      "baseline": {
+        "path": "visual-baselines/back-ward-stroke.png",
+        "sha256": "3ec49f0c22822fc9916c7ef10da62d8a12f61c5f079c50087d6821a16896b3f4",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "4f5fc2ef744522358e5a8ed593007559939f643e954069df37a7e9f8cd5502a7",
+        "cropPixels": [
+          281,
+          198,
+          292,
+          234
+        ],
+        "observedColorCore": {
+          "width": 6,
+          "height": 29,
+          "area": 46
+        }
+      }
+    },
+    {
+      "id": "left-origin-stroke",
+      "sceneId": "scene-p06",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.05235849056603773,
+        0.4752577319587629,
+        0.27476415094339623,
+        0.13659793814432988
+      ],
+      "colorCore": {
+        "rgb": [
+          36,
+          94,
+          86
+        ],
+        "tolerance": 14
+      },
+      "minimum": {
+        "width": 41,
+        "height": 2,
+        "area": 85
+      },
+      "baseline": {
+        "path": "visual-baselines/left-origin-stroke.png",
+        "sha256": "6476ce9bf8f65223393e78472f88e8b7bdd88a698da5006889f7e321597f5822",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "19b198a06b0708393248f0b34dd1cc05eb643d70c568cd63458c803ce1329662",
+        "cropPixels": [
+          224,
+          189,
+          282,
+          202
+        ],
+        "observedColorCore": {
+          "width": 48,
+          "height": 7,
+          "area": 148
+        }
+      }
+    },
+    {
+      "id": "right-origin-stroke",
+      "sceneId": "scene-p06b",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.27405660377358493,
+        0.46494845360824744,
+        0.6945754716981132,
+        0.13659793814432988
+      ],
+      "colorCore": {
+        "rgb": [
+          36,
+          94,
+          86
+        ],
+        "tolerance": 14
+      },
+      "minimum": {
+        "width": 112,
+        "height": 2,
+        "area": 180
+      },
+      "baseline": {
+        "path": "visual-baselines/right-origin-stroke.png",
+        "sha256": "464fce7bb064a8ed67bbcc38680a5ac12e2e5f5abd8e93ac4a11d46740627419",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "629cddbe9f837e0f9a52c79cf4c16490d53258f137ac3b8527d8f3f33e1951ec",
+        "cropPixels": [
+          271,
+          188,
+          418,
+          201
+        ],
+        "observedColorCore": {
+          "width": 138,
+          "height": 5,
+          "area": 373
+        }
+      }
+    }
+  ]
+}

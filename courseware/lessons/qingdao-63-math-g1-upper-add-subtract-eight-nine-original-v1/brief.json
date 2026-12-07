@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "binding": {
+    "editionId": "smartedu-math-six-year-g1-upper-b26657ba",
+    "revisionId": "directory-00cf347683932b7178a95d16",
+    "nodeId": "70997c0b-080d-40bf-bae9-340238933df7",
+    "unitId": "c49e414d-fc4c-46c0-9d9e-0cc4727bcb2b",
+    "unitTitle": "第2章  6~10数的认识和加减法",
+    "lessonTitle": "2.4　8、9的加减法",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1"
+    ],
+    "slug": "qingdao-63-math-g1-upper-add-subtract-eight-nine-original-v1",
+    "teachingRevision": "1",
+    "officialChapterId": "70997c0b-080d-40bf-bae9-340238933df7",
+    "officialMaterialId": "5473cf22-1b37-4f30-8618-edbc7c2510c7",
+    "printedPages": [
+      34,
+      36,
+      37,
+      38
+    ],
+    "publisher": "青岛出版社"
+  },
+  "source": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-eight-nine-original-v1/official-notes.json",
+    "sha256": "c23705750c532489c3dad425da9933723187733d1f441780c38dea01d117d517"
+  },
+  "title": "8、9的加减法",
+  "lessonTitle": "8、9的加减法",
+  "lessonsCombined": [
+    "lesson_1"
+  ],
+  "goals": [
+    "把8与9个对象按总数不变拆成两非空组，有序找尽分法；调换组的左右不重复计数。",
+    "说明同一幅图上的两个部分和总数，按合在一起/去掉部分写互逆算式；同样大的两部分只得一加一减。",
+    "从图计数过渡到用数的组成口算8、9的加减法；求缺少的部分，比较式子和数。",
+    "从生活图找有用数量，说清原有、移走、剩下，再列式并解释；回家说一则新数学故事。"
+  ],
+  "objectives": [
+    "把8与9个对象按总数不变拆成两非空组，有序找尽分法；调换组的左右不重复计数。",
+    "说明同一幅图上的两个部分和总数，按合在一起/去掉部分写互逆算式；同样大的两部分只得一加一减。",
+    "从图计数过渡到用数的组成口算8、9的加减法；求缺少的部分，比较式子和数。",
+    "从生活图找有用数量，说清原有、移走、剩下，再列式并解释；回家说一则新数学故事。"
+  ],
+  "narrative": "分堆、合并和移走，把一张图的两部分、总数与8、9的加减算式连起来。",
+  "pages": [
+    {
+      "id": "split-eight",
+      "action": "八块方片，怎样分两堆？"
+    },
+    {
+      "id": "family-eight",
+      "action": "同一张图，两加两减"
+    },
+    {
+      "id": "all-eight",
+      "action": "八的算式找全了"
+    },
+    {
+      "id": "split-nine",
+      "action": "九块也能有序分"
+    },
+    {
+      "id": "all-nine",
+      "action": "九的加减算式"
+    },
+    {
+      "id": "compare-missing",
+      "action": "缺数与比较"
+    },
+    {
+      "id": "move-away",
+      "action": "讲清拿走和剩下"
+    },
+    {
+      "id": "fill-baskets",
+      "action": "两篮的果子合起来"
+    },
+    {
+      "id": "find-remainder",
+      "action": "听减法，找剩下的数"
+    },
+    {
+      "id": "home-story",
+      "action": "和家人讲一个数学故事"
+    }
+  ],
+  "goalMap": [
+    {
+      "goal": 1,
+      "teaching": [
+        "split-eight",
+        "split-nine"
+      ],
+      "assessment": [
+        "fill-baskets"
+      ],
+      "official": [
+        "印34",
+        "课件3–15"
+      ]
+    },
+    {
+      "goal": 2,
+      "teaching": [
+        "family-eight",
+        "all-eight",
+        "all-nine"
+      ],
+      "assessment": [
+        "fill-baskets",
+        "picture-check"
+      ],
+      "official": [
+        "印34、36",
+        "课件5–15、18"
+      ]
+    },
+    {
+      "goal": 3,
+      "teaching": [
+        "all-nine",
+        "compare-missing"
+      ],
+      "assessment": [
+        "find-remainder",
+        "picture-check"
+      ],
+      "official": [
+        "印36–37",
+        "课件16–17"
+      ]
+    },
+    {
+      "goal": 4,
+      "teaching": [
+        "move-away",
+        "home-story"
+      ],
+      "assessment": [
+        "picture-check",
+        "home-story"
+      ],
+      "official": [
+        "印37–38",
+        "课件19–22"
+      ]
+    }
+  ],
+  "games": [
+    {
+      "page": "fill-baskets",
+      "template": "orchardCatch",
+      "knowledgeRule": "split_quantity",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "find-remainder",
+      "template": "magnetMarbles",
+      "knowledgeRule": "listen_match",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "pictureQuiz": [
+    {
+      "id": "stamps",
+      "scope": "两部分合成总数"
+    },
+    {
+      "id": "tickets",
+      "scope": "已知整体和一部分求另一部分"
+    },
+    {
+      "id": "parcel",
+      "scope": "看标记求剩余"
+    },
+    {
+      "id": "bridge",
+      "scope": "计算总量，再与已知数比较"
+    }
+  ],
+  "afterClassExercise": {
+    "title": "给家人讲一道数学故事",
+    "activity": "明确原有、移走和剩余并据图列式；向家人另讲一个生活中的加减故事，待观察。",
+    "evidence": "线下待观察"
+  },
+  "criticalVisualChecks": []
+}

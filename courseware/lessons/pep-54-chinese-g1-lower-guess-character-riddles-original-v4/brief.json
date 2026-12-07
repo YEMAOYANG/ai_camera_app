@@ -1,0 +1,322 @@
+{
+  "afterClass": "纸上照范字练习；与家人各选一熟字编谜和说理由，记录待观察。",
+  "artAndLanguage": "原创彩纸水粉手工图。字形、方位、格框程序绘制。只在当前活动需要时识读目标字。",
+  "binding": {
+    "classHours": [],
+    "editionId": "pep-54-chinese-g1-lower-2022-standard",
+    "nodeId": "5e9b0d87-b876-4a96-a613-a78fa6a412e2",
+    "revisionId": "directory-f86410d4c55a777d77e310cc",
+    "unitId": "72570811-4158-4ef8-babe-a4c08c9da08d"
+  },
+  "games": [
+    {
+      "demo": "只送禾一次，解释左侧线索，原世界清零后交棒。",
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "knowledgeRule": "classification",
+      "levels": [
+        "秋：禾左火右",
+        "休：亻左木右",
+        "明：日左月右"
+      ],
+      "ownerApprovedOn": "2026-11-09",
+      "page": "riddle-depot",
+      "selection": "推卡到由两条图义线索和左右方位限定的分类托盘，错侧原规则拒绝，二件实到位才显示合字。",
+      "teacherAnchors": [
+        "depot-left-slot",
+        "game-target",
+        "game-player"
+      ],
+      "template": "sortingDepot",
+      "version": 1
+    },
+    {
+      "demo": "只射第一弹合成请，结果只据原状态，清零后交棒。",
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "knowledgeRule": "pair_match",
+      "levels": [
+        "熟悉的图义和慢靶",
+        "青字族相邻词义分辨",
+        "换熟字例并加入相近部件干扰"
+      ],
+      "ownerApprovedOn": "2026-11-09",
+      "page": "qing-marbles",
+      "selection": "听当前语境，弹珠的左部与靶的右部匹配才得分，实撞中后以used状态显示左右组合和结果。",
+      "teacherAnchors": [
+        "game-goal",
+        "game-target",
+        "game-player"
+      ],
+      "template": "magnetMarbles",
+      "version": 1
+    }
+  ],
+  "goalSources": [
+    {
+      "goal": 1,
+      "pages": [
+        8
+      ]
+    },
+    {
+      "goal": 2,
+      "pages": [
+        9
+      ]
+    },
+    {
+      "goal": 3,
+      "pages": [
+        9
+      ]
+    },
+    {
+      "goal": 4,
+      "pages": [
+        9
+      ]
+    }
+  ],
+  "goals": [
+    "能用左右位置和两条生活线索找到禾、火，并解释它们为什么合成秋。",
+    "能从请、情、晴、清的共同部分和字义倒推青，并选正确部件组字。",
+    "联系熟悉情境认读教材13字，识别冫、又、攵、力，照范例在纸上练6字。",
+    "能用位置或部件给熟悉的另一个字编线索，并听别人猜。"
+  ],
+  "officialNotesSha256": "bb21301aabbc62d2bd0c0f6cbe3b3114e275128866a8cc8811aa23ea3456696a",
+  "pageSequence": [
+    {
+      "page": "find-the-two-clues",
+      "title": "先找位置，再找线索",
+      "type": "slide"
+    },
+    {
+      "page": "check-the-autumn-answer",
+      "title": "禾和火放到哪边",
+      "type": "slide"
+    },
+    {
+      "page": "find-qing-in-four",
+      "title": "哪一块在四个字里都在",
+      "type": "slide"
+    },
+    {
+      "page": "use-the-meaning",
+      "title": "换一块，意思也会变",
+      "type": "slide"
+    },
+    {
+      "page": "riddle-depot",
+      "title": "按线索送部件",
+      "type": "interactive"
+    },
+    {
+      "page": "qing-marbles",
+      "title": "让偏旁碰到正确的部件",
+      "type": "interactive"
+    },
+    {
+      "page": "recognize-location-words",
+      "title": "把常用字带进一句话",
+      "type": "slide"
+    },
+    {
+      "page": "recognize-action-words",
+      "title": "听出时间和动作",
+      "type": "slide"
+    },
+    {
+      "page": "recognize-reaction-words",
+      "title": "说感动，也说动",
+      "type": "slide"
+    },
+    {
+      "page": "write-zi-hong-dong",
+      "title": "田字格里看字的两半",
+      "type": "slide"
+    },
+    {
+      "page": "write-wan-wu-ming",
+      "title": "照着范字写万、无、明",
+      "type": "slide"
+    },
+    {
+      "page": "picture-quiz",
+      "title": "听线索，找合适的画",
+      "type": "quiz"
+    },
+    {
+      "page": "make-another-riddle",
+      "title": "换一个字，给别人留线索",
+      "type": "slide"
+    }
+  ],
+  "quiz": [
+    {
+      "answer": "B",
+      "id": "rest-clue",
+      "position": 2,
+      "prompt": "做一张叶子的字谜卡。谜卡说嘴的部件在左，数到十的部件在右。哪张摆对了？",
+      "rationale": "左边放口，右边放十，合起来是叶。这是用方位检查位置的线索。",
+      "skill": "left-right"
+    },
+    {
+      "answer": "C",
+      "id": "sun-collage",
+      "position": 3,
+      "prompt": "运动会看天气卡。这张卡用太阳做记号，哪组部件能拼出合适的天气字？",
+      "rationale": "太阳的线索指日。日加在青左边，得到晴。",
+      "skill": "qing-family"
+    },
+    {
+      "answer": "A",
+      "id": "icy-side",
+      "position": 1,
+      "prompt": "放在冰块旁的水杯摸着凉凉的。凉字左边是哪一块？",
+      "rationale": "凉的左边是两点水。看两点在哪里，不要选有三点的那张。",
+      "skill": "radical"
+    },
+    {
+      "answer": "B",
+      "id": "clue-fit",
+      "position": 2,
+      "prompt": "小组给另一个左右字做谜卡。卡底两边都是木，哪张卡的两条图线索都合适？",
+      "rationale": "左右各一棵树，两条线索都指向木。两个木左右放在一起，合成林。",
+      "skill": "compatible-clues"
+    }
+  ],
+  "scenario": "学校谜卡工作台。用自己的小画说线索，摆部件验证，换一个熟字迁移。",
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "猜字谜",
+  "visualRevision": {
+    "failedV1ManagedReceipt": "6996785f60a97127ba30b35a6196b2fb18fc4b3fb08bb92c7cfa7265f109ab6a.result.json",
+    "scope": "V4 transfer-only quiz revision: new contexts for the two affected picture stems under §12. All direct teaching, game levels, actions and answer choices remain frozen to V3.",
+    "status": "V3 G7 issue correction using already approved artwork and the existing four true handoff visual checks.",
+    "preRefinementManagedReceipt": "d5e836031c3ddd4135cde2472a5e7aa9bf3308af246a8c5f6c1215a0f23f90cb.result.json"
+  },
+  "criticalVisualChecks": [
+    {
+      "id": "depot-seedling-leaves",
+      "sceneId": "scene-riddle-depot",
+      "phase": "handoff",
+      "targetId": "riddle-context-photo-0",
+      "region": [
+        0.48484848484848486,
+        0.3137254901960784,
+        0.4696969696969697,
+        0.6274509803921569
+      ],
+      "colorCore": {
+        "rgb": [
+          66,
+          107,
+          53
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 9,
+        "height": 21,
+        "area": 82
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-seedling-leaves.png",
+        "sha256": "2cd5e28b09e7ac447d21a4de2663a30285624a56537274708791ea37a715d3a6",
+        "approved": true,
+        "reviewedBy": "/root/snow_painters actual 640×360 handoff inspection"
+      }
+    },
+    {
+      "id": "depot-water-stream",
+      "sceneId": "scene-riddle-depot",
+      "phase": "handoff",
+      "targetId": "riddle-context-photo-1",
+      "region": [
+        0.36363636363636365,
+        0.2549019607843137,
+        0.3787878787878788,
+        0.5882352941176471
+      ],
+      "colorCore": {
+        "rgb": [
+          210,
+          218,
+          219
+        ],
+        "tolerance": 22
+      },
+      "minimum": {
+        "width": 6,
+        "height": 10,
+        "area": 30
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-water-stream.png",
+        "sha256": "b073e196eeb8ef267c7be3df0b30dd0ec17ca381c0c1dec959fe65c2efe4b398",
+        "approved": true,
+        "reviewedBy": "/root/snow_painters actual 640×360 handoff inspection"
+      }
+    },
+    {
+      "id": "marble-request-red-book",
+      "sceneId": "scene-qing-marbles",
+      "phase": "handoff",
+      "targetId": "riddle-context-photo-1",
+      "region": [
+        0.6060606060606061,
+        0.39215686274509803,
+        0.24242424242424243,
+        0.27450980392156865
+      ],
+      "colorCore": {
+        "rgb": [
+          208,
+          107,
+          74
+        ],
+        "tolerance": 22
+      },
+      "minimum": {
+        "width": 7,
+        "height": 7,
+        "area": 41
+      },
+      "baseline": {
+        "path": "visual-baselines/marble-request-red-book.png",
+        "sha256": "bd94e473c603a97bbf8516e17879b98203c77d71f9b4a1b2b89f4b6a29d5b94c",
+        "approved": true,
+        "reviewedBy": "/root/snow_painters actual 640×360 handoff inspection"
+      }
+    },
+    {
+      "id": "marble-comforting-hand",
+      "sceneId": "scene-qing-marbles",
+      "phase": "handoff",
+      "targetId": "riddle-context-photo-2",
+      "region": [
+        0.4090909090909091,
+        0.39215686274509803,
+        0.24242424242424243,
+        0.3333333333333333
+      ],
+      "colorCore": {
+        "rgb": [
+          248,
+          185,
+          129
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 6,
+        "height": 5,
+        "area": 21
+      },
+      "baseline": {
+        "path": "visual-baselines/marble-comforting-hand.png",
+        "sha256": "4666649d63bb3861a31743ef6a5d76f6854e716d08f25c66cd0d1b59e69c3fa0",
+        "approved": true,
+        "reviewedBy": "/root/snow_painters actual 640×360 handoff inspection"
+      }
+    }
+  ]
+}

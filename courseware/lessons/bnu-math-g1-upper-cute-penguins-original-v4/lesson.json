@@ -1,0 +1,893 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "可爱的企鹅",
+  "description": "按连续画面找条件，用十以内加减表示整体和部分。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用图片和可数小物讲清整体、可见和藏起的两部分。"
+    }
+  },
+  "images": {
+    "bay": {
+      "file": "assets/bay.png"
+    },
+    "boat-blow": {
+      "file": "assets/boat-blow.png"
+    },
+    "boat": {
+      "file": "assets/boat.png"
+    },
+    "cart": {
+      "file": "assets/cart.png"
+    },
+    "changes-result": {
+      "file": "assets/changes-result.png"
+    },
+    "changes": {
+      "file": "assets/changes.png"
+    },
+    "family": {
+      "file": "assets/family.png"
+    },
+    "fill-result": {
+      "file": "assets/fill-result.png"
+    },
+    "fill": {
+      "file": "assets/fill.png"
+    },
+    "fish": {
+      "file": "assets/fish.png"
+    },
+    "mug-group-2": {
+      "file": "assets/mug-group-2.png"
+    },
+    "mug-group-3": {
+      "file": "assets/mug-group-3.png"
+    },
+    "mug-group-4": {
+      "file": "assets/mug-group-4.png"
+    },
+    "penguin-group-1": {
+      "file": "assets/penguin-group-1.png"
+    },
+    "penguin-group-2": {
+      "file": "assets/penguin-group-2.png"
+    },
+    "penguin-group-3": {
+      "file": "assets/penguin-group-3.png"
+    },
+    "penguin-group-4": {
+      "file": "assets/penguin-group-4.png"
+    },
+    "penguin-group-5": {
+      "file": "assets/penguin-group-5.png"
+    },
+    "penguin-group-6": {
+      "file": "assets/penguin-group-6.png"
+    },
+    "penguin-group-7": {
+      "file": "assets/penguin-group-7.png"
+    },
+    "penguin-group-8": {
+      "file": "assets/penguin-group-8.png"
+    },
+    "penguin": {
+      "file": "assets/penguin.png"
+    },
+    "quiz-cars": {
+      "file": "assets/quiz-cars.png"
+    },
+    "quiz-changes": {
+      "file": "assets/quiz-changes.png"
+    },
+    "quiz-mug": {
+      "file": "assets/quiz-mug.png"
+    },
+    "quiz-seal": {
+      "file": "assets/quiz-seal.png"
+    },
+    "seal-group-4": {
+      "file": "assets/seal-group-4.png"
+    },
+    "seal-group-5": {
+      "file": "assets/seal-group-5.png"
+    },
+    "seal-group-6": {
+      "file": "assets/seal-group-6.png"
+    },
+    "snow": {
+      "file": "assets/snow.png"
+    },
+    "split-result": {
+      "file": "assets/split-result.png"
+    },
+    "split": {
+      "file": "assets/split.png"
+    },
+    "story-4": {
+      "file": "assets/story-4.png"
+    },
+    "toy-car-group-1": {
+      "file": "assets/toy-car-group-1.png"
+    },
+    "toy-car-group-2": {
+      "file": "assets/toy-car-group-2.png"
+    },
+    "toy-car-group-3": {
+      "file": "assets/toy-car-group-3.png"
+    },
+    "where-all": {
+      "file": "assets/where-all.png"
+    },
+    "where-behind": {
+      "file": "assets/where-behind.png"
+    },
+    "where-front": {
+      "file": "assets/where-front.png"
+    },
+    "retained-board-token": {
+      "file": "assets/retained-board-token.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "冰山后是谁",
+      "template": "title-picture",
+      "data": {
+        "title": "冰山后是谁",
+        "picture": "story-4",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                110,
+                940,
+                430
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "一队企鹅往冰山边走。它们去了哪里？"
+        },
+        {
+          "say": "先看第一幅，企鹅还没躲到冰山后。"
+        },
+        {
+          "say": "我从左往右数，一共有八只。"
+        },
+        {
+          "say": "再看，领头的一只快走到冰山旁了。"
+        },
+        {
+          "say": "到了第三幅，山前还能看见五只。"
+        },
+        {
+          "say": "最后一幅只露出两只，山后有个问号。"
+        },
+        {
+          "say": "问号放在冰山后，问的是藏了几只。"
+        },
+        {
+          "say": "两只只是在外面看得见的，不是全部。"
+        },
+        {
+          "say": "咱们要找没看见的那一部分。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "先摆出八个圆片",
+      "template": "title-picture",
+      "data": {
+        "title": "先摆出八个圆片",
+        "picture": "split",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                438
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "一共八只，外面两只。山后有几只？"
+        },
+        {
+          "say": "山后看不见，咱们用圆片帮忙。"
+        },
+        {
+          "say": "排成一行，我从第一片数到第八片。"
+        },
+        {
+          "say": "每一个圆片都代表一只企鹅。"
+        },
+        {
+          "say": "左边这两片先认作山前看见的两只。"
+        },
+        {
+          "say": "去掉看得见的部分，就容易找到藏的。"
+        },
+        {
+          "say": "下一张图，看这一行圆片怎样分开。"
+        }
+      ]
+    },
+    {
+      "key": "p02b",
+      "type": "slide",
+      "title": "把看见的两只分开",
+      "template": "title-picture",
+      "data": {
+        "title": "把看见的两只分开",
+        "picture": "split-result",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                438
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左边两个橘色圆片，是山前看见的两只。"
+        },
+        {
+          "say": "另一边的圆片，是八个里面留下的。"
+        },
+        {
+          "say": "这一部分在图里数得到，冰山后看不到。"
+        },
+        {
+          "say": "沿着这一排数，留下了六片。"
+        },
+        {
+          "say": "八减二等于六，所以山后面有六只。"
+        },
+        {
+          "say": "要核对，就把刚才分开的两片加回来。"
+        },
+        {
+          "say": "两片和六片合起来，仍是开始的八片。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "先画看到的两只",
+      "template": "title-picture",
+      "data": {
+        "title": "先画看到的两只",
+        "picture": "fill",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                438
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "要是从看见的两只开始，也能找到吗？"
+        },
+        {
+          "say": "左边两个实心三角形，代表山前看见的两只。"
+        },
+        {
+          "say": "还没画够全部八只，右边的位置先空着。"
+        },
+        {
+          "say": "下一张图，我们照着这些空位一个一个补。"
+        },
+        {
+          "say": "每补一个，就让它代表一只藏起的企鹅。"
+        },
+        {
+          "say": "补到整个一行正好八个，就要停手。"
+        },
+        {
+          "say": "先想想，那时右边会有几个实心三角形？"
+        }
+      ]
+    },
+    {
+      "key": "p03b",
+      "type": "slide",
+      "title": "补到整排正好八个",
+      "template": "title-picture",
+      "data": {
+        "title": "补到整排正好八个",
+        "picture": "fill-result",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                438
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看，左边两个还在。右边空位都填好了。"
+        },
+        {
+          "say": "从左到右数整排，一共是八个。"
+        },
+        {
+          "say": "再数原先空着的那一部分，有六个。"
+        },
+        {
+          "say": "这六个是我们补的，对应山后那六只。"
+        },
+        {
+          "say": "两只看得见的，加六只藏着的，正好八只。"
+        },
+        {
+          "say": "从八里分走已知的两个，也得到六。"
+        },
+        {
+          "say": "同一个问题，可以摆出来，也可以补出来。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "slide",
+      "title": "顺着画面看两次变化",
+      "template": "title-picture",
+      "data": {
+        "title": "顺着画面看两次变化",
+        "picture": "changes",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                438
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这回不只看最后一幅，还要看中间那幅。"
+        },
+        {
+          "say": "最上面能看见八只，中间看见五只。"
+        },
+        {
+          "say": "先对着这两排看，有一批已经绕到山后。"
+        },
+        {
+          "say": "最下面还能看见两只，又走了一批。"
+        },
+        {
+          "say": "两排之间少了多少，就有多少走到了山后。"
+        },
+        {
+          "say": "想想第一批有几只，再想想第二批。"
+        },
+        {
+          "say": "等会我们对着图说出每一步该怎样算。"
+        }
+      ]
+    },
+    {
+      "key": "p04b",
+      "type": "slide",
+      "title": "两批合在一起",
+      "template": "title-picture",
+      "data": {
+        "title": "两批合在一起",
+        "picture": "changes-result",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                438
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先看第一排到第二排，八只变成了五只。"
+        },
+        {
+          "say": "八减五等于三，先走到山后的有三只。"
+        },
+        {
+          "say": "再看第二排到第三排，五只变成了两只。"
+        },
+        {
+          "say": "五减二也等于三。是又一批走到山后。"
+        },
+        {
+          "say": "后一批刚从最后那五只里面走出来。"
+        },
+        {
+          "say": "所以两批不是同一群，都要算进山后。"
+        },
+        {
+          "say": "三加三等于六。这就是山后总共藏的只数。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "type": "interactive",
+      "title": "送进两个鱼篮",
+      "widgetType": "courseware",
+      "page": "fish-baskets",
+      "startImage": "snow",
+      "script": [
+        {
+          "say": "小车要接雪地里的鱼串，送进两边的篮子。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "两个篮子的小格，合起来是这一关的总数。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "一边只差两个空格，另一边差得更多。"
+        },
+        {
+          "say": "按左右箭头，把车移到鱼串下面。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我先接这串两个，送进正好空两格的篮。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "它填满了这一边。再送这边就会多出来。"
+        },
+        {
+          "say": "按双向箭头可以换篮，看哪个篮亮起来。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你。先看看两边还缺几个，再接和送。"
+        },
+        {
+          "say": "看鱼串往哪落，先选空格够的篮，再去接。"
+        },
+        {
+          "say": "看看哪些空格还有地方。"
+        },
+        {
+          "say": "一条鱼占一个格，整串得放在同一个篮。"
+        },
+        {
+          "say": "两边都刚好装满啦。"
+        }
+      ],
+      "gameAudio": {
+        "goal-1": "p05-15",
+        "hint": "p05-16",
+        "help": "p05-17",
+        "praise": "p05-18"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p06",
+      "type": "interactive",
+      "title": "吹泡泡找藏着的",
+      "widgetType": "courseware",
+      "page": "hidden-penguins",
+      "startImage": "bay",
+      "script": [
+        {
+          "say": "冰山旁的图里有一部分躲着，小艇要找那一组。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先看这一张，两只在外面，一共是五只。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "上排五个点是全部，下排两个点是眼前的。"
+        },
+        {
+          "say": "上下对着数，上排多三个，藏的就是三个。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "数一数漂来的图卡，哪张正好有三个？"
+        },
+        {
+          "say": "按左右箭头对准图卡，点圆圈吹泡泡。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "泡泡碰到了三只的卡。三只补进去正好五只。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你。看到新的图，要用新图重新数。"
+        },
+        {
+          "say": "一共五只，外面能看见二只。冰山后藏着的有几只？"
+        },
+        {
+          "say": "一共六只，外面能看见一只。冰山后藏着的有几只？"
+        },
+        {
+          "say": "一共六只，外面能看见二只。冰山后藏着的有几只？"
+        },
+        {
+          "say": "一共七只，外面能看见二只。冰山后藏着的有几只？"
+        },
+        {
+          "say": "一共七只，外面能看见三只。冰山后藏着的有几只？"
+        },
+        {
+          "say": "一共九只，外面能看见二只。冰山后藏着的有几只？"
+        },
+        {
+          "say": "一共九只，外面能看见四只。冰山后藏着的有几只？"
+        },
+        {
+          "say": "一共十只，外面能看见三只。冰山后藏着的有几只？"
+        },
+        {
+          "say": "再数数外面看见的几只。"
+        },
+        {
+          "say": "上下两排一一对着看，找下排还差几个。"
+        },
+        {
+          "say": "找到一组了。"
+        }
+      ],
+      "gameAudio": {
+        "goal-1": "p06-15",
+        "goal-2": "p06-16",
+        "goal-3": "p06-17",
+        "goal-4": "p06-18",
+        "goal-5": "p06-19",
+        "goal-6": "p06-20",
+        "goal-7": "p06-21",
+        "goal-8": "p06-22",
+        "hint": "p06-23",
+        "help": "p06-24",
+        "praise": "p06-25"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "quiz",
+      "type": "quiz",
+      "title": "冰岸小检查",
+      "intro": [
+        "听完再看图，试一试。"
+      ],
+      "questions": [
+        {
+          "id": "q01",
+          "question": "请看岩石旁的问号。哪张图也在问岩石后面那部分？",
+          "skill": "识别所问的部分",
+          "answer": [
+            "B"
+          ],
+          "analysis": "问号标在岩石遮挡侧，问后面那部分。",
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "where-front",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "where-behind",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "where-all",
+                "alt": "选项图3"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-seal",
+            "alt": "题图"
+          }
+        },
+        {
+          "id": "q02",
+          "question": "本来有六只杯子，帘子外看见三只。帘后有几只？",
+          "skill": "从整体减可见部分",
+          "answer": [
+            "C"
+          ],
+          "analysis": "六只减去看见的三只，帘后三只。",
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "mug-group-2",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "mug-group-4",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "mug-group-3",
+                "alt": "选项图3"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-mug",
+            "alt": "题图"
+          }
+        },
+        {
+          "id": "q03",
+          "question": "七个停车位，已经停了六辆。哪组小车正好填满余下的位置？",
+          "skill": "补足整体并核对",
+          "answer": [
+            "A"
+          ],
+          "analysis": "已有六辆，补一辆恰填七个格子。",
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "toy-car-group-1",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "toy-car-group-2",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "toy-car-group-3",
+                "alt": "选项图3"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-cars",
+            "alt": "题图"
+          }
+        },
+        {
+          "id": "q04",
+          "question": "九只小海豹在坡前，后来只见六只，再后来是四只。两批一共藏了几只？",
+          "skill": "合并两次藏起的部分",
+          "answer": [
+            "B"
+          ],
+          "analysis": "先藏3，后来藏2，合起来5。",
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "seal-group-4",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "seal-group-5",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "seal-group-6",
+                "alt": "选项图3"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-changes",
+            "alt": "题图"
+          }
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "type": "slide",
+      "title": "盖子后找积木",
+      "template": "title-picture",
+      "data": {
+        "title": "盖子后找积木",
+        "picture": "family",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                438
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "盒子里一共有六块积木，盖住了一部分。"
+        },
+        {
+          "say": "从开着的一边先数到四块。盖住几块呢？"
+        },
+        {
+          "say": "上排是全部六块，下排是只看见的四块。"
+        },
+        {
+          "say": "把上面和下面一块一块对着看。"
+        },
+        {
+          "say": "上面比下面多两块，在下面图里看不着。"
+        },
+        {
+          "say": "所以盖子下面应该还藏着两块。"
+        },
+        {
+          "say": "找大人盖住几块积木，猜一猜再掀开核对。"
+        }
+      ]
+    }
+  ]
+}

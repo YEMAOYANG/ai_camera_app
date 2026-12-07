@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "mira.courseware.source-authorship.v1",
+  "stage": "v3-concrete-review-corrections",
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "currentAuthor": {
+    "agent": "/root/snow_painters",
+    "model": "gpt-6.2-sol",
+    "actualTurnContext": {
+      "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+      "turnId": "01a22ccb-95be-7480-a8e6-b6cae2765a02",
+      "timestamp": "2026-11-30T14:11:09.418Z",
+      "rawLineSha256WithLF": "48adce0364e872a3b60bbffd870056cf7fc408400d0ea38a24c3dfe76763fcf2"
+    }
+  },
+  "historicalReuse": {
+    "enabled": false,
+    "why": "目标课程原创讲解和题目；未引用既有课程媒体或文字。"
+  },
+  "sourceInputRefs": [
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/brief.json",
+      "sha256": "f10f943dbb89b28c23a7be6b3674b952d8404820fbd9bca3c94170807e1deb4e"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/lesson.json",
+      "sha256": "528f5f064dedf02fae361d62ae036836ca1bfadbf4e3053b77c26b9a942a9541"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/official-notes.json",
+      "sha256": "5aff82f2fd1e2fe0fcf9e1b9623f79d42c4ffdf571004592fa1219c7543060ca"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/art-source/render_diagrams.py",
+      "sha256": "c5dbc25d90ded8e7a99dbf80b6f2def95c88b78d007c9d2de3748ed8c8cdc8fa"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/art-source/cut_boards.py",
+      "sha256": "194180826eaf351a000d86499e61b185396515248728e00fd2dbbc938f8e790b"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/pages/harvest-hop.css",
+      "sha256": "cd0e831374b55744ab76e12ee562944c7e3029dd7e44299a82da2c6bb43f63e5"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/pages/harvest-hop.html",
+      "sha256": "e6767399e8716af69069d4e8b8903ec04bd9f329dafc4f596e8774b3b60ed6d7"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/pages/harvest-hop.js",
+      "sha256": "443bfd40f7dfc8507df5999de39057bbd5d3adadff177d707217f3b69c4d36d3"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/pages/harvest-samples.css",
+      "sha256": "1e689afa03acf8fddd2be2c0105b08abfde5f9067fef3036d98e42524a2b0322"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/pages/harvest-samples.html",
+      "sha256": "ca4ad231bcc8b07003ab274bc058ac1f1dac33e2b69a4c78c9a6d6c8ffb20fe8"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/pages/harvest-samples.js",
+      "sha256": "c319cf55e1493867df1b82e44b19508c4413d0907f5845060eac2eb0db59115c"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/tests/compare-evidence.test.cjs",
+      "sha256": "6568f339ebdf4889558a07a5de598e74decc6bda6b60028cc22742f253f26264"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/tests/hop-size-route.test.cjs",
+      "sha256": "a4d5943fcbe7c5548d49cc04345b0830ade1da37ff3084099a79b288fce3f909"
+    }
+  ],
+  "auditAuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22ce0-d910-7cf1-a728-458920b5031a",
+    "timestamp": "2026-11-30T14:34:22.907Z",
+    "rawLineSha256WithLF": "8c42d98f31c22f1f55ab4d81be9e9c147748898af317787648722f1f236732dc",
+    "scope": "核验菜园数学例、首动作与答案泄漏；让跳台选择真实依赖大小。"
+  },
+  "v2AuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22f3e-a93e-7b51-bf24-3fbfe400ff67",
+    "timestamp": "2026-12-01T01:36:05.475Z",
+    "rawLineSha256WithLF": "1bb374981f11949ec4ec480db8c0c495428cabcb2b1d98ca3a67d9a1c7d5b487"
+  },
+  "v1PreservedFiles": [
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v1/source-authorship.json",
+      "sha256": "b9d674ae6b6cf9386bcbb05cf8fe5c2a96172a5f7d0bbe35ae4fcd5c608eb657"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-prevoice/draft.json",
+      "sha256": "06810acc9f4afa91ce7a3091ff776c44a797b250333dd516c397b30b119bcf65"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-prevoice/quiz-journal-plan.json",
+      "sha256": "56ff3d683d0c1798d9a5a45bd38662445178443ec82bc842bdf10c51887b2dc0"
+    },
+    {
+      "path": "/private/var/folders/lq/3xj2bqbj4vd0xkysnv2vlz780000gn/T/mira-task-harvest-v1-games-640-drthrf67/prevoice-native-demo-actions.json",
+      "sha256": "2879214038952e9f854606a8b7984410f8c739aa6b4e871181ccfdd93dec9ce2"
+    },
+    {
+      "path": "/private/var/folders/lq/3xj2bqbj4vd0xkysnv2vlz780000gn/T/mira-task-harvest-v1-teaching-640-ha9_id9o/prevoice-native-images.json",
+      "sha256": "7ebfd37baf8e48cef9953ee604dbec6c5c3c731d178ebf5e6a3d414da3e272d6"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-prevoice/quiz-journal/01-question_solve-70f84c58d09b.intent.json",
+      "sha256": "ef713b1ad1a75d2c8998a4fc6cedaa6bab7dd96e0fda7f13f7104e4fad26b1a4"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-prevoice/quiz-journal/01-question_solve-70f84c58d09b.response.json",
+      "sha256": "3af310b377367b6d220763a20676897469018b632052bf4c9dc125953cf9e8f9"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-prevoice/quiz-journal/02-question_analysis-009aa1633de4.intent.json",
+      "sha256": "da81b5d5257cb7d462015a1065dd999d9c32589bca9a881c1675c39e6e1275e0"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-prevoice/quiz-journal/02-question_analysis-009aa1633de4.response.json",
+      "sha256": "dfa8aa6cce658afce94d91bedc162ec92a9beb9f6a4eda5dc9329609ed6879bf"
+    }
+  ],
+  "v3AuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22f46-0976-7443-9131-de727663e042",
+    "timestamp": "2026-12-01T01:44:08.853Z",
+    "rawLineSha256WithLF": "c76382807d2a1afbfc805a7926eb70d4b0755f4a6f758be8e92caaef35d7fb77"
+  },
+  "v2PreservedFiles": [
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v2/source-authorship.json",
+      "sha256": "f8354cca24bb37577da3a9d7672d26921a0b218d612790ca3992377d18aa22a4"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-v2-prevoice/draft.json",
+      "sha256": "2eb1468cd4efc3902ce333903de65665fd953df9382319099d2a6da9473ec145"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-v2-prevoice/g7-v2-receipt.json",
+      "sha256": "b10468cdfe63a1a99fca3e9024c10a96e7f7edff1e71322d01de750c4f346ce3"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-v2-prevoice/g7-v2-evidence.json",
+      "sha256": "17ab09b608bef9e9e526603c0eeb866f274938b53fc43ca6f077b421444d552a"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-v2-prevoice/g7-first-only-plan.json",
+      "sha256": "7f509e053578dd977430e9428bf0706bef157df34c8ed08092fda7ff04dbb08e"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-v2-prevoice/g7-journal/01-speech-a19b54d692fe.intent.json",
+      "sha256": "8ca5b7b724a75230d71e4dca5dcb80ca849754091126841d495c6dbce6d397fb"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-v2-prevoice/g7-journal/01-speech-a19b54d692fe.response.json",
+      "sha256": "ee181fba824aa7bfec948791cbdcd05d097af17f7891c1f2f571873b6b70ade1"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-v2-prevoice/g7-journal/02-speech-f91b4b70f88d.intent.json",
+      "sha256": "92c3183c98a125bab9de6bb69b40db8e9087288595e506754afa721dd60c94e4"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-v2-prevoice/g7-journal/02-speech-f91b4b70f88d.response.json",
+      "sha256": "e15c866852aa509df2a1f648ef0a33af3bd058db2626927d35ba060fd11f6e7a"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-v2-prevoice/g7-journal/03-question_solve-70f84c58d09b.intent.json",
+      "sha256": "db1e4abc9e95cdef970ec77f3243916e73c8a1568967565566eaef89e25011eb"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-v2-prevoice/g7-journal/03-question_solve-70f84c58d09b.response.json",
+      "sha256": "b25d1fb5e2c06f3578c20497e78a7da2515e317cdeeb7ef6682ff7af1f2e1936"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-v2-prevoice/g7-journal/04-question_analysis-009aa1633de4.intent.json",
+      "sha256": "8757a4fae77285338759bcb66aa555267497683e4075b1704d85e9aa60e8a503"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-v2-prevoice/g7-journal/04-question_analysis-009aa1633de4.response.json",
+      "sha256": "4ee645082af8c73918ab2a90dcf201d697a6d4b200e1818f184705626507febd"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-v2-prevoice/g7-journal/05-teaching-d69ad1e8a064.intent.json",
+      "sha256": "53325f65cf65d871e269df7c8dbe706b1f810798a9185eced2acdd12eaf10011"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-v2-prevoice/g7-journal/05-teaching-d69ad1e8a064.response.json",
+      "sha256": "edf9e6ee594ef64ee1d1fa01c40bcfeb178c6befb7a943201cec9d2bc1f0db6f"
+    }
+  ],
+  "v3PreservedArtAndMath": {
+    "parentAsset": {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v2/assets/shared-reference.png",
+      "sha256": "8fb27133a04bf4e187ce2569128ad5c9beeaa81571ab12090c64400911ae4306"
+    },
+    "currentAsset": {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/assets/shared-reference.png",
+      "sha256": "cdaea3ae7738b363e2f4a322c9a73dddec6f4130f3f878514a999353059fe518"
+    },
+    "originalPepper": {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/art-source/cutouts/small-pepper.png",
+      "sha256": "cbec0d33635a4dfa3ce55e634b8afde52beb0f2f2c05a1bb069fb57b3e974664"
+    }
+  }
+}

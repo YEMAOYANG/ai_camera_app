@@ -1,0 +1,312 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lessonTitle": "文具",
+  "goals": [
+    "对数量为6—9的一组物品，按固定顺序逐个点数，最后说出总数，并能配对数码。",
+    "换成小棒、点子或其他简图时保持一物对一个符号；认识6、7、8、9的顺序，按目标个数补画。",
+    "按教材范例观察6、7、8、9的下笔方向并在纸上练习；用数过的格数比较两处谁更接近。"
+  ],
+  "officialHours": [
+    "lesson_1.course_resource"
+  ],
+  "allOfficialHoursCombined": true,
+  "pages": [
+    {
+      "scene": "count",
+      "title": "一支接一支数",
+      "purpose": "slide"
+    },
+    {
+      "scene": "same",
+      "title": "换成点子也一样多",
+      "purpose": "分别核对八个圆点与八根小棒，八表示每一组各自的数量。"
+    },
+    {
+      "scene": "supply-match",
+      "title": "把同样多的卡配起来",
+      "purpose": "正确演示把六个点卡在已经对齐的旁列落下。"
+    },
+    {
+      "scene": "order",
+      "title": "六、七、八、九排队",
+      "purpose": "slide"
+    },
+    {
+      "scene": "number-hop",
+      "title": "沿数字路按顺序跳",
+      "purpose": "先辨起点和第一个数字台，按实际三段触控顺序明确去往六。"
+    },
+    {
+      "scene": "make-eight",
+      "title": "六个点补到八个",
+      "purpose": "slide"
+    },
+    {
+      "scene": "write-six-seven",
+      "title": "对照数卡写六和七",
+      "purpose": "按官方课件第10—11页的红色方向引导，原创路径图示例配合纸笔。"
+    },
+    {
+      "scene": "write-eight-nine",
+      "title": "对照数卡写八和九",
+      "purpose": "按官方课件第10—11页的红色方向引导，原创路径图示例配合纸笔。"
+    },
+    {
+      "scene": "near",
+      "title": "数格子，看谁更近",
+      "purpose": "把数学数轴放在整页宽度内，按两个起点到目标所跨的格数解释距离。"
+    },
+    {
+      "scene": "quiz",
+      "title": "换新文具和数卡试一试",
+      "purpose": "quiz"
+    },
+    {
+      "scene": "recap",
+      "title": "用数介绍一组自己的文具",
+      "purpose": "明示用纸练写六到九，家人看实际书写。"
+    }
+  ],
+  "gameRules": [
+    {
+      "scene": "supply-match",
+      "template": "fallingTiles",
+      "knowledgeRule": "pair_match"
+    },
+    {
+      "scene": "number-hop",
+      "template": "platformHop",
+      "knowledgeRule": "ordered_route"
+    }
+  ],
+  "pictureQuizPlan": [
+    "count_quantity",
+    "number_order",
+    "complete_quantity",
+    "grid_distance",
+    "numeral_recognition"
+  ],
+  "afterClassExercises": [
+    "与家人找6—9件同类物品，逐个点数并换画等量记号。",
+    "照教材范例纸笔练6—9，有成人观察书写；10作为生活中可能见到的数字，不混作本课练习目标。"
+  ],
+  "criticalVisualChecks": [
+    {
+      "id": "ruler-3",
+      "sceneId": "scene-near",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.25901639344262295,
+        0.4423076923076923,
+        0.06557377049180328,
+        0.18269230769230768
+      ],
+      "colorCore": {
+        "rgb": [
+          92,
+          110,
+          98
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 1,
+        "height": 1,
+        "area": 2
+      },
+      "baseline": {
+        "path": "visual-baselines/ruler-3.png",
+        "sha256": "18eb302412ae8686f152cf5f5905eaed04f2506ea7079d5be3776506d1a09daf",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "ruler-7",
+      "sceneId": "scene-near",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.6852459016393443,
+        0.4423076923076923,
+        0.06557377049180328,
+        0.18269230769230768
+      ],
+      "colorCore": {
+        "rgb": [
+          92,
+          110,
+          98
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 2,
+        "area": 6
+      },
+      "baseline": {
+        "path": "visual-baselines/ruler-7.png",
+        "sha256": "d956818cf56d15283d6b05a0bb6c506943e81f488b86db164f6780205e7be745",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "ruler-9",
+      "sceneId": "scene-near",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.898360655737705,
+        0.4423076923076923,
+        0.06557377049180328,
+        0.18269230769230768
+      ],
+      "colorCore": {
+        "rgb": [
+          92,
+          110,
+          98
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 1,
+        "height": 3,
+        "area": 3
+      },
+      "baseline": {
+        "path": "visual-baselines/ruler-9.png",
+        "sha256": "c290f63d0a554f83c6b1f7fa1a9f77c9499e0f5cf238f67e11c3f703b7b9ea86",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "writing-6",
+      "sceneId": "scene-write-six-seven",
+      "phase": "slide-initial",
+      "targetId": "image_left-picture",
+      "region": [
+        0.12195121951219512,
+        0.11020408163265306,
+        0.4097560975609756,
+        0.7755102040816326
+      ],
+      "colorCore": {
+        "rgb": [
+          48,
+          73,
+          66
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 2,
+        "height": 5,
+        "area": 6
+      },
+      "baseline": {
+        "path": "visual-baselines/writing-6.png",
+        "sha256": "ac6ee401a40aeac5ac65be85d67d49777c8ee164e81886e4fd4ded6e36da8510",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "writing-7",
+      "sceneId": "scene-write-six-seven",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.12195121951219512,
+        0.11020408163265306,
+        0.4097560975609756,
+        0.7755102040816326
+      ],
+      "colorCore": {
+        "rgb": [
+          48,
+          73,
+          66
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 12,
+        "height": 1,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/writing-7.png",
+        "sha256": "8abcaa22ed5649c943d4c4afa1ecc86bbc2b50206e7bd06e1995cbd423f6aff1",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "writing-8",
+      "sceneId": "scene-write-eight-nine",
+      "phase": "slide-initial",
+      "targetId": "image_left-picture",
+      "region": [
+        0.12195121951219512,
+        0.11020408163265306,
+        0.4097560975609756,
+        0.7755102040816326
+      ],
+      "colorCore": {
+        "rgb": [
+          48,
+          73,
+          66
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 8
+      },
+      "baseline": {
+        "path": "visual-baselines/writing-8.png",
+        "sha256": "b24d53f81b7dc8ef1fbefa8fc56ac9527d3c85647fe3745575e9777b6dd3aa96",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "writing-9",
+      "sceneId": "scene-write-eight-nine",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.12195121951219512,
+        0.11020408163265306,
+        0.4097560975609756,
+        0.7755102040816326
+      ],
+      "colorCore": {
+        "rgb": [
+          48,
+          73,
+          66
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 1,
+        "area": 7
+      },
+      "baseline": {
+        "path": "visual-baselines/writing-9.png",
+        "sha256": "a1a47e58d88f60b65701f6da84deea016d4fad6762e91525e9d0f4dff991c21a",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    }
+  ]
+}

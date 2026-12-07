@@ -1,0 +1,772 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "10的加减法",
+  "description": "用两份合成十、从总数找另一部分，再用凑十解决生活里的小问题。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "先一起指图，再说两部分和总数，让孩子自己摆、算和解释。"
+    }
+  },
+  "images": {
+    "split-ten": {
+      "file": "assets/split-ten.png"
+    },
+    "record-ten": {
+      "file": "assets/record-ten.png"
+    },
+    "read-four": {
+      "file": "assets/read-four.png"
+    },
+    "equal-groups": {
+      "file": "assets/equal-groups.png"
+    },
+    "mental-pairs": {
+      "file": "assets/mental-pairs.png"
+    },
+    "take-away": {
+      "file": "assets/take-away.png"
+    },
+    "say-story": {
+      "file": "assets/say-story.png"
+    },
+    "quiz-seats": {
+      "file": "assets/quiz-seats.png"
+    },
+    "quiz-cubby": {
+      "file": "assets/quiz-cubby.png"
+    },
+    "quiz-lantern": {
+      "file": "assets/quiz-lantern.png"
+    },
+    "quiz-shells": {
+      "file": "assets/quiz-shells.png"
+    },
+    "n1": {
+      "file": "assets/n1.png"
+    },
+    "n2": {
+      "file": "assets/n2.png"
+    },
+    "n3": {
+      "file": "assets/n3.png"
+    },
+    "n4": {
+      "file": "assets/n4.png"
+    },
+    "n5": {
+      "file": "assets/n5.png"
+    },
+    "n6": {
+      "file": "assets/n6.png"
+    },
+    "n7": {
+      "file": "assets/n7.png"
+    },
+    "n8": {
+      "file": "assets/n8.png"
+    },
+    "n9": {
+      "file": "assets/n9.png"
+    },
+    "n10": {
+      "file": "assets/n10.png"
+    },
+    "less": {
+      "file": "assets/less.png"
+    },
+    "equal": {
+      "file": "assets/equal.png"
+    },
+    "greater": {
+      "file": "assets/greater.png"
+    },
+    "game-background": {
+      "file": "assets/game-background.png"
+    },
+    "orchard-fruit": {
+      "file": "assets/orchard-fruit.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "split-ten",
+      "title": "十个圆片，分到两张垫子",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "十个圆片，分到两张垫子",
+        "picture": "split-ten",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左半幅的两张垫子。左边一个，右边九个。"
+        },
+        {
+          "say": "想从右垫挪一个到左垫，一片也不用添。"
+        },
+        {
+          "say": "看右半幅，移完后左边两个，右边八个。"
+        },
+        {
+          "say": "左边多一个，右边少一个，合起来仍是十个。"
+        },
+        {
+          "say": "你也可以找十张纸片摆一摆。"
+        },
+        {
+          "say": "两边都留一些，再把两边各有几个记下来。"
+        }
+      ]
+    },
+    {
+      "key": "record-ten",
+      "title": "一列写一种搭配",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "一列写一种搭配",
+        "picture": "record-ten",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看这张表，同一列的上下两个数合成十。"
+        },
+        {
+          "say": "第一列，上面一，下面九。下一列是二和八。"
+        },
+        {
+          "say": "顺着上排走，每列多一；下面相反，每列少一。"
+        },
+        {
+          "say": "再看三和七，四和六，最后是五和五。"
+        },
+        {
+          "say": "再试六和四，只是和第四列上下位置对换。"
+        },
+        {
+          "say": "接着往后也都是交换过的。两边都非空，只记这五种。"
+        }
+      ]
+    },
+    {
+      "key": "read-four",
+      "title": "一张图，读出四道算式",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "一张图，读出四道算式",
+        "picture": "read-four",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "数上面两堆牌。左边三张，右边七张。"
+        },
+        {
+          "say": "把左右合起来，三加七等于十。"
+        },
+        {
+          "say": "从右边先数也行。七加三还是十。"
+        },
+        {
+          "say": "减法从全部十张开始，去掉三张那组。"
+        },
+        {
+          "say": "剩下的是右边七张。十减三等于七。"
+        },
+        {
+          "say": "若去掉七张那组，左边还剩三张。十减七等于三。"
+        },
+        {
+          "say": "知道总数和一部分，就能用减法找另一部分。"
+        }
+      ]
+    },
+    {
+      "key": "equal-groups",
+      "title": "两个五，为什么只有两道不同的式",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "两个五，为什么只有两道不同的式",
+        "picture": "equal-groups",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看这两排小片，每排五个。"
+        },
+        {
+          "say": "把两排合起来，一共有十个。"
+        },
+        {
+          "say": "先数上排再数下排，算式是五加五等于十。"
+        },
+        {
+          "say": "换成下排先数，写出来也还是五加五等于十。"
+        },
+        {
+          "say": "从全部十个去掉任意一排，都是十减五等于五。"
+        },
+        {
+          "say": "两个部分一样大。一条加法和一条减法就记全了。"
+        }
+      ]
+    },
+    {
+      "key": "mental-pairs",
+      "title": "先想哪两个合起来",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先想哪两个合起来",
+        "picture": "mental-pairs",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "上方两张点卡，一张四点，一张六点。"
+        },
+        {
+          "say": "凑十把四和六配起来。四加六等于十。"
+        },
+        {
+          "say": "下方改找和为九的卡。三点配六点，合起来九点。"
+        },
+        {
+          "say": "下方那张四点还没有搭档。若也要合九，要找五点卡。"
+        },
+        {
+          "say": "看到右下角的十减二，想二和八合成十，所以余八。"
+        },
+        {
+          "say": "八和旁边的七比，八比七多一。大于号开口朝八。"
+        }
+      ]
+    },
+    {
+      "key": "basket-ten",
+      "title": "接果串，装满两篮",
+      "type": "interactive",
+      "page": "basket-ten",
+      "widgetType": "courseware",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "script": [
+        {
+          "say": "我们要把十个果子分装进两只篮。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "左篮有四个空格，右篮有六个。装满两篮一共正好十个。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这一串四颗。左篮空四格，先用左篮接。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向键移动小车。要换篮时按双箭头按钮。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "左篮四格都着色。四颗已装入，右篮还是空的。"
+        },
+        {
+          "say": "这一串接好，下一串要再数一遍，看哪篮还装得下。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先照刚才接一串。接到下一串，你自己数和选篮。"
+        },
+        {
+          "say": "左篮装四个，右篮装六个。两只都要刚好装满。"
+        },
+        {
+          "say": "两只篮各装五个。数一数每串，想想放哪边。"
+        },
+        {
+          "say": "左篮装三个，右篮装七个。两只都要刚好装满。"
+        },
+        {
+          "say": "来了一串。数清这串，再看两只篮还空几格。"
+        },
+        {
+          "say": "看看果串会落在哪儿，把车移到它下方。"
+        },
+        {
+          "say": "先数果串，再数篮里还空几格；空位够了，再移车去接。"
+        },
+        {
+          "say": "两篮刚好装满。想想各有几个，合起来多少。"
+        }
+      ],
+      "gameAudio": {
+        "basket-0": "basket-ten-14",
+        "basket-1": "basket-ten-15",
+        "basket-2": "basket-ten-16",
+        "basket-next": "basket-ten-17",
+        "basket-hint": "basket-ten-18",
+        "basket-help": "basket-ten-19",
+        "basket-praise": "basket-ten-20"
+      }
+    },
+    {
+      "key": "pair-ten",
+      "title": "瞄准搭档，两个数凑十",
+      "type": "interactive",
+      "page": "pair-ten",
+      "widgetType": "courseware",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "script": [
+        {
+          "say": "看弹珠上的数。找一个搭档，两数正好合成十。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "这一关每一对都要合成十。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "准备发出的是四号。想四和几合起来是十。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "四和六凑十。我瞄准六号，按动作键发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才命中的六号卡已经退下。四加六等于十。"
+        },
+        {
+          "say": "轮到你时，先看弹珠上的数，再找个搭档凑成十。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先做刚才那一发。下一颗到了，自己算，再瞄准。"
+        },
+        {
+          "say": "先看发射处的那颗弹珠，再找能合成十的搭档。"
+        },
+        {
+          "say": "看新来的弹珠上写的是几。还差几才到十？"
+        },
+        {
+          "say": "这次也要凑十。数卡位置换了，先看新来的数。"
+        },
+        {
+          "say": "一颗一颗看。算好要配的数，再瞄准发射。"
+        },
+        {
+          "say": "用方向键把发射方向转向算出来的那张数卡。"
+        },
+        {
+          "say": "想十能分成哪两个数。已知一份，找另一份。"
+        },
+        {
+          "say": "这关的搭档都配齐了。说一对你刚才找到的数。"
+        }
+      ],
+      "gameAudio": {
+        "pair-0": "pair-ten-14",
+        "pair-next": "pair-ten-15",
+        "pair-1": "pair-ten-16",
+        "pair-2": "pair-ten-17",
+        "pair-hint": "pair-ten-18",
+        "pair-help": "pair-ten-19",
+        "pair-praise": "pair-ten-20"
+      }
+    },
+    {
+      "key": "take-away",
+      "title": "拿走的是哪一部分",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "拿走的是哪一部分",
+        "picture": "take-away",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左图小桌上原来排了十件奖章。"
+        },
+        {
+          "say": "右图，三件已经挪到盒盖上。桌面还排着七件。"
+        },
+        {
+          "say": "盒盖上这三件也还在，只是不再算桌面上的。"
+        },
+        {
+          "say": "求桌面还剩多少，从十件去掉挪走的三件。"
+        },
+        {
+          "say": "十减三等于七。七就是右图还在桌上的那部分。"
+        },
+        {
+          "say": "如果改成拿走两件，想二和几合成十，再说剩多少。"
+        }
+      ]
+    },
+    {
+      "key": "say-story",
+      "title": "回家换一幅图编题",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "回家换一幅图编题",
+        "picture": "say-story",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看桌上的十把小勺。假如取四把去摆餐位呢？"
+        },
+        {
+          "say": "我说的是假如。图里的勺子还在一起。"
+        },
+        {
+          "say": "要问桌上会剩几把，想四和六合成十。"
+        },
+        {
+          "say": "所以十减四等于六。"
+        },
+        {
+          "say": "回家和家人换十个小物，摆成两队。试试不同的分法。"
+        },
+        {
+          "say": "再编个新故事。先说原来有几个，再说合过来或拿走几个。"
+        },
+        {
+          "say": "最后说想问什么，再用一道算式说明理由。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "听题，看图找根据",
+      "type": "quiz",
+      "intro": [
+        "听完题目，先看图。选好后，说说你怎么想的。"
+      ],
+      "questions": [
+        {
+          "id": "seats",
+          "question": "把两边的圆凳合起来，一共有多少张？",
+          "analysis": "左边有八张，右边有两张。八加二等于十。",
+          "skill": "看图合成10",
+          "answer": [
+            "B"
+          ],
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-seats",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "n9",
+                "alt": "数字或符号卡"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "n10",
+                "alt": "数字或符号卡"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "n8",
+                "alt": "数字或符号卡"
+              }
+            }
+          }
+        },
+        {
+          "id": "cubby",
+          "question": "一共有十件小物。图里露出了三件，盒子里还有几件？",
+          "analysis": "总共十件，盒外三件。十减三等于七，盒内七件。",
+          "skill": "已知总数与一部分",
+          "answer": [
+            "B"
+          ],
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-cubby",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "n6",
+                "alt": "数字或符号卡"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "n7",
+                "alt": "数字或符号卡"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "n8",
+                "alt": "数字或符号卡"
+              }
+            }
+          }
+        },
+        {
+          "id": "lantern",
+          "question": "原来有这些灯。送走箭头标的灯，架上还剩几盏？",
+          "analysis": "原来十盏，有箭头标记的是两盏。十减二等于八。",
+          "skill": "用已有总量和去掉量求剩余",
+          "answer": [
+            "A"
+          ],
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-lantern",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "n8",
+                "alt": "数字或符号卡"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "n10",
+                "alt": "数字或符号卡"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "n2",
+                "alt": "数字或符号卡"
+              }
+            }
+          }
+        },
+        {
+          "id": "shells",
+          "question": "数图里两组标记，合起来跟十比，应该选哪个符号？",
+          "analysis": "左边五个，右边四个，合起来九个。九比十小，选小于号。",
+          "skill": "计算后比较",
+          "answer": [
+            "C"
+          ],
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-shells",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "equal",
+                "alt": "数字或符号卡"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "greater",
+                "alt": "数字或符号卡"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "less",
+                "alt": "数字或符号卡"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

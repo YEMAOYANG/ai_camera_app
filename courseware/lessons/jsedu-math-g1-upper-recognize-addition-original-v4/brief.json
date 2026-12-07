@@ -1,0 +1,252 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lessonTitle": "认识加法",
+  "title": "认识加法",
+  "binding": {
+    "editionId": "jsedu-math-g1-upper-2022-standard",
+    "revisionId": "directory-9d19e596f40fcc7287c3653d",
+    "nodeId": "03d3e854-0869-4fba-bf04-4b557314084f",
+    "unitId": "da2cbffb-7910-40aa-a2f9-a533738887df",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "title": "认识加法",
+    "teacherCode": "mira_math_clear",
+    "teachingRevision": "4",
+    "authorModels": [
+      "gpt-6.2-sol"
+    ]
+  },
+  "allOfficialHoursCombined": true,
+  "officialHours": [
+    "lesson_1"
+  ],
+  "goals": [
+    "用一物一格说明合并与添上，辨认加号、两个加数和和，准确读写5以内加法。",
+    "从1逐个数求和，或从第一个加数接着数，数的步数等于第二个加数；用同一数轴显示起点、步数和终点。",
+    "起点和步数可以改变总数；同样添1就到原数的下一个数。",
+    "从不同生活图及同一图的两种分组方式讲加法故事，式与量相符，独立口头表达留待观察。"
+  ],
+  "pages": [
+    {
+      "key": "fruit",
+      "title": "托盘里一共几个水果？"
+    },
+    {
+      "key": "name-parts",
+      "title": "加号把哪两部分合起来？"
+    },
+    {
+      "key": "name-result",
+      "title": "怎么读这个算式？"
+    },
+    {
+      "key": "tile",
+      "title": "落下点块，拼成指定总数"
+    },
+    {
+      "key": "count-on",
+      "title": "接着数，从哪里出发？"
+    },
+    {
+      "key": "start-vs-step",
+      "title": "还是三步，为什么到得不同？"
+    },
+    {
+      "key": "next-number",
+      "title": "都添一个，各到哪里？"
+    },
+    {
+      "key": "harvest",
+      "title": "接住果串，凑齐两篮"
+    },
+    {
+      "key": "two-views",
+      "title": "同样的五枚圆片，可以怎样分？"
+    },
+    {
+      "key": "new-story",
+      "title": "给一道算式想一个故事"
+    },
+    {
+      "key": "recap",
+      "title": "见到“合起来”，我们怎么做？"
+    },
+    {
+      "key": "quiz",
+      "title": "看图试一试"
+    }
+  ],
+  "games": [
+    {
+      "templateId": "fallingTiles",
+      "templateVersion": 1,
+      "rule": "sum_pair",
+      "levels": "指定总数5/3/5；后关格位与速度变化。教师总数3，儿童首例不同总数5。",
+      "sceneId": "scene-tile"
+    },
+    {
+      "templateId": "orchardCatch",
+      "templateVersion": 1,
+      "rule": "split_quantity",
+      "levels": "两篮目标合计5/4/5；后关果串、横向落点和速度变化。教师3左2右，儿童2左3右。",
+      "sceneId": "scene-harvest"
+    }
+  ],
+  "assessment": [
+    "parts-to-sum",
+    "two-ones",
+    "four-hops",
+    "which-symbol",
+    "find-addends"
+  ],
+  "weeklyQuestionSource": [
+    "把新故事的两个部分和结果分别对应到算式",
+    "新出发点及步数",
+    "比较不同起点和步数",
+    "根据原量和添量讲可核验的家务故事"
+  ],
+  "practiceVsQuiz": "课内核心数例2+1、1+2、1+3、2+3、3+2、4+1；题目使用课内未练的3+1、1+1、1+4、2+2，使用新情境、非同源题图。",
+  "artReuse": {
+    "tile-background": {
+      "source": "courseware/lessons/bnu-math-g1-upper-guessing-game-original-v1/assets/tile-background.png",
+      "sha256": "f5ed888cad2879d3a3dec619f6128013f2aeb447f05c1f2065c4825ef6d54bb7",
+      "reusedSameBytes": true,
+      "provenance": {
+        "path": "output/courseware-lessons/bnu-math-g1-upper-guessing-game/imagegen/asset-binding.json",
+        "sha256": "de4038a3be2102532ff1e0aa3f62a2e6b9957c714fa2f36775580a2621fd23be"
+      }
+    },
+    "orchard-background": {
+      "source": "courseware/lessons/bnu-math-g1-upper-guessing-game-original-v1/assets/orchard-background.png",
+      "sha256": "8afa8c2d7cca110cfee2c68734f51fe99b723dce06aa822c3995f92141fc228e",
+      "reusedSameBytes": true,
+      "provenance": {
+        "path": "output/courseware-lessons/bnu-math-g1-upper-guessing-game/imagegen/asset-binding.json",
+        "sha256": "de4038a3be2102532ff1e0aa3f62a2e6b9957c714fa2f36775580a2621fd23be"
+      }
+    },
+    "single-fruit": {
+      "source": "courseware/lessons/bnu-math-g1-upper-guessing-game-original-v1/assets/single-fruit.png",
+      "sha256": "32954da1d6a83e15f5ee65e85797328e959accd3268151625c3f2d7c5b475b6d",
+      "reusedSameBytes": true,
+      "provenance": {
+        "path": "output/courseware-lessons/bnu-math-g1-upper-guessing-game/imagegen/asset-binding.json",
+        "sha256": "de4038a3be2102532ff1e0aa3f62a2e6b9957c714fa2f36775580a2621fd23be"
+      }
+    },
+    "fruit-cart": {
+      "source": "courseware/lessons/bnu-math-g1-upper-guessing-game-original-v1/assets/fruit-cart.png",
+      "sha256": "92d4cf7b01124c5f030917f509accfe54de009f80176e9a01a6ee3cff846fd9c",
+      "reusedSameBytes": true,
+      "provenance": {
+        "path": "output/courseware-lessons/bnu-math-g1-upper-guessing-game/imagegen/asset-binding.json",
+        "sha256": "de4038a3be2102532ff1e0aa3f62a2e6b9957c714fa2f36775580a2621fd23be"
+      }
+    },
+    "story-cube": {
+      "source": "courseware/lessons/jsedu-math-g1-upper-build-and-fit-original-v2/assets/block-cube-gold.png",
+      "sha256": "0d95056dc024e2aad52f4ba8a434d58bcc1490877502767d263732c3fbdb9ba0",
+      "reusedSameBytes": true,
+      "provenance": {
+        "path": "courseware/lessons/jsedu-math-g1-upper-build-and-fit-original-v2/image-prompts.json",
+        "sha256": "ac14d0769110a0f255d149b92ece98b0096f008633b64c3d4d13775aa5afa0d1"
+      }
+    }
+  },
+  "criticalVisualChecks": [
+    {
+      "id": "tile-goal-visible-dot",
+      "sceneId": "scene-tile",
+      "targetId": "tile-guide",
+      "phase": "handoff",
+      "region": [
+        0.09905660377358491,
+        0.1875,
+        0.18867924528301888,
+        0.59375
+      ],
+      "colorCore": {
+        "rgb": [
+          43,
+          114,
+          124
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 14
+      },
+      "baseline": {
+        "path": "visual-baselines/tile-goal-visible-dot.png",
+        "sha256": "a9ba7ab20155b1a86c158e2842d3ea913a1352fcfe71825484b18fd3b247676f",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "orchard-current-fruit-dot",
+      "sceneId": "scene-harvest",
+      "targetId": "harvest-guide",
+      "phase": "handoff",
+      "region": [
+        0.4009433962264151,
+        0.15625,
+        0.1792452830188679,
+        0.65625
+      ],
+      "colorCore": {
+        "rgb": [
+          182,
+          77,
+          48
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 21
+      },
+      "baseline": {
+        "path": "visual-baselines/orchard-current-fruit-dot.png",
+        "sha256": "5fe4d2b4f0255c916c77b4170457a0ca2e094e7fb0b5fc6501169153aa2f5754",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "count-on-origin-digit",
+      "sceneId": "scene-count-on",
+      "targetId": "image_left-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.35,
+        0.6530612244897959,
+        0.12222222222222222,
+        0.22108843537414966
+      ],
+      "colorCore": {
+        "rgb": [
+          43,
+          114,
+          124
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 3,
+        "height": 2,
+        "area": 4
+      },
+      "baseline": {
+        "path": "visual-baselines/count-on-origin-digit.png",
+        "sha256": "261a8fea87a01ef9b0c21528910d95b11516f050fe7405782cedd0f99005c5a3",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    }
+  ]
+}

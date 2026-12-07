@@ -1,23 +1,28 @@
 """Compiler replay, G8 and the authenticated Classic controls descriptor."""
+from contextlib import redirect_stdout
 from copy import deepcopy
 import hashlib
+import io
 import json
 from pathlib import Path
 import shutil
+import sys
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+from PIL import Image
+
 from content.courseware_release import validate_light_release
 from content.student_activity_controls import (
-    FIELD, SCHEMA, SOURCE_PROOF_SCHEMA, compile_evidence, validate_release_controls,
+    FIELD, SCHEMA, SOURCE_PROOF_SCHEMA, compile_evidence, preflight_authored_source, validate_release_controls,
 )
 from content.textbook_catalog import canonical, digest
 from services.courseware_publish_service import CoursewarePublishService
 from services.textbook_classroom_service import TextbookClassroomService
 from tests.test_courseware_release import sample_inputs
-from courseware.tools import build, package
+from courseware.tools import build, check, package
 
 
 ROOT = Path(__file__).resolve().parents[2] / 'courseware'
@@ -99,6 +104,137 @@ class StudentActivityControlsTests(unittest.TestCase):
         if media is None:
             media = {path.name: path.read_bytes() for path in (self.work / 'media').iterdir()}
         return compile_evidence(True, self.brief, self.body if body is None else body, media, binding)
+
+    def test_source_preflight_accepts_stock_direct_source_not_an_equivalent_wrong_directory(self):
+        alias = self.lesson.with_name('duplicate-brief')
+        shutil.copytree(self.lesson, alias)
+        self.assertEqual(preflight_authored_source(self.lesson, self.body['stage']), self.lesson)
+        with self.assertRaisesRegex(ValueError, 'student_activity_controls_source_mismatch'):
+            preflight_authored_source(alias, self.body['stage'])
+
+    def test_restore_resolves_controls_from_independent_trusted_source(self):
+        folder = self.package()
+        baseline = self.service.check(folder)
+        self.assertTrue(baseline['ok'], baseline)
+        restored = self.root / 'restored' / 'courseware' / 'lessons'
+        target = restored / self.lesson.name
+        shutil.copytree(self.lesson, target)
+        shutil.rmtree(self.lesson)
+        self.assertEqual(self.service.check(folder)['errors'], ['student_activity_controls_source_unavailable'])
+        restored_report = self.service.check(folder, restored_source_root=restored)
+        self.assertTrue(restored_report['ok'], restored_report)
+        self.assertEqual(restored_report['prepared']['release'], baseline['prepared']['release'])
+        write(target / 'brief.json', {**self.brief, 'goals': ['different restored source']})
+        self.assertEqual(self.service.check(folder, restored_source_root=restored)['errors'],
+                         ['student_activity_controls_brief_changed'])
+
+    def test_source_preflight_reuses_stock_alias_selection_and_fails_duplicate_fallback(self):
+        self.use_older_source(stage_id='retained-stage')
+        historical = self.lesson.with_name('retained-stage')
+        shutil.copytree(self.lesson, historical)
+        write(historical / 'brief.json', {**self.brief, 'goals': ['Different historical brief']})
+        self.assertEqual(preflight_authored_source(self.lesson, self.body['stage']), self.lesson)
+        shutil.copytree(self.lesson, self.lesson.with_name('duplicate-brief'))
+        with self.assertRaisesRegex(ValueError, 'student_activity_controls_source_unavailable'):
+            preflight_authored_source(self.lesson, self.body['stage'])
+
+    def test_prevoice_cli_source_check_reports_stock_failure_only_when_opted_in(self):
+        self.use_older_source()
+        shutil.copytree(self.lesson, self.lesson.with_name('duplicate-brief'))
+        base_argv = ['check', '--prevoice', '--body', str(self.work / 'draft.json'),
+                     '--notes', str(self.lesson / 'official-notes.json'), '--json']
+        for enabled in (False, True):
+            argv = [*base_argv, '--student-activity-controls-source', str(self.lesson)] if enabled else base_argv
+            stdout = io.StringIO()
+            with self.subTest(enabled=enabled), patch.object(sys, 'argv', argv), redirect_stdout(stdout), \
+                    patch.object(check, 'check_prevoice', return_value=[]):
+                self.assertEqual(check.main(), int(enabled))
+            result = json.loads(stdout.getvalue())
+            if enabled:
+                self.assertEqual(result[0]['code'], 'student_activity_controls_source_preflight')
+                self.assertIn('student_activity_controls_source_unavailable', result[0]['detail'])
+            else:
+                self.assertEqual(result, [])
+
+    def test_two_game_declarations_have_the_same_scene_matching_boundaries_before_audio_and_at_g8(self):
+        self.use_older_source(template='sortingDepot')
+        lesson_path = self.lesson / 'lesson.json'
+        lesson = json.loads(lesson_path.read_bytes())
+        game = next(scene for scene in lesson['scenes'] if scene['type'] == 'interactive')
+        lesson['scenes'].insert(2, {**deepcopy(game), 'key': 'other', 'page': 'second-game'})
+        write(lesson_path, lesson)
+        page = self.lesson / 'pages'
+        shutil.copyfile(page / 'play.html', page / 'second-game.html')
+        (page / 'second-game.js').write_text(
+            "K.ready({title:'游戏',sub:'看图，听老师。'});\nK.game(K.gameTemplates.wordBubbles({}));\n",
+            encoding='utf-8')
+        draft = build.prepare(self.lesson, self.work, stage_id=self.body['stage']['id'], now_ms=123)
+        audio = next(p.name for p in (self.work / 'media').glob('*.wav'))
+        self.body = build.finish(draft, self.work, {line['id']: audio for line in draft['lines']})
+        self.brief.pop('pageSequence')
+        bare = [dict(templateId='sortingDepot', version=1, idea='sort'),
+                dict(templateId='wordBubbles', version=1, idea='catch')]
+        named = [{**game, 'page': page} for game, page in zip(bare, ('play', 'second-game'))]
+        argv = ['check', '--prevoice', '--body', str(self.work / 'draft.json'),
+                '--notes', str(self.lesson / 'official-notes.json'), '--json',
+                '--student-activity-controls-source', str(self.lesson)]
+        for games, fails in ((bare, True), (named, False), (None, False)):
+            with self.subTest(games=games):
+                if games is None:
+                    self.brief.pop('games')
+                else:
+                    self.brief['games'] = games
+                write(self.lesson / 'brief.json', self.brief)
+                stdout = io.StringIO()
+                with patch.object(sys, 'argv', argv), redirect_stdout(stdout), \
+                        patch.object(check, 'check_prevoice', return_value=[]):
+                    self.assertEqual(check.main(), int(fails))
+                if fails:
+                    self.assertIn('student_activity_controls_page_unmatched', json.loads(stdout.getvalue())[0]['detail'])
+                    with self.assertRaisesRegex(ValueError, 'student_activity_controls_page_unmatched'):
+                        self.compile_source_proof()
+                else:
+                    self.assertEqual(json.loads(stdout.getvalue()), [])
+                    self.assertEqual([row['page'] for row in self.compile_source_proof()['scenes']],
+                                     ['play', 'second-game'])
+
+    def test_prevoice_cli_checks_critical_visual_declarations_and_approved_pixels(self):
+        crop = self.lesson / 'baseline.png'
+        Image.new('RGB', (3, 3), (110, 85, 60)).save(crop)
+        declaration = {
+            'id': 'visual', 'sceneId': 'scene-play', 'phase': 'handoff', 'targetId': 'review-target',
+            'region': [0, 0, 1, 1], 'colorCore': {'rgb': [110, 85, 60], 'tolerance': 24},
+            'minimum': {'width': 3, 'height': 3, 'area': 9},
+            'baseline': {'approved': True, 'reviewedBy': 'reviewer', 'path': crop.name,
+                         'sha256': hashlib.sha256(crop.read_bytes()).hexdigest()},
+        }
+        argv = ['check', '--prevoice', '--body', str(self.work / 'draft.json'),
+                '--notes', str(self.lesson / 'official-notes.json'), '--json',
+                '--student-activity-controls-source', str(self.lesson)]
+        cases = [
+            ({'colorCore': {**declaration['colorCore'], 'tolerance': tolerance}},
+             'critical_visual_color_unsupported') for tolerance in (38, 40, 37)
+        ] + [
+            ({'minimum': {**declaration['minimum'], 'area': 10}}, 'critical_visual_baseline_feature_too_small'),
+            ({'baseline': {**declaration['baseline'], 'sha256': '0' * 64}}, 'critical_visual_baseline_hash_mismatch'),
+            ({'baseline': {**declaration['baseline'], 'path': 'missing.png'}}, 'ENOENT'),
+            ({'baseline': None}, 'critical_visual_baseline_unapproved'),
+            ({'phase': 'typo'}, 'critical_visual_phase_invalid'),
+            ({'phase': 'teacher-result'}, 'critical_visual_result_actions_invalid'),
+            ({}, None),
+        ]
+        for changes, expected in cases:
+            write(self.lesson / 'brief.json', {**self.brief, 'criticalVisualChecks': [{**declaration, **changes}]})
+            stdout = io.StringIO()
+            with self.subTest(changes=changes), patch.object(sys, 'argv', argv), redirect_stdout(stdout), \
+                    patch.object(check, 'check_prevoice', return_value=[]):
+                self.assertEqual(check.main(), int(expected is not None))
+                result = json.loads(stdout.getvalue())
+                if expected:
+                    self.assertEqual(result[0]['code'], 'critical_visual_source_preflight')
+                    self.assertIn(expected, result[0]['detail'])
+                else:
+                    self.assertEqual(result, [])
 
     def test_normal_package_changes_only_release_identity_and_verified_descriptors(self):
         legacy = self.service.check(self.package(opt_in=False))

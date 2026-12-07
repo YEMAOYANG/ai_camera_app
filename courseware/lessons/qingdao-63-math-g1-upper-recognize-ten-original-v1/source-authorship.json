@@ -1,0 +1,198 @@
+{
+  "authorModel": "gpt-6.2-sol",
+  "effort": "low",
+  "reasoningEffort": null,
+  "role": "direct_original_courseware_author",
+  "trace": {
+    "path": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-52-01a22b70-58c2-7f62-af7f-dbff26ee02a7.jsonl",
+    "turnId": "01a24748-5cb4-7382-8f39-8364c621e6df",
+    "lessonWritingCallId": "call_aad8606693674f80b83b4a7daf471576",
+    "frozenLessonAndBuildCallId": "call_14e2f0233ad74d56b5ba982aac62d6ca"
+  },
+  "draft": {
+    "path": "output/courseware-lessons/qingdao-63-math-g1-upper-recognize-ten/prevoice-v1-frozen/draft.json",
+    "sha256": "8fe10606ad3988ddb52b4a79305fc0fb293b3a1118ebef903031d716a3a3220d"
+  },
+  "sourceFiles": [
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/art-source/exec-d405675d-0716-455f-be3c-40541d762044.png",
+      "sha256": "d8ef4a5635d8b6a8c022cc2cddc5c97ac47bf79e4ef04ed2d4434783a66e3c45"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/art-source/exec-e67f1098-92f0-4960-83f9-4371f374d756.png",
+      "sha256": "66dd75fb91915df176e20eca2da4d8a92eb64c4b0b3deb8b100703d103c6bae3"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/art-source/science-asset-sources.original.json",
+      "sha256": "2b4bbfe35fd292f2b44bed524e69279c9d1e6250f19aa1f12c3689b166dbd826"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/art-source/v4-asset-sources.original.json",
+      "sha256": "f10da911efb98406469407ed5dd490d2ccf10ebf1df159ff81e42ae353851c92"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/answer-1.png",
+      "sha256": "a2674e3526b1206353008d2fe5553db4f264af11d489a15219f5111e903d89dc"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/answer-10.png",
+      "sha256": "5800496980465feeb201c0bbb0c34d2a5130e010a8b16010336a995a81aba432"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/answer-2.png",
+      "sha256": "3a0f9d4af10cedad7428a9e72421124bb2d6e74254cd9bea668753edd3cf0d36"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/answer-3.png",
+      "sha256": "88c035a7f42ba698e8d0068cdcc1f8e30fecb5c697c9f4928a5f0d95fdf68501"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/answer-6.png",
+      "sha256": "0327b580a63bc25fd36f9ad2a82734293dc0c0036cba6a3d55ef474d38f383d0"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/answer-7.png",
+      "sha256": "8471bf45b31e13eb57cf7aed322c3a1af9f13bd767cd2c56c7de6e033b663b49"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/answer-8.png",
+      "sha256": "6aedac5995a879ffb68a291076125b2cdd0b96f9389ee81e8a0453bbfdd622d7"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/answer-9.png",
+      "sha256": "554a7afca5068d5cb3a0acdeb43865a2b4288b3430f672cbc723384d85b175ee"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/answer-equal.png",
+      "sha256": "4e175340be6c7bd8b52f1d6abd3ab234eba9346cf7505f9d8476c4e281ef60c9"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/answer-greater.png",
+      "sha256": "aeaccb21f22c1979482a1fbe39b8ddd32320f14e24e491cf2166d39c85b5c8e8"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/answer-less.png",
+      "sha256": "43be7bfb8e3d72573d9da40d510dfa6b6d8baaef3407d27a1b777c6b75c9bf18"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/bundle-ten.png",
+      "sha256": "0a32c3cda1a46b68af14f8b3c599c743394ba0984ffa18152b8daee4acbb4ef0"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/compare-ten.png",
+      "sha256": "2faeb67ac27578f55c7395b28ba1df16ac39eea85b6ef93da36409dc85c7ac37"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/exchange-ten.png",
+      "sha256": "32670cfdaab86cf4156890afbf23a51c81743a734ca974fe5113b6f761043059"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/game-background.png",
+      "sha256": "be821c53057ba7fbbf0e2483a3c4f5b18c275efe363945892967f2bacd79dd87"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/nine-and-one.png",
+      "sha256": "a86ee6ddd5d5caf58a2c82e5eb19945c5e19bc1c34e6c1d5663dcf08713f9447"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/number-line-ten.png",
+      "sha256": "78b0781533876e8090b10bd06db7cc500e2e6e4b8d00d71afac82e25c49c3988"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/orchard-fruit.png",
+      "sha256": "4f0f9094e1c009f6473915dd6471fb24c05e114d6cf1fd51042620c20fdd5ab8"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/quiz-compare-ten.png",
+      "sha256": "2031f39ed8464c2a73bd872c51111947d625fe5e772116ae7f84224760994987"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/quiz-counter-ten.png",
+      "sha256": "31bee42ce1490740a36898b05a7912125de8901169d5c248172012077753290a"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/quiz-missing-number.png",
+      "sha256": "b04d9bce798cf5b61d657188be40d0f2f8b13321aae6c3ad4f3ebc2d9305a07b"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/quiz-ordinal.png",
+      "sha256": "a929276e33a14ea0068dfabe55d92939b2a5c4248bcb094a531f48c4991e31c3"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/quiz-packed-ten.png",
+      "sha256": "890d23fff6a1911e0b336fd137ce92230acfd7ae62d08819268b114387dc8dd9"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/quiz-place-choice-1.png",
+      "sha256": "1763603ec80e033f1ba84b53b9aa269820e090f264706577e87f7af495cc7a9e"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/quiz-place-choice-2.png",
+      "sha256": "907e7592a4bbfe5c71eda0da9cafbe88e348cdef7aed14f2acb1367be5d115c3"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/quiz-place-choice-3.png",
+      "sha256": "a3ba434c950152a51912e79994ae9823b4de29c86fe20302bf12a31bb8d9768c"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/quiz-three-trays.png",
+      "sha256": "e994cdc7fe45b15f72b502a9fb07cefb2b5bef121073306ada37063e05d0bb49"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/read-position.png",
+      "sha256": "8a6b02b99cd9b13dc7bdc9f98042357c39e5683e946366ab2a947c80684202fa"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/ten-together.png",
+      "sha256": "ab116ffb481b0a9ac8cbb167b9ff8b536cacd045284e88f56a327d0113f8e20d"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/tenth-in-row.png",
+      "sha256": "06df2aebe276b7d233daab7b14c810e810481bba696fb0ec1bd70cb4e62a5305"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/assets/write-ten.png",
+      "sha256": "3a616d7e1875cb1a66919aace8828f5f82f90fb402d3e4d917ad7fe0febecb1d"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/brief.json",
+      "sha256": "57f8f423ed1abb2f458a3f867c327c80d0ebb5dc6757630f588a96817dd960c2"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/lesson.json",
+      "sha256": "de7770d4b36e81c09f6dab0754421742a80f450ce36e63c21c0ee250c021fae0"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/official-notes.json",
+      "sha256": "e4feaf4691e33000c2f00915cde8926625e97752d0e75c7adf77ba9635e1c97c"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/pages/count-ten.html",
+      "sha256": "f401925ba757766ac223d98c2de03108cd667ff897bd366f64a48361557905a2"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/pages/count-ten.js",
+      "sha256": "417163251bd53e5337a11672b9cca738d6328377a932ea83a7a28ff658d4614e"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/pages/ten-route.html",
+      "sha256": "50cc8f3d23ac5c311af8253f8b98f71702713003a0a4f4876565a60804a04df7"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/pages/ten-route.js",
+      "sha256": "0e4857652f0ec4620d36e0112497b79efb5471f5b7071ea86b01aee39ad66045"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/strict-illustration-sources.json",
+      "sha256": "ab4ae4905abddf9ccdf02f0452b3a76ebca0ac2be12b5cb1a3ed2329233908aa"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-ten-original-v1/ten_diagrams.py",
+      "sha256": "2c57bdf965a275e5a342ef9ed679b702cddaf165740b86f192b4d9569d2957e4"
+    }
+  ],
+  "priorAuthorship": {
+    "path": "output/courseware-lessons/qingdao-63-math-g1-upper-recognize-ten/prevoice-v1-transfer/source-authorship-static-preflight.json",
+    "sha256": "67eeba9d1803404818051d24625098030061bea9839d09147d8895ba42928b71"
+  }
+}

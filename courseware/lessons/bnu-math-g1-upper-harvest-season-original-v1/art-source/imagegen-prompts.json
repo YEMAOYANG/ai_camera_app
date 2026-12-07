@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "mira.courseware.imagegen-board-plan.v1",
+  "tool": "Codex built-in imagegen",
+  "status": "frozen-plan-not-dispatched",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "b050f72b-a6a2-40c8-9a6c-ceea91998cd8",
+    "unitId": "8695c0a2-c978-472b-b635-695644a2c162",
+    "unitTitle": "我上学啦",
+    "lessonTitle": "收获的季节",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1"
+    ],
+    "teachingRevision": "1"
+  },
+  "inputs": [
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v1/official-notes.json",
+      "sha256": "5aff82f2fd1e2fe0fcf9e1b9623f79d42c4ffdf571004592fa1219c7543060ca"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v1/brief.json",
+      "sha256": "013b3de9ae679c2eef5b782b1e0c2da191cfb828a0220e9583421f9f5c57bdc1"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v1/lesson.json",
+      "sha256": "12f952f5b7c1238c78208d4a0d89506bbadeacb65ea0669b1250f691778ede68"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v1/source-authorship.json",
+      "sha256": "d123045611f924376a90edce32d9c33f73257d7d4fd19304efe3625c5d029ca2"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v1/art-source/render_diagrams.py",
+      "sha256": "8af5bee13e4d2e8436db4ead0ab5e96e69f5304ca212cb7f0fd60737ef840aa0"
+    }
+  ],
+  "boards": [
+    {
+      "id": "harvest-scenes-and-stages",
+      "transparent_background": false,
+      "grid": [
+        2,
+        2
+      ],
+      "cells": [
+        "compare-methods",
+        "harvest-home",
+        "harvest-hop-stage",
+        "harvest-samples-stage"
+      ],
+      "prompt": "Original educational picturebook for Chinese grade 1 mathematics; warm cream #fff8e8, deep pine #234f41, apricot/persimmon accent; clean shallow paper-cut silhouettes, matte gouache fine paper grain, quiet light backgrounds and clear large shapes readable at 640×360. No words, letters, numbers, signs, symbols, outlines crossing gutters, UI or watermarks. Avoid publisher styles/layout or copying existing book figures. One wide storyboard of four isolated independent 16:9 panels in a clean 2×2 grid, each with quiet gutters. Upper left: three adjacent scenes in one artwork, quick to separate left/middle/right: two matching shallow woven baskets side-by-side, one clearly containing stones and one plainly empty; one frontal child safely holding two manageable objects low, one in each hand; an empty equal arm teaching balance with two plain horizontal pans at equal height. Upper right: quiet home kitchen tabletop at child height, adult nearby smiling, small wood toy block and folded light cloth on same tabletop. Lower left: pale field and distant veggie patch in side view for rabbit jump game, absolutely clear low-contrast center, no platforms or obstacles. Lower right: garden overhead with light sandy open central rectangle for a game grid, foliage only around the rim, no painted path, cards, goals, letters, participants or scene figures."
+    },
+    {
+      "id": "harvest-food-and-household-cutouts",
+      "transparent_background": true,
+      "grid": [
+        4,
+        3
+      ],
+      "cells": [
+        "pumpkin",
+        "red-apple",
+        "bell-pepper",
+        "potato",
+        "tomato",
+        "small-pepper",
+        "wood-block",
+        "cloth-ball",
+        "small-cup",
+        "foam-ball",
+        "stone",
+        "pear"
+      ],
+      "prompt": "Original educational picturebook for Chinese grade 1 mathematics; warm cream #fff8e8, deep pine #234f41, apricot/persimmon accent; clean shallow paper-cut silhouettes, matte gouache fine paper grain, quiet light backgrounds and clear large shapes readable at 640×360. No words, letters, numbers, signs, symbols, outlines crossing gutters, UI or watermarks. Avoid publisher styles/layout or copying existing book figures. Generate one transparent sprite grid 4 columns × 3 rows, eight good alpha pixels minimum around each cell, no cell borders. Each cell has one neatly centered complete recognizable subject. Row 1: broad squat ribbed orange pumpkin; small glossy red apple with green stem; large green bell pepper recognizable with four lobes; oval matte ochre potato. Row 2: one round red tomato with a distinctive simple green leaf cap; thin green chili pepper oriented along slight diagonal; one tan rectangular wooden block with sparse clean wood grain; a gathered offwhite cloth ball with irregular folds. Row 3: one small plain blue cup with handle clearly hanging left; mottled offwhite round foam ball; small charcoal stone; one soft yellow-green pear. No extra copies, clipping, shadows outside cells or labels. All exact sizes, object positions and scale physical geometry will be set in code."
+    },
+    {
+      "id": "harvest-role-and-extra-sprites",
+      "transparent_background": true,
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "hop-ready",
+        "hop-run",
+        "hop-air",
+        "garden-snake",
+        "harvest-sticker",
+        "plum",
+        "turnip"
+      ],
+      "prompt": "Original educational picturebook for Chinese grade 1 mathematics; warm cream #fff8e8, deep pine #234f41, apricot/persimmon accent; clean shallow paper-cut silhouettes, matte gouache fine paper grain, quiet light backgrounds and clear large shapes readable at 640×360. No words, letters, numbers, signs, symbols, outlines crossing gutters, UI or watermarks. Avoid publisher styles/layout or copying existing book figures. One transparent sprite grid 4 equal columns × 2 rows with broad alpha gutters. First row: the same cream rabbit in pine-green scarf in ready crouch looking right, running looking right, jumping horizontally looking right; fourth cell a friendly green smooth short round snake head facing right with two bright dot eyes. Row 2: single orange pumpkin bloom reward sticker; large unmistakable purple plum with one stem leaf; one pale turnip bulb with short deep green leaf; final cell fully transparent. Preserve same exact rabbit proportions and colors in each frame; no characters or marks crossing cells, backgrounds or checkerboard."
+    }
+  ],
+  "directOutputAssets": [
+    "compare-methods",
+    "garden-snake",
+    "harvest-home",
+    "harvest-hop-stage",
+    "harvest-samples-stage",
+    "harvest-sticker",
+    "hop-air",
+    "hop-ready",
+    "hop-run"
+  ],
+  "codeAssetTargets": [
+    "apple-order-abc",
+    "apple-order-acb",
+    "apple-order-cab",
+    "balanced-pans",
+    "bridge-even",
+    "bridge-stone-heavier",
+    "bridge-stone-lighter",
+    "foam-even",
+    "foam-high",
+    "foam-low",
+    "fruit-biggest",
+    "fruit-large",
+    "fruit-medium",
+    "fruit-small",
+    "fruit-tiny",
+    "harvest-sizes",
+    "scale-wood-even",
+    "scale-wood-high",
+    "scale-wood-low",
+    "shared-reference",
+    "size-weight-different",
+    "weigh-sample-1",
+    "weigh-sample-2",
+    "weigh-sample-3",
+    "weigh-sample-4",
+    "weigh-sample-5",
+    "weigh-sample-6",
+    "weigh-sample-7",
+    "weigh-sample-8",
+    "weigh-sample-9"
+  ],
+  "notes": [
+    "Frozen art prompt calls need workspace/temp ≥5 GiB independently. No image dispatch in this run.",
+    "Use real crop silhouettes for objects. Quantities, positions, sizes, balance pan vertical heights and ordering are code-controlled.",
+    "Render runtime scale against current actual reference for all candidates, keeping the accepted first result during paused demonstration. Rehearse exact rails and glyph-free semantics at true 640 before formal review."
+  ]
+}

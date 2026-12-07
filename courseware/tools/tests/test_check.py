@@ -7,6 +7,8 @@ import unittest
 from pathlib import Path
 
 from courseware.tools.check import body_hash, check_classroom, traditional
+from courseware.tools.check import prevoice_listen_match_disclosure_warnings
+from courseware.tools import game_audio
 
 
 SAMPLE = Path(__file__).parent / 'fixtures' / 'sample_body.json'
@@ -33,6 +35,49 @@ def valid_body():
 
 def codes(issues):
     return {issue['code'] for issue in issues}
+
+
+class ListenMatchCueWarningTests(unittest.TestCase):
+    def test_only_validated_listen_match_cues_with_concrete_descriptions_warn(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory).resolve()
+            (source / 'pages').mkdir()
+            templates = {'match': 'wordBubbles', 'other': 'bubbleMaze'}
+            (source / 'lesson.json').write_text(json.dumps({'scenes': [
+                {'type': 'interactive', 'page': name, 'key': name} for name in templates
+            ]}), encoding='utf-8')
+            for name, template in templates.items():
+                (source / 'pages' / f'{name}.js').write_text(
+                    f'K.game(K.gameTemplates.{template}({{}}));', encoding='utf-8')
+
+            lines = {
+                'word-pictures-15': '听，采莲。找有人伸手摘取的画。',
+                'word-pictures-17': '听，莲叶间。找几片叶子的中间。',
+                'p04-14': '听，口。找用嘴巴说话的图。',
+                'generic': '听，田田。找对应的图。',
+                'only-term': '听，采莲。',
+                'teacher-example': '听，目。找用眼睛仔细看的图。',
+                'other-mode': '听，东边。找小鱼游到右边的图。',
+            }
+            scenes = [{'id': 'scene-' + name, 'outlineId': name, 'type': 'interactive',
+                       'content': {'type': 'interactive', 'html': '<head></head>'}, 'actions': []}
+                      for name in templates]
+            for ident, text in lines.items():
+                scene = scenes[1] if ident == 'other-mode' else scenes[0]
+                scene['actions'].append({'id': ident, 'type': 'speech', 'text': text})
+            body = {'scenes': scenes}
+            bound = [ident for ident in lines if ident not in ('teacher-example', 'other-mode')]
+            game_audio.compile_cues(body, {'scene-match': {ident: ident for ident in bound},
+                                           'scene-other': {'other-mode': 'other-mode'}},
+                                    set(lines), versions={'scene-match': 2, 'scene-other': 2})
+
+            warnings = prevoice_listen_match_disclosure_warnings(body, source)
+            self.assertEqual([w['detail'].split()[0] for w in warnings],
+                             ['actionId=word-pictures-15', 'actionId=word-pictures-17', 'actionId=p04-14'])
+            self.assertTrue(all(w['severity'] == 'warn' for w in warnings))
+
+            scenes[0]['actions'][0]['text'] = '与实际绑定的文字不一致。'
+            self.assertEqual([], prevoice_listen_match_disclosure_warnings(body, source))
 
 
 class CheckTests(unittest.TestCase):
@@ -192,6 +237,39 @@ class CheckTests(unittest.TestCase):
         q.update(question='请你读 🐥', options=[{'value': 'A', 'label': '🐥'}, {'value': 'A', 'label': 'two'}], answer=['B'], analysis='', skill='', questionAudioUrl='', optionVisuals={})
         self.assertTrue({'quiz_options_invalid', 'quiz_answer_invalid', 'quiz_analysis_missing', 'quiz_skill_missing', 'quiz_questionAudioUrl_missing', 'quiz_visuals_invalid', 'quiz_emoji', 'self_read_instruction'} <= codes(check_classroom(self.body, grade=1)))
         self.assertNotIn('quiz_emoji', codes(check_classroom(self.body, grade=3)))
+
+    def test_prevoice_warns_on_positional_quiz_label_disclosure(self):
+        q = self.body['scenes'][2]['content']['questions'][0]
+        q.update(id='full-name', question='左边中华人民共和国，中间北京，右边中国。选全名。',
+                 options=[{'value': value, 'label': label}
+                          for value, label in zip('ABC', ('中华人民共和国', '北京', '中国'))],
+                 answer=['A'])
+        code = 'quiz_positional_label_disclosure'
+
+        def findings(**kwargs):
+            return [issue for issue in check_classroom(self.body, grade=1, **kwargs) if issue['code'] == code]
+
+        warnings = findings(pending_audio=(set(), set()))
+        self.assertEqual([(i['gate'], i['severity'], i['scene']) for i in warnings], [('G4', 'warn', 3)])
+        self.assertTrue(warnings[0]['detail'].startswith('full-name: '))
+        self.assertEqual(findings(), [])
+
+        for cue in ('中间北京，左边中华人民共和国。选全名。',
+                    '左边中华人民共和国。选全名。', '中间北京，右边中国。选全名。'):
+            with self.subTest(cue=cue):
+                q['question'] = cue
+                self.assertEqual(findings(pending_audio=(set(), set())), [])
+
+        for cue, labels, answer in (
+            ('听，七颗圆珠。哪张图对应七？', ('六个圆珠', '七个圆珠', '八个圆珠'), 'B'),
+            ('先拿一张黄纸，再放到圆盘里。哪张图的两步和指令相同？',
+             ('先拿黄纸再放圆盘', '先放圆盘再拿黄纸', '先拿直尺再放圆盘'), 'A'),
+            ('左边口，中间日，右边目。哪张字卡对？', ('口', '日', '目'), 'C'),
+        ):
+            with self.subTest(cue=cue):
+                q.update(question=cue, options=[{'value': value, 'label': label}
+                                                for value, label in zip('ABC', labels)], answer=[answer])
+                self.assertEqual(findings(pending_audio=(set(), set())), [])
 
     def test_answer_positions_must_be_spread(self):
         template = self.body['scenes'][2]['content']['questions'][0]

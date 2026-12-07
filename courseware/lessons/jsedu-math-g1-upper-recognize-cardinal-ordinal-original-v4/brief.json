@@ -1,0 +1,692 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "认识几和第几",
+  "goals": [
+    "同一队列中一物一数说总数；由明示的起点按方向数到指定物，区分几与第几。",
+    "知道改变数的起点会改位置的说法但总数相同；找前后有几个，队首离开后重新从当前开头数。",
+    "按给出的方向取放或替换指定位置，用自己的话和图说明总量与位置。"
+  ],
+  "pages": [
+    {
+      "key": "p01",
+      "title": "五个和第五个"
+    },
+    {
+      "key": "p02",
+      "title": "从哪一头数"
+    },
+    {
+      "key": "p03",
+      "title": "按整组数量送到货架"
+    },
+    {
+      "key": "p04",
+      "title": "有人离队后再数"
+    },
+    {
+      "key": "p05",
+      "title": "听位置点位送货"
+    },
+    {
+      "key": "p06",
+      "title": "自己摆一排说给家人听"
+    },
+    {
+      "key": "p07",
+      "title": "看图说几个和第几个"
+    }
+  ],
+  "games": [
+    {
+      "page": "p03",
+      "template": "sortingDepot",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "ownerApprovedOn": "2026-11-09",
+      "templateSourceSha256": "3d0c4b37fe2fb4400460f75a44d311065652311716b9bcc110bdf0e2990f485e",
+      "catalogSha256": "1f04d478644e68af67bc264bf46227ece3d94d9c4070e8a8dd219846a48f4753"
+    },
+    {
+      "page": "p05",
+      "template": "listenDelivery",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.listenDelivery",
+      "ownerApprovedOn": "2026-11-09",
+      "templateSourceSha256": "3bcbf62c10d5142e340d3cd4267fb4b31fc8cc58c4ede2d12a7ded24cfe4fda4",
+      "catalogSha256": "1f04d478644e68af67bc264bf46227ece3d94d9c4070e8a8dd219846a48f4753"
+    }
+  ],
+  "assessment": {
+    "interactive": "按计数样例分类与按起点序数选站；只记录实际搬运与交付。",
+    "family": "摆换、画图及口头理由由家人观察。"
+  },
+  "weeklyQuestionSource": "官方教材印16–17和原配套目标，六题原创。",
+  "binding": {
+    "editionId": "jsedu-math-g1-upper-2022-standard",
+    "revisionId": "directory-9d19e596f40fcc7287c3653d",
+    "nodeId": "d113b1e3-c356-4dd8-a77f-4cca0294e550",
+    "teachingRevision": "1"
+  },
+  "criticalVisualChecks": [
+    {
+      "id": "cardinal-count-item-0",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "cardinal-count-item-0",
+      "region": [
+        0.13,
+        0.25,
+        0.63,
+        0.49
+      ],
+      "colorCore": {
+        "rgb": [
+          39,
+          73,
+          60
+        ],
+        "tolerance": 23
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 6
+      },
+      "baseline": {
+        "path": "visual-baselines/cardinal-count-item-0.png",
+        "sha256": "ee6febb761f2bfd307338494e0c501e1225f6b7d6e8a4b400aa6ce790af27d83",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "cardinal-count-item-1",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "cardinal-count-item-1",
+      "region": [
+        0.13,
+        0.25,
+        0.63,
+        0.49
+      ],
+      "colorCore": {
+        "rgb": [
+          39,
+          73,
+          60
+        ],
+        "tolerance": 23
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 6
+      },
+      "baseline": {
+        "path": "visual-baselines/cardinal-count-item-1.png",
+        "sha256": "dc5ad34d8b2311994639e5e84b8bec30cd45c5bad0bd43092fc9359754c449f3",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "cardinal-count-dock-0",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "cardinal-count-dock-0",
+      "region": [
+        0.13,
+        0.25,
+        0.63,
+        0.49
+      ],
+      "colorCore": {
+        "rgb": [
+          39,
+          73,
+          60
+        ],
+        "tolerance": 23
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 6
+      },
+      "baseline": {
+        "path": "visual-baselines/cardinal-count-dock-0.png",
+        "sha256": "db52ba4ebe2ce22c67a75a25e8ac1518e80d54c7b1e0ca629d4c7afbeadffbc7",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "cardinal-count-dock-1",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "cardinal-count-dock-1",
+      "region": [
+        0.13,
+        0.25,
+        0.63,
+        0.49
+      ],
+      "colorCore": {
+        "rgb": [
+          39,
+          73,
+          60
+        ],
+        "tolerance": 23
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 6
+      },
+      "baseline": {
+        "path": "visual-baselines/cardinal-count-dock-1.png",
+        "sha256": "a94f4040542fdbc2f42f2bfbe40a66f3afbeb4ad1fbf2b40bcbb4a9bcb5ceac4",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "cardinal-delivery-goods-1",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "cardinal-delivery-goods-1",
+      "region": [
+        0.02,
+        0.1,
+        0.96,
+        0.8
+      ],
+      "colorCore": {
+        "rgb": [
+          255,
+          243,
+          216
+        ],
+        "tolerance": 5
+      },
+      "minimum": {
+        "width": 12,
+        "height": 10,
+        "area": 120
+      },
+      "baseline": {
+        "path": "visual-baselines/cardinal-delivery-goods-1.png",
+        "sha256": "567458c6ba6f20a5147864a277947834cda0943abfe295c0514d12d1b47d65c6",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "cardinal-delivery-goods-2",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "cardinal-delivery-goods-2",
+      "region": [
+        0.02,
+        0.1,
+        0.96,
+        0.8
+      ],
+      "colorCore": {
+        "rgb": [
+          255,
+          243,
+          216
+        ],
+        "tolerance": 5
+      },
+      "minimum": {
+        "width": 12,
+        "height": 10,
+        "area": 120
+      },
+      "baseline": {
+        "path": "visual-baselines/cardinal-delivery-goods-2.png",
+        "sha256": "567458c6ba6f20a5147864a277947834cda0943abfe295c0514d12d1b47d65c6",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "cardinal-delivery-goods-3",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "cardinal-delivery-goods-3",
+      "region": [
+        0.02,
+        0.1,
+        0.96,
+        0.8
+      ],
+      "colorCore": {
+        "rgb": [
+          255,
+          243,
+          216
+        ],
+        "tolerance": 5
+      },
+      "minimum": {
+        "width": 12,
+        "height": 10,
+        "area": 120
+      },
+      "baseline": {
+        "path": "visual-baselines/cardinal-delivery-goods-3.png",
+        "sha256": "567458c6ba6f20a5147864a277947834cda0943abfe295c0514d12d1b47d65c6",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "cardinal-delivery-station-1",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "cardinal-delivery-station-1",
+      "region": [
+        0.02,
+        0.1,
+        0.96,
+        0.8
+      ],
+      "colorCore": {
+        "rgb": [
+          255,
+          243,
+          216
+        ],
+        "tolerance": 5
+      },
+      "minimum": {
+        "width": 12,
+        "height": 10,
+        "area": 120
+      },
+      "baseline": {
+        "path": "visual-baselines/cardinal-delivery-station-1.png",
+        "sha256": "899dbc8b55e1a2dd8dfb732d0dd152d0adafde2289ab3f68e2ed0c1cf56b627c",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "cardinal-delivery-station-2",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "cardinal-delivery-station-2",
+      "region": [
+        0.02,
+        0.1,
+        0.96,
+        0.8
+      ],
+      "colorCore": {
+        "rgb": [
+          255,
+          243,
+          216
+        ],
+        "tolerance": 5
+      },
+      "minimum": {
+        "width": 12,
+        "height": 10,
+        "area": 120
+      },
+      "baseline": {
+        "path": "visual-baselines/cardinal-delivery-station-2.png",
+        "sha256": "899dbc8b55e1a2dd8dfb732d0dd152d0adafde2289ab3f68e2ed0c1cf56b627c",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "cardinal-delivery-station-3",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "cardinal-delivery-station-3",
+      "region": [
+        0.02,
+        0.1,
+        0.96,
+        0.8
+      ],
+      "colorCore": {
+        "rgb": [
+          255,
+          243,
+          216
+        ],
+        "tolerance": 5
+      },
+      "minimum": {
+        "width": 12,
+        "height": 10,
+        "area": 120
+      },
+      "baseline": {
+        "path": "visual-baselines/cardinal-delivery-station-3.png",
+        "sha256": "899dbc8b55e1a2dd8dfb732d0dd152d0adafde2289ab3f68e2ed0c1cf56b627c",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "cardinal-lower-left-flag-red",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "counting-visual",
+      "region": [
+        0.2857142857142857,
+        0.8229166666666666,
+        0.04017857142857143,
+        0.078125
+      ],
+      "colorCore": {
+        "rgb": [
+          183,
+          59,
+          37
+        ],
+        "tolerance": 16
+      },
+      "minimum": {
+        "width": 9,
+        "height": 8,
+        "area": 36
+      },
+      "baseline": {
+        "path": "visual-baselines/cardinal-lower-left-flag-red.png",
+        "sha256": "daa29e98a8421aa0658e289f33848ab0ecda3a88715f414eed900029ea69150e",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "cardinal-upper-right-flag-red",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "counting-visual",
+      "region": [
+        0.6763392857142857,
+        0.0625,
+        0.04017857142857143,
+        0.078125
+      ],
+      "colorCore": {
+        "rgb": [
+          183,
+          59,
+          37
+        ],
+        "tolerance": 16
+      },
+      "minimum": {
+        "width": 9,
+        "height": 8,
+        "area": 36
+      },
+      "baseline": {
+        "path": "visual-baselines/cardinal-upper-right-flag-red.png",
+        "sha256": "f208a06e5ca85dae9588c0fb54844913733b091286583bf9f38053ec8cfbb2b1",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "scene-p01-left-critical",
+      "sceneId": "scene-p01",
+      "phase": "slide-initial",
+      "targetId": "image_left-picture",
+      "region": [
+        0.08,
+        0.62,
+        0.8,
+        0.17
+      ],
+      "colorCore": {
+        "rgb": [
+          167,
+          173,
+          152
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 35,
+        "height": 1,
+        "area": 35
+      },
+      "baseline": {
+        "path": "visual-baselines/scene-p01-left-critical.png",
+        "sha256": "7f10595d2bebb0b302eda247f469bf17d01cc604102ff76d29795622466f2147",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "scene-p01-right-critical",
+      "sceneId": "scene-p01",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.1,
+        0.34,
+        0.79,
+        0.21
+      ],
+      "colorCore": {
+        "rgb": [
+          189,
+          82,
+          31
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 5
+      },
+      "baseline": {
+        "path": "visual-baselines/scene-p01-right-critical.png",
+        "sha256": "ef853271d253aadc2f1f81e0c9cb4619d0be6d91e754da8aef2a983f4a41fa43",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "scene-p02-left-critical",
+      "sceneId": "scene-p02",
+      "phase": "slide-initial",
+      "targetId": "image_left-picture",
+      "region": [
+        0.1,
+        0.34,
+        0.79,
+        0.21
+      ],
+      "colorCore": {
+        "rgb": [
+          189,
+          82,
+          31
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 5
+      },
+      "baseline": {
+        "path": "visual-baselines/scene-p02-left-critical.png",
+        "sha256": "70a16697c84d16604961112932ebcdb706ce5a1ad25730ce559a9a2642abd134",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "scene-p02-right-critical",
+      "sceneId": "scene-p02",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.1,
+        0.34,
+        0.79,
+        0.21
+      ],
+      "colorCore": {
+        "rgb": [
+          189,
+          82,
+          31
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 5
+      },
+      "baseline": {
+        "path": "visual-baselines/scene-p02-right-critical.png",
+        "sha256": "2333db1a5d9d917d41fb590c3a7249ac8d4894681cec1689a99a7ab516a68c2e",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "scene-p04-left-critical",
+      "sceneId": "scene-p04",
+      "phase": "slide-initial",
+      "targetId": "image_left-picture",
+      "region": [
+        0.1,
+        0.34,
+        0.79,
+        0.21
+      ],
+      "colorCore": {
+        "rgb": [
+          189,
+          82,
+          31
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 5
+      },
+      "baseline": {
+        "path": "visual-baselines/scene-p04-left-critical.png",
+        "sha256": "46c5c3867931ff69f4faa78e042891f722a48c95e5c1c4572ab3ce5d8207b57e",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "scene-p04-right-critical",
+      "sceneId": "scene-p04",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.1,
+        0.34,
+        0.79,
+        0.21
+      ],
+      "colorCore": {
+        "rgb": [
+          189,
+          82,
+          31
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 5
+      },
+      "baseline": {
+        "path": "visual-baselines/scene-p04-right-critical.png",
+        "sha256": "800e1810adb367aa976830ecda16aa8cea46b8b61e4be95d5b636a6573a09be2",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "scene-p06-left-critical",
+      "sceneId": "scene-p06",
+      "phase": "slide-initial",
+      "targetId": "image_left-picture",
+      "region": [
+        0.09,
+        0.12,
+        0.83,
+        0.17
+      ],
+      "colorCore": {
+        "rgb": [
+          113,
+          132,
+          113
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 35,
+        "height": 1,
+        "area": 35
+      },
+      "baseline": {
+        "path": "visual-baselines/scene-p06-left-critical.png",
+        "sha256": "cd5ecaa55e53168720d9157cabe37f726faa5ef7d8ff2a0bc8078625a1eebd3c",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    },
+    {
+      "id": "scene-p06-right-critical",
+      "sceneId": "scene-p06",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.43,
+        0.35,
+        0.15,
+        0.2
+      ],
+      "colorCore": {
+        "rgb": [
+          60,
+          100,
+          110
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 4
+      },
+      "baseline": {
+        "path": "visual-baselines/scene-p06-right-critical.png",
+        "sha256": "2b56e2ba9c32081085a487d728def645d64d8befd1f0cee9fcf5ff9ea46397e1",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol；真实640外层画面像素及语义审查"
+      }
+    }
+  ]
+}

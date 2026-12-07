@@ -1,0 +1,9 @@
+#garden-five-depot-rail { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+#garden-five-depot-rail[hidden], #garden-five-depot-rail img[hidden] { display: none; }
+#garden-five-depot-rail canvas, #garden-five-depot-rail img { position: absolute; }
+#garden-five-depot-rail canvas { inset: 0; }
+#garden-five-depot-rail img {
+  box-sizing: border-box; width: 42px; height: 38px;
+  object-fit: contain; border-radius: 6px;
+  background: #fff3d9; border: 2px solid #527460;
+}

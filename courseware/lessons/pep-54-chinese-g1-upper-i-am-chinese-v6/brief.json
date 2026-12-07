@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "我是中国人",
+  "goals": [
+    "知道祖国叫中国，完整名称是中华人民共和国，首都北京。回原书清楚地读关于共同身份的三句话。",
+    "知道中国有56个民族，各民族共同生活。可以有不同的爱好和生活习惯，不能看服饰或外貌判断身份。",
+    "用轮流、欢迎和给同伴留位置等可观察的合作行为，说说怎样尊重同伴。真实朗读和真实相处请家长观察。"
+  ],
+  "pages": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "一张合照，两种说法",
+      "play": "从自己的家和同学从不同地方来到同一场活动说起。"
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "中国，也叫中华人民共和国",
+      "play": "把简称与完整名称放在同一本合照纪念册的两种称法里。"
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "在图里认识北京",
+      "play": "认真看北京城市的醒目原版示意，从城市名到首都。"
+    },
+    {
+      "key": "p04",
+      "type": "interactive",
+      "title": "听口令给活动寄卡",
+      "play": "听到家、北京或合照的明确信息，从图区拿卡并避开车道送给对应接收图。",
+      "template": "listenDelivery@1",
+      "knowledgeRule": "listen_pick_deliver"
+    },
+    {
+      "key": "p05",
+      "type": "slide",
+      "title": "认识五十六个民族",
+      "play": "代码数字56作为目标文字，大合照图展示多个孩子做同一件事，不把特征当族群编码。"
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "title": "一起做，把位置留出来",
+      "play": "从不同习惯到同一张画，老师示范邀请、给同伴留位置和把用具传过去。"
+    },
+    {
+      "key": "p07",
+      "type": "interactive",
+      "title": "给合做小队推材料",
+      "play": "读图看缺的是座位、画纸或可共用的画笔，从正确角度推车补到相应的图，以供给用途而不是身体外表分类。",
+      "template": "sortingDepot@1",
+      "knowledgeRule": "classification"
+    },
+    {
+      "key": "p08",
+      "type": "quiz",
+      "title": "能认、能想的小检查",
+      "play": "用新情境听读国名、认北京、选数字，以及辨认邀请参与、轮流使用和尊重方式。"
+    },
+    {
+      "key": "p09",
+      "type": "slide",
+      "title": "回到原书读给家人听",
+      "play": "保留原书清楚朗读、分享祖国信息卡和在真实相处中观察。"
+    }
+  ],
+  "assessment": "六道老师读题、图片选项的小检查。能点对证据和真实朗读/开放行为分开。",
+  "weeklyQuestionSource": "同一国名两种说法；听题认首都是哪里；56的语境；帮同伴一起参加的生活判断。",
+  "binding": {
+    "editionId": "pep-54-chinese-g1-upper-2022-standard",
+    "revisionId": "directory-75c88883ddde9a0e5b2f4a3f",
+    "nodeId": "cdb0866d-c134-4c17-b5f8-68a7b8159aae",
+    "teachingRevision": "1"
+  },
+  "criticalVisualChecks": [
+    {
+      "id": "album-family-photo",
+      "sceneId": "scene-p04",
+      "phase": "handoff",
+      "targetId": "album-view-family-card-0",
+      "region": [
+        0.18,
+        0.09,
+        0.64,
+        0.82
+      ],
+      "colorCore": {
+        "rgb": [
+          183,
+          147,
+          104
+        ],
+        "tolerance": 38
+      },
+      "minimum": {
+        "width": 14,
+        "height": 12,
+        "area": 72
+      },
+      "baseline": {
+        "path": "visual-baselines/album-family-photo.png",
+        "sha256": "895d9562e46a856b5064b819cfd1f927094b0df78f7566504242f78b8bb35b53",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (stock private 640×360 exact learner handoff)",
+        "sourceScreenshotSha256": "92ed1d3b42fecf03e138be8df71128ecfc0ce1b279e40e56859495e459f7b3c2",
+        "cropPixels": [
+          165,
+          275,
+          193,
+          300
+        ],
+        "observedColorCore": {
+          "width": 24,
+          "height": 22,
+          "area": 142
+        }
+      },
+      "scope": "课件原图在真实游戏交接帧的实际大小和相应图像特征。"
+    },
+    {
+      "id": "album-workshop-chair",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "album-view-chair-0",
+      "region": [
+        0.18,
+        0.09,
+        0.64,
+        0.82
+      ],
+      "colorCore": {
+        "rgb": [
+          232,
+          173,
+          96
+        ],
+        "tolerance": 40
+      },
+      "minimum": {
+        "width": 14,
+        "height": 14,
+        "area": 115
+      },
+      "baseline": {
+        "path": "visual-baselines/album-workshop-chair.png",
+        "sha256": "1440d233245bfb7371dda11ccee45d1d8461e890baf7708972cc22cda2590c8c",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (stock private 640×360 exact learner handoff)",
+        "sourceScreenshotSha256": "085fc4c18851c515f34289a5892409aff93d1fc1a53842f7ba0df6b445753f1d",
+        "cropPixels": [
+          165,
+          275,
+          193,
+          300
+        ],
+        "observedColorCore": {
+          "width": 23,
+          "height": 25,
+          "area": 243
+        }
+      },
+      "scope": "课件原图在真实游戏交接帧的实际大小和相应图像特征。"
+    },
+    {
+      "id": "album-open-seat-picture",
+      "sceneId": "scene-p07",
+      "phase": "handoff",
+      "targetId": "album-view-seat-dock-0",
+      "region": [
+        0.47,
+        0.26,
+        0.37,
+        0.65
+      ],
+      "colorCore": {
+        "rgb": [
+          160,
+          168,
+          135
+        ],
+        "tolerance": 37
+      },
+      "minimum": {
+        "width": 8,
+        "height": 7,
+        "area": 28
+      },
+      "baseline": {
+        "path": "visual-baselines/album-open-seat-picture.png",
+        "sha256": "b23cf31b784bd70e8df15df0f89a9e26044b92cab6a2ef44841fde97b72686e1",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (stock private 640×360 exact learner handoff)",
+        "sourceScreenshotSha256": "085fc4c18851c515f34289a5892409aff93d1fc1a53842f7ba0df6b445753f1d",
+        "cropPixels": [
+          178,
+          125,
+          194,
+          145
+        ],
+        "observedColorCore": {
+          "width": 15,
+          "height": 13,
+          "area": 67
+        }
+      },
+      "scope": "课件原图在真实游戏交接帧的实际大小和相应图像特征。"
+    }
+  ],
+  "editorialRevisionV5": {
+    "previousLessonSha256": "082225321153a44555dbdec3455d61d8538e75edd8714aa98c65d85b8a3d8aaf",
+    "scope": "Correct the displayed open-chair clue and paper in the same game round, remove the spoken quiz answer, and teach all three source learning expressions one by one through original continuous dialogue with book-coordinate practice and an adult observation prompt.",
+    "retainedArt": "All three prior boards and all classroom and quiz image bytes are unchanged. Original statutory full country name and printed target expressions are taught; other lesson narration and materials are original."
+  },
+  "editorialRevisionV6": {
+    "previousLessonSha256": "46cb51a58e85929c55f5f3fe38fe7ea69623c9ab4e272a8efda70f6973232d37",
+    "previousReviewSha256": "9a9187e4bfee03050930f2e188cf4c461fa310e7df73c314c548a66813973b4c",
+    "scope": "Only four p09 cue sentences. Locate the first printed identity sentence in the real book; frame two pupils as imagined speakers, and recall the earlier actual empty-chair example rather than assign identities, habits or activity to the parent-child picture. Retain the original learning expressions in original instructional dialogue.",
+    "changedSpeechIds": [
+      "p09-2",
+      "p09-10",
+      "p09-11",
+      "p09-14"
+    ],
+    "officialFirstLinePage": {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-i-am-chinese/official/textbook-8.jpg",
+      "sha256": "b2f7bc73eaa84de183361cb5001364fb7ddd53965c7a8b3996513faab84c4452"
+    }
+  }
+}

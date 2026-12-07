@@ -1,0 +1,16 @@
+.addition-readout{pointer-events:none;color:#203a2f;font-family:system-ui,sans-serif}
+.addition-readout>div{position:fixed;z-index:4;height:30px;box-sizing:border-box;background:#fff4db;border:1px solid #89755a;border-radius:6px;display:flex;align-items:center;justify-content:space-evenly;gap:2px;padding:2px 4px}
+.addition-readout b{font-size:15px;line-height:1;white-space:nowrap}
+.addition-readout span{font-size:13px;line-height:1}
+.addition-readout .read-dots,.addition-readout .read-tile,.addition-readout .read-candidate{display:grid;grid-template-columns:repeat(2,8px);grid-auto-rows:8px;gap:2px;place-content:center}
+.addition-readout .read-dot{height:8px;width:8px;border-radius:50%;background:#3e708d}
+.addition-readout .read-tile,.addition-readout .read-candidate{flex:1;height:23px;border:1px solid #a68c68;border-radius:4px;background:#efe1c5}
+.addition-readout .read-tile.current{outline:1px solid #3e708d}
+.addition-readout .read-candidate.used{opacity:.45}
+.addition-readout .pair-columns{display:flex;gap:3px}
+.addition-readout .pair-column{display:grid;grid-auto-rows:9px;gap:2px}
+.addition-readout .pair-column i{display:block;width:9px;height:9px;border-radius:50%;box-sizing:border-box}
+.addition-readout .initial-dot{background:#3e708d}
+.addition-readout .added-dot{background:#327950}
+.addition-readout .reference-dot{background:#a74c28}
+.addition-readout .open-dot{border:1px dashed #846c55}

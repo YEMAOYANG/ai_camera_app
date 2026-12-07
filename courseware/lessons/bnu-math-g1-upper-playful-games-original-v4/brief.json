@@ -1,0 +1,323 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "好玩的游戏",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "7c8e1980-45fa-4360-9ed5-b1a83a2eee2e",
+    "gradeCode": "primary_1",
+    "subject": "math",
+    "volume": "upper",
+    "classHour": "complete",
+    "schoolSystem": "six_year",
+    "teacherCode": "mira_math_clear",
+    "teachingRevision": "1",
+    "lessonTitle": "好玩的游戏",
+    "unitTitle": "我上学啦",
+    "officialMaterialId": "968d4f7e-49f2-401a-a535-48f61891592b",
+    "textbookResourceId": "e9a3cef0-a95c-4ad6-93c2-eb0aaadc8891"
+  },
+  "officialNotesSha256": "54fdeb2aa47cd8413a93454ad8149a26f8a5476fb92cb4b4c65fd7b55577ffa1",
+  "goals": [
+    "听清每组要几人，逐一点数每组。判断是不是刚好，并用再补一人的例子说理由。",
+    "听清取物特征，从几种外形的物品中找圆圆的物品，回到指定位置并说出自己的观察。",
+    "和同伴轮流发口令、做检查，知道先听清再行动；用手势或物品摆一摆向家人展示。"
+  ],
+  "keyPoint": "按口令组织恰好人数、按轮廓特征取物。",
+  "difficultPoint": "数清一组并凭可见空位解释少几人；在干扰物中指出圆圆的理由。",
+  "afterClass": [
+    "和家人轮流报每组人数，用纽扣摆两组并逐个检查是否刚好。",
+    "从家中挑一样外形圆圆的物品，指出哪个方向看起来很圆；成人听孩子说明，不以点击代替口头说明。"
+  ],
+  "pages": [
+    {
+      "key": "playful-school-opening",
+      "kind": "slide",
+      "title": "先听一听才开始"
+    },
+    {
+      "key": "hear-the-group",
+      "kind": "slide",
+      "title": "听清要几人"
+    },
+    {
+      "key": "complete-the-circle",
+      "kind": "slide",
+      "title": "还差几个空位"
+    },
+    {
+      "key": "fill-the-flower-rings",
+      "kind": "interactive",
+      "title": "接花填满两个花圈"
+    },
+    {
+      "key": "find-round-things",
+      "kind": "slide",
+      "title": "听清圆圆的"
+    },
+    {
+      "key": "deliver-the-round-goods",
+      "kind": "interactive",
+      "title": "听令运送圆圆的物品"
+    },
+    {
+      "key": "check-the-game-rules",
+      "kind": "quiz",
+      "title": "听一听，找一找"
+    },
+    {
+      "key": "playful-home-try",
+      "kind": "slide",
+      "title": "试着做一次发令的人"
+    },
+    {
+      "key": "home-game",
+      "kind": "slide",
+      "title": "把口令游戏带回家"
+    }
+  ],
+  "games": [
+    {
+      "page": "fill-the-flower-rings",
+      "template": "orchardCatch",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "rule": "exact_quantity"
+    },
+    {
+      "page": "deliver-the-round-goods",
+      "template": "listenDelivery",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.listenDelivery",
+      "rule": "listen_pick_deliver"
+    }
+  ],
+  "quiz": [
+    "exact-group",
+    "still-short",
+    "pick-round",
+    "same-shape"
+  ],
+  "metrics": {
+    "claims": "只验证选择和游戏行为；口头解释需成人观察。"
+  },
+  "criticalVisualChecks": [
+    {
+      "id": "flower-left-ring",
+      "sceneId": "scene-fill-the-flower-rings",
+      "phase": "handoff",
+      "targetId": "flower-left-ring",
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "colorCore": {
+        "rgb": [
+          255,
+          253,
+          245
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 14,
+        "height": 14,
+        "area": 179
+      },
+      "baseline": {
+        "path": "visual-baselines/flower-left-ring.png",
+        "sha256": "a1fccd6ad4ee0c6dd5d8d08a5672d1138edc60539512303b1ae77690706256a2",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360, trusted handoff)"
+      }
+    },
+    {
+      "id": "flower-right-ring",
+      "sceneId": "scene-fill-the-flower-rings",
+      "phase": "handoff",
+      "targetId": "flower-right-ring",
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "colorCore": {
+        "rgb": [
+          255,
+          253,
+          245
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 14,
+        "height": 14,
+        "area": 179
+      },
+      "baseline": {
+        "path": "visual-baselines/flower-right-ring.png",
+        "sha256": "a1fccd6ad4ee0c6dd5d8d08a5672d1138edc60539512303b1ae77690706256a2",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360, trusted handoff)"
+      }
+    },
+    {
+      "id": "flower-current-bunch",
+      "sceneId": "scene-fill-the-flower-rings",
+      "phase": "handoff",
+      "targetId": "flower-current-bunch",
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "colorCore": {
+        "rgb": [
+          244,
+          167,
+          97
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 4,
+        "height": 2,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/flower-current-bunch.png",
+        "sha256": "0873afb91a6befca77bf3d460bf7a87d5c7ef30f1a701e68b32dffb709279d02",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360, trusted handoff)"
+      }
+    },
+    {
+      "id": "cargo-rail-ball",
+      "sceneId": "scene-deliver-the-round-goods",
+      "phase": "handoff",
+      "targetId": "cargo-rail-ball",
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "colorCore": {
+        "rgb": [
+          90,
+          165,
+          192
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 10,
+        "height": 16,
+        "area": 152
+      },
+      "baseline": {
+        "path": "visual-baselines/cargo-rail-ball.png",
+        "sha256": "77a59a78c07e67fee85c894b49a2975fe67d01fc3856c0fbfbbf67495c4eff85",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360, trusted handoff)"
+      }
+    },
+    {
+      "id": "cargo-rail-box",
+      "sceneId": "scene-deliver-the-round-goods",
+      "phase": "handoff",
+      "targetId": "cargo-rail-box",
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "colorCore": {
+        "rgb": [
+          239,
+          172,
+          113
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 11,
+        "height": 9,
+        "area": 134
+      },
+      "baseline": {
+        "path": "visual-baselines/cargo-rail-box.png",
+        "sha256": "31c7b5bc8114513de8a794c2ff589bc12abfb45083d72508dc2541b3347ec155",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360, trusted handoff)"
+      }
+    },
+    {
+      "id": "cargo-rail-flag-blue",
+      "sceneId": "scene-deliver-the-round-goods",
+      "phase": "handoff",
+      "targetId": "cargo-rail-flag-blue",
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          116,
+          162
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 7,
+        "height": 4,
+        "area": 28
+      },
+      "baseline": {
+        "path": "visual-baselines/cargo-rail-flag-blue.png",
+        "sha256": "14bdd9e4312b96fdc63f3e596979cc1f1bcad34269a41ee771befdf581b5fac8",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360, trusted handoff)"
+      }
+    },
+    {
+      "id": "cargo-rail-flag-yellow",
+      "sceneId": "scene-deliver-the-round-goods",
+      "phase": "handoff",
+      "targetId": "cargo-rail-flag-yellow",
+      "region": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "colorCore": {
+        "rgb": [
+          179,
+          112,
+          39
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 7,
+        "height": 4,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/cargo-rail-flag-yellow.png",
+        "sha256": "7951a744830b1bb36ac959a781a834f82ea5068923cae9feb0b4fa255509b851",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private 640x360, trusted handoff)"
+      }
+    }
+  ]
+}

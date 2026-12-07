@@ -1,0 +1,988 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "10的认识",
+  "description": "认识十、比较大小、规范写数和初识十进位。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "先请孩子看图数，再用清楚的画面讲个位和十位。"
+    }
+  },
+  "images": {
+    "answer-1": {
+      "file": "assets/answer-1.png"
+    },
+    "answer-10": {
+      "file": "assets/answer-10.png"
+    },
+    "answer-7": {
+      "file": "assets/answer-7.png"
+    },
+    "answer-8": {
+      "file": "assets/answer-8.png"
+    },
+    "answer-9": {
+      "file": "assets/answer-9.png"
+    },
+    "answer-equal": {
+      "file": "assets/answer-equal.png"
+    },
+    "answer-greater": {
+      "file": "assets/answer-greater.png"
+    },
+    "answer-less": {
+      "file": "assets/answer-less.png"
+    },
+    "bundle-ten": {
+      "file": "assets/bundle-ten.png"
+    },
+    "compare-ten": {
+      "file": "assets/compare-ten.png"
+    },
+    "exchange-ten": {
+      "file": "assets/exchange-ten.png"
+    },
+    "game-background": {
+      "file": "assets/game-background.png"
+    },
+    "nine-and-one": {
+      "file": "assets/nine-and-one.png"
+    },
+    "number-line-ten": {
+      "file": "assets/number-line-ten.png"
+    },
+    "orchard-fruit": {
+      "file": "assets/orchard-fruit.png"
+    },
+    "quiz-compare-ten": {
+      "file": "assets/quiz-compare-ten.png"
+    },
+    "quiz-missing-number": {
+      "file": "assets/quiz-missing-number.png"
+    },
+    "quiz-ordinal": {
+      "file": "assets/quiz-ordinal.png"
+    },
+    "quiz-three-trays": {
+      "file": "assets/quiz-three-trays.png"
+    },
+    "read-position": {
+      "file": "assets/read-position.png"
+    },
+    "ten-together": {
+      "file": "assets/ten-together.png"
+    },
+    "tenth-in-row": {
+      "file": "assets/tenth-in-row.png"
+    },
+    "write-ten": {
+      "file": "assets/write-ten.png"
+    },
+    "answer-2": {
+      "file": "assets/answer-2.png"
+    },
+    "answer-3": {
+      "file": "assets/answer-3.png"
+    },
+    "quiz-packed-ten": {
+      "file": "assets/quiz-packed-ten.png"
+    },
+    "quiz-place-choice-1": {
+      "file": "assets/quiz-place-choice-1.png"
+    },
+    "quiz-place-choice-2": {
+      "file": "assets/quiz-place-choice-2.png"
+    },
+    "quiz-place-choice-3": {
+      "file": "assets/quiz-place-choice-3.png"
+    },
+    "market-ten": {
+      "file": "assets/market-ten.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "nine-and-one",
+      "title": "九个，旁边还有一个",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "九个，旁边还有一个",
+        "picture": "nine-and-one",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左边大框，上面摆了五颗苹果。"
+        },
+        {
+          "say": "下面只有四颗，给第五颗留了空位。"
+        },
+        {
+          "say": "数完上面接着数下面，左边现在是九颗。"
+        },
+        {
+          "say": "下面的绿点和苹果对着排，一颗配一个点。"
+        },
+        {
+          "say": "右边小框另有一颗苹果，旁边对应一个红点。"
+        },
+        {
+          "say": "如果把右边这颗放入左边空位，一共有多少颗？"
+        }
+      ]
+    },
+    {
+      "key": "ten-together",
+      "title": "九个添一个是十个",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "九个添一个是十个",
+        "picture": "ten-together",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "现在看大框，右下角原来的空位已经有一颗。"
+        },
+        {
+          "say": "下面的红点就对应右下角这颗苹果。"
+        },
+        {
+          "say": "先数上排，从一数到五。"
+        },
+        {
+          "say": "再数下排，六、七、八、九、十。"
+        },
+        {
+          "say": "上排和下排各五个，合起来有十个。"
+        },
+        {
+          "say": "九个再添一个是十个。右边的数读作十。"
+        },
+        {
+          "say": "添了这一颗后，原来的九颗都还在。"
+        }
+      ]
+    },
+    {
+      "key": "compare-ten",
+      "title": "比一比九和十",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "比一比九和十",
+        "picture": "compare-ten",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "上面是九个绿点。下面也有九个绿点。"
+        },
+        {
+          "say": "下面还多一个红点，十比九多一。"
+        },
+        {
+          "say": "右上是九和十，尖角朝左边较小的九。"
+        },
+        {
+          "say": "这行从左往右读，九小于十。"
+        },
+        {
+          "say": "右下换了位置，开口朝左边较大的十。"
+        },
+        {
+          "say": "这行从左往右读，十大于九。两边换位，关系没变。"
+        }
+      ]
+    },
+    {
+      "key": "write-ten",
+      "title": "先写一，再写零",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先写一，再写零",
+        "picture": "write-ten",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先看左范格。红轨在左半格，写一。"
+        },
+        {
+          "say": "从左半格的右上附近起笔，向左下斜走。"
+        },
+        {
+          "say": "右范格保留左边的一。右半格用一笔写零。"
+        },
+        {
+          "say": "从零顶端的起点出发，沿左弧往下。"
+        },
+        {
+          "say": "绕过底端，沿右弧回到起点，让两端接上。"
+        },
+        {
+          "say": "左边一，右边零。合起来读十。"
+        },
+        {
+          "say": "纸上先用竖线分两半。请家人看看你怎样写。"
+        }
+      ]
+    },
+    {
+      "key": "bundle-ten",
+      "title": "十根捆成一捆",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "十根捆成一捆",
+        "picture": "bundle-ten",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左框一条长线表示一根小棒，根根分开。"
+        },
+        {
+          "say": "从左数到右，一共有十根。"
+        },
+        {
+          "say": "右框的红带把同样的十根拢成一捆。"
+        },
+        {
+          "say": "只是捆起来，没拿走也没多放一根。"
+        },
+        {
+          "say": "散开数是十个一，捆起来数是一个十。"
+        },
+        {
+          "say": "生活中也能用十件一组。和家人找一找。"
+        },
+        {
+          "say": "把右边的一捆解开，数出来也还是十根。"
+        }
+      ]
+    },
+    {
+      "key": "exchange-ten",
+      "title": "个位满十，换到十位",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "个位满十，换到十位",
+        "picture": "exchange-ten",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "每个小框都有两根杆。右边叫个位，左边叫十位。"
+        },
+        {
+          "say": "从最左的框看起。右边个位上有九颗绿珠，十位空着。"
+        },
+        {
+          "say": "到中框看，红珠是添上的一颗。现在个位上一共有十颗。"
+        },
+        {
+          "say": "到右框看，个位十颗换成十位一颗。右边一颗也没留下。"
+        },
+        {
+          "say": "十位一颗表示一个十。个位空了，是零个一。"
+        },
+        {
+          "say": "所以在十位下写一，在个位下写零，合起来就是十。"
+        }
+      ]
+    },
+    {
+      "key": "read-position",
+      "title": "一颗珠为什么读得不同",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "一颗珠为什么读得不同",
+        "picture": "read-position",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这两个计数器都只画了一颗珠。"
+        },
+        {
+          "say": "看左图。珠在右杆，也就是个位。"
+        },
+        {
+          "say": "个位一颗表示一个一，下面记一。"
+        },
+        {
+          "say": "看右图。珠在左杆，也就是十位。"
+        },
+        {
+          "say": "十位一颗表示一个十，下面记十。"
+        },
+        {
+          "say": "只看颗数不够。还要看珠在哪一个位置。"
+        },
+        {
+          "say": "个位空着也要写零，才能把个位的位置留出来。"
+        }
+      ]
+    },
+    {
+      "key": "number-line-ten",
+      "title": "九的右边是十",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "九的右边是十",
+        "picture": "number-line-ten",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这条数轴从左端的零开始。"
+        },
+        {
+          "say": "相邻刻线之间都隔着同样的一小格。"
+        },
+        {
+          "say": "从零往右，每走一格就接着数一个数。"
+        },
+        {
+          "say": "看最后三格刻度，八右边一格是九。"
+        },
+        {
+          "say": "再向右走一格，九后面的一个数是十。"
+        },
+        {
+          "say": "沿箭头方向走，数越来越大。十在九的右面。"
+        },
+        {
+          "say": "九和十紧挨着，数到九就接着数十。"
+        }
+      ]
+    },
+    {
+      "key": "tenth-in-row",
+      "title": "十个和第十个",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "十个和第十个",
+        "picture": "tenth-in-row",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "箭头在上方，提示从左边起数这一排。"
+        },
+        {
+          "say": "从最左的绿片起，一个挨一个地数过去。"
+        },
+        {
+          "say": "连最右边的红片也数上，整排有十个方片。"
+        },
+        {
+          "say": "数到十，对应的是最右边的红片。"
+        },
+        {
+          "say": "第十个只说红片的位置。它自己仍然只是一片。"
+        },
+        {
+          "say": "说有十个，是说全排方片的个数。"
+        }
+      ]
+    },
+    {
+      "key": "count-ten",
+      "title": "数清再配卡",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "count-ten",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "count-ten-13",
+        "help": "count-ten-14",
+        "praise": "count-ten-15",
+        "goal0": "count-ten-16",
+        "step0": "count-ten-17",
+        "goal1": "count-ten-18",
+        "step1": "count-ten-19",
+        "goal2": "count-ten-20",
+        "step2": "count-ten-21"
+      },
+      "script": [
+        {
+          "say": "先数点，再找表示同样个数的卡。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看左上点框，上排五个，下排也是五个。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "合起来十个，示范瞄准中间写十的卡。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "方向键转动发射口，动作键发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "右边留下十的数卡；左上点框里有十个点。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "现在从第一题练一遍。第一题练过，后面独立数。"
+        },
+        {
+          "say": "数左上框里的点，再对准代表这个数的卡。"
+        },
+        {
+          "say": "先数上排，再接着数下排。只数点，别重复。"
+        },
+        {
+          "say": "点数和数卡配齐了。按顺序数更清楚。"
+        },
+        {
+          "say": "数左上框的点，找相同个数的卡。"
+        },
+        {
+          "say": "接着数当前框内的两排点，再选数卡。"
+        },
+        {
+          "say": "两排点依次从左数，找到这个数。"
+        },
+        {
+          "say": "只数当前框里的点，再找对应的数卡。"
+        },
+        {
+          "say": "先看上排，再看下排，把两排都数到。"
+        },
+        {
+          "say": "先数清左上框内有几颗点，再发射。"
+        }
+      ]
+    },
+    {
+      "key": "ten-route",
+      "title": "按数的顺序跳",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "ten-route",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "ten-route-13",
+        "help": "ten-route-14",
+        "praise": "ten-route-15",
+        "goal0": "ten-route-16",
+        "goal1": "ten-route-17",
+        "goal2": "ten-route-18",
+        "step": "ten-route-19"
+      },
+      "script": [
+        {
+          "say": "按从小到大的顺序跳平台。先找起点的数。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "老师站在七上。七后面的一个数是八。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "看右边写八的平台，老师先跳到八。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "方向键移动，动作键跳。跳起来时继续朝目标移动。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "上方大卡现在是八。老师先落到了八的平台。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "你先练刚才的第一跳，再自己找每个后面的数。"
+        },
+        {
+          "say": "先看脚下的数字，再找下一个数的台子。"
+        },
+        {
+          "say": "在心里往后数一个，再看哪个平台写着这个数。"
+        },
+        {
+          "say": "这一关跳完了。先想后一个数，再跳过去。"
+        },
+        {
+          "say": "从七所在的起点开始，一次选比当前大一的数。"
+        },
+        {
+          "say": "从六所在的起点开始，按从小到大跳。"
+        },
+        {
+          "say": "从五所在的起点开始，找后一个数再跳。"
+        },
+        {
+          "say": "看上方大卡的数，想紧挨在它后面的一个数。"
+        }
+      ]
+    },
+    {
+      "key": "home-ten",
+      "title": "留下一组十的记录",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "留下一组十的记录",
+        "picture": "market-ten",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "设想给水果摊分装苹果，左框表示一盘。"
+        },
+        {
+          "say": "从左上数，每个苹果只数一次。上排有五颗。"
+        },
+        {
+          "say": "接着数下排。六、七、八、九、十。"
+        },
+        {
+          "say": "这盘刚好十颗，可以把整盘作为一组。"
+        },
+        {
+          "say": "看右边记录，每颗苹果照位置画一个点。"
+        },
+        {
+          "say": "把两排点一起框起来，记上十，就是这一组。"
+        },
+        {
+          "say": "再数两排点，一共十个，能核对原来一组有十颗。"
+        },
+        {
+          "say": "回家找十件一组的物品。画下来，请家人核对。"
+        },
+        {
+          "say": "也可以请家人拍照。照着逐个数，解释为什么是十件。"
+        },
+        {
+          "say": "把十根小棒拢成一捆，向家人介绍十个一是一个十。"
+        },
+        {
+          "say": "和家人轮流猜数。先问哪个数比九多一，再交换。"
+        },
+        {
+          "say": "在纸上写十。左边一，右边零，请家人观察。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "看图想一想",
+      "type": "quiz",
+      "intro": [
+        "听题，先看图，再选答案。"
+      ],
+      "questions": [
+        {
+          "id": "tray-with-ten",
+          "question": "从左边起，第几个盘正好有十块三角片？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "从左往右数，第一盘八个，第二盘十个，第三盘九个。",
+          "skill": "在新三角片图中数出十",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-three-trays",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-1",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-2",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-3",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "compare-seven-ten",
+          "question": "读出两边的数，中间放哪个符号？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "左边七块，右边十块，七比十小，尖角朝左边的七。",
+          "skill": "在新数量对比较七和十",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-compare-ten",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-less",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-greater",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-equal",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "read-tens-rod",
+          "question": "框里这一组要怎样记在计数器上？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "数框内正好十块，合起来是一组十。左十位放一颗，右个位留空，所以选图三。",
+          "skill": "把一组十换为十位一颗珠，个位留空",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-packed-ten",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-place-choice-1",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-place-choice-2",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-place-choice-3",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "which-triangle",
+          "question": "从箭头这一头数，红三角片排第几个？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "从左边开始，依次数过七个绿三角片，接下来第八个是红色。",
+          "skill": "依据给定方向定位序数",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-ordinal",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-10",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-8",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-7",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "missing-before-ten",
+          "question": "空框里要填哪个数？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "空框在八右边一格、十左边一格，应填九。",
+          "skill": "用邻数定位十前面的九",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-missing-number",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-9",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-10",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-8",
+                "alt": "数学图示"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

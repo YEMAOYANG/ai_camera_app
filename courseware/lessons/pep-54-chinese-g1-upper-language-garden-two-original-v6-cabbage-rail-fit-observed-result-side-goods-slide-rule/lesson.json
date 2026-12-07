@@ -1,0 +1,836 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "语文园地二：翻开作业本，再翻开故事",
+  "description": "认作业本的封面，辨形拼读，同读一首谜语和一个故事。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "gender": "female",
+      "voice": "Serena",
+      "role": "teacher",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "让一年级孩子看清图里的证据，再用短句说出为什么。"
+    }
+  },
+  "images": {
+    "notebook-fields": {
+      "file": "assets/notebook-fields.png"
+    },
+    "writing-grid": {
+      "file": "assets/writing-grid.png"
+    },
+    "letter-direction": {
+      "file": "assets/letter-direction.png"
+    },
+    "vowel-words": {
+      "file": "assets/vowel-words.png"
+    },
+    "riddle-cues": {
+      "file": "assets/riddle-cues.png"
+    },
+    "garden-recap": {
+      "file": "assets/garden-recap.png"
+    },
+    "field-school": {
+      "file": "assets/field-school.png"
+    },
+    "field-class": {
+      "file": "assets/field-class.png"
+    },
+    "field-name": {
+      "file": "assets/field-name.png"
+    },
+    "glyph-b": {
+      "file": "assets/glyph-b.png"
+    },
+    "glyph-d": {
+      "file": "assets/glyph-d.png"
+    },
+    "glyph-f": {
+      "file": "assets/glyph-f.png"
+    },
+    "flower-on-paper": {
+      "file": "assets/painted-flower-with-brush.png"
+    },
+    "falling-leaf": {
+      "file": "assets/falling-leaf.png"
+    },
+    "rain-on-path": {
+      "file": "assets/rain-on-path.png"
+    },
+    "seed-in-box": {
+      "file": "assets/round-seeds-in-box.png"
+    },
+    "seed-in-soil": {
+      "file": "assets/round-seed-in-soil.png"
+    },
+    "rabbit-resting": {
+      "file": "assets/rabbit-resting.png"
+    },
+    "pinyin-backdrop": {
+      "file": "assets/pinyin-backdrop.png"
+    },
+    "garden-sticker": {
+      "file": "assets/garden-sticker.png"
+    },
+    "pinyin-rabbit-ready": {
+      "file": "assets/pinyin-rabbit-ready.png"
+    },
+    "pinyin-rabbit-hop": {
+      "file": "assets/pinyin-rabbit-hop.png"
+    },
+    "delivery-backdrop": {
+      "file": "assets/delivery-backdrop.png"
+    },
+    "delivery-car": {
+      "file": "assets/delivery-car.png"
+    },
+    "delivery-car-loaded": {
+      "file": "assets/delivery-car-loaded.png"
+    },
+    "delivery-traffic": {
+      "file": "assets/delivery-traffic.png"
+    },
+    "cabbage": {
+      "file": "assets/cabbage.png"
+    },
+    "grown-cabbage": {
+      "file": "assets/grown-cabbage.png"
+    },
+    "seeds": {
+      "file": "assets/seeds.png"
+    },
+    "white-rabbit": {
+      "file": "assets/white-rabbit.png"
+    },
+    "gray-rabbit": {
+      "file": "assets/gray-rabbit.png"
+    },
+    "tone-pairs": {
+      "file": "assets/tone-pairs.png"
+    },
+    "rabbit-sequence-focus": {
+      "file": "assets/rabbit-sequence-focus.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "作业本要还给谁",
+      "template": "picture-points",
+      "data": {
+        "title": "作业本要还给谁",
+        "picture": "notebook-fields",
+        "points": [
+          "学校",
+          "班级",
+          "姓名"
+        ]
+      },
+      "script": [
+        {
+          "say": "有人落下了一本作业本。怎么帮它找到主人？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看插画里的作业本封面。学校这一栏写的是读书的地方。"
+        },
+        {
+          "say": "在插画里的作业本封面上找到校名，就知道是哪所学校。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再看封面上的班级栏。它告诉我们是哪个班。"
+        },
+        {
+          "say": "同一个学校有许多班，所以还得接着查。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "最后看姓名这一栏。现在就能找同一个班里的那个人。"
+        },
+        {
+          "say": "王是这位同学的姓。姓和名合起来，就知道本子是谁的。"
+        },
+        {
+          "say": "先认学校，再找班级，最后认姓名。请翻到书上试一次。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "看清九和王",
+      "template": "picture-points",
+      "data": {
+        "title": "看清九和王",
+        "picture": "writing-grid",
+        "points": [
+          "九",
+          "王",
+          "两字对比"
+        ]
+      },
+      "script": [
+        {
+          "say": "我们要在田字格里写九和王。先从哪一笔开始？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "九先写撇，从上朝左下。再写横折弯钩。"
+        },
+        {
+          "say": "第二笔先走横，再折向下，转弯后往上出钩。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "王有三横一竖。先写上面两横。"
+        },
+        {
+          "say": "再写中间的竖，最后用一长横托住。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "九的第二笔有弯钩。王的几条横是平的。"
+        },
+        {
+          "say": "看清范字每一步，再拿笔写，不急着写快。"
+        },
+        {
+          "say": "请大人看你按笔顺写，再把自己写的字和书上的字比一比。"
+        }
+      ]
+    },
+    {
+      "key": "p03-tones",
+      "type": "slide",
+      "title": "同一个音节换声调",
+      "template": "title-picture",
+      "data": {
+        "title": "同一个音节换声调",
+        "picture": "tone-pairs",
+        "caption": "先听一组，再跟读一组"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看这四组。每组前后的字母一样，声调变了。"
+        },
+        {
+          "say": "听第一组，打，大。第三声先低再上去，第四声往下落。"
+        },
+        {
+          "say": "听第二组，摸，抹。第一声平平的，第三声先低再抬起来。"
+        },
+        {
+          "say": "听第三组，鼻，笔。第二声从中间往上扬，第三声先低再抬。"
+        },
+        {
+          "say": "听第四组，普，瀑。第三声先低再上来，第四声直往下落。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "回到课本印刷的第二十八页。先听家人读一组，再指着两张音节卡跟读。"
+        },
+        {
+          "say": "把两个声调分开读。请家人听清你有没有读出不同的声调。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "看肚子朝哪边",
+      "template": "picture-points",
+      "data": {
+        "title": "看肚子朝哪边",
+        "picture": "letter-direction",
+        "points": [
+          "左边的字片",
+          "右边的字片",
+          "上弯和下弯"
+        ]
+      },
+      "script": [
+        {
+          "say": "两张字片都有竖和圆肚子。怎么分清谁是谁？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先看左边字片，圆肚子在竖的右下。"
+        },
+        {
+          "say": "画的是蜡笔，听我说蜡、笔。第二个音就用这张字片。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再看右边，圆肚子换到了竖的左下。"
+        },
+        {
+          "say": "再说大米。看右边这张字片，圆肚子在竖的左下。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "下面两个形状也容易看反。找一下弯钩在上还是在下。"
+        },
+        {
+          "say": "再看扶梯和地图。扶的开头上面弯，梯和图的开头下面弯。"
+        },
+        {
+          "say": "把开头与后面的声音连起来，再翻到书上核对。"
+        },
+        {
+          "say": "先看竖和圆肚子的朝向，再把两段连起来读。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "slide",
+      "title": "听出共同的韵母",
+      "template": "picture-points",
+      "data": {
+        "title": "听出共同的韵母",
+        "picture": "vowel-words",
+        "points": [
+          "他、八、马",
+          "七、地、你",
+          "目、土、足"
+        ]
+      },
+      "script": [
+        {
+          "say": "很多声音挤在一起时，怎么找到题目要找的韵母？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先读第一组。我说他、八、马。听听这三个音。"
+        },
+        {
+          "say": "声调不一样，三个字的尾音都像啊。看右边第一张韵母卡。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "再读七、地、你。这一组嘴角拉开。"
+        },
+        {
+          "say": "这三个字的尾音都像衣。看右边中间一张卡，读读它。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "换到目、土、足。读时嘴唇往前收圆。"
+        },
+        {
+          "say": "这三个字的尾音都像乌。看右下那张卡，读给我听。"
+        },
+        {
+          "say": "听到的尾音和卡片的读音一样，才连起来。再翻书连一连。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "type": "slide",
+      "title": "画里的景色有什么秘密",
+      "template": "picture-points",
+      "data": {
+        "title": "画里的景色有什么秘密",
+        "picture": "riddle-cues",
+        "points": [
+          "远看和近听",
+          "花和季节",
+          "人和鸟"
+        ]
+      },
+      "script": [
+        {
+          "say": "翻开书上的《画》。读完第一遍，猜猜这是哪里。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "远看也能分出山的深浅。画家把不同的颜色画在了纸上。"
+        },
+        {
+          "say": "再凑近看水。真的流水通常会响，纸上的水却没有声音。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "天暖时会开花。春天走了，眼前的花仍然开着。"
+        },
+        {
+          "say": "画纸上没有真正换季，画下来的花可以一直留住。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "想象手往鸟旁边移。如果是真鸟，它也许会飞远。"
+        },
+        {
+          "say": "可这只鸟留在纸上。再翻书，看四条线索能否说通。"
+        },
+        {
+          "say": "请指着书上的一条线索，解释为什么谜底是画。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "title": "两只兔子怎样得到菜",
+      "template": "title-picture",
+      "data": {
+        "title": "两只兔子怎样得到菜",
+        "picture": "rabbit-sequence-focus",
+        "caption": "收好的一篮菜、种下的菜子、新长成的菜"
+      },
+      "script": [
+        {
+          "say": "和大人翻到书的第三十页。两只兔子拿走的一样吗？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "小灰兔带走的是收好的白菜。小白兔拿到的是菜子。"
+        },
+        {
+          "say": "白菜已经能吃。菜子还小，得先种到土里。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "小白兔先把菜子种下去。书里还说，它给长出来的小苗浇水。"
+        },
+        {
+          "say": "天天照看一阵子，小苗长大，才有能收的白菜。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "书里写，小灰兔吃完先收到的菜。小白兔收下自己种出来的菜。"
+        },
+        {
+          "say": "故事最后，小白兔挑着自己种的白菜，给老山羊送来了。"
+        },
+        {
+          "say": "书里哪一处告诉你菜从哪里来？请指给大人听，并说说你的理由。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "type": "interactive",
+      "title": "字片滑到一起",
+      "page": "garden-pinyin-slide",
+      "widgetType": "garden-pinyin-slide",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "听蜡笔的笔。右下有圆肚子的字片是它的开头。"
+        },
+        {
+          "say": "把它和旁边的韵母连起来，就拼成笔。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "两张字片在同一横排。按一下方向键，能滑的字片就朝箭头那边滑。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "连到一起后，看棋盘右边的收藏格。那里会留着读作“笔”的音节。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "现在回到第一关，你听完目标，再自己让字片碰在一起。"
+        },
+        {
+          "say": "听蜡笔的笔。把两个声音拼给收藏格。"
+        },
+        {
+          "say": "听大米的大，再听扶梯的扶。去拼这两个音。"
+        },
+        {
+          "say": "听扶梯的梯、地图的图，还有地图的地。"
+        },
+        {
+          "say": "看看要拼的两片有没有在同一排。"
+        },
+        {
+          "say": "试试亮起来的箭头，再找相邻的两片。"
+        },
+        {
+          "say": "拼好的音节都留下来啦。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "first": "p07-12",
+        "second": "p07-13",
+        "third": "p07-14",
+        "hint": "p07-15",
+        "help": "p07-16",
+        "win": "p07-17"
+      }
+    },
+    {
+      "key": "p08",
+      "type": "interactive",
+      "title": "替兔子开一趟邮车",
+      "page": "garden-story-delivery",
+      "widgetType": "garden-story-delivery",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "把故事开头演成送货练习。听，小灰兔这一轮要的是白菜。"
+        },
+        {
+          "say": "棋盘下边两处都放了东西。车先开到白菜篮子那一格。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "方向键开车，到格子按方块键装货。过路时先等车走开。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才小车停在白菜那格，已经把白菜装上车了。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "现在你来开。先听谁要什么，拿到了再听送到谁那里。"
+        },
+        {
+          "say": "像故事开头那样，去装篮子里收好的白菜。"
+        },
+        {
+          "say": "穿过车道，送到小灰兔那里。"
+        },
+        {
+          "say": "先去装能种进土里的菜子。"
+        },
+        {
+          "say": "把车开过去，把菜子交给小白兔。"
+        },
+        {
+          "say": "装小白兔刚种好收回的白菜。它的根上还带着泥。"
+        },
+        {
+          "say": "可以停下来重听，先分清菜子和菜。"
+        },
+        {
+          "say": "等路上腾出空，再向亮起来的地方开。"
+        },
+        {
+          "say": "兔子收到东西了，看看车送到了哪里。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "cabbage-get": "p08-12",
+        "gray-give": "p08-13",
+        "seeds-get": "p08-14",
+        "white-give": "p08-15",
+        "grown-get": "p08-16",
+        "hint": "p08-17",
+        "help": "p08-18",
+        "win": "p08-19"
+      }
+    },
+    {
+      "key": "p09",
+      "type": "quiz",
+      "title": "翻书前的小检查",
+      "intro": [
+        "先听问题，再看三张图。做完一起说说理由。"
+      ],
+      "questions": [
+        {
+          "id": "name-field",
+          "question": "你想找本子的主人，最后要看哪个字栏？",
+          "skill": "作业本封面字段识字",
+          "answer": [
+            "C"
+          ],
+          "analysis": "学校和班级先帮我们找到教室，姓名告诉我们是教室里的哪一个人。",
+          "options": {
+            "A": {
+              "label": "第一张图",
+              "visual": {
+                "kind": "asset",
+                "image": "field-school",
+                "alt": "第一张图"
+              }
+            },
+            "B": {
+              "label": "第二张图",
+              "visual": {
+                "kind": "asset",
+                "image": "field-class",
+                "alt": "第二张图"
+              }
+            },
+            "C": {
+              "label": "第三张图",
+              "visual": {
+                "kind": "asset",
+                "image": "field-name",
+                "alt": "第三张图"
+              }
+            }
+          }
+        },
+        {
+          "id": "grains-or-crayon",
+          "question": "听，大，大米的大。哪个字片放在这一个声音开头？",
+          "skill": "辨形近声母",
+          "answer": [
+            "B"
+          ],
+          "analysis": "看竖的左下边有圆肚子的字片。想一想大米开头的声音。",
+          "options": {
+            "A": {
+              "label": "第一张图",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-b",
+                "alt": "第一张图"
+              }
+            },
+            "B": {
+              "label": "第二张图",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-d",
+                "alt": "第二张图"
+              }
+            },
+            "C": {
+              "label": "第三张图",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-f",
+                "alt": "第三张图"
+              }
+            }
+          }
+        },
+        {
+          "id": "season-clue",
+          "question": "秋天到了，哪张图最能帮你理解春花为什么还在？",
+          "skill": "图像解释谜语线索",
+          "answer": [
+            "A"
+          ],
+          "analysis": "纸上的花是画出来的。真的季节换了，画上的花还留在原处。",
+          "options": {
+            "A": {
+              "label": "第一张图",
+              "visual": {
+                "kind": "asset",
+                "image": "flower-on-paper",
+                "alt": "第一张图"
+              }
+            },
+            "B": {
+              "label": "第二张图",
+              "visual": {
+                "kind": "asset",
+                "image": "falling-leaf",
+                "alt": "第二张图"
+              }
+            },
+            "C": {
+              "label": "第三张图",
+              "visual": {
+                "kind": "asset",
+                "image": "rain-on-path",
+                "alt": "第三张图"
+              }
+            }
+          }
+        },
+        {
+          "id": "rabbit-planting",
+          "question": "小白兔带回了菜子，要怎样做才有白菜可以收？",
+          "skill": "共读故事的因果经过",
+          "answer": [
+            "B"
+          ],
+          "analysis": "菜子先种到土里，小苗长出来再照看，最后才收得到菜。",
+          "options": {
+            "A": {
+              "label": "第一张图",
+              "visual": {
+                "kind": "asset",
+                "image": "seed-in-box",
+                "alt": "第一张图"
+              }
+            },
+            "B": {
+              "label": "第二张图",
+              "visual": {
+                "kind": "asset",
+                "image": "seed-in-soil",
+                "alt": "第二张图"
+              }
+            },
+            "C": {
+              "label": "第三张图",
+              "visual": {
+                "kind": "asset",
+                "image": "rabbit-resting",
+                "alt": "第三张图"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p10",
+      "type": "slide",
+      "title": "把今天的四页讲给家人",
+      "template": "picture-points",
+      "data": {
+        "title": "把今天的四页讲给家人",
+        "picture": "garden-recap",
+        "points": [
+          "认封面和写字",
+          "看形状和拆声音",
+          "说一条线索"
+        ]
+      },
+      "script": [
+        {
+          "say": "合上书，想一想哪一件事你能讲得最清楚。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "找一册旧作业本。请你顺着三个地方找出它是谁的。"
+        },
+        {
+          "say": "翻到书上二十八页，找田字格里的九和王。请家人看你写第一笔。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "读图词时，留意像镜子一样朝向不同的字片。"
+        },
+        {
+          "say": "比如读大米，听第一个字大。找圆肚子在竖左下的字片。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "和大人指着书读谜语，再挑一条能说服人的线索。"
+        },
+        {
+          "say": "读两只兔子的故事，把礼物、后来的做法和结果连起来。"
+        },
+        {
+          "say": "请家人听你讲明白理由，今天的屏幕练习就有了下一个任务。"
+        }
+      ]
+    }
+  ]
+}

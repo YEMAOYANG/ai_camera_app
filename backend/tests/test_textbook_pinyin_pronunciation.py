@@ -12,6 +12,7 @@ import wave
 
 from content.textbook_catalog import canonical, digest
 from content.textbook_pinyin_pronunciation import (LISTENING_SCHEMA, POLICY, POLICY_SHA256,
+    AOE_POLICY_VERSION, IUU_POLICY_VERSION, initialization_required, policy_for_plan, select_policy,
     pinyin_ssml, pronunciation_identity, pronunciation_symbols, provider_pronunciation,
     sha_text, validate_listening_review, validate_provider_pronunciation, validate_receipt_wav)
 from content.textbook_preview_audio_contract import (asr_request_id, audit_contract_identity,
@@ -21,6 +22,7 @@ from content.textbook_release import validate_release
 from core.errors import ApiError
 from core.security import now_ms
 from integrations.openmaic_full_runtime_client import OpenMaicFullRuntimeClient, OpenMaicFullRuntimeError
+from scripts.plan_textbook_pronunciation_cues import build_plan as build_cue_plan
 from services.textbook_preview_audio import core_content
 from services.textbook_publication_service import TextbookPublicationService
 from tests.test_textbook_preview_audio_contract import frozen as generic_frozen
@@ -29,6 +31,62 @@ from tests.test_textbook_preview_audio_contract import frozen as generic_frozen
 PINYIN_BINDING = {'editionId': 'pep-chinese-g1-upper-2022-standard',
     'alignmentRevisionId': '20260924-directory-3', 'nodeId': 'u2-l1',
     'gradeCode': 'primary_1', 'subject': 'chinese'}
+
+FIVE_FOUR_BINDING = {**PINYIN_BINDING, 'editionId': 'pep-54-chinese-g1-upper-2022-standard',
+                     'alignmentRevisionId': 'directory-75c88883ddde9a0e5b2f4a3f'}
+FIVE_FOUR_AOE = {**FIVE_FOUR_BINDING, 'nodeId': '26e9d94a-f581-42e6-8e9a-aed28dc83660'}
+FIVE_FOUR_IUU = {**FIVE_FOUR_BINDING, 'nodeId': '292d5845-afaa-4408-9539-3b9bc2f4989b'}
+
+
+class FiveFourPinyinBindingTests(unittest.TestCase):
+    def test_exact_bindings_share_unchanged_recipes(self):
+        six_three_iuu = {**PINYIN_BINDING, 'nodeId': 'u2-l2'}
+        for new, old, version, original_hash in (
+            (FIVE_FOUR_AOE, PINYIN_BINDING, AOE_POLICY_VERSION,
+             'e325a2ef4706cb6e5cf6b11691d05ee0b30e59ce37d8a06c1528d8c6adf578c7'),
+            (FIVE_FOUR_IUU, six_three_iuu, IUU_POLICY_VERSION,
+             '09776788ae5c1dfbbf137179be923550e5838256f5abd30ae8b78b5493f2f8fb'),
+        ):
+            with self.subTest(version=version):
+                self.assertEqual(select_policy(new), select_policy(old))
+                self.assertEqual(select_policy(new)['policyVersion'], version)
+                self.assertEqual(digest(select_policy(new)), original_hash)
+                self.assertFalse(initialization_required(new))
+        self.assertFalse(initialization_required(PINYIN_BINDING))
+        self.assertTrue(initialization_required(six_three_iuu))
+
+    def test_exact_tuple_and_plan_identity_are_enforced(self):
+        for field, value in {'editionId': 'other', 'alignmentRevisionId': 'other',
+                             'nodeId': 'u2-l1', 'gradeCode': 'primary_2', 'subject': 'english'}.items():
+            with self.subTest(field=field), self.assertRaises(ApiError):
+                select_policy({**FIVE_FOUR_AOE, field: value})
+        kwargs = dict(preview_key='a'*64, classroom_sha256='b'*64, core_sha256='c'*64,
+                      frozen_input={**frozen(), **FIVE_FOUR_AOE})
+        bound = new_pinyin_audio_plan(**kwargs, parent_plan=new_audio_plan(**kwargs), revision_id='d'*64)
+        self.assertEqual(policy_for_plan(bound), POLICY)
+        with self.assertRaises(ApiError):
+            policy_for_plan({**bound, 'binding': {**bound['binding'], **FIVE_FOUR_IUU}})
+
+    def test_offline_cues_cover_natural_and_each_tone_by_exact_body(self):
+        for binding, symbols in ((FIVE_FOUR_AOE, 'ɑāáǎàoōóǒòeēéěè'),
+                                 (FIVE_FOUR_IUU, 'iīíǐìuūúǔùüǖǘǚǜ')):
+            with self.subTest(node=binding['nodeId']):
+                result = build_cue_plan(binding, teaching_revision='direct-v1', lesson_sha256='f'*64)
+                self.assertEqual(result['status'], 'prepared-not-dispatched')
+                self.assertFalse(result['formalUseAllowed'])
+                self.assertEqual(''.join(cue['symbol'] for cue in result['cues']), symbols)
+                self.assertEqual([cue['tone'] for cue in result['cues']], [None, 1, 2, 3, 4] * 3)
+                self.assertEqual(result['uniqueRequestBodyCount'], 12)
+                self.assertEqual(result['planSha256'], digest({k: v for k, v in result.items() if k != 'planSha256'}))
+                for start in range(0, 15, 5):
+                    natural, first_tone = result['cues'][start:start + 2]
+                    np, fp = natural['pronunciationProfile'], first_tone['pronunciationProfile']
+                    self.assertNotEqual(np['sourceTextSha256'], fp['sourceTextSha256'])
+                    self.assertEqual(np['providerBodySha256'], fp['providerBodySha256'])
+                for request_hash, request in result['requestsByProviderBodySha256'].items():
+                    self.assertEqual(request_hash, digest(request['body']))
+        with self.assertRaises(ValueError):
+            build_cue_plan(PINYIN_BINDING, teaching_revision='direct-v1', lesson_sha256='f'*64)
 
 
 def frozen(subject='chinese'):

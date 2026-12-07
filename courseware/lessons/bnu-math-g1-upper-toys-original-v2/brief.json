@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "玩具",
+  "goals": [
+    "在玩具和新生活情境中按序数出1–5个对象，知道最后数到的是总数。",
+    "把1–5个对象用圆点、小棒或手指一一配对，并与1–5数字互相转换。",
+    "从指定起点识别第几，能区分一共有几个和第几个。",
+    "认读并在纸面田字格描写1–5，复核握笔和坐姿。"
+  ],
+  "pages": [
+    {
+      "key": "p01",
+      "title": "一类玩具，有几个"
+    },
+    {
+      "key": "p02",
+      "title": "不同图形可以一样多"
+    },
+    {
+      "key": "p03",
+      "title": "圆点碰数字"
+    },
+    {
+      "key": "p04",
+      "title": "总共有几个，排在第几个"
+    },
+    {
+      "key": "p05",
+      "title": "听起点，找车位"
+    },
+    {
+      "key": "write1",
+      "title": "描一描数字1"
+    },
+    {
+      "key": "write2",
+      "title": "描一描数字2"
+    },
+    {
+      "key": "write3",
+      "title": "描一描数字3"
+    },
+    {
+      "key": "write4",
+      "title": "描一描数字4"
+    },
+    {
+      "key": "write5",
+      "title": "描一描数字5"
+    },
+    {
+      "key": "p11",
+      "title": "听一听，找一找"
+    }
+  ],
+  "assessment": {
+    "paper": "家人观察实际写数",
+    "gap": "两游戏需原创新图、正式录音和真实试玩，当前仅离线冻结稿"
+  },
+  "weeklyQuestionSource": "印刷15–16页及四正式课包的练习类型，所有题目原创。",
+  "criticalVisualChecks": [
+    {
+      "id": "dot-left",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "toy-current-dot-card",
+      "region": [
+        0.29,
+        0.22,
+        0.15,
+        0.53
+      ],
+      "colorCore": {
+        "rgb": [
+          37,
+          74,
+          58
+        ],
+        "tolerance": 22
+      },
+      "minimum": {
+        "width": 8,
+        "height": 8,
+        "area": 60
+      },
+      "baseline": {
+        "path": "critical-visual/dot-left.png",
+        "sha256": "c4a7f96a6065b1f863f7efe6056cc2bfc4e35a06070b457fa35c8f22c24deba0",
+        "approved": true,
+        "reviewedBy": "gpt-6.2-sol lesson author"
+      }
+    },
+    {
+      "id": "dot-centre",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "toy-current-dot-card",
+      "region": [
+        0.43,
+        0.22,
+        0.15,
+        0.53
+      ],
+      "colorCore": {
+        "rgb": [
+          37,
+          74,
+          58
+        ],
+        "tolerance": 22
+      },
+      "minimum": {
+        "width": 8,
+        "height": 8,
+        "area": 60
+      },
+      "baseline": {
+        "path": "critical-visual/dot-centre.png",
+        "sha256": "99fea51c7785ee0cda6937b1ba9e0088cb8cd4542f00de8e2f6cd0cc578f224d",
+        "approved": true,
+        "reviewedBy": "gpt-6.2-sol lesson author"
+      }
+    },
+    {
+      "id": "dot-right",
+      "sceneId": "scene-p03",
+      "phase": "handoff",
+      "targetId": "toy-current-dot-card",
+      "region": [
+        0.57,
+        0.22,
+        0.15,
+        0.53
+      ],
+      "colorCore": {
+        "rgb": [
+          37,
+          74,
+          58
+        ],
+        "tolerance": 22
+      },
+      "minimum": {
+        "width": 8,
+        "height": 8,
+        "area": 60
+      },
+      "baseline": {
+        "path": "critical-visual/dot-right.png",
+        "sha256": "9dcfaf54b683826346ab34f07ff446b77e492828aead81da0207f2d8e2f5e0e2",
+        "approved": true,
+        "reviewedBy": "gpt-6.2-sol lesson author"
+      }
+    },
+    {
+      "id": "ordinal-wagon",
+      "sceneId": "scene-p05",
+      "phase": "handoff",
+      "targetId": "toy-reference-wagon-2",
+      "region": [
+        0.03,
+        0.12,
+        0.94,
+        0.74
+      ],
+      "colorCore": {
+        "rgb": [
+          54,
+          88,
+          57
+        ],
+        "tolerance": 14
+      },
+      "minimum": {
+        "width": 14,
+        "height": 4,
+        "area": 48
+      },
+      "baseline": {
+        "path": "critical-visual/ordinal-wagon.png",
+        "sha256": "cd544b8e1c9e4edf161af266e19656a039b8e7170ae38cc1e84ecd759c920a8c",
+        "approved": true,
+        "reviewedBy": "gpt-6.2-sol lesson author"
+      }
+    }
+  ]
+}

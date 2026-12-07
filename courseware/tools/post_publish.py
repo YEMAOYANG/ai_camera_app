@@ -187,6 +187,33 @@ def validate_delivery(proof, expected, scope, inventory, *, directory_identity=N
                     (student['audioPath'], student['audioSha256'], student['audioBytes'])
                     and entry['mimeType'].startswith('audio/') for entry in inventory),
             'Student playback did not prove a recorded clip of this release')
+    original = student.get('publishedOriginalAudio')
+    if original is not None:
+        require(original.get('schemaVersion') == 'mira.courseware.published-original-audio.v1'
+                and original.get('releaseSha256') == expected['releaseSha256']
+                and all(original.get(field) == student[field] for field in ('audioPath', 'audioSha256', 'audioBytes'))
+                and all(isinstance(original.get(field), str) and original[field] for field in
+                        ('sceneId', 'actionId', 'clipId', 'documentKey'))
+                and original['playbackRate'] == 1 and original['naturalEnd'] is True
+                and original['durationMs'] > 0 and original['endedMs'] > original['startedMs'],
+                'Student playback did not complete the bound original recording')
+
+
+def published_audio_binding(release):
+    classroom = release['classroom']
+    inventory = {item['path']: item for item in release['media']}
+    actions = []
+    for scene in classroom['scenes']:
+        for action in scene['actions']:
+            if action['type'] != 'speech':
+                continue
+            media = inventory.get(action.get('audioUrl'))
+            if media and media['path'].endswith('.wav'):
+                actions.append({'sceneId': scene['id'], 'actionId': action['id'],
+                                **{field: media[field] for field in ('path', 'sha256', 'byteSize')}})
+    require(bool(actions), 'Release has no original PCM speech binding')
+    return {'schemaVersion': 'mira.courseware.published-original-audio.v1', 'contentKey': release['contentKey'],
+            'classroomId': release['classroomId'], 'releaseSha256': release['sha256'], 'actions': actions}
 
 
 def delivery_checkpoint(path, expected, scope, inventory, collect, *, directory_identity, directory_access_policy_version=1):
@@ -262,11 +289,47 @@ def verify_restore(download, workspace, receipt, package, check_release):
     restored = command_json(sys.executable, str(restore), 'restore', '--archive', str(archive), '--destination', str(target))
     require(restored['restoredFiles'] == len(index['files']), 'Incomplete portable restore')
     relative_package = package.relative_to(ROOT)
-    checked = check_release(target / relative_package)
+    restored_package = target / relative_package
+    source_options = {}
+    identity_path = restored_package / 'identity.json'
+    if identity_path.is_file() and 'markedClassroomVoice' in read_json(identity_path):
+        # This root was independently unpacked and hash-verified above.
+        source_options['restored_source_root'] = target / 'courseware' / 'lessons'
+    checked = check_release(restored_package, **source_options)
     require(checked['ok'] and checked['prepared']['release']['sha256'] == receipt['releaseSha256'],
             'Restored release does not pass the original release checks')
     return {'archiveSha256': receipt['archiveSha256'], 'restoredFiles': restored['restoredFiles'],
             'portableRestore': True, 'restoredReleaseSha256': checked['prepared']['release']['sha256']}
+
+
+def checkpoint_primary_recovery(receipt_path, receipt, scope, scope_identity):
+    """Commit the MinIO restore proof before releasing its owned scratch tree."""
+    recovery = receipt['recovery']
+    require(receipt.get('ok') is True and recovery.get('portableRestore') is True
+            and recovery.get('restoredReleaseSha256') == receipt.get('releaseSha256')
+            and SHA.fullmatch(recovery.get('archiveSha256', ''))
+            and type(recovery.get('restoredFiles')) is int and recovery['restoredFiles'] > 0,
+            'Primary recovery is incomplete')
+    require(not receipt_path.is_symlink() and not receipt_path.resolve().is_relative_to(scope.resolve()),
+            'Primary recovery receipt must be outside the disposable restore scope')
+    write_json(receipt_path, receipt)
+    require(read_json(receipt_path) == receipt, 'Primary recovery receipt readback differs')
+    directory = os.open(receipt_path.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(directory)
+    finally:
+        os.close(directory)
+    # Resolve the parent once and operate below its descriptor. rmtree must not
+    # follow a replaced root or a link created inside the independent download.
+    parent = os.open(scope.parent, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        state = os.stat(scope.name, dir_fd=parent, follow_symlinks=False)
+        require(scope.name.startswith('minio-') and state.st_uid == os.geteuid()
+                and (state.st_dev, state.st_ino) == scope_identity
+                and not (state.st_mode & 0o077), 'Primary recovery scratch ownership changed')
+        shutil.rmtree(scope.name, dir_fd=parent)
+    finally:
+        os.close(parent)
 
 
 def verify_cos_recovery(backup, workspace, primary, package, check_release, require_current):
@@ -355,8 +418,10 @@ def finalize(args, workspace):
     require(publication.get('applied') is True and publication.get('status') == 'published', 'Publish receipt required')
     require('ownerWaiver' not in identity and not (package / 'owner-waiver.json').exists(), 'Independent verification required')
     verification = read_json(package / 'verification.json')
-    require(verification['verifier']['model'] == 'gpt-6.1-terra'
-            and 'gpt-6.1-terra' not in {m.lower() for m in identity['authorModels']}, 'Verifier is not independent')
+    from courseware.tools.verify import APPROVED_VERIFIER_MODELS
+    verifier_model = verification['verifier']['model']
+    require(verifier_model in APPROVED_VERIFIER_MODELS
+            and verifier_model.lower() not in {m.lower() for m in identity['authorModels']}, 'Verifier is not independent')
 
     db = Database(AppConfig.from_env().DATABASE_URL)
     config = CourseStorageConfig.from_env()
@@ -366,8 +431,8 @@ def finalize(args, workspace):
     store = CourseFileStore(config=config, repository=registry)
     service = CoursewarePublishService(TextbookRepository(db), classroom_directory=ROOT / CLASSROOMS)
 
-    def check_release(directory):
-        return service.check(directory, confirmation=confirmation)
+    def check_release(directory, *, restored_source_root=None):
+        return service.check(directory, confirmation=confirmation, restored_source_root=restored_source_root)
 
     def require_current():
         state = service.status(content_key=publication['contentKey'])
@@ -441,8 +506,12 @@ def finalize(args, workspace):
         def playback():
             ensure_state()
             policy_options = ('--directory-access-policy-version', str(directory_access_policy_version)) if published_directory else ()
+            audio_binding_path = workspace / 'published-original-audio-binding.json'
+            with audio_binding_path.open('x', encoding='utf-8') as stream:
+                json.dump(published_audio_binding(release), stream, ensure_ascii=False)
             return command_json('node', 'courseware/tools/student_playback.mjs', release['contentKey'],
-                                release['classroomId'], directory_query, identity['nodeId'], *policy_options)
+                                release['classroomId'], directory_query, identity['nodeId'], *policy_options,
+                                '--published-audio-binding', str(audio_binding_path))
 
         def collect_delivery():
             media = step('remoteMediaReadback', lambda: readback(scope, release, inventory, store,
@@ -470,7 +539,10 @@ def finalize(args, workspace):
         roots = sorted(path.relative_to(ROOT).as_posix() for path in inputs)
         uploaded = step('backupUpload', lambda: save_primary_backup(backup, roots))
         require(uploaded['complete'] and SHA.fullmatch(uploaded['archiveSha256']), 'Remote backup did not verify')
-        download = workspace / 'download'
+        primary_workspace = Path(tempfile.mkdtemp(prefix='minio-', dir=workspace))
+        state = primary_workspace.stat()
+        scope_identity = (state.st_dev, state.st_ino)
+        download = primary_workspace / 'download'
 
         def restore():
             downloaded = command_json('node', 'courseware/tools/store_backup.mjs', 'fetch',
@@ -478,7 +550,7 @@ def finalize(args, workspace):
             require(downloaded['complete'] and all(downloaded[field] == uploaded[field]
                     for field in ('archiveSha256', 'storage', 'files')),
                     'Independent download did not match the uploaded archive')
-            return verify_restore(download, workspace, {**expected, **downloaded}, package, check_release)
+            return verify_restore(download, primary_workspace, {**expected, **downloaded}, package, check_release)
 
         recovery = step('downloadAndRestore', restore)
         require_current()
@@ -486,7 +558,7 @@ def finalize(args, workspace):
                    'verifiedAt': datetime.now(timezone.utc).isoformat(), 'archiveReadback': delivery['archiveReadback'],
                    'studentPlayback': delivery['studentPlayback'], 'recovery': recovery, 'timingsSeconds': timings,
                    'receiptPath': receipt_path.relative_to(ROOT).as_posix()}
-        write_json(receipt_path, receipt)
+        checkpoint_primary_recovery(receipt_path, receipt, primary_workspace, scope_identity)
         return complete(receipt)
 
 

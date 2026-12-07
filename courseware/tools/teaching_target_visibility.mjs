@@ -17,7 +17,12 @@ export function planTeachingTargetVisibility(scene) {
   const prepares = select(a => a.state?.demo === true && a.state.pause === true && (a.state.level ?? 1) === 1);
   const releases = select(a => a.waitForDemoResult === true && a.state?.pause === false
     && a.state.demo === undefined && a.state.level === undefined && !a.state.restart);
-  const handoffs = select(a => a.state?.demo === false && a.state.level === 1 && a.state.pause === false);
+  // The original plain release already unpauses the first demo. K.onState
+  // retains that value when the following level-1 reset omits pause; only an
+  // omitted value or explicit false has that legal meaning here.
+  const handoffs = select(a => a.state?.demo === false && a.state.level === 1
+    && (a.state.pause === undefined || a.state.pause === false)
+    && Object.keys(a.state).every(key => ['demo', 'level', 'pause'].includes(key)));
   const sequence = prepares.length === 1 && releases.length === 1 && handoffs.length === 1
     && prepares[0].index < releases[0].index && releases[0].index < handoffs[0].index
     ? { prepare: prepares[0], release: releases[0], handoff: handoffs[0] } : null;

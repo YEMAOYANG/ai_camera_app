@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "b050f72b-a6a2-40c8-9a6c-ceea91998cd8",
+    "unitId": "8695c0a2-c978-472b-b635-695644a2c162",
+    "unitTitle": "我上学啦",
+    "lessonTitle": "收获的季节",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1"
+    ],
+    "teachingRevision": "1"
+  },
+  "lessonTitle": "收获的季节",
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "authoringStage": "v3-concrete-review-corrections",
+  "goals": [
+    "用直接观察比较两件物品的大小，用同一标准给三个实物从大到小排顺序，并说清经过。",
+    "先看具体线索猜轻重，必要时安全掂一掂；感觉接近时用平衡天平称，解释低盘重、高盘轻、平衡一样重。",
+    "把两条称量结果借共同物体连起来，比较三件样品；用大而轻、小而重的例子区分大小与轻重。",
+    "和家人选择两件能安全拿取的物品，分别讲大小与轻重的比较结果和方法。"
+  ],
+  "officialNotesSha256": "5aff82f2fd1e2fe0fcf9e1b9623f79d42c4ffdf571004592fa1219c7543060ca",
+  "pageSequence": [
+    {
+      "key": "p01",
+      "title": "看看今天收来的菜",
+      "art": "同一张桌子同一角度的真实大小对照；三个果实只出单个渲染，代码从左到右排和比例。"
+    },
+    {
+      "key": "p02",
+      "title": "用眼睛、双手还是天平",
+      "art": "看大差异、同人轻掂、平的空天平三阶段。"
+    },
+    {
+      "key": "p03",
+      "title": "低下来的那边更重",
+      "art": "同一等臂天平空载和装载，支点、等长和盘面变化以代码绘制。"
+    },
+    {
+      "key": "p04",
+      "title": "同一个中间物品帮我们比较",
+      "art": "两幅等比例天平对照，保留同一个西红柿外观、编号以代码校准；不把类别当重量。"
+    },
+    {
+      "key": "p05",
+      "title": "看着大，称起来却轻",
+      "art": "土豆和灯笼椒外廓、两个秤盘，摆放大小和天平倾角由代码绘。"
+    },
+    {
+      "key": "p06",
+      "title": "沿着大小路线跳",
+      "template": "platformHop@1",
+      "knowledgeRule": "ordered_route",
+      "details": "听从大到小。关卡的平台始终使用相同可跳物理尺度，果实大小按统一正面比例贴图，位置打散。最后一关同时考如何用同一参照找下一位。"
+    },
+    {
+      "key": "p07",
+      "title": "按称量证据走菜园",
+      "template": "compareSnake@1",
+      "knowledgeRule": "comparison",
+      "details": "先看共同参照及每个候选的实测倾向，再驾蛇找更重或更轻。数值只当内部等级；孩子看到的是同一标准和天平结果，不猜食材固定重量。每关保留吃中的实际秤盘图。"
+    },
+    {
+      "key": "p08",
+      "title": "脱离菜地试一试",
+      "quiz": [
+        "按同一前沿比较三个同种物的大小。",
+        "平初天平上低盘里的物体更重。",
+        "用同一个杯子作为中项解释。",
+        "大泡棉球较轻反例；答案由具体天平倾斜给出。"
+      ]
+    },
+    {
+      "key": "p09",
+      "title": "回到家也能这么比",
+      "afterClass": "请家人一起找两件安全物品，画大小与轻重两栏，说清哪个和哪个比、实际怎么知道的。"
+    }
+  ],
+  "games": [
+    {
+      "sceneId": "scene-p06",
+      "templateId": "platformHop",
+      "version": 1,
+      "knowledgeRule": "ordered_route"
+    },
+    {
+      "sceneId": "scene-p07",
+      "templateId": "compareSnake",
+      "version": 1,
+      "knowledgeRule": "comparison"
+    }
+  ],
+  "v2CompactRepair": "扩大同批天平图的显示面积；跳台识别图按实际物体位置连线，同一原图与相同比例挂在上方，真实落点后标记已经跳过的南瓜。",
+  "v3EditorialRepair": {
+    "p04-p05": "单独说明形状长短和颜色不决定质量；使用实际同一中项和秤图案例。",
+    "p07": "让孩子沿线到棋盘物体，停住看真实样品和左右盘，休息提示不声称速度改变，过关提示含平衡。",
+    "p09": "同一对安全物品分别比大小与轻重，两项都报告。",
+    "previewBoundary": "沉默试玩只取证画面状态。正式录音开始、演示结果保留与可辨识性另走有声640验收。"
+  }
+}

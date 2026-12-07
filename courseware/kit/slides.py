@@ -4,6 +4,7 @@ import html
 import json
 import math
 import re
+import unicodedata
 
 
 class LayoutError(ValueError):
@@ -63,12 +64,12 @@ class _Slide:
         self.image_urls = image_urls
         self.aspects = aspects
 
-    def text(self, name, value, box, maximum, align='center', color=INK):
+    def text(self, name, value, box, maximum, align='center', color=INK, *, exact=False):
         left, top, width, height = box
         element = {'id': 'text_' + name, 'type': 'text', 'left': left, 'top': top,
                    'width': width, 'height': height, 'rotate': 0, 'content': '',
                    'defaultColor': color, 'defaultFontName': 'Microsoft YaHei'}
-        for size in SIZES:
+        for size in (maximum,) if exact else SIZES:
             if size > maximum:
                 continue
             element['content'] = '<p style="font-size:%dpx; text-align:%s; color:%s;"><strong>%s</strong></p>' % (
@@ -200,6 +201,96 @@ def template_names():
     return list(TEMPLATES)
 
 
+def _presentation(slide, value):
+    """Position named teaching objects and add separately targetable plain text."""
+    if not isinstance(value, dict) or not value or set(value) - {'pictures', 'text', 'extraText'}:
+        raise LayoutError('bad_presentation', 'pictures, text, extraText')
+    elements = {element['id']: element for element in slide.elements}
+
+    def box(value):
+        if (not isinstance(value, list) or len(value) != 4
+                or any(type(n) not in (int, float) or not math.isfinite(n) for n in value)):
+            raise LayoutError('bad_presentation', 'box')
+        left, top, width, height = value
+        if left < 0 or top < 0 or width <= 0 or height <= 0 or left + width > 1000 or top + height > 562.5:
+            raise LayoutError('bad_presentation', 'box outside canvas')
+        return left, top, width, height
+
+    for group, kind in (('pictures', 'image'), ('text', 'text')):
+        if group not in value:
+            continue
+        specs = value[group]
+        if not isinstance(specs, dict) or not specs or len(specs) > len(slide.names):
+            raise LayoutError('bad_presentation', group)
+        for name, spec in specs.items():
+            element = elements.get(slide.names.get(name))
+            fields = {'box'} if kind == 'image' else {'box', 'fontSize'}
+            if element is None or element['type'] != kind or not isinstance(spec, dict) or set(spec) != fields:
+                raise LayoutError('bad_presentation', str(name))
+            left, top, width, height = box(spec['box'])
+            if kind == 'image':
+                aspect = element['width'] / element['height']
+                fitted_width = min(width, height * aspect)
+                fitted_height = fitted_width / aspect
+                element.update(left=left + (width - fitted_width) / 2,
+                               top=top + (height - fitted_height) / 2,
+                               width=fitted_width, height=fitted_height)
+            else:
+                size = spec['fontSize']
+                if type(size) is not int or not 18 <= size <= 140:
+                    raise LayoutError('bad_presentation', 'fontSize')
+                element.update(left=left, top=top, width=width, height=height)
+                element['content'] = re.sub(r'font-size:\d+px', 'font-size:%dpx' % size, element['content'])
+                if text_box(element)[3] > top + height:
+                    raise LayoutError('text_too_long', name)
+                # A point remains the same independent spotlight target. Its
+                # existing background follows the box, rather than covering a
+                # different object at the old template position.
+                match = re.fullmatch(r'(?:point|step|item)-(\d+)', name)
+                card = elements.get('shape_card-' + match.group(1)) if match else None
+                if card is not None:
+                    card.update(left=left, top=top, width=width, height=height)
+
+    if 'extraText' in value:
+        specs = value['extraText']
+        if not isinstance(specs, list) or not 1 <= len(specs) <= 12:
+            raise LayoutError('bad_presentation', 'extraText')
+        for spec in specs:
+            if not isinstance(spec, dict) or set(spec) != {'name', 'text', 'box', 'fontSize'}:
+                raise LayoutError('bad_presentation', 'extraText entry')
+            name, text, size = spec['name'], spec['text'], spec['fontSize']
+            if (not isinstance(name, str) or re.fullmatch(r'[a-z][a-z0-9-]{0,47}', name) is None
+                    or name in slide.names or 'text_' + name in elements):
+                raise LayoutError('bad_presentation', 'extraText name')
+            if (not isinstance(text, str) or not 1 <= len(text) <= 60 or not text.strip()
+                    or text != ' '.join(text.split()) or unicodedata.normalize('NFC', text) != text
+                    or any(unicodedata.category(char).startswith('C') for char in text)):
+                raise LayoutError('bad_presentation', 'extraText plain text')
+            if type(size) is not int or not 18 <= size <= 140:
+                raise LayoutError('bad_presentation', 'fontSize')
+            slide.text(name, text, box(spec['box']), size, exact=True)
+
+    objects = [element for element in slide.elements if element['type'] in ('text', 'image')]
+    for index, first in enumerate(objects):
+        a = (first['left'], first['top'], first['left'] + first['width'], first['top'] + first['height'])
+        for second in objects[index + 1:]:
+            b = (second['left'], second['top'], second['left'] + second['width'], second['top'] + second['height'])
+            if min(a[2], b[2]) > max(a[0], b[0]) and min(a[3], b[3]) > max(a[1], b[1]):
+                raise LayoutError('presentation_overlap', first['id'] + ', ' + second['id'])
+    # The renderer paints elements in list order. A card below its own text
+    # is intentional; a later opaque card over a moved picture is not.
+    for index, first in enumerate(slide.elements):
+        if first['type'] not in ('text', 'image'):
+            continue
+        a = (first['left'], first['top'], first['left'] + first['width'], first['top'] + first['height'])
+        for later in slide.elements[index + 1:]:
+            if later['type'] != 'shape':
+                continue
+            b = (later['left'], later['top'], later['left'] + later['width'], later['top'] + later['height'])
+            if min(a[2], b[2]) > max(a[0], b[0]) and min(a[3], b[3]) > max(a[1], b[1]):
+                raise LayoutError('presentation_overlap', first['id'] + ', ' + later['id'])
+
+
 def render(template, data, *, image_urls, aspects=None):
     if not isinstance(template, str) or template not in TEMPLATES:
         raise LayoutError('unknown_template', str(template))
@@ -207,6 +298,8 @@ def render(template, data, *, image_urls, aspects=None):
         raise LayoutError('bad_data', 'data, image_urls or aspects')
     slide = _Slide(image_urls, aspects if aspects is not None else {})
     TEMPLATES[template](slide, data)
+    if 'presentation' in data:
+        _presentation(slide, data['presentation'])
     return {'elements': slide.elements, 'names': slide.names, 'background': dict(BACKGROUND)}
 
 

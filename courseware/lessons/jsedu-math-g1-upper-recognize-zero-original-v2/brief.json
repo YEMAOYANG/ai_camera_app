@@ -1,0 +1,264 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "认识0",
+  "binding": {
+    "editionId": "jsedu-math-g1-upper-2022-standard",
+    "revisionId": "directory-9d19e596f40fcc7287c3653d",
+    "nodeId": "b079f37a-eee4-432d-8b69-1d2f4a0e3a4d",
+    "unitId": "da2cbffb-7910-40aa-a2f9-a533738887df",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "title": "认识0",
+    "teachingRevision": "2",
+    "teacherCode": "mira_math_clear",
+    "authorModels": [
+      "gpt-6.2-sol"
+    ]
+  },
+  "goals": [
+    "空集合数量为零",
+    "0起点顺序",
+    "0的连续书写闭合",
+    "生活情境区分"
+  ],
+  "pages": [
+    {
+      "key": "empty",
+      "title": "一个也没有，怎样记？"
+    },
+    {
+      "key": "fewer",
+      "title": "一张接一张看少了几个"
+    },
+    {
+      "key": "fewer-middle",
+      "title": "两枚到一枚"
+    },
+    {
+      "key": "last",
+      "title": "比一比，最后一枚没了"
+    },
+    {
+      "key": "match",
+      "title": "给数量卡找同样多的盘"
+    },
+    {
+      "key": "ruler",
+      "title": "从尺的哪儿开始？"
+    },
+    {
+      "key": "jump",
+      "title": "从零开始向右走"
+    },
+    {
+      "key": "write-start",
+      "title": "看清起笔和转弯"
+    },
+    {
+      "key": "write-close",
+      "title": "同一笔绕回来"
+    },
+    {
+      "key": "fill",
+      "title": "数的是哪一类格子？"
+    },
+    {
+      "key": "life",
+      "title": "零要放回场景里看"
+    },
+    {
+      "key": "quiz",
+      "title": "看图想一想"
+    }
+  ],
+  "games": [
+    {
+      "scene": "scene-match",
+      "templateId": "magnetMarbles",
+      "templateVersion": 1,
+      "rule": "pair_match"
+    },
+    {
+      "scene": "scene-jump",
+      "templateId": "platformHop",
+      "templateVersion": 1,
+      "rule": "ordered_route"
+    }
+  ],
+  "assessment": [
+    "count-empty",
+    "choose-two",
+    "zero-gap",
+    "closed",
+    "meaning"
+  ],
+  "weeklyQuestionSource": [
+    "从新容器数指定对象，可能无目标",
+    "尺和数点填位",
+    "辨认未完成与闭合",
+    "依日常实际场景解释显示的零"
+  ],
+  "lessonTitle": "认识0",
+  "officialHours": [
+    "lesson_1"
+  ],
+  "allOfficialHoursCombined": true,
+  "criticalVisualChecks": [
+    {
+      "id": "ruler-upper-zero",
+      "sceneId": "scene-ruler",
+      "targetId": "image_picture",
+      "phase": "slide-initial",
+      "region": [
+        0.058333333333333334,
+        0.2658536585365854,
+        0.058333333333333334,
+        0.15121951219512195
+      ],
+      "colorCore": {
+        "rgb": [
+          189,
+          57,
+          48
+        ],
+        "tolerance": 42
+      },
+      "minimum": {
+        "width": 1,
+        "height": 4,
+        "area": 4
+      },
+      "baseline": {
+        "path": "visual-baselines/ruler-upper-zero.png",
+        "sha256": "e0d64b082dd51516ab613d60e4afdc4b13fb0acae620f37bfeb58c516c40f0c4",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "ruler-lower-zero",
+      "sceneId": "scene-ruler",
+      "targetId": "image_picture",
+      "phase": "slide-initial",
+      "region": [
+        0.058333333333333334,
+        0.7731707317073171,
+        0.058333333333333334,
+        0.14878048780487804
+      ],
+      "colorCore": {
+        "rgb": [
+          189,
+          57,
+          48
+        ],
+        "tolerance": 42
+      },
+      "minimum": {
+        "width": 3,
+        "height": 5,
+        "area": 7
+      },
+      "baseline": {
+        "path": "visual-baselines/ruler-lower-zero.png",
+        "sha256": "88c60b4a25859d29aa543936b145960a34110166b5b02caa7427bd997ad8ffd0",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "ruler-upper-five",
+      "sceneId": "scene-ruler",
+      "targetId": "image_picture",
+      "phase": "slide-initial",
+      "region": [
+        0.8758333333333334,
+        0.2658536585365854,
+        0.06833333333333333,
+        0.15121951219512195
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          52,
+          73
+        ],
+        "tolerance": 42
+      },
+      "minimum": {
+        "width": 3,
+        "height": 5,
+        "area": 7
+      },
+      "baseline": {
+        "path": "visual-baselines/ruler-upper-five.png",
+        "sha256": "ba4215fa27ab68a7f7f8e1ba13a2c6648674da9094c0ad4f048266145877728d",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "write-dot",
+      "sceneId": "scene-write-start",
+      "targetId": "image_left-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.4633333333333333,
+        0.065625,
+        0.08166666666666667,
+        0.13125
+      ],
+      "colorCore": {
+        "rgb": [
+          189,
+          57,
+          48
+        ],
+        "tolerance": 42
+      },
+      "minimum": {
+        "width": 1,
+        "height": 1,
+        "area": 3
+      },
+      "baseline": {
+        "path": "visual-baselines/write-dot.png",
+        "sha256": "89a0e9dc509b1de5d012947d16b1d047469650205f7b5829323411f75ce9dc4a",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "write-closed",
+      "sceneId": "scene-write-close",
+      "targetId": "image_right-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.33166666666666667,
+        0.078125,
+        0.30333333333333334,
+        0.84375
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          52,
+          73
+        ],
+        "tolerance": 42
+      },
+      "minimum": {
+        "width": 22,
+        "height": 37,
+        "area": 94
+      },
+      "baseline": {
+        "path": "visual-baselines/write-closed.png",
+        "sha256": "c8621a5df7fcf148d6fd6dcc9863b8515ea8058ff529b40a9cdf64ae21fcd99e",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2085 @@
+{
+ "schemaVersion": "mira.courseware.illustration-provenance.v1",
+ "lessonSlug": "pep-54-chinese-g1-upper-snow-painters-adapt-v2",
+ "builtinReceipts": {
+  "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/imagegen-receipts.json",
+  "sha256": "6dbacb82a34c6c130aced9cd7cb6e3a875b38786eac594c69a2b3a2e969c1828"
+ },
+ "assets": [
+  {
+   "assetId": "chick",
+   "file": "assets/chick.png",
+   "sha256": "cf46eccf23c06feeb0952b3b65c331bd6fefa57c6c59e45fcf09a86a07a0ad7a",
+   "byteSize": 97290,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "builtin-imagegen-isolated-atlas-crop",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "snow-subjects-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e69a1c43-3219-4e0d-8565-1194b17638e6.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+     "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+     "byteSize": 1642001,
+     "dimensions": [
+      1448,
+      1086
+     ],
+     "mode": "RGBA",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a production sprite atlas for a Chinese grade-one snow-footprint lesson. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nCreate ONE landscape atlas, exactly FOUR equal columns and THREE equal rows, TWELVE separate isolated subjects in the following order. No visible grid or frames. Each subject completely inside its own cell with generous transparent gutters, no touching between subjects. Truly transparent background, including between all subjects. Large clean silhouettes filling about 75% of each cell. The top row, left to right: (1) one small golden-yellow chick, whole body, side three-quarter view, clearly visible thin three-toed feet; (2) one friendly apricot-and-cream puppy, whole body, side three-quarter view, four paws visible; (3) one golden duckling, whole body, clear flat orange bill and two broad webbed feet; (4) one small chestnut horse, whole body, four simple dark hooves visible, calm stance. Middle row left to right: (5) one short thin bamboo twig with several slender pointed green leaves; (6) ONE front-facing plum blossom, five distinct rounded deep-persimmon pink petals around a small dark centre, no leaves; (7) ONE broad orange-red maple leaf, clear five-lobed silhouette and narrow stem, not an oak leaf; (8) one green frog curled up asleep with eyes closed inside a small open earth burrow cross-section, a little snow on the roof, entire frog and cave opening clearly visible, compact vignette fully isolated on transparency. Bottom row left to right: (9) one soft white snowball with strong muted teal outline, transparent around it; (10) one tiny friendly golden firefly toy, facing exactly RIGHT, wings folded, clearly distinct head on the right and glow at tail on the left; (11) the SAME right-facing firefly, wings spread, identical body proportions and position; (12) one illustrated pale apricot star-shaped snowflake reward sticker, no lettering. Keep every animal anatomically simple and recognisable. Do not paint footprints, arrows, numbers, repeated animals, extra objects, or an outdoor ground plane under the first seven objects.",
+     "transparentBackground": true,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22457,
+      "rawLineSha256WithLF": "c85c178cb15bb72b5ebf0d0e6f4b256883e96db636e716afb8a3cfb73821e7cd",
+      "generationId": "a2eb7a68-2e95-4ab2-abc4-a8382f639631",
+      "extensionId": "exec-e69a1c43-3219-4e0d-8565-1194b17638e6",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57"
+     }
+    }
+   ],
+   "crop": [
+    0,
+    0,
+    341,
+    362
+   ],
+   "contentCrop": [
+    40,
+    36,
+    311,
+    355
+   ],
+   "alphaCleanup": "in-memory only: alpha 1--2 becomes 0; alpha >=3 unchanged"
+  },
+  {
+   "assetId": "dog",
+   "file": "assets/dog.png",
+   "sha256": "415d40bca44ded99538d2db1d3287c87f3ee3ffb5fd1ab081e60e2f774fe4875",
+   "byteSize": 135521,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "builtin-imagegen-isolated-atlas-crop",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "snow-subjects-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e69a1c43-3219-4e0d-8565-1194b17638e6.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+     "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+     "byteSize": 1642001,
+     "dimensions": [
+      1448,
+      1086
+     ],
+     "mode": "RGBA",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a production sprite atlas for a Chinese grade-one snow-footprint lesson. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nCreate ONE landscape atlas, exactly FOUR equal columns and THREE equal rows, TWELVE separate isolated subjects in the following order. No visible grid or frames. Each subject completely inside its own cell with generous transparent gutters, no touching between subjects. Truly transparent background, including between all subjects. Large clean silhouettes filling about 75% of each cell. The top row, left to right: (1) one small golden-yellow chick, whole body, side three-quarter view, clearly visible thin three-toed feet; (2) one friendly apricot-and-cream puppy, whole body, side three-quarter view, four paws visible; (3) one golden duckling, whole body, clear flat orange bill and two broad webbed feet; (4) one small chestnut horse, whole body, four simple dark hooves visible, calm stance. Middle row left to right: (5) one short thin bamboo twig with several slender pointed green leaves; (6) ONE front-facing plum blossom, five distinct rounded deep-persimmon pink petals around a small dark centre, no leaves; (7) ONE broad orange-red maple leaf, clear five-lobed silhouette and narrow stem, not an oak leaf; (8) one green frog curled up asleep with eyes closed inside a small open earth burrow cross-section, a little snow on the roof, entire frog and cave opening clearly visible, compact vignette fully isolated on transparency. Bottom row left to right: (9) one soft white snowball with strong muted teal outline, transparent around it; (10) one tiny friendly golden firefly toy, facing exactly RIGHT, wings folded, clearly distinct head on the right and glow at tail on the left; (11) the SAME right-facing firefly, wings spread, identical body proportions and position; (12) one illustrated pale apricot star-shaped snowflake reward sticker, no lettering. Keep every animal anatomically simple and recognisable. Do not paint footprints, arrows, numbers, repeated animals, extra objects, or an outdoor ground plane under the first seven objects.",
+     "transparentBackground": true,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22457,
+      "rawLineSha256WithLF": "c85c178cb15bb72b5ebf0d0e6f4b256883e96db636e716afb8a3cfb73821e7cd",
+      "generationId": "a2eb7a68-2e95-4ab2-abc4-a8382f639631",
+      "extensionId": "exec-e69a1c43-3219-4e0d-8565-1194b17638e6",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57"
+     }
+    }
+   ],
+   "crop": [
+    341,
+    0,
+    724,
+    362
+   ],
+   "contentCrop": [
+    31,
+    25,
+    352,
+    347
+   ],
+   "alphaCleanup": "in-memory only: alpha 1--2 becomes 0; alpha >=3 unchanged"
+  },
+  {
+   "assetId": "duck",
+   "file": "assets/duck.png",
+   "sha256": "de0bfa3d207e7fdb249271302922f26d6732971839dc33ec5d75a1c1337aba1b",
+   "byteSize": 95952,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "builtin-imagegen-isolated-atlas-crop",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "snow-subjects-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e69a1c43-3219-4e0d-8565-1194b17638e6.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+     "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+     "byteSize": 1642001,
+     "dimensions": [
+      1448,
+      1086
+     ],
+     "mode": "RGBA",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a production sprite atlas for a Chinese grade-one snow-footprint lesson. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nCreate ONE landscape atlas, exactly FOUR equal columns and THREE equal rows, TWELVE separate isolated subjects in the following order. No visible grid or frames. Each subject completely inside its own cell with generous transparent gutters, no touching between subjects. Truly transparent background, including between all subjects. Large clean silhouettes filling about 75% of each cell. The top row, left to right: (1) one small golden-yellow chick, whole body, side three-quarter view, clearly visible thin three-toed feet; (2) one friendly apricot-and-cream puppy, whole body, side three-quarter view, four paws visible; (3) one golden duckling, whole body, clear flat orange bill and two broad webbed feet; (4) one small chestnut horse, whole body, four simple dark hooves visible, calm stance. Middle row left to right: (5) one short thin bamboo twig with several slender pointed green leaves; (6) ONE front-facing plum blossom, five distinct rounded deep-persimmon pink petals around a small dark centre, no leaves; (7) ONE broad orange-red maple leaf, clear five-lobed silhouette and narrow stem, not an oak leaf; (8) one green frog curled up asleep with eyes closed inside a small open earth burrow cross-section, a little snow on the roof, entire frog and cave opening clearly visible, compact vignette fully isolated on transparency. Bottom row left to right: (9) one soft white snowball with strong muted teal outline, transparent around it; (10) one tiny friendly golden firefly toy, facing exactly RIGHT, wings folded, clearly distinct head on the right and glow at tail on the left; (11) the SAME right-facing firefly, wings spread, identical body proportions and position; (12) one illustrated pale apricot star-shaped snowflake reward sticker, no lettering. Keep every animal anatomically simple and recognisable. Do not paint footprints, arrows, numbers, repeated animals, extra objects, or an outdoor ground plane under the first seven objects.",
+     "transparentBackground": true,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22457,
+      "rawLineSha256WithLF": "c85c178cb15bb72b5ebf0d0e6f4b256883e96db636e716afb8a3cfb73821e7cd",
+      "generationId": "a2eb7a68-2e95-4ab2-abc4-a8382f639631",
+      "extensionId": "exec-e69a1c43-3219-4e0d-8565-1194b17638e6",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57"
+     }
+    }
+   ],
+   "crop": [
+    724,
+    0,
+    1068,
+    362
+   ],
+   "contentCrop": [
+    31,
+    24,
+    330,
+    356
+   ],
+   "alphaCleanup": "in-memory only: alpha 1--2 becomes 0; alpha >=3 unchanged"
+  },
+  {
+   "assetId": "horse",
+   "file": "assets/horse.png",
+   "sha256": "b9afcc9659e580a282c6090d8a45fb81c78c17f3f4f547a81a0624ec24a49236",
+   "byteSize": 99159,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "builtin-imagegen-isolated-atlas-crop",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "snow-subjects-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e69a1c43-3219-4e0d-8565-1194b17638e6.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+     "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+     "byteSize": 1642001,
+     "dimensions": [
+      1448,
+      1086
+     ],
+     "mode": "RGBA",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a production sprite atlas for a Chinese grade-one snow-footprint lesson. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nCreate ONE landscape atlas, exactly FOUR equal columns and THREE equal rows, TWELVE separate isolated subjects in the following order. No visible grid or frames. Each subject completely inside its own cell with generous transparent gutters, no touching between subjects. Truly transparent background, including between all subjects. Large clean silhouettes filling about 75% of each cell. The top row, left to right: (1) one small golden-yellow chick, whole body, side three-quarter view, clearly visible thin three-toed feet; (2) one friendly apricot-and-cream puppy, whole body, side three-quarter view, four paws visible; (3) one golden duckling, whole body, clear flat orange bill and two broad webbed feet; (4) one small chestnut horse, whole body, four simple dark hooves visible, calm stance. Middle row left to right: (5) one short thin bamboo twig with several slender pointed green leaves; (6) ONE front-facing plum blossom, five distinct rounded deep-persimmon pink petals around a small dark centre, no leaves; (7) ONE broad orange-red maple leaf, clear five-lobed silhouette and narrow stem, not an oak leaf; (8) one green frog curled up asleep with eyes closed inside a small open earth burrow cross-section, a little snow on the roof, entire frog and cave opening clearly visible, compact vignette fully isolated on transparency. Bottom row left to right: (9) one soft white snowball with strong muted teal outline, transparent around it; (10) one tiny friendly golden firefly toy, facing exactly RIGHT, wings folded, clearly distinct head on the right and glow at tail on the left; (11) the SAME right-facing firefly, wings spread, identical body proportions and position; (12) one illustrated pale apricot star-shaped snowflake reward sticker, no lettering. Keep every animal anatomically simple and recognisable. Do not paint footprints, arrows, numbers, repeated animals, extra objects, or an outdoor ground plane under the first seven objects.",
+     "transparentBackground": true,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22457,
+      "rawLineSha256WithLF": "c85c178cb15bb72b5ebf0d0e6f4b256883e96db636e716afb8a3cfb73821e7cd",
+      "generationId": "a2eb7a68-2e95-4ab2-abc4-a8382f639631",
+      "extensionId": "exec-e69a1c43-3219-4e0d-8565-1194b17638e6",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57"
+     }
+    }
+   ],
+   "crop": [
+    1068,
+    0,
+    1448,
+    362
+   ],
+   "contentCrop": [
+    14,
+    10,
+    361,
+    360
+   ],
+   "alphaCleanup": "in-memory only: alpha 1--2 becomes 0; alpha >=3 unchanged"
+  },
+  {
+   "assetId": "bamboo-leaf",
+   "file": "assets/bamboo-leaf.png",
+   "sha256": "22f3f1504ed27d405229ecbddc483ae4c8b1946115a1ea1af3b875805715745b",
+   "byteSize": 69620,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "builtin-imagegen-isolated-atlas-crop",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "snow-subjects-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e69a1c43-3219-4e0d-8565-1194b17638e6.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+     "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+     "byteSize": 1642001,
+     "dimensions": [
+      1448,
+      1086
+     ],
+     "mode": "RGBA",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a production sprite atlas for a Chinese grade-one snow-footprint lesson. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nCreate ONE landscape atlas, exactly FOUR equal columns and THREE equal rows, TWELVE separate isolated subjects in the following order. No visible grid or frames. Each subject completely inside its own cell with generous transparent gutters, no touching between subjects. Truly transparent background, including between all subjects. Large clean silhouettes filling about 75% of each cell. The top row, left to right: (1) one small golden-yellow chick, whole body, side three-quarter view, clearly visible thin three-toed feet; (2) one friendly apricot-and-cream puppy, whole body, side three-quarter view, four paws visible; (3) one golden duckling, whole body, clear flat orange bill and two broad webbed feet; (4) one small chestnut horse, whole body, four simple dark hooves visible, calm stance. Middle row left to right: (5) one short thin bamboo twig with several slender pointed green leaves; (6) ONE front-facing plum blossom, five distinct rounded deep-persimmon pink petals around a small dark centre, no leaves; (7) ONE broad orange-red maple leaf, clear five-lobed silhouette and narrow stem, not an oak leaf; (8) one green frog curled up asleep with eyes closed inside a small open earth burrow cross-section, a little snow on the roof, entire frog and cave opening clearly visible, compact vignette fully isolated on transparency. Bottom row left to right: (9) one soft white snowball with strong muted teal outline, transparent around it; (10) one tiny friendly golden firefly toy, facing exactly RIGHT, wings folded, clearly distinct head on the right and glow at tail on the left; (11) the SAME right-facing firefly, wings spread, identical body proportions and position; (12) one illustrated pale apricot star-shaped snowflake reward sticker, no lettering. Keep every animal anatomically simple and recognisable. Do not paint footprints, arrows, numbers, repeated animals, extra objects, or an outdoor ground plane under the first seven objects.",
+     "transparentBackground": true,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22457,
+      "rawLineSha256WithLF": "c85c178cb15bb72b5ebf0d0e6f4b256883e96db636e716afb8a3cfb73821e7cd",
+      "generationId": "a2eb7a68-2e95-4ab2-abc4-a8382f639631",
+      "extensionId": "exec-e69a1c43-3219-4e0d-8565-1194b17638e6",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57"
+     }
+    }
+   ],
+   "crop": [
+    0,
+    362,
+    346,
+    724
+   ],
+   "contentCrop": [
+    44,
+    37,
+    318,
+    336
+   ],
+   "alphaCleanup": "in-memory only: alpha 1--2 becomes 0; alpha >=3 unchanged"
+  },
+  {
+   "assetId": "plum-blossom",
+   "file": "assets/plum-blossom.png",
+   "sha256": "3de98e00df24838e1ce328f4bf672015d5bfe8fdf63426842c61dca5ee4531ad",
+   "byteSize": 121802,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "builtin-imagegen-isolated-atlas-crop",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "snow-subjects-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e69a1c43-3219-4e0d-8565-1194b17638e6.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+     "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+     "byteSize": 1642001,
+     "dimensions": [
+      1448,
+      1086
+     ],
+     "mode": "RGBA",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a production sprite atlas for a Chinese grade-one snow-footprint lesson. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nCreate ONE landscape atlas, exactly FOUR equal columns and THREE equal rows, TWELVE separate isolated subjects in the following order. No visible grid or frames. Each subject completely inside its own cell with generous transparent gutters, no touching between subjects. Truly transparent background, including between all subjects. Large clean silhouettes filling about 75% of each cell. The top row, left to right: (1) one small golden-yellow chick, whole body, side three-quarter view, clearly visible thin three-toed feet; (2) one friendly apricot-and-cream puppy, whole body, side three-quarter view, four paws visible; (3) one golden duckling, whole body, clear flat orange bill and two broad webbed feet; (4) one small chestnut horse, whole body, four simple dark hooves visible, calm stance. Middle row left to right: (5) one short thin bamboo twig with several slender pointed green leaves; (6) ONE front-facing plum blossom, five distinct rounded deep-persimmon pink petals around a small dark centre, no leaves; (7) ONE broad orange-red maple leaf, clear five-lobed silhouette and narrow stem, not an oak leaf; (8) one green frog curled up asleep with eyes closed inside a small open earth burrow cross-section, a little snow on the roof, entire frog and cave opening clearly visible, compact vignette fully isolated on transparency. Bottom row left to right: (9) one soft white snowball with strong muted teal outline, transparent around it; (10) one tiny friendly golden firefly toy, facing exactly RIGHT, wings folded, clearly distinct head on the right and glow at tail on the left; (11) the SAME right-facing firefly, wings spread, identical body proportions and position; (12) one illustrated pale apricot star-shaped snowflake reward sticker, no lettering. Keep every animal anatomically simple and recognisable. Do not paint footprints, arrows, numbers, repeated animals, extra objects, or an outdoor ground plane under the first seven objects.",
+     "transparentBackground": true,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22457,
+      "rawLineSha256WithLF": "c85c178cb15bb72b5ebf0d0e6f4b256883e96db636e716afb8a3cfb73821e7cd",
+      "generationId": "a2eb7a68-2e95-4ab2-abc4-a8382f639631",
+      "extensionId": "exec-e69a1c43-3219-4e0d-8565-1194b17638e6",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57"
+     }
+    }
+   ],
+   "crop": [
+    346,
+    362,
+    695,
+    724
+   ],
+   "contentCrop": [
+    28,
+    41,
+    326,
+    320
+   ],
+   "alphaCleanup": "in-memory only: alpha 1--2 becomes 0; alpha >=3 unchanged"
+  },
+  {
+   "assetId": "maple-leaf",
+   "file": "assets/maple-leaf.png",
+   "sha256": "ff85750f73761b979d02f66c52be476513373b954973fac230ae932617fc6efb",
+   "byteSize": 95981,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "builtin-imagegen-isolated-atlas-crop",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "snow-subjects-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e69a1c43-3219-4e0d-8565-1194b17638e6.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+     "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+     "byteSize": 1642001,
+     "dimensions": [
+      1448,
+      1086
+     ],
+     "mode": "RGBA",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a production sprite atlas for a Chinese grade-one snow-footprint lesson. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nCreate ONE landscape atlas, exactly FOUR equal columns and THREE equal rows, TWELVE separate isolated subjects in the following order. No visible grid or frames. Each subject completely inside its own cell with generous transparent gutters, no touching between subjects. Truly transparent background, including between all subjects. Large clean silhouettes filling about 75% of each cell. The top row, left to right: (1) one small golden-yellow chick, whole body, side three-quarter view, clearly visible thin three-toed feet; (2) one friendly apricot-and-cream puppy, whole body, side three-quarter view, four paws visible; (3) one golden duckling, whole body, clear flat orange bill and two broad webbed feet; (4) one small chestnut horse, whole body, four simple dark hooves visible, calm stance. Middle row left to right: (5) one short thin bamboo twig with several slender pointed green leaves; (6) ONE front-facing plum blossom, five distinct rounded deep-persimmon pink petals around a small dark centre, no leaves; (7) ONE broad orange-red maple leaf, clear five-lobed silhouette and narrow stem, not an oak leaf; (8) one green frog curled up asleep with eyes closed inside a small open earth burrow cross-section, a little snow on the roof, entire frog and cave opening clearly visible, compact vignette fully isolated on transparency. Bottom row left to right: (9) one soft white snowball with strong muted teal outline, transparent around it; (10) one tiny friendly golden firefly toy, facing exactly RIGHT, wings folded, clearly distinct head on the right and glow at tail on the left; (11) the SAME right-facing firefly, wings spread, identical body proportions and position; (12) one illustrated pale apricot star-shaped snowflake reward sticker, no lettering. Keep every animal anatomically simple and recognisable. Do not paint footprints, arrows, numbers, repeated animals, extra objects, or an outdoor ground plane under the first seven objects.",
+     "transparentBackground": true,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22457,
+      "rawLineSha256WithLF": "c85c178cb15bb72b5ebf0d0e6f4b256883e96db636e716afb8a3cfb73821e7cd",
+      "generationId": "a2eb7a68-2e95-4ab2-abc4-a8382f639631",
+      "extensionId": "exec-e69a1c43-3219-4e0d-8565-1194b17638e6",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57"
+     }
+    }
+   ],
+   "crop": [
+    695,
+    362,
+    1059,
+    724
+   ],
+   "contentCrop": [
+    24,
+    24,
+    352,
+    346
+   ],
+   "alphaCleanup": "in-memory only: alpha 1--2 becomes 0; alpha >=3 unchanged"
+  },
+  {
+   "assetId": "frog-shelter",
+   "file": "assets/frog-shelter.png",
+   "sha256": "2c7f4549f9c17eba26eca931e13bd8e742514d81e7aa20185599a3bed9add44f",
+   "byteSize": 111451,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "builtin-imagegen-isolated-atlas-crop",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "snow-subjects-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e69a1c43-3219-4e0d-8565-1194b17638e6.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+     "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+     "byteSize": 1642001,
+     "dimensions": [
+      1448,
+      1086
+     ],
+     "mode": "RGBA",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a production sprite atlas for a Chinese grade-one snow-footprint lesson. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nCreate ONE landscape atlas, exactly FOUR equal columns and THREE equal rows, TWELVE separate isolated subjects in the following order. No visible grid or frames. Each subject completely inside its own cell with generous transparent gutters, no touching between subjects. Truly transparent background, including between all subjects. Large clean silhouettes filling about 75% of each cell. The top row, left to right: (1) one small golden-yellow chick, whole body, side three-quarter view, clearly visible thin three-toed feet; (2) one friendly apricot-and-cream puppy, whole body, side three-quarter view, four paws visible; (3) one golden duckling, whole body, clear flat orange bill and two broad webbed feet; (4) one small chestnut horse, whole body, four simple dark hooves visible, calm stance. Middle row left to right: (5) one short thin bamboo twig with several slender pointed green leaves; (6) ONE front-facing plum blossom, five distinct rounded deep-persimmon pink petals around a small dark centre, no leaves; (7) ONE broad orange-red maple leaf, clear five-lobed silhouette and narrow stem, not an oak leaf; (8) one green frog curled up asleep with eyes closed inside a small open earth burrow cross-section, a little snow on the roof, entire frog and cave opening clearly visible, compact vignette fully isolated on transparency. Bottom row left to right: (9) one soft white snowball with strong muted teal outline, transparent around it; (10) one tiny friendly golden firefly toy, facing exactly RIGHT, wings folded, clearly distinct head on the right and glow at tail on the left; (11) the SAME right-facing firefly, wings spread, identical body proportions and position; (12) one illustrated pale apricot star-shaped snowflake reward sticker, no lettering. Keep every animal anatomically simple and recognisable. Do not paint footprints, arrows, numbers, repeated animals, extra objects, or an outdoor ground plane under the first seven objects.",
+     "transparentBackground": true,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22457,
+      "rawLineSha256WithLF": "c85c178cb15bb72b5ebf0d0e6f4b256883e96db636e716afb8a3cfb73821e7cd",
+      "generationId": "a2eb7a68-2e95-4ab2-abc4-a8382f639631",
+      "extensionId": "exec-e69a1c43-3219-4e0d-8565-1194b17638e6",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57"
+     }
+    }
+   ],
+   "crop": [
+    1059,
+    362,
+    1448,
+    724
+   ],
+   "contentCrop": [
+    11,
+    47,
+    377,
+    333
+   ],
+   "alphaCleanup": "in-memory only: alpha 1--2 becomes 0; alpha >=3 unchanged"
+  },
+  {
+   "assetId": "snowball",
+   "file": "assets/snowball.png",
+   "sha256": "4e932dbe4793db601d5e7370f324dec45c67eda5ab11828abf4d543c8b1392c8",
+   "byteSize": 118958,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "builtin-imagegen-isolated-atlas-crop",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "snow-subjects-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e69a1c43-3219-4e0d-8565-1194b17638e6.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+     "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+     "byteSize": 1642001,
+     "dimensions": [
+      1448,
+      1086
+     ],
+     "mode": "RGBA",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a production sprite atlas for a Chinese grade-one snow-footprint lesson. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nCreate ONE landscape atlas, exactly FOUR equal columns and THREE equal rows, TWELVE separate isolated subjects in the following order. No visible grid or frames. Each subject completely inside its own cell with generous transparent gutters, no touching between subjects. Truly transparent background, including between all subjects. Large clean silhouettes filling about 75% of each cell. The top row, left to right: (1) one small golden-yellow chick, whole body, side three-quarter view, clearly visible thin three-toed feet; (2) one friendly apricot-and-cream puppy, whole body, side three-quarter view, four paws visible; (3) one golden duckling, whole body, clear flat orange bill and two broad webbed feet; (4) one small chestnut horse, whole body, four simple dark hooves visible, calm stance. Middle row left to right: (5) one short thin bamboo twig with several slender pointed green leaves; (6) ONE front-facing plum blossom, five distinct rounded deep-persimmon pink petals around a small dark centre, no leaves; (7) ONE broad orange-red maple leaf, clear five-lobed silhouette and narrow stem, not an oak leaf; (8) one green frog curled up asleep with eyes closed inside a small open earth burrow cross-section, a little snow on the roof, entire frog and cave opening clearly visible, compact vignette fully isolated on transparency. Bottom row left to right: (9) one soft white snowball with strong muted teal outline, transparent around it; (10) one tiny friendly golden firefly toy, facing exactly RIGHT, wings folded, clearly distinct head on the right and glow at tail on the left; (11) the SAME right-facing firefly, wings spread, identical body proportions and position; (12) one illustrated pale apricot star-shaped snowflake reward sticker, no lettering. Keep every animal anatomically simple and recognisable. Do not paint footprints, arrows, numbers, repeated animals, extra objects, or an outdoor ground plane under the first seven objects.",
+     "transparentBackground": true,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22457,
+      "rawLineSha256WithLF": "c85c178cb15bb72b5ebf0d0e6f4b256883e96db636e716afb8a3cfb73821e7cd",
+      "generationId": "a2eb7a68-2e95-4ab2-abc4-a8382f639631",
+      "extensionId": "exec-e69a1c43-3219-4e0d-8565-1194b17638e6",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57"
+     }
+    }
+   ],
+   "crop": [
+    0,
+    724,
+    343,
+    1086
+   ],
+   "contentCrop": [
+    21,
+    43,
+    314,
+    331
+   ],
+   "alphaCleanup": "in-memory only: alpha 1--2 becomes 0; alpha >=3 unchanged"
+  },
+  {
+   "assetId": "firefly-folded",
+   "file": "assets/firefly-folded.png",
+   "sha256": "818c46df4674751d2c2c98fd86657f5446e73dc5eba61fcb8425f6a2bf80ada8",
+   "byteSize": 80091,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "builtin-imagegen-isolated-atlas-crop",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "snow-subjects-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e69a1c43-3219-4e0d-8565-1194b17638e6.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+     "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+     "byteSize": 1642001,
+     "dimensions": [
+      1448,
+      1086
+     ],
+     "mode": "RGBA",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a production sprite atlas for a Chinese grade-one snow-footprint lesson. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nCreate ONE landscape atlas, exactly FOUR equal columns and THREE equal rows, TWELVE separate isolated subjects in the following order. No visible grid or frames. Each subject completely inside its own cell with generous transparent gutters, no touching between subjects. Truly transparent background, including between all subjects. Large clean silhouettes filling about 75% of each cell. The top row, left to right: (1) one small golden-yellow chick, whole body, side three-quarter view, clearly visible thin three-toed feet; (2) one friendly apricot-and-cream puppy, whole body, side three-quarter view, four paws visible; (3) one golden duckling, whole body, clear flat orange bill and two broad webbed feet; (4) one small chestnut horse, whole body, four simple dark hooves visible, calm stance. Middle row left to right: (5) one short thin bamboo twig with several slender pointed green leaves; (6) ONE front-facing plum blossom, five distinct rounded deep-persimmon pink petals around a small dark centre, no leaves; (7) ONE broad orange-red maple leaf, clear five-lobed silhouette and narrow stem, not an oak leaf; (8) one green frog curled up asleep with eyes closed inside a small open earth burrow cross-section, a little snow on the roof, entire frog and cave opening clearly visible, compact vignette fully isolated on transparency. Bottom row left to right: (9) one soft white snowball with strong muted teal outline, transparent around it; (10) one tiny friendly golden firefly toy, facing exactly RIGHT, wings folded, clearly distinct head on the right and glow at tail on the left; (11) the SAME right-facing firefly, wings spread, identical body proportions and position; (12) one illustrated pale apricot star-shaped snowflake reward sticker, no lettering. Keep every animal anatomically simple and recognisable. Do not paint footprints, arrows, numbers, repeated animals, extra objects, or an outdoor ground plane under the first seven objects.",
+     "transparentBackground": true,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22457,
+      "rawLineSha256WithLF": "c85c178cb15bb72b5ebf0d0e6f4b256883e96db636e716afb8a3cfb73821e7cd",
+      "generationId": "a2eb7a68-2e95-4ab2-abc4-a8382f639631",
+      "extensionId": "exec-e69a1c43-3219-4e0d-8565-1194b17638e6",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57"
+     }
+    }
+   ],
+   "crop": [
+    343,
+    724,
+    703,
+    1086
+   ],
+   "contentCrop": [
+    27,
+    72,
+    329,
+    296
+   ],
+   "alphaCleanup": "in-memory only: alpha 1--2 becomes 0; alpha >=3 unchanged"
+  },
+  {
+   "assetId": "firefly-open",
+   "file": "assets/firefly-open.png",
+   "sha256": "f3ea295fab898fee99e6a1151fca30c20824dbf34628d903e0c274cd90ba08a2",
+   "byteSize": 102205,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "builtin-imagegen-isolated-atlas-crop",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "snow-subjects-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e69a1c43-3219-4e0d-8565-1194b17638e6.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+     "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+     "byteSize": 1642001,
+     "dimensions": [
+      1448,
+      1086
+     ],
+     "mode": "RGBA",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a production sprite atlas for a Chinese grade-one snow-footprint lesson. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nCreate ONE landscape atlas, exactly FOUR equal columns and THREE equal rows, TWELVE separate isolated subjects in the following order. No visible grid or frames. Each subject completely inside its own cell with generous transparent gutters, no touching between subjects. Truly transparent background, including between all subjects. Large clean silhouettes filling about 75% of each cell. The top row, left to right: (1) one small golden-yellow chick, whole body, side three-quarter view, clearly visible thin three-toed feet; (2) one friendly apricot-and-cream puppy, whole body, side three-quarter view, four paws visible; (3) one golden duckling, whole body, clear flat orange bill and two broad webbed feet; (4) one small chestnut horse, whole body, four simple dark hooves visible, calm stance. Middle row left to right: (5) one short thin bamboo twig with several slender pointed green leaves; (6) ONE front-facing plum blossom, five distinct rounded deep-persimmon pink petals around a small dark centre, no leaves; (7) ONE broad orange-red maple leaf, clear five-lobed silhouette and narrow stem, not an oak leaf; (8) one green frog curled up asleep with eyes closed inside a small open earth burrow cross-section, a little snow on the roof, entire frog and cave opening clearly visible, compact vignette fully isolated on transparency. Bottom row left to right: (9) one soft white snowball with strong muted teal outline, transparent around it; (10) one tiny friendly golden firefly toy, facing exactly RIGHT, wings folded, clearly distinct head on the right and glow at tail on the left; (11) the SAME right-facing firefly, wings spread, identical body proportions and position; (12) one illustrated pale apricot star-shaped snowflake reward sticker, no lettering. Keep every animal anatomically simple and recognisable. Do not paint footprints, arrows, numbers, repeated animals, extra objects, or an outdoor ground plane under the first seven objects.",
+     "transparentBackground": true,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22457,
+      "rawLineSha256WithLF": "c85c178cb15bb72b5ebf0d0e6f4b256883e96db636e716afb8a3cfb73821e7cd",
+      "generationId": "a2eb7a68-2e95-4ab2-abc4-a8382f639631",
+      "extensionId": "exec-e69a1c43-3219-4e0d-8565-1194b17638e6",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57"
+     }
+    }
+   ],
+   "crop": [
+    703,
+    724,
+    1081,
+    1086
+   ],
+   "contentCrop": [
+    32,
+    27,
+    343,
+    295
+   ],
+   "alphaCleanup": "in-memory only: alpha 1--2 becomes 0; alpha >=3 unchanged"
+  },
+  {
+   "assetId": "snow-sticker",
+   "file": "assets/snow-sticker.png",
+   "sha256": "e5fc14ce189a8fa7e9ff08b72d74e8f93e4ae5391085c15413dc4b100fd545ff",
+   "byteSize": 111077,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "builtin-imagegen-isolated-atlas-crop",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "snow-subjects-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e69a1c43-3219-4e0d-8565-1194b17638e6.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+     "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+     "byteSize": 1642001,
+     "dimensions": [
+      1448,
+      1086
+     ],
+     "mode": "RGBA",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a production sprite atlas for a Chinese grade-one snow-footprint lesson. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nCreate ONE landscape atlas, exactly FOUR equal columns and THREE equal rows, TWELVE separate isolated subjects in the following order. No visible grid or frames. Each subject completely inside its own cell with generous transparent gutters, no touching between subjects. Truly transparent background, including between all subjects. Large clean silhouettes filling about 75% of each cell. The top row, left to right: (1) one small golden-yellow chick, whole body, side three-quarter view, clearly visible thin three-toed feet; (2) one friendly apricot-and-cream puppy, whole body, side three-quarter view, four paws visible; (3) one golden duckling, whole body, clear flat orange bill and two broad webbed feet; (4) one small chestnut horse, whole body, four simple dark hooves visible, calm stance. Middle row left to right: (5) one short thin bamboo twig with several slender pointed green leaves; (6) ONE front-facing plum blossom, five distinct rounded deep-persimmon pink petals around a small dark centre, no leaves; (7) ONE broad orange-red maple leaf, clear five-lobed silhouette and narrow stem, not an oak leaf; (8) one green frog curled up asleep with eyes closed inside a small open earth burrow cross-section, a little snow on the roof, entire frog and cave opening clearly visible, compact vignette fully isolated on transparency. Bottom row left to right: (9) one soft white snowball with strong muted teal outline, transparent around it; (10) one tiny friendly golden firefly toy, facing exactly RIGHT, wings folded, clearly distinct head on the right and glow at tail on the left; (11) the SAME right-facing firefly, wings spread, identical body proportions and position; (12) one illustrated pale apricot star-shaped snowflake reward sticker, no lettering. Keep every animal anatomically simple and recognisable. Do not paint footprints, arrows, numbers, repeated animals, extra objects, or an outdoor ground plane under the first seven objects.",
+     "transparentBackground": true,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22457,
+      "rawLineSha256WithLF": "c85c178cb15bb72b5ebf0d0e6f4b256883e96db636e716afb8a3cfb73821e7cd",
+      "generationId": "a2eb7a68-2e95-4ab2-abc4-a8382f639631",
+      "extensionId": "exec-e69a1c43-3219-4e0d-8565-1194b17638e6",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57"
+     }
+    }
+   ],
+   "crop": [
+    1081,
+    724,
+    1448,
+    1086
+   ],
+   "contentCrop": [
+    35,
+    18,
+    328,
+    340
+   ],
+   "alphaCleanup": "in-memory only: alpha 1--2 becomes 0; alpha >=3 unchanged"
+  },
+  {
+   "assetId": "child-paint",
+   "file": "assets/child-paint.png",
+   "sha256": "e9f9da0d97f39b01bac19eaadf599641fe460346e436d6fee25079721aa0c0e2",
+   "byteSize": 414764,
+   "dimensions": [
+    600,
+    395
+   ],
+   "method": "builtin-imagegen-activity-panel",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "winter-activities-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-2db09d34-d331-4edf-892a-7ce43b285fea.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/winter-activities-v1.png",
+     "sha256": "4fa981a5e2ea711f244fc38894d158de3d272dc205034b020241cd59edf4ca90",
+     "byteSize": 2934710,
+     "dimensions": [
+      1536,
+      1024
+     ],
+     "mode": "RGB",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: four independent teaching/quiz vignettes in ONE 2 by 2 atlas. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nExactly FOUR equal rectangular panels, two columns and two rows, separated by a broad plain warm-cream gutter. No panel borders, captions, symbols or writing. Use the same friendly Chinese grade-one child design, short black hair, rounded natural proportions, warm apricot and pine-green clothing. One child in EACH panel, no other people. Every key action must be independently clear in a small thumbnail, with complete hands, equipment and body, no clipping. TOP LEFT: indoors at a low wooden table, a child uses ONE obvious long paintbrush dipped in colourful paint, the brush visibly touching a blank sheet of paper with a simple coloured patch; a paint pot is next to the paper, no book. TOP RIGHT: indoors in a warm room, a child sits calmly holding an open large book with BOTH hands, clearly reading, an indoor window frame and snowy outside establish that the child stayed indoors; no brush or paint. BOTTOM LEFT: outdoors on snow, a child sits on a clearly visible simple wooden sled and glides over a small gentle snow slope, wearing a scarf; show the whole sled, runners, child and snow, no books or brushes. BOTTOM RIGHT: outdoors on snow, a child stands beside a two-ball snowman and uses a bare mittened hand to pat its side; show hand-to-snow contact, child feet and complete snowman, no tools or brushes. Make the outdoor panels visibly snowy and the indoor panels visibly enclosed. Quiet composition, large unmistakable action silhouettes, no incidental text or tiny distant storytelling details.",
+     "transparentBackground": false,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22458,
+      "rawLineSha256WithLF": "d9efa9dccce25b2875b16798197e3517d29bce183e511c6ccaf20457b73a42ef",
+      "generationId": "5df08cc2-fc35-49b7-97db-a57205c64564",
+      "extensionId": "exec-2db09d34-d331-4edf-892a-7ce43b285fea",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "4fa981a5e2ea711f244fc38894d158de3d272dc205034b020241cd59edf4ca90"
+     }
+    }
+   ],
+   "crop": [
+    8,
+    10,
+    752,
+    500
+   ]
+  },
+  {
+   "assetId": "child-read",
+   "file": "assets/child-read.png",
+   "sha256": "4816a887cef0f5d8ad821663d485ccd621fb45fc5d59c357b67a08b3b54cfd7e",
+   "byteSize": 427866,
+   "dimensions": [
+    600,
+    395
+   ],
+   "method": "builtin-imagegen-activity-panel",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "winter-activities-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-2db09d34-d331-4edf-892a-7ce43b285fea.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/winter-activities-v1.png",
+     "sha256": "4fa981a5e2ea711f244fc38894d158de3d272dc205034b020241cd59edf4ca90",
+     "byteSize": 2934710,
+     "dimensions": [
+      1536,
+      1024
+     ],
+     "mode": "RGB",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: four independent teaching/quiz vignettes in ONE 2 by 2 atlas. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nExactly FOUR equal rectangular panels, two columns and two rows, separated by a broad plain warm-cream gutter. No panel borders, captions, symbols or writing. Use the same friendly Chinese grade-one child design, short black hair, rounded natural proportions, warm apricot and pine-green clothing. One child in EACH panel, no other people. Every key action must be independently clear in a small thumbnail, with complete hands, equipment and body, no clipping. TOP LEFT: indoors at a low wooden table, a child uses ONE obvious long paintbrush dipped in colourful paint, the brush visibly touching a blank sheet of paper with a simple coloured patch; a paint pot is next to the paper, no book. TOP RIGHT: indoors in a warm room, a child sits calmly holding an open large book with BOTH hands, clearly reading, an indoor window frame and snowy outside establish that the child stayed indoors; no brush or paint. BOTTOM LEFT: outdoors on snow, a child sits on a clearly visible simple wooden sled and glides over a small gentle snow slope, wearing a scarf; show the whole sled, runners, child and snow, no books or brushes. BOTTOM RIGHT: outdoors on snow, a child stands beside a two-ball snowman and uses a bare mittened hand to pat its side; show hand-to-snow contact, child feet and complete snowman, no tools or brushes. Make the outdoor panels visibly snowy and the indoor panels visibly enclosed. Quiet composition, large unmistakable action silhouettes, no incidental text or tiny distant storytelling details.",
+     "transparentBackground": false,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22458,
+      "rawLineSha256WithLF": "d9efa9dccce25b2875b16798197e3517d29bce183e511c6ccaf20457b73a42ef",
+      "generationId": "5df08cc2-fc35-49b7-97db-a57205c64564",
+      "extensionId": "exec-2db09d34-d331-4edf-892a-7ce43b285fea",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "4fa981a5e2ea711f244fc38894d158de3d272dc205034b020241cd59edf4ca90"
+     }
+    }
+   ],
+   "crop": [
+    776,
+    10,
+    1520,
+    500
+   ]
+  },
+  {
+   "assetId": "child-sled",
+   "file": "assets/child-sled.png",
+   "sha256": "b39c3d8a833623e63351fe666e4a2665d6759c645537f518bfa63c49e8db6ca2",
+   "byteSize": 420664,
+   "dimensions": [
+    600,
+    395
+   ],
+   "method": "builtin-imagegen-activity-panel",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "winter-activities-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-2db09d34-d331-4edf-892a-7ce43b285fea.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/winter-activities-v1.png",
+     "sha256": "4fa981a5e2ea711f244fc38894d158de3d272dc205034b020241cd59edf4ca90",
+     "byteSize": 2934710,
+     "dimensions": [
+      1536,
+      1024
+     ],
+     "mode": "RGB",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: four independent teaching/quiz vignettes in ONE 2 by 2 atlas. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nExactly FOUR equal rectangular panels, two columns and two rows, separated by a broad plain warm-cream gutter. No panel borders, captions, symbols or writing. Use the same friendly Chinese grade-one child design, short black hair, rounded natural proportions, warm apricot and pine-green clothing. One child in EACH panel, no other people. Every key action must be independently clear in a small thumbnail, with complete hands, equipment and body, no clipping. TOP LEFT: indoors at a low wooden table, a child uses ONE obvious long paintbrush dipped in colourful paint, the brush visibly touching a blank sheet of paper with a simple coloured patch; a paint pot is next to the paper, no book. TOP RIGHT: indoors in a warm room, a child sits calmly holding an open large book with BOTH hands, clearly reading, an indoor window frame and snowy outside establish that the child stayed indoors; no brush or paint. BOTTOM LEFT: outdoors on snow, a child sits on a clearly visible simple wooden sled and glides over a small gentle snow slope, wearing a scarf; show the whole sled, runners, child and snow, no books or brushes. BOTTOM RIGHT: outdoors on snow, a child stands beside a two-ball snowman and uses a bare mittened hand to pat its side; show hand-to-snow contact, child feet and complete snowman, no tools or brushes. Make the outdoor panels visibly snowy and the indoor panels visibly enclosed. Quiet composition, large unmistakable action silhouettes, no incidental text or tiny distant storytelling details.",
+     "transparentBackground": false,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22458,
+      "rawLineSha256WithLF": "d9efa9dccce25b2875b16798197e3517d29bce183e511c6ccaf20457b73a42ef",
+      "generationId": "5df08cc2-fc35-49b7-97db-a57205c64564",
+      "extensionId": "exec-2db09d34-d331-4edf-892a-7ce43b285fea",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "4fa981a5e2ea711f244fc38894d158de3d272dc205034b020241cd59edf4ca90"
+     }
+    }
+   ],
+   "crop": [
+    8,
+    522,
+    752,
+    1012
+   ]
+  },
+  {
+   "assetId": "child-snowman",
+   "file": "assets/child-snowman.png",
+   "sha256": "5723047d3689e00c5e28401e7b95f0fbdd093e288eb5fc41ffbce2a9b8279776",
+   "byteSize": 402589,
+   "dimensions": [
+    600,
+    395
+   ],
+   "method": "builtin-imagegen-activity-panel",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "winter-activities-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-2db09d34-d331-4edf-892a-7ce43b285fea.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/winter-activities-v1.png",
+     "sha256": "4fa981a5e2ea711f244fc38894d158de3d272dc205034b020241cd59edf4ca90",
+     "byteSize": 2934710,
+     "dimensions": [
+      1536,
+      1024
+     ],
+     "mode": "RGB",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: four independent teaching/quiz vignettes in ONE 2 by 2 atlas. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nExactly FOUR equal rectangular panels, two columns and two rows, separated by a broad plain warm-cream gutter. No panel borders, captions, symbols or writing. Use the same friendly Chinese grade-one child design, short black hair, rounded natural proportions, warm apricot and pine-green clothing. One child in EACH panel, no other people. Every key action must be independently clear in a small thumbnail, with complete hands, equipment and body, no clipping. TOP LEFT: indoors at a low wooden table, a child uses ONE obvious long paintbrush dipped in colourful paint, the brush visibly touching a blank sheet of paper with a simple coloured patch; a paint pot is next to the paper, no book. TOP RIGHT: indoors in a warm room, a child sits calmly holding an open large book with BOTH hands, clearly reading, an indoor window frame and snowy outside establish that the child stayed indoors; no brush or paint. BOTTOM LEFT: outdoors on snow, a child sits on a clearly visible simple wooden sled and glides over a small gentle snow slope, wearing a scarf; show the whole sled, runners, child and snow, no books or brushes. BOTTOM RIGHT: outdoors on snow, a child stands beside a two-ball snowman and uses a bare mittened hand to pat its side; show hand-to-snow contact, child feet and complete snowman, no tools or brushes. Make the outdoor panels visibly snowy and the indoor panels visibly enclosed. Quiet composition, large unmistakable action silhouettes, no incidental text or tiny distant storytelling details.",
+     "transparentBackground": false,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22458,
+      "rawLineSha256WithLF": "d9efa9dccce25b2875b16798197e3517d29bce183e511c6ccaf20457b73a42ef",
+      "generationId": "5df08cc2-fc35-49b7-97db-a57205c64564",
+      "extensionId": "exec-2db09d34-d331-4edf-892a-7ce43b285fea",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "4fa981a5e2ea711f244fc38894d158de3d272dc205034b020241cd59edf4ca90"
+     }
+    }
+   ],
+   "crop": [
+    776,
+    522,
+    1520,
+    1012
+   ]
+  },
+  {
+   "assetId": "winter-yard",
+   "file": "assets/winter-yard.png",
+   "sha256": "393e705002954b69376da12b7bd06e6929eeed3ed95d7c8bee125c1cf74ad7d6",
+   "byteSize": 743898,
+   "dimensions": [
+    960,
+    540
+   ],
+   "method": "builtin-imagegen-background",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "winter-yard-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-8a404d58-69d6-464a-a6e5-7bb8b01efeda.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/winter-yard-v1.png",
+     "sha256": "1e32fb875be02063270f0a6a609c06fdf131327e9dd76f78f19a5749f1bb2b1b",
+     "byteSize": 2210856,
+     "dimensions": [
+      1672,
+      941
+     ],
+     "mode": "RGB",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a wide full-bleed classroom background and title illustration. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nA quiet winter yard covered in clean pale snow, distant low honey-wood fence and snow-dusted dark pine trees restricted to the outer edges. Soft cold-blue sky near the top, gentle warm cream light. The central 80 percent and lower 70 percent are an uninterrupted clear snowy play area for separately rendered teaching objects. Wide 16:9 landscape composition, full canvas with no white margins. Absolutely no people, animals, footprints, tracks, painted objects, snowmen, toys, written marks, stars, signs or numerals. The scene should suggest snow as a large blank sheet of paper, without painting an actual sheet of paper. Low contrast in the background; retain simple crisp edge silhouettes.",
+     "transparentBackground": false,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22456,
+      "rawLineSha256WithLF": "87d3cf6ec1c48be01d2c76fbd68ae27772cb0bc7bd4cc62b5fb7a149453fc734",
+      "generationId": "8cfa783a-cfbe-4fd1-a056-13ab2c934ac3",
+      "extensionId": "exec-8a404d58-69d6-464a-a6e5-7bb8b01efeda",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "1e32fb875be02063270f0a6a609c06fdf131327e9dd76f78f19a5749f1bb2b1b"
+     }
+    }
+   ]
+  },
+  {
+   "assetId": "winter-group",
+   "file": "assets/winter-group.png",
+   "sha256": "4e95d546159de90aec976d90e9975a88ccb436a7520f592f08656e69155745ca",
+   "byteSize": 412097,
+   "dimensions": [
+    850,
+    301
+   ],
+   "method": "code-exact-group-composition",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "winter-yard-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-8a404d58-69d6-464a-a6e5-7bb8b01efeda.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/winter-yard-v1.png",
+     "sha256": "1e32fb875be02063270f0a6a609c06fdf131327e9dd76f78f19a5749f1bb2b1b",
+     "byteSize": 2210856,
+     "dimensions": [
+      1672,
+      941
+     ],
+     "mode": "RGB",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a wide full-bleed classroom background and title illustration. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nA quiet winter yard covered in clean pale snow, distant low honey-wood fence and snow-dusted dark pine trees restricted to the outer edges. Soft cold-blue sky near the top, gentle warm cream light. The central 80 percent and lower 70 percent are an uninterrupted clear snowy play area for separately rendered teaching objects. Wide 16:9 landscape composition, full canvas with no white margins. Absolutely no people, animals, footprints, tracks, painted objects, snowmen, toys, written marks, stars, signs or numerals. The scene should suggest snow as a large blank sheet of paper, without painting an actual sheet of paper. Low contrast in the background; retain simple crisp edge silhouettes.",
+     "transparentBackground": false,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22456,
+      "rawLineSha256WithLF": "87d3cf6ec1c48be01d2c76fbd68ae27772cb0bc7bd4cc62b5fb7a149453fc734",
+      "generationId": "8cfa783a-cfbe-4fd1-a056-13ab2c934ac3",
+      "extensionId": "exec-8a404d58-69d6-464a-a6e5-7bb8b01efeda",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "1e32fb875be02063270f0a6a609c06fdf131327e9dd76f78f19a5749f1bb2b1b"
+     }
+    },
+    {
+     "boardId": "snow-subjects-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e69a1c43-3219-4e0d-8565-1194b17638e6.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+     "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+     "byteSize": 1642001,
+     "dimensions": [
+      1448,
+      1086
+     ],
+     "mode": "RGBA",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a production sprite atlas for a Chinese grade-one snow-footprint lesson. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nCreate ONE landscape atlas, exactly FOUR equal columns and THREE equal rows, TWELVE separate isolated subjects in the following order. No visible grid or frames. Each subject completely inside its own cell with generous transparent gutters, no touching between subjects. Truly transparent background, including between all subjects. Large clean silhouettes filling about 75% of each cell. The top row, left to right: (1) one small golden-yellow chick, whole body, side three-quarter view, clearly visible thin three-toed feet; (2) one friendly apricot-and-cream puppy, whole body, side three-quarter view, four paws visible; (3) one golden duckling, whole body, clear flat orange bill and two broad webbed feet; (4) one small chestnut horse, whole body, four simple dark hooves visible, calm stance. Middle row left to right: (5) one short thin bamboo twig with several slender pointed green leaves; (6) ONE front-facing plum blossom, five distinct rounded deep-persimmon pink petals around a small dark centre, no leaves; (7) ONE broad orange-red maple leaf, clear five-lobed silhouette and narrow stem, not an oak leaf; (8) one green frog curled up asleep with eyes closed inside a small open earth burrow cross-section, a little snow on the roof, entire frog and cave opening clearly visible, compact vignette fully isolated on transparency. Bottom row left to right: (9) one soft white snowball with strong muted teal outline, transparent around it; (10) one tiny friendly golden firefly toy, facing exactly RIGHT, wings folded, clearly distinct head on the right and glow at tail on the left; (11) the SAME right-facing firefly, wings spread, identical body proportions and position; (12) one illustrated pale apricot star-shaped snowflake reward sticker, no lettering. Keep every animal anatomically simple and recognisable. Do not paint footprints, arrows, numbers, repeated animals, extra objects, or an outdoor ground plane under the first seven objects.",
+     "transparentBackground": true,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22457,
+      "rawLineSha256WithLF": "c85c178cb15bb72b5ebf0d0e6f4b256883e96db636e716afb8a3cfb73821e7cd",
+      "generationId": "a2eb7a68-2e95-4ab2-abc4-a8382f639631",
+      "extensionId": "exec-e69a1c43-3219-4e0d-8565-1194b17638e6",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57"
+     }
+    }
+   ],
+   "semanticDiagram": false,
+   "placement": "one of each of the four authored subjects",
+   "crop": [
+    55,
+    240,
+    905,
+    541
+   ],
+   "imprintPlacements": [
+    {
+     "animal": "chick",
+     "position": [
+      116,
+      484
+     ]
+    },
+    {
+     "animal": "chick",
+     "position": [
+      166,
+      492
+     ]
+    },
+    {
+     "animal": "dog",
+     "position": [
+      316,
+      484
+     ]
+    },
+    {
+     "animal": "dog",
+     "position": [
+      366,
+      492
+     ]
+    },
+    {
+     "animal": "duck",
+     "position": [
+      516,
+      484
+     ]
+    },
+    {
+     "animal": "duck",
+     "position": [
+      566,
+      492
+     ]
+    },
+    {
+     "animal": "horse",
+     "position": [
+      716,
+      484
+     ]
+    },
+    {
+     "animal": "horse",
+     "position": [
+      766,
+      492
+     ]
+    }
+   ],
+   "imprintKnowledgeSource": "footprint(kind): two matching schematic imprints per animal"
+  },
+  {
+   "assetId": "track-chick",
+   "file": "assets/track-chick.png",
+   "sha256": "29ca943bed979dafcba5227e0c954d46cbda6548206e0f0ba6bf6917ff591d40",
+   "byteSize": 16399,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "code-textbook-shape-diagram",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [],
+   "semanticDiagram": true,
+   "scope": "Schematic poem-linked outline, not arbitrary-species recognition"
+  },
+  {
+   "assetId": "track-dog",
+   "file": "assets/track-dog.png",
+   "sha256": "85985d2d59964d0f00602ffc08a5f1dca22ee12e30f56cdaef5aebe0dbcc2332",
+   "byteSize": 20416,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "code-textbook-shape-diagram",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [],
+   "semanticDiagram": true,
+   "scope": "Schematic poem-linked outline, not arbitrary-species recognition"
+  },
+  {
+   "assetId": "track-duck",
+   "file": "assets/track-duck.png",
+   "sha256": "01d0d47d1326d7aa77f7b6d00a0d0e1e4b3f2c8e50ed7c1df007911206d2de44",
+   "byteSize": 16822,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "code-textbook-shape-diagram",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [],
+   "semanticDiagram": true,
+   "scope": "Schematic poem-linked outline, not arbitrary-species recognition"
+  },
+  {
+   "assetId": "track-horse",
+   "file": "assets/track-horse.png",
+   "sha256": "ad3fbb525bd26969535a3db5c3ca50733476dc4884170e77d412d9d15a039551",
+   "byteSize": 14149,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "code-textbook-shape-diagram",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [],
+   "semanticDiagram": true,
+   "scope": "Schematic poem-linked outline, not arbitrary-species recognition"
+  },
+  {
+   "assetId": "mud-chick",
+   "file": "assets/mud-chick.png",
+   "sha256": "325c7a99090137e23a4f083ece0f1ab2684f4057b715261073625c75a081d3bd",
+   "byteSize": 1954,
+   "dimensions": [
+    512,
+    340
+   ],
+   "method": "code-new-context-shape-diagram",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [],
+   "semanticDiagram": true,
+   "scope": "Same relevant outline in a new mud context for the picture quiz"
+  },
+  {
+   "assetId": "mud-duck",
+   "file": "assets/mud-duck.png",
+   "sha256": "2e41c379c7326b27875745f80e5d56af6210a53fa328c7281a546e0f0395df1d",
+   "byteSize": 1951,
+   "dimensions": [
+    512,
+    340
+   ],
+   "method": "code-new-context-shape-diagram",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [],
+   "semanticDiagram": true,
+   "scope": "Same relevant outline in a new mud context for the picture quiz"
+  },
+  {
+   "assetId": "horse-snow",
+   "file": "assets/horse-snow.png",
+   "sha256": "28576a8db37e6b50033f9895b12b19d7c2e375fb6066783da25a2a3aadfdfca0",
+   "byteSize": 743881,
+   "dimensions": [
+    960,
+    540
+   ],
+   "method": "code-knowledge-imprint-in-builtin-snow-context",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "winter-yard-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-8a404d58-69d6-464a-a6e5-7bb8b01efeda.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/winter-yard-v1.png",
+     "sha256": "1e32fb875be02063270f0a6a609c06fdf131327e9dd76f78f19a5749f1bb2b1b",
+     "byteSize": 2210856,
+     "dimensions": [
+      1672,
+      941
+     ],
+     "mode": "RGB",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a wide full-bleed classroom background and title illustration. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nA quiet winter yard covered in clean pale snow, distant low honey-wood fence and snow-dusted dark pine trees restricted to the outer edges. Soft cold-blue sky near the top, gentle warm cream light. The central 80 percent and lower 70 percent are an uninterrupted clear snowy play area for separately rendered teaching objects. Wide 16:9 landscape composition, full canvas with no white margins. Absolutely no people, animals, footprints, tracks, painted objects, snowmen, toys, written marks, stars, signs or numerals. The scene should suggest snow as a large blank sheet of paper, without painting an actual sheet of paper. Low contrast in the background; retain simple crisp edge silhouettes.",
+     "transparentBackground": false,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22456,
+      "rawLineSha256WithLF": "87d3cf6ec1c48be01d2c76fbd68ae27772cb0bc7bd4cc62b5fb7a149453fc734",
+      "generationId": "8cfa783a-cfbe-4fd1-a056-13ab2c934ac3",
+      "extensionId": "exec-8a404d58-69d6-464a-a6e5-7bb8b01efeda",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "1e32fb875be02063270f0a6a609c06fdf131327e9dd76f78f19a5749f1bb2b1b"
+     }
+    }
+   ],
+   "semanticDiagram": false,
+   "diagramSource": {
+    "assetId": "track-horse",
+    "sha256": "ad3fbb525bd26969535a3db5c3ca50733476dc4884170e77d412d9d15a039551"
+   },
+   "placement": "One enlarged curved imprint on the visible snowy ground"
+  },
+  {
+   "assetId": "crescent",
+   "file": "assets/crescent.png",
+   "sha256": "557faf091d0129b671abca961da9dbc5532fbcf8c935f4f7fa9f61ba4b20f59b",
+   "byteSize": 15081,
+   "dimensions": [
+    320,
+    320
+   ],
+   "method": "code-crescent-shape-diagram",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [],
+   "semanticDiagram": true
+  },
+  {
+   "assetId": "stroke-vertical-fold",
+   "file": "assets/stroke-vertical-fold.png",
+   "sha256": "d9c846fb3b435b2ccec6fa363c0691565e761cae3786905db337d628304851bb",
+   "byteSize": 1611,
+   "dimensions": [
+    512,
+    340
+   ],
+   "method": "code-continuous-single-stroke",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [],
+   "semanticDiagram": true,
+   "points": [
+    [
+     152,
+     58
+    ],
+    [
+     152,
+     244
+    ],
+    [
+     398,
+     244
+    ]
+   ],
+   "scope": "One continuous stroke only, not complete-character stroke order"
+  },
+  {
+   "assetId": "stroke-double-fold-hook",
+   "file": "assets/stroke-double-fold-hook.png",
+   "sha256": "4b52d9a5c1dbc98c7858812970de5805ab240383ed46206c09a4f6f8073e6daa",
+   "byteSize": 1763,
+   "dimensions": [
+    512,
+    340
+   ],
+   "method": "code-continuous-single-stroke",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [],
+   "semanticDiagram": true,
+   "points": [
+    [
+     151,
+     46
+    ],
+    [
+     151,
+     190
+    ],
+    [
+     381,
+     190
+    ],
+    [
+     381,
+     253
+    ],
+    [
+     370,
+     273
+    ],
+    [
+     341,
+     259
+    ]
+   ],
+   "scope": "One continuous stroke only, not complete-character stroke order"
+  },
+  {
+   "assetId": "stroke-horizontal-fold-hook",
+   "file": "assets/stroke-horizontal-fold-hook.png",
+   "sha256": "642ac1148d967b50412b658cfef72fc9a17f3afe7b1d60aa22f5a19ecc78c2bb",
+   "byteSize": 1785,
+   "dimensions": [
+    512,
+    340
+   ],
+   "method": "code-continuous-single-stroke",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [],
+   "semanticDiagram": true,
+   "points": [
+    [
+     133,
+     59
+    ],
+    [
+     381,
+     59
+    ],
+    [
+     381,
+     250
+    ],
+    [
+     370,
+     273
+    ],
+    [
+     340,
+     259
+    ]
+   ],
+   "scope": "One continuous stroke only, not complete-character stroke order"
+  },
+  {
+   "assetId": "strokes-overview",
+   "file": "assets/strokes-overview.png",
+   "sha256": "f26c9b68ea9e34432a5b8283ff6d47e7527c3e8d3d2dfa35c1b1e4f66eaf5328",
+   "byteSize": 15191,
+   "dimensions": [
+    1200,
+    360
+   ],
+   "method": "code-three-single-strokes-in-original-order",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [],
+   "semanticDiagram": true,
+   "order": [
+    "vertical-fold",
+    "double-fold-hook",
+    "horizontal-fold-hook"
+   ]
+  },
+  {
+   "assetId": "word-use-contrast",
+   "file": "assets/word-use-contrast.png",
+   "sha256": "ce914ed2b93bad4f04833d20d3807864d1033b63b4e068c8fd75e7e565b9aa53",
+   "byteSize": 624157,
+   "dimensions": [
+    1000,
+    440
+   ],
+   "method": "code-layout-of-builtin-vignettes",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "winter-activities-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-2db09d34-d331-4edf-892a-7ce43b285fea.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/winter-activities-v1.png",
+     "sha256": "4fa981a5e2ea711f244fc38894d158de3d272dc205034b020241cd59edf4ca90",
+     "byteSize": 2934710,
+     "dimensions": [
+      1536,
+      1024
+     ],
+     "mode": "RGB",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: four independent teaching/quiz vignettes in ONE 2 by 2 atlas. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nExactly FOUR equal rectangular panels, two columns and two rows, separated by a broad plain warm-cream gutter. No panel borders, captions, symbols or writing. Use the same friendly Chinese grade-one child design, short black hair, rounded natural proportions, warm apricot and pine-green clothing. One child in EACH panel, no other people. Every key action must be independently clear in a small thumbnail, with complete hands, equipment and body, no clipping. TOP LEFT: indoors at a low wooden table, a child uses ONE obvious long paintbrush dipped in colourful paint, the brush visibly touching a blank sheet of paper with a simple coloured patch; a paint pot is next to the paper, no book. TOP RIGHT: indoors in a warm room, a child sits calmly holding an open large book with BOTH hands, clearly reading, an indoor window frame and snowy outside establish that the child stayed indoors; no brush or paint. BOTTOM LEFT: outdoors on snow, a child sits on a clearly visible simple wooden sled and glides over a small gentle snow slope, wearing a scarf; show the whole sled, runners, child and snow, no books or brushes. BOTTOM RIGHT: outdoors on snow, a child stands beside a two-ball snowman and uses a bare mittened hand to pat its side; show hand-to-snow contact, child feet and complete snowman, no tools or brushes. Make the outdoor panels visibly snowy and the indoor panels visibly enclosed. Quiet composition, large unmistakable action silhouettes, no incidental text or tiny distant storytelling details.",
+     "transparentBackground": false,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22458,
+      "rawLineSha256WithLF": "d9efa9dccce25b2875b16798197e3517d29bce183e511c6ccaf20457b73a42ef",
+      "generationId": "5df08cc2-fc35-49b7-97db-a57205c64564",
+      "extensionId": "exec-2db09d34-d331-4edf-892a-7ce43b285fea",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "4fa981a5e2ea711f244fc38894d158de3d272dc205034b020241cd59edf4ca90"
+     }
+    }
+   ]
+  },
+  {
+   "assetId": "recognition-first",
+   "file": "assets/recognition-first.png",
+   "sha256": "033e95a8b3a70d959325fcde07f20cdfda062bed7ae965caab185aedb3ecb5bb",
+   "byteSize": 120379,
+   "dimensions": [
+    900,
+    680
+   ],
+   "method": "code-target-glyphs-with-builtin-chick",
+   "drawingSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/render_assets.py",
+    "sha256": "505ee4e1645df4d1291684b56e7509e37b8c130bcbf0d6341d35648ff261b88b"
+   },
+   "sources": [
+    {
+     "boardId": "snow-subjects-v1",
+     "originalGeneratedPath": "/Users/sqcopenclaw/.codex/generated_images/01a1fe15-f5b6-7a20-a815-8245a255754c/exec-e69a1c43-3219-4e0d-8565-1194b17638e6.png",
+     "projectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+     "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+     "byteSize": 1642001,
+     "dimensions": [
+      1448,
+      1086
+     ],
+     "mode": "RGBA",
+     "planSha256": "597b04ad9c09479ab12f42594b967ba96e1640f1515d0042813349a8bd02b96f",
+     "tool": "Codex built-in image_gen",
+     "prompt": "Use case: illustration-story. Asset type: a production sprite atlas for a Chinese grade-one snow-footprint lesson. Original grade-one picture-book art, fine paper grain, matte gouache with clean cut-paper silhouettes, dark pine-green outlines, warm cream, small apricot and persimmon accents, quiet background, clear foreground. Warm and trustworthy, no photorealism, no glossy 3D, no emoji. Every image is intended to remain readable at a small child classroom size. No letters, digits, labels, captions, logos, watermarks, or decorative writing.\nCreate ONE landscape atlas, exactly FOUR equal columns and THREE equal rows, TWELVE separate isolated subjects in the following order. No visible grid or frames. Each subject completely inside its own cell with generous transparent gutters, no touching between subjects. Truly transparent background, including between all subjects. Large clean silhouettes filling about 75% of each cell. The top row, left to right: (1) one small golden-yellow chick, whole body, side three-quarter view, clearly visible thin three-toed feet; (2) one friendly apricot-and-cream puppy, whole body, side three-quarter view, four paws visible; (3) one golden duckling, whole body, clear flat orange bill and two broad webbed feet; (4) one small chestnut horse, whole body, four simple dark hooves visible, calm stance. Middle row left to right: (5) one short thin bamboo twig with several slender pointed green leaves; (6) ONE front-facing plum blossom, five distinct rounded deep-persimmon pink petals around a small dark centre, no leaves; (7) ONE broad orange-red maple leaf, clear five-lobed silhouette and narrow stem, not an oak leaf; (8) one green frog curled up asleep with eyes closed inside a small open earth burrow cross-section, a little snow on the roof, entire frog and cave opening clearly visible, compact vignette fully isolated on transparency. Bottom row left to right: (9) one soft white snowball with strong muted teal outline, transparent around it; (10) one tiny friendly golden firefly toy, facing exactly RIGHT, wings folded, clearly distinct head on the right and glow at tail on the left; (11) the SAME right-facing firefly, wings spread, identical body proportions and position; (12) one illustrated pale apricot star-shaped snowflake reward sticker, no lettering. Keep every animal anatomically simple and recognisable. Do not paint footprints, arrows, numbers, repeated animals, extra objects, or an outdoor ground plane under the first seven objects.",
+     "transparentBackground": true,
+     "nativeEvent": {
+      "originalSession": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-30-14-01a1fe15-f5b6-7a20-a815-8245a255754c.jsonl",
+      "line": 22457,
+      "rawLineSha256WithLF": "c85c178cb15bb72b5ebf0d0e6f4b256883e96db636e716afb8a3cfb73821e7cd",
+      "generationId": "a2eb7a68-2e95-4ab2-abc4-a8382f639631",
+      "extensionId": "exec-e69a1c43-3219-4e0d-8565-1194b17638e6",
+      "kind": "image_gen.generation",
+      "status": "completed",
+      "decodedResultSha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57"
+     }
+    }
+   ],
+   "glyphSpec": {
+    "groups": [
+     {
+      "cells": [
+       {
+        "glyph": "的"
+       },
+       {
+        "glyph": "家"
+       },
+       {
+        "glyph": "鸡"
+       }
+      ]
+     }
+    ],
+    "size": [
+     900,
+     320
+    ]
+   },
+   "glyphRenderer": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/tools/glyph_picture.py",
+    "sha256": "aca93f29c99390cad67b1c62ec860f80410f006bf4d364de2755b9d645fff5ef"
+   }
+  }
+ ],
+ "codeGlyphDefinitions": [
+  {
+   "assetId": "write-first",
+   "spec": {
+    "groups": [
+     {
+      "cells": [
+       {
+        "glyph": "用"
+       },
+       {
+        "glyph": "马"
+       },
+       {
+        "glyph": "牙"
+       }
+      ]
+     }
+    ],
+    "size": [
+     520,
+     220
+    ]
+   },
+   "renderSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/tools/glyph_picture.py",
+    "sha256": "aca93f29c99390cad67b1c62ec860f80410f006bf4d364de2755b9d645fff5ef"
+   }
+  },
+  {
+   "assetId": "write-next",
+   "spec": {
+    "groups": [
+     {
+      "cells": [
+       {
+        "glyph": "竹"
+       },
+       {
+        "glyph": "几"
+       }
+      ]
+     }
+    ],
+    "size": [
+     520,
+     220
+    ]
+   },
+   "renderSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/tools/glyph_picture.py",
+    "sha256": "aca93f29c99390cad67b1c62ec860f80410f006bf4d364de2755b9d645fff5ef"
+   }
+  },
+  {
+   "assetId": "card-wen",
+   "spec": {
+    "groups": [
+     {
+      "cells": [
+       {
+        "glyph": "文"
+       }
+      ]
+     }
+    ],
+    "size": [
+     520,
+     220
+    ]
+   },
+   "renderSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/tools/glyph_picture.py",
+    "sha256": "aca93f29c99390cad67b1c62ec860f80410f006bf4d364de2755b9d645fff5ef"
+   }
+  },
+  {
+   "assetId": "card-niao",
+   "spec": {
+    "groups": [
+     {
+      "cells": [
+       {
+        "glyph": "鸟"
+       }
+      ]
+     }
+    ],
+    "size": [
+     520,
+     220
+    ]
+   },
+   "renderSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/tools/glyph_picture.py",
+    "sha256": "aca93f29c99390cad67b1c62ec860f80410f006bf4d364de2755b9d645fff5ef"
+   }
+  },
+  {
+   "assetId": "card-jia",
+   "spec": {
+    "groups": [
+     {
+      "cells": [
+       {
+        "glyph": "家"
+       }
+      ]
+     }
+    ],
+    "size": [
+     520,
+     220
+    ]
+   },
+   "renderSource": {
+    "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/tools/glyph_picture.py",
+    "sha256": "aca93f29c99390cad67b1c62ec860f80410f006bf4d364de2755b9d645fff5ef"
+   }
+  }
+ ],
+ "legacyTwentyImagesUsed": false,
+ "formalRegistration": {
+  "registeredCount": 36,
+  "assets": [
+   {
+    "assetId": "winter-yard",
+    "sha256": "393e705002954b69376da12b7bd06e6929eeed3ed95d7c8bee125c1cf74ad7d6",
+    "mediaFile": "pic-393e705002954b69376da12b7bd06e6929eeed3ed95d7c8bee125c1cf74ad7d6.png",
+    "byteSize": 743898,
+    "source": {
+     "file": "assets/winter-yard.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "chick",
+    "sha256": "cf46eccf23c06feeb0952b3b65c331bd6fefa57c6c59e45fcf09a86a07a0ad7a",
+    "mediaFile": "pic-cf46eccf23c06feeb0952b3b65c331bd6fefa57c6c59e45fcf09a86a07a0ad7a.png",
+    "byteSize": 97290,
+    "source": {
+     "file": "assets/chick.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "dog",
+    "sha256": "415d40bca44ded99538d2db1d3287c87f3ee3ffb5fd1ab081e60e2f774fe4875",
+    "mediaFile": "pic-415d40bca44ded99538d2db1d3287c87f3ee3ffb5fd1ab081e60e2f774fe4875.png",
+    "byteSize": 135521,
+    "source": {
+     "file": "assets/dog.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "duck",
+    "sha256": "de0bfa3d207e7fdb249271302922f26d6732971839dc33ec5d75a1c1337aba1b",
+    "mediaFile": "pic-de0bfa3d207e7fdb249271302922f26d6732971839dc33ec5d75a1c1337aba1b.png",
+    "byteSize": 95952,
+    "source": {
+     "file": "assets/duck.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "horse",
+    "sha256": "b9afcc9659e580a282c6090d8a45fb81c78c17f3f4f547a81a0624ec24a49236",
+    "mediaFile": "pic-b9afcc9659e580a282c6090d8a45fb81c78c17f3f4f547a81a0624ec24a49236.png",
+    "byteSize": 99159,
+    "source": {
+     "file": "assets/horse.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "track-chick",
+    "sha256": "29ca943bed979dafcba5227e0c954d46cbda6548206e0f0ba6bf6917ff591d40",
+    "mediaFile": "pic-29ca943bed979dafcba5227e0c954d46cbda6548206e0f0ba6bf6917ff591d40.png",
+    "byteSize": 16399,
+    "source": {
+     "file": "assets/track-chick.png"
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "track-dog",
+    "sha256": "85985d2d59964d0f00602ffc08a5f1dca22ee12e30f56cdaef5aebe0dbcc2332",
+    "mediaFile": "pic-85985d2d59964d0f00602ffc08a5f1dca22ee12e30f56cdaef5aebe0dbcc2332.png",
+    "byteSize": 20416,
+    "source": {
+     "file": "assets/track-dog.png"
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "track-duck",
+    "sha256": "01d0d47d1326d7aa77f7b6d00a0d0e1e4b3f2c8e50ed7c1df007911206d2de44",
+    "mediaFile": "pic-01d0d47d1326d7aa77f7b6d00a0d0e1e4b3f2c8e50ed7c1df007911206d2de44.png",
+    "byteSize": 16822,
+    "source": {
+     "file": "assets/track-duck.png"
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "track-horse",
+    "sha256": "ad3fbb525bd26969535a3db5c3ca50733476dc4884170e77d412d9d15a039551",
+    "mediaFile": "pic-ad3fbb525bd26969535a3db5c3ca50733476dc4884170e77d412d9d15a039551.png",
+    "byteSize": 14149,
+    "source": {
+     "file": "assets/track-horse.png"
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "bamboo-leaf",
+    "sha256": "22f3f1504ed27d405229ecbddc483ae4c8b1946115a1ea1af3b875805715745b",
+    "mediaFile": "pic-22f3f1504ed27d405229ecbddc483ae4c8b1946115a1ea1af3b875805715745b.png",
+    "byteSize": 69620,
+    "source": {
+     "file": "assets/bamboo-leaf.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "plum-blossom",
+    "sha256": "3de98e00df24838e1ce328f4bf672015d5bfe8fdf63426842c61dca5ee4531ad",
+    "mediaFile": "pic-3de98e00df24838e1ce328f4bf672015d5bfe8fdf63426842c61dca5ee4531ad.png",
+    "byteSize": 121802,
+    "source": {
+     "file": "assets/plum-blossom.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "maple-leaf",
+    "sha256": "ff85750f73761b979d02f66c52be476513373b954973fac230ae932617fc6efb",
+    "mediaFile": "pic-ff85750f73761b979d02f66c52be476513373b954973fac230ae932617fc6efb.png",
+    "byteSize": 95981,
+    "source": {
+     "file": "assets/maple-leaf.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "crescent",
+    "sha256": "557faf091d0129b671abca961da9dbc5532fbcf8c935f4f7fa9f61ba4b20f59b",
+    "mediaFile": "pic-557faf091d0129b671abca961da9dbc5532fbcf8c935f4f7fa9f61ba4b20f59b.png",
+    "byteSize": 15081,
+    "source": {
+     "file": "assets/crescent.png"
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "frog-shelter",
+    "sha256": "2c7f4549f9c17eba26eca931e13bd8e742514d81e7aa20185599a3bed9add44f",
+    "mediaFile": "pic-2c7f4549f9c17eba26eca931e13bd8e742514d81e7aa20185599a3bed9add44f.png",
+    "byteSize": 111451,
+    "source": {
+     "file": "assets/frog-shelter.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "mud-chick",
+    "sha256": "325c7a99090137e23a4f083ece0f1ab2684f4057b715261073625c75a081d3bd",
+    "mediaFile": "pic-325c7a99090137e23a4f083ece0f1ab2684f4057b715261073625c75a081d3bd.png",
+    "byteSize": 1954,
+    "source": {
+     "file": "assets/mud-chick.png"
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "mud-duck",
+    "sha256": "2e41c379c7326b27875745f80e5d56af6210a53fa328c7281a546e0f0395df1d",
+    "mediaFile": "pic-2e41c379c7326b27875745f80e5d56af6210a53fa328c7281a546e0f0395df1d.png",
+    "byteSize": 1951,
+    "source": {
+     "file": "assets/mud-duck.png"
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "child-paint",
+    "sha256": "e9f9da0d97f39b01bac19eaadf599641fe460346e436d6fee25079721aa0c0e2",
+    "mediaFile": "pic-e9f9da0d97f39b01bac19eaadf599641fe460346e436d6fee25079721aa0c0e2.png",
+    "byteSize": 414764,
+    "source": {
+     "file": "assets/child-paint.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "child-read",
+    "sha256": "4816a887cef0f5d8ad821663d485ccd621fb45fc5d59c357b67a08b3b54cfd7e",
+    "mediaFile": "pic-4816a887cef0f5d8ad821663d485ccd621fb45fc5d59c357b67a08b3b54cfd7e.png",
+    "byteSize": 427866,
+    "source": {
+     "file": "assets/child-read.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "child-sled",
+    "sha256": "b39c3d8a833623e63351fe666e4a2665d6759c645537f518bfa63c49e8db6ca2",
+    "mediaFile": "pic-b39c3d8a833623e63351fe666e4a2665d6759c645537f518bfa63c49e8db6ca2.png",
+    "byteSize": 420664,
+    "source": {
+     "file": "assets/child-sled.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "child-snowman",
+    "sha256": "5723047d3689e00c5e28401e7b95f0fbdd093e288eb5fc41ffbce2a9b8279776",
+    "mediaFile": "pic-5723047d3689e00c5e28401e7b95f0fbdd093e288eb5fc41ffbce2a9b8279776.png",
+    "byteSize": 402589,
+    "source": {
+     "file": "assets/child-snowman.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "write-first",
+    "sha256": "c198e5d84c2fbb9da478ad74e46e4e191d7fef2e3c0ee64a7815f1a852ccc882",
+    "mediaFile": "pic-c198e5d84c2fbb9da478ad74e46e4e191d7fef2e3c0ee64a7815f1a852ccc882.png",
+    "byteSize": 9035,
+    "source": {
+     "glyph": {
+      "groups": [
+       {
+        "cells": [
+         {
+          "glyph": "用"
+         },
+         {
+          "glyph": "马"
+         },
+         {
+          "glyph": "牙"
+         }
+        ]
+       }
+      ],
+      "size": [
+       520,
+       220
+      ]
+     }
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "write-next",
+    "sha256": "120b7daa52015e3d05704744f313b705fe2625c4039065c3fbc440ce3697d6a7",
+    "mediaFile": "pic-120b7daa52015e3d05704744f313b705fe2625c4039065c3fbc440ce3697d6a7.png",
+    "byteSize": 5449,
+    "source": {
+     "glyph": {
+      "groups": [
+       {
+        "cells": [
+         {
+          "glyph": "竹"
+         },
+         {
+          "glyph": "几"
+         }
+        ]
+       }
+      ],
+      "size": [
+       520,
+       220
+      ]
+     }
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "card-wen",
+    "sha256": "3253d09af123fd712db3eb556927d35b914c18b82259472fc6dbc0dfed3bac02",
+    "mediaFile": "pic-3253d09af123fd712db3eb556927d35b914c18b82259472fc6dbc0dfed3bac02.png",
+    "byteSize": 4697,
+    "source": {
+     "glyph": {
+      "groups": [
+       {
+        "cells": [
+         {
+          "glyph": "文"
+         }
+        ]
+       }
+      ],
+      "size": [
+       520,
+       220
+      ]
+     }
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "card-niao",
+    "sha256": "59b6228c52bb6f1cab1665326d3e36893968632b55d318893c2ad21f37838446",
+    "mediaFile": "pic-59b6228c52bb6f1cab1665326d3e36893968632b55d318893c2ad21f37838446.png",
+    "byteSize": 3783,
+    "source": {
+     "glyph": {
+      "groups": [
+       {
+        "cells": [
+         {
+          "glyph": "鸟"
+         }
+        ]
+       }
+      ],
+      "size": [
+       520,
+       220
+      ]
+     }
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "card-jia",
+    "sha256": "f4d37db23feff507d9643da78ba602668615429186991b2f634c0b4dc6dbf79b",
+    "mediaFile": "pic-f4d37db23feff507d9643da78ba602668615429186991b2f634c0b4dc6dbf79b.png",
+    "byteSize": 6217,
+    "source": {
+     "glyph": {
+      "groups": [
+       {
+        "cells": [
+         {
+          "glyph": "家"
+         }
+        ]
+       }
+      ],
+      "size": [
+       520,
+       220
+      ]
+     }
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "snowball",
+    "sha256": "4e932dbe4793db601d5e7370f324dec45c67eda5ab11828abf4d543c8b1392c8",
+    "mediaFile": "pic-4e932dbe4793db601d5e7370f324dec45c67eda5ab11828abf4d543c8b1392c8.png",
+    "byteSize": 118958,
+    "source": {
+     "file": "assets/snowball.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "firefly-folded",
+    "sha256": "818c46df4674751d2c2c98fd86657f5446e73dc5eba61fcb8425f6a2bf80ada8",
+    "mediaFile": "pic-818c46df4674751d2c2c98fd86657f5446e73dc5eba61fcb8425f6a2bf80ada8.png",
+    "byteSize": 80091,
+    "source": {
+     "file": "assets/firefly-folded.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "firefly-open",
+    "sha256": "f3ea295fab898fee99e6a1151fca30c20824dbf34628d903e0c274cd90ba08a2",
+    "mediaFile": "pic-f3ea295fab898fee99e6a1151fca30c20824dbf34628d903e0c274cd90ba08a2.png",
+    "byteSize": 102205,
+    "source": {
+     "file": "assets/firefly-open.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "snow-sticker",
+    "sha256": "e5fc14ce189a8fa7e9ff08b72d74e8f93e4ae5391085c15413dc4b100fd545ff",
+    "mediaFile": "pic-e5fc14ce189a8fa7e9ff08b72d74e8f93e4ae5391085c15413dc4b100fd545ff.png",
+    "byteSize": 111077,
+    "source": {
+     "file": "assets/snow-sticker.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "winter-group",
+    "sha256": "4e95d546159de90aec976d90e9975a88ccb436a7520f592f08656e69155745ca",
+    "mediaFile": "pic-4e95d546159de90aec976d90e9975a88ccb436a7520f592f08656e69155745ca.png",
+    "byteSize": 412097,
+    "source": {
+     "file": "assets/winter-group.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "word-use-contrast",
+    "sha256": "ce914ed2b93bad4f04833d20d3807864d1033b63b4e068c8fd75e7e565b9aa53",
+    "mediaFile": "pic-ce914ed2b93bad4f04833d20d3807864d1033b63b4e068c8fd75e7e565b9aa53.png",
+    "byteSize": 624157,
+    "source": {
+     "file": "assets/word-use-contrast.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "stroke-vertical-fold",
+    "sha256": "d9c846fb3b435b2ccec6fa363c0691565e761cae3786905db337d628304851bb",
+    "mediaFile": "pic-d9c846fb3b435b2ccec6fa363c0691565e761cae3786905db337d628304851bb.png",
+    "byteSize": 1611,
+    "source": {
+     "file": "assets/stroke-vertical-fold.png"
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "stroke-double-fold-hook",
+    "sha256": "4b52d9a5c1dbc98c7858812970de5805ab240383ed46206c09a4f6f8073e6daa",
+    "mediaFile": "pic-4b52d9a5c1dbc98c7858812970de5805ab240383ed46206c09a4f6f8073e6daa.png",
+    "byteSize": 1763,
+    "source": {
+     "file": "assets/stroke-double-fold-hook.png"
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "strokes-overview",
+    "sha256": "f26c9b68ea9e34432a5b8283ff6d47e7527c3e8d3d2dfa35c1b1e4f66eaf5328",
+    "mediaFile": "pic-f26c9b68ea9e34432a5b8283ff6d47e7527c3e8d3d2dfa35c1b1e4f66eaf5328.png",
+    "byteSize": 15191,
+    "source": {
+     "file": "assets/strokes-overview.png"
+    },
+    "semanticDiagram": true
+   },
+   {
+    "assetId": "recognition-first",
+    "sha256": "033e95a8b3a70d959325fcde07f20cdfda062bed7ae965caab185aedb3ecb5bb",
+    "mediaFile": "pic-033e95a8b3a70d959325fcde07f20cdfda062bed7ae965caab185aedb3ecb5bb.png",
+    "byteSize": 120379,
+    "source": {
+     "file": "assets/recognition-first.png"
+    },
+    "semanticDiagram": false
+   },
+   {
+    "assetId": "horse-snow",
+    "sha256": "28576a8db37e6b50033f9895b12b19d7c2e375fb6066783da25a2a3aadfdfca0",
+    "mediaFile": "pic-28576a8db37e6b50033f9895b12b19d7c2e375fb6066783da25a2a3aadfdfca0.png",
+    "byteSize": 743881,
+    "source": {
+     "file": "assets/horse-snow.png"
+    },
+    "semanticDiagram": false
+   }
+  ],
+  "compilerSource": {
+   "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/tools/build.py",
+   "sha256": "4f80687b52d8722badcf75a112291c25bd919fd3f83c451077d30c5b7bc0c1d6"
+  },
+  "stage": "compiler identity checked; changed snow-context PNGs visually accepted; Native admission pending"
+ },
+ "builtinSourceReuseBindings": [
+  {
+   "boardId": "snow-subjects-v1",
+   "originalProjectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/snow-subjects-v1.png",
+   "currentProjectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/snow-subjects-v1.png",
+   "sha256": "95687a37dc4bf9f6a44b7d9e625e7f7d22e6bcd560b480a21191b13518682c57",
+   "newGeneration": false
+  },
+  {
+   "boardId": "winter-yard-v1",
+   "originalProjectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/winter-yard-v1.png",
+   "currentProjectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/winter-yard-v1.png",
+   "sha256": "1e32fb875be02063270f0a6a609c06fdf131327e9dd76f78f19a5749f1bb2b1b",
+   "newGeneration": false
+  },
+  {
+   "boardId": "winter-activities-v1",
+   "originalProjectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v1/art-source/winter-activities-v1.png",
+   "currentProjectPath": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-upper-snow-painters-adapt-v2/art-source/winter-activities-v1.png",
+   "sha256": "4fa981a5e2ea711f244fc38894d158de3d272dc205034b020241cd59edf4ca90",
+   "newGeneration": false
+  }
+ ],
+ "offlineOwnerInspection": {
+  "checkedAt": "2026-11-30T06:19:39.944384+00:00",
+  "registeredImageCount": 36,
+  "changedPngs": [
+   "winter-group",
+   "horse-snow"
+  ],
+  "otherFormalPngsIdenticalToInspectedV1": 34,
+  "displayWidth": 768,
+  "nativeOrStudentAcceptance": false
+ }
+}

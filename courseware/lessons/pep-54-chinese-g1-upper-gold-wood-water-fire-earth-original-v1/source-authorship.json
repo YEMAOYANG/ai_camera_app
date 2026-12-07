@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "mira.courseware.source-authorship.v1",
+  "stage": "art-and-source-ready-prevoice",
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "currentAuthor": {
+    "agent": "/root/snow_painters",
+    "model": "gpt-6.2-sol",
+    "actualTurnContext": {
+      "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+      "turnId": "01a22b6f-b829-7370-bad9-7b1ae93368e8",
+      "timestamp": "2026-11-30T07:51:13.155Z",
+      "rawLineSha256WithLF": "ceb9137556fa72c158257a6bc531d026d7493f9cddc0a6e308cf39f2f4a38d78"
+    },
+    "scope": "五四制目标官方资料审读、原创讲解和测验、批准模板应用、动作和图示。"
+  },
+  "datedAt": "2026-11-30T08:29:38.362205+00:00",
+  "sourceInputRefs": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-gold-wood-water-fire-earth-original-v1/official-notes.json",
+      "sha256": "b71fc398178008e4bd1aba67f110c7d7a2ee10c95e36b2223497e33ff17f1202"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-gold-wood-water-fire-earth-original-v1/lesson.json",
+      "sha256": "d5c8804d3f9459689b23dae2ea3aec57dbc68b1b55b37ac5236689e6efae7472"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-gold-wood-water-fire-earth-original-v1/brief.json",
+      "sha256": "fd10b834d3ae9ef334e580d92621734c8e55487ade5f74793ce25b6d6f568b8b"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-gold-wood-water-fire-earth-original-v1/art-source/imagegen-prompts.json",
+      "sha256": "da35d2d4c9b54eee30847b344b3f6100b8126d97dc88dcc3cc535aba1544022b"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-gold-wood-water-fire-earth-original-v1/pages/number-marbles.html",
+      "sha256": "dd037769b336900e2d67b6534ebc4a2e2eea38f93bc30cf8b44fdc160931b255"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-gold-wood-water-fire-earth-original-v1/pages/number-marbles.js",
+      "sha256": "e4c03cef85c2164a91acc57c3d95fa3bdd7cf29c4b7e63c7e5f8ada6364bc56a"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-gold-wood-water-fire-earth-original-v1/pages/relative-courier.html",
+      "sha256": "32588b23a62194c3be9c2f15b7879bcf044ce850b79f513aea88092b846bd00b"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-gold-wood-water-fire-earth-original-v1/pages/relative-courier.js",
+      "sha256": "7e81410e1529b782b4cfdb6f787bb3b27da275007b3b8e1c3fdf2ebb8f7bf51c"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-gold-wood-water-fire-earth-original-v1/art-source/imagegen-receipts.json",
+      "sha256": "c5cc85f1d832fbfcfa9d574a899488b590d476d9b437a0b0cb24aac576b67553"
+    }
+  ],
+  "historicalReuse": {
+    "enabled": false,
+    "sourceNode": "u1-l2",
+    "latestPublishedContentKey": "e334a9c08b59e1e8207aac915008fa723961fe61a707982f65328f86d209be06",
+    "why": "旧版冻结包提供原课、补丁及发布记录。工作坊生成和后续补丁的实际作者模型没有可核实的完整绑定。此课重新原创，只从目标官方材料区分知识范围。",
+    "searchRefs": [
+      {
+        "path": "output/textbook-operator-lessons/pep-chinese-g1-upper-2022-standard/u1-l2/authoring.json",
+        "sha256": "48b318b9f5f5ceb857ce5dbb4e2a3ea52e9e3f298f3c4bec6b7b2f1da7450b13"
+      },
+      {
+        "path": "output/textbook-operator-lessons/pep-chinese-g1-upper-2022-standard/u1-l2/teaching-gameplay-2/operator-patch.json",
+        "sha256": "d87f294b5b1a02c119e4bdf3e4d1b42417466474d76bdf070866bd95f71c6a63"
+      },
+      {
+        "path": "output/textbook-operator-lessons/pep-chinese-g1-upper-2022-standard/u1-l2/teaching-gameplay-2/publication/publication-receipt.json",
+        "sha256": "12f785c67916d7569eabe6d819c0994405c4a41a7a91e2a2fec8d7551d3c30b9"
+      }
+    ]
+  }
+}

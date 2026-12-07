@@ -6,9 +6,12 @@ import { createServer } from 'node:http';
 import path from 'node:path';
 import { createGateway } from '../../openmaic-runtime/gateway/src/server.mjs';
 import { chromium, errors } from '../../student-web/node_modules/playwright/index.mjs';
+import { observeClassroomSceneDescriptor } from './classroom_scene_descriptor_witness.mjs';
+import { measureGuidedMediaStudentControls } from './guided_media_transport.mjs';
 import { projectBrowserInput } from './projected_browser_input.mjs';
-import { measureStudentMinimum, measureStudentTarget, studentMinimumHeaderHeight, studentMinimumViewport } from './student_viewport_measurement.mjs';
-import { loadCriticalVisualChecks, observeCriticalVisualChecks } from './critical_visual_checks.mjs';
+import { measureStudentClassroomProfile, measureStudentMinimum, measureStudentTarget, studentMinimumHeaderHeight, studentMinimumViewport } from './student_viewport_measurement.mjs';
+import { loadCriticalVisualChecks, observeCriticalVisualChecks, observeSlideCriticalVisualChecks, slideVisualSource, measureResultVisualTargets, readBoundResultPixels, resultVisualSource } from './critical_visual_checks.mjs';
+import { observeTeachingOnsetRoi, planTeachingOnsetRoi, teachingOnsetWaitMs } from './teaching_onset_roi.mjs';
 
 const loopback = '127.0.0.1';
 const upstreamOrigin = 'http://127.0.0.1:3100';
@@ -18,6 +21,29 @@ const api = '/internal/learning/textbooks/runtime/';
 const learningSessionId = 'prepublish-preview-learning';
 const activityStateSchema = 'mira.textbook.activity-state.v1';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+export function fingerprintPlayerDocument(bytes) {
+  const html = Buffer.from(bytes).toString('utf8');
+  const buildId = /\\"b\\":\\"([\w-]+)\\"/.exec(html)?.[1] ?? /"b":"([\w-]+)"/.exec(html)?.[1];
+  assert.ok(buildId, 'Native HTML has no observed build identity');
+  return { buildId, htmlSha256: digest(bytes) };
+}
+
+export function verifyResultCapturePins(before, { browserNavigationFingerprint, runtimeFingerprintAfter,
+  nativeFingerprintBefore, nativeFingerprintAfter, packageIdentitySha256, packageIdentitySha256After }) {
+  const validFingerprint = value => /^[\w-]+$/.test(value?.buildId ?? '')
+    && /^[a-f0-9]{64}$/.test(value?.htmlSha256 ?? '');
+  assert.ok(validFingerprint(before) && validFingerprint(nativeFingerprintBefore),
+    'Missing original Native HTML fingerprint');
+  // The stock gateway injects the student layout into Native HTML. Verify
+  // each transport's bytes independently and require the same build on both.
+  assert.equal(before.buildId, nativeFingerprintBefore.buildId, 'Gateway and Native builds differ');
+  assert.deepEqual(browserNavigationFingerprint, before, 'Browser opened a different Gateway HTML document');
+  assert.deepEqual(runtimeFingerprintAfter, before, 'Gateway HTML changed during result capture');
+  assert.deepEqual(nativeFingerprintAfter, nativeFingerprintBefore, 'Native HTML changed during result capture');
+  assert.ok(/^[a-f0-9]{64}$/.test(packageIdentitySha256), 'Missing checked package identity hash');
+  assert.equal(packageIdentitySha256After, packageIdentitySha256, 'Checked package identity changed during result capture');
+}
+
 const mediaName = /^[a-zA-Z0-9_.-]+$/;
 const json = (response, body, status = 200) => {
   response.writeHead(status, { 'content-type': 'application/json' });
@@ -109,6 +135,83 @@ export function quizPlan(releaseClassroom, publicClassroom) {
   return plan;
 }
 
+const guidedRoot = '[data-guided-media-activity]';
+
+export function guidedStudentPlans(release, classroom) {
+  const audio = new Map(release.media.filter(item => item.mimeType.startsWith('audio/'))
+    .map(item => [item.path, item.sha256]));
+  return classroom.scenes.flatMap(scene => {
+    if (scene.type !== 'interactive') return [];
+    const markup = String(scene.content?.html ?? '')
+      .replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
+    const declares = name => new RegExp(`<[a-z][^<>]*\\s${name}(?=[\\s=/>])`, 'i').test(markup);
+    if (!declares('data-guided-media-activity')) return [];
+    const clips = scene.actions.filter(action => action.type === 'speech').map(action => {
+      const sha256 = audio.get(action.audioUrl);
+      assert.ok(sha256, 'Guided activity narration is outside the checked release');
+      return { actionId: action.id, audioPath: action.audioUrl, sha256 };
+    });
+    assert.ok(clips.length && scene.actions.at(-1)?.type === 'widget_setState',
+      'Guided activity needs recorded narration and an authored handoff');
+    const previous = classroom.scenes.find(item => item.order === scene.order - 1);
+    assert.ok(scene.order === 1 || previous, 'Guided activity is missing its preceding scene');
+    const previousClip = previous?.actions?.find(action => action.type === 'speech');
+    assert.ok(!previous || (previousClip && audio.has(previousClip.audioUrl)),
+      'Guided activity predecessor needs checked recorded narration');
+    return [{ scene, previous, previousClip: previousClip && { audioPath: previousClip.audioUrl },
+      clips, pictureIds: [], gesture: declares('data-media-gesture') }];
+  });
+}
+
+export function checkGuidedControlDeclaration(count, gestures, expectedGesture) {
+  assert.equal(count, 1, 'Guided activity must render one declared root');
+  assert.equal(gestures, Number(expectedGesture), 'Guided gesture declaration does not match its DOM');
+}
+
+async function observeGuidedStudent(outer, classroom, plan, startsClassroom) {
+  const { scene, previous, previousClip, gesture } = plan;
+  let entrance;
+  if (!startsClassroom) {
+    await armTeaching(classroom, { scene: previous, pictureIds: [] });
+    const navigation = await openScene(classroom, previous);
+    const playbackControls = async () => ({
+      playVisible: await classroom.getByRole('button', { name: 'Play', exact: true }).first().isVisible(),
+      pauseVisible: await classroom.getByRole('button', { name: 'Pause', exact: true }).first().isVisible(),
+    });
+    const before = await playbackControls();
+    const startup = await startObservedTeaching(classroom, previous, previousClip);
+    entrance = { sceneId: previous.id, navigation, before, startup, after: await playbackControls() };
+    if (startup.started.state !== 'started') {
+      return { sceneId: scene.id, type: 'guided-media-controls', passed: false, entrance,
+        error: 'Preceding narration did not start: ' + startup.started.state };
+    }
+  }
+  await ensureNativeChatOpen(classroom);
+  let frame;
+  const teaching = await observeTeaching(classroom, plan, startsClassroom, undefined, async () => {
+    const owner = await classroom.locator(`iframe[title="Interactive Scene ${scene.id}"]`)
+      .elementHandle({ timeout: 20000 });
+    try {
+      frame = await owner.contentFrame();
+      assert.ok(frame, 'Guided activity frame did not load');
+    } finally {
+      await owner.dispose();
+    }
+    const root = frame.locator(guidedRoot);
+    await root.first().waitFor({ state: 'visible', timeout: 20000 });
+    checkGuidedControlDeclaration(await root.count(),
+      await root.locator(':scope > [data-media-gesture]').count(), gesture);
+  });
+  if (!teaching.passed) {
+    return { sceneId: scene.id, type: 'guided-media-controls', passed: false, entrance, teaching,
+      error: teaching.error ?? 'Guided activity narration did not finish naturally' };
+  }
+  assert.equal(teaching.navigation, startsClassroom ? 'classroom-start' : 'next-scene');
+  await frame.locator(`${guidedRoot}[data-phase="ready"]`).waitFor({ state: 'visible', timeout: 15000 });
+  const controls = await measureGuidedMediaStudentControls(outer, classroom, frame, { requireGesture: gesture });
+  return { sceneId: scene.id, type: 'guided-media-controls', passed: true, entrance, teaching, controls };
+}
+
 export function teachingPlan(release, classroom, sceneIds) {
   const audio = new Map(release.media.filter(item => item.mimeType.startsWith('audio/'))
     .map(item => [item.path, item.sha256]));
@@ -127,9 +230,41 @@ export function teachingPlan(release, classroom, sceneIds) {
   }).sort((a, b) => a.scene.order - b.scene.order);
 }
 
+export function voicedCriticalRoiPlans(selections, teaching, slideChecks) {
+  const byScene = new Map();
+  const relocated = new Set(), speechScenes = new Map();
+  for (const selection of selections ?? []) {
+    assert.ok(!relocated.has(selection.checkId), 'Duplicate voiced critical ROI mapping');
+    const { sceneId, speechId, precedingWavMs } = selection;
+    const existing = byScene.get(sceneId);
+    assert.ok((!existing || existing.onsetPlan.clip.actionId === speechId)
+      && (!speechScenes.has(speechId) || speechScenes.get(speechId) === sceneId),
+    'Voiced critical ROIs need one original speech per scene');
+    const onsetPlan = planTeachingOnsetRoi(selection, teaching, slideChecks);
+    if (existing) {
+      assert.equal(onsetPlan.check.targetId, existing.onsetPlan.check.targetId);
+      assert.deepEqual(precedingWavMs, existing.precedingWavMs, 'Voiced critical ROI WAV prefix changed');
+      existing.onsetPlan.checks.push(onsetPlan.check);
+    } else {
+      const original = teaching.find(plan => plan.scene.id === sceneId);
+      const plan = { ...original, precedingWavMs, onsetPlan: { ...onsetPlan, checks: [onsetPlan.check] } };
+      plan.waitForOnsetMs = teachingOnsetWaitMs(plan, precedingWavMs);
+      byScene.set(sceneId, plan);
+    }
+    relocated.add(selection.checkId);
+    speechScenes.set(speechId, sceneId);
+  }
+  return { byScene, initialChecks: slideChecks.filter(check => !relocated.has(check.id)) };
+}
+
 // The stock student player often plays a Blob after reading the released audio
 // URL. Keep that source binding while observing the actual browser media events.
-export function installTeachingCapture() {
+export function installTeachingCapture(options) {
+  const published = options?.publishedClassroomId
+    && location.pathname === '/classroom/' + options.publishedClassroomId;
+  if (options?.publishedClassroomId)
+    window.__miraPublishedLectureTrace = { documentKey: crypto.randomUUID(), requestedDocument: !!published,
+      clips: [], audioPlayCalls: 0 };
   const blobPaths = new WeakMap();
   const objectPaths = new Map();
   const readBlob = Response.prototype.blob;
@@ -190,10 +325,42 @@ export function installTeachingCapture() {
   HTMLMediaElement.prototype.play = function (...args) {
     const capture = window.__previewTeaching;
     const scene = capture && document.querySelector(`[data-mira-rendered-scene="${CSS.escape(capture.sceneId)}"]`);
-    if (!scene || !(this instanceof HTMLAudioElement)) return play.apply(this, args);
+    if ((!scene && !published) || !(this instanceof HTMLAudioElement)) return play.apply(this, args);
     const source = this.currentSrc || this.src;
     const url = source ? new URL(source) : null;
     const audioPath = objectPaths.get(source) ?? (url?.origin === location.origin ? url.pathname : undefined);
+    if (published) {
+      const state = window.__miraPublishedLectureTrace;
+      state.audioPlayCalls++;
+      if (state.clips.length >= 128) return play.apply(this, args);
+      const player = this;
+      const mediaPath = audioPath?.startsWith('/api/classroom-media/') ? audioPath : null;
+      const sourceKind = mediaPath ? (source.startsWith('blob:') ? 'mapped-blob' : 'classroom-http')
+        : !source ? 'empty' : source.startsWith('blob:') ? 'unmapped-blob'
+          : url?.pathname.startsWith('/mira/runtime-audio/') ? 'runtime-audio'
+            : source.startsWith('data:') ? 'inline-data' : 'other';
+      const clip = { clipId: crypto.randomUUID(), documentKey: state.documentKey, source: mediaPath, sourceKind,
+        initialTime: player.currentTime, events: [] };
+      state.clips.push(clip);
+      const listeners = new Map();
+      for (const type of ['playing', 'ended', 'pause', 'seeking', 'seeked', 'error', 'abort', 'emptied', 'ratechange', 'volumechange']) {
+        const listener = event => {
+          const scenes = [...document.querySelectorAll('[data-mira-rendered-scene]')].filter(el =>
+            el.checkVisibility({opacityProperty: true, visibilityProperty: true}) && el.getBoundingClientRect().width > 0);
+          clip.events.push({ type, ms: performance.now(), time: player.currentTime, duration: player.duration,
+            rate: player.playbackRate, muted: player.muted || player.volume === 0, trusted: event.isTrusted,
+            sceneId: scenes.length === 1 ? scenes[0].dataset.miraRenderedScene : null,
+            markerCount: scenes.length, sameSrc: (player.currentSrc || player.src) === source,
+            ended: player.ended, documentKey: state.documentKey });
+          if (type === 'ended' && event.isTrusted) {
+            for (const [eventType, handler] of listeners) player.removeEventListener(eventType, handler, true);
+          }
+        };
+        listeners.set(type, listener);
+        player.addEventListener(type, listener, true);
+      }
+      return play.apply(player, args);
+    }
     if (!audioPath?.startsWith('/api/classroom-media/')) return play.apply(this, args);
     const clip = { audioPath, startedMs: null, endedMs: null };
     capture.clips.push(clip);
@@ -204,6 +371,13 @@ export function installTeachingCapture() {
       clip.durationMs = this.duration * 1000;
       clip.playbackRate = this.playbackRate;
       clip.muted = this.muted || this.volume === 0;
+      if (capture.roiAudioPath === audioPath) {
+        const onset = capture.readRoiState();
+        clip.spotlightAtOnset = onset;
+        capture.roiStartedEpochMs = performance.timeOrigin + clip.startedMs;
+        capture.roiPlaybackState = () => ({ paused: this.paused, ended: this.ended,
+          muted: this.muted || this.volume === 0, playbackRate: this.playbackRate });
+      }
       clip.screen = screen(scene, capture.pictureIds);
       // The real game document is an opaque-origin sandbox in a stable portal.
       // Its parent can observe the iframe element, never its contentWindow.
@@ -297,6 +471,33 @@ export function summarizeDemoRecording(plan, clips, firstDemoMs, timeOriginMs) {
     && cue.startedMs < cue.endedMs && cue.endedMs < firstResultMs && firstResultMs < next.startedMs;
   return { ...plan, passed, startedMs: cue?.startedMs ?? null, endedMs: cue?.endedMs ?? null,
     firstResultMs, followingStartedMs: next?.startedMs ?? null };
+}
+
+export function bindFollowingResultClip(clips, recording, capture, timeOriginMs) {
+  const matches = clips.filter(clip => clip.audioPath === recording.followingPath);
+  if (matches.length !== 1 || capture.actionId !== recording.actionId
+      || capture.audioPath !== recording.followingPath || capture.sha256 !== recording.followingSha256
+      || timeOriginMs !== capture.clock?.audio?.timeOriginMs) return null;
+  const clip = matches[0];
+  const order = capture.observedEvidence?.order;
+  const after = capture.frames?.find(row => row.phase === 'after');
+  if (!clip.trustedPlaying || clip.muted !== false || clip.playbackRate !== 1 || clip.error || clip.interrupted
+      || ![timeOriginMs, clip.startedMs, clip.endedMs, order?.firstSuccessEpochMs, after?.captureCompletedEpochMs]
+        .every(Number.isFinite)
+      || order.followingStartedEpochMs !== capture.startedEpochMs
+      || capture.observedEvidence?.audio?.path !== clip.audioPath
+      || capture.observedEvidence.audio.sha256 !== capture.sha256
+      || order.firstSuccessEpochMs >= capture.startedEpochMs
+      || timeOriginMs + clip.startedMs !== capture.startedEpochMs
+      || clip.endedMs <= clip.startedMs || after.captureCompletedEpochMs < capture.startedEpochMs
+      || after.captureCompletedEpochMs > timeOriginMs + clip.endedMs
+      || capture.observedEvidence?.frameIdentity?.current !== true
+      || capture.observedEvidence.frameIdentity.parentMatches !== true
+      || capture.observedEvidence.frameIdentity.sceneId !== capture.sceneId
+      || capture.observedEvidence.frameIdentity.actionId !== capture.actionId) return null;
+  const { audioPath, startedMs, endedMs, trustedPlaying, muted, playbackRate, interrupted, error } = clip;
+  return { audioPath, startedMs, endedMs, trustedPlaying, muted, playbackRate,
+    ...(interrupted !== undefined ? { interrupted } : {}), ...(error !== undefined ? { error } : {}) };
 }
 
 const resultHash = /^[a-f0-9]{64}$/;
@@ -445,6 +646,11 @@ export async function replayResultAudioEvidence({ capture, evidence, approval, s
   const runtime = receipt.runtimeFingerprint ?? receipt.fingerprintBefore;
   assert.equal(runtime?.buildId, binding.runtimeBuildId, 'Original runtime build changed');
   assert.equal(runtime?.htmlSha256, binding.runtimeHtmlSha256, 'Original runtime HTML changed');
+  if (receipt.resultCapturePins) {
+    const pins = receipt.resultCapturePins;
+    assert.equal(pins.packageIdentitySha256, binding.packageIdentitySha256, 'Original package identity changed');
+    verifyResultCapturePins(runtime, pins);
+  }
   const game = at(receipt, gamePointer);
   const original = at(receipt, capturePointer);
   assert.ok(game?.sceneId === binding.sceneId && game.recordingOrder?.actionId === binding.actionId,
@@ -505,7 +711,7 @@ export async function replayResultAudioEvidence({ capture, evidence, approval, s
     assert.equal(game.resultAudioFrames?.clock?.audio?.timeOriginMs, origin, 'Game and capture documents differ');
     const following = at(receipt, rendering.followingClipPointer);
     assert.ok(following?.audioPath === capture.audioPath && following.trustedPlaying === true
-      && following.muted === false && !following.error && Number.isFinite(following.startedMs)
+      && following.muted === false && !following.error && !following.interrupted && Number.isFinite(following.startedMs)
       && Number.isFinite(following.endedMs) && following.endedMs > following.startedMs
       && origin + following.startedMs === capture.startedEpochMs, 'Original following clip/ended observation missing');
     assert.equal(rendering.followingEndedEpochMs, origin + following.endedMs, 'Original following end changed');
@@ -705,6 +911,29 @@ function packageUpstream(packageDir, release, sources, nativeOrigin) {
   });
 }
 
+function blockPreviewServiceWorkerRegistration() {
+  // Match the silent preview's prototype guard. The Navigator getter throws
+  // in opaque game frames even when all registration calls would be blocked.
+  if (typeof ServiceWorkerContainer !== 'undefined') {
+    ServiceWorkerContainer.prototype.register = function () {
+      return Promise.reject(new Error('Service worker disabled in offline preview'));
+    };
+  }
+}
+
+export async function isolatePreviewBrowser(context, gatewayOrigin, shellOrigin) {
+  const origins = new Set([gatewayOrigin, shellOrigin]);
+  for (const origin of origins) {
+    const url = new URL(origin);
+    assert.ok(url.protocol === 'http:' && url.hostname === loopback
+      && url.port && url.origin === origin, 'Offline browser requires exact loopback fixture origins');
+  }
+  await context.route('**/*', route => origins.has(new URL(route.request().url()).origin)
+    ? route.continue() : route.abort('blockedbyclient'));
+  await context.routeWebSocket('**/*', socket => socket.close());
+  await context.addInitScript(blockPreviewServiceWorkerRegistration);
+}
+
 export async function openScene(page, scene) {
   assert.ok(Number.isInteger(scene.order) && scene.order > 0 && /^[\w-]+$/.test(scene.id));
   const items = page.getByTestId('scene-item');
@@ -725,9 +954,100 @@ export async function openScene(page, scene) {
   return navigation;
 }
 
-async function armTeaching(page, { scene, pictureIds }) {
-  await page.evaluate(capture => { window.__previewTeaching = capture; },
-    { sceneId: scene.id, pictureIds, clips: [] });
+export async function waitForStaticSlideLayout(sample, { timeoutMs = 2500 } = {}) {
+  let timer, expired = false;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      expired = true;
+      reject(new Error('critical_visual_slide_layout_not_ready'));
+    }, timeoutMs);
+  });
+  async function wait() {
+    let previous, consecutive = 0;
+    while (!expired) {
+      const sampleBoxes = await sample();
+      if (!sampleBoxes?.length || !sampleBoxes.every(Number.isFinite)) {
+        previous = undefined;
+        consecutive = 0;
+        continue;
+      }
+      const same = previous?.length === sampleBoxes.length
+        && previous.every((value, index) => Math.abs(value - sampleBoxes[index]) < .5);
+      if (!same) previous = sampleBoxes;
+      consecutive = same ? consecutive + 1 : 1;
+      if (consecutive === 3) return;
+    }
+  }
+  try { await Promise.race([wait(), timeout]); }
+  finally { clearTimeout(timer); }
+}
+
+async function confirmStaticSlideLayout(native, scene, checks) {
+  const frame = await native.frameElement();
+  try {
+    await waitForStaticSlideLayout(async () => {
+      const sceneBoxes = await native.evaluate(({ id, order, targets }) => new Promise(resolve => {
+        requestAnimationFrame(() => {
+          const items = [...document.querySelectorAll('[data-testid="scene-item"]')];
+          const active = items.filter(node => node.getAttribute('data-mira-scene-active') === 'true');
+          const presented = document.querySelector('[data-mira-scene-content]');
+          const rendered = presented?.querySelector('[data-mira-rendered-scene]');
+          if (active.length !== 1 || active[0] !== items[order - 1]
+              || presented?.getAttribute('data-mira-scene-content') !== id
+              || rendered?.getAttribute('data-mira-rendered-scene') !== id
+              || !rendered.checkVisibility({ opacityProperty: true, visibilityProperty: true })) {
+            return resolve(null);
+          }
+          const pictures = targets.map(({ id: target, text }) => rendered.querySelector(
+            `[id="screen-element-${CSS.escape(target)}"] ${text ? '.text.ProseMirror-static' : 'img'}`));
+          const boxes = [presented, rendered].map(node => node.getBoundingClientRect());
+          if (boxes.some(box => box.width <= 0 || box.height <= 0)) return resolve(null);
+          // A clipped target is still measured once its position settles.
+          boxes.push(...pictures.map(picture => picture?.getBoundingClientRect() ??
+            { x: 0, y: 0, width: 0, height: 0 }));
+          resolve([innerWidth, innerHeight, ...boxes.flatMap(({ x, y, width, height }) => [x, y, width, height])]);
+        });
+      }), { id: scene.id, order: scene.order, targets: checks.map(check => ({ id: check.targetId, text: check.targetType === 'text' })) });
+      const outer = await frame.boundingBox();
+      return sceneBoxes && outer && [outer.x, outer.y, outer.width, outer.height, ...sceneBoxes];
+    });
+  } finally { await frame.dispose(); }
+}
+
+async function armTeaching(page, { scene, pictureIds, onsetPlan }) {
+  await page.evaluate(({ capture, stimulus }) => {
+    window.__previewTeaching = capture;
+    if (!stimulus) return;
+    capture.roiAudioPath = stimulus.audioPath;
+    capture.roiSamples = [];
+    capture.readRoiState = () => {
+      const scene = document.querySelector(`[data-mira-rendered-scene="${CSS.escape(capture.sceneId)}"]`);
+      const picture = scene?.querySelector(`[id="screen-element-${CSS.escape(stimulus.targetId)}"] img`);
+      const layers = [...document.querySelectorAll('[data-mira-spotlight-geometry]')].filter(node =>
+        node.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+      let geometry = null;
+      if (layers.length === 1 && scene?.contains(layers[0]) && getComputedStyle(layers[0]).opacity === '1') {
+        const encoded = layers[0].getAttribute('data-mira-spotlight-geometry');
+        try {
+          const [scope, target, ...box] = JSON.parse(encoded);
+          if (scope && target === stimulus.targetId && box.length === 4 && box.every(Number.isFinite)) geometry = encoded;
+        } catch {}
+      }
+      const bounds = picture?.getBoundingClientRect();
+      return { epochMs: performance.timeOrigin + performance.now(), geometry,
+        picture: picture?.complete && picture.naturalWidth > 0 && bounds?.width > 0 && bounds?.height > 0
+          ? [bounds.left, bounds.top, bounds.width, bounds.height] : null };
+    };
+    const sample = () => {
+      if (window.__previewTeaching !== capture) return;
+      const state = capture.readRoiState();
+      capture.roiSamples.push(state);
+      if (capture.roiSamples.length > 240) capture.roiSamples.shift();
+      if (capture.roiStartedEpochMs == null || state.epochMs < capture.roiStartedEpochMs + 350) requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  }, { capture: { sceneId: scene.id, pictureIds, clips: [] }, stimulus: onsetPlan
+    ? { audioPath: onsetPlan.clip.audioPath, targetId: onsetPlan.check.targetId } : null });
 }
 
 function readTeachingStartup({ id, audioPath, allowPlay, diagnostic = false }) {
@@ -767,43 +1087,51 @@ async function waitForTeachingStartup(page, scene, first, allowPlay) {
   }
 }
 
-export async function observeTeaching(page, plan, startsClassroom) {
+async function startObservedTeaching(page, scene, first) {
+  const play = page.getByRole('button', { name: 'Play', exact: true });
+  const startup = { ready: await waitForTeachingStartup(page, scene, first, true), action: 'not-clicked' };
+  if (startup.ready.state === 'play-visible') {
+    // Autoplay may begin after the Play button was observed. Recheck the exact
+    // current scene and original first clip before sending any browser input.
+    startup.beforeClick = await waitForTeachingStartup(page, scene, first, true);
+  }
+  if (startup.beforeClick?.state === 'play-visible') {
+    try {
+      await play.click({ timeout: 5000 });
+      startup.action = 'clicked-play';
+    } catch (failure) {
+      // Scene navigation can start the real recording between the visibility
+      // check and click, replacing Play with Pause. Keep that exact playback.
+      if (!(failure instanceof errors.TimeoutError) || !await page.evaluate(({ sceneId, audioPath }) => {
+        const capture = window.__previewTeaching;
+        const first = capture?.first;
+        const rendered = document.querySelector(`[data-mira-rendered-scene="${CSS.escape(sceneId)}"]`);
+        const box = rendered?.getBoundingClientRect();
+        return capture?.sceneId === sceneId && first?.audioPath === audioPath
+          && Number.isFinite(first?.startedMs) && !first.error && !first.interrupted && !first.muted
+          && box?.width > 0 && box?.height > 0
+          && rendered.checkVisibility({ visibilityProperty: true, opacityProperty: true });
+      }, { sceneId: scene.id, audioPath: first.audioPath })) throw failure;
+      startup.action = 'autoplay-during-click';
+    }
+  }
+  const ready = startup.beforeClick ?? startup.ready;
+  startup.started = ready.state === 'started' ? ready
+    : ready.state === 'play-visible' ? await waitForTeachingStartup(page, scene, first, false) : ready;
+  return startup;
+}
+
+export async function observeTeaching(page, plan, startsClassroom, onsetCapture, observeInitial) {
   const { scene, clips } = plan;
   if (!startsClassroom) await armTeaching(page, plan);
+  const roiProof = onsetCapture && observeTeachingOnsetRoi(onsetCapture.outer, page, plan.onsetPlan,
+    onsetCapture.workspace, plan.waitForOnsetMs);
   try {
     const rendered = page.locator(`[data-mira-rendered-scene="${scene.id}"]`);
     const navigation = startsClassroom ? 'classroom-start' : await openScene(page, scene);
     await rendered.waitFor({ state: 'visible' });
-    const play = page.getByRole('button', { name: 'Play', exact: true });
-    const startup = { ready: await waitForTeachingStartup(page, scene, clips[0], true), action: 'not-clicked' };
-    if (startup.ready.state === 'play-visible') {
-      // Autoplay may begin after the Play button was observed. Recheck the exact
-      // current scene and original first clip before sending any browser input.
-      startup.beforeClick = await waitForTeachingStartup(page, scene, clips[0], true);
-    }
-    if (startup.beforeClick?.state === 'play-visible') {
-      try {
-        await play.click({ timeout: 5000 });
-        startup.action = 'clicked-play';
-      } catch (failure) {
-        // Scene navigation can start the real recording between the visibility
-        // check and click, replacing Play with Pause. Keep that exact playback.
-        if (!(failure instanceof errors.TimeoutError) || !await page.evaluate(({ sceneId, audioPath }) => {
-          const capture = window.__previewTeaching;
-          const first = capture?.clips[0];
-          const rendered = document.querySelector(`[data-mira-rendered-scene="${CSS.escape(sceneId)}"]`);
-          const box = rendered?.getBoundingClientRect();
-          return capture?.sceneId === sceneId && first?.audioPath === audioPath
-            && Number.isFinite(first?.startedMs) && !first.error && !first.interrupted && !first.muted
-            && box?.width > 0 && box?.height > 0
-            && rendered.checkVisibility({ visibilityProperty: true, opacityProperty: true });
-        }, { sceneId: scene.id, audioPath: clips[0].audioPath })) throw failure;
-        startup.action = 'autoplay-during-click';
-      }
-    }
-    const ready = startup.beforeClick ?? startup.ready;
-    startup.started = ready.state === 'started' ? ready
-      : ready.state === 'play-visible' ? await waitForTeachingStartup(page, scene, clips[0], false) : ready;
+    if (observeInitial) await observeInitial();
+    const startup = await startObservedTeaching(page, scene, clips[0]);
     if (startup.started.state !== 'started') {
       const observed = await page.evaluate(() => window.__previewTeaching?.clips ?? []);
       return { sceneId: scene.id, type: 'teaching', navigation, startup,
@@ -823,7 +1151,10 @@ export async function observeTeaching(page, plan, startsClassroom) {
       error = 'Recorded narration did not finish';
     }
     const observed = await page.evaluate(() => window.__previewTeaching.clips);
-    return { sceneId: scene.id, type: 'teaching', navigation, startup, ...summarizeTeachingPlayback(clips, observed),
+    const playback = summarizeTeachingPlayback(clips, observed);
+    const onsetRoi = roiProof ? await roiProof : null;
+    return { sceneId: scene.id, type: 'teaching', navigation, startup, ...playback,
+      ...(onsetRoi ? { onsetRoi, passed: playback.passed && onsetRoi.passed } : {}),
       ...(error ? { passed: false, error } : {}) };
   } finally {
     await page.evaluate(() => { window.__previewTeaching = null; });
@@ -885,6 +1216,16 @@ export async function saveResultAudioFrames(classroom, scene, recording, composi
   const selectionTime = frame => completedAt(frame) ?? frame.ms;
   const before = selected.filter(frame => selectionTime(frame) < onset).at(-1);
   const after = selected.find(frame => selectionTime(frame) >= onset);
+  let retention, retentionError;
+  if (before && after && observation.readRetention) {
+    try { retention = await observation.readRetention(); }
+    catch (error) { retentionError = error; }
+  }
+  // Freeze the original compositor pair before an independent screenshot can
+  // compete for the same rendering pipeline.
+  const visualAtOnset = observation.captureVisual
+    ? await observation.captureVisual(onset).catch(error => ({ passed: false, error: error.message.split('\n')[0] }))
+    : undefined;
   const frameSample = frame => ({ ms: frame.ms, relativeToAudioMs: frame.ms - onset,
     captureCompletedEpochMs: completedAt(frame),
     ...(Number.isFinite(frame.traceTimestampUs) ? { traceTimestampUs: frame.traceTimestampUs } : {}),
@@ -899,6 +1240,7 @@ export async function saveResultAudioFrames(classroom, scene, recording, composi
       && Number.isFinite(completedAt(before)) && Number.isFinite(completedAt(after))
       ? completedAt(after) - completedAt(before) : null,
     physicalPresentation: 'not-measured', frames: [], semanticReview: 'manual',
+    ...(visualAtOnset ? { visualAtOnset } : {}),
     sampling: { bufferedFrames: compositor.frames.length, firstBufferedEpochMs: compositor.frames[0]?.ms ?? null,
       lastBufferedEpochMs: compositor.frames.at(-1)?.ms ?? null, nearestFrames,
       ...(compositor.diagnostics ? { compositor: structuredClone(compositor.diagnostics) } : {}) },
@@ -918,7 +1260,9 @@ export async function saveResultAudioFrames(classroom, scene, recording, composi
       result.frames.push({ phase, file, ...frameSample(frame), sha256: digest(bytes) });
     }
     assert.ok(before && after, 'Missing compositor frames around result speech');
-    const evidence = typeof observation.readEvidence === 'function' ? await observation.readEvidence(onset) : observation.evidence;
+    if (retentionError) throw retentionError;
+    const evidence = typeof observation.readEvidence === 'function'
+      ? await observation.readEvidence(onset, retention) : observation.evidence;
     result.observedEvidence = evidence ?? null;
     const summary = summarizeResultAudioEvidence(result, evidence, observation.approval);
     result.captureComplete = summary.technicalCaptureComplete;
@@ -937,8 +1281,62 @@ export async function saveResultAudioFrames(classroom, scene, recording, composi
   }
 }
 
+async function privatePreviewWorkspace() {
+  const requested = process.env.MIRA_TASK_TMPDIR;
+  if (!requested || !path.isAbsolute(requested)) return undefined;
+  const workspace = await realpath(requested);
+  const info = await stat(workspace);
+  const claimed = await lstat(requested);
+  assert.ok(claimed.isDirectory() && !claimed.isSymbolicLink() && claimed.ino === info.ino && claimed.dev === info.dev
+    && info.isDirectory() && info.uid === process.getuid() && !(info.mode & 0o077), 'Invalid private preview workspace');
+  return workspace;
+}
+
+async function criticalFailureScreenshot(sceneId, phase) {
+  const workspace = await privatePreviewWorkspace();
+  if (!workspace) return undefined;
+  assert.match(sceneId, /^[\w-]+$/);
+  return path.join(workspace, `${sceneId}${phase === 'handoff' ? '-handoff' : ''}-critical-visual-failure.png`);
+}
+
+async function captureTeacherResultVisual(outer, native, game, scene, recording, checks, onset) {
+  const read = () => game.evaluate(() => window.__previewResultSnapshot());
+  const before = await read();
+  assert.ok(before?.visible && before.current && before.resultHeld && before.successResultHeld
+    && before.sceneId === scene.id && before.actionId === recording.actionId
+    && before.firstSuccessEpochMs < onset && onset <= before.epochMs,
+  'Teacher visual check has no actual first result at the original audio onset');
+  const profile = await measureStudentMinimum(outer, native, game);
+  const geometry = await measureResultVisualTargets(outer, game, profile, checks);
+  const bytes = await outer.screenshot({ type: 'png', scale: 'css' });
+  const [after, afterGeometry] = await Promise.all([
+    read(), measureResultVisualTargets(outer, game, profile, checks),
+  ]);
+  assert.ok(after?.visible && after.current && after.resultHeld && after.successResultHeld
+    && after.documentKey === before.documentKey && after.timeOriginMs === before.timeOriginMs
+    && after.firstSuccessEpochMs === before.firstSuccessEpochMs && after.sceneId === before.sceneId
+    && after.actionId === before.actionId && !after.invalidations?.length
+    && before.epochMs <= after.epochMs && after.epochMs - onset <= 650,
+  'Teacher visual screenshot did not remain in its actual result onset window');
+  const speech = await native.evaluate(audioPath => {
+    const clip = window.__previewTeaching?.clips.find(item => item.audioPath === audioPath);
+    return clip?.trustedPlaying && !clip.muted && !clip.error && !clip.interrupted
+      ? { start: performance.timeOrigin + clip.startedMs,
+        end: Number.isFinite(clip.endedMs) ? performance.timeOrigin + clip.endedMs : null } : null;
+  }, recording.followingPath);
+  assert.ok(speech?.start === onset && (speech.end == null || speech.end >= after.epochMs),
+    'Teacher visual screenshot is outside the original playing clip');
+  const workspace = await privatePreviewWorkspace();
+  assert.ok(workspace, 'Teacher visual check requires a private task workspace');
+  const file = path.join(workspace, `${scene.id}-teacher-result-visual.png`);
+  await writeFile(file, bytes, { flag: 'wx', mode: 0o600 });
+  const result = await readBoundResultPixels(outer, checks, bytes, geometry, afterGeometry);
+  return { ...result, file, sceneId: scene.id, actionId: recording.actionId, speechActionId: checks[0].speechActionId,
+    followingSha256: recording.followingSha256, onsetEpochMs: onset, before, after };
+}
+
 export async function observeGame(page, scene, descriptors, compact, tapLabel, recording, startedClassroom, entrance = {},
-  minimum = null, criticalChecks = [], nativeWidget = false) {
+  minimum = null, criticalChecks = [], nativeWidget = false, proveDescriptor, resultVisualChecks = []) {
   const containerSelector = nativeWidget ? '.phaser-controls' : '.arc-controls';
   const controlSelector = nativeWidget
     ? '.phaser-controls button,[data-phaser-action],.g-replay-cue:not([hidden])'
@@ -952,6 +1350,9 @@ export async function observeGame(page, scene, descriptors, compact, tapLabel, r
   const element = await iframe.elementHandle({ timeout: 20000 });
   const frame = await element.contentFrame();
   assert.ok(frame, 'Interactive frame did not load');
+  if (minimum?.studentMinimum) {
+    assert.equal(await frame.locator(guidedRoot).count(), 0, 'Undeclared guided activity in a game frame');
+  }
   let resultDocument;
   if (recording) {
     await frame.waitForFunction(() => typeof window.K?.game?.current?.demoAction === 'function');
@@ -994,20 +1395,22 @@ export async function observeGame(page, scene, descriptors, compact, tapLabel, r
     }, { sceneId: scene.id, actionId: recording.actionId, followingPath: recording.followingPath });
   }
   let resultFramesPromise;
-  if (minimum?.studentMinimum && process.env.MIRA_DEMO_SAVE_FRAMES === '1') {
+  if (minimum?.studentMinimum && (process.env.MIRA_DEMO_SAVE_FRAMES === '1' || resultVisualChecks.length)) {
     if (recording) {
       const { observeCompositor } = await import('./demo_playback.mjs');
       const compositor = await observeCompositor(minimum.outerPage.context(), minimum.outerPage);
       resultFramesPromise = saveResultAudioFrames(page, scene, recording, compositor, {
-        readEvidence: async onset => {
+        ...(resultVisualChecks.length ? { captureVisual: onset => captureTeacherResultVisual(
+          minimum.outerPage, page, frame, scene, recording, resultVisualChecks, onset) } : {}),
+        readRetention: () => frame.evaluate(() => window.__previewResultSnapshot()),
+        readEvidence: async (onset, current) => {
           const parent = await page.evaluate(() => ({ capture: window.__previewTeaching,
             timeOriginMs: performance.timeOrigin }));
-          const current = await frame.evaluate(() => window.__previewResultSnapshot());
           const clips = parent.capture?.clips ?? [];
           const before = clips.find(clip => clip.audioPath === recording.audioPath);
           const following = clips.find(clip => clip.audioPath === recording.followingPath);
           const atOnset = following?.resultFrameVisibility;
-          const descriptor = descriptors.get(scene.id);
+          const descriptor = proveDescriptor ? (await proveDescriptor()).descriptor : descriptors.get(scene.id);
           return { binding: { ...minimum.resultBinding, classroomId: recording.followingPath.split('/')[3],
             releaseSha256: descriptor?.releaseSha256, contentSha256: descriptor?.contentSha256,
             sceneId: scene.id, actionId: recording.actionId },
@@ -1094,20 +1497,40 @@ export async function observeGame(page, scene, descriptors, compact, tapLabel, r
   }
   const handoff = details.progress === 0 && details.score === 0 && details.stars.length === 0;
   const criticalVisualChecks = criticalChecks.length ? await observeCriticalVisualChecks(
-    minimum?.outerPage ?? page, frame, layoutProfile, criticalChecks, { phase: 'handoff', handoff }) : undefined;
+    minimum?.outerPage ?? page, frame, layoutProfile, criticalChecks, { phase: 'handoff', handoff,
+      failureScreenshotPath: await criticalFailureScreenshot(scene.id, 'handoff') }) : undefined;
   const authoredVisuals = await frame.evaluate(collectAuthoredVisualBounds);
   const visualOverlaps = visualControlOverlaps(authoredVisuals, details.controls);
   let recordingOrder;
+  let observedClips;
   if (recording) {
     const firstDemoMs = await frame.evaluate(() => window.__previewFirstDemo);
-    const { clips, timeOriginMs } = await page.evaluate(() => ({
+    observedClips = await page.evaluate(() => ({
       clips: window.__previewTeaching.clips, timeOriginMs: performance.timeOrigin,
     }));
-    recordingOrder = summarizeDemoRecording(recording, clips, firstDemoMs, timeOriginMs);
+    recordingOrder = summarizeDemoRecording(recording, observedClips.clips, firstDemoMs, observedClips.timeOriginMs);
   }
   const resultAudioFrames = resultFramesPromise ? await resultFramesPromise : undefined;
+  const followingResultClip = recordingOrder?.passed && resultAudioFrames
+    ? bindFollowingResultClip(observedClips.clips, recording, resultAudioFrames, observedClips.timeOriginMs)
+    : null;
+  if (resultAudioFrames?.visualAtOnset?.passed) {
+    const visual = resultAudioFrames.visualAtOnset;
+    const ended = await page.evaluate(({ audioPath, onset }) => {
+      const clip = window.__previewTeaching?.clips.find(row => row.audioPath === audioPath
+        && performance.timeOrigin + row.startedMs === onset);
+      return clip?.trustedPlaying && !clip.error && !clip.interrupted && !clip.muted && clip.playbackRate === 1
+        && Number.isFinite(clip.endedMs) ? performance.timeOrigin + clip.endedMs : null;
+    }, { audioPath: recording.followingPath, onset: visual.onsetEpochMs });
+    if (ended >= visual.after.epochMs) visual.endedEpochMs = ended;
+    else {
+      visual.passed = false;
+      visual.error = 'Original teacher result narration did not naturally end after capture';
+    }
+  }
   const automaticChecksPassed = (recordingOrder?.passed ?? true)
     && (resultAudioFrames?.captureComplete ?? true)
+    && (!resultVisualChecks.length || resultAudioFrames?.visualAtOnset?.passed === true)
     && handoff && details.scriptErrors.length === 0 && controls.length > 0
     && controls.every(control => control.width >= 44 && control.height >= 44 && control.centerHits
       && (control.profileTouch?.samplePointsHit ?? !minimum?.studentMinimum))
@@ -1138,11 +1561,15 @@ export async function observeGame(page, scene, descriptors, compact, tapLabel, r
     }))));
     tap = { label: tapLabel, trustedTouch: true, position: point.point, observed };
   }
-  return { sceneId: scene.id, ...entrance, descriptor: descriptors.get(scene.id), outer, ...details,
+  const descriptorWitness = proveDescriptor ? await proveDescriptor() : undefined;
+  return { sceneId: scene.id, ...entrance,
+    descriptor: descriptorWitness?.descriptor ?? descriptors.get(scene.id), outer, ...details,
+    ...(descriptorWitness ? { descriptorWitness } : {}),
     controls, handoff, passed, automaticChecksPassed,
     ...(automaticChecksPassed && !passed ? { status: 'semantic_review_required' } : {}), authoredVisuals, visualOverlaps,
     ...(layoutProfile ? { layoutProfile } : {}), ...(criticalVisualChecks ? { criticalVisualChecks } : {}),
     ...(resultAudioFrames ? { resultAudioFrames } : {}),
+    ...(followingResultClip ? { followingResultClip } : {}),
     ...(recordingOrder ? { recordingOrder } : {}), ...(tap ? { tap } : {}) };
 }
 
@@ -1199,9 +1626,27 @@ async function preview(packageDir, { release, classroom, paths, options, observa
   assert.equal(classroom.stage.id, release.classroomId);
   assert.equal(classroom.stage.fixedTextbook, true);
   const criticalChecks = await loadCriticalVisualChecks(packageDir);
-  assert.ok(criticalChecks.every(check => classroom.scenes.some(scene => scene.id === check.sceneId && scene.type === 'interactive')),
-    'A critical visual check must identify an exact interactive scene');
-  const games = options.sceneIds.map(id => {
+  const slideChecks = criticalChecks.filter(check => check.phase === 'slide-initial');
+  const gameChecks = criticalChecks.filter(check => check.phase === 'handoff');
+  const resultChecks = criticalChecks.filter(check => check.phase === 'teacher-result');
+  assert.ok(gameChecks.every(check => classroom.scenes.some(scene => scene.id === check.sceneId && scene.type === 'interactive')),
+    'A game critical visual check must identify an exact interactive scene');
+  assert.ok(slideChecks.every(check => classroom.scenes.some(scene => check.targetType === 'text'
+    ? slideVisualSource(scene, check) : scene.id === check.sceneId
+    && scene.type === 'slide' && scene.content?.canvas?.elements?.some(element =>
+      element.type === 'image' && element.id === check.targetId))),
+  'A slide critical visual check must identify its exact teaching element');
+  if (slideChecks.length) assert.ok(options.studentMinimum, 'Slide critical visual checks require Student Web minimum');
+  const checkedSlides = options.teachingRoi ? [] : classroom.scenes.filter(scene =>
+    slideChecks.some(check => check.sceneId === scene.id)
+    && (!options.criticalSlideOnly || options.criticalSlideOnly === scene.id));
+  if (options.criticalSlideOnly) assert.ok(options.studentMinimum && checkedSlides.length === 1
+    && !options.sceneIds.length && !options.teachingScenes?.length && !options.quiz,
+  'Standalone static ROI preview requires one declared slide and no other preview steps');
+  const guided = options.studentMinimum && !options.criticalSlideOnly && !options.teachingRoi
+    ? guidedStudentPlans(release, classroom) : [];
+  const guidedIds = new Set(guided.map(plan => plan.scene.id));
+  const games = options.sceneIds.filter(id => !guidedIds.has(id)).map(id => {
     const scene = classroom.scenes.find(item => item.id === id && item.type === 'interactive');
     assert.ok(scene, 'Requested interactive scene is absent');
     const controls = release.studentActivityControls?.scenes.find(item => item.sceneId === id);
@@ -1211,18 +1656,49 @@ async function preview(packageDir, { release, classroom, paths, options, observa
   });
   if (options.studentMinimum) {
     assert.deepEqual(options.viewport, studentMinimumViewport);
-    assert.ok(games.length, 'Student Web minimum requires an interactive scene');
+    assert.ok(games.length || guided.length || options.criticalSlideOnly || options.teachingRoi,
+      'Student Web minimum requires a selected game or declared slide diagnostic');
   }
   const quizzes = options.quiz ? quizPlan(release.classroom, classroom) : [];
   const teaching = teachingPlan(release, classroom, options.teachingScenes ?? []);
+  assert.ok(!options.teachingRoi || (options.studentMinimum && teaching.length === 1 && !games.length
+    && !options.criticalSlideOnly && !options.quiz), 'Teaching ROI requires a standalone Student Web minimum diagnostic');
+  const onsetPlan = planTeachingOnsetRoi(options.teachingRoi, teaching, slideChecks.filter(check => !check.targetType));
+  assert.ok(!options.voicedCriticalRois?.length
+    || (options.studentMinimum && games.length && !options.teachingRoi && !options.criticalSlideOnly),
+  'Voiced critical ROI requires an ordinary game and teaching preview at Student Web minimum');
+  const combinedRois = voicedCriticalRoiPlans(options.voicedCriticalRois, teaching, slideChecks.filter(check => !check.targetType));
+  if (onsetPlan) {
+    const plan = teaching.find(plan => plan.scene.id === onsetPlan.sceneId);
+    plan.onsetPlan = onsetPlan;
+    plan.waitForOnsetMs = teachingOnsetWaitMs(plan, options.precedingTeachingWavMs);
+  }
   const recordings = new Map(games.map(scene => [scene.id,
     demoRecordingPlan(release, scene, { includePlainWait: options.studentMinimum === true })]));
+  assert.ok(resultChecks.every(check => classroom.scenes.some(scene => resultVisualSource(scene, check))),
+    'Declared teacher result differs from the original wait and narration');
+  const selectedResults = resultChecks.filter(check => games.some(scene => scene.id === check.sceneId));
+  assert.ok(!selectedResults.length || options.studentMinimum && selectedResults.every(check =>
+    recordings.get(check.sceneId)?.actionId === check.actionId),
+  'Declared teacher-result check requires the bound Student minimum recording');
   const openingRecordingGame = !teaching.length && games[0]?.order === 1 && recordings.get(games[0].id)
     ? games[0] : undefined;
   assert.ok(options.observationScenes.every(id => options.sceneIds.includes(id)));
   const observation = validateObservationActivity(release, options.observationScenes, observationActivity);
   assert.ok([3100, 3116].includes(options.runtimePort));
+  assert.ok(!options.offlineProjection || (options.runtimePort === 3116 && options.studentMinimum === true));
   const nativeOrigin = `http://${loopback}:${options.runtimePort}`;
+  const captureBoundResult = options.studentMinimum && (process.env.MIRA_DEMO_SAVE_FRAMES === '1' || selectedResults.length)
+    && [...recordings.values()].some(Boolean);
+  const identityPath = path.join(packageDir, 'identity.json');
+  const runtimeDocument = async (endpoint, headers) => {
+    const response = await fetch(endpoint, { headers, redirect: 'error', signal: AbortSignal.timeout(30000) });
+    assert.equal(response.status, 200, 'Native HTML is unavailable');
+    return fingerprintPlayerDocument(Buffer.from(await response.arrayBuffer()));
+  };
+  const nativeUrl = `${nativeOrigin}/classroom/${release.classroomId}?mira=1&textbook=1`;
+  const nativeFingerprintBefore = captureBoundResult ? await runtimeDocument(nativeUrl) : null;
+  const packageIdentitySha256 = captureBoundResult ? digest(await readFile(identityPath)) : null;
   const questions = release.classroom.scenes.flatMap(scene => scene.content?.questions ?? []);
   const backend = previewBackend(release, classroom, questions, observation, activityPlayback);
   const upstream = packageUpstream(packageDir, release, paths, nativeOrigin);
@@ -1246,9 +1722,18 @@ async function preview(packageDir, { release, classroom, paths, options, observa
       studentWebOrigin: shellOrigin, secureCookie: false, internalToken: 'ephemeral-prepublish-preview',
     });
     await listen(gateway, Number(new URL(origin).port));
-    browser = await chromium.launch({ channel: 'chrome' });
+    const gatewayDocument = () => runtimeDocument(url, { cookie: `mira_openmaic_runtime=${runtimeToken}` });
+    const runtimeFingerprint = captureBoundResult ? await gatewayDocument() : null;
+    browser = await chromium.launch({
+      channel: 'chrome',
+      ...(options.offlineProjection ? {
+        proxy: { server: 'http://127.0.0.1:1', bypass: loopback },
+        args: ['--force-webrtc-ip-handling-policy=disable_non_proxied_udp'],
+      } : {}),
+    });
     const [width, height] = options.viewport;
     const context = await browser.newContext({ viewport: { width, height }, hasTouch: true });
+    if (options.offlineProjection) await isolatePreviewBrowser(context, origin, shellOrigin);
     await context.addCookies([{ name: 'mira_openmaic_runtime', value: runtimeToken, url: origin,
       httpOnly: true, sameSite: 'Lax' }]);
     await context.addInitScript(() => {
@@ -1260,41 +1745,71 @@ async function preview(packageDir, { release, classroom, paths, options, observa
         return playback;
       };
     });
-    if (teaching.length || [...recordings.values()].some(Boolean)) {
+    if (guided.length || teaching.length || [...recordings.values()].some(Boolean)) {
       await context.addInitScript(installTeachingCapture);
     }
     const page = await context.newPage();
     const errors = [];
     const descriptors = new Map();
+    const descriptorObservers = new Map(options.nativeWidget ? [] : games.map(scene => [scene.id,
+      observeClassroomSceneDescriptor(gateway, page, { origin, classroomId: release.classroomId, sceneId: scene.id })]));
+    const browserReads = [];
     page.on('pageerror', error => errors.push(/Minified React error #418/.test(error.message)
       ? 'React hydration #418' : error.name));
-    page.on('response', async response => {
+    page.on('response', response => {
       const url = new URL(response.url());
-      if (url.origin !== origin || url.pathname !== '/api/classroom' || !url.searchParams.has('scene')
-          || !response.ok()) return;
-      const { scene } = await response.json().catch(() => ({}));
-      if (scene?.miraStudentActivityControls) descriptors.set(scene.id, scene.miraStudentActivityControls);
+      if (url.origin !== origin || url.pathname !== '/api/classroom' || url.searchParams.size !== 2
+          || url.searchParams.get('id') !== release.classroomId
+          || !descriptorObservers.has(url.searchParams.get('scene'))) return;
+      const row = { href: url.href, status: response.status(), jsonError: null };
+      // The response body can already have been evicted by Chromium. Preserve the
+      // failure, but use only the matched, completed Gateway GET as evidence.
+      const read = response.json().catch(error => { row.jsonError = error.message; });
+      browserReads.push({ row, read });
     });
     let classroomPage = page;
+    let browserNavigationFingerprint;
     if (studentShell) {
       const native = page.waitForResponse(response => response.url() === url && response.request().isNavigationRequest());
       const responses = await Promise.all([page.goto(shellOrigin, { waitUntil: 'domcontentloaded' }), native]);
       for (const response of responses) assert.equal(response.status(), 200);
+      if (captureBoundResult) {
+        browserNavigationFingerprint = fingerprintPlayerDocument(await responses[1].body());
+        assert.deepEqual(browserNavigationFingerprint, runtimeFingerprint, 'Browser opened a different Gateway HTML document');
+      }
       const owner = await page.locator('iframe.textbook-classroom-frame').elementHandle();
       classroomPage = await owner.contentFrame();
       assert.ok(classroomPage, 'Student Web equivalent classroom frame did not load');
     } else {
       assert.equal((await page.goto(url, { waitUntil: 'domcontentloaded' })).status(), 200);
     }
-    const initialTeaching = teaching[0]?.scene.order === 1 ? teaching[0] : undefined;
-    if (initialTeaching) await armTeaching(classroomPage, initialTeaching);
+    const earlyTeaching = teaching.filter(plan => !combinedRois.byScene.has(plan.scene.id));
+    const initialTeaching = earlyTeaching[0]?.scene.order === 1 ? earlyTeaching[0] : undefined;
+    const initialGuided = guided.find(plan => plan.scene.order === 1);
+    let onsetCapture;
+    if (onsetPlan || combinedRois.byScene.size) {
+      const workspace = await privatePreviewWorkspace();
+      assert.ok(workspace, 'Teaching ROI requires a private task workspace');
+      onsetCapture = { outer: page, workspace };
+    }
+    if (initialTeaching || initialGuided) await armTeaching(classroomPage, initialTeaching || initialGuided);
     if (openingRecordingGame) await armTeaching(classroomPage, { scene: openingRecordingGame, pictureIds: [] });
     await classroomPage.getByRole('button', { name: '开始上课', exact: true }).click({ timeout: 20000 });
     if (options.studentMinimum) await ensureNativeChatOpen(classroomPage);
     const evidence = [];
-    for (const plan of teaching) {
+    const checkGuided = async (plan, startsClassroom = false) => {
       try {
-        evidence.push(await observeTeaching(classroomPage, plan, plan === initialTeaching));
+        evidence.push(await observeGuidedStudent(page, classroomPage, plan, startsClassroom));
+      } catch (error) {
+        evidence.push({ sceneId: plan.scene.id, type: 'guided-media-controls', passed: false,
+          error: error.message.split('\n')[0] });
+      }
+    };
+    if (initialGuided) await checkGuided(initialGuided, true);
+    for (const plan of earlyTeaching) {
+      try {
+        evidence.push(await observeTeaching(classroomPage, plan, plan === initialTeaching,
+          plan.onsetPlan ? onsetCapture : undefined));
       } catch (error) {
         evidence.push({ sceneId: plan.scene.id, type: 'teaching', passed: false, error: error.message.split('\n')[0] });
       }
@@ -1302,21 +1817,91 @@ async function preview(packageDir, { release, classroom, paths, options, observa
     for (const scene of games) {
       const entrance = {};
       try {
-        if (options.nativeWidget) descriptors.set(scene.id, nativeWidgetBinding(release, scene.id));
-        const compact = width <= 640 && height <= 380 && width > height;
-        const minimum = options.studentMinimum ? { studentMinimum: true, outerPage: page } : null;
-        const result = await observeGame(classroomPage, scene, descriptors, compact, options.taps[scene.id],
-          recordings.get(scene.id), scene === openingRecordingGame, entrance, minimum,
-          criticalChecks.filter(check => check.sceneId === scene.id), !!options.nativeWidget);
         const expected = options.nativeWidget ? nativeWidgetBinding(release, scene.id)
           : release.studentActivityControls.scenes.find(item => item.sceneId === scene.id);
+        if (options.nativeWidget) descriptors.set(scene.id, expected);
+        const observer = descriptorObservers.get(scene.id);
+        const proof = observer && (() => {
+          let result;
+          return () => (result ??= (async () => {
+            const relevant = browserReads.filter(({ row }) => new URL(row.href).searchParams.get('scene') === scene.id);
+            await Promise.all(relevant.map(({ read }) => read));
+            return observer.prove({ schemaVersion: release.studentActivityControls.schemaVersion,
+              releaseSha256: release.sha256, contentSha256: expected.contentSha256,
+              template: expected.template, version: expected.version }, relevant.map(({ row }) => row));
+          })());
+        })();
+        const compact = width <= 640 && height <= 380 && width > height;
+        const minimum = options.studentMinimum ? { studentMinimum: true, outerPage: page,
+          ...(captureBoundResult ? { resultBinding: { packageIdentitySha256,
+            runtimeBuildId: runtimeFingerprint.buildId, runtimeHtmlSha256: runtimeFingerprint.htmlSha256 } } : {}) } : null;
+        if (captureBoundResult && recordings.get(scene.id) && scene.order > 1) {
+          const previous = classroom.scenes.find(item => item.order === scene.order - 1);
+          assert.ok(previous, 'Natural demo entrance is missing its previous scene');
+          await openScene(classroomPage, previous);
+        }
+        const result = await observeGame(classroomPage, scene, descriptors, compact, options.taps[scene.id],
+          recordings.get(scene.id), scene === openingRecordingGame, entrance, minimum,
+          gameChecks.filter(check => check.sceneId === scene.id), !!options.nativeWidget, proof,
+          selectedResults.filter(check => check.sceneId === scene.id));
+        if (captureBoundResult && recordings.get(scene.id) && scene.order > 1) {
+          assert.equal(result.navigation, 'next-scene', 'Demo did not enter naturally from the previous scene');
+        }
         assert.equal(result.descriptor?.releaseSha256, release.sha256);
         assert.equal(result.descriptor?.contentSha256, expected.contentSha256);
         evidence.push(result);
       } catch (error) {
-        evidence.push({ sceneId: scene.id, ...entrance, passed: false, error: error.message.split('\n')[0] });
+        evidence.push({ sceneId: scene.id, ...entrance, passed: false, error: error.message.split('\n')[0],
+          ...(error.descriptorWitness ? { descriptorWitness: error.descriptorWitness } : {}) });
       } finally {
         if (recordings.get(scene.id)) await classroomPage.evaluate(() => { window.__previewTeaching = null; });
+      }
+    }
+    for (const plan of guided) {
+      if (plan !== initialGuided) await checkGuided(plan);
+    }
+    async function checkInitialSlide(scene) {
+      try {
+        const checks = combinedRois.initialChecks.filter(check => check.sceneId === scene.id);
+        const voicedChecks = combinedRois.byScene.get(scene.id)?.onsetPlan.checks ?? [];
+        await confirmStaticSlideLayout(classroomPage, scene, [...checks, ...voicedChecks]);
+        const profile = await measureStudentClassroomProfile(page, classroomPage);
+        const failureScreenshotPath = await criticalFailureScreenshot(scene.id, 'slide-initial');
+        const textScreenshotPath = checks.some(check => check.targetType === 'text') && failureScreenshotPath
+          ? path.join(path.dirname(failureScreenshotPath), `${scene.id}-critical-text.png`) : undefined;
+        const criticalVisualChecks = await observeSlideCriticalVisualChecks(
+          page, classroomPage, profile, scene.id, checks,
+          { failureScreenshotPath, textScreenshotPath, slide: scene });
+        let initialLayoutFrame;
+        if (!checks.length && voicedChecks.length) {
+          const bytes = await page.screenshot({ type: 'png', scale: 'css' });
+          const filename = path.join(onsetCapture.workspace, `${scene.id}-initial-layout.png`);
+          await writeFile(filename, bytes, { flag: 'wx', mode: 0o600 });
+          initialLayoutFrame = { phase: 'slide-initial-layout-only', path: filename, sha256: digest(bytes),
+            onsetCheckIds: voicedChecks.map(check => check.id) };
+        }
+        evidence.push({ sceneId: scene.id, type: 'slide-critical-visual', passed: criticalVisualChecks.passed,
+          criticalVisualChecks, ...(initialLayoutFrame ? { initialLayoutFrame } : {}) });
+      } catch (error) {
+        evidence.push({ sceneId: scene.id, type: 'slide-critical-visual', passed: false, error: error.message.split('\n')[0] });
+      }
+    }
+    for (const scene of checkedSlides) {
+      const voicedPlan = combinedRois.byScene.get(scene.id);
+      if (voicedPlan) {
+        try {
+          evidence.push(await observeTeaching(classroomPage, voicedPlan, false, onsetCapture,
+            () => checkInitialSlide(scene)));
+        } catch (error) {
+          evidence.push({ sceneId: scene.id, type: 'teaching', passed: false, error: error.message.split('\n')[0] });
+        }
+      } else {
+        try {
+          await openScene(classroomPage, scene);
+          await checkInitialSlide(scene);
+        } catch (error) {
+          evidence.push({ sceneId: scene.id, type: 'slide-critical-visual', passed: false, error: error.message.split('\n')[0] });
+        }
       }
     }
     // A lesson may spread its questions over several in-class checks; each is handed in on its own, in lesson order.
@@ -1329,12 +1914,23 @@ async function preview(packageDir, { release, classroom, paths, options, observa
       }
     }
     const reads = backend.activityReads();
+    let resultCapturePins;
+    if (captureBoundResult) {
+      const [runtimeFingerprintAfter, nativeFingerprintAfter] = await Promise.all([
+        gatewayDocument(), runtimeDocument(nativeUrl),
+      ]);
+      const packageIdentitySha256After = digest(await readFile(identityPath));
+      resultCapturePins = { browserNavigationFingerprint, runtimeFingerprintAfter,
+        nativeFingerprintBefore, nativeFingerprintAfter, packageIdentitySha256, packageIdentitySha256After };
+      verifyResultCapturePins(runtimeFingerprint, resultCapturePins);
+    }
     return { ok: evidence.every(record => record.passed) && errors.every(error => error === 'React hydration #418')
         && (!observation || reads > 0),
       classroomId: release.classroomId, releaseSha256: release.sha256, viewport: options.viewport,
       nativeOrigin, mode: studentShell ? 'private Student Web equivalent with stock gateway and player'
         : 'stock gateway and player with isolated progress', dedicatedAccountUsed: false,
-      evidence, errors, ...(observation ? { observationActivity: { initializedScenes: observation.descriptors,
+      evidence, errors, ...(resultCapturePins ? { runtimeFingerprint, resultCapturePins } : {}),
+      ...(observation ? { observationActivity: { initializedScenes: observation.descriptors,
         initialStateReads: reads, stateWrites: false } } : {}) };
   } finally {
     await browser?.close();

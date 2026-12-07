@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "goals": [
+    "观察三种口形，听辨并跟读 a、o、e 三个单韵母，以耳朵和口形自查。",
+    "听辨平、升、先降后升、降四个声调，能把听到的声调同调号形状相连，并跟读本课三组有调韵母。",
+    "识别四线三格的中格，口头说出本课三个字母书写起点和方向，然后在纸格中描写。"
+  ],
+  "sceneOrder": [
+    "mouth-a",
+    "mouth-o-e",
+    "hear-vowel",
+    "four-tones",
+    "hear-o-e-tones",
+    "deliver-tone",
+    "write-a-o",
+    "write-e",
+    "picture-check",
+    "recap"
+  ],
+  "interactiveTemplates": [
+    {
+      "scene": "hear-vowel",
+      "template": "wordBubbles",
+      "version": 1,
+      "rule": "listen_match",
+      "levels": 3
+    },
+    {
+      "scene": "deliver-tone",
+      "template": "listenDelivery",
+      "version": 1,
+      "rule": "listen_pick_deliver",
+      "levels": 3
+    }
+  ],
+  "afterClass": "按印刷21页先跟读四声；纸格练习按中格和起笔路线核对。",
+  "quizDelivery": "六道图选之外，必须留口形跟读和纸笔练写。操作得分只呈现图形/听辨练习。"
+}

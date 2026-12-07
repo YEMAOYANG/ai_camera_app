@@ -1,0 +1,1238 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "认识减法",
+  "description": "用生活图、去掉的方块和向左的数线理解5以内减法。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "teacher-math",
+      "color": "#E8A22F",
+      "persona": "用实物、图与算式说明原有几、去掉几、还剩几。"
+    }
+  },
+  "images": {
+    "blocks-original": {
+      "file": "assets/blocks-original.png"
+    },
+    "blocks-three-away": {
+      "file": "assets/blocks-three-away.png"
+    },
+    "catch-fruit": {
+      "file": "assets/catch-fruit.png"
+    },
+    "game-marbles-background": {
+      "file": "assets/game-marbles-background.png"
+    },
+    "game-maze-background": {
+      "file": "assets/game-maze-background.png"
+    },
+    "line-five-start-quiz": {
+      "file": "assets/line-five-start-quiz.png"
+    },
+    "line-four-start-quiz": {
+      "file": "assets/line-four-start-quiz.png"
+    },
+    "line-three-back-one": {
+      "file": "assets/line-three-back-one.png"
+    },
+    "line-three-back-two": {
+      "file": "assets/line-three-back-two.png"
+    },
+    "line-three-start": {
+      "file": "assets/line-three-start.png"
+    },
+    "line-two-forward-two": {
+      "file": "assets/line-two-forward-two.png"
+    },
+    "main-formula": {
+      "file": "assets/main-formula.png"
+    },
+    "quiz-all-shells-away": {
+      "file": "assets/quiz-all-shells-away.png"
+    },
+    "quiz-five-pencil-story": {
+      "file": "assets/quiz-five-pencil-story.png"
+    },
+    "quiz-formula-five-three": {
+      "file": "assets/quiz-formula-five-three.png"
+    },
+    "quiz-formula-five-two": {
+      "file": "assets/quiz-formula-five-two.png"
+    },
+    "quiz-formula-minus": {
+      "file": "assets/quiz-formula-minus.png"
+    },
+    "quiz-formula-other": {
+      "file": "assets/quiz-formula-other.png"
+    },
+    "quiz-formula-plus": {
+      "file": "assets/quiz-formula-plus.png"
+    },
+    "quiz-formula-three-two": {
+      "file": "assets/quiz-formula-three-two.png"
+    },
+    "quiz-four-none": {
+      "file": "assets/quiz-four-none.png"
+    },
+    "quiz-four-original": {
+      "file": "assets/quiz-four-original.png"
+    },
+    "quiz-line-back-one": {
+      "file": "assets/quiz-line-back-one.png"
+    },
+    "quiz-line-back-two": {
+      "file": "assets/quiz-line-back-two.png"
+    },
+    "quiz-line-five-left-one": {
+      "file": "assets/quiz-line-five-left-one.png"
+    },
+    "quiz-line-five-left-three": {
+      "file": "assets/quiz-line-five-left-three.png"
+    },
+    "quiz-line-five-left-two": {
+      "file": "assets/quiz-line-five-left-two.png"
+    },
+    "quiz-line-forward-one": {
+      "file": "assets/quiz-line-forward-one.png"
+    },
+    "quiz-pencil-story": {
+      "file": "assets/quiz-pencil-story.png"
+    },
+    "quiz-prompt-one-away": {
+      "file": "assets/quiz-prompt-one-away.png"
+    },
+    "quiz-take-all": {
+      "file": "assets/quiz-take-all.png"
+    },
+    "quiz-tray-empty": {
+      "file": "assets/quiz-tray-empty.png"
+    },
+    "quiz-tray-four": {
+      "file": "assets/quiz-tray-four.png"
+    },
+    "quiz-tray-one": {
+      "file": "assets/quiz-tray-one.png"
+    },
+    "quiz-tray-three": {
+      "file": "assets/quiz-tray-three.png"
+    },
+    "quiz-tray-two": {
+      "file": "assets/quiz-tray-two.png"
+    },
+    "reference-2-1": {
+      "file": "assets/reference-2-1.png"
+    },
+    "reference-2-2": {
+      "file": "assets/reference-2-2.png"
+    },
+    "reference-3-0": {
+      "file": "assets/reference-3-0.png"
+    },
+    "reference-3-2": {
+      "file": "assets/reference-3-2.png"
+    },
+    "reference-4-1": {
+      "file": "assets/reference-4-1.png"
+    },
+    "reference-4-3": {
+      "file": "assets/reference-4-3.png"
+    },
+    "reference-5-1": {
+      "file": "assets/reference-5-1.png"
+    },
+    "reference-5-4": {
+      "file": "assets/reference-5-4.png"
+    },
+    "result-0": {
+      "file": "assets/result-0.png"
+    },
+    "result-1": {
+      "file": "assets/result-1.png"
+    },
+    "result-2": {
+      "file": "assets/result-2.png"
+    },
+    "result-3": {
+      "file": "assets/result-3.png"
+    },
+    "result-4": {
+      "file": "assets/result-4.png"
+    },
+    "same-result-addition": {
+      "file": "assets/same-result-addition.png"
+    },
+    "same-result-subtraction": {
+      "file": "assets/same-result-subtraction.png"
+    },
+    "sequence-four": {
+      "file": "assets/sequence-four.png"
+    },
+    "sequence-three": {
+      "file": "assets/sequence-three.png"
+    },
+    "sequence-two": {
+      "file": "assets/sequence-two.png"
+    },
+    "sort-four-one": {
+      "file": "assets/sort-four-one.png"
+    },
+    "sort-four-two": {
+      "file": "assets/sort-four-two.png"
+    },
+    "story-craft-paper": {
+      "file": "assets/story-craft-paper.png"
+    },
+    "story-paper-remaining": {
+      "file": "assets/story-paper-remaining.png"
+    },
+    "story-pinwheel-original": {
+      "file": "assets/story-pinwheel-original.png"
+    },
+    "story-pinwheel-remaining": {
+      "file": "assets/story-pinwheel-remaining.png"
+    },
+    "zero-all-taken": {
+      "file": "assets/zero-all-taken.png"
+    },
+    "zero-none-taken": {
+      "file": "assets/zero-none-taken.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "story",
+      "title": "篮里还剩几只风车？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "篮里还剩几只风车？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "story-pinwheel-original",
+        "right_picture": "story-pinwheel-remaining",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左边篮子。原来有五只风车。"
+        },
+        {
+          "say": "从一端挨个数，数过的不要再数。"
+        },
+        {
+          "say": "数到五，记住这个数说的是原来。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看右边。拿走的三只画了红线。"
+        },
+        {
+          "say": "它们原来也在篮里，现在不算在剩下的数里。"
+        },
+        {
+          "say": "没划线的是还在篮里的风车。"
+        },
+        {
+          "say": "只数这两只，得到还剩两只。"
+        }
+      ]
+    },
+    {
+      "key": "blocks",
+      "title": "用方块记下来",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "用方块记下来",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "blocks-original",
+        "right_picture": "blocks-three-away",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边画五块积木，和原有的风车一样多。"
+        },
+        {
+          "say": "一个方块配一只风车，不能漏掉哪一只。"
+        },
+        {
+          "say": "五块都保存在图里，方便看清原来的数。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图给拿走的三块画了斜线。"
+        },
+        {
+          "say": "划过的是拿走的份，还剩下的是没划过的份。"
+        },
+        {
+          "say": "从左边数没划线的方块，一、二。"
+        },
+        {
+          "say": "积木帮我们记住原有、拿走和剩下这三个数。"
+        }
+      ]
+    },
+    {
+      "key": "formula",
+      "title": "这个减法算式怎样读？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "这个减法算式怎样读？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "blocks-three-away",
+        "right_picture": "main-formula",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "红线划掉三块，没有划掉的两块还在。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "对照右边的算式。减号前的五是被减数，表示原有五块。"
+        },
+        {
+          "say": "减号表示从原有量里去掉一些。"
+        },
+        {
+          "say": "减号后的三是减数，表示拿走三块。"
+        },
+        {
+          "say": "等号后的二是差，表示还剩两块。"
+        },
+        {
+          "say": "这道算式读作五减三等于二。"
+        }
+      ]
+    },
+    {
+      "key": "marbles",
+      "title": "配给还剩的数",
+      "type": "interactive",
+      "widgetType": "phaser",
+      "page": "marbles",
+      "startImage": "game-marbles-background",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#marbles-reference"
+        },
+        {
+          "say": "上面左边的方块图里，原来有两块，划去一块。"
+        },
+        {
+          "say": "还有一块没划去。先找标着一的靶。"
+        },
+        {
+          "say": "左键和右键能调整方向。按右上方的发射键，选对应的靶。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才配成的是还剩一块的图。现在左边出现另一张卡。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "换到你的第一关。看左图算还剩几块，再瞄准发射。"
+        },
+        {
+          "say": "如果没配上，先找没划线的方块数。"
+        },
+        {
+          "say": "先数没划线的方块。"
+        },
+        {
+          "say": "记住剩下的数，再对准对应的靶发射。"
+        },
+        {
+          "say": "刚才那张图已配上了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "marbles-11",
+        "help": "marbles-12",
+        "praise": "marbles-13"
+      }
+    },
+    {
+      "key": "line-start",
+      "title": "数线从哪里退？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "数线从哪里退？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "line-three-start",
+        "right_picture": "line-three-back-one",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左边数线，往右一个数比前一个大一。"
+        },
+        {
+          "say": "绿点落在三上，三是我们要开始的数。"
+        },
+        {
+          "say": "只有起点，没有箭头，还没有往回一步。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图也从三开始。从起点沿箭头往左。"
+        },
+        {
+          "say": "箭头停在二。三到二正好跨一个刻格。"
+        },
+        {
+          "say": "这一步只记二。不能把起点三也数作一步。"
+        },
+        {
+          "say": "走过几格，表示从原有数里去掉几个。"
+        }
+      ]
+    },
+    {
+      "key": "line-result",
+      "title": "退两格到哪里？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "退两格到哪里？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "line-three-back-two",
+        "right_picture": "line-two-forward-two",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图的绿点在三。要从三去掉两个。"
+        },
+        {
+          "say": "第一支箭头从三到二，跨了一个格。"
+        },
+        {
+          "say": "第二支箭头从二到一，又跨了一个格。"
+        },
+        {
+          "say": "到了一就停。三减二的差是一。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图绿点在二。箭头朝右，方向不同。"
+        },
+        {
+          "say": "先到三，再到四，也是一格一格地数。"
+        },
+        {
+          "say": "添上几个向右数几步，去掉几个向左数几步。"
+        }
+      ]
+    },
+    {
+      "key": "remaining-slots",
+      "title": "接完一串，还空几格？",
+      "type": "interactive",
+      "widgetType": "phaser",
+      "page": "remaining-slots",
+      "startImage": "game-maze-background",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#slots-left"
+        },
+        {
+          "say": "上方左篮原来有五个空位，先数清楚。"
+        },
+        {
+          "highlight": "#slots-bunch"
+        },
+        {
+          "say": "这串有三个果子。一次接住整串。"
+        },
+        {
+          "say": "选有足够空位的篮。先用左边的篮。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#slots-left"
+        },
+        {
+          "say": "左篮已有三个果子。没放果子的空位还剩两个。"
+        },
+        {
+          "say": "五个位置里已填三个，五减三等于二。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "换到你的第一关。先数篮位，再选篮接。"
+        },
+        {
+          "say": "用左右键对准，想换篮就按换篮键。"
+        },
+        {
+          "say": "如果篮位不够，用另一篮试一试。"
+        },
+        {
+          "say": "先数没放果子的空位，再选篮。"
+        },
+        {
+          "say": "看看哪些空位够，再接下一串。"
+        },
+        {
+          "say": "这一关的空位已经填完。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "remaining-slots-15",
+        "help": "remaining-slots-16",
+        "praise": "remaining-slots-17"
+      }
+    },
+    {
+      "key": "repeat",
+      "title": "再少一块，从几开始？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "再少一块，从几开始？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "sequence-three",
+        "right_picture": "sequence-two",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图还可以看出原来有四块积木。"
+        },
+        {
+          "say": "一条红斜线表示第一次去掉一块。"
+        },
+        {
+          "say": "数没有划线的方块，还剩一、二、三。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图多了一条斜线，表示又去掉一块。"
+        },
+        {
+          "say": "这一次是从刚才还剩的三块里去掉一块。"
+        },
+        {
+          "say": "数没有划线的方块，现在只有两块留下。"
+        },
+        {
+          "say": "两次都减一，第二次的起数却换成了三。"
+        }
+      ]
+    },
+    {
+      "key": "zero",
+      "title": "减掉零，还是剩下零？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "减掉零，还是剩下零？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "zero-none-taken",
+        "right_picture": "zero-all-taken",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边盒子装了两颗。两颗都没有划线。"
+        },
+        {
+          "say": "没有拿走，去掉的数量就是零。"
+        },
+        {
+          "say": "两颗都留在原来的盒子里，差还是二。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边原来也装了两颗，但是两颗都划掉了。"
+        },
+        {
+          "say": "这回去掉的数量是二，所以没有剩下一颗。"
+        },
+        {
+          "say": "拿走零个，原有的数不变。"
+        },
+        {
+          "say": "所有的都拿走了，剩下的数才是零。"
+        }
+      ]
+    },
+    {
+      "key": "organize",
+      "title": "算式怎样排有规律？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "算式怎样排有规律？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "sort-four-one",
+        "right_picture": "sort-four-two",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边算式第一个数是四，从四开始。"
+        },
+        {
+          "say": "左边去掉一个，再数剩下的，剩下三。"
+        },
+        {
+          "say": "去掉一个也可以从四向左倒数一格。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边也从四开始，但这里去掉了两个。"
+        },
+        {
+          "say": "从同一个数开始，多去一个，剩下的就少一个。"
+        },
+        {
+          "say": "一张差是三，另一张差是二。"
+        },
+        {
+          "say": "可以把从同一个数开始的卡片顺排着比较。"
+        }
+      ]
+    },
+    {
+      "key": "same-result",
+      "title": "找得数相同的两张卡",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "找得数相同的两张卡",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "same-result-subtraction",
+        "right_picture": "same-result-addition",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边卡片写的是减法，从二开始去掉零。"
+        },
+        {
+          "say": "没有拿走，所以差还是二。"
+        },
+        {
+          "say": "看等号后面，那里写的正是差。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边把一个和一个合在一起，也是两个。"
+        },
+        {
+          "say": "这是加法。等号后面的二是和。"
+        },
+        {
+          "say": "这两道算式写法不同，都得到二。"
+        },
+        {
+          "say": "做整理时可以把得数相同的算式放进一组。"
+        }
+      ]
+    },
+    {
+      "key": "tell",
+      "title": "用新图讲减法",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "用新图讲减法",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "story-craft-paper",
+        "right_picture": "story-pinwheel-remaining",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "纸盒里原来放着五份手工纸。"
+        },
+        {
+          "say": "加红线的三份先前也在盒里，后来拿走了。"
+        },
+        {
+          "say": "看没划线的两份，就是剩下的。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图换成了风车。原来有五只，也去掉三只。"
+        },
+        {
+          "say": "不管是纸还是风车，都从五个里去掉三个。"
+        },
+        {
+          "say": "两幅图都能用五减三等于二来表示。"
+        },
+        {
+          "say": "你能给这个算式想一个新故事，讲给家长吗？"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "type": "quiz",
+      "title": "看图想一想",
+      "intro": [
+        "每一题先看图，听完再选。"
+      ],
+      "questions": [
+        {
+          "id": "original-quantity",
+          "question": "图里划掉一个。没有划掉以前，有几个？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-tray-three",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-tray-one",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-tray-two",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "红线划掉的和没划掉的原来都在盘里，一共有三个。",
+          "skill": "找原有量",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-prompt-one-away",
+            "alt": "本题图卡"
+          }
+        },
+        {
+          "id": "no-removal",
+          "question": "盒里有四颗，一个也没拿走。选还剩的图。",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-tray-empty",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-tray-four",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-tray-one",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "没拿走，就是少了零个。四颗都还在。",
+          "skill": "减零结果",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-four-original",
+            "alt": "本题图卡"
+          }
+        },
+        {
+          "id": "two-steps",
+          "question": "从五向左走两格。哪幅图和你走的一样？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-line-five-left-one",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-line-five-left-three",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-line-five-left-two",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "五是起点。先往左到四，再往左到三。正好两格。",
+          "skill": "从指定起点倒数",
+          "visual": {
+            "kind": "asset",
+            "image": "line-five-start-quiz",
+            "alt": "本题图卡"
+          }
+        },
+        {
+          "id": "all-removed",
+          "question": "三个都拿走了，盘里还剩几个？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-tray-one",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-tray-empty",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-tray-two",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "三个全拿走，盘里没有剩下任何一个，剩零个。",
+          "skill": "同数相减",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-all-shells-away",
+            "alt": "本题图卡"
+          }
+        },
+        {
+          "id": "which-story",
+          "question": "桌上五支彩笔，借出两支，还剩三支。选这个故事的算式图。",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-formula-five-two",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-formula-five-three",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-formula-three-two",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "原有五支，借走两支，五减二还剩三支。",
+          "skill": "用算式表示新的去掉故事",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-five-pencil-story",
+            "alt": "本题图卡"
+          }
+        }
+      ]
+    }
+  ]
+}

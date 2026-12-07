@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "mira.courseware.asset-sources.v1",
+  "source": "local compositions of unchanged approved ImageGen art",
+  "generator": {
+    "path": "diagrams.py",
+    "sha256": "5211e281537c22610e7950422696fdb5bba95795bd009e12d18bb755aace6556"
+  },
+  "assets": [
+    {
+      "assetKey": "role-urgent-and-surprised",
+      "path": "assets/role-urgent-and-surprised.png",
+      "sha256": "d18e9d7f2cc77f40f6806bb05f4cea47a13ed61509630cb684854ce2727ac748",
+      "inputs": [
+        {
+          "path": "assets/deer-asks.png",
+          "sha256": "83ae72db6b25022b95ba764c74f7c35c1408090cda5b3393449a107f50992b54"
+        },
+        {
+          "path": "assets/tiger-remembers.png",
+          "sha256": "14ba2e708c2f736413e0be2198fe05b87a180f4af9bbfc57f341a15defe297a5"
+        }
+      ],
+      "usedBy": [
+        "voices-in-the-forest"
+      ]
+    },
+    {
+      "assetKey": "role-understood",
+      "path": "assets/role-understood.png",
+      "sha256": "51ef5c2ffffca3b2b9f1c5c16783778d3076b887321ecde3ba334f641498894c",
+      "inputs": [
+        {
+          "path": "assets/everyone-arrives.png",
+          "sha256": "1ce3b345d958cec23d658a60bc3e3d93c17923a3b57ba31a5841ca86388f51a1"
+        },
+        {
+          "path": "assets/child-notifies.png",
+          "sha256": "41b66d615ce67fdfd3207d5cbf5929bcef6a6dd6afbcfcb26edd1bebe2a58ee0"
+        }
+      ],
+      "usedBy": [
+        "voices-in-the-forest"
+      ]
+    }
+  ]
+}

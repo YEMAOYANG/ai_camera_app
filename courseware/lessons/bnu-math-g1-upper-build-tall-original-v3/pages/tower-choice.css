@@ -1,0 +1,13 @@
+#tall-choice-rail { position:fixed; inset:0; z-index:4; pointer-events:none }
+#tall-choice-rail[hidden], #tall-choice-rail img[hidden] { display:none }
+#tall-choice-rail canvas { position:absolute; inset:0 }
+#tall-choice-rail img {
+  position:absolute;
+  width:72px;
+  height:48px;
+  box-sizing:border-box;
+  object-fit:contain;
+  border:1px solid #52604c;
+  border-radius:5px;
+  background:#fff1d5;
+}

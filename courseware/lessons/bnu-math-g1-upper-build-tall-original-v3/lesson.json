@@ -1,0 +1,1041 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "怎样搭得高",
+  "description": "认清八件物品，试着搭稳，再在同一平面比较高低。",
+  "grade": 1,
+  "images": {
+    "align-0": {
+      "file": "assets/align-0.png"
+    },
+    "align-1": {
+      "file": "assets/align-1.png"
+    },
+    "align-2": {
+      "file": "assets/align-2.png"
+    },
+    "base-0": {
+      "file": "assets/base-0.png"
+    },
+    "base-1": {
+      "file": "assets/base-1.png"
+    },
+    "base-2": {
+      "file": "assets/base-2.png"
+    },
+    "compare-align": {
+      "file": "assets/compare-align.png"
+    },
+    "compare-base": {
+      "file": "assets/compare-base.png"
+    },
+    "compare-high": {
+      "file": "assets/compare-high.png"
+    },
+    "compare-orient": {
+      "file": "assets/compare-orient.png"
+    },
+    "count-0": {
+      "file": "assets/count-0.png"
+    },
+    "count-1": {
+      "file": "assets/count-1.png"
+    },
+    "count-2": {
+      "file": "assets/count-2.png"
+    },
+    "eight": {
+      "file": "assets/eight.png"
+    },
+    "orient-0": {
+      "file": "assets/orient-0.png"
+    },
+    "orient-1": {
+      "file": "assets/orient-1.png"
+    },
+    "quiz-height-0": {
+      "file": "assets/quiz-height-0.png"
+    },
+    "quiz-height-1": {
+      "file": "assets/quiz-height-1.png"
+    },
+    "quiz-height-2": {
+      "file": "assets/quiz-height-2.png"
+    },
+    "quiz-turn-0": {
+      "file": "assets/quiz-turn-0.png"
+    },
+    "quiz-turn-1": {
+      "file": "assets/quiz-turn-1.png"
+    },
+    "quiz-turn-2": {
+      "file": "assets/quiz-turn-2.png"
+    },
+    "tower-2": {
+      "file": "assets/tower-2.png"
+    },
+    "tower-3": {
+      "file": "assets/tower-3.png"
+    },
+    "tower-4": {
+      "file": "assets/tower-4.png"
+    },
+    "tower-5": {
+      "file": "assets/tower-5.png"
+    },
+    "tower-6": {
+      "file": "assets/tower-6.png"
+    },
+    "tower-7": {
+      "file": "assets/tower-7.png"
+    },
+    "two-tries": {
+      "file": "assets/two-tries.png"
+    },
+    "quiz-base-0": {
+      "file": "assets/quiz-base-0.png"
+    },
+    "quiz-contact-2": {
+      "file": "assets/quiz-contact-2.png"
+    },
+    "quiz-base-1": {
+      "file": "assets/quiz-base-1.png"
+    },
+    "quiz-contact-1": {
+      "file": "assets/quiz-contact-1.png"
+    },
+    "quiz-contact-0": {
+      "file": "assets/quiz-contact-0.png"
+    },
+    "quiz-base-2": {
+      "file": "assets/quiz-base-2.png"
+    },
+    "bubble-craft": {
+      "file": "assets/bubble-craft.png"
+    },
+    "snake-head": {
+      "file": "assets/snake-head.png"
+    },
+    "bubble-workshop": {
+      "file": "assets/bubble-workshop.png"
+    },
+    "snake-workshop": {
+      "file": "assets/snake-workshop.png"
+    },
+    "bubble-cover": {
+      "file": "assets/bubble-cover.png"
+    },
+    "snake-cover": {
+      "file": "assets/snake-cover.png"
+    }
+  },
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "引导孩子观察形状和实际搭法，用一次改变说明为什么。"
+    }
+  },
+  "scenes": [
+    {
+      "key": "all-eight",
+      "type": "slide",
+      "title": "八件都用上",
+      "template": "picture-points",
+      "data": {
+        "title": "八件都用上",
+        "picture": "eight",
+        "points": [
+          "先看这组材料",
+          "一件也不留",
+          "放手后再看"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                32,
+                98,
+                936,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                40,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-2": {
+              "box": [
+                352,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-3": {
+              "box": [
+                664,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这里有三块长方体、两块正方体、两个圆柱和一个球。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "跟我从左往右点。上面四件，下面还有四件。"
+        },
+        {
+          "say": "两排合起来一共八件，等会儿就用这一组。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "拿一件，放一件。搭完看看桌边还有没有剩下的。"
+        },
+        {
+          "say": "只拿几件搭得很高，还没有完成这次挑战。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "手先轻轻松开，看看塔能不能自己站住。"
+        },
+        {
+          "say": "八件都用上又站得住，再和下一次比谁更高。"
+        }
+      ]
+    },
+    {
+      "key": "base",
+      "type": "slide",
+      "title": "哪一块放最下面",
+      "template": "picture-points",
+      "data": {
+        "title": "哪一块放最下面",
+        "picture": "compare-base",
+        "points": [
+          "比一比底面",
+          "看球会不会滚",
+          "换一块再试"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                32,
+                98,
+                936,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                40,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-2": {
+              "box": [
+                352,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-3": {
+              "box": [
+                664,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "从左往右看：宽盒子、桌上的球、把球放进托里的样子。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看盒子贴住桌面的那一片，宽宽的，平平的。"
+        },
+        {
+          "say": "先用这样的盒子托住上边的积木，再看能否站稳。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "球在平桌上容易滚。把它直接垫在下面，上边会晃。"
+        },
+        {
+          "say": "所以这两件里，先试用左边的盒子做底座。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "看最右边，球坐在托的凹口里，两侧边挡住了它。"
+        },
+        {
+          "say": "摆好以后看看每一件是否站住，别只看塔顶有多高。"
+        }
+      ]
+    },
+    {
+      "key": "contact",
+      "type": "slide",
+      "title": "对齐再放手",
+      "template": "picture-points",
+      "data": {
+        "title": "对齐再放手",
+        "picture": "compare-align",
+        "points": [
+          "看上下接触处",
+          "对照偏出去的塔",
+          "推回中间再试"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                32,
+                98,
+                936,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                40,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-2": {
+              "box": [
+                352,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-3": {
+              "box": [
+                664,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左右两塔用了同样三件，这次只看它们怎样压在一起。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边上面两件都落在下层中间。"
+        },
+        {
+          "say": "一块一块往上看，上下都有实实在在贴住的地方。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右边的中间一块偏出底座，上面那块又向外偏。"
+        },
+        {
+          "say": "放手前看到它往一边斜，就先扶住，别再往上加。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "把偏出去的那层轻轻推回底座中间，再放手看看。"
+        },
+        {
+          "say": "这一招只改位置，积木还是原来那三件。"
+        }
+      ]
+    },
+    {
+      "key": "orientation",
+      "type": "slide",
+      "title": "同一块转个方向",
+      "template": "picture-points",
+      "data": {
+        "title": "同一块转个方向",
+        "picture": "compare-orient",
+        "points": [
+          "看同一个长方体",
+          "换一面接桌",
+          "先试它站不站得住"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                32,
+                98,
+                936,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                40,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-2": {
+              "box": [
+                352,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-3": {
+              "box": [
+                664,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两边都是同样的长盒子，比较时底下放在一样高的桌面上。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先看左边。盒子的长边顺着桌面，看起来又长又矮。"
+        },
+        {
+          "say": "往上量，要从盒子碰到桌面的底下看到最高处。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再看右边，原来的长边转到竖直方向，盒顶更高了。"
+        },
+        {
+          "say": "换了摆法还是同一件积木，件数没有增加。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "右边接桌的那一面也变窄了。要试试它会不会晃。"
+        },
+        {
+          "say": "放稳了再接着搭，如果晃，就换一种放法。"
+        }
+      ]
+    },
+    {
+      "key": "same-floor",
+      "type": "slide",
+      "title": "从同一处比高",
+      "template": "picture-points",
+      "data": {
+        "title": "从同一处比高",
+        "picture": "compare-high",
+        "points": [
+          "从同一条地面看",
+          "只到最上端",
+          "比较哪个更高"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                32,
+                98,
+                936,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                40,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-2": {
+              "box": [
+                352,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-3": {
+              "box": [
+                664,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "比一比两座模型的高低。图中每座塔都是一个完整的模型。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "用手沿着下面那条线找一找，两座模型从这里开始。"
+        },
+        {
+          "say": "要是把一座挪上盒子再比，就换了起点，不公平。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "眼睛从同一条线往上走，到各自最上边时停一停。"
+        },
+        {
+          "say": "右边的顶端比左边更靠上，所以右边的塔更高。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "这里比的是底到顶的高度，不用数有几块。"
+        },
+        {
+          "say": "轮到你比真实作品时，先把两个底放在同一个平面上。"
+        }
+      ]
+    },
+    {
+      "key": "tower-choice",
+      "type": "interactive",
+      "title": "吹泡泡选摆法",
+      "page": "tower-choice",
+      "widgetType": "courseware",
+      "startImage": "bubble-cover",
+      "script": [
+        {
+          "say": "听清任务，再开船吹泡泡，把泡泡送到合适的图上。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "这是你要开的小船。按两侧的方向键，它就向左或向右。"
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "这次找适合放最下面的材料。看哪样东西贴住桌面的地方平。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "宽盒子有平的大底面，球放在平桌上容易滚。"
+        },
+        {
+          "say": "先把船挪到宽盒子下方，再按发射，让泡泡往上飞。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "泡泡碰到了宽盒子的图，这一步就成功了。"
+        },
+        {
+          "say": "轮到你了，从头听口令，再找出合适的图片。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "找底面宽又平、适合先放下的一件。"
+        },
+        {
+          "say": "找上下对齐的一座塔。"
+        },
+        {
+          "say": "同样的长盒子，找让它变高的摆法。"
+        },
+        {
+          "say": "先松开方向键。看看这些图，哪一张符合刚才的要求。"
+        },
+        {
+          "say": "重听口令，认清图，再把船开到它下方。"
+        },
+        {
+          "say": "这一关的图都找到了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "base-cue": "tower-choice-14",
+        "align-cue": "tower-choice-15",
+        "turn-cue": "tower-choice-16",
+        "choice-hint": "tower-choice-17",
+        "choice-help": "tower-choice-18",
+        "choice-praise": "tower-choice-19"
+      }
+    },
+    {
+      "key": "height-route",
+      "type": "interactive",
+      "title": "带小蛇找更高的塔",
+      "page": "height-route",
+      "widgetType": "courseware",
+      "startImage": "snake-cover",
+      "script": [
+        {
+          "say": "你要用方向键带小蛇走格子，让它到比旁边参考塔更高的塔旁。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "上方小条最左边，是这一轮拿来比高的塔。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "上方小条把参考塔和可选塔画在同样高的起点上。"
+        },
+        {
+          "say": "找到顶端高过参考塔的那一座，再找同色圆点。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "从小蛇头边的格子出发，按方向键向刚找到的塔转过去。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "上方最左边现在是刚找到的高塔。下一步跟它比。"
+        },
+        {
+          "say": "现在你走第一步。以后每到一座，都得跟新出现的参考塔比。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "从同一条底线往上看，带小蛇去比参考塔更高的一座。"
+        },
+        {
+          "say": "如果没有长大，停下来再看哪个塔顶更高。"
+        },
+        {
+          "say": "找上面图下的小圆点，再在格子里找同色圆点。"
+        },
+        {
+          "say": "这一路每座新塔都比刚才那座高。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "height-cue": "height-route-14",
+        "height-hint": "height-route-15",
+        "height-help": "height-route-16",
+        "height-praise": "height-route-17"
+      }
+    },
+    {
+      "key": "picture-quiz",
+      "type": "quiz",
+      "title": "看图试一试",
+      "intro": [
+        "听清问题。三张图都看看，再选一张。"
+      ],
+      "questions": [
+        {
+          "id": "all_eight_used",
+          "skill": "all_eight_used",
+          "question": "要拿八件积木来搭，哪一张里的材料够用？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二张从上排四件接着数下排四件，一共八件。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "count-0",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "count-1",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "count-2",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "stable_base",
+          "skill": "stable_base",
+          "question": "作为小塔的底座，哪一件平放时，和桌子贴得又宽又平？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "第三张的盒底宽而平；球会滚，另一个圆柱的底面更小。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-base-0",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-base-1",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-base-2",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "aligned_contact",
+          "skill": "aligned_contact",
+          "question": "哪张图里，上面的积木放在下一块的中间？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "第一张每一层都放在下一块的中间，两侧没有偏移。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-contact-0",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-contact-1",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-contact-2",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "same_floor_taller",
+          "skill": "same_floor_taller",
+          "question": "每张图下的小短线都标了一座塔。哪张标的是更高的塔？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "第一张标了右塔。两座从同一个平面起，右边的顶更高。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-height-0",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-height-1",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-height-2",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "orientation_change",
+          "skill": "orientation_change",
+          "question": "图里的盒子从左边摆成右边。哪张图里，盒子变高了？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "第三张左边长边横着，右边长边竖着，右边的顶更高。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-turn-0",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-turn-1",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-turn-2",
+                "alt": "3号图"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "try-again",
+      "type": "slide",
+      "title": "用同样八件试两次",
+      "template": "picture-points",
+      "data": {
+        "title": "用同样八件试两次",
+        "picture": "two-tries",
+        "points": [
+          "先搭一次",
+          "只改一个地方",
+          "和家人比一比"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                32,
+                98,
+                936,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                40,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-2": {
+              "box": [
+                352,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-3": {
+              "box": [
+                664,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两塔各用了八件。看右边的小窗，球就坐在顶部凹口里。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "在平桌上拿一组八件，先全用上搭一次。"
+        },
+        {
+          "say": "用宽平的件当底座，每次放好都看上下接得稳不稳。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "左边的蓝色长方体放平。右边用同一件立起来。"
+        },
+        {
+          "say": "你也选一个地方改一改，试试放手后能不能站住。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "两次都用齐又站稳，就从同一个桌面比最高处。"
+        },
+        {
+          "say": "告诉家人你改了什么，有没有站稳，是不是更高。"
+        }
+      ]
+    }
+  ]
+}

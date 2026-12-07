@@ -1,0 +1,14 @@
+.cargo-evidence-rail { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.cargo-evidence-rail[hidden] { display: none; }
+.cargo-evidence-rail canvas { position: absolute; inset: 0; }
+.cargo-evidence-rail img {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  border: 2px solid #fff3d7;
+  border-radius: 6px;
+  background: #fff3d7;
+  object-fit: contain;
+}
+#cargo-rail-carried { border-color: #284c41; }

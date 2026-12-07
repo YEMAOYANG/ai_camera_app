@@ -1,0 +1,36 @@
+#counting-visual {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+#counting-visual[hidden] { display: none; }
+.delivery-ordinal-station {
+  position: absolute;
+  width: 26px;
+  height: 24px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+.delivery-ordinal-flag {
+  position: absolute;
+  width: 4px;
+  height: 20px;
+  background: #354d41;
+  border-radius: 2px;
+}
+.delivery-ordinal-flag::after {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  width: 15px;
+  height: 13px;
+  background: #b73b25;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  content: "";
+}
+.delivery-ordinal-flag.right::after {
+  left: auto;
+  right: 2px;
+  transform: scaleX(-1);
+}

@@ -1,0 +1,18 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "courseware/lessons/fltrp-g1-lower-review-module-unit-two-author-recovered-v1/pages/feature-bubbles.html",
+          "courseware/lessons/fltrp-g1-lower-review-module-unit-two-author-recovered-v1/pages/picture-route.html"
+        ],
+        "createdAt": "2026-11-30T04:14:13.118Z",
+        "reason": "Agent verified: review-earned figure starts hidden; CSS forces hidden display:none; JS assigns a real bound icons[token] src before unhiding. Source templates are compiled with registered image bindings; no empty-src image is shown. Scope only these two dynamic-result template files; runtime image checks remain required."
+      }
+    ]
+  }
+}

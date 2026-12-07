@@ -1,0 +1,118 @@
+{
+  "authorModel": "gpt-6.2-sol",
+  "role": "original_v1_author",
+  "reasoningEffort": "low",
+  "trace": {
+    "path": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a24632-1003-7981-a3a0-e2eece1f3e9e",
+    "lessonWritingCallId": "call_619a8bf8f6494641959729aab308d256",
+    "sourceWriteCalls": {
+      "notes": {
+        "callId": "call_5993b50827f54f37b892e9ba5e3206ee",
+        "ordinal": 20360,
+        "rawLine": 20361,
+        "rawLineSha256": "107056716806a0ed1982e20753fa03a9b48e5cdd5d6b6a8fe96dc1351252ec71",
+        "turnContext": {
+          "turnId": "01a24632-1003-7981-a3a0-e2eece1f3e9e",
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "rawLine": 19909,
+          "rawLineSha256": "f851e033dd20930acd3d5330b8c0ec15b8435b70ac13d03d5f532cdf64c33936"
+        }
+      },
+      "original": {
+        "callId": "call_619a8bf8f6494641959729aab308d256",
+        "ordinal": 20167,
+        "rawLine": 20168,
+        "rawLineSha256": "0381e919f42b05cf7ecb91a577d32f58f396230c831ab067a924544a35e98f33",
+        "turnContext": {
+          "turnId": "01a24632-1003-7981-a3a0-e2eece1f3e9e",
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "rawLine": 19909,
+          "rawLineSha256": "f851e033dd20930acd3d5330b8c0ec15b8435b70ac13d03d5f532cdf64c33936"
+        }
+      },
+      "game-source": {
+        "callId": "call_1f191ecde4634bd6b6fdc1cb4bc0dc5e",
+        "ordinal": 20233,
+        "rawLine": 20234,
+        "rawLineSha256": "9cdacd9b627a1ea8e96a5d0f62864a69eb36c831415843262cf56dd662c2769b",
+        "turnContext": {
+          "turnId": "01a24632-1003-7981-a3a0-e2eece1f3e9e",
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "rawLine": 19909,
+          "rawLineSha256": "f851e033dd20930acd3d5330b8c0ec15b8435b70ac13d03d5f532cdf64c33936"
+        }
+      },
+      "initial-review-corrections": {
+        "callId": "call_d5e95537046845ad8ba702f26bd6c29f",
+        "ordinal": 20255,
+        "rawLine": 20256,
+        "rawLineSha256": "5cfc6e44a32322d5f642b7ce61b7173b2cfe5d7b459d19c820e9c48c238cd63a",
+        "turnContext": {
+          "turnId": "01a24632-1003-7981-a3a0-e2eece1f3e9e",
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "rawLine": 19909,
+          "rawLineSha256": "f851e033dd20930acd3d5330b8c0ec15b8435b70ac13d03d5f532cdf64c33936"
+        }
+      },
+      "diagram-source": {
+        "callId": "call_492eff94ea314a568c047ace03d01e1b",
+        "ordinal": 20269,
+        "rawLine": 20270,
+        "rawLineSha256": "b9301d8fe32d2db4040e396c79386689971d9deeb55b78fea0089cf157645c06",
+        "turnContext": {
+          "turnId": "01a24632-1003-7981-a3a0-e2eece1f3e9e",
+          "model": "gpt-6.2-sol",
+          "effort": "low",
+          "rawLine": 19909,
+          "rawLineSha256": "f851e033dd20930acd3d5330b8c0ec15b8435b70ac13d03d5f532cdf64c33936"
+        }
+      }
+    }
+  },
+  "sourceFiles": [
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-subtraction-within5-original-v2/lesson.json",
+      "sha256": "d004a4b3cbedbc3790f286e2ef53b13b175d1a6afd8542ed9f17a6835e6b69ec"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-subtraction-within5-original-v2/brief.json",
+      "sha256": "e589c6d571a70962482a84000b81183fcf977a3561cf701a46a488ce8699fd55"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-subtraction-within5-original-v2/official-notes.json",
+      "sha256": "98b5cbe5d7ece623ed2e27320b1d33999f1b52908e2ce123f2929727e16652ed"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-subtraction-within5-original-v2/render_diagrams.py",
+      "sha256": "0937f129dad203f9361b0109883f25d57e37acbc9728f3550d82fead53676ca8"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-subtraction-within5-original-v2/pages/match-tool-count.html",
+      "sha256": "8682d0d3a5c6162d629bbc612eecad4917717c8779d66e0ab95fc08034237873"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-subtraction-within5-original-v2/pages/match-tool-count.js",
+      "sha256": "6818f9a0dcb07b434725e9e5ca22a3e47045e14b7bfa22d8dc1ecd029ec2fa39"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-subtraction-within5-original-v2/pages/pack-workshop.html",
+      "sha256": "8682d0d3a5c6162d629bbc612eecad4917717c8779d66e0ab95fc08034237873"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-subtraction-within5-original-v2/pages/pack-workshop.js",
+      "sha256": "0dfd40b7a88c248112e5950fcf5e72796021674dae461bfd90a97add3f8aa17d"
+    }
+  ],
+  "independentTextReview": "Independent gpt-6.1-terra assessed text; author made original corrections and prepared all source. This preflight is not G7.",
+  "v2DiagramRepair": {
+    "priorAuthorshipSha256": "d2faceb8ea10848e8964373cd701fc326bb23e27278011904ad694f48565ee8e",
+    "priorGamesRawSha256": "3e65c9a1c73758bd773129702eeb08a38641f9c7b5585152da44a4ed2c8c2e09",
+    "priorSlideRawSha256": "b19070060ef9ac21ae211225001dd6ec2a1ba0eb4bf717f5eff6cecdb1177cea",
+    "reason": "在前后实物图中使用分支明确原量去向；第三个等量方案新增转移方向。原教材/台词/游戏/题图均未改。"
+  }
+}

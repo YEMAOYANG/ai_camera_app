@@ -1,0 +1,27 @@
+#activity-evidence {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2;
+}
+#activity-evidence[hidden], .paired-tile[hidden], .paired-link[hidden] { display: none; }
+.paired-tile {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 27px;
+  border-radius: 4px;
+  border: 1px solid #62766c;
+  background: #fffbed;
+  box-sizing: border-box;
+}
+.paired-tile img { width: 24px; height: 23px; object-fit: contain; }
+.paired-tile[data-used="true"] { background: #f6f0e4; border-style: dashed; }
+.paired-tile[data-used="true"] img { visibility: hidden; }
+.paired-link {
+  position: fixed;
+  width: 1px;
+  background: #8ca796;
+  opacity: .65;
+}

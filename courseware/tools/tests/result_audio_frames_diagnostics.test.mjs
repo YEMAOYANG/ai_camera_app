@@ -106,6 +106,21 @@ test('clock diagnostics retain only nearby actual samples without shifting compo
     assert.equal(result.frames[1].ms, 1020);
 }));
 
+test('the independent result screenshot cannot change the selected original compositor pair', () => workspace(async () => {
+  const compositor = { frames: [frame(960), frame(1040)] };
+  const result = await saveResultAudioFrames(classroom, { id: 'pair-first' }, recording, compositor, {
+    ...observation('pair-first'),
+    async captureVisual(onset) {
+      assert.equal(onset, 1000);
+      compositor.frames.push(frame(982), frame(995));
+      return { passed: true };
+    },
+  });
+  assert.deepEqual(result.frames.map(item => item.ms), [960, 1040]);
+  assert.equal(result.visualAtOnset.passed, true);
+  assert.equal(result.passed, false);
+}));
+
 test('the sampler counts rejected metadata, nonincreasing timestamps and ring eviction without synthesizing frames', async () => {
   let receive;
   const calls = [];

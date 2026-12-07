@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "mira.courseware.source-authorship.v1",
+  "stage": "original-offline-design",
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "currentAuthor": {
+    "agent": "/root/snow_painters",
+    "model": "gpt-6.2-sol",
+    "actualTurnContext": {
+      "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+      "turnId": "01a22c28-e550-7132-8c05-f1f66283d5f6",
+      "timestamp": "2026-11-30T11:13:27.419Z",
+      "rawLineSha256WithLF": "8e68fff5568434afc79e202922a6804317d5bb57b8f774fee82806ee186e2599"
+    }
+  },
+  "historicalReuse": {
+    "enabled": false,
+    "sourceNode": "u5-l5",
+    "sourceContentKey": "11bfb7ab0805147cf8c7e3e3c9e6357e642c96f494c9fe9986d02f51d601883b",
+    "why": "仅见旧版发布键；工作坊作者模型和 PCM 对应未核实。无沿用。"
+  },
+  "sourceInputRefs": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/official-notes.json",
+      "sha256": "026fa1424c9deceedc6d89fd314eca23d1cfce83445a7e68dfc9956623033518"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/brief.json",
+      "sha256": "9d08cbd00aaf14dcb2e4c5bbaca559e78bdc6ce4adb07bc3bc2571f71ba9183d"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/lesson.json",
+      "sha256": "1e3e8d181d1e55442e6a946c45215918259a66ab8b8cd4a649ec8aae73421779"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-bubbles.html",
+      "sha256": "f2053d49bb254d174bd51fcb02ee199ef5fe99c900c519903099c03b66eea353"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-bubbles.js",
+      "sha256": "3d37d5207d4bd90d71c71389504e44c116f69f7575149ae32146e8b4b2c50cbf"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-depot.html",
+      "sha256": "f2053d49bb254d174bd51fcb02ee199ef5fe99c900c519903099c03b66eea353"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-depot.js",
+      "sha256": "c3d8495e6f3c64640afc25ca74c58e34e0c31bff9c38bb46cb69cb635ebc0c40"
+    }
+  ],
+  "additionalAuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22c2b-7d6c-7da1-9dc2-600b0850f137",
+    "timestamp": "2026-11-30T11:16:17.450Z",
+    "rawLineSha256WithLF": "49a90b76ee9e78b4da660fdd4f347eebfab7b7bff57be40759f18bc9409cd23a",
+    "scope": "原创教学源、游戏数据和看图小检查。"
+  },
+  "successor": {
+    "teachingRevision": "4",
+    "precedingSourceAuthorshipSha256": "a563587cf36c859291c93437ecca324457779a65c2a32ca24155858c38abce22",
+    "scope": "Localized quiz labels and official reference grounding; code typography of six textbook word pairs, all approved artwork and stock game rules preserved.",
+    "currentSourcePins": {
+      "lesson.json": "7cf5a1ad07f61f69ef5d8b5428b5a35d438b28c2578e1ab43f81a314a622b371",
+      "brief.json": "93a26d3767363ac0127619557d3000231cf5ed9bb3fc6ecbbcfec84809ad59b5",
+      "official-notes.json": "026fa1424c9deceedc6d89fd314eca23d1cfce83445a7e68dfc9956623033518",
+      "art/render_diagrams.py": "c41508d4d7ed72ff3cca329726703d41f061eff039acf944e0cf5df5961b6087",
+      "assets/opposites.png": "2175fc8941d43e8a76f5fbd5e2ded00dfdb926d636619625babe395d3113c8eb",
+      "pages/garden-five-bubbles.css": "18f7b58d76f0f213389d80d0032c616540c34301931e42248f99e73d26433d35",
+      "pages/garden-five-bubbles.html": "0eca02f6709da424075a94fa55bb95bcb15745eb4df8111e3b4eba71192a876f",
+      "pages/garden-five-bubbles.js": "fd4b854ec2ff948ecbfed6ce381f07448a1033e6ab6d289bea97c95c8cb253d7",
+      "pages/garden-five-depot.css": "f7beee6f31887202b1fef563b0edd3b52c99dc3f8602f81c9a58709121d72da6",
+      "pages/garden-five-depot.html": "71a4672bb3f939f3e23c3f1ce7a021bd0defb153b3696a4573bb70ebc93cefb1",
+      "pages/garden-five-depot.js": "3ca52043f7fd281010e89f128674cff179bed650f7d8e561f071d72193f9a54d"
+    },
+    "diagramFontSha256": "dd2f0628d302f322a2e9c3cf3253d5e73f418275e1f1421c84a7c65ce5a87777",
+    "diagramPriorImageSha256": "87c18aa8416735a5f9c8361184047c886d2e07f9965c5abb0a0b22f8b055e8e4"
+  }
+}

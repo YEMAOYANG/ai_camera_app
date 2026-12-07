@@ -1,0 +1,363 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "动物王国开大会",
+  "binding": {
+    "editionId": "pep-54-chinese-g1-lower-2022-standard",
+    "revisionId": "directory-f86410d4c55a777d77e310cc",
+    "nodeId": "baebcf86-8e6e-4f76-bac8-691cf40d3c67",
+    "unitId": "ddcac322-28ac-4353-aede-935434475bba",
+    "classHours": []
+  },
+  "scenario": "森林广播站的四回通知，听众先追问没听清的日子、钟点和地方，再拿自己的一件活动试说。",
+  "goals": [
+    "沿故事说清四回通知先后，解释前三回各缺什么、第四回为何准时到场，分清每回又喊十遍。",
+    "根据人物动作、问号和感叹号练分角色朗读，说明狐狸、大灰狼、梅花鹿为什么追问。",
+    "在课文语境认读十四个字（含呼），观察七个写字的结构、笔顺及关键笔，纸笔结果请大人核看。",
+    "联系新情境说清哪天、几点、地点和做什么，转述后发现遗漏并补全。"
+  ],
+  "goalSources": [
+    {
+      "goal": 1,
+      "source": "targetTextbook",
+      "printedPages": [
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ]
+    },
+    {
+      "goal": 2,
+      "source": "targetTextbook",
+      "printedPages": [
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ]
+    },
+    {
+      "goal": 3,
+      "source": "targetTextbook",
+      "printedPages": [
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ]
+    },
+    {
+      "goal": 4,
+      "source": "targetTextbook",
+      "printedPages": [
+        84,
+        85,
+        86,
+        87,
+        88,
+        89
+      ]
+    }
+  ],
+  "pageSequence": [
+    {
+      "page": 1,
+      "key": "the-broadcast-station",
+      "type": "slide",
+      "concept": "谁来告诉大家",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 2,
+      "key": "which-day",
+      "type": "slide",
+      "concept": "狐狸要知道哪一天",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 3,
+      "key": "what-time",
+      "type": "slide",
+      "concept": "大灰狼要问几点",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 4,
+      "key": "which-place",
+      "type": "slide",
+      "concept": "梅花鹿要找会场",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 5,
+      "key": "they-all-arrive",
+      "type": "slide",
+      "concept": "为什么这次准时到了",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 6,
+      "key": "four-calls-or-ten",
+      "type": "slide",
+      "concept": "四条消息，每条喊十遍",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 7,
+      "key": "hop-through-the-story",
+      "type": "interactive",
+      "concept": "沿着故事往下跳",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 8,
+      "key": "voices-in-the-forest",
+      "type": "slide",
+      "concept": "把人物的心情读出来",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 9,
+      "key": "write-country-all",
+      "type": "slide",
+      "concept": "国的底横，都的右边",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 10,
+      "key": "write-hundred-and-dot",
+      "type": "slide",
+      "concept": "百的一横，点的四点",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 11,
+      "key": "write-listen-time",
+      "type": "slide",
+      "concept": "左右写好听和时",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 12,
+      "key": "write-woods",
+      "type": "slide",
+      "concept": "林的点和捺",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 13,
+      "key": "make-a-clear-message",
+      "type": "slide",
+      "concept": "替伙伴听通知",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 14,
+      "key": "sort-the-gaps",
+      "type": "slide",
+      "concept": "卡上空着的是哪件事",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 15,
+      "key": "sort-announcements",
+      "type": "interactive",
+      "concept": "让小车送对通知",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 16,
+      "key": "picture-quiz",
+      "type": "quiz",
+      "concept": "听明白，再选图",
+      "reference": "official-notes.json"
+    },
+    {
+      "page": 17,
+      "key": "tell-the-next-listener",
+      "type": "slide",
+      "concept": "把完整消息说回家",
+      "reference": "official-notes.json"
+    }
+  ],
+  "games": [
+    {
+      "page": "hop-through-the-story",
+      "template": "platformHop",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.platformHop",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "ordered_route",
+      "selection": "左右和跳跃控制真实落点，route 只允许按叙事顺序踩到事件台。开局顶部用固定的故事卷轴语义图，配老师说先后线索，避免复制当前正确图给孩子照着找。仅在模板规定的后续提示才亮目标。",
+      "levels": [
+        "宽台低速排老虎交代、狗熊发第一条、狐狸追问。",
+        "重新排第一轮追问、补明天、第二次大灰狼问几点。",
+        "排补八点、梅花鹿问地点、补广场、第四次成功，岔台放其他段事件。"
+      ],
+      "demo": "指角色、跳键和故事起因台，等第一张故事牌确认后讲起因，再清零交接。",
+      "teacherAnchors": [
+        "meeting-hop-listen",
+        "meeting-first-platform",
+        "game-player"
+      ]
+    },
+    {
+      "page": "sort-announcements",
+      "template": "sortingDepot",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "classification",
+      "selection": "推送有一处信息缺失或已经齐全的原创活动卡，items 与 docks 的 group 控制真实推入判定。画日期翻页、钟表、场景、完成图作为托盘样本；卡上有实义图片与清楚的空位，老师开关前逐条读消息，靠图可识别哪一项缺失。",
+      "levels": [
+        "两张活动卡，一张缺哪一天、一张缺几点，推到各自托盘。",
+        "三张消息，缺日期、缺地点、信息完整，加入柱边转弯。",
+        "四张园游或图书活动卡，日期、钟点、场地、齐全各一；绕柱推入，错误两次才提示。"
+      ],
+      "demo": "指出缺日期的卡和日历托盘，等首张成功入位再解释这次配对，随后清零交接。",
+      "teacherAnchors": [
+        "meeting-first-card",
+        "meeting-first-dock",
+        "game-player"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "notice-rounds",
+      "prompt": "哪张图表示前三条漏信息，第四条齐全？",
+      "skill": "four-announcements",
+      "position": 2,
+      "answer": "第四条才齐",
+      "rationale": "第一条就齐的图不合。最后还有空格的图也不合。前三条各有空格、第四条三格全有的图才符合。"
+    },
+    {
+      "id": "need-the-day",
+      "prompt": "上午十点在花坛种花。听的人还得问什么？",
+      "skill": "complete-message",
+      "position": 1,
+      "answer": "问哪天",
+      "rationale": "日历说哪天，钟表说几点，木台代表地点。话里已有上午十点和花坛，只缺日期。"
+    },
+    {
+      "id": "need-the-site",
+      "prompt": "明天下午三点来领戏票。还要问什么？",
+      "skill": "complete-message",
+      "position": 3,
+      "answer": "问地点",
+      "rationale": "哪天和几点都明确，听众还要知道去哪儿领戏票。"
+    },
+    {
+      "id": "deliver-clear-message",
+      "prompt": "哪张消息说清了何时、去哪儿做叶片拓印？",
+      "skill": "complete-message",
+      "position": 2,
+      "answer": "三项都齐",
+      "rationale": "图中日期、钟点和地点三格都有，后面的画表示去做叶片拓印。"
+    },
+    {
+      "id": "read-with-surprise",
+      "prompt": "听，哎呀！哪张图像刚想起漏了一件事？",
+      "skill": "read-in-role",
+      "position": 3,
+      "answer": "刚想起来",
+      "rationale": "扶着脑门、眼睛睁大的那幅表现突然想到，适合用带惊讶的语气。"
+    },
+    {
+      "id": "close-the-box",
+      "prompt": "国字的里面写好了。最后写哪一笔？",
+      "skill": "read-and-write",
+      "position": 1,
+      "answer": "底横封口",
+      "rationale": "先写框和里面的玉，最后用底横从左到右封住外框。"
+    }
+  ],
+  "afterClass": {
+    "familyTask": "成人陪孩子看纸书分角色朗读或复述。用家里一件新活动试发口头通知，请成人听后复述日期、钟点、地点和活动，再请成人看七个目标字的实际书写。",
+    "weeklyQuestionSource": [
+      "四轮通知与人物次序",
+      "辨通知日期、钟点、地点",
+      "角色语气与语境认字",
+      "规范笔画",
+      "完整通知迁移"
+    ],
+    "evidence": "线上只记操作和答题，角色朗读、实际书写和家庭口头通知均由成人观察，记待观察。"
+  },
+  "artAndLanguage": "按已批准画风绘森林广播站、五个角色与生活通知图，角色辨识不依赖颜色。字形和可读钟表精确画，时刻信息用准确的数字钟或核准的钟面。卡的日期、钟点、场地靠图与语音；非目标字遮住仍能玩。",
+  "officialNotesSha256": "3d838dbff7ad6e6bc69b4ea0f94f30efba23dc205fbf207ba9d6a7c672a36602",
+  "authoring": {
+    "model": "gpt-6.1-sol",
+    "agent": "/root/math_review_resume",
+    "context": {
+      "sessionFile": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-31-32-01a1fe17-2806-70f1-abc5-8ddc4049dac0.jsonl",
+      "line": 19145,
+      "timestamp": "2026-11-26T09:39:23.580Z",
+      "turnId": "01a21739-56ea-7240-843f-453cb90e243e",
+      "model": "gpt-6.1-sol",
+      "rawLineSha256": "f4911b724dbc5a5dfc86829f417cfa90bdfaed68f0774e66cb01129a9722de21"
+    },
+    "scope": "本目标官方笔记/简要稿/身份及两句呼字教学；149原句、6题保留gpt-6.2-sol原作者归属，不以本模型替换。",
+    "retainedOriginalAuthoring": {
+      "model": "gpt-6.2-sol",
+      "sessionId": "01a1f38f-56cf-73d2-a658-340c5c0546f7",
+      "turnId": "01a1f83c-bbcb-7421-a0de-ca9e45c0f4e8",
+      "scope": "V11整套台词、上下文引导、标题、互动口令、六题题干与解析按教材亲写。保留已登记原图与已批准游戏机制。",
+      "previousSource": {
+        "sha256": "396a5bdcef9085f6af4b9c64096fcb40ffd7310b2980e9fa64f33f1c284e8743",
+        "preservedIn": "courseware/lessons/pep-chinese-g1-lower-animal-kingdom-meeting-v10/lesson.json"
+      },
+      "priorVoiceUnknown": {
+        "originalLineId": "four-calls-or-ten-7",
+        "payloadSha256": "d66aebd1f3bc0cfbf30e65fc0b178692e020222b7f6df4f4ef297e574c34407f",
+        "responseSha256": "85f8913a827b13aba563b083a4f7d4614d147e291c4a4bed2ed2e35893801869",
+        "record": "owner-authorized-v7 原稿、原句、请求、响应均保全；V11整套独立重写，不复用该台词和语音。"
+      },
+      "revisionV12": {
+        "model": "gpt-6.2-sol",
+        "sessionId": "01a1f38f-56cf-73d2-a658-340c5c0546f7",
+        "turnId": "01a1f83c-bbcb-7421-a0de-ca9e45c0f4e8",
+        "parentSourceSha256": "d907ffc3818e410ac4ebc35486b1b78af8caea6d98ab2973663d41fa74a232af",
+        "parentReviewSha256": "a288eb7291220ffff2185934ca32f57b2936c89c06afad69b4823b744cc0f29e",
+        "speechActionIds": [
+          "which-day-4",
+          "what-time-11",
+          "what-time-12",
+          "hop-through-the-story-22",
+          "voices-in-the-forest-7",
+          "voices-in-the-forest-8",
+          "voices-in-the-forest-12",
+          "make-a-clear-message-4",
+          "sort-announcements-18",
+          "tell-the-next-listener-5"
+        ],
+        "scope": "把喊一遍、老虎告知和狗熊转告讲清，分清问会场与问路。给两个游戏提示覆盖真实各关，让听者能从口述听到上午，最后回顾每一回都把本回的同一条话喊十遍。沿用原题、原插画和游戏动作。"
+      }
+    }
+  },
+  "targetAdaptation": {
+    "source": {
+      "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-chinese-g1-lower-animal-kingdom-meeting-v12/lesson.json",
+      "sha256": "da172337be67eb1568fe5c66f4a1e12dfe445588dc2f9b41767e38577283ebb7",
+      "bytes": 40688
+    },
+    "newSpeechIds": [
+      "the-broadcast-station-15",
+      "the-broadcast-station-16"
+    ],
+    "pictureChange": "第一讲解页新增目标字呼喊要点，沿用已有情境图；其余当前原图与代码图先以真小屏准入再决定最窄呈现修订。",
+    "oneWorkedExample": "第二次只给明天时，不同动物可能上午或下午到；补上上午八点才能约同一时刻。前三回缺项依次追问，第四回说齐才准时到同地。",
+    "revision2": {
+      "change": "need-the-site/B accessibility description corrected from an absent afternoon sun to the actual generic round clock; no question, answer, explanation, picture, speech or game logic changed",
+      "parentLesson": {
+        "path": "/Users/sqcopenclaw/Desktop/ai_camera_app/courseware/lessons/pep-54-chinese-g1-lower-animal-kingdom-meeting-adapt-v1/lesson.json",
+        "sha256": "b5a3c8a6f45768dd25dd54e13ac4d5d4b316215ced871ee5a2fad54c1f61d7b6"
+      }
+    }
+  }
+}

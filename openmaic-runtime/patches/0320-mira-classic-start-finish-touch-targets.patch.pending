@@ -1,0 +1,568 @@
+diff --git a/lib/interactive/student-activity-controls.ts b/lib/interactive/student-activity-controls.ts
+--- a/lib/interactive/student-activity-controls.ts
++++ b/lib/interactive/student-activity-controls.ts
+@@ -4,6 +4,7 @@
+ import { CLASSROOM_TOUCH_CONTROL_SIZE } from '@/lib/ui/classroom-controls';
+ import { injectIntoDocumentHead } from '@/lib/utils/html-document';
+ import { fitGenUiViewport } from './logical-viewport';
++import { studentActivityCardActionsCss, studentActivityCardActionsScript } from './student-activity-card-actions';
+ 
+ export const SHORT_LANDSCAPE_QUERY = '(max-width: 640px) and (max-height: 380px) and (orientation: landscape)';
+ export const STUDENT_ACTIVITY_CONTROLS_MESSAGE = 'mira:student-activity-controls';
+@@ -137,6 +138,7 @@
+ const RAILS_ATTRIBUTE = 'data-mira-student-activity-rails';
+ const BUTTON_ATTRIBUTE = 'data-mira-student-activity-rail-button';
+ const shimStyle = `<style data-mira-student-activity-controls>
++  ${studentActivityCardActionsCss}
+   .arc-controls[${RAILS_ATTRIBUTE}] {
+     position: absolute; inset: 0; pointer-events: none;
+     --mira-classroom-secondary-size: ${TARGET}px;
+@@ -175,6 +177,8 @@
+   const styles = ['--mira-student-activity-button-left', '--mira-student-activity-button-top'];
+   let plan = null, mounted = null, frame = 0;
+ 
++  ${studentActivityCardActionsScript}
++
+   function move(bar, parent, before) {
+     const focus = bar.contains(document.activeElement) ? document.activeElement : null;
+     if (typeof parent.moveBefore === 'function' && bar.isConnected && parent.isConnected) {
+@@ -184,6 +188,7 @@
+   }
+ 
+   function restore() {
++    cardActions.restore();
+     if (!mounted) return;
+     const { canvas, bar, following, buttons, original } = mounted;
+     if (bar.parentNode === document.body && canvas.isConnected) {
+@@ -260,6 +265,7 @@
+       button.style.setProperty(styles[0], left + 'px');
+       button.style.setProperty(styles[1], top + 'px');
+     });
++    cardActions.sync(plan, canvas);
+   }
+ 
+   function schedule() {
+diff --git a/lib/interactive/student-activity-card-actions.ts b/lib/interactive/student-activity-card-actions.ts
+new file mode 100644
+--- /dev/null
++++ b/lib/interactive/student-activity-card-actions.ts
+@@ -0,0 +1,134 @@
++import { CLASSROOM_TOUCH_CONTROL_SIZE } from '@/lib/ui/classroom-controls';
++
++const TARGET = CLASSROOM_TOUCH_CONTROL_SIZE;
++const GAP = 8;
++
++// The certified Classic controls already reserve two columns on the left.
++// Their upper row is free; put the one visible ready/finish action there,
++// outside the scaled illustration and above music and teacher replay.
++export const studentActivityCardActionsCss = `
++  body > button[data-mira-student-activity-card-action] {
++    position: absolute;
++    left: var(--mira-student-card-left);
++    top: var(--mira-student-card-top);
++    width: ${TARGET * 2 + GAP}px !important;
++    min-width: ${TARGET}px !important;
++    max-width: ${TARGET * 2 + GAP}px !important;
++    --mira-classroom-primary-size: ${TARGET}px;
++    transform: none !important;
++    z-index: 21;
++  }
++`;
++
++/** Runs inside the existing authenticated controls adapter. It never clones
++ * a button or runs game callbacks; the original native click handler owns it. */
++export const studentActivityCardActionsScript = `
++  const cardActions = (() => {
++    const marker = 'data-mira-student-activity-card-action';
++    const ownedAttrs = [marker, 'data-mira-activity-control'];
++    const ownedStyles = ['--mira-student-card-left', '--mira-student-card-top', 'width'];
++    const candidates = [['ready', 'start-btn'], ['finish', 'btn-again']];
++    let current = null, observed = null;
++    const observer = typeof window.MutationObserver === 'function'
++      ? new window.MutationObserver(schedule) : null;
++
++    function restore() {
++      if (!current) return;
++      const {button, placeholder, attrs, styles, hadStyle} = current;
++      // innerHTML replacement destroys the old card's button too. Never
++      // resurrect that obsolete listener in a newly rendered finish card.
++      if (placeholder.parentNode) {
++        move(button, placeholder.parentNode, placeholder);
++        placeholder.remove();
++      } else if (button.parentNode === document.body) button.remove();
++      ownedAttrs.forEach((name, i) => {
++        if (attrs[i] === null) button.removeAttribute(name);
++        else button.setAttribute(name, attrs[i]);
++      });
++      ownedStyles.forEach((name, i) => {
++        const [value, priority] = styles[i];
++        if (value) button.style.setProperty(name, value, priority);
++        else button.style.removeProperty(name);
++      });
++      if (!hadStyle && !button.getAttribute('style')) button.removeAttribute('style');
++      current = null;
++    }
++
++    function visible(node, canvas) {
++      for (let parent = node; parent; parent = parent.parentElement) {
++        if (parent.hidden || parent.classList.contains('gone') || parent.classList.contains('hide')
++            || parent.getAttribute('aria-hidden') === 'true') return false;
++        const style = typeof window.getComputedStyle === 'function' ? window.getComputedStyle(parent) : parent.style;
++        if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse'
++            || style.opacity === '0') return false;
++        if (parent === canvas) return true;
++      }
++      return false;
++    }
++
++    function sync(plan, canvas) {
++      if (observed !== canvas) {
++        observer?.disconnect();
++        observer?.observe(canvas, {subtree:true, childList:true, attributes:true,
++          attributeFilter:['class','style','hidden','disabled','aria-hidden']});
++        observed = canvas;
++      }
++      if (current && (!current.placeholder.isConnected || current.overlay.parentElement !== canvas
++          || current.button.parentNode !== document.body || current.button.hidden
++          || !visible(current.overlay, canvas))) restore();
++      const overlays = candidates.flatMap(([overlayId, buttonId]) => {
++        const matches = canvas.querySelectorAll(':scope > #' + overlayId);
++        const overlay = matches.length === 1 ? matches[0] : null;
++        if (!overlay || !visible(overlay, canvas)) return [];
++        const cards = overlay.querySelectorAll(':scope > .card');
++        if (cards.length !== 1) return [];
++        const card = cards[0];
++        if (current?.overlay === overlay && current.card === card) return [current];
++        const buttons = card.querySelectorAll(':scope > button.btn.xl#' + buttonId);
++        if (buttons.length !== 1 || card.querySelectorAll('button').length !== 1) return [];
++        const button = buttons[0];
++        if ((button.hasAttribute('type') && button.type !== 'button') || button.closest('form')
++            || button.matches('[data-mira-picture-choice], [draggable="true"], [role="radio"]')
++            || button.hasAttribute(marker) || !visible(button, canvas)) return [];
++        return [{overlay, card, button}];
++      });
++      const left = plan.buttons[0].left;
++      const top = plan.buttons[0].top - ${TARGET + GAP};
++      if (overlays.length !== 1 || top < 6 || left < 6
++          || left + ${TARGET * 2 + GAP} > plan.canvas.left - ${GAP}) { restore(); return; }
++      const selected = overlays[0];
++      if (current && current !== selected) restore();
++      if (!current) {
++        const {button, card, overlay} = selected;
++        const placeholder = document.createElement('span');
++        placeholder.setAttribute('data-mira-student-card-placeholder', '');
++        placeholder.setAttribute('aria-hidden', 'true');
++        // Keep the exact authored footprint, including font and box shadow,
++        // so the result pictures and card retain their original geometry.
++        placeholder.className = button.className;
++        placeholder.style.cssText = button.style.cssText;
++        placeholder.style.setProperty('visibility', 'hidden', 'important');
++        placeholder.style.setProperty('pointer-events', 'none', 'important');
++        placeholder.textContent = button.textContent;
++        button.before(placeholder);
++        current = {button, card, overlay, placeholder,
++          attrs:ownedAttrs.map(name => button.getAttribute(name)),
++          styles:ownedStyles.map(name => [button.style.getPropertyValue(name), button.style.getPropertyPriority(name)]),
++          hadStyle:button.hasAttribute('style')};
++        button.setAttribute(marker, '');
++        button.setAttribute('data-mira-activity-control', 'primary');
++        move(button, document.body, canvas.nextSibling);
++      }
++      // Classic appends its result photos after creating the finish button.
++      // Keep its button's placeholder last even when the photos arrive later.
++      if (current.placeholder !== current.card.lastElementChild) current.card.append(current.placeholder);
++      // The shared utility rule uses :is() with ID specificity and width:auto
++      // !important. Manage this one projected width inline, then restore its
++      // original value and priority when the authored card regains the node.
++      for (const [name, value, priority] of [[ownedStyles[0], left + 'px', ''], [ownedStyles[1], top + 'px', ''], [ownedStyles[2], '${TARGET * 2 + GAP}px', 'important']]) {
++        if (current.button.style.getPropertyValue(name) !== value || current.button.style.getPropertyPriority(name) !== priority) current.button.style.setProperty(name, value, priority);
++      }
++    }
++    return {sync, restore:() => {observer?.disconnect(); observed = null; restore();}};
++  })();
++`;
+diff --git a/tests/scene-renderers/student-activity-card-actions.test.ts b/tests/scene-renderers/student-activity-card-actions.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/scene-renderers/student-activity-card-actions.test.ts
+@@ -0,0 +1,197 @@
++// @vitest-environment jsdom
++import { describe, expect, it, vi } from 'vitest';
++import { injectStudentActivityControls, planStudentActivityControls, STUDENT_ACTIVITY_CONTROLS_MESSAGE } from '@/lib/interactive/student-activity-controls';
++
++const marker = '[data-mira-student-activity-card-action]';
++const placeholder = '[data-mira-student-card-placeholder]';
++const key = ['a'.repeat(64), 'b'.repeat(64), 'shutterScout', 1].join(':');
++const slot = {left:8, top:56, width:623, height:143};
++const plan = planStudentActivityControls(slot, slot, key)!;
++const html = `<!doctype html><html><head><style>
++  .gone {visibility:hidden} .hide {display:none}
++</style></head><body><div id="cv" class="classic-arcade">
++  <div id="ready"><div class="card"><p>先看整体</p><button class="btn xl" id="start-btn">开始 ▶</button></div></div>
++  <div id="finish" class="gone"><div class="card"><p>观察完成</p><section class="shutter-observation"><img alt="top"><img alt="side"></section><button class="btn xl green" id="btn-again">再玩一次 ↺</button></div></div>
++  <div class="arc-controls"><button type="button" class="arc-key arc-music" data-game-native-space></button><button type="button" class="arc-key arc-voice" data-game-native-space></button><div class="arc-pad">${['left','right','up','down','action'].map(name => '<button type="button" class="arc-key" data-arc-input="'+name+'"></button>').join('')}</div></div>
++</div></body></html>`;
++
++function fixture(input = html, doc = document.implementation.createHTMLDocument()) {
++  const parsed = new DOMParser().parseFromString(injectStudentActivityControls(input, key), 'text/html');
++  doc.head.innerHTML = parsed.head.innerHTML;
++  doc.body.innerHTML = parsed.body.innerHTML;
++  const canvas = doc.querySelector<HTMLDivElement>('#cv')!;
++  let currentPlan = plan;
++  canvas.getBoundingClientRect = () => DOMRect.fromRect({x:currentPlan.canvas.left,y:currentPlan.canvas.top,
++    width:currentPlan.canvas.width,height:currentPlan.canvas.height});
++  let pending: (() => void) | undefined;
++  const parent = {};
++  const callbacks = new Map<string, (event: unknown) => void>();
++  const child = {parent, MutationObserver, getComputedStyle:window.getComputedStyle.bind(window),
++    requestAnimationFrame(callback: () => void) {pending = callback; return 1;},
++    cancelAnimationFrame() {pending = undefined;},
++    addEventListener(name: string, callback: (event: unknown) => void) {callbacks.set(name, callback);}};
++  new Function('window','document',doc.head.querySelector('script[data-mira-student-activity-controls]')!.textContent!)(child,doc);
++  async function flush() {
++    for (let i=0;i<8;i++) {
++      await Promise.resolve();
++      if (!pending) return;
++      const callback=pending; pending=undefined; callback();
++    }
++    throw new Error('adapter did not settle');
++  }
++  return {doc, canvas, flush,
++    async send(next: typeof plan | null) {
++      if(next) currentPlan=next;
++      callbacks.get('message')!({source:parent,isTrusted:true,data:{type:STUDENT_ACTIVITY_CONTROLS_MESSAGE,key,plan:next}});
++      await flush();
++    }};
++}
++
++describe('certified Classic ready and finish actions', () => {
++  it('moves the original start button, preserves one click, and keeps its authored footprint', async () => {
++    const {doc,send,flush}=fixture();
++    const button=doc.querySelector<HTMLButtonElement>('#start-btn')!;
++    const card=button.parentElement!, next=button.nextSibling;
++    const begin=vi.fn(()=>doc.querySelector('#ready')!.classList.add('gone'));
++    button.addEventListener('click',begin);
++    await send(plan);
++    expect(doc.querySelector(marker)).toBe(button);
++    expect(button.parentElement).toBe(doc.body);
++    expect(card.querySelector(placeholder)?.textContent).toBe(button.textContent);
++    expect(card.querySelector(placeholder)?.className).toBe(button.className);
++    expect(card.querySelector(placeholder)?.nextSibling).toBe(next);
++    button.click(); await flush();
++    expect(begin).toHaveBeenCalledOnce();
++    expect(button.parentElement).toBe(card);
++    expect(doc.querySelector(marker)).toBeNull();
++    expect(card.querySelector(placeholder)).toBeNull();
++    await send(null);
++  });
++
++  it('follows finish visibility, keeps both photo nodes, and restores the same replay listener', async () => {
++    const {doc,send,flush}=fixture();
++    doc.querySelector('#ready')!.classList.add('gone');
++    const overlay=doc.querySelector('#finish')!;
++    overlay.classList.remove('gone');
++    const button=doc.querySelector<HTMLButtonElement>('#btn-again')!;
++    const card=button.parentElement!, photos=[...card.querySelectorAll('img')];
++    const replay=vi.fn(()=>overlay.classList.add('gone'));
++    button.addEventListener('click',replay);
++    await send(plan);
++    expect(doc.querySelector(marker)).toBe(button);
++    expect([...card.querySelectorAll('img')]).toEqual(photos);
++    expect(card.lastElementChild?.matches(placeholder)).toBe(true);
++    button.click(); await flush();
++    expect(replay).toHaveBeenCalledOnce();
++    expect(button.parentElement).toBe(card);
++    expect([...card.querySelectorAll('img')]).toEqual(photos);
++    overlay.classList.remove('gone'); await flush();
++    expect(doc.querySelector(marker)).toBe(button);
++    await send(null);
++    expect(button.parentElement).toBe(card);
++    expect(button.hasAttribute('style')).toBe(false);
++    expect(button.hasAttribute('data-mira-activity-control')).toBe(false);
++  });
++
++  it('preserves late finish photos before the button footprint', async () => {
++    const {doc,send,flush}=fixture();
++    doc.querySelector('#ready')!.classList.add('gone');
++    doc.querySelector('#finish')!.classList.remove('gone');
++    await send(plan);
++    const card=doc.querySelector('#finish > .card')!;
++    const photos=doc.createElement('section'); photos.className='late-result';
++    card.append(photos); await flush();
++    expect(photos.nextElementSibling?.matches(placeholder)).toBe(true);
++    await send(null);
++    expect(photos.nextElementSibling?.id).toBe('btn-again');
++  });
++
++  it('drops destroyed old finish buttons and binds a newly authored button without duplication', async () => {
++    const {doc,send,flush}=fixture();
++    doc.querySelector('#ready')!.classList.add('gone');
++    const overlay=doc.querySelector('#finish')!; overlay.classList.remove('gone');
++    const old=doc.querySelector<HTMLButtonElement>('#btn-again')!;
++    const oldClick=vi.fn(); old.addEventListener('click',oldClick);
++    await send(plan);
++    overlay.innerHTML='<div class="card"><button class="btn xl" id="btn-again">再玩一次 ↺</button></div>';
++    const replacement=overlay.querySelector<HTMLButtonElement>('button')!;
++    const newClick=vi.fn(); replacement.addEventListener('click',newClick);
++    await flush();
++    expect(old.isConnected).toBe(false);
++    expect(doc.querySelectorAll('#btn-again')).toHaveLength(1);
++    expect(doc.querySelector(marker)).toBe(replacement);
++    replacement.click();
++    expect(newClick).toHaveBeenCalledOnce(); expect(oldClick).not.toHaveBeenCalled();
++    await send(null);
++  });
++
++  it.each(['hidden','gone','display','visibility','opacity','disabled-button-hidden'])('never lifts a %s card or action', async mode => {
++    const {doc,send}=fixture();
++    const overlay=doc.querySelector<HTMLElement>('#ready')!, button=doc.querySelector<HTMLButtonElement>('#start-btn')!;
++    if(mode==='hidden') overlay.hidden=true;
++    if(mode==='gone') overlay.classList.add('gone');
++    if(mode==='display') overlay.style.display='none';
++    if(mode==='visibility') overlay.style.visibility='hidden';
++    if(mode==='opacity') overlay.style.opacity='0';
++    if(mode==='disabled-button-hidden') {button.disabled=true; button.hidden=true;}
++    await send(plan);
++    expect(doc.querySelector(marker)).toBeNull();
++    expect(button.parentElement).toBe(overlay.firstElementChild);
++    await send(null);
++  });
++
++  it('retains disabled state and existing utility attributes and styles', async () => {
++    const {doc,send}=fixture(); const button=doc.querySelector<HTMLButtonElement>('#start-btn')!;
++    button.disabled=true; button.setAttribute('data-mira-activity-control','secondary');
++    button.style.setProperty('--mira-student-card-left','1px','important');
++    const original=button.getAttribute('style');
++    await send(plan); expect(button.disabled).toBe(true);
++    await send(null);
++    expect(button.getAttribute('data-mira-activity-control')).toBe('secondary');
++    expect(button.getAttribute('style')).toBe(original);
++  });
++
++  it('owns the exact dock width despite shared utility specificity, then restores authored inline width', async () => {
++    const {doc,send}=fixture();
++    const button=doc.querySelector<HTMLButtonElement>('#start-btn')!;
++    button.style.setProperty('width','320px','important');
++    await send(plan);
++    expect(button.style.getPropertyValue('width')).toBe('104px');
++    expect(button.style.getPropertyPriority('width')).toBe('important');
++    await send(null);
++    expect(button.style.getPropertyValue('width')).toBe('320px');
++    expect(button.style.getPropertyPriority('width')).toBe('important');
++    button.style.removeProperty('width'); button.removeAttribute('style');
++    await send(plan);
++    expect(button.style.getPropertyValue('width')).toBe('104px');
++    await send(null);
++    expect(button.hasAttribute('style')).toBe(false);
++  });
++
++  it('repositions with a new measured scale, restores on rotation, and preserves focus', async () => {
++    const frame=document.createElement('iframe'); document.body.append(frame);
++    try {
++      const {doc,send}=fixture(html,frame.contentDocument!);
++      const button=doc.querySelector<HTMLButtonElement>('#start-btn')!, card=button.parentElement;
++      button.focus(); await send(plan);
++      expect(doc.activeElement).toBe(button);
++      const larger=planStudentActivityControls({left:8,top:56,width:983,height:191},
++        {left:8,top:56,width:983,height:191},key)!;
++      await send(larger);
++      expect(button.style.getPropertyValue('--mira-student-card-left')).toBe(larger.buttons[0].left+'px');
++      expect(doc.activeElement).toBe(button);
++      await send(null);
++      expect(button.parentElement).toBe(card); expect(doc.activeElement).toBe(button);
++      await send(plan); expect(doc.querySelectorAll(marker)).toHaveLength(1);
++      await send(null);
++    } finally {frame.remove();}
++  });
++
++  it('ignores answer-like and duplicate-ID controls', async () => {
++    for(const change of [(button:Element)=>button.setAttribute('data-mira-picture-choice',''),
++      (button:Element)=>button.after(button.cloneNode(true))]) {
++      const {doc,send}=fixture(); change(doc.querySelector('#start-btn')!);
++      await send(plan); expect(doc.querySelector(marker)).toBeNull(); await send(null);
++    }
++  });
++});
+diff --git a/tests/scene-renderers/student-activity-card-actions.browser.test.ts b/tests/scene-renderers/student-activity-card-actions.browser.test.ts
+new file mode 100644
+--- /dev/null
++++ b/tests/scene-renderers/student-activity-card-actions.browser.test.ts
+@@ -0,0 +1,178 @@
++// @vitest-environment node
++import { chromium, type Locator, type Page } from 'playwright-core';
++import { describe, expect, it } from 'vitest';
++import { injectStudentActivityControls, planStudentActivityControls, STUDENT_ACTIVITY_CONTROLS_MESSAGE } from '@/lib/interactive/student-activity-controls';
++import { patchHtmlForIframe } from '@/lib/utils/iframe';
++
++const marker='[data-mira-student-activity-card-action]';
++const profiles=[{template:'shutterScout',inputs:['left','right','up','down','action']},
++  {template:'magnetMarbles',inputs:['left','right','action']}];
++function authored(inputs: string[]) {
++  return `<!doctype html><html><head><style>
++    body {overflow:hidden}
++    #cv {position:absolute;left:50%;top:50%;width:1280px;height:720px;margin:-360px 0 0 -640px;transform:scale(var(--k));overflow:hidden}
++    #ready,#finish {position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
++    .gone {visibility:hidden;opacity:0;pointer-events:none}
++    .card {background:white;padding:34px 70px 40px;text-align:center;border:4px solid #a80;border-radius:40px}
++    .btn {display:inline-flex;align-items:center;justify-content:center;border:0;padding:0 54px;font-family:inherit;font-size:38px}
++    #ready .btn.xl,#finish .btn.xl {height:84px;min-height:96px}
++    .shutter-observation {display:flex;gap:16px}.shutter-observation img {width:100px;height:100px}
++    .arc-key {height:94px;min-width:94px}
++  </style></head><body><div id="cv" class="classic-arcade">
++    <div id="ready"><div class="card"><p>先看整体</p><button class="btn xl" id="start-btn">开始 ▶</button></div></div>
++    <div id="finish" class="gone"><div class="card"><p>本局观察结果</p><section class="shutter-observation"><img alt="top" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'/%3E"><img alt="side" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'/%3E"></section><button class="btn xl green" id="btn-again">再玩一次 ↺</button></div></div>
++    <div class="arc-controls"><button type="button" class="arc-key arc-music" data-game-native-space></button><button type="button" class="arc-key arc-voice" data-game-native-space></button><div class="arc-pad">${inputs.map(name=>'<button type="button" class="arc-key" data-arc-input="'+name+'"></button>').join('')}</div></div>
++  </div><script>
++    const ready=document.querySelector('#ready'),finish=document.querySelector('#finish');
++    document.body.dataset.startCount='0';document.body.dataset.replayCount='0';document.body.dataset.inputTrace='[]';
++    for(const type of ['pointerdown','pointerup','click']) document.addEventListener(type,event=>{
++      if(!event.isTrusted)return;
++      const target=event.target instanceof Element?event.target:null;
++      const events=JSON.parse(document.body.dataset.inputTrace);
++      events.push({type,isTrusted:event.isTrusted,clientX:event.clientX,clientY:event.clientY,
++        pointerType:event.pointerType||null,targetId:target?.id||null,
++        rect:target?.getBoundingClientRect().toJSON(),viewport:[innerWidth,innerHeight],
++        startCount:document.body.dataset.startCount,replayCount:document.body.dataset.replayCount});
++      document.body.dataset.inputTrace=JSON.stringify(events.slice(-48));
++    },true);
++    document.querySelector('#start-btn').addEventListener('click',()=>{document.body.dataset.startCount=String(+document.body.dataset.startCount+1);ready.classList.add('gone');finish.classList.remove('gone');});
++    document.querySelector('#btn-again').addEventListener('click',()=>{document.body.dataset.replayCount=String(+document.body.dataset.replayCount+1);finish.classList.add('gone');ready.classList.remove('gone');});
++    function fit(){document.documentElement.style.setProperty('--k',Math.min(innerWidth/1280,innerHeight/720));}fit();addEventListener('resize',fit);
++  </script></body></html>`;
++}
++
++describe.skipIf(process.env.FORMAL_INSPECTION_BROWSER!=='1')('Classic start and final replay touch targets',()=>{
++  it.each(profiles)('keeps original $template actions and photos separate through scale changes',async({template,inputs})=>{
++    const browser=await chromium.launch({executablePath:process.env.MIRA_FORMAL_QA_BROWSER_PATH ||
++      (process.platform==='darwin'?'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome':undefined)});
++    const diagnostics: unknown[]=[];
++    let page: Page | undefined;
++    try {
++      page=await browser.newPage({viewport:{width:640,height:360},hasTouch:true});
++      const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));page.setDefaultTimeout(5000);
++      const key=['a'.repeat(64),'b'.repeat(64),template,1].join(':');
++      const html=patchHtmlForIframe(injectStudentActivityControls(authored(inputs),key));
++      await page.setContent('<iframe style="position:absolute;left:8px;top:56px;width:623px;height:143px;border:0" sandbox="allow-scripts"></iframe>');
++      const outer=page.locator('iframe');await outer.evaluate((node,html)=>(node as HTMLIFrameElement).srcdoc=html,html);
++      const frame=page.frameLocator('iframe');await frame.locator('#start-btn').waitFor();
++      // This reproduces the original compact minimum-height failure before
++      // the authenticated plan is activated; a centre-only click would miss it.
++      expect((await frame.locator('#start-btn').boundingBox())!.height).toBeLessThan(44);
++      async function sample(phase: string, id: string) {
++        const snapshot={phase,id,pageViewport:page!.viewportSize(),outer:await outer.boundingBox(),
++          root:await page!.evaluate(()=>({viewport:[innerWidth,innerHeight],scroll:[scrollX,scrollY],
++            visual:visualViewport?{width:visualViewport.width,height:visualViewport.height,scale:visualViewport.scale,offsetLeft:visualViewport.offsetLeft,offsetTop:visualViewport.offsetTop}:null})),
++          inner:await frame.locator('body').evaluate((body,id)=>{
++            const view=body.ownerDocument.defaultView!,button=body.querySelector<HTMLElement>('#'+id);
++            return {viewport:[view.innerWidth,view.innerHeight],scroll:[view.scrollX,view.scrollY],
++              button:button?.getBoundingClientRect().toJSON(),board:body.querySelector('#cv')?.getBoundingClientRect().toJSON(),
++              left:button?.style.getPropertyValue('--mira-student-card-left'),top:button?.style.getPropertyValue('--mira-student-card-top'),
++              width:button?.style.getPropertyValue('width'),startCount:body.dataset.startCount,replayCount:body.dataset.replayCount};
++          },id)};
++        diagnostics.push(snapshot);return snapshot;
++      }
++      let starts=0,replays=0;
++      for(const [width,height,boardHeight] of [[640,360,143],[1000,563,191],[640,360,143]]) {
++        await sample('before-resize','start-btn');
++        await page.setViewportSize({width,height});
++        const slot={left:8,top:56,width:width-17,height:boardHeight};
++        const plan=planStudentActivityControls(slot,slot,key)!;expect(plan).not.toBeNull();
++        await outer.evaluate((node,{slot,key,plan,type})=>{
++          const iframe=node as HTMLIFrameElement;iframe.style.width=slot.width+'px';iframe.style.height=slot.height+'px';
++          iframe.contentWindow!.postMessage({key,plan,type},'*');
++        },{slot,key,plan,type:STUDENT_ACTIVITY_CONTROLS_MESSAGE});
++        async function committed(action: Locator) {
++          await action.waitFor();
++          // postMessage is asynchronous, and this same original button can
++          // already carry the marker from the preceding viewport. Await this
++          // plan's coordinates, its canvas, and two consecutive painted frames.
++          await expect.poll(()=>action.evaluate(async(node,{slot,plan})=>{
++            const view=node.ownerDocument.defaultView!,button=node as HTMLButtonElement;
++            const near=(a:number,b:number)=>Math.abs(a-b)<0.05;
++            const read=()=>{
++              const rect=button.getBoundingClientRect(),board=node.ownerDocument.querySelector('#cv')!.getBoundingClientRect();
++              return {box:[rect.x,rect.y,rect.width,rect.height],board:[board.x,board.y,board.width,board.height],
++                left:parseFloat(button.style.getPropertyValue('--mira-student-card-left')),
++                top:parseFloat(button.style.getPropertyValue('--mira-student-card-top')),
++                viewport:[view.innerWidth,view.innerHeight],visible:button.isConnected&&!button.hidden&&!button.disabled,
++                hits:[-21,0,21].every(offset=>node.ownerDocument.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2+offset)===button)};
++            };
++            await new Promise<void>(resolve=>view.requestAnimationFrame(()=>resolve()));const a=read();
++            await new Promise<void>(resolve=>view.requestAnimationFrame(()=>resolve()));const b=read();
++            return JSON.stringify(a)===JSON.stringify(b)&&b.visible&&b.hits
++              &&near(b.left,plan.buttons[0].left)&&near(b.top,plan.buttons[0].top-56)
++              &&b.viewport[0]===slot.width&&b.viewport[1]===slot.height
++              &&near(b.board[0],plan.canvas.left)&&near(b.board[1],plan.canvas.top)
++              &&near(b.board[2],plan.canvas.width)&&near(b.board[3],plan.canvas.height);
++          },{slot,plan}),{timeout:5000}).toBe(true);
++        }
++        for(const id of ['start-btn','btn-again']) {
++          const action=frame.locator('#'+id+marker);await action.waitFor();
++          await sample('marker-observed-before-plan-wait',id);
++          await committed(action);
++          const box=(await action.boundingBox())!, board=(await frame.locator('#cv').boundingBox())!;
++          await sample('plan-committed',id);
++          expect(box.height).toBe(48);expect(box.width).toBe(104);
++          expect(box.x+box.width).toBeLessThanOrEqual(board.x-7);
++          expect(box.y).toBeGreaterThanOrEqual(slot.top+6);
++          expect(box.y+box.height).toBeLessThanOrEqual(slot.top+slot.height-6);
++          for(const point of [-21,0,21]) {
++            expect(await action.evaluate((node,offset)=>{
++              const r=node.getBoundingClientRect();return node.ownerDocument.elementFromPoint(r.x+r.width/2,r.y+r.height/2+offset)===node;
++            },point)).toBe(true);
++          }
++          if(id==='btn-again') {
++            const before=await frame.locator('.shutter-observation img').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().toJSON()));
++            await outer.evaluate((node,{key,type})=>(node as HTMLIFrameElement).contentWindow!.postMessage({key,plan:null,type},'*'),{key,type:STUDENT_ACTIVITY_CONTROLS_MESSAGE});
++            await frame.locator(marker).waitFor({state:'detached'});
++            const after=await frame.locator('.shutter-observation img').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().toJSON()));
++            expect(after).toEqual(before);
++            await outer.evaluate((node,{key,plan,type})=>(node as HTMLIFrameElement).contentWindow!.postMessage({key,plan,type},'*'),{key,plan,type:STUDENT_ACTIVITY_CONTROLS_MESSAGE});
++            await committed(action);
++          }
++          // The final touch uses a fresh main-frame box after every resize and
++          // detach/restore. Never reuse the pre-ack or pre-restore coordinates.
++          const tapBox=(await action.boundingBox())!;
++          expect(tapBox.width).toBe(104);expect(tapBox.height).toBe(48);
++          expect(tapBox.x).toBeCloseTo(box.x,1);expect(tapBox.y).toBeCloseTo(box.y,1);
++          const iframeBox=(await outer.boundingBox())!;
++          const inner=await action.evaluate(node=>node.getBoundingClientRect().toJSON());
++          expect(tapBox.x).toBeCloseTo(iframeBox.x+inner.x,1);
++          expect(tapBox.y).toBeCloseTo(iframeBox.y+inner.y,1);
++          const point={x:tapBox.x+tapBox.width/2,y:tapBox.y+tapBox.height/2+21};
++          expect(await page.evaluate(point=>document.elementFromPoint(point.x,point.y)===document.querySelector('iframe'),point)).toBe(true);
++          diagnostics.push({phase:'trusted-tap-request',id,point,tapBox,iframeBox,inner});
++          await page.touchscreen.tap(point.x,point.y);
++          if(id==='start-btn') {starts++;await expect.poll(()=>frame.locator('body').getAttribute('data-start-count')).toBe(String(starts));}
++          else {replays++;await expect.poll(()=>frame.locator('body').getAttribute('data-replay-count')).toBe(String(replays));}
++          await action.waitFor({state:'detached'});
++          const trace=await frame.locator('body').evaluate(body=>JSON.parse(body.dataset.inputTrace||'[]'));
++          expect(trace.slice(-3).map((event:{type:string})=>event.type)).toEqual(['pointerdown','pointerup','click']);
++          expect(trace.slice(-3).every((event:{isTrusted:boolean,targetId:string})=>event.isTrusted&&event.targetId===id)).toBe(true);
++          for(const event of trace.slice(-3)) {
++            expect(Math.abs(event.clientX-(point.x-iframeBox.x))).toBeLessThanOrEqual(1);
++            expect(Math.abs(event.clientY-(point.y-iframeBox.y))).toBeLessThanOrEqual(1);
++          }
++        }
++      }
++      expect(errors).toEqual([]);
++    } catch(error) {
++      let failureState:unknown=null;
++      try {failureState={outer:await page?.locator('iframe').boundingBox(),
++        inner:await page?.frameLocator('iframe').locator('body').evaluate(body=>{
++          const view=body.ownerDocument.defaultView!;
++          return {viewport:[view.innerWidth,view.innerHeight],scroll:[view.scrollX,view.scrollY],
++            board:body.querySelector('#cv')?.getBoundingClientRect().toJSON(),
++            buttons:['start-btn','btn-again'].map(id=>{
++              const button=body.querySelector<HTMLElement>('#'+id);
++              return {id,rect:button?.getBoundingClientRect().toJSON(),style:button?.getAttribute('style'),
++                projected:button?.hasAttribute('data-mira-student-activity-card-action')};
++            }),inputTrace:JSON.parse(body.dataset.inputTrace||'[]'),
++            startCount:body.dataset.startCount,replayCount:body.dataset.replayCount};
++        })};} catch {failureState='unavailable';}
++      console.error(JSON.stringify({schemaVersion:'mira.classic-card-action-browser-diagnostics.v1',template,
++        snapshots:diagnostics,failureState}));
++      throw error;
++    } finally {await browser.close();}
++  },45000);
++});

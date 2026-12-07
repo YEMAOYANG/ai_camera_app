@@ -1,0 +1,138 @@
+{
+  "authorModel": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "role": "唯一课程作者、游戏配置与数学图代码",
+  "trace": {
+    "rolloutBasename": "rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "context": {
+      "jsonLine": 27327,
+      "rawLineSha256": "355022c626195084fbd14762250c93e873aaa24f1a04b4458cf3e7ce432c7baf",
+      "turnId": "01a2479c-75d7-7a01-af3e-c20155f3ad3b",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "timestamp": "2026-12-05T19:09:25.907Z"
+    },
+    "calls": [
+      {
+        "callId": "call_3edc2995485849a8be91113cb7e26d62",
+        "tool": "exec",
+        "inputLine": 27727,
+        "inputLineSha256": "61d81a0c1f329410c6dfc48f95f5987e58c468c1c6989261219002ce7f116c02",
+        "outputLine": 27730,
+        "outputLineSha256": "5179a8dfaa8c7dc26f2770e1500bb6b7107906ecbef11133c5967f15fa1c4a67"
+      },
+      {
+        "callId": "call_1716158beb414f74935360d7e0c0e2b7",
+        "tool": "exec",
+        "inputLine": 27796,
+        "inputLineSha256": "beaa1670da45dcf85ed85b6dd349c290280bed367df4fc4a1e85dd4bdea44305",
+        "outputLine": 27799,
+        "outputLineSha256": "9e8649568c260cb2da88af48dafb796dab11a5cdcdc4b080b97e74fdb1fd4965"
+      },
+      {
+        "callId": "call_01cefa211c0b4039867b4cb1b83bc696",
+        "tool": "exec",
+        "inputLine": 27803,
+        "inputLineSha256": "b27bd26d156a091b1936acca34155a08eeaa51ddd423030929862ef7b041bf01",
+        "outputLine": 27806,
+        "outputLineSha256": "b98cf3b10303e32ecc46e8cdc8a8afec07b859745a729e11cd0c76d9eeef19b6"
+      }
+    ],
+    "prefinalTextAndLayoutEdits": [
+      {
+        "callId": "call_1716158beb414f74935360d7e0c0e2b7",
+        "tool": "exec",
+        "line": 27796,
+        "lineSha256": "beaa1670da45dcf85ed85b6dd349c290280bed367df4fc4a1e85dd4bdea44305",
+        "model": "gpt-6.2-sol",
+        "turnId": "01a2479c-75d7-7a01-af3e-c20155f3ad3b"
+      },
+      {
+        "callId": "call_0a99477cc25a4d6ab91e01b5a8242e0f",
+        "tool": "exec",
+        "line": 27953,
+        "lineSha256": "4a17823fce55b80c452cffafff649ca3e2df7cbf56d2375e23c30662d74bba04",
+        "model": "gpt-6.2-sol",
+        "turnId": "01a2479c-75d7-7a01-af3e-c20155f3ad3b"
+      },
+      {
+        "callId": "call_7e15a22be3204ee59f3488dccc9c1d33",
+        "tool": "exec",
+        "line": 27958,
+        "lineSha256": "46cde7bbbce44a163b54f0bc7a1d154ae7285515cf39ca888783b2f9c516e8c3",
+        "model": "gpt-6.2-sol",
+        "turnId": "01a2479c-75d7-7a01-af3e-c20155f3ad3b"
+      },
+      {
+        "callId": "call_3ed2b7145310471f83ee8bf2ec74f097",
+        "tool": "exec",
+        "line": 28020,
+        "lineSha256": "5f9e4921f042b25ad40243acde40cf5d49ff896e172a072a09beb1b8442ea859",
+        "model": "gpt-6.2-sol",
+        "turnId": "01a2479c-75d7-7a01-af3e-c20155f3ad3b"
+      },
+      {
+        "callId": "call_184e1a7f303e4add99103af1854008c8",
+        "tool": "exec",
+        "line": 28057,
+        "lineSha256": "4ae04ccd054ddbe84725a35bb15fe24017661604c21918bfb86ce7cc5c6f18e0",
+        "model": "gpt-6.2-sol",
+        "turnId": "01a2479c-75d7-7a01-af3e-c20155f3ad3b"
+      }
+    ]
+  },
+  "reviewModel": "gpt-6.1-terra",
+  "reviewRole": "独立只读文本预审，未写本课源码；正式G7另行审查",
+  "sourceFiles": [
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-ten-original-v1/lesson.json",
+      "sha256": "452148f8af0fd594e17ea87d55ce5c653cf673265a781df87d59c47d60e15013"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-ten-original-v1/brief.json",
+      "sha256": "7255533db6d1c19f7af6ed25dc9b710cbb2e0778931db8f3702282e4ab377de8"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-ten-original-v1/official-notes.json",
+      "sha256": "4d5f7e26e9e7d7ef43d1c45264a655eda1366395459d810f1cc271645ecd003f"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-ten-original-v1/pages/basket-ten.js",
+      "sha256": "f22b4f05136b39772e7be4821d4088ed12a39eb21633be66a50234c5938a29ce"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-ten-original-v1/pages/basket-ten.html",
+      "sha256": "7e623627ee137047b6ed66a333e9fe3534c60ad43889eb4b35fc1e9e1c6ae8bc"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-ten-original-v1/pages/pair-ten.js",
+      "sha256": "8e9a402ec9272cc1452b2772c6473261521eade59f2936adeb630cc457b64303"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-ten-original-v1/pages/pair-ten.html",
+      "sha256": "029291a7b03e8b218de4f0eb17adaffe831c5de760d0739d48c6d24c88e05a64"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-ten-original-v1/render_diagrams.py",
+      "sha256": "1e458d4b2173b8ee14af20a354fa29a034ecc724bfecb208e73450eb444e6b05"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-ten-original-v1/asset-sources.json",
+      "sha256": "52d24f8ef05664428b6233fbbb04c338c9fd3a35f12975ae0a4c5cd97bf99001"
+    }
+  ],
+  "earlyTextPreflightLessonSha256": "83847339dfc3da8baf4304805fe5f0ecdec851c707c69d4a0e7f57b7777e17c0",
+  "criticalVisualMetadataRegistration": {
+    "registrationSha256": "020876ea840765fefd200247eedfc18cc480d1a22870f25921ed9a73d74a0714",
+    "preRegistrationBriefSha256": "b8b5fa92a9fe54c6aab4a9dbb9088147d9cd4d3bb880e7e95ab0c5df7d0faf6c",
+    "authoredBodyUnchanged": true
+  },
+  "revisionLineage": {
+    "previousSource": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-ten-original-v1",
+    "previousLessonSha256": "452148f8af0fd594e17ea87d55ce5c653cf673265a781df87d59c47d60e15013",
+    "currentLessonSha256": "ba68b6b3b170ac6f9152e2b47b30dd6a92a785a55331452449953c958049e40f",
+    "onlySpeechId": "pair-ten-11",
+    "priorText": "弹珠换了数，搭档也得重新找。",
+    "replacementText": "轮到你时，先看弹珠上的数，再找个搭档凑成十。"
+  }
+}

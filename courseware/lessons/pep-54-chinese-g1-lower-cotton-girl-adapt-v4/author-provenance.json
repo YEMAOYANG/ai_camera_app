@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "mira.courseware.adaptation-authorship.v1",
+  "createdAt": "2026-11-30T05:03:42.367685+00:00",
+  "authorModels": [
+    "gpt-6.2-sol",
+    "gpt-6.1-sol"
+  ],
+  "originalAuthor": {
+    "models": [
+      "gpt-6.2-sol"
+    ],
+    "identity": {
+      "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v2/authoring-evidence/original-release-identity.json",
+      "sha256": "d6c7f0f17e1aa2d3f601ce50f28ecf691356a79c4ee76fde48656523bcbec1b5",
+      "bytes": 1457
+    },
+    "body": {
+      "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v2/authoring-evidence/original-release-body.json",
+      "sha256": "4c990c688cd2ddb345c66e57e06144557c426c233a667d3e3842b932e19d835c",
+      "bytes": 276969
+    },
+    "editableLesson": {
+      "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v2/authoring-evidence/original-editable-lesson.json",
+      "sha256": "b41d9ed943d276dc883161f1e758dd484d572c1629acbc45c2f364a56c559723",
+      "bytes": 41506
+    }
+  },
+  "targetAdapter": {
+    "model": "gpt-6.1-sol",
+    "turnContext": {
+      "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v2/authoring-evidence/target-adapter-turn-context.json",
+      "sha256": "3906b6323436e858a11dc62a0cf4d34d2a7b20ca31b7c65932e487c1bd3861ec",
+      "bytes": 721
+    },
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-31-59-01a1fe17-910e-7bf1-abcd-2971877dcb1f.jsonl",
+    "turnId": "01a22a72-0ca3-7aa2-ba0e-35b0c4a46ae4"
+  },
+  "targetIdentity": {
+    "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v4/identity.json",
+    "sha256": "098943efa4f875ea665bcbe7f1f81b9cb275c89714238b17ea114a9c69866c26",
+    "bytes": 1520
+  },
+  "targetOfficialNotes": {
+    "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v3/official-notes.json",
+    "sha256": "622eeafce012dada86c2c9c6d7004b114ad54c05a06c16aaaf8ba3ad0ce5692c",
+    "bytes": 22638
+  },
+  "targetBrief": {
+    "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v4/brief.json",
+    "sha256": "df9b7eb0693caab4675cf63d3ebba0d6922c500002fba58b74c5835c17c74141",
+    "bytes": 12356
+  },
+  "lesson": {
+    "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v4/lesson.json",
+    "sha256": "abfcb041a009ca182e9065460ddeb1c6925174c3a924c8c41a22149a7af10993",
+    "bytes": 56291
+  },
+  "originalAuthorNotReplaced": true,
+  "previousTargetAdaptation": {
+    "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v4/authoring-evidence/adapt-v3-author-provenance.original.json",
+    "sha256": "bb1ba529dfb4dfcbf20c507000506f82972c42db1c225af6317ea99eb14f248d",
+    "bytes": 4435
+  },
+  "presentationAuthor": {
+    "model": "gpt-6.1-sol",
+    "turnId": "01a22af6-22b2-7892-897f-3fa22724e589",
+    "turnContext": {
+      "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v3/authoring-evidence/presentation-v3-turn-context.json",
+      "sha256": "956df1b8c8c50881588bdea5b5b7fefecbe6f9ea69ed2a78caedfd7668b68b98",
+      "bytes": 721
+    },
+    "scope": "Target V3 local visibility/hitbox distinction plus original HUD node relocation to retain score/level; 151 speech and game configurations unchanged",
+    "files": [
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v3/lesson.json",
+        "sha256": "be4c1cca49a35dde917d03b1368fb4749cf2a2a6773f140336acdecfb2234d43",
+        "bytes": 56294
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v3/pages/presentation.js",
+        "sha256": "eb3185954c2e83ed1c92f38e0e8ec05a05cfd33fbbb58637bd6e42460aa698e6",
+        "bytes": 10951
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v3/pages/sort-the-stage.js",
+        "sha256": "d9d4381d97ad59a88ea0f42c9f7117a903a7e63b9a047d2a8bc9b47154fe3bbc",
+        "bytes": 13504
+      },
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v3/pages/jump-through-story.js",
+        "sha256": "d410a3479ae93e32440cd79ebf520c4a063c354582303a40fa2ba93f167a350f",
+        "bytes": 13060
+      }
+    ]
+  },
+  "previousPresentation": {
+    "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v2/author-provenance.json",
+    "sha256": "78d8ac0d211b14db255ecad376596afa0fffc67bfe3f18105326cacbef6e97b0",
+    "bytes": 4160
+  },
+  "revisionAuthor": {
+    "model": "gpt-6.1-sol",
+    "turnId": "01a22af6-22b2-7892-897f-3fa22724e589",
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/21/rollout-2026-11-21T20-31-59-01a1fe17-910e-7bf1-abcd-2971877dcb1f.jsonl",
+    "line": 28175,
+    "turnContext": {
+      "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v4/authoring-evidence/read-with-feeling-v4-turn-context.json",
+      "sha256": "bddb53bb0c0a6610b456c295e90da14d3159444b1261a34c75b773baf3787552",
+      "bytes": 721
+    },
+    "scope": "Only read-with-feeling-7 dialogue: remove mistaken puppet holder attribution; preserve complete reason and polite referral; all other150 speech, formal pictures, game data/rules/page code unchanged",
+    "before": "伙伴答：我得先收纸偶。你去问问门边的人，好吗？",
+    "after": "伙伴答：我还没看见木铃。你去门边问问，好吗？",
+    "originalReview": {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-lower-cotton-girl/adapt-v3/g7-first-current/verification.json",
+      "sha256": "eb195ab1aa873713f804a42fa969e4b0c614fc9fdc0c9b4a6705d3711cd9fd61"
+    },
+    "sourceFiles": [
+      {
+        "path": "courseware/lessons/pep-54-chinese-g1-lower-cotton-girl-adapt-v4/lesson.json",
+        "sha256": "abfcb041a009ca182e9065460ddeb1c6925174c3a924c8c41a22149a7af10993",
+        "bytes": 56291
+      }
+    ]
+  }
+}

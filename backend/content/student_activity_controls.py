@@ -45,8 +45,7 @@ def _binding_fields(binding):
             'nodeId': binding['nodeId'], 'teachingRevision': binding['teachingRevision']}
 
 
-def _game_declarations(brief, binding):
-    expected_binding = _binding_fields(binding)
+def _game_declarations(brief, expected_binding):
     _require(isinstance(brief, dict) and brief.get('schemaVersion') == 'mira.courseware.brief.v1'
              and isinstance(brief.get('binding'), dict)
              and all(brief['binding'].get(key) == value for key, value in expected_binding.items()))
@@ -81,8 +80,9 @@ def _uses_v1_proof(brief):
                     for game in games))
 
 
-def _trusted_source(source_id, brief, *, allow_alias):
-    parent = _ROOT / 'lessons'
+def _trusted_source(source_id, brief, *, allow_alias, source_root=None):
+    parent = _ROOT / 'lessons' if source_root is None else Path(source_root)
+    _require(parent.is_dir() and parent.resolve() == parent, 'student_activity_controls_source_unavailable')
     source = parent / source_id
     expected = canonical(brief)
     direct_exists = source.exists()
@@ -115,6 +115,31 @@ def _trusted_source(source_id, brief, *, allow_alias):
              'student_activity_controls_source_unavailable')
     _require(canonical(_read(source / 'brief.json')) == expected, 'student_activity_controls_brief_changed')
     return source
+
+
+def preflight_authored_source(source, stage, *, body=None):
+    """Check the source and declared scene selection without replaying audio."""
+    source = Path(source).absolute()
+    _require(source.parent == _ROOT / 'lessons' and _ID.fullmatch(source.name)
+             and source.is_dir() and source.resolve() == source
+             and not (source / 'brief.json').is_symlink(),
+             'student_activity_controls_source_unavailable')
+    _require(isinstance(stage, dict))
+    source_id, created = stage.get('id'), stage.get('createdAt')
+    _require(isinstance(source_id, str) and _ID.fullmatch(source_id)
+             and type(created) is int and created > 0)
+    brief = _read(source / 'brief.json')
+    _require(isinstance(brief, dict))
+    legacy = _uses_v1_proof(brief)
+    resolved = _trusted_source(source_id, brief, allow_alias=not legacy)
+    _require(resolved == source, 'student_activity_controls_source_mismatch')
+    if body is not None:
+        _require(body.get('stage') == stage)
+        if legacy:
+            _legacy_source_rows(source, _game_declarations(brief, {}), body)
+        else:
+            _source_rows(source, brief, body, expected_binding={})
+    return resolved
 
 
 def _source_games(source, lesson, catalog):
@@ -153,9 +178,8 @@ def _source_games(source, lesson, catalog):
                'templateSourceSha256': hashlib.sha256(template_scripts[template]).hexdigest()}
 
 
-def _check_source_brief(brief, binding, rows, orders, catalog_sha):
+def _check_source_brief(brief, expected_binding, rows, orders, catalog_sha):
     _require(brief.get('schemaVersion') == 'mira.courseware.brief.v1')
-    expected_binding = _binding_fields(binding)
     for field in ('binding', 'lesson'):
         declared = brief.get(field, {})
         if field == 'lesson' and isinstance(declared, str):
@@ -233,7 +257,7 @@ def _media_sha(inventory):
     return digest(sorted(inventory, key=lambda row: row['sourceName']))
 
 
-def _source_proof(source, source_id, created, brief, body, media, binding):
+def _source_rows(source, brief, body, expected_binding):
     lesson = _read(source / 'lesson.json')
     catalog_path = _ROOT / 'kit/game_templates/catalog.json'
     catalog_sha = hashlib.sha256(catalog_path.read_bytes()).hexdigest()
@@ -245,67 +269,85 @@ def _source_proof(source, source_id, created, brief, body, media, binding):
         _require(scene.get('outlineId') == game['outlineId'], 'student_activity_controls_page_unmatched')
         rows.append({**game, 'sceneId': scene_id, 'sourceContentSha256': _html_sha(scene)})
     _check_source_rows(rows, by_id)
-    _check_source_brief(brief, binding, rows, {sid: scene['order'] for sid, scene in by_id.items()}, catalog_sha)
+    _check_source_brief(brief, expected_binding, rows, {sid: scene['order'] for sid, scene in by_id.items()}, catalog_sha)
+    return rows, catalog_sha
+
+
+def _source_proof(source, source_id, created, brief, body, media, binding, *, published_replay=None):
+    rows, catalog_sha = _source_rows(source, brief, body, _binding_fields(binding))
     inventory = []
     for name, raw in media.items():
         sha = hashlib.sha256(raw).hexdigest()
         _require(Path(name).stem.endswith(sha), 'student_activity_controls_media_changed')
         inventory.append({'sourceName': name, 'sha256': sha})
-    _replay(source, source_id, created, body, media, exact=True)
+    if published_replay is None:
+        _replay(source, source_id, created, body, media, exact=True)
+    else:
+        published_replay(source, source_id, created, body, media)
     return {'schemaVersion': SOURCE_PROOF_SCHEMA, 'brief': brief, 'bodySha256': digest(body), 'scenes': rows,
             'sourceStageId': source_id, 'catalogSha256': catalog_sha, 'mediaSha256': _media_sha(inventory)}
 
 
-def compile_evidence(request, brief, body, media, binding):
+def _legacy_source_rows(source, declarations, body):
+    from courseware.kit import game, game_templates
+
+    lesson = _read(source / 'lesson.json')
+    catalog = _read(_ROOT / 'kit/game_templates/catalog.json')
+    scenes = []
+    for page, declaration in declarations.items():
+        matches = [item for item in lesson['scenes'] if item.get('type') == 'interactive' and item.get('page') == page]
+        _require(len(matches) == 1, 'student_activity_controls_page_unmatched')
+        template = declaration['template']
+        versions = [entry for item in catalog['templates'] if item['id'] == template
+                    for entry in item['versions'] if entry['version'] == declaration['version']]
+        _require(len(versions) == 1 and versions[0].get('status') == '可用'
+                 and versions[0].get('ownerApprovedOn') == declaration['ownerApprovedOn']
+                 and versions[0].get('entryPoint') == 'K.gameTemplates.' + template
+                 and versions[0].get('source') == f'courseware/kit/game_templates/{template}.js',
+                 'student_activity_controls_template_unapproved')
+        script_path = source / 'pages' / (page + '.js')
+        _require(script_path.resolve() == script_path, 'student_activity_controls_source_unavailable')
+        script = script_path.read_text(encoding='utf-8')
+        kit = _ROOT / 'kit/game_templates'
+        expected_js = '\n'.join((kit / (name + '.js')).read_text(encoding='utf-8') for name in ('classic', template))
+        _require(game.uses_game(script) and game_templates.javascript(script) == expected_js,
+                 'student_activity_controls_template_mismatch')
+        scene_id = 'scene-' + matches[0]['key']
+        selected = [scene for scene in body['scenes'] if scene.get('id') == scene_id]
+        _require(len(selected) == 1 and selected[0].get('outlineId') == matches[0]['key'],
+                 'student_activity_controls_page_unmatched')
+        scenes.append({**declaration, 'sceneId': scene_id, 'outlineId': matches[0]['key'],
+                       'sourceContentSha256': _html_sha(selected[0]),
+                       'sourceScriptSha256': hashlib.sha256(script.encode()).hexdigest(),
+                       'templateVersionSha256': digest(versions[0])})
+    return scenes
+
+
+def compile_evidence(request, brief, body, media, binding, *, source_root=None, published_replay=None):
     """Resolve the operator's source locally and replay the existing compiler.
 
     A package can request controls. It cannot supply its own provenance or
     choose a source directory. No authored HTML is inspected for eligibility.
     """
-    from courseware.kit import game, game_templates
     from courseware.tools import build
 
     _require(request is True and isinstance(brief, dict))
     legacy = _uses_v1_proof(brief)
-    declarations = _game_declarations(brief, binding) if legacy else None
+    declarations = _game_declarations(brief, _binding_fields(binding)) if legacy else None
     stage = body['stage']
     source_id, created = stage['id'], stage.get('createdAt')
     _require(isinstance(source_id, str) and _ID.fullmatch(source_id) and type(created) is int and created > 0)
     try:
-        source = _trusted_source(source_id, brief, allow_alias=not legacy)
+        source = _trusted_source(source_id, brief, allow_alias=not legacy, source_root=source_root)
         if not legacy:
-            return _source_proof(source, source_id, created, brief, body, media, binding)
-        lesson = _read(source / 'lesson.json')
-        catalog = _read(_ROOT / 'kit/game_templates/catalog.json')
-        scenes = []
-        for page, declaration in declarations.items():
-            matches = [item for item in lesson['scenes'] if item.get('type') == 'interactive' and item.get('page') == page]
-            _require(len(matches) == 1, 'student_activity_controls_page_unmatched')
-            template = declaration['template']
-            versions = [entry for item in catalog['templates'] if item['id'] == template
-                        for entry in item['versions'] if entry['version'] == declaration['version']]
-            _require(len(versions) == 1 and versions[0].get('status') == '可用'
-                     and versions[0].get('ownerApprovedOn') == declaration['ownerApprovedOn']
-                     and versions[0].get('entryPoint') == 'K.gameTemplates.' + template
-                     and versions[0].get('source') == f'courseware/kit/game_templates/{template}.js',
-                     'student_activity_controls_template_unapproved')
-            script_path = source / 'pages' / (page + '.js')
-            _require(script_path.resolve() == script_path, 'student_activity_controls_source_unavailable')
-            script = script_path.read_text(encoding='utf-8')
-            kit = _ROOT / 'kit/game_templates'
-            expected_js = '\n'.join((kit / (name + '.js')).read_text(encoding='utf-8') for name in ('classic', template))
-            _require(game.uses_game(script) and game_templates.javascript(script) == expected_js,
-                     'student_activity_controls_template_mismatch')
-            scene_id = 'scene-' + matches[0]['key']
-            selected = [scene for scene in body['scenes'] if scene.get('id') == scene_id]
-            _require(len(selected) == 1 and selected[0].get('outlineId') == matches[0]['key'],
-                     'student_activity_controls_page_unmatched')
-            scenes.append({**declaration, 'sceneId': scene_id, 'outlineId': matches[0]['key'],
-                           'sourceContentSha256': _html_sha(selected[0]),
-                           'sourceScriptSha256': hashlib.sha256(script.encode()).hexdigest(),
-                           'templateVersionSha256': digest(versions[0])})
+            return _source_proof(source, source_id, created, brief, body, media, binding,
+                                 published_replay=published_replay)
+        scenes = _legacy_source_rows(source, declarations, body)
 
-        _replay(source, source_id, created, body, media, exact=False)
+        if published_replay is None:
+            _replay(source, source_id, created, body, media, exact=False)
+        else:
+            published_replay(source, source_id, created, body, media)
     except (OSError, build.BuildError) as exc:
         raise ValueError('student_activity_controls_source_unavailable') from exc
     return {'schemaVersion': SCHEMA, 'brief': brief, 'bodySha256': digest(body), 'scenes': scenes}
@@ -354,6 +396,7 @@ def validate_release_controls(frozen, release):
         base_fields = {'schemaVersion', 'brief', 'bodySha256', 'scenes'}
         _require(proof['bodySha256'] == light['source']['bodySha256'] == frozen['sourceSha256']
                  and digest(proof['brief']) == light['evidence']['briefSha256'])
+        expected_binding = _binding_fields(frozen['textbookBinding'])
         if proof['schemaVersion'] == SOURCE_PROOF_SCHEMA:
             _require(set(proof) == base_fields | {'sourceStageId', 'catalogSha256', 'mediaSha256'}
                      and _ID.fullmatch(proof['sourceStageId']) and proof['sourceStageId'] == light['source']['stageId']
@@ -361,12 +404,12 @@ def validate_release_controls(frozen, release):
                          [{'sourceName': row['sourceName'], 'sha256': row['sha256']} for row in frozen['media']]))
             by_id = {s['id']: s for s in release['classroom']['scenes'] if s.get('type') == 'interactive'}
             _check_source_rows(proof['scenes'], by_id)
-            _check_source_brief(proof['brief'], frozen['textbookBinding'], proof['scenes'],
+            _check_source_brief(proof['brief'], expected_binding, proof['scenes'],
                                 {sid: scene['order'] for sid, scene in by_id.items()}, proof['catalogSha256'])
             _require(release[FIELD] == descriptors(proof, release['classroom']))
             return
         _require(set(proof) == base_fields and proof['schemaVersion'] == SCHEMA)
-        declarations = _game_declarations(proof['brief'], frozen['textbookBinding'])
+        declarations = _game_declarations(proof['brief'], expected_binding)
         rows = proof['scenes']
         _require(isinstance(rows, list) and len(rows) == len(declarations))
         seen = set()

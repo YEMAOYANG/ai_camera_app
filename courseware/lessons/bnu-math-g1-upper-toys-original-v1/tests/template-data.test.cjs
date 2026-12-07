@@ -1,0 +1,111 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const test = require('node:test');
+
+const source = path.resolve(__dirname, '..');
+const kit = path.resolve(source, '../../kit/game_templates');
+const read = file => fs.readFileSync(file, 'utf8');
+const lesson = JSON.parse(read(path.join(source, 'lesson.json')));
+
+function readApprovedConfig(template, page, extra = {}) {
+  const K = { gameTemplates: {}, ready() {}, game(config) { this.config = config; } };
+  const validToken = value => typeof value === 'string' || Number.isInteger(value);
+  const Classic = {
+    validToken,
+    clamp: (value, min, max) => Math.max(min, Math.min(max, value)),
+    ease: (value, next, dt, rate) => next + (value-next)*Math.exp(-dt*rate),
+    bot: (...keys) => ({ held: key => keys.includes(key), press: key => keys.includes(key) }),
+    match(a, b, level) { return level.pairs.some(([left, right]) => a === left && b === right); },
+    create(config, definition) {
+      config.levels.forEach(definition.validate);
+      config.testMechanic = definition;
+      config.draw = () => {};
+      return config;
+    },
+  };
+  const context = vm.createContext({ K, Classic, ...extra });
+  vm.runInContext(read(path.join(kit, template + '.js')), context);
+  vm.runInContext(read(path.join(source, 'pages', page + '.js')), context);
+  return K.config;
+}
+
+test('three target configurations use the same dot-to-number quantity', () => {
+  const config = readApprovedConfig('magnetMarbles', 'p03');
+  assert.equal(config.levels.length, 3);
+  for (const level of config.levels) {
+    for (const id of level.queue) {
+      const quantity = Number(id.slice(1));
+      assert.ok(level.targets.some(target => target.value === quantity));
+      assert.equal(level.pairs.find(pair => pair[0] === id)[1], quantity);
+    }
+  }
+});
+
+test('three ordered routes match the spoken starting side and untouched positions', () => {
+  const config = readApprovedConfig('bubbleMaze', 'p05');
+  const scene = lesson.scenes.find(scene => scene.key === 'p05');
+  assert.equal(config.levels.length, 3);
+  config.levels.forEach((level, i) => {
+    const cells = Array.from(level.map[2]).filter(c => /[1-5]/.test(c));
+    const expected = i === 1 ? cells.reverse() : cells;
+    config.cues[i].steps.forEach((id, index) => {
+      const ordinal = Number(id.split('-').at(-1));
+      assert.equal(level.route[index], expected[ordinal - 1]);
+      const beat = Number(scene.gameAudio[id].split('-').at(-1));
+      assert.match(scene.script[beat - 1].say, /开始数/);
+    });
+  });
+});
+
+test('stock mechanics and pilots complete all six configurations twice with a fresh world', () => {
+  for (const [template, page] of [['magnetMarbles', 'p03'], ['bubbleMaze', 'p05']]) {
+    const { levels, testMechanic: mechanic } = readApprovedConfig(template, page);
+    for (const level of levels) {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const world = mechanic.reset(level);
+        let awarded = 0;
+        let misses = 0;
+        const noEffect = () => {};
+        const feedback = { fx: noEffect, move: noEffect, jump: noEffect, drop: noEffect,
+          award: () => awarded++, lost: () => misses++ };
+        const dt = 1 / 60;
+        for (let frame = 0; frame < 9000 && awarded < mechanic.goal(level); frame++) {
+          mechanic.update(world, level, mechanic.pilot(world, level, dt), dt, feedback);
+        }
+        assert.equal(awarded, mechanic.goal(level), template);
+        assert.equal(misses, 0, template);
+      }
+    }
+  }
+});
+
+test('collected wagon tokens never remove or reorder physical ordinal references', () => {
+  function element(tag) {
+    return { tag, style: {}, dataset: {}, children: [],
+      append(child) { this.children.push(child); },
+      replaceChildren(...children) { this.children = children; },
+      setAttribute() {} };
+  }
+  const body = element('body');
+  const config = readApprovedConfig('bubbleMaze', 'p05', {document: {body, createElement: element}});
+  const game = {state:'play', level:0, canvas:{getBoundingClientRect:() => ({left:118, top:36, width:212})}};
+  config.draw(game, {});
+  const reference = body.children[0];
+  const images = () => reference.children.filter(item => item.tag === 'img');
+  assert.equal(images().length, 5);
+  const places = images();
+  game.data = {w:{map:[[],[],['.','.','.','.','.']],i:5}};
+  config.draw(game, {});
+  assert.deepEqual(images(), places);
+  assert.equal(reference.children[0].tag, 'span');
+  assert.match(reference.style.cssText, /pointer-events:none/);
+  game.level = 1;
+  config.draw(game, {});
+  assert.equal(reference.children.at(-1).tag, 'span');
+  assert.deepEqual(images().map(item => item.src), [5,4,3,2,1].map(n => `__IMG:wagon-${n}__`));
+  game.state = 'ready';
+  config.draw(game, {});
+  assert.equal(reference.hidden, true);
+});

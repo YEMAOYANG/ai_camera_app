@@ -1,0 +1,33 @@
+{
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "authorModelEvidence": {
+    "path": "output/courseware-lessons/pep-54-chinese-g1-upper-four-seasons/target-v1/author-turn-context.json",
+    "sha256": "4c42362d3f9cd96f24b7df0351af124c49ad3fcee4a289d5bd498ed0ea73627e",
+    "extraction": "select only type, timestamp, turn_id and model from exact original turn_context",
+    "sourceName": "rollout-2026-11-30T15-51-52-01a22b70-58c2-7f62-af7f-dbff26ee02a7.jsonl",
+    "lineNumber": 511,
+    "exactOriginalLineSha256": "cb19c74bdb31ec9fcdf966b4726bc762ebbfdfee678dab02c361199ec53b7c53"
+  },
+  "authorship": "全新原创目标版正文、脚本、布局、互动配置和图片小检查；不沿用旧六三稿或其审核回执。",
+  "binding": {
+    "editionId": "pep-54-chinese-g1-upper-2022-standard",
+    "revisionId": "directory-75c88883ddde9a0e5b2f4a3f",
+    "nodeId": "10b61a1c-18d4-4b30-96cc-13038fb6633b",
+    "lessonTitle": "4 四季",
+    "gradeCode": "primary_1",
+    "subject": "chinese",
+    "volume": "upper",
+    "schoolSystem": "five_four",
+    "unitTitle": "第五单元 · 阅读",
+    "classHour": "complete",
+    "classHours": [],
+    "teachingRevision": "1"
+  },
+  "lessonSha256": "6fa513bb50a82d56d9c97507cf4ee3c4a3970ca5a65a4384966048a867fde5eb",
+  "briefSha256": "b535a519606b4dc8fc821c9a7939005164782b085529a9ab995dc341e140b8ea",
+  "createdAt": "2026-11-30T16:05:34.446153+08:00",
+  "updatedAt": "2026-11-30T16:16:08.880131+08:00",
+  "frozenPredecessor": "courseware/lessons/pep-54-chinese-g1-upper-four-seasons-v3"
+}

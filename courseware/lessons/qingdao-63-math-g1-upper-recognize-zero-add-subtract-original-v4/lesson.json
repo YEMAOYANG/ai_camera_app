@@ -1,0 +1,917 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "0的认识和加减法",
+  "description": "认识零，书写零，用零解释实际的加法和减法。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "先让孩子看图数一数，再请孩子用算式解释。"
+    }
+  },
+  "images": {
+    "emptying": {
+      "file": "assets/emptying.png"
+    },
+    "equal": {
+      "file": "assets/equal.png"
+    },
+    "game-background": {
+      "file": "assets/game-background.png"
+    },
+    "less": {
+      "file": "assets/less.png"
+    },
+    "life-zero": {
+      "file": "assets/life-zero.png"
+    },
+    "more": {
+      "file": "assets/more.png"
+    },
+    "number-0": {
+      "file": "assets/number-0.png"
+    },
+    "number-1": {
+      "file": "assets/number-1.png"
+    },
+    "number-2": {
+      "file": "assets/number-2.png"
+    },
+    "number-3": {
+      "file": "assets/number-3.png"
+    },
+    "number-4": {
+      "file": "assets/number-4.png"
+    },
+    "number-5": {
+      "file": "assets/number-5.png"
+    },
+    "orchard-fruit": {
+      "file": "assets/orchard-fruit.png"
+    },
+    "quiz-compare": {
+      "file": "assets/quiz-compare.png"
+    },
+    "quiz-empty-plus-four": {
+      "file": "assets/quiz-empty-plus-four.png"
+    },
+    "quiz-remove-three": {
+      "file": "assets/quiz-remove-three.png"
+    },
+    "quiz-ruler-start": {
+      "file": "assets/quiz-ruler-start.png"
+    },
+    "quiz-third-frame": {
+      "file": "assets/quiz-third-frame.png"
+    },
+    "remove-all": {
+      "file": "assets/remove-all.png"
+    },
+    "ruler": {
+      "file": "assets/ruler.png"
+    },
+    "two-removals": {
+      "file": "assets/two-removals.png"
+    },
+    "zero-moves": {
+      "file": "assets/zero-moves.png"
+    },
+    "zero-stroke": {
+      "file": "assets/zero-stroke.png"
+    },
+    "both-zero": {
+      "file": "assets/both-zero.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "empty-is-zero",
+      "title": "一件也没有",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "一件也没有",
+        "picture": "emptying",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "从左到右看这四个框，同一份苹果每次少一颗。"
+        },
+        {
+          "say": "第一个框有三颗。给每颗苹果在下面放一个圆点。"
+        },
+        {
+          "say": "第二个框还剩两颗，对应两个点。第三个框只剩一颗。"
+        },
+        {
+          "say": "最后一个框空了，下面没有放圆点。"
+        },
+        {
+          "say": "这个空框里一颗也没有，苹果的个数写零。"
+        },
+        {
+          "say": "零也是一个数。零个比一个少，数数时零排在一前面。"
+        }
+      ]
+    },
+    {
+      "key": "start-from-zero",
+      "title": "尺子的起点",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "尺子的起点",
+        "picture": "ruler",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "在尺的左端找到红色的零刻线。"
+        },
+        {
+          "say": "纸条左端对齐红线，从零开始量。"
+        },
+        {
+          "say": "从零到一刚好一个小格。"
+        },
+        {
+          "say": "沿着尺往右数格，每一步都一样长。"
+        },
+        {
+          "say": "量长度数的是刻线之间的小格，不是刻线条数。"
+        },
+        {
+          "say": "纸条另一头对着四，所以这段是四格长。"
+        },
+        {
+          "say": "这个零告诉我们从哪儿量。它表示起点。"
+        }
+      ]
+    },
+    {
+      "key": "write-zero",
+      "title": "一笔写好零",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "一笔写好零",
+        "picture": "zero-stroke",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看第一格的小红点，在左半格的上边，稍靠右。"
+        },
+        {
+          "say": "从小红点起笔，沿左弧往下，笔画轻轻向左斜。"
+        },
+        {
+          "say": "看中间那格，左弧绕到下端，再向右转弯。"
+        },
+        {
+          "say": "看最后一格，沿右弧上来，回到原来起笔的地方。"
+        },
+        {
+          "say": "一笔连起来，写成一个斜斜的窄椭圆。"
+        },
+        {
+          "say": "先用手指跟着最后一格的红线描一遍，再在纸上写。"
+        }
+      ]
+    },
+    {
+      "key": "all-subtracted",
+      "title": "全拿走，剩零",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "全拿走，剩零",
+        "picture": "remove-all",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左框五个圆片，是原来这一组。"
+        },
+        {
+          "say": "中间框也画了五个，每个都划了一道，表示五个全拿走。"
+        },
+        {
+          "say": "右框空着，所以还剩零个。"
+        },
+        {
+          "say": "左边的五说原有。减号后面的五说拿走。"
+        },
+        {
+          "say": "原有的五个全拿走，五减五等于零。"
+        },
+        {
+          "say": "原有几件就全去掉几件。相同的两个数相减，得零。"
+        }
+      ]
+    },
+    {
+      "key": "add-or-subtract-zero",
+      "title": "加零和减零",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "加零和减零",
+        "picture": "zero-moves",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先看上排。左框六块，右框空着，右框有零块。"
+        },
+        {
+          "say": "两框合在一起，六加零还是六。没有添进新的方片。"
+        },
+        {
+          "say": "再看中排，空框在左边，两块在右边。"
+        },
+        {
+          "say": "零加二等于二。左边是空的，没给右边添东西。"
+        },
+        {
+          "say": "最下排左框原有四块，右边写零，表示要拿走零块。"
+        },
+        {
+          "say": "不用划掉一块，四减零还是四。"
+        },
+        {
+          "say": "一个数加零或减零，大小都不变。"
+        }
+      ]
+    },
+    {
+      "key": "start-with-zero",
+      "title": "原来就是零",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "原来就是零",
+        "picture": "both-zero",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "上排加号两边的框都空着，每框都是零个。"
+        },
+        {
+          "say": "两边合起来，还是一件也没有。"
+        },
+        {
+          "say": "所以零加零等于零。看等号后的框，也是空的。"
+        },
+        {
+          "say": "下排的第一个框也空着，表示原来有零个。"
+        },
+        {
+          "say": "减号后面的空框表示拿走零个。"
+        },
+        {
+          "say": "原来没有，也没拿走，右边剩零个。"
+        },
+        {
+          "say": "看空框在算式的哪个位置，再说这个零的意思。"
+        }
+      ]
+    },
+    {
+      "key": "tell-two-removals",
+      "title": "先说原有，再说剩下",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先说原有，再说剩下",
+        "picture": "two-removals",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "上排六个圆点，头两个被划掉，另外四个没有划。"
+        },
+        {
+          "say": "原有六个，拿走两个，还剩四个。用六减二算。"
+        },
+        {
+          "say": "从上排留下的四个接着想，看下面一排。"
+        },
+        {
+          "say": "下排画这四个，再把四个全划掉。"
+        },
+        {
+          "say": "原有四个，拿走四个，剩零个。"
+        },
+        {
+          "say": "上一步剩的四个，成了下一步的原有数。"
+        },
+        {
+          "say": "试着连起来讲每一步的原有、拿走和剩下。"
+        },
+        {
+          "say": "先算两排的得数，上一排剩四个，下一排剩零个。"
+        },
+        {
+          "say": "四比零多，所以四大于零。看右边下面的大于号。"
+        }
+      ]
+    },
+    {
+      "key": "zero-around-us",
+      "title": "生活中的零",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "生活中的零",
+        "picture": "life-zero",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左边是计分示意，零分表示一分也没得。"
+        },
+        {
+          "say": "中间画的是温度刻线。找与零对齐的横线。"
+        },
+        {
+          "say": "摄氏温度的零，把零上和零下分开。"
+        },
+        {
+          "say": "零度也是一个温度，温度没有消失。"
+        },
+        {
+          "say": "右边是编号示意，中间的零是编号的一位。"
+        },
+        {
+          "say": "看见零，先看看它在哪里，再说它的意思。"
+        }
+      ]
+    },
+    {
+      "key": "empty-target",
+      "title": "数点，找数卡",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "empty-target",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "empty-target-13",
+        "help": "empty-target-14",
+        "praise": "empty-target-15",
+        "count-0": "empty-target-16",
+        "count-1": "empty-target-17",
+        "count-2": "empty-target-18",
+        "count-3": "empty-target-19",
+        "count-4": "empty-target-20",
+        "count-5": "empty-target-21",
+        "count-6": "empty-target-22"
+      },
+      "script": [
+        {
+          "say": "先数框里的点，再找表示个数的数卡。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先看老师这一轮，左上方的框是空的。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "一个点也没有，示范对准零这张数卡。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "方向键转方向，动作键发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "右边留下零的数卡。这一格一个点也没有。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "重新从这一关练，数到下一框时，再自己找。"
+        },
+        {
+          "say": "看左上方的小框，按顺序数框内的点。"
+        },
+        {
+          "say": "框是空的，就想哪个数表示一个也没有；有点就逐个数。"
+        },
+        {
+          "say": "这一关配齐了。数过点再配卡很管用。"
+        },
+        {
+          "say": "数左上框内的点，找表示同样个数的数卡。"
+        },
+        {
+          "say": "数当前框里的点，把点数和数卡对上。"
+        },
+        {
+          "say": "先看框里有几个点，再选这个数。"
+        },
+        {
+          "say": "先数清框内的点，再找表示这个点数的卡。"
+        },
+        {
+          "say": "只数左上框里的点，再挑一张数卡。"
+        },
+        {
+          "say": "数左上框里的点，再用方向键对准这个数。"
+        },
+        {
+          "say": "再看当前的框，先数清，再发射。"
+        }
+      ]
+    },
+    {
+      "key": "zero-tiles",
+      "title": "移动方块，凑到目标",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "zero-tiles",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "zero-tiles-13",
+        "help": "zero-tiles-14",
+        "praise": "zero-tiles-15",
+        "tile-0": "zero-tiles-16",
+        "tile-1": "zero-tiles-17",
+        "tile-2": "zero-tiles-18",
+        "tile-next": "zero-tiles-19"
+      },
+      "script": [
+        {
+          "say": "两块挨在同一排，加起来要等于右上方的数。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "这回要合成三。左边大卡告诉你掉下来的是零。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "零加三还是三。把写零的方块落到三的旁边。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用左右键移到目标块旁边一列，按动作键落下。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "右下方留下零加三等于三，合好的两块退下了。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先照这关练，后面换目标数再找搭档。"
+        },
+        {
+          "say": "看看下边那一排，要让两个方块并排挨着。"
+        },
+        {
+          "say": "先算两块的和，落下来后要在同一排挨着。"
+        },
+        {
+          "say": "两块合起来等于目标，这一关完成了。"
+        },
+        {
+          "say": "这一关合成三。先看掉下来的数，再找能挨着的方块。"
+        },
+        {
+          "say": "这一关合成四。先看掉下来的数，再找搭档。"
+        },
+        {
+          "say": "这一关合成五。移动到能和这块配对的位置。"
+        },
+        {
+          "say": "看左边大卡上的数，想和哪一块合成目标数。"
+        }
+      ]
+    },
+    {
+      "key": "home-zero",
+      "title": "回家找一个零",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "回家找一个零",
+        "picture": "life-zero",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "在家里找一个零，给家人指一指。"
+        },
+        {
+          "say": "它表示没有、起点，还是别的用处？"
+        },
+        {
+          "say": "拿几枚安全的小物，摆出原来的一堆。"
+        },
+        {
+          "say": "把这一堆全取走，再画出取走前和取走后。"
+        },
+        {
+          "say": "把原有、拿走和剩下说给家人听。"
+        },
+        {
+          "say": "请家人画两个方格，中间各划一条竖线。"
+        },
+        {
+          "say": "每格左半边写一个零，请家人看起笔和闭合。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "看图想一想",
+      "type": "quiz",
+      "intro": [
+        "听题，先看图，再选答案。"
+      ],
+      "questions": [
+        {
+          "id": "read-third",
+          "question": "第三个框里有几块方片？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "从左边数到第三个框，里面一块也没有，用零表示。",
+          "skill": "在新三框中读出空集合的数量",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-third-frame",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-0",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-2",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-1",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "missing-tick",
+          "question": "纸条的左边对着空框里的刻度，这里写几？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "这是尺的起点。右边紧接着是一，所以空格填零。",
+          "skill": "依据真实起点刻度与后一数定位零",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-ruler-start",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-1",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-0",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-3",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "every-square-removed",
+          "question": "中间每一块带斜线的方片都拿走了。右框应该记几？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "原来三块，每一块都拿走了，三减三等于零。",
+          "skill": "在数量和形状变化的新图中推移除后的余量",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-remove-three",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-1",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-3",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-0",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "join-empty-first",
+          "question": "左右两框的圆片合起来，一共有几个？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "左框没有圆片，右框有四个。零加四还是四。",
+          "skill": "在与课堂不同的组和数量应用空集合相加",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-empty-plus-four",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-4",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-0",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-5",
+                "alt": "数学图示"
+              }
+            }
+          }
+        },
+        {
+          "id": "compare-with-zero",
+          "question": "先算左右两道式子的得数。中间该放哪个符号？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "左边三减三得零。右边二加零得二。零比二小，所以放小于号。",
+          "skill": "先计算两道未示范算式，再比较零与正数",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-compare",
+            "alt": "数学图示"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "equal",
+                "alt": "数学图示"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "less",
+                "alt": "数学图示"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "more",
+                "alt": "数学图示"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -49,6 +49,20 @@ class InteractionRecipeTests(unittest.TestCase):
             with self.subTest(actions=actions), self.assertRaises(ValueError):
                 preview.authored_handoff({'actions': actions})
 
+    def test_later_level_initial_captures_must_follow_the_corresponding_public_next_button(self):
+        plan = deepcopy(self.plan)
+        row = plan['scenes'][0]
+        next_level = {'input': 'next-level', 'holdMs': 90, 'settleMs': 330}
+        row['steps'].extend([next_level, row['steps'][0], next_level])
+        row['captures'][1:] = [
+            {'afterStep': 2, 'phase': 'level-2-initial'}, {'afterStep': 4, 'phase': 'level-3-initial'}]
+        self.assertEqual(preview.validate_interaction_plan(plan, self.body, ['game']), plan)
+        for wrong_order in (1, 3):
+            broken = deepcopy(plan)
+            broken['scenes'][0]['captures'][1]['afterStep'] = wrong_order
+            with self.assertRaises(ValueError):
+                preview.validate_interaction_plan(broken, self.body, ['game'])
+
     def test_no_plan_retains_the_original_projection_contract(self):
         fixture = projection_fixture.SilentSourceProjectionTests(methodName='runTest')
         fixture.setUp()

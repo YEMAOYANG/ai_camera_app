@@ -1,0 +1,11 @@
+#cv.classic-arcade #ready .pic { object-fit: contain; }
+
+.meeting-public-panel,.meeting-public-docks{position:fixed;display:flex;gap:4px;pointer-events:none;z-index:5;box-sizing:border-box}
+.meeting-public-panel{flex-direction:column}
+.meeting-public-panel[hidden],.meeting-public-docks[hidden],.meeting-public-slot[hidden],.meeting-public-slot img[hidden]{display:none!important}
+.meeting-public-slot{margin:0;min-width:0;box-sizing:border-box;border:2px solid #6d8f70;border-radius:6px;background:#fff1d7;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.meeting-public-slot img{width:100%;height:100%;object-fit:contain;display:block}
+.meeting-public-slot[data-parked="true"]{border-color:#bd572c;background:#f5dfaf}
+.meeting-public-slot[data-help="true"]{border-color:#d69b32;background:#ffdd77}
+.meeting-teacher-anchor{position:fixed!important;opacity:1;pointer-events:none;z-index:6;background:transparent;box-sizing:border-box}
+.meeting-teacher-anchor.teach-hl{outline-width:2px!important;outline-offset:1px!important;border-radius:6px}

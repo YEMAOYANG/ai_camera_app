@@ -1,0 +1,1335 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "认识＝和＞、＜",
+  "description": "一一对应、比较符号和0到5的数量与顺序。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "teacher-math",
+      "color": "#E8A22F",
+      "persona": "用实物数量、一一配对和顺序帮助孩子比较。"
+    }
+  },
+  "images": {
+    "axis-gap": {
+      "file": "assets/axis-gap.png"
+    },
+    "axis": {
+      "file": "assets/axis.png"
+    },
+    "digit-2": {
+      "file": "assets/digit-2.png"
+    },
+    "digit-3": {
+      "file": "assets/digit-3.png"
+    },
+    "digit-4": {
+      "file": "assets/digit-4.png"
+    },
+    "eq": {
+      "file": "assets/eq.png"
+    },
+    "five-2-2": {
+      "file": "assets/five-2-2.png"
+    },
+    "five-2-5": {
+      "file": "assets/five-2-5.png"
+    },
+    "five-3-3": {
+      "file": "assets/five-3-3.png"
+    },
+    "gt": {
+      "file": "assets/gt.png"
+    },
+    "links-three": {
+      "file": "assets/links-three.png"
+    },
+    "links-two": {
+      "file": "assets/links-two.png"
+    },
+    "lt": {
+      "file": "assets/lt.png"
+    },
+    "pair-0-2": {
+      "file": "assets/pair-0-2.png"
+    },
+    "pair-1-3": {
+      "file": "assets/pair-1-3.png"
+    },
+    "pair-3-1": {
+      "file": "assets/pair-3-1.png"
+    },
+    "pair-3-3": {
+      "file": "assets/pair-3-3.png"
+    },
+    "pair-4-2": {
+      "file": "assets/pair-4-2.png"
+    },
+    "pair-4-4": {
+      "file": "assets/pair-4-4.png"
+    },
+    "pair-5-2": {
+      "file": "assets/pair-5-2.png"
+    },
+    "quantity-0": {
+      "file": "assets/quantity-0.png"
+    },
+    "quantity-1": {
+      "file": "assets/quantity-1.png"
+    },
+    "quantity-2": {
+      "file": "assets/quantity-2.png"
+    },
+    "quantity-3": {
+      "file": "assets/quantity-3.png"
+    },
+    "quantity-4": {
+      "file": "assets/quantity-4.png"
+    },
+    "quantity-5": {
+      "file": "assets/quantity-5.png"
+    },
+    "race-1": {
+      "file": "assets/race-1.png"
+    },
+    "race-3": {
+      "file": "assets/race-3.png"
+    },
+    "rel-0-2": {
+      "file": "assets/rel-0-2.png"
+    },
+    "rel-3-3": {
+      "file": "assets/rel-3-3.png"
+    },
+    "rel-5-2": {
+      "file": "assets/rel-5-2.png"
+    },
+    "ribbon-long": {
+      "file": "assets/ribbon-long.png"
+    },
+    "ribbon-short": {
+      "file": "assets/ribbon-short.png"
+    },
+    "write-eq-1": {
+      "file": "assets/write-eq-1.png"
+    },
+    "write-eq-2": {
+      "file": "assets/write-eq-2.png"
+    },
+    "write-gt-2": {
+      "file": "assets/write-gt-2.png"
+    },
+    "write-lt-2": {
+      "file": "assets/write-lt-2.png"
+    },
+    "snake-stage": {
+      "file": "assets/snake-stage.png"
+    },
+    "snake-frame": {
+      "file": "assets/snake-frame.png"
+    },
+    "snake-reward": {
+      "file": "assets/snake-reward.png"
+    },
+    "marble-stage": {
+      "file": "assets/marble-stage.png"
+    },
+    "marble-frame": {
+      "file": "assets/marble-frame.png"
+    },
+    "marble-reward": {
+      "file": "assets/marble-reward.png"
+    },
+    "quiz-race-2": {
+      "file": "assets/quiz-race-2.png"
+    },
+    "quiz-race-3": {
+      "file": "assets/quiz-race-3.png"
+    },
+    "quiz-race-4": {
+      "file": "assets/quiz-race-4.png"
+    },
+    "reverse-colors": {
+      "file": "assets/reverse-colors.png"
+    },
+    "cleanup-1": {
+      "file": "assets/cleanup-1.png"
+    },
+    "cleanup-2": {
+      "file": "assets/cleanup-2.png"
+    },
+    "axis-equal": {
+      "file": "assets/axis-equal.png"
+    },
+    "quiz-parcels-2-2": {
+      "file": "assets/quiz-parcels-2-2.png"
+    },
+    "quiz-diamonds-2-4": {
+      "file": "assets/quiz-diamonds-2-4.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "same",
+      "title": "两组圆片一样多吗？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "两组圆片一样多吗？",
+        "left": {
+          "heading": "左图",
+          "body": "听老师说明"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "听老师说明"
+        },
+        "left_picture": "pair-3-3",
+        "right_picture": "rel-3-3",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看看左图，两条长框里的圆片一样多吗？"
+        },
+        {
+          "say": "从上往下，一个蓝圆片对一个橙圆片。"
+        },
+        {
+          "say": "三根线各连一对，两边都没有剩下。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图用两个三记下两边的个数。"
+        },
+        {
+          "say": "中间的两条短横是等号。三等于三。"
+        },
+        {
+          "say": "一对一都配完，又没有剩下，这就叫同样多。"
+        }
+      ]
+    },
+    {
+      "key": "unequal",
+      "title": "有剩下的一边怎样记？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "有剩下的一边怎样记？",
+        "left": {
+          "heading": "左图",
+          "body": "听老师说明"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "听老师说明"
+        },
+        "left_picture": "pair-5-2",
+        "right_picture": "rel-5-2",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图，这次两边还能全部配完吗？"
+        },
+        {
+          "say": "前两个蓝圆片各配一个橙圆片。"
+        },
+        {
+          "say": "橙圆片都配完了，蓝圆片还有三个没配上。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图先写蓝圆片的五，再写橙圆片的二。"
+        },
+        {
+          "say": "五比二多，写成五大于二。"
+        },
+        {
+          "say": "按写下的顺序读，开口朝五，尖角朝二。"
+        },
+        {
+          "say": "较多的一边有没配上的片，较少的一边没有。"
+        }
+      ]
+    },
+    {
+      "key": "reverse",
+      "title": "交换位置，怎样读？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "交换位置，怎样读？",
+        "left": {
+          "heading": "左图",
+          "body": "听老师说明"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "听老师说明"
+        },
+        "left_picture": "rel-5-2",
+        "right_picture": "reverse-colors",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图先读左边那组。五大于二。"
+        },
+        {
+          "say": "开口朝五，是因为五个比两个多。"
+        },
+        {
+          "say": "要是把两个放在左边，会怎样写呢？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图里的两组换了位置。左边两个，右边五个。"
+        },
+        {
+          "say": "这次先念二，所以是二小于五。"
+        },
+        {
+          "say": "多少关系还一样。开口随五换到了右边。"
+        },
+        {
+          "say": "左边比右边少，就从左往右读小于。"
+        }
+      ]
+    },
+    {
+      "key": "snake",
+      "title": "带小蛇沿路比一比",
+      "type": "interactive",
+      "page": "snake",
+      "startImage": "snake-stage",
+      "widgetType": "phaser",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#compare-guide"
+        },
+        {
+          "say": "看上面单独的点卡，那是这一轮先比的数量。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小蛇要找比这张点卡更多的圆片。"
+        },
+        {
+          "highlight": "#compare-guide"
+        },
+        {
+          "say": "先比较圆片，再按方向键转到合适的点卡。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚吃到的那张点卡，接下来会成为新的比较对象。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "现在重新从起点开始，你来转弯和找卡。"
+        },
+        {
+          "say": "如果吃错，就停一下。再数参照卡和要去的点卡。"
+        },
+        {
+          "say": "先听本轮要找多、少，还是一样多。"
+        },
+        {
+          "say": "先数上面单独的卡，再数路上的卡。"
+        },
+        {
+          "say": "回起点再转弯，别冲进挡路的格子。"
+        },
+        {
+          "say": "这次吃到的那张卡符合比较关系。"
+        },
+        {
+          "say": "这一轮要找比参照卡更多的圆片。"
+        },
+        {
+          "say": "这一轮要找比参照卡更少的圆片。"
+        },
+        {
+          "say": "这一轮要找和参照卡一样多的圆片。"
+        }
+      ],
+      "gameAudio": {
+        "goal": "snake-13",
+        "hint": "snake-14",
+        "help": "snake-15",
+        "praise": "snake-16",
+        "more": "snake-17",
+        "less": "snake-18",
+        "same": "snake-19"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "write-eq",
+      "title": "写两条一样长的横线",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "写两条一样长的横线",
+        "left": {
+          "heading": "左图",
+          "body": "听老师说明"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "听老师说明"
+        },
+        "left_picture": "write-eq-1",
+        "right_picture": "write-eq-2",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图，等号的第一笔从短横的左端往右画。"
+        },
+        {
+          "say": "这一笔在横中线上方，写在格子的左半边。"
+        },
+        {
+          "say": "第二笔该放哪里，才能分清两条横线？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图在横中线下方又写了一条短横。"
+        },
+        {
+          "say": "也从左往右，和第一条对齐，画成一样长。"
+        },
+        {
+          "say": "两条横线互不相碰，这就是等号。"
+        }
+      ]
+    },
+    {
+      "key": "write-angle",
+      "title": "尖角向哪边？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "尖角向哪边？",
+        "left": {
+          "heading": "左图",
+          "body": "听老师说明"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "听老师说明"
+        },
+        "left_picture": "write-gt-2",
+        "right_picture": "write-lt-2",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图是大于号。把手指放到这个符号的左上端。"
+        },
+        {
+          "say": "沿线往右下到尖角，转向左下接着走。"
+        },
+        {
+          "say": "笔不抬起，尖角就在横中线上。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图是小于号。从右上端往左下走到尖角。"
+        },
+        {
+          "say": "再沿下半段转向右下，仍然一笔写完。"
+        },
+        {
+          "say": "两个符号方向相反，比较时要看谁写在左边。"
+        }
+      ]
+    },
+    {
+      "key": "fill",
+      "title": "谁要再补几片？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "谁要再补几片？",
+        "left": {
+          "heading": "左图",
+          "body": "听老师说明"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "听老师说明"
+        },
+        "left_picture": "five-2-2",
+        "right_picture": "five-2-5",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图有五个位置。两格已经放了蓝圆片。"
+        },
+        {
+          "say": "从第一个空位往后数，还有几格没放？"
+        },
+        {
+          "say": "请先用手指点空格，猜一猜该加几个。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图原来的两个蓝圆片还留在原位。"
+        },
+        {
+          "say": "三个橙圆片一格一个，正好填完空位。"
+        },
+        {
+          "say": "有两个，再补三个，五个位置才都放满。"
+        }
+      ]
+    },
+    {
+      "key": "marbles",
+      "title": "把关系发到正确的靶",
+      "type": "interactive",
+      "page": "marbles",
+      "startImage": "marble-stage",
+      "widgetType": "phaser",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#relation-guide"
+        },
+        {
+          "say": "看上面单独那张卡，一边是蓝圆片，一边是橙圆片。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "三块带符号的靶在前面，弹珠要追上其中一块。"
+        },
+        {
+          "highlight": "#relation-guide"
+        },
+        {
+          "say": "左右各三片，能一一配完。我转动发射器，对准等号。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "配中的靶已经拿走，单独那张数量卡也换了。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "换一张新卡给你。先比较，再转动、瞄准和发射。"
+        },
+        {
+          "say": "没配上先别急。重新数两边，想想配对后有没有剩。"
+        },
+        {
+          "say": "比较两个框里的圆片，发射到相符的符号靶。"
+        },
+        {
+          "say": "每片只配一片，再看有没有剩下。"
+        },
+        {
+          "say": "看清先念左边，再念右边。"
+        },
+        {
+          "say": "符号配上了这次卡片里的关系。"
+        }
+      ],
+      "gameAudio": {
+        "goal": "marbles-13",
+        "hint": "marbles-14",
+        "help": "marbles-15",
+        "praise": "marbles-16"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "equal-through",
+      "title": "借一排圆片做比较",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "借一排圆片做比较",
+        "left": {
+          "heading": "左图",
+          "body": "听老师说明"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "听老师说明"
+        },
+        "left_picture": "links-two",
+        "right_picture": "links-three",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图的橙色和蓝色圆片一对一，谁还有剩下？"
+        },
+        {
+          "say": "三个都配完，橙色和蓝色同样多。"
+        },
+        {
+          "say": "如果又来一排绿圆片，怎样和橙色比呢？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图中，蓝色和绿色也正好一对一。"
+        },
+        {
+          "say": "每个蓝圆片连上面一个橙片，也连下面一个绿片。"
+        },
+        {
+          "say": "借中间一排就看出，橙片和绿片也一样多。"
+        }
+      ]
+    },
+    {
+      "key": "axis",
+      "title": "数线上能找到几个答案？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "数线上能找到几个答案？",
+        "left": {
+          "heading": "左图",
+          "body": "听老师说明"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "听老师说明"
+        },
+        "left_picture": "axis",
+        "right_picture": "axis-equal",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图，最左边是零。零到五里，零最小。"
+        },
+        {
+          "say": "数往右一个一个变大。最右边的五最大。"
+        },
+        {
+          "say": "比二大的有三、四、五。它们都在二的右边。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图的式子左边写三，中间是等号。右边该填谁？"
+        },
+        {
+          "say": "沿数线找三。整条线上只有一个三。"
+        },
+        {
+          "say": "四和五虽然都比二大，可它们都不等于三。"
+        },
+        {
+          "say": "等号两边必须是同一个数，右边只能填三。"
+        }
+      ]
+    },
+    {
+      "key": "measurement",
+      "title": "两条线怎样比长度？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "两条线怎样比长度？",
+        "left": {
+          "heading": "左图",
+          "body": "听老师说明"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "听老师说明"
+        },
+        "left_picture": "ribbon-short",
+        "right_picture": "ribbon-long",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "两个格子图里都有一段彩线。先看左边的蓝线。"
+        },
+        {
+          "say": "每跨过一小格，就记一段一样长的长度。"
+        },
+        {
+          "say": "从左数到蓝线末端，一共是四段。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图从左下数两段，折向上数一段，再向右数两段。"
+        },
+        {
+          "say": "两边都用同样宽的小格作单位，五段比四段长。"
+        },
+        {
+          "say": "拐弯处接着沿线数，每跨一个格边都只数一段。"
+        }
+      ]
+    },
+    {
+      "key": "race",
+      "title": "车号和名次有什么不同？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "车号和名次有什么不同？",
+        "left": {
+          "heading": "左图",
+          "body": "听老师说明"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "听老师说明"
+        },
+        "left_picture": "race-1",
+        "right_picture": "race-3",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看箭头，比赛朝右走，在最右边的车领先。"
+        },
+        {
+          "say": "从左边只数方框，一共能数出四辆车。"
+        },
+        {
+          "say": "框里的数字是车号，用来分清是哪一辆。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图看橙色的框，它里面写着一，是一号车。"
+        },
+        {
+          "say": "从右边领头的位置数，它排第二。"
+        },
+        {
+          "say": "一号说的是哪辆车，第二说的是它排在哪里。"
+        }
+      ]
+    },
+    {
+      "key": "labor",
+      "title": "哪件事先做？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "哪件事先做？",
+        "left": {
+          "heading": "先做",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "后做",
+          "body": "看图"
+        },
+        "left_picture": "cleanup-1",
+        "right_picture": "cleanup-2",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "想擦干净桌面，要先做哪件事？先看左图。"
+        },
+        {
+          "say": "她拿着桌面上的杯子，正把杯子放到托盘上。"
+        },
+        {
+          "say": "左图角上的一记的是先做的这件事。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图的杯子留在托盘上。她用布擦空出来的桌面。"
+        },
+        {
+          "say": "擦桌面排在后面，就在右图角上用二记下来。"
+        },
+        {
+          "say": "一和二在这里排的是做事先后，不是数杯子。"
+        }
+      ]
+    },
+    {
+      "key": "finish",
+      "title": "把数用到更多地方",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "把数用到更多地方",
+        "left": {
+          "heading": "左图",
+          "body": "听老师说明"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "听老师说明"
+        },
+        "left_picture": "rel-0-2",
+        "right_picture": "axis",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左框是空的，右框有两片。配不到伙伴的都在右框。"
+        },
+        {
+          "say": "零比二少，读作零小于二。"
+        },
+        {
+          "say": "换成两边同样多时，一一配完谁也没剩，那时才用等号。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看右图，数字可以按先后来排。"
+        },
+        {
+          "say": "刚才收杯、擦桌是按做事的先后编号，前后可以讲清楚。"
+        },
+        {
+          "say": "在家找两种物品配着数，也给一件家务排顺序。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "type": "quiz",
+      "title": "看图试一试",
+      "intro": [
+        "听小数老师读题，再选一张图。"
+      ],
+      "questions": [
+        {
+          "id": "which-mark",
+          "question": "先看上排，再看下排。哪一个符号能表示两排的数量关系？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "gt",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "eq",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "lt",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "上排两个，下排两个，一一配对后都没有剩，选等号。",
+          "skill": "同量关系",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-parcels-2-2",
+            "alt": "本题图卡"
+          }
+        },
+        {
+          "id": "read-left",
+          "question": "先数上排，再数下排。上排比下排，该选哪一个符号？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "eq",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "gt",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "lt",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "上排两片，下排四片。配完后下排还剩两片，所以上排的数量小于下排。",
+          "skill": "按给定顺序比较两组数量",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-diamonds-2-4",
+            "alt": "本题图卡"
+          }
+        },
+        {
+          "id": "missing",
+          "question": "看数线，空格里要放哪个数？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-2",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-4",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "空格在二和四之间。从二顺着箭头走一格到三。",
+          "skill": "按顺序填数",
+          "visual": {
+            "kind": "asset",
+            "image": "axis-gap",
+            "alt": "本题图卡"
+          }
+        },
+        {
+          "id": "fill-five",
+          "question": "这一排还空着几格？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-4",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-2",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "有三格已经放了圆片，点一遍两个空格，还要填两个。",
+          "skill": "数空位补足五",
+          "visual": {
+            "kind": "asset",
+            "image": "five-3-3",
+            "alt": "本题图卡"
+          }
+        },
+        {
+          "id": "find-car",
+          "question": "沿箭头方向比赛。哪张图标出排在第三的车？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-race-3",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-race-4",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-race-2",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "箭头朝左，左边领先。从左边数到第三个号码，看到的是四号。",
+          "skill": "依据方向辨认名次"
+        }
+      ]
+    }
+  ]
+}

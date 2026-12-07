@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "认识11～19",
+  "lessonTitle": "认识11～19",
+  "binding": {
+    "editionId": "jsedu-math-g1-upper-2022-standard",
+    "revisionId": "directory-9d19e596f40fcc7287c3653d",
+    "nodeId": "2d237b57-b68b-4c88-b27a-a9f542ce762e",
+    "teachingRevision": "4"
+  },
+  "allOfficialHoursCombined": true,
+  "officialHours": [
+    "lesson_1"
+  ],
+  "goals": [
+    "十个一合为一个十且量不变，同一十一对应数位、珠、数字与组成",
+    "读写十一至十九并了解连续添一和十位不变",
+    "顺逆跳读、补等距数线、比较相同的十和不同的个位",
+    "估实物数量与纸厚，真实操作口述待观察"
+  ],
+  "pages": [
+    {
+      "id": "p01",
+      "title": "十个一可以合成一个十"
+    },
+    {
+      "id": "p02",
+      "title": "一框十个，再数框外的一个"
+    },
+    {
+      "id": "p02b",
+      "title": "十片换一条，总数照样是十一"
+    },
+    {
+      "id": "p03",
+      "title": "同样的一个，放到不同的位置"
+    },
+    {
+      "id": "p04",
+      "title": "十位不变，个位一点点增加"
+    },
+    {
+      "id": "p05",
+      "title": "十四、十五、十六也这样表示"
+    },
+    {
+      "id": "p06",
+      "title": "从十七数到十九"
+    },
+    {
+      "id": "p07a",
+      "title": "看十六，分两步画珠子"
+    },
+    {
+      "id": "p07",
+      "title": "从十六回到珠子和散片"
+    },
+    {
+      "id": "p12",
+      "title": "听数找一个十和几个一"
+    },
+    {
+      "id": "p08",
+      "title": "等距数线上，从十接着找"
+    },
+    {
+      "id": "p13",
+      "title": "向右跳，接着数"
+    },
+    {
+      "id": "p09",
+      "title": "哪边离得近，数中间的格"
+    },
+    {
+      "id": "p10",
+      "title": "两个十几，先比十再比一"
+    },
+    {
+      "id": "p11",
+      "title": "十加几，也能把几放前面"
+    },
+    {
+      "id": "p14",
+      "title": "先估一估，再用手数一数"
+    },
+    {
+      "id": "p14b",
+      "title": "核对原来估得接近吗"
+    },
+    {
+      "id": "p14c",
+      "title": "生活里也能先数十，再数剩下的"
+    },
+    {
+      "id": "quiz",
+      "title": "换图试一试"
+    }
+  ],
+  "games": [
+    {
+      "scene": "p12",
+      "template": "magnetMarbles@1",
+      "rule": "listen_match",
+      "levels": 3,
+      "goal": "把十几转为一十和几个一"
+    },
+    {
+      "scene": "p13",
+      "template": "platformHop@1",
+      "rule": "ordered_route",
+      "levels": 3,
+      "goal": "向右每台增加一个一并保持数序"
+    }
+  ],
+  "assessment": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+  ],
+  "weeklyQuestionSource": "图题使用新排布，练习另作真实实物家庭观察。",
+  "practiceVsQuiz": "课堂备有完整数量对应，题目以不同布局、陌生组合和起点测量迁移。",
+  "criticalVisualChecks": [
+    {
+      "id": "ten-badge",
+      "sceneId": "scene-p12",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.42358490566037743,
+        0.23836477987421392,
+        0.07735849056603773,
+        0.1542976939203354
+      ],
+      "colorCore": {
+        "rgb": [
+          38,
+          116,
+          107
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 9,
+        "height": 10,
+        "area": 80
+      },
+      "baseline": {
+        "path": "visual-baselines/ten-badge.png",
+        "sha256": "9d39ba263b5a8ae60b47a5c5e5f3d267009a25be25658da0a48fb4caabc40835",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol; native 640 original frame"
+      }
+    },
+    {
+      "id": "next-number-15",
+      "sceneId": "scene-p13",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.21603773584905667,
+        0.4480083857442349,
+        0.0820754716981132,
+        0.1039832285115304
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          59,
+          57
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 2,
+        "height": 5,
+        "area": 8
+      },
+      "baseline": {
+        "path": "visual-baselines/next-number-15.png",
+        "sha256": "273e5d52c9d785a9dd0adf121d9e1ca3600cfc72dec078d3de095227e4413f28",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol; native 640 original frame"
+      }
+    }
+  ]
+}

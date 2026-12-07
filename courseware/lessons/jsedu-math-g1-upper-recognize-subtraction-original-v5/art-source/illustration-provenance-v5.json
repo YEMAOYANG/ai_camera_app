@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "mira.courseware.illustration-provenance.v1",
+  "newBoard": {
+    "provider": "Codex built-in ImageGen",
+    "mode": "transparent_background",
+    "providerOriginal": "/Users/sqcopenclaw/.codex/generated_images/01a22b49-9fd8-7da3-bcbb-468ea3a4a779/exec-2875adc0-8d68-4f2f-b663-9a97f691e8cc.png",
+    "original": {
+      "path": "art-source/windmill-paper-original.png",
+      "sha256": "28ac2727c26918f61ca54aae2c62e95db5cfede15a2f4c9050fbdf00933b527f"
+    },
+    "prompt": {
+      "path": "art-source/windmill-paper-prompt.txt",
+      "sha256": "a98c346b757895d1c154d0a852d40b2d6dd8b891d955a6fe0b556abbf07e8df4"
+    },
+    "cropOutputs": {
+      "pinwheel": {
+        "crop": [
+          65,
+          87,
+          740,
+          990
+        ],
+        "output": {
+          "path": "art-source/generated-pinwheel.png",
+          "sha256": "0eec1576c40371d664bc971bb45567c9e16d3606b6e8b24dc46119387f6e2651"
+        }
+      },
+      "paper": {
+        "crop": [
+          795,
+          9,
+          1482,
+          1024
+        ],
+        "output": {
+          "path": "art-source/generated-paper.png",
+          "sha256": "b129236cdeb7a64230968006f583411601c20860544bd10ee433d666a925e11a"
+        }
+      }
+    }
+  },
+  "inheritedMarker": {
+    "oldCatalog": {
+      "path": "art-source/marker-original-receipt.json",
+      "sha256": "af93c5165761f21bb1992ac84e980a578a70867fbd8bf2afbc0ed8b277656861"
+    },
+    "oldBoard": {
+      "path": "art-source/marker-original-board.png",
+      "sha256": "03aaef91ee58c8da891840588a6f71f5769495d3c120b5963b1b7c65f403dc49"
+    },
+    "exactCrop": {
+      "left": 891,
+      "top": 68,
+      "width": 295,
+      "height": 314
+    },
+    "oldCutout": {
+      "path": "art-source/prop-marker.png",
+      "sha256": "dea033a9c56295fd84c6f43dbe04421434f87ddc8eac2b3238d5928a29b6b630"
+    }
+  },
+  "renderer": {
+    "path": "render_remediation.py",
+    "sha256": "8844f46c619202c05031a40912ea692d16ea2f698c3f045c06e95c026a93eff0"
+  },
+  "assets": {
+    "story-pinwheel-original": {
+      "path": "assets/story-pinwheel-original.png",
+      "sha256": "6d38500d507af21733aef5d0721a22813db9be3afd6afcd4f0caf098c85fa4d7"
+    },
+    "story-pinwheel-remaining": {
+      "path": "assets/story-pinwheel-remaining.png",
+      "sha256": "6ce1990bac038cc2d3e948a29cec1094a27ec68c9ac36b68e490540216acc654"
+    },
+    "story-craft-paper": {
+      "path": "assets/story-craft-paper.png",
+      "sha256": "05990d246721138ab7295afa362a1e9f474c2efaa8476ac09e1c6ad31918f328"
+    },
+    "quiz-five-pencil-story": {
+      "path": "assets/quiz-five-pencil-story.png",
+      "sha256": "b6bc213cd20dd86f2aa6c1ca6c73b82d94e6b33fc8aa31ca4e478ed74d1a785e"
+    },
+    "five-three-story-and-blocks": {
+      "path": "assets/five-three-story-and-blocks.png",
+      "sha256": "9cf47a63c3adb179c670b36f6c59fd76be1abb9a299f5295c036023d6aaea232"
+    },
+    "five-three-number-line": {
+      "path": "assets/five-three-number-line.png",
+      "sha256": "95bb6a73aac5d17dfb3c1ca8206addf8366b48258b8419c51593efd2a0eaef96"
+    },
+    "five-three-from-equation": {
+      "path": "assets/five-three-from-equation.png",
+      "sha256": "38b04321b7fd1188f14f4ee32edf902bf19dfb6d7063f78121d72a523e591bbb"
+    }
+  }
+}

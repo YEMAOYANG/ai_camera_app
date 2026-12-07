@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "mira.courseware.imagegen-board-plan.v1",
+  "tool": "Codex built-in imagegen",
+  "status": "frozen-plan-not-dispatched",
+  "binding": {
+    "editionId": "pep-54-chinese-g1-upper-2022-standard",
+    "revisionId": "directory-75c88883ddde9a0e5b2f4a3f",
+    "nodeId": "7c6c85bd-2660-48f0-be8f-ea3611e91261",
+    "lessonTitle": "语文园地二",
+    "subject": "chinese",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "five_four",
+    "classHours": [],
+    "teachingRevision": "1"
+  },
+  "inputs": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/official-notes.json",
+      "sha256": "dc49a21b2036795ab93c2b3aaaab7e99d9664bd6b504fa5b8e94906d1fdc0a18"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/brief.json",
+      "sha256": "b93f3a12af41fbce2f15f00cca768bc997d9c7bf0701f94e2d74c0f0915602df"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/lesson.json",
+      "sha256": "2b0cb80f5032fa87bb3f051a017818a19f5c989be0b5acca724662c7259820f3"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/source-authorship.json",
+      "sha256": "a2d5b966d6b29b4798e933a9fbfc950fa5d1928dbe897cf7ae5d84a482649868"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-two/target-original-v1/official/fetch.json",
+      "sha256": "0e4e737d11f596838ad8ba18f339ef0e7e4c295c781133b6d944884cc6d51066"
+    },
+    {
+      "path": "courseware/kit/game_templates/catalog.json",
+      "sha256": "1f04d478644e68af67bc264bf46227ece3d94d9c4070e8a8dd219846a48f4753"
+    },
+    {
+      "path": "backend/content/student_activity_controls.py",
+      "sha256": "04f53474553adaeb55363d9f13a394422697ffb1717e63b18e9e11dcd2be0d5d"
+    },
+    {
+      "path": "openmaic-runtime/gateway/src/server.mjs",
+      "sha256": "742b6e9bc61218c32c50c544e456bf3df93e89acdc8086a7cabbddc68275af0a"
+    },
+    {
+      "path": "openmaic-runtime/patches/0312-mira-student-classic-control-profiles.patch",
+      "sha256": "630e61ad233344498ddf553f8a2ffe8258ea33e26fa618a17e62c57a01c0fd05"
+    }
+  ],
+  "gameBindings": [
+    {
+      "sceneId": "scene-p07",
+      "templateId": "slideMerge",
+      "version": 1,
+      "knowledgeRule": "pinyin_blend",
+      "ownerApprovedOn": "2026-11-09",
+      "lessonPage": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/pages/garden-pinyin-slide.js",
+        "sha256": "535adac4a4b1223f5f4e27ad7c10d6ad2e76a4e3cc814587cb491776e8a286d8"
+      },
+      "templateSource": {
+        "path": "courseware/kit/game_templates/slideMerge.js",
+        "sha256": "49fb3b20eff21b50be7b017e0caad4fa1b13e482e22b2d0745e1ae7ab296dd29"
+      }
+    },
+    {
+      "sceneId": "scene-p08",
+      "templateId": "listenDelivery",
+      "version": 1,
+      "knowledgeRule": "listen_pick_deliver",
+      "ownerApprovedOn": "2026-11-09",
+      "lessonPage": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-two-original-v1/pages/garden-story-delivery.js",
+        "sha256": "16c9c754118454500c2d6110204e474d1d5525e8352799ecd63f5fbbd6a59d1d"
+      },
+      "templateSource": {
+        "path": "courseware/kit/game_templates/listenDelivery.js",
+        "sha256": "3bcbf62c10d5142e340d3cd4267fb4b31fc8cc58c4ede2d12a7ded24cfe4fda4"
+      }
+    }
+  ],
+  "boards": [
+    {
+      "id": "garden-teaching-scenes",
+      "transparent_background": false,
+      "grid": [
+        3,
+        2
+      ],
+      "cells": [
+        "notebook-fields",
+        "riddle-cues",
+        "rabbit-sequence",
+        "pinyin-backdrop",
+        "delivery-backdrop",
+        "garden-recap"
+      ],
+      "prompt": "Original illustrations for a Chinese first-grade literacy lesson, cohesive matte gouache and clean shallow paper-cut shapes with fine restrained paper grain, warm cream #fff8e8, deep pine #234f41, apricot and persimmon accent, quiet low-contrast backgrounds and bold silhouettes in front. Every intended object must be instantly legible when displayed large in a 640 by 360 classroom. Do not depict any text, digits, letter forms, labels, symbols, printed or copied textbook pages, watermarks, overlapping cell edges or checkerboard. Generate one wide tightly structured storyboard, three equal columns by two equal rows. Each cell is its own unmixed horizontal composition; clear plain cream gutters, room for safe crop and all subjects well inside. Upper-left: familiar school entrance at left, a classroom door at center and a big clean blank rectangular exercise-book cover in front at right, fully front-facing and nearly flat, suitable for code to typeset three visible rows onto the cover. Upper-middle: a single large paper landscape painting laid on a low desk; within the sheet show colored distant mountain, nearby stream, blossom and a little bird; the paper edges communicate that these are painted. Upper-right: a visible left-to-right sequence, separated with breathing room, of older pale tan goat at harvested patch giving gray rabbit a basket of cabbage and white rabbit a shallow tray of seeds; white rabbit tending seedlings; white rabbit arriving with its own rooted cabbage, gray rabbit near its empty basket. Lower-left: quiet light background for a moving phonics game with blank pale central area from edge to edge; no boards, tiles, arrows or controls. Lower-middle: very pale quiet school garden viewed from above, with a plain open center; no grid, paths, lanes, buildings, signs, characters, controls or stations because the game draws these itself. Lower-right: a calm close-up on a plain cream desktop. Leave corners quiet and paper edges all within their cell. In the lower-right cell only, arrange exactly four small but distinct classroom objects in a 2 by 2 layout on the cream page with safe crop space; upper-left wax crayons, upper-right bowl of dry rice with distinct grains, lower-left an escalator with visible steps and railing, lower-right a folded blue-green map with a simple route and no writing. Use these as the cell’s overall recap cues as well. Do not draw extra items in this cell."
+    },
+    {
+      "id": "garden-child-quiz-and-story-objects",
+      "transparent_background": true,
+      "grid": [
+        3,
+        3
+      ],
+      "cells": [
+        "flower-on-paper",
+        "falling-leaf",
+        "rain-on-path",
+        "seed-in-box",
+        "seed-in-soil",
+        "rabbit-resting",
+        "cabbage",
+        "grown-cabbage",
+        "seeds"
+      ],
+      "prompt": "Original illustrations for a Chinese first-grade literacy lesson, cohesive matte gouache and clean shallow paper-cut shapes with fine restrained paper grain, warm cream #fff8e8, deep pine #234f41, apricot and persimmon accent, quiet low-contrast backgrounds and bold silhouettes in front. Every intended object must be instantly legible when displayed large in a 640 by 360 classroom. Do not depict any text, digits, letter forms, labels, symbols, printed or copied textbook pages, watermarks, overlapping cell edges or checkerboard. Make a single 3 columns by 3 rows transparent cutout sheet with nine separate generous cells, genuine clear alpha gutters and no bleed. Row 1: a real-looking paper rectangle bearing a single painted spring blossom clearly contained by the paper; a standalone falling autumn leaf; a small ground patch with visible rain drops splashing on a pale footpath. Row 2: a recognizable open seed storage box containing visible seeds; one hand gently planting seed in dark brown earth, with seed and earth clearly visible; a white rabbit resting beside its neatly isolated house doorstep. Row 3: a head of cabbage in a broad woven basket, with rounded leaves, no roots visible; a separately recognizable freshly pulled cabbage head with fully visible roots and clinging brown earth, no basket; a low open shallow tray holding visible tiny brown vegetable seeds, clearly distinct from cabbage. Keep each whole group centered and equally readable; no explanatory labels or extras."
+    },
+    {
+      "id": "garden-game-roles",
+      "transparent_background": true,
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "pinyin-rabbit-ready",
+        "pinyin-rabbit-hop",
+        "delivery-car",
+        "delivery-car-loaded",
+        "delivery-traffic",
+        "white-rabbit",
+        "gray-rabbit",
+        "garden-sticker"
+      ],
+      "prompt": "Original illustrations for a Chinese first-grade literacy lesson, cohesive matte gouache and clean shallow paper-cut shapes with fine restrained paper grain, warm cream #fff8e8, deep pine #234f41, apricot and persimmon accent, quiet low-contrast backgrounds and bold silhouettes in front. Every intended object must be instantly legible when displayed large in a 640 by 360 classroom. Do not depict any text, digits, letter forms, labels, symbols, printed or copied textbook pages, watermarks, overlapping cell edges or checkerboard. Make one transparent sprite sheet arranged exactly four columns and two rows, genuine wide alpha gutters; center each whole side-on silhouette. Top row: white rabbit with warm apricot scarf crouching ready, the same rabbit mid-hop with paws lifted, a one-seat muted orange garden postal car with empty open cargo tray, identical car with visible cargo loaded in the tray. Bottom row: separate low green passing utility car, full white rabbit with same apron scarf sitting upright, similarly sized full cool gray rabbit sitting upright with darker gray ears clearly distinguishable in tiny crops, a persimmon blossom-shaped paper reward sticker. No text, painted backdrop, shadows connecting frames, lanes, symbols or tile boards."
+    }
+  ],
+  "codeAssets": {
+    "notebook-fields": "Composite large School/班级/姓名 field labels, including 本、学、校、班、级、姓、名 and sample 王 surname over blank cover. Keep geometry and font size programmatic.",
+    "writing-grid": "Pure vector/code with exact typed 九 and 王 and independently positioned numbered/path strokes. 九: 撇 then 横折弯钩; 王: 横、横、竖、横. Derive layout and placement from printed p28. Keep dot leaders and grid geometry precise.",
+    "letter-direction": "Composite code typesetting exact p29 b,d,f,t and syllables next to four fixed crops of board one, lower-right subgrid: crayons, dry rice, escalator, folded map. Validate distinctly identifiable at 640×360 and exact orientation and tone position.",
+    "vowel-words": "Pure code: typeset 他八马、七地你、目土足 and clearly separated a/i/u targets. Overlay deterministic mouth-shape guides only if they accurately correspond to the sounded exemplars.",
+    "field-school": "Pure code: school field inset over consistent notebook-card grid; exact Chinese text.",
+    "field-class": "Pure code: classroom field inset over same grid; exact Chinese text.",
+    "field-name": "Pure code: name field inset over same grid; exact Chinese text.",
+    "glyph-b": "Pure code: render b with bowl to right.",
+    "glyph-d": "Pure code: render d with bowl to left.",
+    "glyph-f": "Pure code: render f with upper curl; use same schoolbook pinyin font as other glyphs.",
+    "garden-recap": "Compose crops from cells notebook-fields, riddle-cues and rabbit-sequence plus the exact code-drawn pinyin tiles. The shared 640 renderer controls exact spatial grouping and all letters; do not show unresolved placeholder references."
+  },
+  "assemblyNotes": [
+    "Exact quantities, glyphs, stroke paths/order, pinyin marks, diagram grid, positions inside the game boards, station coordinates and text overlays are controlled by source code. Generated props and background crops contain no text.",
+    "At dispatch require fresh ≥5 GiB before each first request. No request, visual result or G6 is recorded by this plan. Inspect outputs at no more than 800 px. Fix small defects by crop/composite; maximum two regenerated rounds per board if later authorized.",
+    "Story delivery distinguishes received basket from newly harvested roots by supporting phrase and art together; verify with non-target text masked. The lesson needs real 640×360 and full frozen release gates after image composition and G7."
+  ]
+}

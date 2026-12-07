@@ -1,0 +1,948 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "认识图形",
+  "description": "用整体外形、平面和曲面认识四种立体图形。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/instructor.png",
+      "color": "#386c56",
+      "persona": "以实物图和可操作证据引导儿童辨识立体形状。"
+    }
+  },
+  "images": {
+    "long-box": {
+      "file": "assets/long-box.png"
+    },
+    "flat-box": {
+      "file": "assets/flat-box.png"
+    },
+    "cube-olive": {
+      "file": "assets/cube-olive.png"
+    },
+    "cube-red": {
+      "file": "assets/cube-red.png"
+    },
+    "cylinder-up": {
+      "file": "assets/cylinder-up.png"
+    },
+    "cylinder-side": {
+      "file": "assets/cylinder-side.png"
+    },
+    "sphere-peach": {
+      "file": "assets/sphere-peach.png"
+    },
+    "sphere-jade": {
+      "file": "assets/sphere-jade.png"
+    },
+    "collection": {
+      "file": "assets/collection.png"
+    },
+    "flat-models": {
+      "file": "assets/flat-models.png"
+    },
+    "rolling-models": {
+      "file": "assets/rolling-models.png"
+    },
+    "count-models": {
+      "file": "assets/count-models.png"
+    },
+    "build-models": {
+      "file": "assets/build-models.png"
+    },
+    "match-cover": {
+      "file": "assets/match-cover.png"
+    },
+    "sort-cover": {
+      "file": "assets/sort-cover.png"
+    },
+    "quiz-count": {
+      "file": "assets/quiz-count.png"
+    },
+    "quiz-stack": {
+      "file": "assets/quiz-stack.png"
+    },
+    "dots-1": {
+      "file": "assets/dots-1.png"
+    },
+    "dots-2": {
+      "file": "assets/dots-2.png"
+    },
+    "dots-3": {
+      "file": "assets/dots-3.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "all-solids",
+      "type": "slide",
+      "title": "从各个方向看，给实物找同类",
+      "template": "picture-points",
+      "data": {
+        "title": "从各个方向看，给实物找同类",
+        "picture": "collection",
+        "points": [
+          "看整个物体",
+          "按外形找同类",
+          "认识四个名字"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                14,
+                83,
+                784,
+                466
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                807,
+                110,
+                167,
+                122
+              ],
+              "fontSize": 23
+            },
+            "point-2": {
+              "box": [
+                807,
+                246,
+                167,
+                122
+              ],
+              "fontSize": 23
+            },
+            "point-3": {
+              "box": [
+                807,
+                382,
+                167,
+                122
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "桌上摆了八件物品。先别急着按颜色分。"
+        },
+        {
+          "say": "一个物体有前面侧面，还占地方。要看整体。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "从左到右看上面四件。有盒子、柱子和球。"
+        },
+        {
+          "say": "再看下排。有些转了方向，有些换了颜色。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "让外形相像的先作一组。不要只看一面。"
+        },
+        {
+          "say": "上排圆柱是立着的，下排也有一根横着的。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "长方体、正方体、圆柱、球是这四类名字。"
+        },
+        {
+          "say": "下一页先看两种盒子，找找它们哪里不同。"
+        }
+      ]
+    },
+    {
+      "key": "flat-solids",
+      "type": "slide",
+      "title": "长盒和小方块哪里不同",
+      "template": "picture-points",
+      "data": {
+        "title": "长盒和小方块哪里不同",
+        "picture": "flat-models",
+        "points": [
+          "摸一摸平面",
+          "比边的长短",
+          "转了也同类"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                14,
+                83,
+                784,
+                466
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                807,
+                110,
+                167,
+                122
+              ],
+              "fontSize": 23
+            },
+            "point-2": {
+              "box": [
+                807,
+                246,
+                167,
+                122
+              ],
+              "fontSize": 23
+            },
+            "point-3": {
+              "box": [
+                807,
+                382,
+                167,
+                122
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左列是两只盒子，右列是两个小方块。"
+        },
+        {
+          "say": "这四件都有平平的面，轻推常常是滑过去。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "注意每只长盒，从前面看到的边有长有短。"
+        },
+        {
+          "say": "上面的长盒和下面的扁盒，整体都是长方体。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看右边的小方块。它的长宽高一样长。"
+        },
+        {
+          "say": "三个方向一样长，两个都是正方体模型。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "看右下换了颜色和方向，还是同一类。"
+        },
+        {
+          "say": "给家里的盒子换个方向，再看看你怎么认。"
+        }
+      ]
+    },
+    {
+      "key": "roll-solids",
+      "type": "slide",
+      "title": "圆柱有平圆面，球是圆滚滚",
+      "template": "picture-points",
+      "data": {
+        "title": "圆柱有平圆面，球是圆滚滚",
+        "picture": "rolling-models",
+        "points": [
+          "圆柱立得住",
+          "横放可滚动",
+          "球往多向滚"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                14,
+                83,
+                784,
+                466
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                807,
+                110,
+                167,
+                122
+              ],
+              "fontSize": 23
+            },
+            "point-2": {
+              "box": [
+                807,
+                246,
+                167,
+                122
+              ],
+              "fontSize": 23
+            },
+            "point-3": {
+              "box": [
+                807,
+                382,
+                167,
+                122
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左边的圆柱立在一个平圆面上，看它站住了。"
+        },
+        {
+          "say": "圆柱的两个圆面一样大，一上一下。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "中间也是圆柱。横放时，弯曲的侧面着地。"
+        },
+        {
+          "say": "顺着图中箭头轻推，它沿着这一方向滚。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右边的球没有这样的平圆面。"
+        },
+        {
+          "say": "从不同方向轻推，球都能往推的方向滚过去。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "两件都像圆的，可是平圆面让圆柱不同。"
+        },
+        {
+          "say": "闭眼别乱猜，先摸到平圆面，再说是哪一类。"
+        }
+      ]
+    },
+    {
+      "key": "solid-sort",
+      "type": "interactive",
+      "title": "把立体物推到同类样品旁",
+      "widgetType": "solid-sort",
+      "page": "solid-sort",
+      "startImage": "sort-cover",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "solid-sort-3",
+        "hint": "solid-sort-13",
+        "retry": "solid-sort-14",
+        "praise": "solid-sort-15"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看物品的整体外形。把它推去同类样品旁。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "样品和物品的颜色可以不同。看看圆柱的两端。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "走到物品后面，再用方向键把它朝合适处推。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "这件横着的到了立着的样品旁，都是圆柱。"
+        },
+        {
+          "say": "放对后还要整理其他件，一个托盘放一件。"
+        },
+        {
+          "say": "换你。先认外形，再选托盘，最后动手推。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先看整个物体。躺着或站着不会变类别。"
+        },
+        {
+          "say": "推不进去时，绕到物品的另一边再推。"
+        },
+        {
+          "say": "归位对了。说说两件东西哪里一样。"
+        }
+      ]
+    },
+    {
+      "key": "count-build",
+      "type": "slide",
+      "title": "找同类、数清楚，再试着搭",
+      "template": "picture-points",
+      "data": {
+        "title": "找同类、数清楚，再试着搭",
+        "picture": "count-models",
+        "points": [
+          "从左到右点",
+          "同类只数一次",
+          "找平面支撑"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                14,
+                83,
+                784,
+                466
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                807,
+                110,
+                167,
+                122
+              ],
+              "fontSize": 23
+            },
+            "point-2": {
+              "box": [
+                807,
+                246,
+                167,
+                122
+              ],
+              "fontSize": 23
+            },
+            "point-3": {
+              "box": [
+                807,
+                382,
+                167,
+                122
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这六件东西没有先分开，我们来按形状清点。"
+        },
+        {
+          "say": "一行一行点过去，数过就把手指移到下一个。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "上排左边和下排右边是长方体，一共有两个。"
+        },
+        {
+          "say": "上排中间是球，下排左边是正方体，各一个。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "圆柱有两个，一个竖着，一个横着。"
+        },
+        {
+          "say": "横着的也要加入圆柱，不要漏数或重复。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "搭起来时先找平面当底。盒子放平会更稳些。"
+        },
+        {
+          "say": "动手搭时，先找能稳稳贴住的平面。"
+        }
+      ]
+    },
+    {
+      "key": "shape-neighbors",
+      "type": "interactive",
+      "title": "找整体外形相同的一类",
+      "widgetType": "shape-neighbors",
+      "page": "shape-neighbors",
+      "startImage": "match-cover",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "shape-neighbors-3",
+        "hint": "shape-neighbors-13",
+        "retry": "shape-neighbors-14",
+        "praise": "shape-neighbors-15"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先看参照物，再找整体外形跟它同类的。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "看圆柱两头一样的平圆面，再看弯弯的侧面。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向按钮转弯，走到选好的图旁。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "选的是横放的圆柱。姿态不一样，类别相同。"
+        },
+        {
+          "say": "后面先比整体。有相似颜色，也要看真实形状。"
+        },
+        {
+          "say": "现在换你。看参照，再转向你想选的那个。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "看一看平面、曲面和整体长短。"
+        },
+        {
+          "say": "有点难就回安全起点，再看清参照。"
+        },
+        {
+          "say": "配对对了。说说两个图哪里同类。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "title": "小检查：看整个立体",
+      "type": "quiz",
+      "intro": [
+        "听题时先看整体形状。",
+        "每题只选一个答案。"
+      ],
+      "questions": [
+        {
+          "id": "solid-1",
+          "question": "和图中长盒同类的是哪个？",
+          "visual": {
+            "kind": "asset",
+            "image": "long-box",
+            "alt": "长方体长盒"
+          },
+          "options": {
+            "A": {
+              "label": "红色正方体",
+              "visual": {
+                "kind": "asset",
+                "image": "cube-red",
+                "alt": "红色正方体"
+              }
+            },
+            "B": {
+              "label": "长方体扁盒",
+              "visual": {
+                "kind": "asset",
+                "image": "flat-box",
+                "alt": "长方体扁盒"
+              }
+            },
+            "C": {
+              "label": "绿色球",
+              "visual": {
+                "kind": "asset",
+                "image": "sphere-jade",
+                "alt": "绿色球"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "识别长方体",
+          "analysis": "扁盒仍有平平的面，长宽高不同，是长方体。"
+        },
+        {
+          "id": "solid-2",
+          "question": "换了颜色和朝向，哪个仍和图中小方块同类？",
+          "visual": {
+            "kind": "asset",
+            "image": "cube-olive",
+            "alt": "浅绿正方体"
+          },
+          "options": {
+            "A": {
+              "label": "红色正方体",
+              "visual": {
+                "kind": "asset",
+                "image": "cube-red",
+                "alt": "红色正方体"
+              }
+            },
+            "B": {
+              "label": "长方体长盒",
+              "visual": {
+                "kind": "asset",
+                "image": "long-box",
+                "alt": "长方体长盒"
+              }
+            },
+            "C": {
+              "label": "竖放圆柱",
+              "visual": {
+                "kind": "asset",
+                "image": "cylinder-up",
+                "alt": "竖放圆柱"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "识别不同朝向正方体",
+          "analysis": "两件小方块三个方向一样长，都是正方体。"
+        },
+        {
+          "id": "solid-3",
+          "question": "图里的圆柱横放后，像哪一件？",
+          "visual": {
+            "kind": "asset",
+            "image": "cylinder-up",
+            "alt": "竖放圆柱"
+          },
+          "options": {
+            "A": {
+              "label": "橙色球",
+              "visual": {
+                "kind": "asset",
+                "image": "sphere-peach",
+                "alt": "橙色球"
+              }
+            },
+            "B": {
+              "label": "长方体扁盒",
+              "visual": {
+                "kind": "asset",
+                "image": "flat-box",
+                "alt": "长方体扁盒"
+              }
+            },
+            "C": {
+              "label": "横放圆柱",
+              "visual": {
+                "kind": "asset",
+                "image": "cylinder-side",
+                "alt": "横放圆柱"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "圆柱姿态不影响类别",
+          "analysis": "横放后仍有两个一样大的平圆面。"
+        },
+        {
+          "id": "solid-4",
+          "question": "哪个和图中的球一样，没有平圆面？",
+          "visual": {
+            "kind": "asset",
+            "image": "sphere-jade",
+            "alt": "绿色球"
+          },
+          "options": {
+            "A": {
+              "label": "竖放圆柱",
+              "visual": {
+                "kind": "asset",
+                "image": "cylinder-up",
+                "alt": "竖放圆柱"
+              }
+            },
+            "B": {
+              "label": "橙色球",
+              "visual": {
+                "kind": "asset",
+                "image": "sphere-peach",
+                "alt": "橙色球"
+              }
+            },
+            "C": {
+              "label": "红色正方体",
+              "visual": {
+                "kind": "asset",
+                "image": "cube-red",
+                "alt": "红色正方体"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "区分球与圆柱",
+          "analysis": "球圆滚滚，没有圆柱的两个平圆面。"
+        },
+        {
+          "id": "solid-5",
+          "question": "一行一行看。图中一共有几个圆柱？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-count",
+            "alt": "三维实物示意图"
+          },
+          "options": {
+            "A": {
+              "label": "两个",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-2",
+                "alt": "两个"
+              }
+            },
+            "B": {
+              "label": "一个",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-1",
+                "alt": "一个"
+              }
+            },
+            "C": {
+              "label": "三个",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "三个"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "按类别计数",
+          "analysis": "图中有一件立圆柱和一件横圆柱，共两件。"
+        },
+        {
+          "id": "solid-6",
+          "question": "图中上面的正方体放在哪一类物体上？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-stack",
+            "alt": "三维实物示意图"
+          },
+          "options": {
+            "A": {
+              "label": "绿色球",
+              "visual": {
+                "kind": "asset",
+                "image": "sphere-jade",
+                "alt": "绿色球"
+              }
+            },
+            "B": {
+              "label": "横放圆柱",
+              "visual": {
+                "kind": "asset",
+                "image": "cylinder-side",
+                "alt": "横放圆柱"
+              }
+            },
+            "C": {
+              "label": "长方体长盒",
+              "visual": {
+                "kind": "asset",
+                "image": "long-box",
+                "alt": "长方体长盒"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "依据平面支撑识别搭法",
+          "analysis": "小方块在长盒的平面上，长盒是长方体。"
+        }
+      ]
+    },
+    {
+      "key": "home-build",
+      "type": "slide",
+      "title": "用家里的立体物搭一搭",
+      "template": "picture-points",
+      "data": {
+        "title": "用家里的立体物搭一搭",
+        "picture": "build-models",
+        "points": [
+          "先找平面",
+          "说出形状",
+          "请家人看"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                14,
+                83,
+                784,
+                466
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                807,
+                110,
+                167,
+                122
+              ],
+              "fontSize": 23
+            },
+            "point-2": {
+              "box": [
+                807,
+                246,
+                167,
+                122
+              ],
+              "fontSize": 23
+            },
+            "point-3": {
+              "box": [
+                807,
+                382,
+                167,
+                122
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看图里小方块放在盒子上，球还在旁边。"
+        },
+        {
+          "say": "家里找轻的盒子和球，请家人陪你摆。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "把盒子平平地放在桌上，再放一个小方块。"
+        },
+        {
+          "say": "说清哪件在下面，哪两个平面接触。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再看看球。为什么我们把它放在旁边？"
+        },
+        {
+          "say": "球没有平平的顶面，小方块很难在上面站稳。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "请家人听你说：用了哪几类，怎么摆起来的。"
+        },
+        {
+          "say": "家人亲眼看到后，再判断你是不是搭稳了。"
+        }
+      ]
+    }
+  ]
+}

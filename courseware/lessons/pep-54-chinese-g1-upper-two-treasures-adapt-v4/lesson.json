@@ -1,0 +1,1289 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "两件宝",
+  "description": "在小小修补台读字词、写四个字，想出办法再动手试，回纸书朗读与背诵。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "亲切清楚的女老师，带孩子看生活、读词、动手试和回纸书练读。"
+    }
+  },
+  "images": {
+    "cover-frame": {
+      "file": "assets/illustrations/cover-frame.png"
+    },
+    "hands-brain": {
+      "file": "assets/illustrations/hands-brain.png"
+    },
+    "coat-and-tools": {
+      "file": "assets/illustrations/coat-and-tools.png"
+    },
+    "story-action": {
+      "file": "assets/illustrations/story-action.png"
+    },
+    "cook-and-music": {
+      "file": "assets/illustrations/cook-and-music.png"
+    },
+    "friends-and-crayons": {
+      "file": "assets/illustrations/friends-and-crayons.png"
+    },
+    "approaches-three": {
+      "file": "assets/illustrations/approaches-three.png"
+    },
+    "tool-bench": {
+      "file": "assets/illustrations/tool-bench.png"
+    },
+    "tool-start": {
+      "file": "assets/illustrations/tool-start.png"
+    },
+    "tool-backdrop": {
+      "file": "assets/illustrations/tool-backdrop.png"
+    },
+    "tool-cart": {
+      "file": "assets/illustrations/tool-cart.png"
+    },
+    "tool-cart-lift": {
+      "file": "assets/illustrations/tool-cart-lift.png"
+    },
+    "lane-cart": {
+      "file": "assets/illustrations/lane-cart.png"
+    },
+    "prop-brace": {
+      "file": "assets/illustrations/prop-brace.png"
+    },
+    "prop-clip": {
+      "file": "assets/illustrations/prop-clip.png"
+    },
+    "prop-marker": {
+      "file": "assets/illustrations/prop-marker.png"
+    },
+    "station-frame": {
+      "file": "assets/illustrations/station-frame.png"
+    },
+    "station-papers": {
+      "file": "assets/illustrations/station-papers.png"
+    },
+    "station-sign": {
+      "file": "assets/illustrations/station-sign.png"
+    },
+    "bridge-guide": {
+      "file": "assets/illustrations/bridge-guide.png"
+    },
+    "bridge-start": {
+      "file": "assets/illustrations/bridge-start.png"
+    },
+    "bridge-backdrop": {
+      "file": "assets/illustrations/bridge-backdrop.png"
+    },
+    "rabbit-ready": {
+      "file": "assets/illustrations/rabbit-ready.png"
+    },
+    "rabbit-hop": {
+      "file": "assets/illustrations/rabbit-hop.png"
+    },
+    "reward-sticker": {
+      "file": "assets/illustrations/reward-sticker.png"
+    },
+    "reading-together": {
+      "file": "assets/illustrations/reading-together.png"
+    },
+    "stroke-he": {
+      "file": "assets/illustrations/stroke-he.png"
+    },
+    "stroke-ye": {
+      "file": "assets/illustrations/stroke-ye.png"
+    },
+    "stroke-you": {
+      "file": "assets/illustrations/stroke-you.png"
+    },
+    "stroke-cai": {
+      "file": "assets/illustrations/stroke-cai.png"
+    },
+    "q1-tape": {
+      "file": "assets/illustrations/q1-tape.png"
+    },
+    "q1-hang": {
+      "file": "assets/illustrations/q1-hang.png"
+    },
+    "q1-think": {
+      "file": "assets/illustrations/q1-think.png"
+    },
+    "q2-point": {
+      "file": "assets/illustrations/q2-point.png"
+    },
+    "q2-walk": {
+      "file": "assets/illustrations/q2-walk.png"
+    },
+    "q2-water": {
+      "file": "assets/illustrations/q2-water.png"
+    },
+    "q-raincoat": {
+      "file": "assets/illustrations/q-raincoat.png"
+    },
+    "q-two-raincoats": {
+      "file": "assets/illustrations/q-two-raincoats.png"
+    },
+    "q-umbrella": {
+      "file": "assets/illustrations/q-umbrella.png"
+    },
+    "q6-deep": {
+      "file": "assets/illustrations/q6-deep.png"
+    },
+    "q6-press": {
+      "file": "assets/illustrations/q6-press.png"
+    },
+    "q6-wait": {
+      "file": "assets/illustrations/q6-wait.png"
+    },
+    "glyph-friend": {
+      "file": "assets/frozen-glyph-friend.png"
+    },
+    "glyph-have": {
+      "file": "assets/frozen-glyph-have.png"
+    },
+    "glyph-again": {
+      "file": "assets/frozen-glyph-again.png"
+    },
+    "glyph-compose": {
+      "file": "assets/frozen-glyph-compose.png"
+    },
+    "glyph-sit": {
+      "file": "assets/frozen-glyph-sit.png"
+    },
+    "glyph-make": {
+      "file": "assets/frozen-glyph-make.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "桌牌怎么站起来",
+      "template": "title-picture",
+      "data": {
+        "title": "桌牌怎么站起来",
+        "picture": "cover-frame",
+        "caption": "找找哪一边碰到桌面"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看桌子上的小牌。怎样能让它站得更稳？"
+        },
+        {
+          "say": "小满想把它放稳，好让来的人看见。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "想一想，竖一张软卡片时，哪一边需要撑一下？"
+        },
+        {
+          "say": "图里的小牌折成两面，底下能落在桌面上。"
+        },
+        {
+          "say": "要是底边挨得太近，可以把桌牌的两面撑开一点。"
+        },
+        {
+          "say": "先看下面哪里碰到桌面，再动手试摆一次。"
+        },
+        {
+          "say": "今天要学的两件宝，就藏在这件小事里。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "两件宝怎样配合",
+      "template": "picture-points",
+      "data": {
+        "title": "两件宝怎样配合",
+        "picture": "hands-brain",
+        "points": [
+          "双手能动手做",
+          "大脑能想办法",
+          "一起用，事情才做得好"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "小满在扶着桌牌。看看他的两只手在什么地方。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看手怎么做。小满用一只手扶住牌子。"
+        },
+        {
+          "say": "另一只手按在下面，靠近弯折后伸出的那一片纸。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "大脑帮他想，纸脚折在哪儿才能撑住。"
+        },
+        {
+          "say": "如果松手后还不稳，再检查纸脚，想想要怎么改。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "用手做出来，用脑想明白。两件宝就是双手和大脑。"
+        },
+        {
+          "say": "想一想，你做过哪件事也用上了它们？"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "从件、有、和、做开始",
+      "template": "picture-points",
+      "data": {
+        "title": "从件、有、和、做开始",
+        "picture": "coat-and-tools",
+        "points": [
+          "件　j-i-àn → jiàn",
+          "有　yōu → yǒu",
+          "和　hé",
+          "做　zuò"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "修补台旁边有个柜子。来看看这里放着什么。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "鸡的开头，接上衣的音，再接岸的音。连读件，第四声。"
+        },
+        {
+          "say": "柜子里是一件外套。件能帮我们数这种东西。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看有旁边的拼音。先读悠，声音低下去再挑起来，读有。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "柜子里有外套，桌上有纸和笔。和把纸、笔两样连起来。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "做读第四声。用这些材料，可以动手做一张小牌。"
+        },
+        {
+          "say": "件和做左边都有单人旁。你能在两字里找到它吗？"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "slide",
+      "title": "六个字放进生活里",
+      "template": "picture-points",
+      "data": {
+        "title": "六个字放进生活里",
+        "picture": "story-action",
+        "points": [
+          "也、办",
+          "到、又　yōu → yòu",
+          "才　c-ái → cái　　能　n-éng → néng"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "修补台又来了一位伙伴。听这几个字怎么说。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "我来帮忙，他也来帮忙。也说的是两人都有这个行动。"
+        },
+        {
+          "say": "纸脚一松就开。我们想个办法，办是设法把事情做好。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "他来到桌边。到说明人已经到了这个地方。"
+        },
+        {
+          "say": "又和有的拼音只差声调。从悠换成第四声，读又。"
+        },
+        {
+          "say": "牌子又倒了。这个又告诉我们，牌子再倒了一次。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "看才的拼音。擦的开头接上哀的音，往上扬，读才。"
+        },
+        {
+          "say": "看能的拼音。拿的开头接上灯的韵母，往上扬，读能。"
+        },
+        {
+          "say": "纸脚展开，牌子才站稳。能站稳，就是站得住。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "type": "slide",
+      "title": "同样的读音，怎么挑字",
+      "template": "two-columns",
+      "data": {
+        "title": "同样的读音，怎么挑字",
+        "left": {
+          "heading": "做、作",
+          "body": "做点心　作曲"
+        },
+        "right": {
+          "heading": "有、友",
+          "body": "有一盒彩笔　队友"
+        },
+        "left_picture": "cook-and-music",
+        "right_picture": "friends-and-crayons"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "有人在揉面，有人在给一首歌写新调子。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "两个字的读音一样。要把字放回词语里想。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "动手把点心做出来，用这个做。给歌写调子，叫作曲。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看这两个伙伴。他们有一盒彩笔，准备合画一张图。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "有和友同读第三声。句子里的意思帮我们认。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "说东西在这里，用有。一起做事的伙伴，可以叫队友。"
+        },
+        {
+          "say": "碰到一样的读音，把它读回词里，再选合适的字。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "title": "只想、只做、边想边做",
+      "template": "picture-points",
+      "data": {
+        "title": "只想、只做、边想边做",
+        "picture": "approaches-three",
+        "points": [
+          "只摆，牌又倒了",
+          "只想，牌还躺着",
+          "想一想，动手试，再看结果"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "三幅图里是同一张小牌。哪一次能站住？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "只用手把牌举起来，没想它为什么倒。"
+        },
+        {
+          "say": "手一松，牌子又倒了。原来的问题还在。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "光在心里想折法，手还没开始，牌也不会自己立起来。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "先想纸脚要往后撑，再用手折出来。"
+        },
+        {
+          "say": "试一试，要是脚太短，就想个办法再折一次。"
+        },
+        {
+          "say": "做事常常一边想一边做。想法会跟着你看见的结果变。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "type": "slide",
+      "title": "修补台先想清需要什么",
+      "template": "picture-points",
+      "data": {
+        "title": "修补台先想清需要什么",
+        "picture": "tool-bench",
+        "points": [
+          "相框总是倒",
+          "纸张被吹散",
+          "空白桌牌等记号"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "一张桌上摆着三样东西。我们先想想它们各缺什么。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "相框一放就倒。找能从后面撑住它的东西。"
+        },
+        {
+          "say": "要托住相框，就找立得稳、又能撑住后面的支架。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "散纸又被风吹开了。找能把几张纸合在一起的工具。"
+        },
+        {
+          "say": "纸又轻又散，用夹子把几张夹到一起，风就不容易吹散。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "桌牌还是空白。找能在上面画记号的东西。"
+        },
+        {
+          "say": "桌牌上没有记号。选一支能在纸上写画的笔。"
+        }
+      ]
+    },
+    {
+      "key": "p08",
+      "type": "interactive",
+      "title": "把合适的工具送到修补台",
+      "page": "tool-route",
+      "widgetType": "simulation",
+      "startImage": "tool-start",
+      "gameAudio": {
+        "frame-pick": "p07-4",
+        "frame-drop": "p08-15",
+        "papers-pick": "p07-7",
+        "papers-drop": "p08-16",
+        "sign-pick": "p07-10",
+        "sign-drop": "p08-17",
+        "tool-hint": "p08-12",
+        "tool-help": "p08-13",
+        "tool-praise": "p08-14"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "相框站不住。我先想，能从后面撑住它的小支架在哪里。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向键开到工具那一格，再按方框键拿起。"
+        },
+        {
+          "highlight": "#road-gap"
+        },
+        {
+          "say": "车道里有别的车。等前面空出来，再往下一格开。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "我先拿到支架。看，右边的小框里已经有它了。"
+        },
+        {
+          "say": "轮到你了。先听口令，再取东西和送到工作台。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "不确定就重听问题。想想这件工具能帮什么忙。"
+        },
+        {
+          "say": "先在路边停住。听清去哪儿，再选安全的路。"
+        },
+        {
+          "say": "工具和工作台对上了，下一步就能动手修补。"
+        },
+        {
+          "say": "把选好的工具送到有相框图的工作台。"
+        },
+        {
+          "say": "把选好的工具送到有散纸的桌子。"
+        },
+        {
+          "say": "把选好的工具送到有空白桌牌的桌子。"
+        }
+      ],
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p09",
+      "type": "slide",
+      "title": "看空位再转动",
+      "template": "picture-points",
+      "data": {
+        "title": "看空位再转动",
+        "picture": "bridge-guide",
+        "points": [
+          "看空位盖住哪几格",
+          "转到同样的方向",
+          "放下后再看一眼"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看这张拼桥示意图，三小格各画了一个步骤。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先看空位有几格。找一样大小和形状的木块。"
+        },
+        {
+          "say": "看这条窄空位，两格并排，方方的大木块会占多。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看看拐角朝哪边。方向不同，就动手转一转。"
+        },
+        {
+          "say": "别急着放。先比一比木块和空位的边。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "对齐再放下，看看空位有没有刚好被盖满。"
+        },
+        {
+          "say": "只伸手硬放，太宽的木片会伸出空位，盖不平。"
+        },
+        {
+          "say": "只在脑里想，木片还没放进去，桥上就仍有空位。"
+        }
+      ]
+    },
+    {
+      "key": "p10",
+      "type": "interactive",
+      "title": "搭好兔子的小桥",
+      "page": "bridge-lab",
+      "widgetType": "simulation",
+      "startImage": "bridge-start",
+      "gameAudio": {
+        "bridge-first": "p09-4",
+        "bridge-turn": "p09-7",
+        "bridge-check": "p09-10",
+        "bridge-hint": "p09-8",
+        "bridge-help": "p10-12",
+        "bridge-praise": "p10-13"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看桥上留下的空位。我要先找一条并排两格的小空位。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "这块木片已经横着。左右键能挪，转动键能改变方向。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这边的空位跟它一样宽。对齐之后，再按放下键。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看，第一块盖住了空位。我先停在这里让你试。"
+        },
+        {
+          "say": "轮到你先观察，再动手。方向不合就转一下，看看结果。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先比木块的边和空位的边，再挪一点试试。"
+        },
+        {
+          "say": "空位刚好补住了，小兔又有一段稳稳的桥面。"
+        }
+      ],
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p11",
+      "type": "slide",
+      "title": "听清字音，读出停顿",
+      "template": "picture-points",
+      "data": {
+        "title": "听清字音，读出停顿",
+        "picture": "reading-together",
+        "points": [
+          "不用、办不到：不读第二声",
+          "不好：不读第四声",
+          "按意思停一下"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "同一个不字，换个词，听起来有时不一样。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看原书的不用和办不到。用和到读第四声。"
+        },
+        {
+          "say": "所以不用、办不到，两个不都读第二声。跟我读一遍。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再看原书的不好。好读第三声，前面的不念第四声。"
+        },
+        {
+          "say": "回书里找不和后面的字连在一起，照拼音听读。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "读小句子时，先把一个意思读完，再歇一小会儿。"
+        },
+        {
+          "say": "听我读原书这一处。读到逗号，轻轻停一下。"
+        },
+        {
+          "say": "用手不用脑，事情做不好。"
+        },
+        {
+          "say": "听我读办不到。到，第四声。不这个字，念第二声。"
+        }
+      ]
+    },
+    {
+      "key": "p12",
+      "type": "slide",
+      "title": "三看写和",
+      "template": "picture-points",
+      "data": {
+        "title": "三看写和",
+        "picture": "stroke-he",
+        "points": [
+          "看结构：左禾右口",
+          "看笔画：左末笔是点",
+          "看笔顺：先左后右"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "纸和笔两个词中间，这个和要怎么写？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边是禾，右边是口。两边挨着，各给对方留位置。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "左边禾的最后一笔轻轻点下去，给右边的口留地方。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "先写左边，撇、横、竖、撇、点。"
+        },
+        {
+          "say": "再写右边，竖、横折、横。把小口封好。"
+        },
+        {
+          "say": "先书空一遍。请大人看看，你有没有把左边写完再写右边。"
+        },
+        {
+          "say": "按暂停，纸上写一个和。写好找出最满意的一笔。"
+        }
+      ]
+    },
+    {
+      "key": "p13",
+      "type": "slide",
+      "title": "三看写也",
+      "template": "picture-points",
+      "data": {
+        "title": "三看写也",
+        "picture": "stroke-ye",
+        "points": [
+          "第一笔 横折钩",
+          "第二笔 竖",
+          "第三笔 竖弯钩"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "你也能来帮忙。也字是一整块，看看三笔怎么排。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先写横折钩。横过去，向下折，再向里钩。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "第二笔是竖。细细落下，手别顺着钩继续走。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "第三笔竖下去，再弯着向右走，末尾轻轻钩起来。"
+        },
+        {
+          "say": "跟我书空，横折钩、竖、竖弯钩。"
+        },
+        {
+          "say": "写好后看看最下面，弯出来的部分有没有留得够宽。"
+        },
+        {
+          "say": "请大人看你从哪里起笔。下一次再慢慢改。"
+        }
+      ]
+    },
+    {
+      "key": "p14",
+      "type": "slide",
+      "title": "三看写又和才",
+      "template": "two-columns",
+      "data": {
+        "title": "三看写又和才",
+        "left": {
+          "heading": "又",
+          "body": "横撇，再写捺"
+        },
+        "right": {
+          "heading": "才",
+          "body": "横、竖钩、撇"
+        },
+        "left_picture": "stroke-you",
+        "right_picture": "stroke-cai"
+      },
+      "script": [
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "又是独体字。撇往左，捺往右，两笔在中间交叉。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "第一笔先横过去，转向左下撇，中间不停笔。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "第二笔是捺，从左上向右下走。跟我书空一遍。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "才是独体字。竖钩靠中间，撇伸到左下。先写横。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "第二笔竖直落下，末尾出钩。第三笔再从中间向左撇。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "按暂停，纸上各写一个。请大人看你写的先后顺序。"
+        }
+      ]
+    },
+    {
+      "key": "p15",
+      "type": "slide",
+      "title": "用三个问题回纸书",
+      "template": "picture-points",
+      "data": {
+        "title": "用三个问题回纸书",
+        "picture": "reading-together",
+        "points": [
+          "找出两件宝是什么",
+          "想想它们能做什么",
+          "说说为什么要配合"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "翻到纸书第八十八页。我们用三个问题按顺序背。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先问是什么。我用手和脑提醒自己，找到开头两行。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再问各能做什么。手来做，脑来想。我就接着找下一对。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "翻页问为什么要配合。我先找只动手，再找只动脑。"
+        },
+        {
+          "say": "最后找手和脑一起用的结果。记住这三个顺序。"
+        },
+        {
+          "say": "翻回第八十八页，听老师读开头两行。"
+        },
+        {
+          "say": "人有两件宝，双手和大脑。"
+        },
+        {
+          "say": "现在盖住两行。看手和脑的提示，照刚才的节奏背。"
+        },
+        {
+          "say": "再掀开核对。后两组也用各自的问题顺着背。"
+        },
+        {
+          "say": "第八十八页再找两个会，做工和思考各读一小行。"
+        },
+        {
+          "say": "翻到第八十九页，读三组对比，每组的两行连起来。"
+        },
+        {
+          "say": "先读只用手的，再读只用脑的，最后读两样一起用的。"
+        },
+        {
+          "say": "我用翻书编一段小儿歌。听听哪儿停，哪儿接着读。"
+        },
+        {
+          "say": "眼睛先找，脑袋想想。手来翻页，照着书读。读完一句，停一小会儿。"
+        },
+        {
+          "say": "现在连着读原书两页。用刚才的停顿读，然后合书试背。"
+        }
+      ]
+    },
+    {
+      "key": "p16",
+      "type": "quiz",
+      "title": "换一个情境小检查",
+      "intro": [
+        "换几张新图，看看今天的办法能不能用上。",
+        "先听题，再选一张图。想好了就点。"
+      ],
+      "questions": [
+        {
+          "id": "plan-and-action",
+          "question": "她想用挂钩挂名字牌。哪幅图把这个办法做出来了？",
+          "skill": "手脑配合",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二幅把名字牌的绳圈挂在挂钩上。它和先想好的方法一样，办法已经做出来。",
+          "options": {
+            "A": {
+              "label": "孩子把没系绳的名字牌按在墙上",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-tape",
+                "alt": "孩子把没系绳的名字牌按在墙上，牌角掉下来了"
+              }
+            },
+            "B": {
+              "label": "孩子把穿好的绳圈挂在钩上，名字牌挂稳",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-hang",
+                "alt": "孩子把穿好的绳圈挂在钩上，名字牌挂稳"
+              }
+            },
+            "C": {
+              "label": "孩子看着墙上的钩，名字牌和绳仍放在桌上",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-think",
+                "alt": "孩子看着墙上的钩，名字牌和绳仍放在桌上"
+              }
+            }
+          }
+        },
+        {
+          "id": "idea-next-action",
+          "question": "她想给盆栽浇水。哪幅图里水已经浇进了花盆？",
+          "skill": "从想法到行动",
+          "answer": [
+            "C"
+          ],
+          "analysis": "第三幅把水倒进了花盆。用手真的倒出水，想好的办法才做出来。",
+          "options": {
+            "A": {
+              "label": "孩子指向盆栽，水壶放在旁边",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-point",
+                "alt": "孩子指向盆栽，水壶放在旁边"
+              }
+            },
+            "B": {
+              "label": "孩子提着水壶走过盆栽，水壶没有倾斜",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-walk",
+                "alt": "孩子提着水壶走过盆栽，水壶没有倾斜"
+              }
+            },
+            "C": {
+              "label": "孩子用小水壶把水浇进盆栽",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-water",
+                "alt": "孩子用小水壶把水浇进盆栽"
+              }
+            }
+          }
+        },
+        {
+          "id": "piece-raincoat",
+          "question": "听，一件雨衣。哪幅图刚好对上这句话？",
+          "skill": "件作量词",
+          "answer": [
+            "A"
+          ],
+          "analysis": "件能用来数雨衣。图上只有一件雨衣，另外两幅的件数或物品不合。",
+          "options": {
+            "A": {
+              "label": "一件带兜帽的雨衣",
+              "visual": {
+                "kind": "asset",
+                "image": "q-raincoat",
+                "alt": "一件带兜帽的雨衣"
+              }
+            },
+            "B": {
+              "label": "两件带兜帽的雨衣",
+              "visual": {
+                "kind": "asset",
+                "image": "q-two-raincoats",
+                "alt": "两件带兜帽的雨衣"
+              }
+            },
+            "C": {
+              "label": "一把雨伞",
+              "visual": {
+                "kind": "asset",
+                "image": "q-umbrella",
+                "alt": "一把雨伞"
+              }
+            }
+          }
+        },
+        {
+          "id": "you-in-sentence",
+          "question": "听，有人在门口。有人开头的有，是哪一张字卡？",
+          "skill": "有和友",
+          "answer": [
+            "B"
+          ],
+          "analysis": "说门口出现了人，要用有。友表示伙伴，又在有些句子里表示再一次。",
+          "options": {
+            "A": {
+              "label": "友",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-friend",
+                "alt": "友"
+              }
+            },
+            "B": {
+              "label": "有",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-have",
+                "alt": "有"
+              }
+            },
+            "C": {
+              "label": "又",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-again",
+                "alt": "又"
+              }
+            }
+          }
+        },
+        {
+          "id": "zuo-paperbox",
+          "question": "我要做一个纸盒。这里的做，写哪张字卡？",
+          "skill": "做和作",
+          "answer": [
+            "C"
+          ],
+          "analysis": "纸盒是动手做出来的，这个词用做。作和坐读音相同，放进这个词里却不合适。",
+          "options": {
+            "A": {
+              "label": "作",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-compose",
+                "alt": "作"
+              }
+            },
+            "B": {
+              "label": "坐",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-sit",
+                "alt": "坐"
+              }
+            },
+            "C": {
+              "label": "做",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-make",
+                "alt": "做"
+              }
+            }
+          }
+        },
+        {
+          "id": "observe-and-adjust",
+          "question": "浅盘放长柄勺容易滑。哪幅图换了一个容器来放它？",
+          "skill": "看结果并调整办法",
+          "answer": [
+            "A"
+          ],
+          "analysis": "第一幅把长柄勺换进深筒，另两幅还是浅盘。换容器是看见问题后换一种办法做。",
+          "options": {
+            "A": {
+              "label": "孩子把长柄勺放进深筒",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-deep",
+                "alt": "孩子把长柄勺放进稳稳的深筒"
+              }
+            },
+            "B": {
+              "label": "孩子还在用手把长柄勺按在原来的浅盘里",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-press",
+                "alt": "孩子还在用手把长柄勺按在原来的浅盘里"
+              }
+            },
+            "C": {
+              "label": "孩子在桌边想着，长柄勺还在浅盘旁",
+              "visual": {
+                "kind": "asset",
+                "image": "q6-wait",
+                "alt": "孩子在桌边想着，长柄勺还滑在浅盘外"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p17",
+      "type": "slide",
+      "title": "今天怎样用好两件宝",
+      "template": "summary",
+      "data": {
+        "title": "今天怎样用好两件宝",
+        "items": [
+          "先看清问题，再想办法",
+          "用手做，边做边检查",
+          "回纸书读和背",
+          "写四个字给家人看"
+        ]
+      },
+      "script": [
+        {
+          "say": "回想今天认识的两件宝。哪一件帮我们想办法？"
+        },
+        {
+          "spotlight": "item-1"
+        },
+        {
+          "say": "做一件事，可以先看清问题。大脑帮我们想办法。"
+        },
+        {
+          "spotlight": "item-2"
+        },
+        {
+          "say": "知道办法后，就用手试一试。看看结果，再决定怎么改。"
+        },
+        {
+          "spotlight": "item-3"
+        },
+        {
+          "say": "回第八十八到八十九页，读给家人听，再借三个问题试背。"
+        },
+        {
+          "spotlight": "item-4"
+        },
+        {
+          "say": "选一次自己做过的事，说说先想了什么，又动手做了什么。"
+        },
+        {
+          "say": "说一说，今天你先想了什么，又动手试了什么。"
+        },
+        {
+          "say": "下次帮家里收拾东西，也找找两件宝是怎么配合的。"
+        }
+      ]
+    }
+  ]
+}

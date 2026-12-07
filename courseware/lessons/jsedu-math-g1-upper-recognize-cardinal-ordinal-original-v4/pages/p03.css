@@ -1,0 +1,16 @@
+#counting-visual {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
+}
+#counting-visual[hidden] { display: none; }
+#counting-visual canvas { position: absolute; inset: 0; }
+.counting-token {
+  position: absolute;
+  width: 52px;
+  height: 38px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+.counting-token.dock { width: 39px; height: 29px; }

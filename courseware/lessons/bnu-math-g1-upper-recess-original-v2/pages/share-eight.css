@@ -1,0 +1,28 @@
+.recess-counter-rail[hidden] { display: none; }
+.recess-counter-rail {
+  position: fixed;
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 104px;
+  height: 25px;
+  z-index: 4;
+  border: 1px solid #795d3c;
+  border-radius: 6px;
+  background: #fff3d6;
+  pointer-events: none;
+}
+.recess-counter-rail > * {
+  box-sizing: border-box;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 18px;
+  object-fit: contain;
+}
+.recess-open-space {
+  border: 1px dashed #6d5639;
+  border-radius: 8px;
+  background: #fff9e8;
+}

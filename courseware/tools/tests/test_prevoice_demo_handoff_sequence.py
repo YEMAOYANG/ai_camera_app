@@ -123,6 +123,246 @@ class DemoHandoffSequenceTests(unittest.TestCase):
         self.assertEqual(summary['sameFrameAuthoredSequence']['observedTeacherResultProgress'], 1)
         self.assertEqual(summary['sameFrameAuthoredSequence']['observedHandoffProgress'], 0)
 
+    def next_level_report(self):
+        report = deepcopy(self.report)
+        observation = report['observations'][0]
+        traces = [self.trace('left', 200), self.trace('next-level', 230),
+                  self.trace('action', 260), self.trace('next-level', 290)]
+        for index, level in ((1, 2), (3, 3)):
+            trace = traces[index]
+            trace['events'] = [trace['down'], trace['up']]
+            trace['before'] = {'status': {'level': level - 1, 'levels': 3, 'state': 'between',
+                                          'auto': False, 'misses': 2}}
+            trace['after'] = {'status': {'level': level, 'levels': 3, 'state': 'play',
+                                         'auto': False, 'misses': 2, 'levelMisses': 0}, 'progress': 0}
+            phase = f'level-{level}-initial'
+            capture = self.capture(phase, 240 if level == 2 else 300, False, 0, traces[:index + 1], misses=2)
+            capture['state']['status'].update(level=level, levelMisses=0)
+            screenshot = Path(capture['screenshot']['path'])
+            Image.new('RGB', (640, 360), (80, 100, level * 50)).save(screenshot)
+            capture['screenshot']['sha256'] = runtime.digest(screenshot.read_bytes())
+            if level == 2:
+                observation['captures'] = [observation['captures'][0]]
+            observation['captures'].append(capture)
+        result = self.capture('player-result', 320, False, 1, traces, misses=2)
+        result['state']['status'].update(level=3)
+        observation['captures'].append(result)
+        recipe = report['interactionPlan']['scenes'][0]
+        recipe['steps'] = [{k: trace[k] for k in ('input', 'holdMs', 'settleMs')} for trace in traces]
+        recipe['captures'] = [{'phase': c['phase'], 'afterStep': len(c['trustedInputs'])}
+                              for c in observation['captures']]
+        self.plan_path.write_bytes(runtime.canonical(report['interactionPlan']))
+        report['interactionPlanBinding'] = {
+            'canonicalSha256': runtime.digest(self.plan_path.read_bytes()),
+            'sourceFile': preview.file_ref(self.plan_path),
+        }
+        return report
+
+    def test_next_level_screens_restore_as_bound_trusted_evidence(self):
+        report = self.next_level_report()
+        self.f['receipt_path'].write_bytes(runtime.canonical(report))
+        selections = [{'kind': 'speech', 'id': next(a['id'] for a in self.scene['actions'] if a['type'] == 'speech'),
+                       'sceneId': self.scene['id'], 'phases': ['level-2-initial', 'level-3-initial', 'player-result']}]
+        draft = self.f['work'] / 'draft.json'
+        bundle = runtime.build_bundle(body_path=draft, draft_path=draft, notes_path=self.f['notes_path'],
+            source=self.f['source'], receipt=self.f['receipt_path'], selections=selections,
+            out=self.owner.root / 'next-level-bundle')
+        loaded = runtime.load_bundle(bundle.root, self.body, self.f['notes'])
+        for level in (2, 3):
+            proof = loaded.manifest['modelCaptures'][f"{self.scene['id']}:level-{level}-initial"]
+            self.assertEqual(proof['execution'], 'trusted-operator')
+            self.assertEqual(proof['visibleCounters'], {'progress': 0, 'score': 0, 'failures': 2,
+                                                        'level': level, 'levelMisses': 0})
+            self.assertEqual(proof['trustedInputs'][-1]['input'], 'next-level')
+        result = loaded.manifest['modelCaptures'][f"{self.scene['id']}:player-result"]
+        self.assertEqual(result['visibleCounters']['level'], 3)
+
+    def test_untrusted_or_relabelled_next_level_is_rejected(self):
+        report = self.next_level_report()
+        for kind in ('skips_level', 'old_screenshot', 'other_document', 'other_scene', 'old_schema',
+                     'unreset_progress', 'unreset_level_misses', 'erased_global_misses', 'failed_report'):
+            broken = deepcopy(report)
+            initial, capture, *_ = broken['observations'][0]['captures']
+            trace = capture['trustedInputs'][-1]
+            if kind == 'skips_level':
+                trace['after']['status']['level'] = 3
+            elif kind == 'old_screenshot':
+                capture['screenshot'] = initial['screenshot']
+            elif kind == 'other_document':
+                trace['sequenceWindow']['frameIdentity']['documentToken'] = 'a' * 36
+            elif kind == 'other_scene':
+                trace['sequenceWindow']['sceneId'] = 'different'
+            elif kind == 'old_schema':
+                broken['schemaVersion'] = runtime.TEACHER_INPUT_SCHEMA
+            elif kind == 'unreset_progress':
+                capture['state']['progress'] = 1
+            elif kind == 'unreset_level_misses':
+                capture['state']['status']['levelMisses'] = 2
+            elif kind == 'erased_global_misses':
+                trace['after']['status']['misses'] = 0
+            else:
+                broken['ok'] = False
+            with self.subTest(kind=kind), self.assertRaises(ValueError):
+                self.admit(broken)
+
+    def test_fifth_frame_requires_completion_before_the_same_trusted_next(self):
+        report = self.next_level_report()
+        rows = report['observations'][0]['captures']
+        trace = rows[1]['trustedInputs']
+        completed = self.capture('level-complete', 215, False, 3, trace[:1], misses=2)
+        completed['state'].update(status=deepcopy(trace[1]['before']['status']), world={'i': 3},
+                                  levelCompletion={'template': 'platformHop', 'version': 1,
+                                                   'routeLength': 3, 'routeIndex': 3})
+        trace[1]['before']['progress'] = 3
+        rows.insert(1, completed)
+        plan = report['interactionPlan']
+        plan['scenes'][0]['captures'].insert(1, {'phase': 'level-complete', 'afterStep': 1})
+        self.assertEqual(preview.validate_interaction_plan(plan, self.body, [self.scene['id']]), plan)
+        captured = runtime._collector(report)[(self.scene['id'], 'level-complete')][0]
+        summary = runtime._summary(self.scene['id'], 'level-complete', captured, 'trusted-operator')
+        self.assertEqual(summary['levelCompletion']['routeLength'], 3)
+        self.assertEqual(summary['visibleCounters']['level'], 1)
+        for edit in (
+            lambda c, r: c['state']['levelCompletion'].update(routeIndex=2),
+            lambda c, r: c['state'].update(progress=2),
+            lambda c, r: c['state']['status'].update(state='play'),
+            lambda c, r: r[2]['trustedInputs'][1]['before'].update(progress=2),
+            lambda c, r: c.update(screenshot=r[0]['screenshot']),
+        ):
+            changed = deepcopy(report)
+            altered = changed['observations'][0]['captures']
+            edit(altered[1], altered)
+            with self.assertRaises(ValueError):
+                runtime._collector(changed)
+        for bad_phase in ('after-two-errors', None):
+            invalid = deepcopy(plan)
+            captures = invalid['scenes'][0]['captures']
+            if bad_phase:
+                captures[1]['phase'] = bad_phase
+            else:
+                captures.append({'phase': 'after-two-errors', 'afterStep': 4})
+            with self.assertRaises(ValueError):
+                preview.validate_interaction_plan(invalid, self.body, [self.scene['id']])
+
+    def test_stopped_board_requires_real_errors_passive_span_and_following_direction(self):
+        report = deepcopy(self.report)
+        observation = report['observations'][0]
+        traces = [self.trace('left', 200), self.trace('left', 220), self.trace('up', 300)]
+        start = self.capture('after-error-idle-start', 240, False, 0, traces[:2], misses=2)
+        start['sequenceFrame']['execution'] = 'passive-observation'
+        end = self.capture('after-two-errors', 270, False, 0, traces[:2], misses=2)
+        result = self.capture('player-result', 315, False, 1, traces, misses=2)
+        for row in (start, end):
+            row['state']['world'] = {'moving': False}
+        observation['captures'] = [observation['captures'][0], end, result]
+        world = '{"moving":false,"round":0}'
+        before, after = (self.state(ms, False, 0, misses=2) for ms in (235, 285))
+        for row in (before, after):
+            row.update(worldJson=world, worldSha256=runtime.digest(world.encode()))
+        surfaces = []
+        for name in ('student-shell', 'native', 'game'):
+            same = {'token': name, 'documentToken': name, 'timeOrigin': 1000000,
+                    'visibilityObserved': True, 'events': [], 'invalidations': []}
+            surfaces.append({'surface': name, 'before': {**same, 'epochMs': 1000234},
+                             'after': {**same, 'epochMs': 1000286}})
+        observation['afterErrorIdle'] = {'schemaVersion': 'mira.courseware.prevoice-after-error-idle.v1',
+            'durationMs': 15, 'before': before, 'after': after, 'startCapture': start,
+            'endCaptureSha256': end['screenshot']['sha256'], 'samples': [1000251, 1000266], 'surfaces': surfaces}
+        recipe = report['interactionPlan']['scenes'][0]
+        recipe['afterErrorIdleMs'] = 15
+        recipe['steps'] = [{k: t[k] for k in ('input', 'holdMs', 'settleMs')} for t in traces]
+        recipe['captures'] = [{'phase': c['phase'], 'afterStep': len(c['trustedInputs'])}
+                              for c in observation['captures']]
+        preview.validate_interaction_plan(report['interactionPlan'], self.body, [self.scene['id']])
+        captures = runtime._collector(report)
+        passive, execution = captures[(self.scene['id'], 'after-error-idle-start')]
+        self.assertEqual(execution, 'passive-observation')
+        self.assertEqual(passive['_afterErrorIdleEvidence']['trustedResumeDirection'], 'up')
+        for damage in (
+            lambda o: o['afterErrorIdle']['samples'].pop(),
+            lambda o: o['afterErrorIdle']['surfaces'][0]['after']['events'].append({'type': 'click'}),
+            lambda o: o['afterErrorIdle']['after'].update(worldSha256='a' * 64),
+            lambda o: o['captures'][-1]['state'].update(progress=0),
+        ):
+            bad = deepcopy(report)
+            damage(bad['observations'][0])
+            with self.assertRaises(ValueError):
+                runtime._collector(bad)
+        del report['interactionPlan']['scenes'][0]['afterErrorIdleMs']
+        with self.assertRaises(ValueError):
+            runtime._collector(report)
+
+    def test_public_start_baseline_admission_requires_bound_full_world_and_real_start(self):
+        report = deepcopy(self.report)
+        mode = 'trusted-public-start'
+        plan = report['interactionPlan']
+        plan['scenes'][0]['handoffBaseline'] = mode
+        self.plan_path.write_bytes(runtime.canonical(plan))
+        report['interactionPlanBinding'] = {
+            'canonicalSha256': runtime.digest(runtime.canonical(plan)),
+            'sourceFile': preview.file_ref(self.plan_path),
+        }
+        observation = report['observations'][0]
+        setup = observation['setupInput']
+        setup.update(events=[setup['down'], setup['up']], before={'status': {'state': 'ready'}})
+        sequence = observation['demoBeforeHandoff']
+        world = '{"targets":[3,8,4],"velocity":0,"time":0,"used":[]}'
+        initial = self.state(14, False, 0)
+        initial.update(worldJson=world, worldSha256=runtime.digest(world.encode()))
+        initial['status']['levelMisses'] = 0
+        rendered = {**deepcopy(initial), 'epochMs': 1000018, 'observedAnimationFrames': 2}
+        sequence['freshLearnerStart'] = {
+            'mode': mode, 'click': {'trusted': True, 'ms': 13}, 'state': initial,
+            'rendered': rendered, 'window': self.window(14, 18),
+            'target': {'visible': {'width': 44, 'height': 44}, 'samplePointsHit': True},
+            'playfield': {'visible': {'width': 240, 'height': 135}, 'samplePointsHit': True},
+        }
+        after = sequence['commands'][2]['after']
+        after.update(worldJson=world, worldSha256=runtime.digest(world.encode()))
+        after['status']['levelMisses'] = 0
+        self.assertNotEqual(sequence['commands'][0]['after']['worldSha256'], after['worldSha256'])
+        self.assertEqual(self.admit(report)[(self.scene['id'], 'player-initial')][0]
+                         ['_sequenceEvidence']['comparisonBaseline'], mode)
+        self.f['receipt_path'].write_bytes(runtime.canonical(report))
+        draft = self.f['work'] / 'draft.json'
+        selection = [{'kind': 'speech', 'id': next(a['id'] for a in self.scene['actions'] if a['type'] == 'speech'),
+                      'sceneId': self.scene['id'], 'phases': ['player-initial']}]
+        bundle = runtime.build_bundle(body_path=draft, draft_path=draft, notes_path=self.f['notes_path'],
+            source=self.f['source'], receipt=self.f['receipt_path'], selections=selection,
+            out=self.owner.root / 'fresh-learner-bundle')
+        loaded = runtime.load_bundle(bundle.root, self.body, self.f['notes'])
+        self.assertEqual(loaded.manifest['modelCaptures'][self.scene['id'] + ':player-initial']
+                         ['sameFrameAuthoredSequence']['comparisonBaseline'], mode)
+        for change in ('targets', 'velocity', 'time', 'click', 'epoch', 'source', 'action',
+                       'missing', 'not_opted_in', 'other_document', 'too_small'):
+            broken = deepcopy(report)
+            seq = broken['observations'][0]['demoBeforeHandoff']
+            fresh = seq['freshLearnerStart']
+            if change in ('targets', 'velocity', 'time'):
+                false_world = json.loads(world)
+                false_world[change] = [8, 3, 4] if change == 'targets' else 1
+                row = seq['commands'][2]['after']
+                row['worldJson'] = runtime.canonical(false_world).decode()
+                row['worldSha256'] = runtime.digest(row['worldJson'].encode())
+            elif change == 'click':
+                fresh['click']['trusted'] = False
+            elif change == 'epoch':
+                fresh['click']['ms'] = 9
+            elif change == 'source':
+                fresh['window']['sourceContentSha256'] = 'd' * 64
+            elif change == 'action':
+                seq['commands'][2]['source']['actionId'] = 'new-action'
+            elif change == 'missing':
+                del seq['freshLearnerStart']
+            elif change == 'not_opted_in':
+                del broken['interactionPlan']['scenes'][0]['handoffBaseline']
+            elif change == 'other_document':
+                fresh['state']['frameIdentity']['documentToken'] = 'd' * 36
+            else:
+                fresh['target']['visible']['width'] = 43.5
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.admit(broken)
+
     def test_wrong_source_order_document_reset_and_phase_labels_fail(self):
         def fake_world(report):
             state = report['observations'][0]['demoBeforeHandoff']['commands'][2]['after']

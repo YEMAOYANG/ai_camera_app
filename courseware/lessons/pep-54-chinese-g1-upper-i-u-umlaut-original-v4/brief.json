@@ -1,0 +1,269 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lesson": "2 i u ü",
+  "goals": [
+    "在情境图片和教师范读提示下认清单韵母 i、u、ü 的形，并尝试正确发音。",
+    "辨听、认读 i 的四声，理解 i 加声调符号时去掉原点。",
+    "辨听、认读 u、ü 的四声，比较二者并留意第三声与 ü 原有的两个点。",
+    "辨认三个无调字母在四线三格中的位置和写法，跟随笔顺在纸上练写。"
+  ],
+  "keyPoint": "三个单韵母的音形、各自四声与规范书写。",
+  "difficultPoint": "i 标调去点、ü 标调保留双点，u/ü 的第三声转弯与口形区分。",
+  "pageSequence": [
+    {
+      "key": "sound-i",
+      "type": "slide",
+      "title": "小小的 i"
+    },
+    {
+      "key": "sound-u",
+      "type": "slide",
+      "title": "圆嘴巴读 u"
+    },
+    {
+      "key": "sound-umlaut",
+      "type": "slide",
+      "title": "看圆唇，听 ü"
+    },
+    {
+      "key": "four-contours",
+      "type": "slide",
+      "title": "声音走过四条路"
+    },
+    {
+      "key": "tone-dots",
+      "type": "slide",
+      "title": "加声调，点怎么办"
+    },
+    {
+      "key": "listen-contour",
+      "type": "interactive",
+      "title": "声音吹过气球站"
+    },
+    {
+      "key": "letter-depot",
+      "type": "interactive",
+      "title": "把同家的字母运回站"
+    },
+    {
+      "key": "paper-writing",
+      "type": "slide",
+      "title": "在格子里写 i、u、ü"
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "到三个新站看一看"
+    },
+    {
+      "key": "home-reading",
+      "type": "slide",
+      "title": "和大人一起试一试"
+    }
+  ],
+  "games": [
+    {
+      "page": "listen-contour",
+      "rule": "listen_match",
+      "template": "wordBubbles",
+      "version": 1,
+      "observed": "听音后操纵小车以泡泡碰选声调路线图。"
+    },
+    {
+      "page": "letter-depot",
+      "rule": "classification",
+      "template": "sortingDepot",
+      "version": 1,
+      "observed": "通过推箱操作按无调韵母分类。"
+    }
+  ],
+  "quizSkills": [
+    "vowel_sound_shape",
+    "hear_tones",
+    "i_tone_dot",
+    "four_line_writing"
+  ],
+  "home": "读课本三组四声并纸笔练写。朗读、发音、纸笔与笔顺由家长观察。",
+  "phoneticAudioGate": "正式声音须逐个核听 i、u、ü 与带调单音；通用汉字 TTS 是否读对需实证。当前没有音频验收。",
+  "visualPlan": "口形和角色用原创画，字形、声调曲线、格线、方向和位置用代码精确绘制。",
+  "pendingEvidence": [
+    "逐条核听预录单韵母，记录示范音和语音提示的原始请求与回执；不得用识别结果代替真人核听。",
+    "用关键原始图和真实 640×360 画面验第一步、输入反馈、卡片可见尺寸与全流程；当前仅跑离线模板工厂及关卡规则。"
+  ],
+  "assets": {
+    "rasterConcepts": [
+      "正面高对比口形小镜子和三张教师示范图，u 与 ü 可分享圆唇轮廓、以提示点清楚区分",
+      "低对比玩具车工作台通用底图、透明可切车体和一致的关末贴纸",
+      "两张相同风格的游戏封面及一张亲子读写小场景"
+    ],
+    "programmatic": [
+      "所有四线三格、字母、调号、笔画方向及曲线位置",
+      "小检查的窗花、彩带、字母印章及格子变式",
+      "两个游戏面板的声调路线和所有韵母卡片"
+    ]
+  },
+  "binding": {
+    "editionId": "pep-54-chinese-g1-upper-2022-standard",
+    "revisionId": "directory-75c88883ddde9a0e5b2f4a3f",
+    "nodeId": "292d5845-afaa-4408-9539-3b9bc2f4989b",
+    "teachingRevision": "4"
+  },
+  "smallScreenPlan": "Put the current target pictograms and game-model position indicators in separate 48 px reading rails. Preserve the exact game rules, questions and speech.",
+  "criticalVisualChecks": [
+    {
+      "id": "contour-flat-readability",
+      "sceneId": "scene-listen-contour",
+      "phase": "handoff",
+      "targetId": "iuu-rail-card-0",
+      "region": [
+        0.1,
+        0.35,
+        0.8,
+        0.3
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          61,
+          53
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 28,
+        "height": 2,
+        "area": 55
+      },
+      "baseline": {
+        "path": "visual-baselines/contour-flat-readability.png",
+        "sha256": "428e4588ea53ab5c6112e5896e2645163ebb0940bf69570184e0fa6315c1cfe9",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, original 640×360 post-handoff frame"
+      }
+    },
+    {
+      "id": "depot-umlaut-letter-shape",
+      "sceneId": "scene-letter-depot",
+      "phase": "handoff",
+      "targetId": "iuu-rail-item-1",
+      "region": [
+        0.18,
+        0.37,
+        0.64,
+        0.56
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          61,
+          53
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 15,
+        "height": 15,
+        "area": 55
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-umlaut-letter-shape.png",
+        "sha256": "9bd81c58cd4937fff99a251af7202cad80f5a6fb21aa0cfc22d4f8062517284f",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, original 640×360 post-handoff frame"
+      }
+    },
+    {
+      "id": "depot-umlaut-left-dot",
+      "sceneId": "scene-letter-depot",
+      "phase": "handoff",
+      "targetId": "iuu-rail-item-1",
+      "region": [
+        0.35,
+        0.22,
+        0.11,
+        0.16
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          61,
+          53
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 1,
+        "height": 1,
+        "area": 1
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-umlaut-left-dot.png",
+        "sha256": "49a9c2aa8daaccb7de4b305a71429c3310f81b3416595d90b3a518334c6aa09f",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, original 640×360 post-handoff frame"
+      }
+    },
+    {
+      "id": "depot-umlaut-right-dot",
+      "sceneId": "scene-letter-depot",
+      "phase": "handoff",
+      "targetId": "iuu-rail-item-1",
+      "region": [
+        0.54,
+        0.22,
+        0.11,
+        0.16
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          61,
+          53
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 1,
+        "height": 1,
+        "area": 1
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-umlaut-right-dot.png",
+        "sha256": "3f450e2b9a71f3038d39b445401a6acb5881521568fc8512cb8b6ad82a8319c7",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, original 640×360 post-handoff frame"
+      }
+    },
+    {
+      "id": "depot-umlaut-third-mark",
+      "sceneId": "scene-letter-depot",
+      "phase": "handoff",
+      "targetId": "iuu-rail-item-1",
+      "region": [
+        0.36,
+        0.08,
+        0.28,
+        0.15
+      ],
+      "colorCore": {
+        "rgb": [
+          169,
+          70,
+          48
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 1,
+        "height": 1,
+        "area": 1
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-umlaut-third-mark.png",
+        "sha256": "d6d1f3f9b5f7733b8512f7eadff6d5b1ec8d452b63fbae65066179f80c70ca01",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, original 640×360 post-handoff frame"
+      }
+    }
+  ]
+}

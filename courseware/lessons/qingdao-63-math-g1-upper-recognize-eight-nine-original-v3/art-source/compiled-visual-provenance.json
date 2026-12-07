@@ -1,0 +1,310 @@
+{
+  "renderer": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/render_diagrams.py",
+    "sha256": "e4ec07b78d1fd8aaa3c5a5e10445afbcd9877a58eba40b0bc3aabbb63b47721c"
+  },
+  "plan": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/art-source/imagegen-v1-first-only-plan.json",
+    "sha256": "9255840b18d624b731803cc29ec2df6fe2460d757ce12f5b13534477bc4b6668"
+  },
+  "origins": {
+    "eight-nine-props": {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/art-source/eight-nine-props.original.result.json",
+      "sha256": "7af419369feb6e32a8a06a4c8588303a4f2149843b80e561e377ab21bf4f9d61"
+    },
+    "eight-nine-backdrop": {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/art-source/eight-nine-backdrop.original.result.json",
+      "sha256": "bd6ea01673940d784189c4894b5c51293af3dd8f42f0f9730448b15e102126f0"
+    }
+  },
+  "assets": [
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/beads-eight-nine.png",
+      "sha256": "96ed8082710ca5372737fa43a7e62712541a994e8b96f299019eb291bdcf2886",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/beads-seven-eight.png",
+      "sha256": "14af068658d70610bda4ce1efb8a208764b907af71dede25cdc61c623ca649ea",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/compare-eight-eight.png",
+      "sha256": "e3747427a0422e79732d0b4599f24562fbc29854c0047914bec659e0e4e62ae9",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/compare-nine-eight.png",
+      "sha256": "653ed4b1bf78c97cd1780ad2ee70af5bc44211a986a7a20076fc11c6e364de26",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/compare-trail-cover.png",
+      "sha256": "653ed4b1bf78c97cd1780ad2ee70af5bc44211a986a7a20076fc11c6e364de26",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/finish-mark-end.png",
+      "sha256": "09b370ee6094d3b55011636de4667ec9712a12bf0383c5edb658ac30cf2e2e8a",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/finish-mark-start.png",
+      "sha256": "50bd7f2962ce2e362bfe455cd57b1e7810a831755cfb767a907eec0058dd89dd",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/grid-count-mark.png",
+      "sha256": "3078c92c3e600b0e4000f3166efdb23912a3cba7955280ef01ccfd3c2c9f9d08",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/grid-find-position.png",
+      "sha256": "28b1174df40117feb5817d98c067fea53be3d63b58e5eb0ced3be0de87157aef",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/museum-backdrop.png",
+      "sha256": "dbdea781e843353014aefd43ec71a68db1f0ecf0350a90d85fa789d09b5c45c9",
+      "role": "verified-original-derived",
+      "binding": [
+        "eight-nine-backdrop",
+        "full-frame"
+      ]
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/museum-rover.png",
+      "sha256": "6196b3e4d72d1fec4388fe57e7f08c6ad074772408a18b2d5a841a68212f6d03",
+      "role": "verified-original-derived",
+      "binding": [
+        "eight-nine-props",
+        "rover"
+      ]
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/museum-snake.png",
+      "sha256": "e4ef9bc192b9faf7fe7130b2c6cdbe7a7cb181f0701c1a5ebda21c2312faa14b",
+      "role": "verified-original-derived",
+      "binding": [
+        "eight-nine-props",
+        "snake"
+      ]
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/neighbor-tickets-a.png",
+      "sha256": "cb5f8fa59873d24d45428eea1239bb906ad59070e544f331ff00f36517722522",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/neighbor-tickets-b.png",
+      "sha256": "830f478ee41e575c3e42f6de069e88442cd95406d54ada4f414d3b8070f47878",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/neighbor-tickets-c.png",
+      "sha256": "b663baa77be2b74effe23b8c225f25e45d74054b00d5326f0ed1667068497a86",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/neighbor-tickets-stem.png",
+      "sha256": "56121ff2df38241c4a772bc3242fa6fb8e812e04a17a288fe3dfba120ee697f0",
+      "role": "verified-original-derived",
+      "binding": [
+        "eight-nine-props",
+        "rover"
+      ]
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/number-depot-cover.png",
+      "sha256": "429556986a8d7e01d1ff1a7a8f44caf1b24b219e6ab6dc19cbb635d38adfe775",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/number-eight.png",
+      "sha256": "5438d50d3c8ee27ac1bfec08957345eaf2e1efe3b658dfc6c12fceeeddaa68e0",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/number-nine.png",
+      "sha256": "a321c2e1d79a76eb25921a069875ef9ec623c22b4bb61c06beacc99b2e4ac01d",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/object-eight.png",
+      "sha256": "005f6905b99797c49068ec4f8c9f2d38bb9e4de71299e04f8e6beb58f62cee69",
+      "role": "verified-original-derived",
+      "binding": [
+        "eight-nine-props",
+        "pinecone"
+      ]
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/object-nine.png",
+      "sha256": "06802558bc7c5e8c45c50ed31d674ac41695ffed1c281536e7e03b02d56db513",
+      "role": "verified-original-derived",
+      "binding": [
+        "eight-nine-props",
+        "leaf"
+      ]
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/parcel-compare-a.png",
+      "sha256": "d267340b4607e45537642e030eda2963b311c101800b1aad8c3f1fe862233943",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/parcel-compare-b.png",
+      "sha256": "32aef7efc55802940e06376231c4b29b63279ee5dbce1d0ca3ffdaa44ad71fd5",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/parcel-compare-c.png",
+      "sha256": "84a9bd1341c6e293d91e5db1371c47ed2057b572e058c62f0d8f89913bea0620",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/parcel-compare-stem.png",
+      "sha256": "830e206e134836ea125c02f0f5e02086b91795ffbf9de2eb97853434839cf39f",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/prop-leaf.png",
+      "sha256": "e64c8e6a311c4bb234ecae37825b3d1db43ba00b284a794c227fe1743529f08f",
+      "role": "verified-original-derived",
+      "binding": [
+        "eight-nine-props",
+        "leaf"
+      ]
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/prop-pinecone.png",
+      "sha256": "81c2eccaa69c3a37e2aa10db57dcac64164b36825771dace6017c720a113f5a3",
+      "role": "verified-original-derived",
+      "binding": [
+        "eight-nine-props",
+        "pinecone"
+      ]
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/quantity-eight.png",
+      "sha256": "ff89a46686966dcb166dded2828aeb718ae9d81b2734eb372a3c32fd93374b5b",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/quantity-nine.png",
+      "sha256": "acfba2ab0b55edbe826fb8ebc1fba6e6b0a033a5588593035a188889a64cdfef",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/seat-arrow-a.png",
+      "sha256": "75370ee3461d7441d47cdaa5513c4137e1c9302b2521db31daa317ffbdb35e7d",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/seat-arrow-b.png",
+      "sha256": "98b42f9392f5a12cdecc7fd4b72ad5197e974e895e2244d71b12382129af6dad",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/seat-arrow-c.png",
+      "sha256": "b2f8a22efcaaf32c7e2d448492ec76001bedd9c852948a45d745849cb574f686",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/seat-arrow-stem.png",
+      "sha256": "0bb0dc2f47808301848cd868ed52fedf166763c126baa41b497f2efa60c090ce",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/shape-cards-a.png",
+      "sha256": "4b744d7eb1645d86399f5d9eb021fcc2bd3291fb90c01fc16dd68ed7d394f5c6",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/shape-cards-b.png",
+      "sha256": "aa247746cff3aa85d51180331cd9322b2caaf0a9a7e05504901e636e2fbc8d2c",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/shape-cards-c.png",
+      "sha256": "fd800937d103a15fe23c4481fd8a47fefbf976cda305bab22ca6e2df95f65853",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/shape-cards-stem.png",
+      "sha256": "178d5a649e325ed2b5c0e6343154263e4bc6675734159f9282e0f538e9006a26",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/trace-eight-full.png",
+      "sha256": "5a6fe9a1984de705204aa358a97ea5248afe7e7a4a55e4d7cfde076aebe4b071",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/trace-eight-top.png",
+      "sha256": "b5645c78f3985ef26bf16071964ac7ecd7cc5614bea98af5f9113e4f4b90d410",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/trace-nine-full.png",
+      "sha256": "dfc6358ad60430a9a3e96237527c09b81f01a6ed4323956222fd4ad51ca1cd4d",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/trace-nine-top.png",
+      "sha256": "1660e7e908454c39066d5c48122485dc5f9734603472da152b161069b6ca967e",
+      "role": "code-exact-math",
+      "binding": null
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/trail-nine-ninth.png",
+      "sha256": "86bd330d2f8c8161c6cbf9354a1ebfef2f5ae285439217c8c1435652baac5137",
+      "role": "verified-original-derived",
+      "binding": [
+        "eight-nine-props",
+        "leaf"
+      ]
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v1/assets/trail-nine-total.png",
+      "sha256": "378872775d15aa37be7f21b5bdcaf8a5410e89ed8a9d1f136f6f57528a266976",
+      "role": "verified-original-derived",
+      "binding": [
+        "eight-nine-props",
+        "leaf"
+      ]
+    }
+  ]
+}

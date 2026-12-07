@@ -4,15 +4,18 @@ from copy import deepcopy
 from datetime import datetime
 import hashlib
 import html
+from html.parser import HTMLParser
 import json
 import math
 import re
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import unquote
 
 from courseware.kit import contract
 from backend.content import g7_owner_decisions
+from backend.content.courseware_official_notes import RESOURCE_NAMES, official_note_resources
 from courseware.tools import game_audio
 
 
@@ -31,6 +34,46 @@ TONE_MARKED = re.compile('[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]')
 # The numbered texts of a slide template (points, items, steps): the teacher lights each one while speaking about it.
 NUMBERED_TEXT = re.compile(r'text_(?:point|item|step)-\d+$')
 TRADITIONAL = frozenset(Path(__file__).with_name('traditional.txt').read_text(encoding='utf-8').strip())
+
+
+def _g0_resources(notes):
+    if not isinstance(notes, dict) or 'resourcesByOfficialPeriod' not in notes:
+        return official_note_resources(notes)
+
+    source = notes.get('source')
+    if (not isinstance(source, dict) or not isinstance(source.get('path'), str)
+            or not isinstance(source.get('sha256'), str)):
+        raise ValueError('Legacy notes need a pinned official fetch inventory')
+    root = Path(__file__).resolve().parents[2]
+    try:
+        path = (root / source['path']).resolve(strict=True)
+        if not path.is_relative_to(root / 'output' / 'courseware-lessons'):
+            raise ValueError('Legacy official fetch inventory is outside the courseware output')
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != source['sha256']:
+            raise ValueError('Pinned legacy official fetch inventory changed')
+        results = json.loads(raw)['results']
+    except (OSError, KeyError, TypeError) as exc:
+        raise ValueError('Legacy official fetch inventory is unavailable') from exc
+    if not isinstance(results, list):
+        raise ValueError('Legacy official fetch inventory needs a results list')
+    pages = set()
+    for row in results:
+        if not isinstance(row, dict) or not isinstance(row.get('kind'), str):
+            raise ValueError('Legacy official fetch inventory has an invalid result')
+        if row.get('kind') not in RESOURCE_NAMES:
+            continue
+        hour, resource, page = (row.get(k) for k in ('period', 'resourceId', 'page'))
+        key = (hour, row['kind'], resource, page)
+        if (not isinstance(hour, str) or not hour.strip()
+                or not isinstance(resource, str) or not resource.strip()
+                or type(page) is not int or page < 1 or row.get('status') != 200
+                or type(row.get('bytes')) is not int or row['bytes'] <= 0
+                or not isinstance(row.get('sha256'), str) or not re.fullmatch('[0-9a-f]{64}', row['sha256'])
+                or key in pages):
+            raise ValueError('Legacy official fetch inventory has an invalid or duplicate page')
+        pages.add(key)
+    return official_note_resources(notes, expected_pages=pages)
 
 
 def traditional(text):
@@ -178,8 +221,30 @@ def text_box(element):
     return left, top, left + float(element.get('width', 0)), top + height
 
 
+def _enumerates_correct_quiz_label(text, options, answer):
+    """Recognize literal option labels read out in their displayed order."""
+    ordinals = ('第一项', '第二项', '第三项', '第四项', '第五项', '第六项')
+    sides = {2: ('左边', '右边'), 3: ('左边', '中间', '右边')}.get(len(options))
+    clauses = re.split(r'[，,、；;。！？!?\n]+', text)
+    matched = []
+    for index, option in enumerate(options):
+        label = option.get('label')
+        if not isinstance(label, str) or len(re.findall(r'\w', label.strip())) < 2:
+            continue
+        positions = (ordinals[index], sides[index]) if sides else (ordinals[index],)
+        prefix = '|'.join(positions)
+        pattern = rf'(?:{prefix})\s*[：:]?\s*[“「"]?{re.escape(label.strip())}[”」"]?'
+        for clause_index, clause in enumerate(clauses):
+            if re.fullmatch(pattern, clause.strip()):
+                matched.append((clause_index, option.get('value')))
+                break
+    order = [clause for clause, _ in matched]
+    return len(order) >= 2 and order == sorted(set(order)) and any(value == answer for _, value in matched)
+
+
 def check_classroom(body, media_dir=None, *, notes=None, roster=None, receipt=None, play_receipt=None,
-                    verification=None, grade=None, teaching=False, require_play=False, pending_audio=None):
+                    verification=None, grade=None, teaching=False, require_play=False, pending_audio=None,
+                    marked_voice=None):
     """All gates over a built classroom; teaching=True also requires enough spoken explanation on every slide and page,
     no pinyin letters in a spoken line and every numbered text of a slide lit in turn."""
     issues = []
@@ -187,6 +252,12 @@ def check_classroom(body, media_dir=None, *, notes=None, roster=None, receipt=No
     def add(gate, code, scene, detail, severity='error'):
         issues.append(dict(gate=gate, code=code, scene=scene, detail=detail, severity=severity))
 
+    if marked_voice is not None:
+        from courseware.tools.marked_classroom_voice import ValidatedPlayback
+        if (not isinstance(marked_voice, ValidatedPlayback) or marked_voice.body_sha256 != body_hash(body)
+                or bool(marked_voice.playback_metadata) == (pending_audio is not None)):
+            add('G3', 'marked_voice_binding_invalid', None, 'Marked pronunciation requires the exact current audio evidence')
+            marked_voice = None
     game_only = set()
     try:
         if pending_audio is None:
@@ -200,10 +271,18 @@ def check_classroom(body, media_dir=None, *, notes=None, roster=None, receipt=No
     if notes is not None:
         if (teaching or 'objectives' in notes) and not valid_objectives(notes.get('objectives')):
             add('G0', 'objectives_invalid', None, 'Official notes objectives must be a nonempty list of nonblank strings')
-        resources = notes.get('resources', {})
+        try:
+            resources = _g0_resources(notes)
+        except ValueError as exc:
+            add('G0', 'notes_incomplete', None, str(exc))
+            resources = None
+        if not isinstance(resources, dict):
+            resources = {}
         for name in ('teachingDesign', 'courseware', 'learningTaskSheet', 'afterClassExercise'):
             item = resources.get(name, {})
-            if item.get('status') == 'not_provided':
+            if not isinstance(item, dict):
+                add('G0', 'notes_incomplete', None, name + ' needs a resource object')
+            elif item.get('status') == 'not_provided':
                 # The official listing of this class hour has no such resource; the evidence names the saved listing.
                 if not isinstance(item.get('evidence'), str) or not item['evidence'].strip():
                     add('G0', 'notes_incomplete', None, name + ' not_provided requires evidence')
@@ -274,7 +353,12 @@ def check_classroom(body, media_dir=None, *, notes=None, roster=None, receipt=No
                     len(teaching_speeches), spoken, scene['type'], lines, characters))
         if teaching:
             for action in speeches:
-                if TONE_MARKED.search(action.get('text', '')):
+                identity = (scene.get('id'), action.get('id'))
+                marked_action = marked_voice is not None and identity in marked_voice.marked_actions
+                if marked_action and pending_audio is not None:
+                    add('G3', 'marked_voice_listening_pending', index, str(action.get('id')) +
+                        ': planned registered phonics; the final recording still needs accepted human listening', 'warn')
+                if TONE_MARKED.search(action.get('text', '')) and not marked_action:
                     add('G3', 'speech_pinyin', index, str(action.get('id', 'speech')) + ': say the character and its tone name, not pinyin letters')
             if scene.get('type') == 'slide':
                 numbered = [e['id'] for e in scene.get('content', {}).get('canvas', {}).get('elements', []) if NUMBERED_TEXT.match(str(e.get('id', '')))]
@@ -357,6 +441,11 @@ def check_classroom(body, media_dir=None, *, notes=None, roster=None, receipt=No
                     add('G4', 'quiz_answer_invalid', index, name)
                 else:
                     answers.append(answer[0])
+                    if (pending_audio is not None and grade in (1, 2) and 2 <= len(options) <= 6
+                            and isinstance(question.get('question'), str)
+                            and _enumerates_correct_quiz_label(question['question'], options, answer[0])):
+                        add('G4', 'quiz_positional_label_disclosure', index,
+                            f'{name}: 题干按位置读出多个选项的标签，包含正确项。请核对是否替孩子作答。', 'warn')
                 for field in ('analysis', 'skill', 'questionAudioUrl'):
                     if (field == 'questionAudioUrl' and pending_audio is not None
                             and field not in question and question.get('id') in pending_audio[1]):
@@ -414,6 +503,12 @@ def check_classroom(body, media_dir=None, *, notes=None, roster=None, receipt=No
                 add('G5', 'roster_agent_missing', None, name)
             elif voice and voice not in voices.get(roster[name], []):
                 add('G5', 'voice_gender_mismatch', None, name + ': ' + str(voice))
+        if marked_voice is not None and marked_voice.playback_metadata.get('teacherAgentId') == agent.get('id'):
+            from courseware.tools.marked_classroom_voice import recorded_voice_gender
+            metadata = marked_voice.playback_metadata
+            if (metadata['dynamicVoiceConfiguration'] != agent.get('voiceConfig')
+                    or not roster or recorded_voice_gender(metadata['preRecordedVoice']) != roster.get(name)):
+                add('G5', 'marked_recording_voice_mismatch', None, name + ': prerecorded voice provenance or gender differs')
 
     digest = body_hash(body)
     if receipt is not None:
@@ -590,6 +685,51 @@ def prevoice_completion_warnings(body):
     return warnings
 
 
+def prevoice_handoff_error_warnings(body):
+    """Flag narrow, unqualified miss language in the ordinary handoff lecture."""
+    occurrence = re.compile(
+        r'^(?:你们?)?(?:第一次|这次|这一轮|刚才|刚刚|刚|又)?'
+        r'(?:没(?:有)?(?:配上|吃对|答对|选对|打中)|(?:又)?(?:答|选|吃|配|打)?错了)'
+        r'(?!时|后|的时候|的话|怎么办|\s*就)'
+    )
+    conditional = re.compile(r'^(?:如果|假如|假设|要是|倘若|万一|当|等到|遇到)')
+    try:
+        managed = game_audio.game_only_speech_ids(body)
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+        # An invalid or ambiguous cue cannot exempt the ordinary speech.
+        managed = set()
+
+    warnings = []
+    digest = body_hash(body)
+    for number, scene in enumerate(body.get('scenes', []), 1):
+        content = scene.get('content', {})
+        if (scene.get('type') != 'interactive' or content.get('type') != 'interactive'
+                or not re.search(r'\bK\s*\.\s*game\s*\(', content.get('html') or '')):
+            continue
+        handoff = None
+        for ordinal, action in enumerate(scene.get('actions', []), 1):
+            state = action.get('state')
+            if action.get('type') == 'widget_setState' and isinstance(state, dict) and type(state.get('demo')) is bool:
+                handoff = None if state['demo'] else action.get('id', ordinal)
+            text = action.get('text')
+            if (handoff is None or action.get('type') != 'speech' or not isinstance(text, str)
+                    or (scene.get('id'), action.get('id')) in managed):
+                continue
+            sentences = re.findall(r'[^。！？!?；;]+[。！？!?；;]?', text)
+            candidate = next((sentence.strip() for sentence in sentences
+                              if not sentence.endswith(('?', '？'))
+                              and not conditional.match(sentence.strip())
+                              and occurrence.match(sentence.strip())), None)
+            if candidate:
+                warnings.append(dict(gate='G3', code='unconditional_handoff_error', scene=number,
+                    severity='warn', detail=(f"sceneId={scene.get('id')} actionId={action.get('id')} "
+                        f"actionOrdinal={ordinal} handoffActionId={handoff} bodySha256={digest} "
+                        f"textSha256={hashlib.sha256(text.encode('utf-8')).hexdigest()} "
+                        f"candidate={candidate!r}; ordinary handoff speech plays without a player miss; "
+                        'check that the line names a condition or that the error event owns its playback.')))
+    return warnings
+
+
 def prevoice_demo_contract_issues(body):
     """New classic teacher sequences must use the existing ready/result protocol.
 
@@ -634,7 +774,129 @@ def prevoice_demo_contract_issues(body):
     return issues
 
 
-def check_prevoice(draft, notes, media_dir, *, grade=None):
+def _student_activity_controls():
+    backend = str(Path(__file__).resolve().parents[2] / 'backend')
+    sys.path.insert(0, backend)
+    try:
+        from content import student_activity_controls
+        return student_activity_controls
+    finally:
+        sys.path.remove(backend)
+
+
+def prevoice_listen_match_disclosure_warnings(body, source):
+    """Flag listen-and-match cues that add a concrete instruction naming the picture."""
+    controls = _student_activity_controls()
+    command = re.compile(r'^听[，,][^，,。！？\s]{1,8}[。！]\s*找(?:到)?\s*'
+                         r'(?P<clue>[^，,。！？]{1,24})(?:的(?:图(?:片|画)?|画(?:面)?|人)|的中间)[。！]?$')
+    generic = {'对应', '相应', '合适', '正确', '合适词语', '和词语对应', '和这个词匹配'}
+    try:
+        lesson = json.loads((source / 'lesson.json').read_text(encoding='utf-8'))
+        catalog_path = Path(__file__).resolve().parents[1] / 'kit/game_templates/catalog.json'
+        catalog = json.loads(catalog_path.read_text(encoding='utf-8'))
+        listening = {row['outlineId'] for row in controls._source_games(source, lesson, catalog)
+                     if row['template'] == 'wordBubbles'}
+        references = game_audio.cue_speech_references(body) if listening else []
+    except (OSError, ValueError, KeyError, TypeError):
+        return []  # Source/template or audio validation keeps its existing owning checks.
+    selected = {row['id'] for row in body['scenes'] if row.get('outlineId') in listening}
+    warnings = []
+    for row in references:
+        match = command.fullmatch(row['text'].strip())
+        if row['targetSceneId'] in selected and match and match['clue'] not in generic:
+            warnings.append(dict(gate='G3', code='listen_match_cue_picture_disclosure', severity='warn',
+                scene=row['sourceSceneNumber'],
+                detail=f"actionId={row['speechId']} cueId={row['cueId']} may describe the matching picture: {row['text']}"))
+    return warnings
+
+
+class _ExplicitInteractiveImages(HTMLParser):
+    """Collect only directly identified authored images, not JS or CSS guesses."""
+
+    def __init__(self):
+        super().__init__()
+        self.images = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'img':
+            fields = dict(attrs)
+            if fields.get('id') and fields.get('src'):
+                self.images.append((fields['id'], fields['src']))
+
+
+def prevoice_reused_stem_image_warnings(body, media_dir):
+    """Report identical anchored teaching images for semantic review, not as a verdict."""
+    if media_dir is None:
+        return []
+    root = Path(media_dir).resolve()
+    stage_id = body.get('stage', {}).get('id')
+    if not isinstance(stage_id, str) or not re.fullmatch(r'[\w-]+', stage_id):
+        return []
+    prefix = f'/api/classroom-media/{stage_id}/media/'
+    checked = {}
+
+    def image_digest(url):
+        if not isinstance(url, str) or not url.startswith(prefix) or not MEDIA_URL.fullmatch(url):
+            return None
+        if url not in checked:
+            name = unquote(url.split('/media/', 1)[1].split('?', 1)[0].split('#', 1)[0])
+            path = root / name
+            claimed = HASH.search(name)
+            result = None
+            if (claimed and Path(name).name == name and not path.is_symlink() and path.is_file()):
+                raw_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+                if raw_hash == claimed.group(1).lower():
+                    result = raw_hash
+            # Unavailable or mismatched bytes are handled by the ordinary media gate.
+            checked[url] = result
+        return checked[url]
+
+    scenes = body['scenes']
+    anchored = {}
+    for scene in scenes:
+        scene_type = scene.get('type')
+        content = scene.get('content', {})
+        actions = scene.get('actions', [])
+        if scene_type == 'slide':
+            targets = {action.get('elementId') for action in actions
+                       if action.get('type') in ('spotlight', 'laser')}
+            images = [(element.get('id'), element.get('src')) for element in content.get('canvas', {}).get('elements', [])
+                      if element.get('type') == 'image']
+        elif scene_type == 'interactive':
+            targets = {action['target'][1:] for action in actions
+                       if action.get('type') in ('widget_highlight', 'widget_reveal')
+                       and isinstance(action.get('target'), str)
+                       and re.fullmatch(r'#[A-Za-z][\w:.-]*', action['target'])}
+            markup = _ExplicitInteractiveImages()
+            markup.feed(content.get('html') or '')
+            images = markup.images
+        else:
+            continue
+        for element_id, url in images:
+            if element_id and element_id in targets:
+                digest = image_digest(url)
+                if digest:
+                    anchored.setdefault(digest, []).append((scene.get('id'), element_id, url))
+
+    warnings = []
+    for index, scene in enumerate(scenes, 1):
+        if scene.get('type') != 'quiz':
+            continue
+        for question in scene.get('content', {}).get('questions', []):
+            visual = question.get('visual')
+            if not isinstance(visual, dict) or visual.get('kind') != 'image':
+                continue
+            url = visual.get('src')
+            digest = image_digest(url)
+            for source_scene, target, source_url in anchored.get(digest, []):
+                warnings.append(dict(gate='G3', code='quiz_stem_matches_teaching_image', scene=index, severity='warn',
+                    detail=f"{scene.get('id')}/{question.get('id')}: 题干图 {url} 与课堂引用图 "
+                           f"{source_scene}/{target} {source_url} 字节相同（SHA-256 {digest}）。"
+                           "请核对是否重复完整例子，或仅复用通用素材。"))
+    return warnings
+
+
+def check_prevoice(draft, notes, media_dir, *, grade=None, marked_voice=None):
     """Check a build.prepare draft before sending it for review or recording."""
     # The publishing module imports from the backend deployment's root.
     backend = str(Path(__file__).resolve().parents[2] / 'backend')
@@ -647,7 +909,10 @@ def check_prevoice(draft, notes, media_dir, *, grade=None):
     def issue(gate, code, detail):
         return dict(gate=gate, code=code, scene=None, detail=detail, severity='error')
 
-    resources = notes.get('resources') if isinstance(notes, dict) else None
+    try:
+        resources = _g0_resources(notes)
+    except ValueError as exc:
+        return [issue('G0', 'notes_incomplete', str(exc))]
     if not isinstance(resources, dict):
         return [issue('G0', 'notes_incomplete', 'Official notes need a resources object')]
     notes_issues = []
@@ -713,8 +978,11 @@ def check_prevoice(draft, notes, media_dir, *, grade=None):
         cue_warnings = game_audio.authoring_warnings(body)
     except (ValueError, KeyError, TypeError):
         cue_warnings = []  # Invalid manifests retain the existing blocking game_audio_invalid finding.
-    return audio_issues + prevoice_demo_contract_issues(body) + prevoice_completion_warnings(body) + cue_warnings + check_classroom(body, media_dir, notes=notes, roster=draft.get('roster'),
-        grade=grade if grade is not None else draft.get('grade'), teaching=True, pending_audio=(expected, questions))
+    return (audio_issues + prevoice_demo_contract_issues(body) + prevoice_completion_warnings(body)
+            + prevoice_handoff_error_warnings(body) + prevoice_reused_stem_image_warnings(body, media_dir) + cue_warnings
+            + check_classroom(body, media_dir, notes=notes, roster=draft.get('roster'),
+                              grade=grade if grade is not None else draft.get('grade'), teaching=True,
+                              pending_audio=(expected, questions), marked_voice=marked_voice))
 
 
 def main():
@@ -730,10 +998,19 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--require-all', action='store_true')
     mode.add_argument('--prevoice', action='store_true', help='validate an unvoiced build.prepare draft before review or recording')
+    parser.add_argument('--student-activity-controls-source', type=Path,
+                        help='with --prevoice, verify the editable lesson directory resolves in the stock release source lookup')
+    parser.add_argument('--marked-pronunciation-source', type=Path,
+                        help='with --prevoice, recompile this exact registered source and mark listening as pending')
+    parser.add_argument('--marked-teaching-revision', default='1')
     parser.add_argument('--json', action='store_true')
     args = parser.parse_args()
     if args.prevoice and (args.notes is None or any((args.roster, args.receipt, args.verification, args.play_receipt))):
         parser.error('--prevoice requires --notes and uses the draft roster with no release receipts')
+    if args.student_activity_controls_source is not None and not args.prevoice:
+        parser.error('--student-activity-controls-source requires --prevoice')
+    if args.marked_pronunciation_source is not None and not args.prevoice:
+        parser.error('--marked-pronunciation-source requires --prevoice')
     if args.g7_owner_decisions and (args.prevoice or not all((args.notes, args.verification, args.identity))):
         parser.error('--g7-owner-decisions requires --notes, --verification and --identity for the reviewed build')
 
@@ -742,8 +1019,39 @@ def main():
 
     try:
         if args.prevoice:
-            issues = check_prevoice(load(args.body), load(args.notes), args.media_dir or Path(args.body).parent / 'media',
-                                    grade=args.grade)
+            draft = load(args.body)
+            marked_voice = None
+            if args.marked_pronunciation_source is not None:
+                from courseware.tools.marked_classroom_voice import planned_playback
+                marked_voice = planned_playback(args.marked_pronunciation_source, args.body,
+                                                args.marked_teaching_revision)
+            issues = check_prevoice(draft, load(args.notes), args.media_dir or Path(args.body).parent / 'media',
+                                    grade=args.grade, marked_voice=marked_voice)
+            if args.student_activity_controls_source is not None:
+                student_activity_controls = _student_activity_controls()
+                stage = draft['body'].get('stage')
+                stage_id = stage.get('id') if isinstance(stage, dict) else None
+                try:
+                    source = student_activity_controls.preflight_authored_source(
+                        args.student_activity_controls_source, stage, body=draft['body'])
+                except (OSError, ValueError) as exc:
+                    issues.append(dict(gate='G8', code='student_activity_controls_source_preflight', scene=None,
+                                       detail=f"stage {stage_id} from {args.student_activity_controls_source}: {exc}",
+                                       severity='error'))
+                else:
+                    issues.extend(prevoice_listen_match_disclosure_warnings(draft['body'], source))
+                    brief = load(source / 'brief.json')
+                    if 'criticalVisualChecks' in brief:
+                        try:
+                            subprocess.run(
+                                ['node', str(Path(__file__).with_name('critical_visual_preflight.mjs')),
+                                 str(source), sys.executable],
+                                check=True, capture_output=True, text=True, timeout=60,
+                            )
+                        except (OSError, subprocess.SubprocessError) as exc:
+                            detail = (exc.stderr or '').strip() if isinstance(exc, subprocess.CalledProcessError) else str(exc)
+                            issues.append(dict(gate='G8', code='critical_visual_source_preflight', scene=None,
+                                               detail=detail or str(exc), severity='error'))
         elif args.g7_owner_decisions:
             raw, values = g7_owner_decisions.read_inputs(body=args.body, notes=args.notes,
                 verification=args.verification, decisions=args.g7_owner_decisions)

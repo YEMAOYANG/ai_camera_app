@@ -1,0 +1,1975 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "咕咚",
+  "description": "听声、看图、分清消息来源，再讲《咕咚》的起因、经过和结局。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8C",
+      "persona": "用清楚的短句帮助一年级孩子听、看、说。"
+    }
+  },
+  "images": {
+    "clue-backdrop": {
+      "file": "assets/clue-backdrop.png"
+    },
+    "clue-cart": {
+      "file": "assets/clue-cart.png"
+    },
+    "clue-cart-move": {
+      "file": "assets/clue-cart-move.png"
+    },
+    "clue-elephant": {
+      "file": "assets/clue-elephant.png"
+    },
+    "clue-group": {
+      "file": "assets/clue-group.png"
+    },
+    "clue-monkey": {
+      "file": "assets/clue-monkey.png"
+    },
+    "clue-rabbit": {
+      "file": "assets/clue-rabbit.png"
+    },
+    "clue-start": {
+      "file": "assets/clue-start.png"
+    },
+    "dock-direct-hearing": {
+      "file": "assets/dock-direct-hearing.png"
+    },
+    "dock-saw-source": {
+      "file": "assets/dock-saw-source.png"
+    },
+    "dock-told": {
+      "file": "assets/dock-told.png"
+    },
+    "film-backdrop": {
+      "file": "assets/film-backdrop.png"
+    },
+    "film-buffalo-icon": {
+      "file": "assets/film-buffalo-icon.png"
+    },
+    "film-group-icon": {
+      "file": "assets/film-group-icon.png"
+    },
+    "film-laugh-icon": {
+      "file": "assets/film-laugh-icon.png"
+    },
+    "film-monkey-icon": {
+      "file": "assets/film-monkey-icon.png"
+    },
+    "film-rabbit-icon": {
+      "file": "assets/film-rabbit-icon.png"
+    },
+    "film-return-icon": {
+      "file": "assets/film-return-icon.png"
+    },
+    "film-rover": {
+      "file": "assets/film-rover.png"
+    },
+    "film-rover-pop": {
+      "file": "assets/film-rover-pop.png"
+    },
+    "film-splash-icon": {
+      "file": "assets/film-splash-icon.png"
+    },
+    "film-start": {
+      "file": "assets/film-start.png"
+    },
+    "film-view-icon": {
+      "file": "assets/film-view-icon.png"
+    },
+    "gudong-sticker": {
+      "file": "assets/gudong-sticker.png"
+    },
+    "quiz-1-a": {
+      "file": "assets/quiz-1-a.png"
+    },
+    "quiz-1-b": {
+      "file": "assets/quiz-1-b.png"
+    },
+    "quiz-1-c": {
+      "file": "assets/quiz-1-c.png"
+    },
+    "quiz-2-a": {
+      "file": "assets/quiz-2-a.png"
+    },
+    "quiz-2-b": {
+      "file": "assets/quiz-2-b.png"
+    },
+    "quiz-2-c": {
+      "file": "assets/quiz-2-c.png"
+    },
+    "quiz-3-a": {
+      "file": "assets/quiz-3-a.png"
+    },
+    "quiz-3-b": {
+      "file": "assets/quiz-3-b.png"
+    },
+    "quiz-3-c": {
+      "file": "assets/quiz-3-c.png"
+    },
+    "quiz-4-a": {
+      "file": "assets/quiz-4-a-window-v1.png"
+    },
+    "quiz-4-b": {
+      "file": "assets/quiz-4-b-window-v1.png"
+    },
+    "quiz-4-c": {
+      "file": "assets/quiz-4-c-window-v1.png"
+    },
+    "quiz-5-a": {
+      "file": "assets/quiz-5-a.png"
+    },
+    "quiz-5-b": {
+      "file": "assets/quiz-5-b.png"
+    },
+    "quiz-5-c": {
+      "file": "assets/quiz-5-c.png"
+    },
+    "quiz-6-a": {
+      "file": "assets/quiz-6-a.png"
+    },
+    "quiz-6-b": {
+      "file": "assets/quiz-6-b.png"
+    },
+    "quiz-6-c": {
+      "file": "assets/quiz-6-c.png"
+    },
+    "quiz-7-a": {
+      "file": "assets/quiz-7-a.png"
+    },
+    "quiz-7-b": {
+      "file": "assets/quiz-7-b.png"
+    },
+    "quiz-7-c": {
+      "file": "assets/quiz-7-c.png"
+    },
+    "rabbit-ear-then-run": {
+      "file": "assets/rabbit-ear-then-run.png"
+    },
+    "runners-forest-line": {
+      "file": "assets/runners-forest-line.png"
+    },
+    "splash-at-lake": {
+      "file": "assets/splash-at-lake.png"
+    },
+    "buffalo-questions-board-grid-v3": {
+      "file": "assets/buffalo-questions-board-grid-v3.png"
+    },
+    "return-to-lake-board-grid-v3": {
+      "file": "assets/return-to-lake-board-grid-v3.png"
+    },
+    "story-film-board-grid-v3": {
+      "file": "assets/story-film-board-grid-v3.png"
+    },
+    "clue-examples-board-grid-v3": {
+      "file": "assets/clue-examples-board-grid-v3.png"
+    },
+    "read-tone-board-grid-v3": {
+      "file": "assets/read-tone-board-grid-v3.png"
+    },
+    "write-xia-pa-large-v3": {
+      "file": "assets/write-xia-pa-large-v3.png"
+    },
+    "write-mei-dao-large-v3": {
+      "file": "assets/write-mei-dao-large-v3.png"
+    },
+    "write-wei-jia-large-v3": {
+      "file": "assets/write-wei-jia-large-v3.png"
+    },
+    "write-xiang-large-v3": {
+      "file": "assets/write-xiang-large-v3.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "hear-a-sound",
+      "type": "slide",
+      "title": "湖边一声咕咚，是哪儿来的",
+      "template": "picture-points",
+      "data": {
+        "title": "湖边一声咕咚，是哪儿来的",
+        "picture": "splash-at-lake",
+        "points": [
+          "咕咚",
+          "熟",
+          "掉",
+          "湖"
+        ],
+        "presentation": {
+          "text": {
+            "point-1": {
+              "box": [
+                340,
+                82,
+                300,
+                230
+              ],
+              "fontSize": 140
+            },
+            "point-2": {
+              "box": [
+                660,
+                82,
+                300,
+                230
+              ],
+              "fontSize": 140
+            },
+            "point-3": {
+              "box": [
+                340,
+                322,
+                300,
+                230
+              ],
+              "fontSize": 140
+            },
+            "point-4": {
+              "box": [
+                660,
+                322,
+                300,
+                230
+              ],
+              "fontSize": 140
+            },
+            "title": {
+              "box": [
+                10,
+                5,
+                980,
+                68
+              ],
+              "fontSize": 32
+            }
+          },
+          "pictures": {
+            "picture": {
+              "box": [
+                0,
+                100,
+                320,
+                450
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "河湾图画台今天来了一个声音。咕咚！先想想它是怎么发出来的。"
+        },
+        {
+          "say": "看画面，什么落进了水里？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "咕和咚都有口字旁，合起来读咕咚。"
+        },
+        {
+          "say": "想一想，木瓜入水发出咕咚。用这句话检查，读音和声音能对上。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "木瓜变黄了，猜熟是长到可以吃了。"
+        },
+        {
+          "say": "听，木瓜熟了。这里的熟是第二声，说的正是木瓜长好了。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "看木瓜从枝头往下落，句子用的是掉。掉读第四声。"
+        },
+        {
+          "say": "这幅木瓜落水的图，就是故事的开头。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "一大片水旁边有树，我猜三点水那个字是湖。"
+        },
+        {
+          "say": "听我说，湖里传来一声响。这句话的湖是第二声，表示那片水。"
+        },
+        {
+          "say": "字的意思和图、句子都对上了，读音也核实了。下一个是谁听到了？"
+        }
+      ]
+    },
+    {
+      "key": "rabbit-heard",
+      "type": "slide",
+      "title": "兔子听到了声响，看到什么了吗",
+      "template": "picture-points",
+      "data": {
+        "title": "兔子听到了声响，看到什么了吗",
+        "picture": "rabbit-ear-then-run",
+        "points": [
+          "亲耳听见",
+          "吓",
+          "啦",
+          "听到，没看清"
+        ],
+        "presentation": {
+          "text": {
+            "point-1": {
+              "box": [
+                10,
+                95,
+                650,
+                60
+              ],
+              "fontSize": 24
+            },
+            "point-2": {
+              "box": [
+                700,
+                82,
+                290,
+                230
+              ],
+              "fontSize": 140
+            },
+            "point-3": {
+              "box": [
+                700,
+                322,
+                290,
+                230
+              ],
+              "fontSize": 140
+            },
+            "point-4": {
+              "box": [
+                10,
+                500,
+                650,
+                60
+              ],
+              "fontSize": 24
+            },
+            "title": {
+              "box": [
+                10,
+                5,
+                980,
+                68
+              ],
+              "fontSize": 32
+            }
+          },
+          "pictures": {
+            "picture": {
+              "box": [
+                0,
+                164,
+                660,
+                330
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "同一个响声，让兔子吓了一跳。看它的耳朵和脚。"
+        },
+        {
+          "say": "看看兔子的耳朵和脚。它为什么突然跑起来？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "兔子亲耳听到湖边一声响。它自己听见了这个声音。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看兔子竖起耳朵，睁大眼睛，猜是吓了一跳。吓在这儿读第四声。"
+        },
+        {
+          "say": "听，兔子被响声吓了一跳。它立刻跑起来，这叫拔腿就跑。"
+        },
+        {
+          "say": "右边的兔子已经迈开腿，刚听到响声就转身跑了。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "听兔子喊，快走啦！最后用嘴发出的轻声是啦，啦也有口字旁。"
+        },
+        {
+          "say": "急着叫时，可以把快走读得更清楚，末尾的啦仍读轻声。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "兔子只听到咕咚，还没有看见声响是怎么来的。"
+        },
+        {
+          "say": "读它着急的话时稍快一点，每个字还要读清楚。"
+        }
+      ]
+    },
+    {
+      "key": "everybody-runs",
+      "type": "slide",
+      "title": "为什么后面的动物也跟着跑",
+      "template": "picture-points",
+      "data": {
+        "title": "为什么后面的动物也跟着跑",
+        "picture": "runners-forest-line",
+        "points": [
+          "小猴跟上",
+          "鹿",
+          "象",
+          "看见了谁"
+        ],
+        "presentation": {
+          "text": {
+            "point-1": {
+              "box": [
+                10,
+                95,
+                650,
+                60
+              ],
+              "fontSize": 24
+            },
+            "point-2": {
+              "box": [
+                700,
+                82,
+                290,
+                230
+              ],
+              "fontSize": 140
+            },
+            "point-3": {
+              "box": [
+                700,
+                322,
+                290,
+                230
+              ],
+              "fontSize": 140
+            },
+            "point-4": {
+              "box": [
+                10,
+                500,
+                650,
+                60
+              ],
+              "fontSize": 24
+            },
+            "title": {
+              "box": [
+                10,
+                5,
+                980,
+                68
+              ],
+              "fontSize": 32
+            }
+          },
+          "pictures": {
+            "picture": {
+              "box": [
+                0,
+                164,
+                660,
+                330
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "镜头转到林子。谁看见了兔子跑，谁听到别人喊？"
+        },
+        {
+          "say": "从前面开始看，一位一位把它们接起来。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "猴子看见兔子跑，听了兔子的叫喊，也跟着跑。"
+        },
+        {
+          "say": "找队伍最前面的兔子。小猴紧跟在它后面。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "狐狸、山羊和小鹿一个跟着一个。找有花点的小鹿。"
+        },
+        {
+          "say": "听，小鹿在山羊后面。鹿读第四声，说的就是有花点的那一只。"
+        },
+        {
+          "say": "再往后找，狐狸、山羊和小鹿也跟着跑起来。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "找长鼻子，猜是大象。听，大象跟上来了。象读第四声。"
+        },
+        {
+          "say": "大象看见的是大家在跑，它也跟着跑。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "它看见的是伙伴在跑。它没有看见让湖里发声的东西。"
+        },
+        {
+          "say": "听别人说有情况，和亲眼看到是什么，是两回事。谁会停下来问？"
+        }
+      ]
+    },
+    {
+      "key": "buffalo-asks",
+      "type": "slide",
+      "title": "野牛先拦下，再问从哪里知道",
+      "template": "picture-points",
+      "data": {
+        "title": "野牛先拦下，再问从哪里知道",
+        "picture": "buffalo-questions-board-grid-v3",
+        "points": [
+          "野 拦",
+          "哪",
+          "接着问",
+          "那"
+        ],
+        "presentation": {
+          "text": {
+            "point-1": {
+              "box": [
+                600,
+                82,
+                400,
+                230
+              ],
+              "fontSize": 140
+            },
+            "point-2": {
+              "box": [
+                600,
+                322,
+                190,
+                230
+              ],
+              "fontSize": 140
+            },
+            "point-3": {
+              "box": [
+                10,
+                500,
+                560,
+                60
+              ],
+              "fontSize": 24
+            },
+            "point-4": {
+              "box": [
+                800,
+                322,
+                190,
+                230
+              ],
+              "fontSize": 140
+            },
+            "title": {
+              "box": [
+                10,
+                5,
+                980,
+                68
+              ],
+              "fontSize": 32
+            }
+          },
+          "pictures": {
+            "picture": {
+              "box": [
+                0,
+                100,
+                580,
+                390
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "大家还在跑。野牛为什么停在路上，没有跟上去？"
+        },
+        {
+          "say": "看它的手和大象的脚，听听它是怎样问的。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看挡在路上的这头野牛。听，野牛来了。野读第三声。"
+        },
+        {
+          "say": "看它伸手挡住大象，猜手旁那个字是拦。拦读第二声。"
+        },
+        {
+          "say": "左上图，野牛挡在大象前面，把它拦住了。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "野牛问大象，咕咚在哪儿，大象有没有亲眼看见。"
+        },
+        {
+          "say": "听，你去的是哪边？哪读第三声，这里是在问地方。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "大象说是听大伙讲的。野牛又问大伙，大伙也没看见。"
+        },
+        {
+          "say": "最后兔子说，最先听到湖里响声的是它。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "听兔子的回答，在那边的湖里。它指的是远处。那读第四声。"
+        },
+        {
+          "say": "问哪边，用第三声的哪。能指出来，就说第四声的那边。"
+        },
+        {
+          "say": "野牛先问谁知道、怎么知道。它们接下来到哪里弄明白？"
+        }
+      ]
+    },
+    {
+      "key": "back-to-lake",
+      "type": "slide",
+      "title": "回到湖边，这回大家看清了",
+      "template": "picture-points",
+      "data": {
+        "title": "回到湖边，这回大家看清了",
+        "picture": "return-to-lake-board-grid-v3",
+        "points": [
+          "领",
+          "又掉一个",
+          "亲眼看到",
+          "笑了"
+        ],
+        "presentation": {
+          "text": {
+            "point-1": {
+              "box": [
+                700,
+                82,
+                290,
+                230
+              ],
+              "fontSize": 140
+            },
+            "point-2": {
+              "box": [
+                700,
+                340,
+                290,
+                60
+              ],
+              "fontSize": 24
+            },
+            "point-3": {
+              "box": [
+                700,
+                410,
+                290,
+                60
+              ],
+              "fontSize": 24
+            },
+            "point-4": {
+              "box": [
+                700,
+                480,
+                290,
+                60
+              ],
+              "fontSize": 24
+            },
+            "title": {
+              "box": [
+                10,
+                5,
+                980,
+                68
+              ],
+              "fontSize": 32
+            }
+          },
+          "pictures": {
+            "picture": {
+              "box": [
+                0,
+                100,
+                680,
+                450
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "湖边还是那棵树。和开头比，这回谁在旁边看？"
+        },
+        {
+          "say": "先找带路的人，再找从树上落下的东西。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "兔子走在大家前面，猜它在带路。听，兔子领大家回湖边。"
+        },
+        {
+          "say": "领读第三声，就是在前面带大家走。领的右边是页字旁。"
+        },
+        {
+          "say": "看左上图，兔子走在前面，伙伴们跟着它回湖边。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "正好另一个木瓜掉进湖里，发出同样的咕咚声。"
+        },
+        {
+          "say": "看右上图，木瓜落水时，大伙都在旁边看着。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "这回大家亲眼看见木瓜掉下去，听见落水响。"
+        },
+        {
+          "say": "现在能说清，声音就是木瓜掉进水里发出来的。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "再看下方，大伙看着对方笑起来。故事到这里收住了。"
+        },
+        {
+          "say": "先问清哪来的消息，再看实际发生了什么，心里就明白了。"
+        }
+      ]
+    },
+    {
+      "key": "film-steps",
+      "type": "slide",
+      "title": "按事情发生的顺序收图",
+      "template": "picture-points",
+      "data": {
+        "title": "按事情发生的顺序收图",
+        "picture": "story-film-board-grid-v3",
+        "points": [
+          "开头",
+          "中间",
+          "回湖",
+          "前后有根据"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                0,
+                100,
+                790,
+                450
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                842,
+                112,
+                138,
+                100
+              ],
+              "fontSize": 22
+            },
+            "point-2": {
+              "box": [
+                842,
+                220,
+                138,
+                100
+              ],
+              "fontSize": 22
+            },
+            "point-3": {
+              "box": [
+                842,
+                328,
+                138,
+                100
+              ],
+              "fontSize": 22
+            },
+            "point-4": {
+              "box": [
+                842,
+                436,
+                138,
+                100
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "四组画已经排好。木瓜落水和兔子跑，哪个在前？"
+        },
+        {
+          "say": "按左上、右上、左下、右下的顺序来看。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先落水，再是兔跑、猴跟着跑。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "大伙跟着跑以后，野牛才拦下来问。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "回湖后，大家站在水边，看见另一个木瓜掉下来。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "兔子先听到响声，跑动才引来后来的伙伴。"
+        },
+        {
+          "say": "野牛不跟着跑，是因为它还想问清消息从哪儿来。"
+        },
+        {
+          "say": "回湖看见木瓜落水，才知道先前的响声是什么。"
+        },
+        {
+          "say": "按这样的前后顺序，原因和结果就连起来了。"
+        }
+      ]
+    },
+    {
+      "key": "order-the-frames",
+      "type": "interactive",
+      "title": "开泡泡车，按先后接画",
+      "page": "order-the-frames",
+      "widgetType": "game",
+      "startImage": "film-start",
+      "script": [
+        {
+          "say": "镜头散在河湾四处。你能听清是哪一幕，再把它带回来吗？"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#gudong-film-listen"
+        },
+        {
+          "say": "先听第一幕。木瓜掉进湖里，发出一声咕咚。"
+        },
+        {
+          "highlight": "#gudong-film-first"
+        },
+        {
+          "say": "这幅图里木瓜贴着水花，还没出现跑的伙伴。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "大图连着地图中的位置，按箭头开车去接。"
+        },
+        {
+          "say": "遇到软挡板可以吹泡泡。接齐了才去小旗。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "我只接这一张就停。接下来你来，车会回到起点。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先重听这一幕，再看看哪张图对得上。"
+        },
+        {
+          "say": "看亮起的画，把车开到那张画上。"
+        },
+        {
+          "say": "这些画接齐以后，再开去小旗。"
+        },
+        {
+          "say": "画面接齐了，照着先后讲一遍。"
+        },
+        {
+          "say": "接故事第一幕，找木瓜掉进湖里的图。"
+        },
+        {
+          "say": "接兔子跑的图。兔子刚听到响声，转身跑了。"
+        },
+        {
+          "say": "接小猴跟上的画，找小猴跑在兔子后面。"
+        },
+        {
+          "say": "接大家跟跑的画面，找狐狸、山羊和小鹿。"
+        },
+        {
+          "say": "接野牛拦问的画，找挡在大象前的野牛。"
+        },
+        {
+          "say": "接兔子带路的画，找它在前面领大家回湖边。"
+        },
+        {
+          "say": "接大家看清的画，找木瓜落水时他们都在旁边。"
+        },
+        {
+          "say": "接结尾，找大家看着对方笑起来的画。"
+        }
+      ],
+      "gameAudio": {
+        "film-splash": "order-the-frames-17",
+        "film-rabbit": "order-the-frames-18",
+        "film-monkey": "order-the-frames-19",
+        "film-group": "order-the-frames-20",
+        "film-buffalo": "order-the-frames-21",
+        "film-return": "order-the-frames-22",
+        "film-view": "order-the-frames-23",
+        "film-laugh": "order-the-frames-24",
+        "film-hint": "order-the-frames-13",
+        "film-help": "order-the-frames-14",
+        "film-flag": "order-the-frames-15",
+        "film-praise": "order-the-frames-16"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "what-we-know",
+      "type": "slide",
+      "title": "三种线索，从哪里知道",
+      "template": "picture-points",
+      "data": {
+        "title": "三种线索，从哪里知道",
+        "picture": "clue-examples-board-grid-v3",
+        "points": [
+          "自己听到",
+          "听人转述",
+          "亲眼看见",
+          "找依据"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                0,
+                100,
+                790,
+                450
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                842,
+                112,
+                138,
+                100
+              ],
+              "fontSize": 22
+            },
+            "point-2": {
+              "box": [
+                842,
+                220,
+                138,
+                100
+              ],
+              "fontSize": 22
+            },
+            "point-3": {
+              "box": [
+                842,
+                328,
+                138,
+                100
+              ],
+              "fontSize": 22
+            },
+            "point-4": {
+              "box": [
+                842,
+                436,
+                138,
+                100
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "四幅图里，大家知道的线索一样吗？听到和看见一样吗？"
+        },
+        {
+          "say": "先看左上，再右上，再到左下，最后右下。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左上角，兔子亲耳听见响声。耳朵听到了，还没看见声源。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右上和左下，猴子和大象都听伙伴说。这叫听别人转述。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "右下角，大伙都盯着落水的木瓜。这回亲眼看到了声源。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "把四幅图合起来想：哪些是听到，哪幅才是看清原因？"
+        },
+        {
+          "say": "听见的是声音，转述的是别人的话。"
+        },
+        {
+          "say": "看见伙伴在跑，不等于看见木瓜落水。"
+        }
+      ]
+    },
+    {
+      "key": "sort-the-clues",
+      "type": "interactive",
+      "title": "推车给线索找位置",
+      "page": "sort-the-clues",
+      "widgetType": "game",
+      "startImage": "clue-start",
+      "script": [
+        {
+          "say": "声音、转述和眼睛看见的线索，都要送到各自的布景。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#gudong-clue-card"
+        },
+        {
+          "say": "这张是兔子听见响声。看它的耳朵和湖边的声纹。"
+        },
+        {
+          "highlight": "#gudong-clue-dock"
+        },
+        {
+          "say": "这个托盘画着耳朵和响声。兔子自己听到的画送这里。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "靠近哪张牌，上方就放大哪张。按箭头绕到牌后面推。"
+        },
+        {
+          "say": "推偏了点回转键，退一步换方向。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "我只推一张。你来时小车和画牌会回到原位。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "这张画里，是听声、听伙伴说，还是看见声源？"
+        },
+        {
+          "say": "先退一步，再把卡推向发亮的布景。"
+        },
+        {
+          "say": "线索找到家了。说说这一位是怎样知道的。"
+        },
+        {
+          "say": "兔子亲耳听到湖里响，猴子是听兔子说的。"
+        },
+        {
+          "say": "兔子听声，小猴听转述，大伙亲眼看见木瓜。各送对应托盘。"
+        },
+        {
+          "say": "这次还加大象。它听伙伴说，眼睛看到的是伙伴在跑。"
+        }
+      ],
+      "gameAudio": {
+        "clue-one": "sort-the-clues-16",
+        "clue-two": "sort-the-clues-17",
+        "clue-three": "sort-the-clues-18",
+        "clue-hint": "sort-the-clues-13",
+        "clue-help": "sort-the-clues-14",
+        "clue-praise": "sort-the-clues-15"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "read-the-voices",
+      "type": "slide",
+      "title": "读出害怕、着急、询问和放心",
+      "template": "picture-points",
+      "data": {
+        "title": "读出害怕、着急、询问和放心",
+        "picture": "read-tone-board-grid-v3",
+        "points": [
+          "吃惊",
+          "急切",
+          "询问",
+          "轻松"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                0,
+                100,
+                790,
+                450
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                842,
+                112,
+                138,
+                100
+              ],
+              "fontSize": 22
+            },
+            "point-2": {
+              "box": [
+                842,
+                220,
+                138,
+                100
+              ],
+              "fontSize": 22
+            },
+            "point-3": {
+              "box": [
+                842,
+                328,
+                138,
+                100
+              ],
+              "fontSize": 22
+            },
+            "point-4": {
+              "box": [
+                842,
+                436,
+                138,
+                100
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "小朋友在演戏。忽然听见一声响，会用什么语气说话？"
+        },
+        {
+          "say": "要让听的人听懂情绪，每一句可以有不同的声音。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "咦，桌底响了一声，我吓了一跳。先读清惊讶，再停一下。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "快来听，这边有个声音！稍快些，字也要说清。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "你看到什么了吗？慢一点问，给别人回答的时间。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "看右下图，盒里有颗蓝珠。知道原因后，说得轻松一点。"
+        },
+        {
+          "say": "回纸书分角色读，比较兔子、伙伴和野牛说话时声音的变化。"
+        }
+      ]
+    },
+    {
+      "key": "write-xia-and-pa",
+      "type": "slide",
+      "title": "吓和怕，左右怎么排",
+      "template": "picture-points",
+      "data": {
+        "title": "吓和怕，左右怎么排",
+        "picture": "write-xia-pa-large-v3",
+        "points": [
+          "吓：左窄",
+          "怕：先左后右"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                0,
+                105,
+                790,
+                450
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                810,
+                110,
+                180,
+                130
+              ],
+              "fontSize": 32
+            },
+            "point-2": {
+              "box": [
+                810,
+                330,
+                180,
+                130
+              ],
+              "fontSize": 32
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "吓和怕常在同一个故事里出现。两个字的左边一样吗？"
+        },
+        {
+          "say": "先看大范字，跟着老师说的顺序在空中比画。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "吓先写口，竖、横折、横。小口靠左。"
+        },
+        {
+          "say": "右边下是横、竖、点，最后一点在竖的右边。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "怕左边点、点、竖。长竖写在两点之间。"
+        },
+        {
+          "say": "右边白先撇，接着竖、横折、横、横。"
+        },
+        {
+          "say": "纸上试写，问大人两个左边是不是都比右边窄些。"
+        }
+      ]
+    },
+    {
+      "key": "write-mei-and-dao",
+      "type": "slide",
+      "title": "没和到，先看哪部分在左",
+      "template": "picture-points",
+      "data": {
+        "title": "没和到，先看哪部分在左",
+        "picture": "write-mei-dao-large-v3",
+        "points": [
+          "没：三点水",
+          "到：右边立刀"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                0,
+                105,
+                790,
+                450
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                810,
+                110,
+                180,
+                130
+              ],
+              "fontSize": 32
+            },
+            "point-2": {
+              "box": [
+                810,
+                330,
+                180,
+                130
+              ],
+              "fontSize": 32
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "没看见，后来走到湖边。句子里这两个字从哪一侧开始写？"
+        },
+        {
+          "say": "先看大范字，跟着老师说的顺序在空中比画。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "没先写点、点、提。右边先撇，再横折弯。"
+        },
+        {
+          "say": "下面接横撇和捺。末笔向右下舒展开。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "到先写左边的至。横、撇折、点、横、竖、提。"
+        },
+        {
+          "say": "右边立刀旁先短竖，最后写竖钩。"
+        },
+        {
+          "say": "在田字格里练一遍，写完和范字比一比左右宽窄。"
+        }
+      ]
+    },
+    {
+      "key": "write-wei-and-jia",
+      "type": "slide",
+      "title": "为和家，起笔和收笔",
+      "template": "picture-points",
+      "data": {
+        "title": "为和家，起笔和收笔",
+        "picture": "write-wei-jia-large-v3",
+        "points": [
+          "为：末点在内",
+          "家：宝盖在上"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                0,
+                105,
+                790,
+                450
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                810,
+                110,
+                180,
+                130
+              ],
+              "fontSize": 32
+            },
+            "point-2": {
+              "box": [
+                810,
+                330,
+                180,
+                130
+              ],
+              "fontSize": 32
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "问为什么的为，和回家的家，各从哪一笔开始？"
+        },
+        {
+          "say": "先看大范字，跟着老师说的顺序在空中比画。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "为先点、撇，再写横折钩，最后补里面一点。"
+        },
+        {
+          "say": "这句话里为什么的为读第四声。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "家先点、点、横钩，写上面的宝盖头。"
+        },
+        {
+          "say": "再横、撇、弯钩、撇、撇、撇、捺。最后一捺向右下。"
+        },
+        {
+          "say": "请大人看你有没有把为的末点补上，家的宝盖有没有写稳。"
+        }
+      ]
+    },
+    {
+      "key": "write-xiang",
+      "type": "slide",
+      "title": "象的长笔怎样展开",
+      "template": "picture-points",
+      "data": {
+        "title": "象的长笔怎样展开",
+        "picture": "write-xiang-large-v3",
+        "points": [
+          "先写上部",
+          "中间接好",
+          "最后展开"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                0,
+                105,
+                790,
+                450
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                810,
+                110,
+                180,
+                130
+              ],
+              "fontSize": 32
+            },
+            "point-2": {
+              "box": [
+                810,
+                255,
+                180,
+                130
+              ],
+              "fontSize": 32
+            },
+            "point-3": {
+              "box": [
+                810,
+                400,
+                180,
+                130
+              ],
+              "fontSize": 32
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "大象的象笔画多。先看上面和中间，再接下面。"
+        },
+        {
+          "say": "三幅都是象，红色分别标出上部、中间和下部。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "第一笔撇，第二笔横撇。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "接着竖、横折、横，写出中间的形状。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "下面是撇、弯钩、撇、撇、撇、捺。"
+        },
+        {
+          "say": "最后一撇和捺向左右伸开，让下半部有地方。"
+        },
+        {
+          "say": "先比画，再纸上写一遍。请大人看看你有没有漏笔。"
+        }
+      ]
+    },
+    {
+      "key": "picture-quiz",
+      "type": "quiz",
+      "title": "听清线索，选能说明的图",
+      "intro": [
+        "听老师读完，再选一张合适的图。"
+      ],
+      "questions": [
+        {
+          "id": "sound-in-room",
+          "question": "屋里响起哗啦啦的水声。哪幅图能找到声音的来处？",
+          "skill": "sound-source",
+          "answer": [
+            "B"
+          ],
+          "analysis": "水柱从壶嘴落到盆里，可以用哗啦来学这段水声。",
+          "options": {
+            "A": {
+              "label": "木门碰合",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-a",
+                "alt": "木门撞合时桌上水壶还立着"
+              }
+            },
+            "B": {
+              "label": "壶向盆倒水",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-b",
+                "alt": "倾斜水壶向盆中倒出可见水柱"
+              }
+            },
+            "C": {
+              "label": "干桌上的卷纸",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-c",
+                "alt": "一卷纸在干桌面上，旁边没有水。"
+              }
+            }
+          }
+        },
+        {
+          "id": "saw-with-own-eyes",
+          "question": "哪幅图里，小宁正亲眼看着木球往下掉？",
+          "skill": "hear-or-see",
+          "answer": [
+            "C"
+          ],
+          "analysis": "小宁望着窗边，正看见木球从半空往下掉。另两张只听同伴说或只听到响声。",
+          "options": {
+            "A": {
+              "label": "听同伴转述",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-a",
+                "alt": "小宁听同伴指向窗边讲，球已经在地面"
+              }
+            },
+            "B": {
+              "label": "背对只听声",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-b",
+                "alt": "小宁背对窗边，身后落球，她只把手放到耳边"
+              }
+            },
+            "C": {
+              "label": "面对看到",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-c",
+                "alt": "小宁面对窗边，眼睛朝向在半空中落下的木球"
+              }
+            }
+          }
+        },
+        {
+          "id": "ask-about-noise",
+          "question": "听口令，先停住，面向跑来的一个伙伴。哪幅图符合？",
+          "skill": "listen-to-character-action",
+          "answer": [
+            "A"
+          ],
+          "analysis": "左边孩子站住，面向一个跑来的伙伴；另两幅是跟着跑或向一群人说话。",
+          "options": {
+            "A": {
+              "label": "站住面对一个伙伴",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-a",
+                "alt": "左边孩子站住，伸手面对一个跑来开口说话的孩子。"
+              }
+            },
+            "B": {
+              "label": "看伙伴跑就跟着",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-b",
+                "alt": "走廊里几个孩子跟在最前面的人后头跑。"
+              }
+            },
+            "C": {
+              "label": "朝一群人说话",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-c",
+                "alt": "一个孩子隔着一小段距离朝一群孩子说话，伸手指着外面。"
+              }
+            }
+          }
+        },
+        {
+          "id": "next-after-question",
+          "question": "窗边叮当响，小熊问完同伴仍不明白。哪种做法能弄清原因？",
+          "skill": "ordered-story",
+          "answer": [
+            "B"
+          ],
+          "analysis": "停下来看清窗边，发现风吹动风铃，才知道声音从哪儿来。",
+          "options": {
+            "A": {
+              "label": "慌忙跟着跑开",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-a",
+                "alt": "小熊和两位伙伴慌忙跟着跑，没人观察窗边。"
+              }
+            },
+            "B": {
+              "label": "站稳观察窗边",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-b",
+                "alt": "小熊站稳，眼睛看着窗边被风吹动的金属风铃。"
+              }
+            },
+            "C": {
+              "label": "继续向别人传话",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-c",
+                "alt": "小熊背对窗边，正向另一位伙伴大声说话。"
+              }
+            }
+          }
+        },
+        {
+          "id": "new-voice",
+          "question": "新纸偶剧里，小船碰到木盒忽然响。哪一幅里的小演员最像是受惊时说话？",
+          "skill": "dialogue-tone",
+          "answer": [
+            "A"
+          ],
+          "analysis": "忽然听到响，身体一缩、表情吃惊，是受到惊吓的反应。",
+          "options": {
+            "A": {
+              "label": "身体缩、眼睁大",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-a",
+                "alt": "孩子忽然听到木盒响，身体一缩、双眼睁大"
+              }
+            },
+            "B": {
+              "label": "看清后轻松笑",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-b",
+                "alt": "孩子看到木盒里的小船后，放松地笑"
+              }
+            },
+            "C": {
+              "label": "稳稳地问",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-c",
+                "alt": "孩子站稳，张开手掌，慢慢问伙伴看到什么"
+              }
+            }
+          }
+        },
+        {
+          "id": "last-dot-wei",
+          "question": "写字卡里的为前三笔已经写好。哪幅图把最后一点加对了？",
+          "skill": "writing-strokes",
+          "answer": [
+            "C"
+          ],
+          "analysis": "为先点、撇、横折钩，最后在里面补一点。",
+          "options": {
+            "A": {
+              "label": "补在左下",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-a",
+                "alt": "同一底字，末点错误加在左下外侧"
+              }
+            },
+            "B": {
+              "label": "补在钩外",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-b",
+                "alt": "同一底字，末点错误加在横折钩右外侧"
+              }
+            },
+            "C": {
+              "label": "补在字里面",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-c",
+                "alt": "同一底字，末点正确加在字的里面"
+              }
+            }
+          }
+        },
+        {
+          "id": "lead-the-kittens",
+          "question": "听，猫姐姐领着小猫到屋里。哪幅画能帮助猜领是什么意思？",
+          "skill": "guess-with-context",
+          "answer": [
+            "B"
+          ],
+          "analysis": "领是走在前面带着别人。猫姐姐在前，小猫跟着进门。",
+          "options": {
+            "A": {
+              "label": "小猫走在前",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-7-a",
+                "alt": "小猫在前，猫姐姐远在后面"
+              }
+            },
+            "B": {
+              "label": "猫姐姐带路",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-7-b",
+                "alt": "猫姐姐在前走进门，两只小猫紧跟后面"
+              }
+            },
+            "C": {
+              "label": "只顾各自玩",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-7-c",
+                "alt": "两只小猫在门外各自玩，猫姐姐在窗边坐"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "bring-the-story-home",
+      "type": "slide",
+      "title": "把咕咚讲给家人听",
+      "template": "picture-points",
+      "data": {
+        "title": "把咕咚讲给家人听",
+        "picture": "story-film-board-grid-v3",
+        "points": [
+          "木瓜落水",
+          "伙伴跟跑",
+          "野牛拦问",
+          "回湖看清"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                0,
+                100,
+                790,
+                450
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                842,
+                112,
+                138,
+                100
+              ],
+              "fontSize": 22
+            },
+            "point-2": {
+              "box": [
+                842,
+                220,
+                138,
+                100
+              ],
+              "fontSize": 22
+            },
+            "point-3": {
+              "box": [
+                842,
+                328,
+                138,
+                100
+              ],
+              "fontSize": 22
+            },
+            "point-4": {
+              "box": [
+                842,
+                436,
+                138,
+                100
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "河湾广播台收齐了故事。你能用四组画给别人讲吗？"
+        },
+        {
+          "say": "先说起因，再说大家为什么跑，最后说清它们发现了什么。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "木瓜落湖发出响声，兔子亲耳听到，吓得跑了。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "小猴和伙伴跟跑，大象看见的是大家跑。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "野牛先停下来问清楚，再和大家回去看。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "这回亲眼看到木瓜落进湖里，大家弄清楚声响才笑。"
+        },
+        {
+          "say": "和大人翻纸书，照着图讲给他听，再写一两个字请他看。"
+        }
+      ]
+    }
+  ]
+}

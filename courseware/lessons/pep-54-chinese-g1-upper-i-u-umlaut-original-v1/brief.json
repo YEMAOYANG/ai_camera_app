@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lesson": "2 i u ü",
+  "goals": [
+    "在情境图片和教师范读提示下认清单韵母 i、u、ü 的形，并尝试正确发音。",
+    "辨听、认读 i 的四声，理解 i 加声调符号时去掉原点。",
+    "辨听、认读 u、ü 的四声，比较二者并留意第三声与 ü 原有的两个点。",
+    "辨认三个无调字母在四线三格中的位置和写法，跟随笔顺在纸上练写。"
+  ],
+  "keyPoint": "三个单韵母的音形、各自四声与规范书写。",
+  "difficultPoint": "i 标调去点、ü 标调保留双点，u/ü 的第三声转弯与口形区分。",
+  "pageSequence": [
+    {
+      "key": "sound-i",
+      "type": "slide",
+      "title": "小小的 i"
+    },
+    {
+      "key": "sound-u",
+      "type": "slide",
+      "title": "圆嘴巴读 u"
+    },
+    {
+      "key": "sound-umlaut",
+      "type": "slide",
+      "title": "看圆唇，听 ü"
+    },
+    {
+      "key": "four-contours",
+      "type": "slide",
+      "title": "声音走过四条路"
+    },
+    {
+      "key": "tone-dots",
+      "type": "slide",
+      "title": "加声调，点怎么办"
+    },
+    {
+      "key": "listen-contour",
+      "type": "interactive",
+      "title": "声音吹过气球站"
+    },
+    {
+      "key": "letter-depot",
+      "type": "interactive",
+      "title": "把同家的字母运回站"
+    },
+    {
+      "key": "paper-writing",
+      "type": "slide",
+      "title": "在格子里写 i、u、ü"
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "到三个新站看一看"
+    },
+    {
+      "key": "home-reading",
+      "type": "slide",
+      "title": "和大人一起试一试"
+    }
+  ],
+  "games": [
+    {
+      "page": "listen-contour",
+      "rule": "listen_match",
+      "template": "wordBubbles",
+      "version": 1,
+      "observed": "听音后操纵小车以泡泡碰选声调路线图。"
+    },
+    {
+      "page": "letter-depot",
+      "rule": "classification",
+      "template": "sortingDepot",
+      "version": 1,
+      "observed": "通过推箱操作按无调韵母分类。"
+    }
+  ],
+  "quizSkills": [
+    "vowel_sound_shape",
+    "hear_tones",
+    "i_tone_dot",
+    "four_line_writing"
+  ],
+  "home": "读课本三组四声并纸笔练写。朗读、发音、纸笔与笔顺由家长观察。",
+  "phoneticAudioGate": "正式声音须逐个核听 i、u、ü 与带调单音；通用汉字 TTS 是否读对需实证。当前没有音频验收。",
+  "visualPlan": "口形和角色用原创画，字形、声调曲线、格线、方向和位置用代码精确绘制。",
+  "pendingEvidence": [
+    "逐条核听预录单韵母，记录示范音和语音提示的原始请求与回执；不得用识别结果代替真人核听。",
+    "用关键原始图和真实 640×360 画面验第一步、输入反馈、卡片可见尺寸与全流程；当前仅跑离线模板工厂及关卡规则。"
+  ],
+  "assets": {
+    "rasterConcepts": [
+      "正面高对比口形小镜子和三张教师示范图，u 与 ü 可分享圆唇轮廓、以提示点清楚区分",
+      "低对比玩具车工作台通用底图、透明可切车体和一致的关末贴纸",
+      "两张相同风格的游戏封面及一张亲子读写小场景"
+    ],
+    "programmatic": [
+      "所有四线三格、字母、调号、笔画方向及曲线位置",
+      "小检查的窗花、彩带、字母印章及格子变式",
+      "两个游戏面板的声调路线和所有韵母卡片"
+    ]
+  }
+}

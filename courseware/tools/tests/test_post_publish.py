@@ -8,6 +8,69 @@ from unittest.mock import Mock, patch
 from courseware.tools import post_publish
 
 
+class PrimaryRecoveryCheckpointTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name).resolve()
+        self.scope = Path(tempfile.mkdtemp(prefix='minio-', dir=self.root))
+        state = self.scope.stat()
+        self.identity = (state.st_dev, state.st_ino)
+        self.backup = self.root / 'backup'
+        self.backup.mkdir()
+        self.receipt = self.backup / 'post-publish-receipt.json'
+        self.archive = self.backup / 'archive.zip'
+        self.archive.write_bytes(b'owned local backup')
+        for stage in ('download', 'restored'):
+            (self.scope / stage).mkdir()
+            (self.scope / stage / 'artifact').write_bytes(b'temporary generated copy')
+        (self.scope / 'outside-link').symlink_to(self.backup)
+        self.proof = {'ok': True, 'releaseSha256': 'a' * 64, 'recovery': {
+            'portableRestore': True, 'archiveSha256': 'b' * 64, 'restoredFiles': 2,
+            'restoredReleaseSha256': 'a' * 64,
+        }}
+
+    def checkpoint(self, proof=None, path=None):
+        post_publish.checkpoint_primary_recovery(
+            path or self.receipt, proof or self.proof, self.scope, self.identity)
+
+    def test_persisted_proof_then_releases_only_owned_minio_transients(self):
+        cos = self.root / 'cos'
+        cos.mkdir()
+        real_remove = post_publish.shutil.rmtree
+
+        def remove(*args, **kwargs):
+            self.assertEqual(post_publish.read_json(self.receipt), self.proof)
+            real_remove(*args, **kwargs)
+
+        with patch.object(post_publish.shutil, 'rmtree', side_effect=remove):
+            self.checkpoint()
+        self.assertFalse(self.scope.exists())
+        self.assertTrue(cos.is_dir())
+        self.assertEqual(self.archive.read_bytes(), b'owned local backup')
+        self.assertEqual(post_publish.read_json(self.receipt), self.proof)
+
+    def test_failed_check_or_failed_atomic_write_keeps_all_diagnostics(self):
+        incomplete = {**self.proof, 'recovery': {**self.proof['recovery'], 'restoredFiles': 0}}
+        with self.assertRaisesRegex(ValueError, 'incomplete'):
+            self.checkpoint(incomplete)
+        with patch.object(post_publish, 'write_json', side_effect=OSError('receipt write failed')):
+            with self.assertRaisesRegex(OSError, 'receipt write failed'):
+                self.checkpoint()
+        self.assertFalse(self.receipt.exists())
+        self.assertTrue((self.scope / 'download' / 'artifact').is_file())
+        self.assertTrue((self.scope / 'restored' / 'artifact').is_file())
+
+    def test_receipt_inside_scratch_or_wrong_directory_identity_cannot_delete(self):
+        with self.assertRaisesRegex(ValueError, 'outside the disposable restore scope'):
+            self.checkpoint(path=self.scope / 'receipt.json')
+        self.identity = (self.identity[0], self.identity[1] + 1)
+        with self.assertRaisesRegex(ValueError, 'scratch ownership changed'):
+            self.checkpoint()
+        self.assertTrue((self.scope / 'restored' / 'artifact').is_file())
+        self.assertTrue(self.archive.exists())
+
+
 class PostPublicationTest(unittest.TestCase):
     def setUp(self):
         self.content_key = 'a' * 64

@@ -1,14 +1,17 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { createServer } from 'node:http';
 import { spawnSync } from 'node:child_process';
 import { mkdtemp, readFile, realpath, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { collectAuthoredVisualBounds, demoRecordingPlan, gradePreviewAnswers, installTeachingCapture, isPublicPlayerPath, observeGame, observeQuiz, observeTeaching, openScene, quizPlan,
+import { runInNewContext } from 'node:vm';
+import { collectAuthoredVisualBounds, demoRecordingPlan, gradePreviewAnswers, installTeachingCapture, isPublicPlayerPath, guidedStudentPlans, checkGuidedControlDeclaration, observeGame, observeQuiz, observeTeaching, openScene, quizPlan,
   saveResultAudioFrames, summarizeDemoRecording, summarizeTeachingPlayback, teachingPlan, validateObservationActivity,
-  visualControlOverlaps } from '../prepublish_gateway_preview.mjs';
+  visualControlOverlaps, fingerprintPlayerDocument, verifyResultCapturePins, isolatePreviewBrowser,
+  waitForStaticSlideLayout } from '../prepublish_gateway_preview.mjs';
 import { chromium } from '../../../student-web/node_modules/playwright/index.mjs';
 import { measureStudentMinimum, measureVisibleElement } from '../student_viewport_measurement.mjs';
 import { browserFixtureOptions, launchBrowserFixture } from './browser_test_support.mjs';
@@ -20,6 +23,122 @@ const cliInput = {
   classroom: { stage: { id: classroomId, fixedTextbook: true }, scenes: [] },
   paths: {}, options: { sceneIds: [], teachingScenes: [], observationScenes: [], runtimePort: 3100 },
 };
+
+test('static slide waits for the active scene and three stable frames, without requiring an unclipped target', async () => {
+  let samples = 0;
+  const settledButClipped = [0, 60, 640, 300, -38, 190, 65, 22];
+  const sequence = [
+    null, [11, 60, 640, 300, -52, 190, 65, 22], settledButClipped,
+    null, settledButClipped, settledButClipped, settledButClipped,
+  ];
+  await waitForStaticSlideLayout(async () => sequence[samples++]);
+  assert.equal(samples, sequence.length);
+});
+
+test('static slide rejects an unsettled navigation or a stopped animation clock in bounded time', async () => {
+  await assert.rejects(waitForStaticSlideLayout(
+    () => new Promise(() => {}), { timeoutMs: 20 }), /critical_visual_slide_layout_not_ready/);
+});
+
+test('offline browser allows only its two fixture origins and rejects WebSockets', async () => {
+  let requests, sockets, workerPolicy;
+  const context = {
+    route: async (pattern, handler) => { assert.equal(pattern, '**/*'); requests = handler; },
+    routeWebSocket: async (pattern, handler) => { assert.equal(pattern, '**/*'); sockets = handler; },
+    addInitScript: async handler => { workerPolicy = handler; },
+  };
+  const gateway = 'http://127.0.0.1:42001';
+  const shell = 'http://127.0.0.1:42002';
+  await assert.rejects(isolatePreviewBrowser(context, gateway, 'https://example.invalid'), /loopback/);
+  await isolatePreviewBrowser(context, gateway, shell);
+  for (const [url, allowed] of [
+    [gateway + '/classroom/id', true],
+    [shell + '/', true],
+    ['http://127.0.0.1:3100/classroom/id', false],
+    ['http://127.0.0.1:3116/classroom/id', false],
+    ['http://localhost:42001/classroom/id', false],
+    ['https://example.invalid/font', false],
+  ]) {
+    assert.equal(requests({
+      request: () => ({ url: () => url }),
+      continue: () => true,
+      abort: reason => { assert.equal(reason, 'blockedbyclient'); return false; },
+    }), allowed, url);
+  }
+  let closed = false;
+  sockets({ close: () => { closed = true; } });
+  assert.ok(closed);
+  let originalRegistrations = 0;
+  const ServiceWorkerContainer = function () {};
+  ServiceWorkerContainer.prototype.register = () => { originalRegistrations++; };
+  const navigator = { get serviceWorker() { throw new DOMException('Opaque iframe', 'SecurityError'); } };
+  assert.doesNotThrow(() => runInNewContext(`(${workerPolicy.toString()})()`, { ServiceWorkerContainer, navigator }));
+  await assert.rejects(ServiceWorkerContainer.prototype.register('/worker.js'), /disabled in offline preview/);
+  assert.equal(originalRegistrations, 0);
+});
+
+test('offline fixture blocks registration without a page error in an opaque game frame', browserFixtureOptions(), async () => {
+  const server = createServer((req, res) => {
+    res.setHeader('content-type', 'text/html; charset=utf-8');
+    if (req.url === '/opaque') {
+      res.end('<body><script>ServiceWorkerContainer.prototype.register("/worker.js")'
+        + '.catch(error => { document.body.textContent = error.message; });</script></body>');
+    } else if (req.url === '/ordinary') {
+      res.end('<body>Ordinary preview</body>');
+    } else {
+      res.end('<iframe sandbox="allow-scripts" src="/opaque"></iframe>');
+    }
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const origin = 'http://127.0.0.1:' + server.address().port;
+  let browser;
+  try {
+    browser = await launchBrowserFixture(chromium, { channel: 'chrome', headless: true });
+    const offline = await browser.newContext();
+    await isolatePreviewBrowser(offline, origin, origin);
+    const page = await offline.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.name));
+    await page.goto(origin);
+    const opaque = page.frameLocator('iframe').locator('body');
+    assert.equal(await opaque.textContent(), 'Service worker disabled in offline preview');
+    assert.equal(await page.evaluate(() => navigator.serviceWorker.register('/worker.js')
+      .catch(error => error.message)), 'Service worker disabled in offline preview');
+    assert.deepEqual(errors, []);
+    const ordinary = await browser.newContext();
+    const ordinaryPage = await ordinary.newPage();
+    await ordinaryPage.goto(origin + '/ordinary');
+    assert.equal(await ordinaryPage.evaluate(() => ServiceWorkerContainer.prototype.register.toString()
+      .includes('[native code]')), true);
+  } finally {
+    await browser?.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
+
+test('result capture binds the actual Native document and exact package before and after playback', () => {
+  const html = Buffer.from('<script>window.__next_f.push([1,"{\\"b\\":\\"build-930\\"}"])</script>');
+  const initial = fingerprintPlayerDocument(html);
+  const identity = 'a'.repeat(64);
+  assert.equal(initial.buildId, 'build-930');
+  assert.equal(initial.htmlSha256, createHash('sha256').update(html).digest('hex'));
+  assert.throws(() => fingerprintPlayerDocument(Buffer.from('<html>unidentified</html>')), /no observed build identity/);
+  const gateway = fingerprintPlayerDocument(Buffer.concat([html, Buffer.from(' intentional layout injection')]));
+  assert.notEqual(gateway.htmlSha256, initial.htmlSha256);
+  const pins = { browserNavigationFingerprint: gateway, runtimeFingerprintAfter: gateway,
+    nativeFingerprintBefore: initial, nativeFingerprintAfter: initial,
+    packageIdentitySha256: identity, packageIdentitySha256After: identity };
+  assert.doesNotThrow(() => verifyResultCapturePins(gateway, pins));
+  for (const [changed, error] of [
+    [{ nativeFingerprintBefore: null }, /Missing original Native HTML fingerprint/],
+    [{ nativeFingerprintBefore: { ...initial, buildId: 'other-build' } }, /builds differ/],
+    [{ browserNavigationFingerprint: initial }, /different Gateway HTML/],
+    [{ runtimeFingerprintAfter: initial }, /Gateway HTML changed/],
+    [{ nativeFingerprintAfter: gateway }, /Native HTML changed/],
+    [{ packageIdentitySha256: null }, /Missing checked package identity/],
+    [{ packageIdentitySha256After: 'b'.repeat(64) }, /package identity changed/],
+  ]) assert.throws(() => verifyResultCapturePins(gateway, { ...pins, ...changed }), error);
+});
 
 test('floating details use real visible bounds without counting the main canvas or decoration', browserFixtureOptions(), async () => {
   const browser = await launchBrowserFixture(chromium, { channel: 'chrome' });
@@ -558,6 +677,8 @@ test('teaching startup retains only real same-scene expected audio after a stale
     wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36);
     wav.writeUInt32LE(wav.length - 44, 40);
     const cases = [
+      { name: 'cold paused narration uses one real Play', audio: firstAudio, passes: true, paused: true },
+      { name: 'natural narration already playing never clicks Play', audio: firstAudio, passes: true, alreadyPlaying: true },
       { name: 'same scene has a trusted first WAV playing', audio: firstAudio, passes: true },
       { name: 'the same real first WAV already naturally ended', audio: firstAudio, ended: true, passes: true },
       { name: 'no audio has ever played', audio: null },
@@ -580,18 +701,26 @@ test('teaching startup retains only real same-scene expected audio after a stale
             <main data-mira-rendered-scene="lesson" style="width:320px;height:180px"></main>
             <script>
               window.__previewTeaching = { sceneId: 'lesson', pictureIds: [], clips: [] };
-              document.querySelector('[aria-label="Auto start"]').onclick = () => {
-                document.querySelector('[aria-label="Play"]').setAttribute('aria-label', 'Pause');
+              const play = document.querySelector('[aria-label="Play"]');
+              window.playClicks = 0;
+              function start() {
+                play.setAttribute('aria-label', 'Pause');
                 const source = ${JSON.stringify(scenario.audio)};
                 if (source) new Audio(source).play();
-              };
+              }
+              document.querySelector('[aria-label="Auto start"]').onclick = start;
+              play.onclick = event => { if (event.isTrusted) { window.playClicks++; start(); } };
             </script>` });
         });
         await page.goto('http://127.0.0.1:34999/');
+        if (scenario.alreadyPlaying) {
+          await page.getByRole('button', { name: 'Auto start', exact: true }).click();
+          await page.waitForFunction(() => Number.isFinite(window.__previewTeaching.clips[0]?.startedMs));
+        }
         const getByRole = page.getByRole.bind(page);
         page.getByRole = (role, options) => {
           const locator = getByRole(role, options);
-          if (role === 'button' && options?.name === 'Play') {
+          if (!scenario.paused && !scenario.alreadyPlaying && role === 'button' && options?.name === 'Play') {
             const click = locator.click.bind(locator);
             locator.click = async options => {
               // Reproduce the real check-to-click race using native Chrome audio,
@@ -628,6 +757,10 @@ test('teaching startup retains only real same-scene expected audio after a stale
           assert.equal(result.passed, true);
           assert.equal(result.clipCount, 1);
           assert.equal(result.clips[0].ended, true);
+          if (scenario.paused || scenario.alreadyPlaying) {
+            assert.equal(await page.evaluate(() => window.playClicks), scenario.paused ? 1 : 0);
+            assert.equal(result.startup.action, scenario.paused ? 'clicked-play' : 'not-clicked');
+          }
         } else {
           await assert.rejects(observation, error => scenario.nonTimeout
             ? error instanceof TypeError && error.message === 'unrelated click failure'
@@ -694,7 +827,17 @@ test('result audio frame artifacts bind exact private PNG bytes and require real
       retention: { basis: 'observed', sceneId: 'example', documentKey: 'current-document', visible: true,
         resultHeld: true, observedFromEpochMs: 900, observedThroughEpochMs: 1100, invalidations: [] },
     };
-    const result = await saveResultAudioFrames(classroom, { id: 'example' }, recording, { frames }, { evidence });
+    let resultHeld = true;
+    const result = await saveResultAudioFrames(classroom, { id: 'example' }, recording, { frames }, {
+      readRetention: async () => ({ ...evidence.retention, resultHeld }),
+      captureVisual: async () => { resultHeld = false; return { passed: true }; },
+      readEvidence: async (onset, retention) => {
+        assert.equal(onset, 1000);
+        assert.equal(resultHeld, false, 'Later capture work has crossed the original held result');
+        assert.equal(retention.resultHeld, true, 'The compositor pair keeps its original retention observation');
+        return { ...evidence, retention };
+      },
+    });
     assert.equal(result.passed, false); assert.equal(result.captureComplete, true);
     assert.equal(result.captureCallbackSpanMs, 16); assert.equal(result.semanticReview, 'manual');
     for (const frame of result.frames) {
@@ -722,7 +865,13 @@ test('the real CLI plain-wait path can import the compositor during its unfinish
       import { registerHooks } from 'node:module';
       import { readFileSync } from 'node:fs';
       const moduleUrl = ${JSON.stringify(previewModule.href)};
-      const frame = { waitForFunction: async () => {}, evaluate: async () => {} };
+      const frame = {
+        waitForFunction: async () => {}, evaluate: async () => {},
+        locator: selector => {
+          if (selector !== '[data-guided-media-activity]') throw new Error('Unexpected frame query');
+          return { count: async () => 0 };
+        }
+      };
       const page = {
         locator: () => ({ elementHandle: async () => ({ contentFrame: async () => frame }) }),
         getByRole: () => { throw new Error('CLI_PLAIN_WAIT_COMPOSITOR_IMPORTED'); },
@@ -761,4 +910,37 @@ test('the real CLI plain-wait path can import the compositor during its unfinish
     assert.match(result.stderr, /CLI_PLAIN_WAIT_COMPOSITOR_IMPORTED/);
     assert.equal(result.stdout, '');
   } finally { await rm(directory, { recursive: true, force: true }); }
+});
+
+test('Student minimum discovers guided scenes from the package without a game descriptor or explicit selection', () => {
+  const html = '<section data-guided-media-activity><button data-media-trigger>Play</button>' +
+    '<div data-media-gesture></div></section>';
+  const actions = [{ type: 'speech', id: 'intro', audioUrl: '/intro.wav' }, { type: 'widget_setState' }];
+  const release = { media: [{ path: '/intro.wav', sha256: 'a'.repeat(64), mimeType: 'audio/wav' }] };
+  const guided = { type: 'interactive', id: 'guided', order: 2, content: { html }, actions };
+  const normal = { type: 'interactive', id: 'game', order: 1, content: {
+    html: '<script>const demo = ' + JSON.stringify(html) + '</script><!--' + html + '--><div></div>',
+  }, actions };
+  const [plan, extra] = guidedStudentPlans(release, { scenes: [normal, guided] });
+  assert.equal(extra, undefined);
+  assert.equal(plan.scene, guided);
+  assert.equal(plan.previous, normal);
+  assert.deepEqual(plan.previousClip, { audioPath: '/intro.wav' });
+  assert.equal(plan.gesture, true);
+  assert.deepEqual(plan.clips, [{ actionId: 'intro', audioPath: '/intro.wav', sha256: 'a'.repeat(64) }]);
+  assert.throws(() => guidedStudentPlans({ media: [] }, { scenes: [guided] }), /outside the checked release/);
+  assert.throws(() => guidedStudentPlans(release, { scenes: [{ ...guided, actions: actions.slice(0, 1) }] }),
+    /recorded narration and an authored handoff/);
+  assert.throws(() => guidedStudentPlans(release, { scenes: [guided] }), /missing its preceding scene/);
+  assert.throws(() => guidedStudentPlans(release, { scenes: [{ ...normal, actions: [] }, guided] }),
+    /predecessor needs checked recorded narration/);
+  assert.equal(guidedStudentPlans(release, { scenes: [{ ...guided, order: 1 }] })[0].previous, undefined);
+});
+
+test('Student minimum rejects missing, extra or duplicate guided DOM declarations', () => {
+  assert.doesNotThrow(() => checkGuidedControlDeclaration(1, 0, false));
+  assert.doesNotThrow(() => checkGuidedControlDeclaration(1, 1, true));
+  for (const args of [[0, 0, false], [2, 0, false], [1, 0, true], [1, 1, false], [1, 2, true]]) {
+    assert.throws(() => checkGuidedControlDeclaration(...args));
+  }
 });

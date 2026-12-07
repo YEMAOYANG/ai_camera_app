@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lessonTitle": "认识新同学",
+  "goals": [
+    "能用一条明确的数学事实介绍自己，例如说明几岁或有几样物品；倾听同伴后，复述其是谁和一条数学事实。",
+    "能从身边场景找数量、形状、交替规律、前后、时间和课表位置等线索，并说出一条发现的依据。",
+    "从图片按对象逐个计数，认出圆形和长方形的主要外形；口头表达、倾听由成人实际观察。"
+  ],
+  "officialHours": [
+    "lesson_1.course_resource"
+  ],
+  "allOfficialHoursCombined": true,
+  "pages": [
+    {
+      "scene": "hello",
+      "title": "一条数学线索认识我",
+      "purpose": "slide"
+    },
+    {
+      "scene": "count",
+      "title": "数的是谁的什么",
+      "purpose": "slide"
+    },
+    {
+      "scene": "count-game",
+      "title": "帮值日生取刚好的文具",
+      "purpose": "interactive"
+    },
+    {
+      "scene": "shape",
+      "title": "从教室物品认形状",
+      "purpose": "slide"
+    },
+    {
+      "scene": "shape-game",
+      "title": "跟着同类外形走",
+      "purpose": "interactive"
+    },
+    {
+      "scene": "patterns",
+      "title": "两种颜色照样排",
+      "purpose": "slide"
+    },
+    {
+      "scene": "where-when",
+      "title": "听懂前后，再看钟表和课表",
+      "purpose": "slide"
+    },
+    {
+      "scene": "quiz",
+      "title": "换一组图来检查",
+      "purpose": "quiz"
+    },
+    {
+      "scene": "tell-family",
+      "title": "我来介绍一位新同学",
+      "purpose": "slide"
+    }
+  ],
+  "gameRules": [
+    {
+      "scene": "count-game",
+      "template": "orchardCatch",
+      "knowledgeRule": "exact_quantity",
+      "knowledgeApplication": "逐个计数后收集指定总数，不把物品类别或外形作为答案。"
+    },
+    {
+      "scene": "shape-game",
+      "template": "compareSnake",
+      "knowledgeRule": "shape_match",
+      "knowledgeApplication": "以起点图为参照，选同一类外形；颜色、大小和摆放方向不改变外轮廓。"
+    }
+  ],
+  "pictureQuizPlan": [
+    "新文具数对象",
+    "钟表说时间的场景",
+    "新排列反复单元",
+    "新物品轮廓",
+    "新队伍前后"
+  ],
+  "afterClassExercises": [
+    "向家人介绍一位新同学，另举一条身边数学事实；家人只观察实际说了什么、是否听懂。"
+  ]
+}

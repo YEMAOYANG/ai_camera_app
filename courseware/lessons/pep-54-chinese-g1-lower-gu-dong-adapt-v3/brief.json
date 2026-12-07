@@ -1,0 +1,253 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "咕咚",
+  "binding": {
+    "editionId": "pep-54-chinese-g1-lower-2022-standard",
+    "revisionId": "directory-f86410d4c55a777d77e310cc",
+    "unitId": "62d3e565-81e3-46ed-bd47-653301b9b7af",
+    "nodeId": "c62a6159-8279-4ad6-a551-dd0078a5aef5",
+    "classHours": [],
+    "teachingRevision": "3"
+  },
+  "scenario": "河湾图画广播站收来一声怪响。先整理四组故事画，再分清是耳朵直接听到、听伙伴说还是亲眼看见。",
+  "goals": [
+    "借助图画、偏旁和句子猜读并核实十四个认字，认识领的页字旁。",
+    "按故事先后说清木瓜落水、动物跟跑、野牛追问和回湖查明的起因、经过与结局。",
+    "结合角色行为理解它们为何跟跑、野牛怎样问清，用自己的话说明知道的依据。",
+    "用原创情境体会害怕、急切、询问和轻松的语气，回纸书分角色朗读。",
+    "观察并练写吓、怕、象、到、为、家、没的笔顺和占格，纸笔结果请成人实际看。"
+  ],
+  "goalSources": [
+    {
+      "goal": 1,
+      "resource": "textbook",
+      "pageRefs": [
+        102,
+        103,
+        104
+      ],
+      "basis": "目标版本完整教材实读后原创整合"
+    },
+    {
+      "goal": 2,
+      "resource": "textbook",
+      "pageRefs": [
+        102,
+        103,
+        104
+      ],
+      "basis": "目标版本完整教材实读后原创整合"
+    },
+    {
+      "goal": 3,
+      "resource": "textbook",
+      "pageRefs": [
+        102,
+        103,
+        104
+      ],
+      "basis": "目标版本完整教材实读后原创整合"
+    },
+    {
+      "goal": 4,
+      "resource": "textbook",
+      "pageRefs": [
+        102,
+        103,
+        104
+      ],
+      "basis": "目标版本完整教材实读后原创整合"
+    },
+    {
+      "goal": 5,
+      "resource": "textbook",
+      "pageRefs": [
+        102,
+        103,
+        104
+      ],
+      "basis": "目标版本完整教材实读后原创整合"
+    }
+  ],
+  "pageSequence": [
+    {
+      "key": "hear-a-sound",
+      "kind": "teaching",
+      "plan": "拟声词和落水，借图、句、偏旁猜读。"
+    },
+    {
+      "key": "rabbit-heard",
+      "kind": "teaching",
+      "plan": "兔只听声受惊；识吓啦，读出怕。"
+    },
+    {
+      "key": "everybody-runs",
+      "kind": "teaching",
+      "plan": "猴子及狐狸、山羊、小鹿、大象跟跑，区别看到跑与看到声源。"
+    },
+    {
+      "key": "buffalo-asks",
+      "kind": "teaching",
+      "plan": "野牛拦问、哪与那，分层追问。"
+    },
+    {
+      "key": "back-to-lake",
+      "kind": "teaching",
+      "plan": "领和页字旁，第二次木瓜落湖，大家看见才懂。"
+    },
+    {
+      "key": "film-steps",
+      "kind": "teaching",
+      "plan": "按事情发生的顺序收图"
+    },
+    {
+      "key": "order-the-frames",
+      "kind": "game",
+      "plan": "泡泡车按声音、跟跑、追问、回看收录图。"
+    },
+    {
+      "key": "what-we-know",
+      "kind": "teaching",
+      "plan": "三种线索，从哪里知道"
+    },
+    {
+      "key": "sort-the-clues",
+      "kind": "game",
+      "plan": "推入亲耳听、听别人说、亲眼看到的对应布景。"
+    },
+    {
+      "key": "read-the-voices",
+      "kind": "teaching",
+      "plan": "新对话分别读受惊、急切、冷静询问和轻松。"
+    },
+    {
+      "key": "write-xia-and-pa",
+      "kind": "teaching",
+      "plan": "吓和怕，左右怎么排"
+    },
+    {
+      "key": "write-mei-and-dao",
+      "kind": "teaching",
+      "plan": "没和到，先看哪部分在左"
+    },
+    {
+      "key": "write-wei-and-jia",
+      "kind": "teaching",
+      "plan": "为和家，起笔和收笔"
+    },
+    {
+      "key": "write-xiang",
+      "kind": "teaching",
+      "plan": "象的长笔怎样展开"
+    },
+    {
+      "key": "picture-quiz",
+      "kind": "quiz",
+      "plan": "用新情境看图判断声音、语气、顺序、来源和笔序。"
+    },
+    {
+      "key": "bring-the-story-home",
+      "kind": "teaching",
+      "plan": "回顾先问清依据再判断，和大人翻原书。"
+    }
+  ],
+  "games": [
+    {
+      "page": "order-the-frames",
+      "template": "bubbleMaze",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.bubbleMaze",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "listen_order",
+      "selection": "根据听到的事件线索沿迷宫开车，按前后接画并留下镜头。",
+      "levels": [
+        "落水、兔跑、猴跟。",
+        "猴跟、大伙跟、野牛拦问。",
+        "追问、带路、再见木瓜、大家笑。"
+      ],
+      "teacherAnchors": [
+        "gudong-film-listen",
+        "gudong-film-first",
+        "game-player"
+      ],
+      "demo": "暂停首关依次亮图、目标与车，示范一次实际成功操作，清零后交给孩子。"
+    },
+    {
+      "page": "sort-the-clues",
+      "template": "sortingDepot",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "classification",
+      "selection": "图片推送由所知线索来源决定。用角色动作区分耳朵听实声、听伙伴转述、自己看见声源。",
+      "levels": [
+        "兔子听到和小猴听兔讲。",
+        "加入看见木瓜掉湖。",
+        "大象听大伙讲也归转述，和亲眼看声源区分。"
+      ],
+      "teacherAnchors": [
+        "gudong-clue-card",
+        "gudong-clue-dock",
+        "game-player"
+      ],
+      "demo": "暂停首关依次亮图、目标与车，示范一次实际成功操作，清零后交给孩子。"
+    }
+  ],
+  "quiz": {
+    "count": 7,
+    "newSituations": [
+      "室内水声与不同物件",
+      "木球落下的亲眼或转述",
+      "走廊里听口令辨认停住面对伙伴的可见动作，不声称图上已经发问",
+      "窗边风铃查清原因",
+      "纸偶剧不同情绪",
+      "为末点的新错误变式",
+      "猫姐姐带路理解领"
+    ],
+    "answerPositions": [
+      "B",
+      "C",
+      "A",
+      "B",
+      "A",
+      "C",
+      "B"
+    ]
+  },
+  "afterClass": {
+    "task": "回纸书分角色朗读，结合图说说动物为什么跑、野牛怎样做；任选一两个目标字在纸上写给大人看。",
+    "pageRefs": [
+      104
+    ],
+    "oralAndHandwritingStatus": "待观察",
+    "weeklyQuestionSource": "本课五项目标、十四认字、七写字、故事因果及线索来源，用新情境变式组题，不单独造周测。"
+  },
+  "artAndLanguage": "画面、旁白和题原创，原文留纸书。最后才画大家看清第二个木瓜落水。几何、笔画路径精确画。",
+  "officialNotesSha256": "95ecc2f88c463558c0ba6f15304b054720ac34fc968f0cff307f5cd4869282ab",
+  "adaptationChanges": [
+    "目标五四原书逐页独立审读，原G7裁决不沿用。",
+    "静态先后页和线索页只讲本页原因，游戏提示与表扬改为明确gameAudioVersion2同页专用录音。",
+    "两game原首关prepare→waitForDemoResult演示→清0交接，知识规则与模板不改。",
+    "小检查不在题干透露声源或应选动作，第4题改为新的窗边风铃情境；七题图选与原目标对应。",
+    "V1原16异议全保；静态页按当前图序和真实对象讲，全部游戏cue同页登记。",
+    "为第四声补两词条原件后交模型新材料独判，不自动撤旧票。",
+    "第3题明确只测听描述找可见动作，不把未观察到的发问当图内事实。",
+    "识字目标用88px原命名对象，四卡按原顺序排成两行，写字图800px宽；主字约84px和分步约44px是最小等比估计，仍需实际小屏复查。"
+  ],
+  "targetCharacterPresentation": {
+    "logicalFontSize": 88,
+    "estimatedNative640x300FontPx": 46.93333333333333,
+    "observed": false,
+    "existingTargetIdsPreserved": true,
+    "writingBoardLogicalWidth": 800
+  },
+  "presentationRevision3": {
+    "trigger": "V2 actual Student minimum images failed semantics despite technical capture true",
+    "sourceMinimumOriginal": "owner-evidence/source-minimum-v2-original",
+    "gameViews": "public world only, nearest available depot piece plus all public dock categories, spatial links, actual acquired-picture retention",
+    "writing": "large full examples and highlighted key parts; spoken full order and adult paper observation, no miniature per-stroke display claim",
+    "pictureBoards": "same registered original atlas panels, now two rows; spoken directions updated to exact geometry",
+    "sharedChanges": false,
+    "knowledgeAndTemplateConfigChanges": false
+  }
+}

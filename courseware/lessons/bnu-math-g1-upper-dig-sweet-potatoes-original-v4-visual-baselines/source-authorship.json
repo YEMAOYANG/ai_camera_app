@@ -1,0 +1,281 @@
+{
+  "stage": "final-v4-exact-editorial-correction",
+  "authorModel": "gpt-6.2-sol",
+  "prior": {
+    "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v3-visual-baselines/source-authorship.json",
+    "sha256": "53213784b9fb715f388d924304caf1919ee45ac45aa8c7ad5037eae4cbf0c285"
+  },
+  "v3ReviewTerminal": {
+    "path": "output/courseware-lessons/bnu-math-g1-upper-dig-sweet-potatoes/prevoice-v3-visual-cold/g7-v3-terminal.json",
+    "sha256": "146bac143ff720d0f2b0bcc696548428ab2eb064a649a6c8a93d5950192f35cf"
+  },
+  "notes": {
+    "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/official-notes.json",
+    "sha256": "1a5b620f43aa9b15253c6533a8944560d5b175e08291f1183a1006be8a96f3a6"
+  },
+  "frozenDraft": {
+    "path": "output/courseware-lessons/bnu-math-g1-upper-dig-sweet-potatoes/prevoice-v4-final/draft.json",
+    "sha256": "e7c8dec768d3d7d38d0f1a83b3583c94e81a3adbb9365c78f8bb2328009db0c3"
+  },
+  "unchanged": [
+    "two stock runtime configurations/rails unchanged in source bytes",
+    "all prior program diagram assets byte-identical",
+    "all 10 prior registered critical checks and PNG bytes preserved",
+    "all four settled quiz bodies and attachments byte-identical"
+  ],
+  "changes": [
+    "two game speech lines accurately refer to initially split visual and aim, with no drift claim",
+    "recap separates choose-add vs test-transfer-after-restoring",
+    "added paper plane and concrete equality blank-filling taught with code-native diagram"
+  ],
+  "newDrawnPicture": {
+    "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/paper-flight.png",
+    "sha256": "c64c72c77070f71aea9428835331cd11b49f7997da67390ab6748788beefb2f3"
+  },
+  "sourceFiles": [
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/art-plan.json",
+      "sha256": "58b4c421e926b2b27991703c00c6e7c48d271ed7771d909ce20f66297831c966"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/add-remove.png",
+      "sha256": "5daf0805ab21bd4a50099be40b986470ee439cd0bd117ce41b407938cd00ec8d"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/balance.png",
+      "sha256": "3bcb7cc62205be3215516cc4df7e115936a96a502c883afa05c221967da1ccc3"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/basket-prop.png",
+      "sha256": "2a66bd1f01132b8fc7ea2680bb38a61b0b9a44952e616b103515c43c3e371118"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/bowl-prop.png",
+      "sha256": "227ec226e7ef506c75688d735096948b17315b47c3734a466fe0033d86d3b6f4"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/compare-background.png",
+      "sha256": "54d1ecd6f61756ae6c2893363f9344576adebd5d5c76129f641d9190b8b2230c"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/compare-cover.png",
+      "sha256": "3e96d6ae4c377331145fc3b978a82fbb12289bd972eeb09b603463113b913217"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/dots-1.png",
+      "sha256": "beac1a981cc27609de095d607c1dd47280beaf38b810bd820b1d6d4bbd871322"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/dots-2.png",
+      "sha256": "fe4af87f09902bf48b74ceafcf0d62ee6c57c2ca0c4a86d437ee09a4ebd1b3ed"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/dots-3.png",
+      "sha256": "64a1e1d2bcde11a7cbfa922914b99915bfdd370cac05d01f2181b2a331e36740"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/dots-4.png",
+      "sha256": "6bb6e940b26f4f6c4dd50ce8d9b7a150d6256e3aa5e0936841f493229ae60f9a"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/dots-5.png",
+      "sha256": "4f5fab2abe01eebf74431fb41282eca90522f084ff9c384587d3b6b281ca9d48"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/dots-6.png",
+      "sha256": "fe27e4ece5fe581ec3f097c0c52a1408ca13b91f6a750e95e79ffb1b032a93cb"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/dots-7.png",
+      "sha256": "634ffd27db6b91b01b0632f12f9e712bf2c364567460efd329f958dd30dd7723"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/dots-8.png",
+      "sha256": "3d2e7bf0d32b18fa6033a3ab52e6c01737e148850a95ba7f82dc654627501fd6"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/field-context.png",
+      "sha256": "cb3e1009b591c0ad3318e3c7ecc1895729708806175fef1a08e82054dfc03394"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/marble-background.png",
+      "sha256": "0d5832dc0c593597b8ffb46506f40e3a08e4a6da414614be9058b3f603954c79"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/marbles-cover.png",
+      "sha256": "b7b7dac5834d9b23b671dc5b897276a274b38086fa5966aee828eb383265a66c"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/pair-4-6.png",
+      "sha256": "1d3a00876d3b89140acb118d8b6eaffee6b2775dfa7362b887a9adb8986395bc"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/pair-5-4.png",
+      "sha256": "0eb375c643ff45628dc95eaf6a9c7f3d2e759107240f502d199784f9a856726f"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/pair-5-5.png",
+      "sha256": "4cc440c6aa8b2c498cbee9c0163bdc2aeb4d87b4b9fb66c75b0a374cab0a45c2"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/pair-6-5.png",
+      "sha256": "2eac6b52a2d4687296bd4a5d7003ca390996c05a7444ccb244d865d6d3ae2379"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/pair-6-6.png",
+      "sha256": "a3f3acbb90219be4e1bd36aab659441d07f451fc79c8fac4458a70f6871cba0f"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/pair-7-6.png",
+      "sha256": "6c7e51788626104ff72155cc756dcff47325c5bff1dfb88ec46cdd0e18e11570"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/paper-flight.png",
+      "sha256": "c64c72c77070f71aea9428835331cd11b49f7997da67390ab6748788beefb2f3"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/potato-prop.png",
+      "sha256": "2706d688f42d3f2513ce9814e6230c6c32a0cc92ebf20afe8e8fb3ea768c42f0"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/q-add.png",
+      "sha256": "e0ed02f127c7df12a3cf54369d63056b26dcfc8853bd8f4800666c94fa4cdd56"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/q-balance.png",
+      "sha256": "c7ae9556235c36048933ae909789c5d23e62aca2966f16b0f132a9d0b5d0f354"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/q-expression.png",
+      "sha256": "2fe6c92861d4e1e7576e3e96c1e975389cb60ae4ba3ea648ef0239425eb10ec1"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/q-one.png",
+      "sha256": "aadbc73a1badfa739726b6f354f969cea70efaae4af20f9f4388a649fe6b0a51"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/q-remove.png",
+      "sha256": "54cb81d64fe75aa226a2ec924fda39d86202d75a9eff8be126535cfb07c2b2bf"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/q-transfer.png",
+      "sha256": "920bfefa84af2d3f006ef216f7e05d85611355b522a229b11d9d37822c15c8a1"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/q1-bottom.png",
+      "sha256": "3ca070b9b72a40cfda1f454451a213403ab919e98b9f0403fe7ac779cd814a95"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/q1-left.png",
+      "sha256": "9ea8ae39bb527557116f4a44373f4ec7509da8be13eb5646864d3a4ad0efbfa3"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/q1-right.png",
+      "sha256": "5449f2a69d40ecd8cf3d382f3538af65ef3244e79ccc519ab59b642a25ec9e5b"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/recap-pairs.png",
+      "sha256": "a5fb6462510644b89551373087a2dad961c32b98a5c053c2807e46856da76ed0"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/source-rows.png",
+      "sha256": "ebe14382b9e634b2a00a30efb584f18dc0552a74545ed877a8c5d6fca802446c"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/split-2-2.png",
+      "sha256": "b7b7dac5834d9b23b671dc5b897276a274b38086fa5966aee828eb383265a66c"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/split-3-3.png",
+      "sha256": "945447834db41eda55721eea57bb6698324d7ecf5547e9d91b0977f579461df1"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/split-4-3.png",
+      "sha256": "61810c8b1afaa2d6da98f72bba15854ebd537a06bd684196f17d9e1ce1ce0909"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/assets/transfer.png",
+      "sha256": "75e854703ec1b2cbed94f389b47ed404a51c23f7fba3c80213455f71667963f9"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/brief.json",
+      "sha256": "9663c8c105416c4539f9cc1af776f82a33a0f59a04138351193eb668d3c7fc6d"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/lesson.json",
+      "sha256": "6487879fee187e6844ab9a0e3af43588188e4bca5adcabdecd71809b31eb0e72"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/official-notes.json",
+      "sha256": "1a5b620f43aa9b15253c6533a8944560d5b175e08291f1183a1006be8a96f3a6"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/pages/align-rows.css",
+      "sha256": "d7620a7e7a873f3ddf498c61876cdedbd62cb24949ca81d9bebde2bb746d0c17"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/pages/align-rows.html",
+      "sha256": "861700f4dd0af51079793d7885a6654d0e0129bfe1ee79542e44a2fc5dc70225"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/pages/align-rows.js",
+      "sha256": "c2532523737245a7b81b9cd1eb823d6521e72d7487d36e8ddc121d7dc1116631"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/pages/match-equal.css",
+      "sha256": "d7620a7e7a873f3ddf498c61876cdedbd62cb24949ca81d9bebde2bb746d0c17"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/pages/match-equal.html",
+      "sha256": "006584be2baba5c35467746ba82ed1ba59393fb26b0cecaa7d4c2362f9f69cc4"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/pages/match-equal.js",
+      "sha256": "355173e43fe00cb3086f7792a37cbd3f7e92b477099ca68823f7b146ce1f74e4"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/pictograms.py",
+      "sha256": "8092395c515800ededc8979a1870211408fd1eee24a514af7a6459751a7f54fe"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/visual-baselines/add-paired-post-state.png",
+      "sha256": "32101dbc082cf240cd7d0f931bfd028c23f33ca76e6521a814c409ab866ff2d4"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/visual-baselines/marble-far-candidate.png",
+      "sha256": "d1341b520bc02ca99b7c8245676a6a4224b0bce1245220a9e2fb76301d8541b4"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/visual-baselines/marble-left-group.png",
+      "sha256": "bee189909c753ff7f81b09ec35cb56c0efafa2ecc45a87e0c26342c7e8c1550d"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/visual-baselines/marble-right-group.png",
+      "sha256": "6d3fa5f8072874abff5dea3dd4ae50696f3f9365e81c31e5eace6ebc1114e718"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/visual-baselines/remove-paired-post-state.png",
+      "sha256": "fac41a27af6e4ed0dbc549faaf514a85a58606a5a475574f8393d2b88d431855"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/visual-baselines/scale-equal-left-block.png",
+      "sha256": "106c94dd7d318796a55b6df4bcde737ef44345f181ce812b9bf2511d256a58a6"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/visual-baselines/scale-equal-right-block.png",
+      "sha256": "2f376c5a7fcd58333dca7509ef654d2d0ee34cb8dada72392f481971d8eee334"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/visual-baselines/snake-left-candidate.png",
+      "sha256": "1242e5c2d3c251979c4ca93224a023c8121dabf517751428130b4763a4dd11ec"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/visual-baselines/snake-reference.png",
+      "sha256": "0a3b61717027b619e133d4aa4347d483dd479c51a73005775bff31d4e81786d0"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-dig-sweet-potatoes-original-v4-visual-baselines/visual-baselines/transfer-post-state.png",
+      "sha256": "b34ccc40c95d9a6f903893c084cd015cce3988e08a107fe105812e714ea85408"
+    }
+  ]
+}

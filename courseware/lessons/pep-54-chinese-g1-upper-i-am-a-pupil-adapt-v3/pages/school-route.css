@@ -1,0 +1,16 @@
+#pupil-route-photos {
+  position: absolute;
+  top: 17px;
+  left: 700px;
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 2;
+}
+#pupil-route-photos img {
+  width: 81px;
+  height: 81px;
+  object-fit: cover;
+  border: 3px solid #fff3d7;
+  border-radius: 10px;
+}

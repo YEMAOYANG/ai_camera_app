@@ -1,0 +1,114 @@
+{
+  "schemaVersion": "mira.courseware.lesson-brief.v1",
+  "lessonTitle": "快乐的午餐",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "1646fd64-16f2-467c-8ef9-18f1d09dd771",
+    "unitId": "1affb731-16fb-4602-a283-b4b070999f86",
+    "officialChapterId": "1646fd64-16f2-467c-8ef9-18f1d09dd771",
+    "officialMaterialId": "968d4f7e-49f2-401a-a535-48f61891592b",
+    "subject": "math",
+    "volume": "upper",
+    "gradeCode": "primary_1",
+    "lessonTitle": "快乐的午餐",
+    "publisher": "北京师范大学出版社",
+    "slug": "bnu-math-g1-upper-happy-lunch-original-v2",
+    "printedPages": [
+      23,
+      24
+    ],
+    "pdfPages": [
+      27,
+      28
+    ],
+    "teachingRevision": 2
+  },
+  "familyTask": "两组文具或玩具逐一配对，说谁比谁多、少或一样多；三组比较最多最少。",
+  "goals": [
+    "能将10以内的两组物品逐一配对，识别每个都有、某边剩余或某边不够。",
+    "能指着没配上的那边，说清谁比谁多或少，或者两边一样多；按同样配对方法比较三组的最多和最少。",
+    "在画图和生活材料中选择刚刚好的数量，同一物件只配一次，用口语说明配对的证据。"
+  ],
+  "pageSequence": [
+    {
+      "sceneId": "scene-p01",
+      "title": "每位客人摆一份",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p02",
+      "title": "六位客人，盘子刚刚好",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p03",
+      "title": "把同样多的图卡配在一起",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-p04",
+      "title": "勺子不够，杯子有剩",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p05",
+      "title": "杯子够用，多一个",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p06",
+      "title": "三种餐具，比最多和最少",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p07",
+      "title": "开艇找有剩余的图卡",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-p08",
+      "title": "每人一双，按整双来配",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p09",
+      "title": "午餐小检查",
+      "type": "quiz"
+    },
+    {
+      "sceneId": "scene-p10",
+      "title": "把配对方法带回家",
+      "type": "slide"
+    }
+  ],
+  "games": [
+    {
+      "page": "lunch-tiles",
+      "templateId": "fallingTiles",
+      "version": 1,
+      "knowledgeRule": "pair_match",
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.fallingTiles",
+      "nativeMapping": "student activity controls source certification"
+    },
+    {
+      "page": "lunch-bubbles",
+      "templateId": "wordBubbles",
+      "version": 1,
+      "knowledgeRule": "listen_match",
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.wordBubbles",
+      "nativeMapping": "student activity controls source certification"
+    }
+  ],
+  "pictureQuiz": [
+    "plates-for-five",
+    "cup-left",
+    "three-groups",
+    "pairs-per-person",
+    "dogs-one-bone",
+    "make-fewer"
+  ],
+  "sourceSha256": "faa0014b2d3179c0a6c2dbce88164e3fb6c772c7e950fdfe6ba68e621ee53bcb"
+}

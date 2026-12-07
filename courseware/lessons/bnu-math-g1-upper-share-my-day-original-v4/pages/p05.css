@@ -1,0 +1,23 @@
+#share-day-visual-extension {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+#share-day-visual-extension[hidden] { display: none; }
+#share-day-visual-extension canvas { position: absolute; inset: 0; }
+.share-day-picture {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  background: #fff3d9;
+  border-radius: 5px;
+}
+.share-day-picture img { object-fit: contain; width: 100%; height: 100%; }
+.share-day-picture.left { width: 54px; height: 54px; }
+.share-day-picture.bottom { width: 37px; height: 30px; }
+.share-day-picture:has(.share-day-sky) { width: 56px; height: 43px; }
+.share-day-picture:has(.share-day-sky) img { width: 43px; height: 43px; }
+.share-day-sky { width: 12px; height: 12px; border-radius: 50%; background: #b96b16; }
+.share-day-sky.rise { border-radius: 8px 8px 0 0; height: 8px; border-bottom: 2px solid #254745; }
+.share-day-sky.moon { background: #3c5f9b; box-shadow: inset -4px 2px #fff3d9; }

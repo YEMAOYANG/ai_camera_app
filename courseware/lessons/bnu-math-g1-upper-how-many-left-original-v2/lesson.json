@@ -1,0 +1,918 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "还剩下多少",
+  "description": "通过原有、去掉、留下的数量变化理解5以内减法。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用孩子看得见的变化讲明白数学。"
+    }
+  },
+  "images": {
+    "biscuit-before": {
+      "file": "assets/biscuit-before.png"
+    },
+    "biscuit-remain": {
+      "file": "assets/biscuit-remain.png"
+    },
+    "biscuit-removed": {
+      "file": "assets/biscuit-removed.png"
+    },
+    "circles-four": {
+      "file": "assets/circles-four.png"
+    },
+    "circles-one-crossed": {
+      "file": "assets/circles-one-crossed.png"
+    },
+    "circles-two-crossed": {
+      "file": "assets/circles-two-crossed.png"
+    },
+    "dot-card-1": {
+      "file": "assets/dot-card-1.png"
+    },
+    "dot-card-2": {
+      "file": "assets/dot-card-2.png"
+    },
+    "dot-card-3": {
+      "file": "assets/dot-card-3.png"
+    },
+    "dot-card-4": {
+      "file": "assets/dot-card-4.png"
+    },
+    "flag-before": {
+      "file": "assets/flag-before.png"
+    },
+    "flag-equation": {
+      "file": "assets/flag-equation.png"
+    },
+    "flag-removed": {
+      "file": "assets/flag-removed.png"
+    },
+    "marble-stage": {
+      "file": "assets/marble-stage.png"
+    },
+    "pack-cart": {
+      "file": "assets/pack-cart.png"
+    },
+    "pack-stage": {
+      "file": "assets/pack-stage.png"
+    },
+    "prop-fruit": {
+      "file": "assets/prop-fruit.png"
+    },
+    "q01-0": {
+      "file": "assets/q01-0.png"
+    },
+    "q01-1": {
+      "file": "assets/q01-1.png"
+    },
+    "q01-2": {
+      "file": "assets/q01-2.png"
+    },
+    "q02-0": {
+      "file": "assets/q02-0.png"
+    },
+    "q02-1": {
+      "file": "assets/q02-1.png"
+    },
+    "q02-2": {
+      "file": "assets/q02-2.png"
+    },
+    "q03-0": {
+      "file": "assets/q03-0.png"
+    },
+    "q03-1": {
+      "file": "assets/q03-1.png"
+    },
+    "q03-2": {
+      "file": "assets/q03-2.png"
+    },
+    "q04-0": {
+      "file": "assets/q04-0.png"
+    },
+    "q04-1": {
+      "file": "assets/q04-1.png"
+    },
+    "q04-2": {
+      "file": "assets/q04-2.png"
+    },
+    "toy-marble": {
+      "file": "assets/toy-marble.png"
+    },
+    "wood-before": {
+      "file": "assets/wood-before.png"
+    },
+    "wood-equation": {
+      "file": "assets/wood-equation.png"
+    },
+    "wood-remain": {
+      "file": "assets/wood-remain.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "袋子里还留下什么",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "袋子里还留下什么",
+        "left": {
+          "heading": "装之前",
+          "body": "原来的数量"
+        },
+        "right": {
+          "heading": "装走以后",
+          "body": "比较和核对"
+        },
+        "left_picture": "biscuit-before",
+        "right_picture": "biscuit-removed",
+        "right_picture_detail": "biscuit-remain",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                58,
+                188,
+                294,
+                195
+              ]
+            },
+            "right-picture": {
+              "box": [
+                377,
+                180,
+                562,
+                139
+              ]
+            },
+            "right-picture-detail": {
+              "box": [
+                377,
+                326,
+                562,
+                139
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看摆摊的小桌，盘里有几块圆饼？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先伸手指一指，跟我从左往右数。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "一、二、三、四，原来有四块。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "送进纸袋的有一块，盘里变了吗？"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "现在只数盘里的，一、二、三。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "袋里的那块还在，只是离开了盘子。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "问盘里还剩多少，袋里的一块就不数。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "原有四块，装走一块，盘里还剩三块。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "把转走的一组画出来",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "把转走的一组画出来",
+        "left": {
+          "heading": "先画圆",
+          "body": "原来的数量"
+        },
+        "right": {
+          "heading": "划走多少",
+          "body": "比较和核对"
+        },
+        "left_picture": "circles-four",
+        "right_picture": "circles-one-crossed",
+        "right_picture_detail": "circles-two-crossed",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                58,
+                188,
+                294,
+                195
+              ]
+            },
+            "right-picture": {
+              "box": [
+                377,
+                180,
+                562,
+                139
+              ]
+            },
+            "right-picture-detail": {
+              "box": [
+                377,
+                326,
+                562,
+                139
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "另一摊有四张叶子卡，要装走两张。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "不用画叶子，四个圈也能记下原来的四张。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "第一张卡装走，我就在第一个圆圈上划一道。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "第二张也装走，再划一道，别划第三个。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "指着没划的圈，先自己数一遍。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "没划的有两个，所以还剩两张。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "斜线记走了几张，没划的圈才记剩下几张。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "下回看不到原来的物品，也能用圈记下来。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "减法把三步记在一行",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "减法把三步记在一行",
+        "left": {
+          "heading": "开始有",
+          "body": "原来的数量"
+        },
+        "right": {
+          "heading": "接着看算式",
+          "body": "比较和核对"
+        },
+        "left_picture": "flag-before",
+        "right_picture": "flag-removed",
+        "right_picture_detail": "flag-equation",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                58,
+                188,
+                294,
+                195
+              ]
+            },
+            "right-picture": {
+              "box": [
+                377,
+                180,
+                562,
+                139
+              ]
+            },
+            "right-picture-detail": {
+              "box": [
+                377,
+                326,
+                562,
+                139
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "布旗有五面，收进箱里四面，架上还有几面？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "我先写五，它记的是架上原来的五面。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再写横横的减号，后面的四记收走几面。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "我只数还挂着的，一面，就在等号后写一。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "这一行可以读作，五减四等于一。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "别把四填到等号后，四面已经收到箱里了。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "原来有、去掉、剩下，顺着说一遍。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "求还留着多少，这道减法把三步记全了。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "interactive",
+      "title": "接果车：装走一部分",
+      "page": "pack-fruit",
+      "widgetType": "pack-fruit",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "看这辆小车，它可以跑到落果的亮点下面。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "第一串有两颗，先看它落在哪一条线上。"
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "左边是送走的篮，右边的要留在摊上。"
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "五颗果子要送走两颗，其余都要留在摊上。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "这一串正好两颗，先用左篮去接，不换篮。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "把车停在落点下，让这串果子稳稳落进左篮。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#pack-sent"
+        },
+        {
+          "say": "左边现在有两颗，它们是要送走的那部分。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "轮到你时从头开始，接之前想想要用哪个篮。"
+        },
+        {
+          "say": "五颗里装走两颗，装走的进左篮。"
+        },
+        {
+          "say": "先把车停到落点下，再看这一串该进哪个篮。"
+        },
+        {
+          "say": "横着移动小车，接之前先数篮里已有几颗。"
+        },
+        {
+          "say": "你装走两颗，右篮留下三颗。"
+        },
+        {
+          "say": "四颗里装走一颗，其余留右篮。"
+        },
+        {
+          "say": "一串不能拆开，先数它有几颗。"
+        },
+        {
+          "say": "左篮只收一颗。接之前看清哪一串是一个。"
+        },
+        {
+          "say": "你装走一颗，右篮留下三颗。"
+        },
+        {
+          "say": "四颗里装走两颗。落点会换，留神看。"
+        },
+        {
+          "say": "先站到下一串的落点，再想它进哪个篮。"
+        },
+        {
+          "say": "数左篮已经收了几颗，再选这一次用哪个篮。"
+        },
+        {
+          "say": "你装走两颗，右篮留下两颗。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "p04-l1-goal": "p04-20",
+        "p04-l1-hint": "p04-21",
+        "p04-l1-hint2": "p04-22",
+        "p04-l1-praise": "p04-23",
+        "p04-l2-goal": "p04-24",
+        "p04-l2-hint": "p04-25",
+        "p04-l2-hint2": "p04-26",
+        "p04-l2-praise": "p04-27",
+        "p04-l3-goal": "p04-28",
+        "p04-l3-hint": "p04-29",
+        "p04-l3-hint2": "p04-30",
+        "p04-l3-praise": "p04-31"
+      }
+    },
+    {
+      "key": "p05",
+      "type": "interactive",
+      "title": "弹珠台：只找还留下的一组",
+      "page": "find-leftovers",
+      "widgetType": "find-leftovers",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#marble-story"
+        },
+        {
+          "say": "先听一个小故事，摊上原来放了三枚木扣。"
+        },
+        {
+          "highlight": "#marble-story"
+        },
+        {
+          "say": "店主拿走两枚，要找摊上还留下的那组。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "上面几块靶子各有一些点，点数就是一组。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "我先数留下的一枚，找只有一个点的靶子。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用左右键调炮口，让虚线朝这个靶子。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "角度对好，我再按发射，让弹珠飞过去。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#marble-evidence"
+        },
+        {
+          "say": "打中后标起来的一点，是留下的那一枚。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "现在给你从头试。先想还剩多少，再调整方向。"
+        },
+        {
+          "say": "摊上原有三枚木扣，拿走两枚。找留下的那组。"
+        },
+        {
+          "say": "先想三枚里拿走两枚，摊上还看得到几枚。"
+        },
+        {
+          "say": "在心里划去拿走的两枚，只数没划掉的。"
+        },
+        {
+          "say": "你打中了表示留下一枚的点组。"
+        },
+        {
+          "say": "盒里原有四枚木扣，取走两枚。找留下的那组。"
+        },
+        {
+          "say": "要找的是盒里还有几枚。"
+        },
+        {
+          "say": "把拿走的想成移到一边，再数留在盒里的。"
+        },
+        {
+          "say": "你打中了表示留下两枚的点组。"
+        },
+        {
+          "say": "架上原有五枚木扣，取走两枚。找留下的那组。"
+        },
+        {
+          "say": "别急着发射，先分清拿走的和还在架上的。"
+        },
+        {
+          "say": "先数对点组，再顺着虚线瞄准。"
+        },
+        {
+          "say": "你打中了表示留下三枚的点组。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "p05-l1-goal": "p05-20",
+        "p05-l1-hint": "p05-21",
+        "p05-l1-hint2": "p05-22",
+        "p05-l1-praise": "p05-23",
+        "p05-l2-goal": "p05-24",
+        "p05-l2-hint": "p05-25",
+        "p05-l2-hint2": "p05-26",
+        "p05-l2-praise": "p05-27",
+        "p05-l3-goal": "p05-28",
+        "p05-l3-hint": "p05-29",
+        "p05-l3-hint2": "p05-30",
+        "p05-l3-praise": "p05-31"
+      }
+    },
+    {
+      "key": "check",
+      "type": "quiz",
+      "title": "听一听，看看还剩多少",
+      "intro": [
+        "听完再看图，慢一点也没关系。"
+      ],
+      "questions": [
+        {
+          "id": "q01",
+          "question": "盒里原有五辆小车，滑走一辆。盒里还剩几辆？",
+          "skill": "remaining-count",
+          "answer": [
+            "B"
+          ],
+          "analysis": "只数盒里的小车，滑走的一辆不算在里面，留下四辆。",
+          "options": {
+            "A": {
+              "label": "一辆小车",
+              "visual": {
+                "kind": "asset",
+                "image": "q01-0",
+                "alt": "一辆小车"
+              }
+            },
+            "B": {
+              "label": "四辆小车",
+              "visual": {
+                "kind": "asset",
+                "image": "q01-1",
+                "alt": "四辆小车"
+              }
+            },
+            "C": {
+              "label": "三辆小车",
+              "visual": {
+                "kind": "asset",
+                "image": "q01-2",
+                "alt": "三辆小车"
+              }
+            }
+          }
+        },
+        {
+          "id": "q02",
+          "question": "原有四盏小灯，熄了三盏。哪张圈图表示这个过程？",
+          "skill": "represent-removal",
+          "answer": [
+            "C"
+          ],
+          "analysis": "先画四个圈记原有，再划去三个记熄掉的，最后剩一盏。",
+          "options": {
+            "A": {
+              "label": "四个圈划去一个",
+              "visual": {
+                "kind": "asset",
+                "image": "q02-0",
+                "alt": "四个圈划去一个"
+              }
+            },
+            "B": {
+              "label": "三个圈划去两个",
+              "visual": {
+                "kind": "asset",
+                "image": "q02-1",
+                "alt": "三个圈划去两个"
+              }
+            },
+            "C": {
+              "label": "四个圈划去三个",
+              "visual": {
+                "kind": "asset",
+                "image": "q02-2",
+                "alt": "四个圈划去三个"
+              }
+            }
+          }
+        },
+        {
+          "id": "q03",
+          "question": "花盘原有五朵花，取走三朵。算式里的三指哪一组？",
+          "skill": "interpret-subtrahend",
+          "answer": [
+            "A"
+          ],
+          "analysis": "减号后面的三记被取走的三朵。盘里留下的有两朵。",
+          "options": {
+            "A": {
+              "label": "移出组三朵花",
+              "visual": {
+                "kind": "asset",
+                "image": "q03-0",
+                "alt": "移出组三朵花"
+              }
+            },
+            "B": {
+              "label": "盘内两朵花",
+              "visual": {
+                "kind": "asset",
+                "image": "q03-1",
+                "alt": "盘内两朵花"
+              }
+            },
+            "C": {
+              "label": "开始五朵花",
+              "visual": {
+                "kind": "asset",
+                "image": "q03-2",
+                "alt": "开始五朵花"
+              }
+            }
+          }
+        },
+        {
+          "id": "q04",
+          "question": "听二减一等于一，哪一张图讲的是这个故事？",
+          "skill": "match-story-to-subtraction",
+          "answer": [
+            "C"
+          ],
+          "analysis": "找到原来两个、取走一个的那张图，留下的才是一个。",
+          "options": {
+            "A": {
+              "label": "五艘船移走两艘",
+              "visual": {
+                "kind": "asset",
+                "image": "q04-0",
+                "alt": "五艘船移走两艘"
+              }
+            },
+            "B": {
+              "label": "四艘船移走两艘",
+              "visual": {
+                "kind": "asset",
+                "image": "q04-1",
+                "alt": "四艘船移走两艘"
+              }
+            },
+            "C": {
+              "label": "两艘船移走一艘",
+              "visual": {
+                "kind": "asset",
+                "image": "q04-2",
+                "alt": "两艘船移走一艘"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "title": "一眼看错，回头数留下的",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "一眼看错，回头数留下的",
+        "left": {
+          "heading": "开始",
+          "body": "原来的数量"
+        },
+        "right": {
+          "heading": "再数留下的",
+          "body": "比较和核对"
+        },
+        "left_picture": "wood-before",
+        "right_picture": "wood-remain",
+        "right_picture_detail": "wood-equation",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                58,
+                188,
+                294,
+                195
+              ]
+            },
+            "right-picture": {
+              "box": [
+                377,
+                180,
+                562,
+                139
+              ]
+            },
+            "right-picture-detail": {
+              "box": [
+                377,
+                326,
+                562,
+                139
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "桌上有三块木片，收走一块，还剩多少？"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先看看收走以前那一排，原来一共有三块。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "移走一块，我做个记号，把它跟桌上分开。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "现在请你伸手点一点，点桌上还留着的。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "桌上还有两块，所以三减一等于二。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "减号右边的一记拿走的，等号后面才是剩下的。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看相邻的两张桌面图，有一块离开，就少一块。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "回家也找个拿走东西的故事，讲给大人听。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+#subtraction-board-cards { position:fixed; inset:0; z-index:8; pointer-events:none; }
+#subtraction-board-cards[hidden] { display:none; }
+#subtraction-board-cards canvas { position:absolute; inset:0; }
+#subtraction-board-cards img {
+  position:absolute; width:46px; height:25px; object-fit:contain;
+  border-radius:4px; background:#fff5df;
+}

@@ -1,0 +1,115 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "做个减法表",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "1ea96519-0f39-4bb0-a149-e62e3ca9162e",
+    "schoolSystem": "six_year",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "classHour": "complete",
+    "lessonTitle": "做个减法表",
+    "unitTitle": "10以内数加与减",
+    "officialMaterialId": "968d4f7e-49f2-401a-a535-48f61891592b",
+    "textbookResourceId": "e9a3cef0-a95c-4ad6-93c2-eb0aaadc8891",
+    "teacherCode": "mira_math_clear",
+    "teachingRevision": "1"
+  },
+  "officialNotesSha256": "09ce1e14b3e53d4b28e9bd60f25529bb42a0ad7cf79c59abd784b4430aa46052",
+  "pages": [
+    {
+      "key": "sort-the-desk",
+      "kind": "slide",
+      "title": "把减法卡分组"
+    },
+    {
+      "key": "same-start",
+      "kind": "slide",
+      "title": "开始数相同"
+    },
+    {
+      "key": "same-result",
+      "kind": "slide",
+      "title": "得数相同"
+    },
+    {
+      "key": "sort-depot",
+      "kind": "interactive",
+      "title": "把同得数的卡运回去"
+    },
+    {
+      "key": "find-a-cell",
+      "kind": "slide",
+      "title": "找到一个空格"
+    },
+    {
+      "key": "directions",
+      "kind": "slide",
+      "title": "横、竖、斜着看"
+    },
+    {
+      "key": "order-maze",
+      "kind": "interactive",
+      "title": "沿路读出减法卡"
+    },
+    {
+      "key": "check-table",
+      "kind": "quiz",
+      "title": "减法表小检查"
+    },
+    {
+      "key": "take-home",
+      "kind": "slide",
+      "title": "把规律讲给家人"
+    }
+  ],
+  "objectives": [
+    "按减号左侧数字相同或按得数相同整理十以内减法卡，再按一定顺序排列并说出依据。",
+    "认识教材减法表每行起始数和每列得数，用明确的行号与列头选择算式，能补空并检验。",
+    "沿行、列和指定的左下斜线观察减法表，说明哪个数不变、哪些数怎样变化。",
+    "独立写同一个得数的不同减法算式，整理并向家人讲清楚为什么得数不变。"
+  ],
+  "keyPoint": "先定分类依据再排序；教材表首行是10减几，列头是0到10的得数，横竖斜变化由同一张表给出。",
+  "difficultPoint": "在十以内正确补表，明确走的是哪一条斜线。向左下走，被减数和得数都少1，减数不变。",
+  "afterClass": [
+    "找得数同为6的减法算式，按减号左侧数字排一排。",
+    "给家人指出教材样式减法表上两条不同方向的相邻算式，说出不变的数并口算检查。"
+  ],
+  "games": [
+    {
+      "page": "sort-depot",
+      "template": "sortingDepot",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "rule": "classification",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "order-maze",
+      "template": "bubbleMaze",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.bubbleMaze",
+      "rule": "ordered_route",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "officialHourPlan": [
+    {
+      "hour": 1,
+      "pages": [
+        "sort-the-desk",
+        "same-start",
+        "same-result",
+        "sort-depot",
+        "find-a-cell",
+        "directions",
+        "order-maze",
+        "check-table",
+        "take-home"
+      ],
+      "scope": "先按减法卡的条件排序，再用表格的行、列和斜线找规律。"
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "mira.courseware.strict-illustration-sources.v1",
+  "legacyCrops": {
+    "marble-background": {
+      "receipt": {
+        "path": "art-source/first-round-crops.json",
+        "sha256": "7088a86ee14615d90396a0c6ab387e8888197e533a1760a12d4b08406ea36006"
+      },
+      "promptPlan": {
+        "path": "art-source/imagegen-v1-first-only-plan.json",
+        "sha256": "f42b2a1207fbc19d3860ca9da3538f66b0353c86712758d5beb2e66850d4381a"
+      },
+      "master": {
+        "path": "art-source/observatory-scenes.original.png",
+        "sha256": "dfa2785196217506cd6b8ab747b7afa80e978abe338b38b965f1ac5e49c06942"
+      },
+      "intent": {
+        "path": "art-source/observatory-scenes.intent.json",
+        "sha256": "2ac262018881e4ff87aebda98f11cca32396c3dfe752e07c4b64973c591612dd"
+      },
+      "result": {
+        "path": "art-source/observatory-scenes.result.json",
+        "sha256": "b695501df064b41e81edb7d4cf928159a1945e9b8c78f3e341b943b483d30af9"
+      },
+      "originId": "observatory-scenes",
+      "renderer": {
+        "path": "art-source/retained-crop-renderer.py",
+        "sha256": "c1f98bb5b1a73ce738e30f99565a3191808bdcb8ecffb2ec525b7e6da1a2c8c4"
+      },
+      "output": {
+        "path": "assets/marble-background.png",
+        "sha256": "2f285fe9c0f90a3d3c98ba2d379178d7b905f6dba5980481c2eab79bd693dd28"
+      },
+      "crop": [
+        31,
+        528,
+        748,
+        983
+      ],
+      "thumbnailMax": [
+        730,
+        520
+      ],
+      "clearNearWhiteFromBorder": false
+    },
+    "marble-sprite": {
+      "receipt": {
+        "path": "art-source/first-round-crops.json",
+        "sha256": "7088a86ee14615d90396a0c6ab387e8888197e533a1760a12d4b08406ea36006"
+      },
+      "promptPlan": {
+        "path": "art-source/imagegen-v1-first-only-plan.json",
+        "sha256": "f42b2a1207fbc19d3860ca9da3538f66b0353c86712758d5beb2e66850d4381a"
+      },
+      "master": {
+        "path": "art-source/observe-cutouts.original.png",
+        "sha256": "526b6bc99b6e1f2d08bc6c90cab7a16f4b189f5c24d08d2540f03167cc62be7c"
+      },
+      "intent": {
+        "path": "art-source/observe-cutouts.intent.json",
+        "sha256": "9a436604fd9c11409dccfa3acf1dc38d1d74b41b41a7613b9a7801e142b8d12c"
+      },
+      "result": {
+        "path": "art-source/observe-cutouts.result.json",
+        "sha256": "8f9b126271d7d5b3ebbe570e05c8e4596ce16979314a33a465f6fd734de2cb7f"
+      },
+      "originId": "observe-cutouts",
+      "renderer": {
+        "path": "art-source/retained-crop-renderer.py",
+        "sha256": "c1f98bb5b1a73ce738e30f99565a3191808bdcb8ecffb2ec525b7e6da1a2c8c4"
+      },
+      "output": {
+        "path": "assets/marble-sprite.png",
+        "sha256": "9fffb23052add78ec99fbc74fdff54a68b4a7c0740fa16e9fbfca98284eb8d64"
+      },
+      "crop": [
+        966,
+        579,
+        1346,
+        944
+      ],
+      "thumbnailMax": [
+        205,
+        200
+      ],
+      "clearNearWhiteFromBorder": true
+    }
+  },
+  "composites": {
+    "marble-cover": {
+      "receipt": {
+        "path": "art-source/first-round-bound-compositions.json",
+        "sha256": "79cc55448755bf0f2dc7f54931d7d90cb38a5bec444c7af7961da664839142dc"
+      },
+      "renderer": {
+        "path": "art-source/retained-crop-renderer.py",
+        "sha256": "c1f98bb5b1a73ce738e30f99565a3191808bdcb8ecffb2ec525b7e6da1a2c8c4"
+      },
+      "background": "marble-background",
+      "sprite": "marble-sprite",
+      "backgroundFit": [
+        720,
+        445
+      ],
+      "spriteContain": [
+        116,
+        116
+      ],
+      "spriteCenter": [
+        360,
+        307
+      ]
+    }
+  },
+  "derivatives": {
+    "snake-stage": {
+      "receipt": {
+        "path": "asset-source/original-cover-provenance/snake/imagegen-receipts.json",
+        "sha256": "ad35e2d65248e2e34c26068ac2c290225f477d0cf7aecd89ea39c0a8d545f195"
+      },
+      "promptPlan": {
+        "path": "asset-source/original-cover-provenance/snake/imagegen-prompts-r2.json",
+        "sha256": "23b037b8ca47f7d104f0e25caeef4024ac7f85acb963fcbe0c16baa393b1605f"
+      },
+      "master": {
+        "path": "asset-source/original-cover-provenance/snake/harvest-scenes-and-stages.png",
+        "sha256": "b0748d4fb18df719d67dca4f016e7ea5a0df39844e34bd8d17b0bcfa144b9542"
+      },
+      "renderer": {
+        "path": "asset-source/original-cover-provenance/snake/cut_boards.py",
+        "sha256": "194180826eaf351a000d86499e61b185396515248728e00fd2dbbc938f8e790b"
+      },
+      "originId": "harvest-scenes-and-stages",
+      "outputSha256": "7dd04a3b6a92c4858e1ba1efdef6e07528299043dc100263433ed43e5a08ee7e",
+      "mode": "RGB",
+      "crop": [
+        846,
+        479,
+        1659,
+        928
+      ],
+      "resize": "none"
+    }
+  }
+}

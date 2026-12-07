@@ -1,0 +1,328 @@
+{
+  "schemaVersion": "mira.courseware.lesson-game-data.v1",
+  "games": {
+    "catch-birds": {
+      "template": "orchardCatch",
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "version": 1,
+      "knowledgeRule": "exact_quantity",
+      "voiceLead": true,
+      "title": "一鸟一格",
+      "sub": "移动小车接小鸟，一只对应一个空格；满篮要换。",
+      "doneText": "小鸟都找到自己的空格！",
+      "levels": [
+        {
+          "capacity": [
+            1,
+            1
+          ],
+          "batches": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "seconds": 6.8,
+          "catchRadius": 140,
+          "wind": 0,
+          "hints": [
+            "看准小鸟，移车到它落下的地方。",
+            "满篮先不接，按双箭头换到有空格的篮。"
+          ]
+        },
+        {
+          "capacity": [
+            1,
+            2
+          ],
+          "batches": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "seconds": 6.3,
+          "catchRadius": 140,
+          "wind": 0,
+          "hints": [
+            "看准小鸟，移车到它落下的地方。",
+            "满篮先不接，按双箭头换到有空格的篮。"
+          ]
+        },
+        {
+          "capacity": [
+            2,
+            2
+          ],
+          "batches": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "seconds": 5.8,
+          "catchRadius": 128,
+          "wind": 0,
+          "hints": [
+            "看准小鸟，移车到它落下的地方。",
+            "满篮先不接，按双箭头换到有空格的篮。"
+          ]
+        },
+        {
+          "capacity": [
+            2,
+            3
+          ],
+          "batches": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "seconds": 5.4,
+          "catchRadius": 128,
+          "wind": 0,
+          "hints": [
+            "看准小鸟，移车到它落下的地方。",
+            "满篮先不接，按双箭头换到有空格的篮。"
+          ]
+        }
+      ]
+    },
+    "shape-sort": {
+      "template": "sortingDepot",
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "version": 1,
+      "knowledgeRule": "classification",
+      "voiceLead": true,
+      "title": "外形搬运站",
+      "sub": "从物品背后推，把相像的外形放在一起。",
+      "doneText": "球和书都找到相像的轮廓了！",
+      "levels": [
+        {
+          "map": [
+            "########",
+            "#......#",
+            "#.S....#",
+            "#......#",
+            "########"
+          ],
+          "step": 0.32,
+          "items": [
+            {
+              "x": 3,
+              "y": 2,
+              "token": "ball",
+              "group": "round"
+            },
+            {
+              "x": 3,
+              "y": 3,
+              "token": "book",
+              "group": "long"
+            }
+          ],
+          "docks": [
+            {
+              "x": 5,
+              "y": 2,
+              "sample": "round-outline",
+              "group": "round"
+            },
+            {
+              "x": 5,
+              "y": 3,
+              "sample": "long-outline",
+              "group": "long"
+            }
+          ],
+          "hints": [
+            "先看物品的外边，再看托盘的轮廓。",
+            "小车只能推。绕到物品背后，推偏可撤回。"
+          ],
+          "labels": {
+            "ball": "皮球",
+            "book": "书",
+            "round-outline": "圆圈",
+            "long-outline": "长长方方的轮廓"
+          }
+        },
+        {
+          "map": [
+            "#########",
+            "#.......#",
+            "#..#....#",
+            "#.S.....#",
+            "#.......#",
+            "#########"
+          ],
+          "step": 0.27,
+          "items": [
+            {
+              "x": 4,
+              "y": 2,
+              "token": "ball",
+              "group": "round"
+            },
+            {
+              "x": 4,
+              "y": 4,
+              "token": "book",
+              "group": "long"
+            },
+            {
+              "x": 3,
+              "y": 3,
+              "token": "book",
+              "group": "long"
+            }
+          ],
+          "docks": [
+            {
+              "x": 6,
+              "y": 2,
+              "sample": "round-outline",
+              "group": "round"
+            },
+            {
+              "x": 7,
+              "y": 4,
+              "sample": "long-outline",
+              "group": "long"
+            },
+            {
+              "x": 6,
+              "y": 3,
+              "sample": "long-outline",
+              "group": "long"
+            }
+          ],
+          "hints": [
+            "先看物品的外边，再看托盘的轮廓。",
+            "小车只能推。绕到物品背后，推偏可撤回。"
+          ],
+          "labels": {
+            "ball": "皮球",
+            "book": "书",
+            "round-outline": "圆圈",
+            "long-outline": "长长方方的轮廓"
+          }
+        },
+        {
+          "map": [
+            "##########",
+            "#........#",
+            "#..#.....#",
+            "#.S......#",
+            "#....#...#",
+            "#........#",
+            "##########"
+          ],
+          "step": 0.23,
+          "items": [
+            {
+              "x": 4,
+              "y": 3,
+              "token": "ball",
+              "group": "round"
+            },
+            {
+              "x": 7,
+              "y": 4,
+              "token": "ball",
+              "group": "round"
+            },
+            {
+              "x": 4,
+              "y": 2,
+              "token": "book",
+              "group": "long"
+            },
+            {
+              "x": 4,
+              "y": 5,
+              "token": "book",
+              "group": "long"
+            }
+          ],
+          "docks": [
+            {
+              "x": 7,
+              "y": 3,
+              "sample": "round-outline",
+              "group": "round"
+            },
+            {
+              "x": 8,
+              "y": 4,
+              "sample": "round-outline",
+              "group": "round"
+            },
+            {
+              "x": 8,
+              "y": 2,
+              "sample": "long-outline",
+              "group": "long"
+            },
+            {
+              "x": 7,
+              "y": 5,
+              "sample": "long-outline",
+              "group": "long"
+            }
+          ],
+          "hints": [
+            "先看物品的外边，再看托盘的轮廓。",
+            "小车只能推。绕到物品背后，推偏可撤回。"
+          ],
+          "labels": {
+            "ball": "皮球",
+            "book": "书",
+            "round-outline": "圆圈",
+            "long-outline": "长长方方的轮廓"
+          }
+        }
+      ]
+    }
+  }
+}

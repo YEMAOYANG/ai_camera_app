@@ -1,0 +1,92 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lessonTitle": "我爱学语文",
+  "goals": [
+    "从图中指出读书和写字，说清眼睛、手与书本或纸笔各在做什么。",
+    "借新图辨别谁在讲、谁在听，试着用一句完整的话说出自己听到的一件事。",
+    "听完短故事后按先后找出三张图，能照着图复述一个完整小事件，请家人观察口头表达。"
+  ],
+  "officialHours": [],
+  "allOfficialHoursCombined": true,
+  "pages": [
+    {
+      "scene": "library",
+      "title": "语文角的四件事",
+      "purpose": "slide"
+    },
+    {
+      "scene": "read-write",
+      "title": "看清读书和写字",
+      "purpose": "slide"
+    },
+    {
+      "scene": "sort-actions",
+      "title": "给读书和写字图找位置",
+      "purpose": "interactive"
+    },
+    {
+      "scene": "tell-listen",
+      "title": "谁在讲，谁在听",
+      "purpose": "slide"
+    },
+    {
+      "scene": "story-order",
+      "title": "听短故事，开车接画",
+      "purpose": "interactive"
+    },
+    {
+      "scene": "picture-check",
+      "title": "换一组图想想",
+      "purpose": "quiz"
+    },
+    {
+      "scene": "learn-together",
+      "title": "今天学语文，做了哪些事",
+      "purpose": "slide"
+    }
+  ],
+  "evidenceLimits": [
+    "小检查只观察孩子的选择；实际读书、书写和复述由大人观察。"
+  ],
+  "homework": [
+    "用课外的书和纸笔表演不同的学习活动。",
+    "找家人听讲一个新故事后试着说先后，口头表达由成人观察。"
+  ],
+  "weeklyQuestionSource": {
+    "objectives": [
+      "从图中指出读书和写字，说清眼睛、手与书本或纸笔各在做什么。",
+      "借新图辨别谁在讲、谁在听，试着用一句完整的话说出自己听到的一件事。",
+      "听完短故事后按先后找出三张图，能照着图复述一个完整小事件，请家人观察口头表达。"
+    ],
+    "practice": [
+      "用课外的书和纸笔表演不同的学习活动。",
+      "找家人听讲一个新故事后试着说先后，口头表达由成人观察。"
+    ],
+    "skills": [
+      "read_write",
+      "tell_listen",
+      "story_order"
+    ]
+  },
+  "pictureAssessment": [
+    "不同家庭和校园的新图中分清读写。",
+    "分辨一位讲的人和听的人。",
+    "听新话后指出后来的动作。"
+  ],
+  "gameTemplates": [
+    {
+      "scene": "sort-actions",
+      "id": "sortingDepot",
+      "version": 1,
+      "knowledgeRule": "classification",
+      "why": "看动作分辨读书与写字，决定把每幅图送往哪类托盘。三关先直推两张，再加入绕路和第三张，最后四张与转弯。"
+    },
+    {
+      "scene": "story-order",
+      "id": "bubbleMaze",
+      "version": 1,
+      "knowledgeRule": "listen_order",
+      "why": "必须听清并按顺序找到三幅图，才去终点。先开阔小图，再加岔路和巡游，最后加入可打通的隔板。"
+    }
+  ]
+}

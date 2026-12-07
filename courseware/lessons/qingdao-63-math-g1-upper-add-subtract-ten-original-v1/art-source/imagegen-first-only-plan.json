@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "status": "first_only_candidate_no_send",
+  "nodeId": "c6d27832-c901-44db-a79d-233dcdcaf253",
+  "generationTool": "builtin imagegen",
+  "firstRequestCount": 1,
+  "referenceImages": [
+    {
+      "role": "only visual style reference",
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-eight-nine-original-v4/art-source/chime-bird-cutouts.original.png",
+      "sha256": "9ad03e5adfb8e85e472be6957fa5c56f8135966466823e9fa4f186822d6e079b",
+      "byteSize": 864236
+    }
+  ],
+  "reusedMasters": [
+    {
+      "role": "reuse artwork for game backdrop",
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-eight-nine-original-v4/art-source/exec-d405675d-0716-455f-be3c-40541d762044.png",
+      "sha256": "d8ef4a5635d8b6a8c022cc2cddc5c97ac47bf79e4ef04ed2d4434783a66e3c45",
+      "byteSize": 1704836
+    },
+    {
+      "role": "reuse artwork for single fruit sprite",
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-eight-nine-original-v4/art-source/exec-e67f1098-92f0-4960-83f9-4371f374d756.png",
+      "sha256": "66dd75fb91915df176e20eca2da4d8a92eb64c4b0b3deb8b100703d103c6bae3",
+      "byteSize": 1948617
+    }
+  ],
+  "requests": [
+    {
+      "prompt": {
+        "path": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-ten-original-v1/art-source/ten-arithmetic-props.prompt.txt",
+        "sha256": "266a4bbdf1563cb69ff93beca6325c2767249bcaca8c8081ab17c2d93956a1e6",
+        "byteSize": 1449
+      },
+      "referenced_image_paths": [
+        "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-eight-nine-original-v4/art-source/chime-bird-cutouts.original.png"
+      ],
+      "transparent_background": true,
+      "expectedSavePath": "courseware/lessons/qingdao-63-math-g1-upper-add-subtract-ten-original-v1/art-source/ten-arithmetic-props.original.png",
+      "intent": "artwork atlas; quantities and relationships come from course-authored code"
+    }
+  ]
+}

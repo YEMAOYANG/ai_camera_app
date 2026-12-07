@@ -1,0 +1,1557 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "连加、连减和加减混合",
+  "description": "把两次实际变化依次对应到方块、等距数线和算式，并复习9以内数量和计算。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "先指眼前数量，再走等距数线解释每一步；让孩子说出做第一步后到底剩多少。"
+    }
+  },
+  "images": {
+    "addition-table": {
+      "file": "assets/addition-table.png"
+    },
+    "chain-add": {
+      "file": "assets/chain-add.png"
+    },
+    "chain-add-line": {
+      "file": "assets/chain-add-line.png"
+    },
+    "chain-sub": {
+      "file": "assets/chain-sub.png"
+    },
+    "compare-expressions": {
+      "file": "assets/compare-expressions.png"
+    },
+    "game-background": {
+      "file": "assets/game-background.png"
+    },
+    "game-number-3": {
+      "file": "assets/game-number-3.png"
+    },
+    "game-number-4": {
+      "file": "assets/game-number-4.png"
+    },
+    "game-number-5": {
+      "file": "assets/game-number-5.png"
+    },
+    "game-number-6": {
+      "file": "assets/game-number-6.png"
+    },
+    "game-number-7": {
+      "file": "assets/game-number-7.png"
+    },
+    "grid-sums": {
+      "file": "assets/grid-sums.png"
+    },
+    "line-and-size": {
+      "file": "assets/line-and-size.png"
+    },
+    "line-to-expression": {
+      "file": "assets/line-to-expression.png"
+    },
+    "minus-plus": {
+      "file": "assets/minus-plus.png"
+    },
+    "number-5": {
+      "file": "assets/number-5.png"
+    },
+    "number-6": {
+      "file": "assets/number-6.png"
+    },
+    "number-7": {
+      "file": "assets/number-7.png"
+    },
+    "number-8": {
+      "file": "assets/number-8.png"
+    },
+    "number-9": {
+      "file": "assets/number-9.png"
+    },
+    "orchard-fruit": {
+      "file": "assets/orchard-fruit.png"
+    },
+    "ordinal-change": {
+      "file": "assets/ordinal-change.png"
+    },
+    "paint-pattern": {
+      "file": "assets/paint-pattern.png"
+    },
+    "plus-minus": {
+      "file": "assets/plus-minus.png"
+    },
+    "q-chain": {
+      "file": "assets/q-chain.png"
+    },
+    "q-cmp-1": {
+      "file": "assets/q-cmp-1.png"
+    },
+    "q-cmp-2": {
+      "file": "assets/q-cmp-2.png"
+    },
+    "q-cmp-3": {
+      "file": "assets/q-cmp-3.png"
+    },
+    "q-compare": {
+      "file": "assets/q-compare.png"
+    },
+    "q-op-1": {
+      "file": "assets/q-op-1.png"
+    },
+    "q-op-2": {
+      "file": "assets/q-op-2.png"
+    },
+    "q-op-3": {
+      "file": "assets/q-op-3.png"
+    },
+    "q-order": {
+      "file": "assets/q-order.png"
+    },
+    "q-pattern": {
+      "file": "assets/q-pattern.png"
+    },
+    "q-strip": {
+      "file": "assets/q-strip.png"
+    },
+    "recap": {
+      "file": "assets/recap.png"
+    },
+    "same-shape": {
+      "file": "assets/same-shape.png"
+    },
+    "story-review": {
+      "file": "assets/story-review.png"
+    },
+    "strip-units": {
+      "file": "assets/strip-units.png"
+    },
+    "subtraction-table": {
+      "file": "assets/subtraction-table.png"
+    },
+    "q-symbol": {
+      "file": "assets/q-symbol.png"
+    },
+    "oral-try": {
+      "file": "assets/oral-try.png"
+    },
+    "oral-check": {
+      "file": "assets/oral-check.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "三盒合起来，要做两次加法",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "三盒合起来，要做两次加法",
+        "picture": "chain-add",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看运到桌上的苹果。先有两颗，接着来了几颗？"
+        },
+        {
+          "say": "中盒三颗先并进来。两颗加三颗，有了五颗。"
+        },
+        {
+          "say": "最后一盒有四颗。把四颗添到已有的五颗里。"
+        },
+        {
+          "say": "看下面一颗配一块，先合左边两组，再合第三组。"
+        },
+        {
+          "say": "三盒苹果分别对着三组方块，最前两组先合。"
+        },
+        {
+          "say": "最后把三组都数上，五再加四才到九。"
+        },
+        {
+          "say": "算式写二加三再加四。从左边这一步开始算。"
+        },
+        {
+          "say": "你指给大人看：哪两组先合，哪一组后放进来？"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "起点是二，先停五，再到九",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "起点是二，先停五，再到九",
+        "picture": "chain-add-line",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "还是三盒苹果，各有两颗、三颗、四颗。"
+        },
+        {
+          "say": "开始只有两颗，先在数线上找二这个起点。"
+        },
+        {
+          "say": "添三颗就向右走三格，经过三、四，再到五。"
+        },
+        {
+          "say": "五还没有算完。后面一盒还有四颗。"
+        },
+        {
+          "say": "从五接着走四格，踩到六、七、八、九。"
+        },
+        {
+          "say": "数的是相邻数字之间的格，起点不算一步。"
+        },
+        {
+          "say": "图和数线都先得到五，后得到九。"
+        },
+        {
+          "say": "给大人说两个停在哪儿，再用式子把两步连起来。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "从九里先拿四，再拿二",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "从九里先拿四，再拿二",
+        "picture": "chain-sub",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "现在车上原有九颗苹果。先卸四颗，再卸两颗。"
+        },
+        {
+          "say": "看上面九颗，前一组斜划表示先卸的四颗。"
+        },
+        {
+          "say": "卸四颗后，上面没划的苹果还剩五颗。"
+        },
+        {
+          "say": "第二行在这五块里再划去两块，留下三块。"
+        },
+        {
+          "say": "最初的九是原有，五只是第一步的结果。"
+        },
+        {
+          "say": "数线上从九往左退四格到五，再退两格到三。"
+        },
+        {
+          "say": "所以九减四再减二等于三。两个减号都向左走。"
+        },
+        {
+          "say": "先卸四颗后，车上还有几颗？第二步从几开始？"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "title": "先添再取，数线要转向",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先添再取，数线要转向",
+        "picture": "plus-minus",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "盒里已有五颗。放进三颗，又拿走两颗。"
+        },
+        {
+          "say": "先看添进去的三颗，五和三合起来是八。"
+        },
+        {
+          "say": "最初的五和新三都在里面，八才是这一步有的。"
+        },
+        {
+          "say": "接着从这八颗取走两颗，留下六颗。"
+        },
+        {
+          "say": "方块一颗一块。下图两处斜划提醒我们拿走了几颗。"
+        },
+        {
+          "say": "数线从五向右三格到八，在八这一点转向。"
+        },
+        {
+          "say": "从八往左两格到六。第一步不能直接从六数。"
+        },
+        {
+          "say": "两次动作按发生顺序，写成五加三再减二。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "title": "先取再添，也从中间数接着算",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先取再添，也从中间数接着算",
+        "picture": "minus-plus",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "另一个盒子原来有七颗。先拿三颗，再放回两颗。"
+        },
+        {
+          "say": "上图七颗里划去三颗，余下四颗。"
+        },
+        {
+          "say": "从四颗接着放两颗，才合成最后的六颗。"
+        },
+        {
+          "say": "方块上一块就代表一颗，先少三，后多二。"
+        },
+        {
+          "say": "数线上从七向左退三格到四。四是中间数。"
+        },
+        {
+          "say": "再转向右，从四走两格到六，不回到七。"
+        },
+        {
+          "say": "所以写七减三再加二。虽然也到六，走法不同。"
+        },
+        {
+          "say": "与上一盒比一比：哪一个先往左？你怎么从符号看出？"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "title": "数线也能告诉我们该写什么式",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "数线也能告诉我们该写什么式",
+        "picture": "line-to-expression",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先看起点和两段箭头，猜它讲的是哪种变化。"
+        },
+        {
+          "say": "起点圆点落在三上，开始时就有三颗。"
+        },
+        {
+          "say": "上面的第一段朝右走五格，到八。写三加五。"
+        },
+        {
+          "say": "接下来的箭头朝左，退了四格，来到四。"
+        },
+        {
+          "say": "方向反过来是拿走。接着写减四。"
+        },
+        {
+          "say": "合起来写三加五再减四，最后数四。"
+        },
+        {
+          "say": "下图三盒正好是原来、添完、拿走四颗的状态。"
+        },
+        {
+          "say": "你另画一个同式的故事，给大人指去掉的四个。"
+        }
+      ]
+    },
+    {
+      "key": "p18",
+      "title": "想中间数，再找最后得数",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "two-step-targets",
+      "startImage": "game-background",
+      "script": [
+        {
+          "say": "听两次变化。先记中间数，再瞄准最后的数。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "听：原有三枚，先添四枚，再取两枚。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "三添四先到七。七取两枚，最后得到五。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "找中间写五的卡。看我不横移，直接发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "中间写五的卡退下了，最后得数找对了。"
+        },
+        {
+          "say": "换新口令时，把新的第一步先算清楚。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先照着示范练一步，下关的新条件自己试。"
+        },
+        {
+          "say": "先重听第一步。想清中间是几后，再算下一步。"
+        },
+        {
+          "say": "先想第一次变化后有几枚，再算第二次。"
+        },
+        {
+          "say": "这一关各题的最后得数都找齐了。"
+        },
+        {
+          "say": "原有三枚。先添四枚，再取两枚。最后有几枚？"
+        },
+        {
+          "say": "原有九枚。先取三枚，再取两枚。最后有几枚？"
+        },
+        {
+          "say": "原有九枚。先取一枚，再取四枚。最后有几枚？"
+        },
+        {
+          "say": "原有三枚。先添两枚，再添一枚。最后有几枚？"
+        },
+        {
+          "say": "原有七枚。先取四枚，再添两枚。最后有几枚？"
+        },
+        {
+          "say": "原有两枚。先添两枚，再添三枚。最后有几枚？"
+        },
+        {
+          "say": "原有九枚。先取一枚，再取五枚。最后有几枚？"
+        }
+      ],
+      "gameAudio": {
+        "hint": "p18-14",
+        "help": "p18-15",
+        "praise": "p18-16",
+        "formula-0-0": "p18-17",
+        "formula-0-1": "p18-18",
+        "formula-1-0": "p18-19",
+        "formula-1-1": "p18-20",
+        "formula-2-0": "p18-21",
+        "formula-2-1": "p18-22",
+        "formula-2-2": "p18-23"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p07",
+      "title": "横着算一行，竖着算一列",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "横着算一行，竖着算一列",
+        "picture": "grid-sums",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "方格中不止一条路。我们先走中间的横行。"
+        },
+        {
+          "say": "从左往右看，遇到三、二、一。"
+        },
+        {
+          "say": "先把三和二合成五，再添一，横行得六。"
+        },
+        {
+          "say": "下面换中间的竖列，从上往下看二、二、三。"
+        },
+        {
+          "say": "先把两个二合成四，再添三，所以竖列得七。"
+        },
+        {
+          "say": "中间格两条路都经过。沿自己的路数一次。"
+        },
+        {
+          "say": "横行的总数写在右边，竖列的写在下边。"
+        },
+        {
+          "say": "按另一条横行试一次。换路线，就换用到的三个数。"
+        }
+      ]
+    },
+    {
+      "key": "p08",
+      "title": "用同样的小段量三条纸带",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "用同样的小段量三条纸带",
+        "picture": "strip-units",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这三条彩带连在一起有多长？先看下面的量法。"
+        },
+        {
+          "say": "每个小格同样长。先对好彩带左端，不留空。"
+        },
+        {
+          "say": "第一条量到两个小格，第二条量到三个。"
+        },
+        {
+          "say": "先把二和三相加，连起前两条，就是五格长。"
+        },
+        {
+          "say": "第三条也占三个同样的小格，接到五后面。"
+        },
+        {
+          "say": "五再加三就是八，所以三条合起来八格长。"
+        },
+        {
+          "say": "每个小格都一样长，所以三条可以合起来量。"
+        },
+        {
+          "say": "在纸上另画三条带，沿同样小格量一量。"
+        }
+      ]
+    },
+    {
+      "key": "p19",
+      "title": "三串依次合起来",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "three-group-orchard",
+      "startImage": "game-background",
+      "script": [
+        {
+          "say": "三串果子依次落下，把它们装满两只篮子。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看左篮五个空格。开头我们先用左篮。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "第一串有两颗，左篮有地方，暂时不用换篮。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "中间会落地，把小车停在中间，接住果串。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "左篮填了两格，还空三个；右篮仍是空的。"
+        },
+        {
+          "say": "再接三颗装入左篮，合成五颗；右篮还可装四颗。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先照着示范练一步，下关的新条件自己试。"
+        },
+        {
+          "say": "这一串有几颗？数一下当前篮还空几个格。"
+        },
+        {
+          "say": "先看篮里空几格，再看果串落向哪边。"
+        },
+        {
+          "say": "果串一整串接。装不下就换另一只篮。"
+        },
+        {
+          "say": "两只篮子都装满了。把两边合起来数。"
+        },
+        {
+          "say": "左篮装五颗，右篮装四颗。请装满。"
+        },
+        {
+          "say": "左篮装四颗，右篮装三颗。请装满。"
+        },
+        {
+          "say": "左篮装五颗，右篮装三颗。请装满。"
+        }
+      ],
+      "gameAudio": {
+        "next": "p19-14",
+        "hint": "p19-15",
+        "help": "p19-16",
+        "praise": "p19-17",
+        "fruit-0": "p19-18",
+        "fruit-1": "p19-19",
+        "fruit-2": "p19-20"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p09",
+      "title": "看空格两边，再补数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "看空格两边，再补数",
+        "picture": "line-and-size",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看数线从零开始。每往右一格，就多一。"
+        },
+        {
+          "say": "三右边的空格，正好是五的前一格。"
+        },
+        {
+          "say": "从三接着数四、五，因此空格里放四。"
+        },
+        {
+          "say": "还有一个空在七和九中间。七后一格就是八。"
+        },
+        {
+          "say": "下面三排从左对齐，上六个、中七个、下八个。"
+        },
+        {
+          "say": "上排六比七少一，下排八比七多一。"
+        },
+        {
+          "say": "不等号尖的一头朝小数，大口朝大数。"
+        },
+        {
+          "say": "可以从九倒着读回零，再换几张数字卡请家人猜。"
+        }
+      ]
+    },
+    {
+      "key": "p10",
+      "title": "队伍少一个，要从队首重数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "队伍少一个，要从队首重数",
+        "picture": "ordinal-change",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "箭头指队首，从这个起头指着小旗数。"
+        },
+        {
+          "say": "上面有七面旗。橙旗排第六，蓝旗排最后。"
+        },
+        {
+          "say": "一共有七面说的是总数，第六只说橙旗的位置。"
+        },
+        {
+          "say": "中间斜划的一面，就是收走的第一面旗。"
+        },
+        {
+          "say": "下图队首那面才算一。收走的那面不再数。"
+        },
+        {
+          "say": "从箭头这一端再数，六面旗，橙旗排第五。"
+        },
+        {
+          "say": "旗的颜色没变，前面少一面，位置数就变了。"
+        },
+        {
+          "say": "若改收橙旗后面的蓝旗，想想橙旗还排第几。"
+        }
+      ]
+    },
+    {
+      "key": "p11",
+      "title": "有序排两个加数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "有序排两个加数",
+        "picture": "addition-table",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看这几行算式。先沿一条横行从左往右读。"
+        },
+        {
+          "say": "上行第二个加数都为二，第一项从一到二再到三。"
+        },
+        {
+          "say": "每往右换一格，只多添一个，和跟着多一。"
+        },
+        {
+          "say": "竖着看中间一列，第一个加数一直是二。"
+        },
+        {
+          "say": "第二个加数从二增加到三，再到四。"
+        },
+        {
+          "say": "看二加三，前一个二加二是四，再添一就是五。"
+        },
+        {
+          "say": "我们把算式排齐，就能靠相邻一格知道一个结果。"
+        },
+        {
+          "say": "请用一块圆片示意，为什么换了一格只多一个。"
+        }
+      ]
+    },
+    {
+      "key": "p12",
+      "title": "排减法，看哪一个量变了",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "排减法，看哪一个量变了",
+        "picture": "subtraction-table",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看这一横排，开头都是六，原来的总数相同。"
+        },
+        {
+          "say": "减的一、二、三越来越多，所以余数一次少一。"
+        },
+        {
+          "say": "例如六减一是五，再多拿一个，六减二就剩四。"
+        },
+        {
+          "say": "看竖着中间一列，都是减二，拿走量相同。"
+        },
+        {
+          "say": "起初从五到六，再到七，每次多一个。"
+        },
+        {
+          "say": "一开始多一个，又拿走同样多，余数就多一个。"
+        },
+        {
+          "say": "用眼前这一列算七减二：六减二有四，再多一是五。"
+        },
+        {
+          "say": "试找一道新减法，对大人说明是哪一个数在变。"
+        }
+      ]
+    },
+    {
+      "key": "p13",
+      "title": "比得数，先算式",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "比得数，先算式",
+        "picture": "compare-expressions",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看上排，左边四加二，右边是八。先算哪边？"
+        },
+        {
+          "say": "四和二合起来六，右边已有八，不用另算。"
+        },
+        {
+          "say": "六比八小，符号尖头向着六，大口向八。"
+        },
+        {
+          "say": "下排两边都有算式。左边八取三，还剩五。"
+        },
+        {
+          "say": "右边二加三，也得到五。两边一样多，写等号。"
+        },
+        {
+          "say": "比较的从来是算式的值，不只挑一个数字来比。"
+        },
+        {
+          "say": "把两边的结果都摆成同样小点，一一对齐核一遍。"
+        },
+        {
+          "say": "说出小于、大于或等于，再讲为什么。"
+        }
+      ]
+    },
+    {
+      "key": "p14",
+      "title": "每次多涂两格",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "每次多涂两格",
+        "picture": "paint-pattern",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "每张小板的格子同样大，看看每次变了几格。"
+        },
+        {
+          "say": "第一张空着。下一张新涂两格，得到两格。"
+        },
+        {
+          "say": "第三张保留以前的两格，又添两个才到四格。"
+        },
+        {
+          "say": "第四张仍在后面接两格，所以有六格。"
+        },
+        {
+          "say": "再一张也只多两格。六加二到八。"
+        },
+        {
+          "say": "用深色数原有，用浅色找这一回刚添的两格。"
+        },
+        {
+          "say": "不是每次都数成两个；增加两个，总数要重新说。"
+        },
+        {
+          "say": "请在纸上另画从一格开始、每次多两格的几张图。"
+        }
+      ]
+    },
+    {
+      "key": "p15",
+      "title": "同样的形状，代表同一个数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "同样的形状，代表同一个数",
+        "picture": "same-shape",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这两条式子藏了点数。相同的圆形一定用同一个数。"
+        },
+        {
+          "say": "两个圆相加是六。把六个点均匀分给两个圆。"
+        },
+        {
+          "say": "每个圆分三点，三加三刚好是六，所以圆代表三。"
+        },
+        {
+          "say": "第二式有一个菱形，减去一个圆，结果是二。"
+        },
+        {
+          "say": "圆是三，菱形里去掉三，留下二。"
+        },
+        {
+          "say": "把去掉的三点和剩下两点合回去，一共五点。"
+        },
+        {
+          "say": "所以菱形代表五。把五和三放回原式检查。"
+        },
+        {
+          "say": "和家人另摆两个同形，先讲清哪两个量一定相同。"
+        }
+      ]
+    },
+    {
+      "key": "p16",
+      "title": "看一幅图，能问不一样的问题",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "看一幅图，能问不一样的问题",
+        "picture": "story-review",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看上面同一幅图。左盒三枚，右盒四枚。"
+        },
+        {
+          "say": "若问一共多少，把两盒合起来，三加四得七。"
+        },
+        {
+          "say": "还可以问：一共七枚，左盒三枚，右盒有多少？"
+        },
+        {
+          "say": "在同一幅图先找到这七枚，再去掉已知的左边。"
+        },
+        {
+          "say": "右边剩四枚，写七减三等于四。图没换，问题换了。"
+        },
+        {
+          "say": "下面是另一件事。目标九枚，只收进五枚。"
+        },
+        {
+          "say": "空着的四格都要补，九减五等于四。"
+        },
+        {
+          "say": "请给大人另讲同一幅图的两种问法。"
+        }
+      ]
+    },
+    {
+      "key": "p16b",
+      "title": "换三道，先想再算",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "换三道，先想再算",
+        "picture": "oral-try",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这三道都是新题，图里只写了式子。"
+        },
+        {
+          "say": "先做最上面一步题。六加二，一共是多少？"
+        },
+        {
+          "say": "把你的第一个答案记在纸上，再看第二行。"
+        },
+        {
+          "say": "第二行开头八减四，先想这一步是多少。"
+        },
+        {
+          "say": "有了头一步的结果，再加三，别加在八上。"
+        },
+        {
+          "say": "第三行先两组相加。看清最后一个符号再算。"
+        },
+        {
+          "say": "先别翻页，三道都说给大人听，再对照下一页。"
+        }
+      ]
+    },
+    {
+      "key": "p16c",
+      "title": "对照三道题的中间数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "对照三道题的中间数",
+        "picture": "oral-check",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "刚那三道题，现在从上往下核对。"
+        },
+        {
+          "say": "最上面六添二得到八，这道只有一步。"
+        },
+        {
+          "say": "第二道八先取四，还剩四，四再添三是七。"
+        },
+        {
+          "say": "右边的四是这道的中间数，末尾七才是得数。"
+        },
+        {
+          "say": "第三道两添五先有七，再取三，最后四。"
+        },
+        {
+          "say": "第二道和第三道都有两个运算符，但先后不同。"
+        },
+        {
+          "say": "若有一步对不上，重新指算式再说给大人听。"
+        }
+      ]
+    },
+    {
+      "key": "p17",
+      "title": "回顾与自评",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "回顾与自评",
+        "picture": "recap",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两步题先做左边两个数的运算，记住中间数。"
+        },
+        {
+          "say": "接着用中间数做后一步。添向右，去向左。"
+        },
+        {
+          "say": "竖行横行找对方向。比算式时先算两边的值。"
+        },
+        {
+          "say": "指这条数线说：先退几格，再进几格？"
+        },
+        {
+          "say": "请对照自己的纸记录：会数、会算、说清理由。"
+        },
+        {
+          "say": "听家人提一个建议，再改画或重说其中一步。"
+        },
+        {
+          "say": "另找一个带数字的地名，跟家人分享你发现的数字。"
+        },
+        {
+          "say": "这些纸笔和分享，要请听见或看见的人来记录。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "title": "换一组图来练",
+      "type": "quiz",
+      "intro": [
+        "听问题，再用图找根据。"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "红点出发，先看上面箭头，再看下面箭头。哪道式？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "四开头，先往右三格到七，再向左两格到五。",
+          "skill": "依两段方向和步数反推混合算式",
+          "visual": {
+            "kind": "asset",
+            "image": "q-chain",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "q-op-1",
+                "alt": "题图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "q-op-2",
+                "alt": "题图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "q-op-3",
+                "alt": "题图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question": "用同样大的小格量。三条纸带合起来是几格长？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "三条长二格、四格和三格，先合成六，再添三到九。",
+          "skill": "相同单位三段连续合量",
+          "visual": {
+            "kind": "asset",
+            "image": "q-strip",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-7",
+                "alt": "题图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-9",
+                "alt": "题图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-8",
+                "alt": "题图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question": "照这样往下涂，下一张共有几格涂好了？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "一到三多二，三到五也多二，五后再涂两格就是七。",
+          "skill": "从涂格差找递增规律并预测",
+          "visual": {
+            "kind": "asset",
+            "image": "q-pattern",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-6",
+                "alt": "题图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-8",
+                "alt": "题图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-7",
+                "alt": "题图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q4",
+          "question": "算一算，两边中间应该放哪个符号？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "九减五得四，三加二得五，四小于五。",
+          "skill": "分别算两式并比较值",
+          "visual": {
+            "kind": "asset",
+            "image": "q-compare",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "q-cmp-1",
+                "alt": "题图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "q-cmp-2",
+                "alt": "题图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "q-cmp-3",
+                "alt": "题图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q5",
+          "question": "从左边数，划掉的那枚不数。蓝印排第几？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "划掉左边第一枚后，五枚绿印之后就是蓝印，排第六。",
+          "skill": "重数去一后的位置数",
+          "visual": {
+            "kind": "asset",
+            "image": "q-order",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-5",
+                "alt": "题图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-6",
+                "alt": "题图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-7",
+                "alt": "题图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q6",
+          "question": "同样的方框表示同一个数。圆形表示几？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "两个相同方框合成八，每个是四。圆减四剩一，圆就是五。",
+          "skill": "用同形同值和一步逆关系求数",
+          "visual": {
+            "kind": "asset",
+            "image": "q-symbol",
+            "alt": "图形算式"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-6",
+                "alt": "图形算式"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-8",
+                "alt": "图形算式"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-5",
+                "alt": "图形算式"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,934 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "记录我的一天",
+  "description": "先读整时与半时，再把日常事件和时刻一一对应。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/instructor.png",
+      "color": "#386c56",
+      "persona": "用真实钟面证据引导孩子读时间。"
+    }
+  },
+  "images": {
+    "seven": {
+      "file": "assets/seven.png"
+    },
+    "nine": {
+      "file": "assets/nine.png"
+    },
+    "five": {
+      "file": "assets/five.png"
+    },
+    "five-half": {
+      "file": "assets/five-half.png"
+    },
+    "eight-half": {
+      "file": "assets/eight-half.png"
+    },
+    "eleven-half": {
+      "file": "assets/eleven-half.png"
+    },
+    "four-half": {
+      "file": "assets/four-half.png"
+    },
+    "six": {
+      "file": "assets/six.png"
+    },
+    "clock-parts": {
+      "file": "assets/clock-parts.png"
+    },
+    "clock-pair": {
+      "file": "assets/clock-pair.png"
+    },
+    "day-story": {
+      "file": "assets/day-story.png"
+    },
+    "cover-clock": {
+      "file": "assets/cover-clock.png"
+    },
+    "cover-diary": {
+      "file": "assets/cover-diary.png"
+    },
+    "pond": {
+      "file": "assets/pond.png"
+    },
+    "workroom": {
+      "file": "assets/workroom.png"
+    },
+    "boat": {
+      "file": "assets/boat.png"
+    },
+    "boat-active": {
+      "file": "assets/boat-active.png"
+    },
+    "event-breakfast": {
+      "file": "assets/event-breakfast.png"
+    },
+    "event-reading": {
+      "file": "assets/event-reading.png"
+    },
+    "event-watering": {
+      "file": "assets/event-watering.png"
+    },
+    "event-music": {
+      "file": "assets/event-music.png"
+    },
+    "event-snack": {
+      "file": "assets/event-snack.png"
+    },
+    "event-phone": {
+      "file": "assets/event-phone.png"
+    },
+    "day-order": {
+      "file": "assets/day-order.png"
+    },
+    "minute-tip": {
+      "file": "assets/minute-tip.png"
+    },
+    "hour-tip": {
+      "file": "assets/hour-tip.png"
+    },
+    "clock-mark": {
+      "file": "assets/clock-mark.png"
+    },
+    "number-11": {
+      "file": "assets/number-11.png"
+    },
+    "order-reversed": {
+      "file": "assets/order-reversed.png"
+    },
+    "order-mixed": {
+      "file": "assets/order-mixed.png"
+    },
+    "day-order-neutral": {
+      "file": "assets/day-order-neutral.png"
+    },
+    "ten": {
+      "file": "assets/ten.png"
+    },
+    "three": {
+      "file": "assets/three.png"
+    },
+    "ten-half": {
+      "file": "assets/ten-half.png"
+    },
+    "two": {
+      "file": "assets/two.png"
+    },
+    "one-half": {
+      "file": "assets/one-half.png"
+    },
+    "two-half": {
+      "file": "assets/two-half.png"
+    },
+    "three-half": {
+      "file": "assets/three-half.png"
+    },
+    "seven-half": {
+      "file": "assets/seven-half.png"
+    },
+    "number-10": {
+      "file": "assets/number-10.png"
+    },
+    "number-9": {
+      "file": "assets/number-9.png"
+    },
+    "event-music-plain": {
+      "file": "assets/crop-music.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "parts",
+      "type": "slide",
+      "title": "钟面上两根针",
+      "template": "picture-points",
+      "data": {
+        "title": "钟面上两根针",
+        "picture": "clock-parts",
+        "points": [
+          "看整个钟面",
+          "分针长又细",
+          "时针短又粗"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                16,
+                105,
+                783,
+                443
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                810,
+                110,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                810,
+                249,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                810,
+                388,
+                169,
+                119
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "约好和姥姥视频，怎么看钟知道什么时候到？"
+        },
+        {
+          "say": "看看图中这个钟面。有两根针从中间出发。"
+        },
+        {
+          "say": "上面是十二，下面是六。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看伸得更远的那根针。它比较细，叫分针。"
+        },
+        {
+          "say": "认钟面时，先追这根长针的尖。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "再找伸得没那么远的针。它比较粗，叫时针。"
+        },
+        {
+          "say": "找针靠长短和粗细，颜色相同也能认。"
+        }
+      ]
+    },
+    {
+      "key": "whole-half",
+      "type": "slide",
+      "title": "几时和几时半",
+      "template": "picture-points",
+      "data": {
+        "title": "几时和几时半",
+        "picture": "clock-pair",
+        "points": [
+          "先读左钟",
+          "再读右钟",
+          "比较两根针"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                16,
+                105,
+                783,
+                443
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                810,
+                110,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                810,
+                249,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                810,
+                388,
+                169,
+                119
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "两张钟的长针位置不同。先读左边。"
+        },
+        {
+          "say": "左边长针指十二，是整时。"
+        },
+        {
+          "say": "左钟的短针对着五，所以是五时。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看右边。分针指六，表示半小时。"
+        },
+        {
+          "say": "短针过了五，还不到六。这是五时半。"
+        },
+        {
+          "say": "半时找短针刚走过的数，别读前面那个数。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "两个钟都是从五时开始数。时针也跟着慢慢走。"
+        },
+        {
+          "say": "先由长针定整时或半时，再由短针定几时。"
+        }
+      ]
+    },
+    {
+      "key": "listen-clock",
+      "type": "interactive",
+      "title": "吹泡泡找钟面",
+      "widgetType": "listen-clock",
+      "page": "listen-clock",
+      "startImage": "cover-clock",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "seven": "listen-clock-12",
+        "nine": "listen-clock-13",
+        "five": "listen-clock-14",
+        "five-half": "listen-clock-15",
+        "eight-half": "listen-clock-16",
+        "eleven-half": "listen-clock-17",
+        "hint": "listen-clock-18",
+        "retry": "listen-clock-19",
+        "praise": "listen-clock-20"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "听见七时，先找长针指十二的钟面。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "图上短针还要指七，才是七时。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "挪动小艇，瞄准那张钟面，再放泡泡。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "长针定整时还是半时，短针定几点。"
+        },
+        {
+          "say": "换你。先听时刻，再动小艇，最后发泡泡。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "七时。"
+        },
+        {
+          "say": "九时。"
+        },
+        {
+          "say": "五时。"
+        },
+        {
+          "say": "五时半。"
+        },
+        {
+          "say": "八时半。"
+        },
+        {
+          "say": "十一时半。"
+        },
+        {
+          "say": "再听时刻，先找长针指哪里。"
+        },
+        {
+          "say": "整时看十二，半时看六。再看短针。"
+        },
+        {
+          "say": "听到的时刻和钟面对上了。"
+        }
+      ]
+    },
+    {
+      "key": "record",
+      "type": "slide",
+      "title": "给一天画一份记录",
+      "template": "picture-points",
+      "data": {
+        "title": "给一天画一份记录",
+        "picture": "day-story",
+        "points": [
+          "发生了什么",
+          "什么时候",
+          "按先后记"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                16,
+                105,
+                783,
+                443
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                810,
+                110,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                810,
+                249,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                810,
+                388,
+                169,
+                119
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "小乔想把今天值得记的事讲给家人听。"
+        },
+        {
+          "say": "看第一格，她在吃早饭。先画下吃饭这件事。"
+        },
+        {
+          "say": "每一格只放一件事，别人比较好看明白。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "早饭在早上七时，长针指十二，短针指七。"
+        },
+        {
+          "say": "她把这个钟画在早饭图旁。时间就对上了。"
+        },
+        {
+          "say": "下一格是下午四时半浇花。长针指六。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "先吃早饭，后浇花。四比七小，也要看上午下午。"
+        },
+        {
+          "say": "你可以选自己想记的事。安排和小乔不同也可以。"
+        }
+      ]
+    },
+    {
+      "key": "diary-depot",
+      "type": "interactive",
+      "title": "把活动送到对应时刻",
+      "widgetType": "diary-depot",
+      "page": "diary-depot",
+      "startImage": "cover-diary",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "diary-depot-12",
+        "hint": "diary-depot-13",
+        "retry": "diary-depot-14",
+        "praise": "diary-depot-15"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看看活动卡上的时刻，说的是人物什么时候做的事。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "有两张钟面。看长针，再读短针，一张张比较。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按方向绕到活动卡后面，把它推向同一时刻。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "图上食物说明做什么，时间说明什么时候。"
+        },
+        {
+          "say": "换你。把每件事送到对应钟面，再看配对。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "把活动推到同一时刻的钟面旁。"
+        },
+        {
+          "say": "先读卡上的时刻，再比两根针。"
+        },
+        {
+          "say": "绕到活动卡后面，再朝匹配钟面推。"
+        },
+        {
+          "say": "这件事和钟面的时刻对上了。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "type": "quiz",
+      "title": "读时间，记事情",
+      "intro": [
+        "先听题，再看钟面。",
+        "每次选一张图。"
+      ],
+      "questions": [
+        {
+          "id": "day-1",
+          "question": "图中短又粗的是哪根针？",
+          "visual": {
+            "kind": "asset",
+            "image": "clock-parts",
+            "alt": "钟面或活动图"
+          },
+          "options": {
+            "A": {
+              "label": "长细针",
+              "visual": {
+                "kind": "asset",
+                "image": "minute-tip",
+                "alt": "长细针"
+              }
+            },
+            "B": {
+              "label": "短粗针",
+              "visual": {
+                "kind": "asset",
+                "image": "hour-tip",
+                "alt": "短粗针"
+              }
+            },
+            "C": {
+              "label": "钟面刻度",
+              "visual": {
+                "kind": "asset",
+                "image": "clock-mark",
+                "alt": "钟面刻度"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "区分时针和分针",
+          "analysis": "伸得短又画得粗的是时针。"
+        },
+        {
+          "id": "day-2",
+          "question": "哪个钟面表示十时？",
+          "visual": {
+            "kind": "asset",
+            "image": "clock-parts",
+            "alt": "钟面或活动图"
+          },
+          "options": {
+            "A": {
+              "label": "十时钟面",
+              "visual": {
+                "kind": "asset",
+                "image": "ten",
+                "alt": "十时钟面"
+              }
+            },
+            "B": {
+              "label": "三时钟面",
+              "visual": {
+                "kind": "asset",
+                "image": "three",
+                "alt": "三时钟面"
+              }
+            },
+            "C": {
+              "label": "十时半钟面",
+              "visual": {
+                "kind": "asset",
+                "image": "ten-half",
+                "alt": "十时半钟面"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "读整时",
+          "analysis": "长针对十二，短针对十，是十时。"
+        },
+        {
+          "id": "day-3",
+          "question": "哪个钟面表示两时半？",
+          "visual": {
+            "kind": "asset",
+            "image": "clock-parts",
+            "alt": "钟面或活动图"
+          },
+          "options": {
+            "A": {
+              "label": "两时钟面",
+              "visual": {
+                "kind": "asset",
+                "image": "two",
+                "alt": "两时钟面"
+              }
+            },
+            "B": {
+              "label": "一时半钟面",
+              "visual": {
+                "kind": "asset",
+                "image": "one-half",
+                "alt": "一时半钟面"
+              }
+            },
+            "C": {
+              "label": "两时半钟面",
+              "visual": {
+                "kind": "asset",
+                "image": "two-half",
+                "alt": "两时半钟面"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "读半时",
+          "analysis": "分针到六，时针走过二，还没有到三。"
+        },
+        {
+          "id": "day-4",
+          "question": "图里的时针刚过几？",
+          "visual": {
+            "kind": "asset",
+            "image": "ten-half",
+            "alt": "十时半钟面"
+          },
+          "options": {
+            "A": {
+              "label": "十一",
+              "visual": {
+                "kind": "asset",
+                "image": "number-11",
+                "alt": "十一"
+              }
+            },
+            "B": {
+              "label": "十",
+              "visual": {
+                "kind": "asset",
+                "image": "number-10",
+                "alt": "十"
+              }
+            },
+            "C": {
+              "label": "九",
+              "visual": {
+                "kind": "asset",
+                "image": "number-9",
+                "alt": "九"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "辨认半时时针经过数字",
+          "analysis": "短针在十和十一之间，刚过十。"
+        },
+        {
+          "id": "day-5",
+          "question": "她在下午三时半弹琴。哪个钟面配这件事？",
+          "visual": {
+            "kind": "asset",
+            "image": "event-music-plain",
+            "alt": "弹琴"
+          },
+          "options": {
+            "A": {
+              "label": "三时半钟面",
+              "visual": {
+                "kind": "asset",
+                "image": "three-half",
+                "alt": "三时半钟面"
+              }
+            },
+            "B": {
+              "label": "七时半钟面",
+              "visual": {
+                "kind": "asset",
+                "image": "seven-half",
+                "alt": "七时半钟面"
+              }
+            },
+            "C": {
+              "label": "三时钟面",
+              "visual": {
+                "kind": "asset",
+                "image": "three",
+                "alt": "三时钟面"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "把生活事件与时刻对应",
+          "analysis": "图中是在弹琴。长针指六，短针刚过三。"
+        },
+        {
+          "id": "day-6",
+          "question": "上午弹琴，下午吃点心。哪张记录排对了？",
+          "visual": {
+            "kind": "asset",
+            "image": "day-order-neutral",
+            "alt": "钟面或活动图"
+          },
+          "options": {
+            "A": {
+              "label": "点心在前，弹琴在后",
+              "visual": {
+                "kind": "asset",
+                "image": "order-reversed",
+                "alt": "点心在前，弹琴在后"
+              }
+            },
+            "B": {
+              "label": "弹琴配下午，点心配上午",
+              "visual": {
+                "kind": "asset",
+                "image": "order-mixed",
+                "alt": "弹琴配下午，点心配上午"
+              }
+            },
+            "C": {
+              "label": "弹琴在前，点心在后",
+              "visual": {
+                "kind": "asset",
+                "image": "day-order",
+                "alt": "弹琴在前，点心在后"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "依时间先后整理记录",
+          "analysis": "上午弹琴在前，下午吃点心在后。"
+        }
+      ]
+    },
+    {
+      "key": "home",
+      "type": "slide",
+      "title": "把自己的事记下来",
+      "template": "picture-points",
+      "data": {
+        "title": "把自己的事记下来",
+        "picture": "day-story",
+        "points": [
+          "先读分针",
+          "再读时针",
+          "记给家人看"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                16,
+                105,
+                783,
+                443
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                810,
+                110,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                810,
+                249,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                810,
+                388,
+                169,
+                119
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "我们从两根针上读出时刻。先找到分针。"
+        },
+        {
+          "say": "指十二是整时，指六是半时。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再看看短针。整时它正对一个数。"
+        },
+        {
+          "say": "半时它在两个数之间。读刚走过的那个数。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "下课后找纸，记三件你今天真的做过的事。"
+        },
+        {
+          "say": "每件都画上时刻。先发生的放前面。"
+        },
+        {
+          "say": "把图拿给家人看看，说说你为什么选这几件。"
+        }
+      ]
+    }
+  ]
+}

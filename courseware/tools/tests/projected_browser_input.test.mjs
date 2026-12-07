@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createContext, runInContext } from 'node:vm';
-import { clickProjectedBrowserInput, projectBrowserInput } from '../projected_browser_input.mjs';
+import { clickProjectedBrowserInput, projectBrowserInput, projectVerticalDragEndpoint } from '../projected_browser_input.mjs';
 
 const defaultStyle = {
   width: '1280px', height: '720px', boxSizing: 'content-box', visibility: 'visible',
@@ -160,4 +160,19 @@ test('checks the hit again after hover and declines to click a shifted target', 
   };
   await assert.rejects(clickProjectedBrowserInput(page, root.frame, locatorFor(root)), /moved during hover/);
   assert.deepEqual(page.events.map(event => event[0]), ['move']);
+});
+
+test('keeps guided drag endpoint in each nested frame coordinate system', () => {
+  const projection = { layers: [
+    { point: { x: 190, y: 615 }, viewport: { width: 1280, height: 720 } },
+    { point: { x: 80.66666666666667, y: 202 }, viewport: { width: 640, height: 300 },
+      contentBox: { left: 30, top: 38, width: 341.3333333333333, height: 192 } },
+    { point: { x: 80.66666666666667, y: 262 }, viewport: { width: 640, height: 360 },
+      contentBox: { left: 0, top: 60, width: 640, height: 300 } },
+  ] };
+  const frames = projection.layers.slice(1).map(({ contentBox }) => ({ visibleContentBox: contentBox }));
+  assert.deepEqual(projectVerticalDragEndpoint(projection, frames, 90), { x: 80.66666666666667, y: 286 });
+  const clipped = [{ visibleContentBox: { ...frames[0].visibleContentBox, height: 185 } }, frames[1]];
+  assert.throws(() => projectVerticalDragEndpoint(projection, clipped, 90), /exits a visible frame/);
+  assert.throws(() => projectVerticalDragEndpoint(projection, frames, 120), /exits a visible frame/);
 });

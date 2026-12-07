@@ -1,0 +1,239 @@
+{
+  "schemaVersion": "mira.courseware.retained-composite-cover-evidence.v1",
+  "legacyAuthority": {
+    "path": "courseware/lessons/pep-54-chinese-g1-upper-chinese-garden-six-adapt-v5/art-source/legacy-asset-sources.json",
+    "sha256": "a020b9177ec322118da0ef3243c1a8dd6c5b4ce408bacf4e63f9f8c579bfedce"
+  },
+  "legacyPromptPlan": {
+    "path": "courseware/lessons/pep-54-chinese-g1-upper-chinese-garden-six-adapt-v5/art-source/legacy-imagegen-plan.json",
+    "sha256": "2c9acab17c1fb3a54a80ebe2971dff3e53e543bb3e78c5d6057c8d545c0013aa"
+  },
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "svgRasterizer": "sips-316",
+    "pillow": "13.0.0"
+  },
+  "replayPipeline": "sips SVG to RGBA then Pillow alpha_composite then Lanczos resize to the preserved output size",
+  "records": [
+    {
+      "key": "garden-bubble-start",
+      "originalPng": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-chinese-garden-six-adapt-v5/art-source/garden-bubble-start.png",
+        "sha256": "8e9f68c6afeeffa095e99f0ea274954dede273d0a23b8f1e57c760b9c4fd2521"
+      },
+      "originalSvg": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-chinese-garden-six-adapt-v5/art-source/garden-bubble-start-lettering.svg",
+        "sha256": "04c1255c3562bb875a87503cbff32731889343773ccd407f4c0627e4fd56cc14"
+      },
+      "preservedFinal": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-chinese-garden-six-adapt-v5/assets/illustrations/garden-bubble-start.png",
+        "sha256": "deb495ad9fa02c2172bd3d7e3cc07c323506ba6da1274ace49efec5b15a1d283"
+      },
+      "originalExport": {
+        "format": "PNG RGB",
+        "size": [
+          1120,
+          630
+        ],
+        "bytes": 778953,
+        "operation": "原尺寸叠加 SVG 声母字形，再等比 Lanczos 缩小，完整保留画幅",
+        "overlay": {
+          "file": "assets/illustrations/source/garden-bubble-start-lettering.svg",
+          "sha256": "04c1255c3562bb875a87503cbff32731889343773ccd407f4c0627e4fd56cc14",
+          "coordinateSpace": [
+            1672,
+            941
+          ],
+          "font": "Arial Unicode",
+          "fontFileSha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec",
+          "labels": [
+            {
+              "text": "n",
+              "targetAsset": "initial-n",
+              "platePixels": [
+                523,
+                164,
+                773,
+                422
+              ],
+              "inkBoundsPixels": [
+                602.588,
+                236.037,
+                693.413,
+                349.962
+              ]
+            },
+            {
+              "text": "l",
+              "targetAsset": "initial-l",
+              "platePixels": [
+                899,
+                164,
+                1149,
+                423
+              ],
+              "inkBoundsPixels": [
+                1014.55,
+                216.535,
+                1033.45,
+                370.465
+              ]
+            }
+          ]
+        }
+      },
+      "providerEvidence": {
+        "generationId": "exec-230b88b2-34f2-4cc5-882b-50f3f2969114",
+        "originPath": "/Users/sqcopenclaw/.codex/generated_images/01a1c01e-a93e-7483-bc3d-f200aa7be022/exec-230b88b2-34f2-4cc5-882b-50f3f2969114.png",
+        "intakeSha256": "143c59c62397f4d73ab0b76b2213d5071edde2a3b72b84221ea3e49799986593",
+        "reference": {
+          "role": "river scene reference",
+          "source": "assets/illustrations/source/bubble-backdrop.png",
+          "sourceSha256": "c84b5437f4298b725b5c2198b8aeea6ad08bca070948aa69b157f74f0a74c405"
+        },
+        "additionalReferences": [
+          {
+            "role": "boat design reference",
+            "source": "assets/illustrations/source/bubble-boat.png",
+            "sourceSha256": "6309486454d40184cb0a86218dd02b55e8be68ecbcd13f75f0570f0dedf402fa"
+          }
+        ]
+      },
+      "sourceProviderPathCurrentSha256": "8e9f68c6afeeffa095e99f0ea274954dede273d0a23b8f1e57c760b9c4fd2521",
+      "replay": {
+        "exactPixels": false,
+        "differenceBounds": [
+          401,
+          144,
+          695,
+          249
+        ],
+        "channelMaxAbsoluteDifference": [
+          10,
+          8,
+          6
+        ]
+      }
+    },
+    {
+      "key": "garden-depot-start",
+      "originalPng": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-chinese-garden-six-adapt-v5/art-source/garden-depot-start.png",
+        "sha256": "0fec29053350e8f8fdf32b6905887692d05aad96115711267ba76e9b49a88957"
+      },
+      "originalSvg": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-chinese-garden-six-adapt-v5/art-source/garden-depot-start-lettering.svg",
+        "sha256": "dd9c4b6a0b2ec875ef217adceff2bf96d1a1366fc8d19a3616db7eeec4399651"
+      },
+      "preservedFinal": {
+        "path": "courseware/lessons/pep-54-chinese-g1-upper-chinese-garden-six-adapt-v5/assets/illustrations/garden-depot-start.png",
+        "sha256": "06068e989347adcfd3ea313542d6aa04cda9353b7c1b29a0d6dcbeb5c78866e8"
+      },
+      "originalExport": {
+        "format": "PNG RGB",
+        "size": [
+          1120,
+          630
+        ],
+        "bytes": 821470,
+        "operation": "原尺寸叠加正式字卡与托盘的 SVG 路径，再等比 Lanczos 缩小，完整保留画幅",
+        "overlay": {
+          "file": "assets/illustrations/source/garden-depot-start-lettering.svg",
+          "sha256": "dd9c4b6a0b2ec875ef217adceff2bf96d1a1366fc8d19a3616db7eeec4399651",
+          "coordinateSpace": [
+            1672,
+            941
+          ],
+          "labels": [
+            {
+              "text": "松",
+              "targetAsset": "radical-song",
+              "source": "assets/code/source/radical-song.svg",
+              "sourceSha256": "42e44e45ae417c9b2581dc572f61a84b762cd820b226ef56490d43c75cab4dc8",
+              "platePixels": [
+                743,
+                333,
+                963,
+                556
+              ],
+              "inkBoundsPixels": [
+                782.0,
+                374.852,
+                924.0,
+                514.148
+              ]
+            },
+            {
+              "text": "木字旁",
+              "targetAsset": "dock-mu",
+              "source": "assets/code/source/dock-mu.svg",
+              "sourceSha256": "1f57edfd095d7e184c6271bc56f554ce79f5cc235b8c59604c77725220182cfb",
+              "platePixels": [
+                1034,
+                226,
+                1315,
+                458
+              ],
+              "inkBoundsPixels": [
+                1105.719,
+                263.5,
+                1243.281,
+                420.5
+              ]
+            },
+            {
+              "text": "草字头",
+              "targetAsset": "dock-cao",
+              "source": "assets/code/source/dock-cao.svg",
+              "sourceSha256": "f61b77face3ecb5e733c12725e7c2018cfef3bbd88bc4659647f9b8d12ad3a14",
+              "platePixels": [
+                1034,
+                516,
+                1316,
+                755
+              ],
+              "inkBoundsPixels": [
+                1096.5,
+                599.24,
+                1253.5,
+                671.76
+              ]
+            }
+          ]
+        }
+      },
+      "providerEvidence": {
+        "generationId": "exec-002a7e44-e5f4-4a68-9ee1-2e66be00d92a",
+        "originPath": "/Users/sqcopenclaw/.codex/generated_images/01a1c01e-a93e-7483-bc3d-f200aa7be022/exec-002a7e44-e5f4-4a68-9ee1-2e66be00d92a.png",
+        "intakeSha256": "fd031276e1cdff6679bcdd759bc1298f738d4b0fe34309a43f93c25c43dd9c0c",
+        "reference": {
+          "role": "depot floor reference",
+          "source": "assets/illustrations/source/depot-backdrop.png",
+          "sourceSha256": "450cccbd4e2e5c0c725207609d10e57500aec592e9cecd77c711c0eafae70c86"
+        },
+        "additionalReferences": [
+          {
+            "role": "cart design reference",
+            "source": "assets/illustrations/source/depot-cart.png",
+            "sourceSha256": "26a19a5b2f2e0f72c830d997a1e40e75844858346b8237928029ca266bc6ecc4"
+          }
+        ]
+      },
+      "sourceProviderPathCurrentSha256": "0fec29053350e8f8fdf32b6905887692d05aad96115711267ba76e9b49a88957",
+      "replay": {
+        "exactPixels": false,
+        "differenceBounds": [
+          523,
+          174,
+          841,
+          453
+        ],
+        "channelMaxAbsoluteDifference": [
+          12,
+          8,
+          8
+        ]
+      }
+    }
+  ]
+}

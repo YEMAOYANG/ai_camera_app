@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import vm from 'node:vm';
-import { installTeachingCapture, replayResultAudioEvidence, resultAudioEvidenceSha256, summarizeDemoRecording,
+import { bindFollowingResultClip, installTeachingCapture, replayResultAudioEvidence, resultAudioEvidenceSha256, summarizeDemoRecording,
   summarizeResultAudioEvidence } from '../prepublish_gateway_preview.mjs';
 import { chromium } from '../../../student-web/node_modules/playwright/index.mjs';
 import { browserFixtureOptions, launchBrowserFixture } from './browser_test_support.mjs';
@@ -54,6 +54,27 @@ function contractFixture() {
     recognizableResult: frame.phase === 'after' }));
   return f;
 }
+
+test('the formal receipt retains only the uniquely observed, naturally ended following clip', () => {
+  const { capture, evidence } = contractFixture();
+  const origin = 100;
+  capture.frames[0].captureCompletedEpochMs = evidence.order.firstSuccessEpochMs - 12.5;
+  capture.clock = { audio: { timeOriginMs: origin } };
+  capture.observedEvidence = evidence;
+  const recording = { actionId: capture.actionId, followingPath: capture.audioPath, followingSha256: capture.sha256 };
+  const clip = { audioPath: capture.audioPath, trustedPlaying: true, muted: false, playbackRate: 1,
+    startedMs: capture.startedEpochMs - origin, endedMs: 1100 - origin };
+  assert.deepEqual(bindFollowingResultClip([clip], recording, capture, origin), clip);
+  assert.equal(bindFollowingResultClip([clip, clip], recording, capture, origin), null);
+  assert.equal(bindFollowingResultClip([clip], recording, capture, origin + 1), null);
+  assert.equal(bindFollowingResultClip([clip], { ...recording, followingSha256: source('8') }, capture, origin), null);
+  for (const bad of [{ endedMs: null }, { endedMs: 930 }, { startedMs: 901 }, { trustedPlaying: false },
+    { muted: true }, { interrupted: true }, { error: 'media-error' }]) {
+    assert.equal(bindFollowingResultClip([{ ...clip, ...bad }], recording, capture, origin), null);
+  }
+  capture.observedEvidence.frameIdentity.current = false;
+  assert.equal(bindFollowingResultClip([clip], recording, capture, origin), null);
+});
 
 test('explicit contract support keeps the stale before image false and labels the drawn-before-speech conclusion as inferred', () => {
   const f = contractFixture(), result = summarizeResultAudioEvidence(f.capture, f.evidence, f.approval);

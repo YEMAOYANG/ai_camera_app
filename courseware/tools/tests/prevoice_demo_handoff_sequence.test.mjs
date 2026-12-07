@@ -63,3 +63,43 @@ test('wrong original source, scene, order, frame and relabelled result fail',()=
     change(sequence,expected);assert.throws(()=>validateDemoHandoffSequence(sequence,expected));
   }
 });
+
+test('an opted-in trusted Start compares the complete live learner world, preserving the teacher world',()=>{
+  const {sequence,authored}=fixture();
+  const world=JSON.stringify({targets:[3,8,4],velocity:0,time:0,used:[]});
+  const baseline={...structuredClone(sequence.handoffRendered),epochMs:1000014,
+    worldJson:world,worldSha256:hash(world)};
+  delete baseline.observedAnimationFrames;
+  baseline.status.levelMisses=0;
+  const mode='trusted-public-start';
+  sequence.freshLearnerStart={mode,click:{trusted:true,ms:13},state:baseline,
+    rendered:{...structuredClone(baseline),epochMs:1000018,observedAnimationFrames:2},
+    window:{sceneId:authored.sceneId,sourceContentSha256:authored.sourceContentSha256,
+      frameIdentity:sequence.frameIdentity,gameIdentityStable:true,startEpochMs:1000014,endEpochMs:1000018},
+    target:{visible:{width:44,height:44},samplePointsHit:true},
+    playfield:{visible:{width:240,height:135},samplePointsHit:true}};
+  const after=sequence.commands[2].after;
+  Object.assign(after,{worldJson:world,worldSha256:hash(world)});
+  after.status.levelMisses=0;
+  const down={type:'pointerdown',trusted:true,pointerType:'touch',ms:10};
+  const up={type:'pointerup',trusted:true,pointerType:'touch',ms:12};
+  const setup={down,up,events:[down,up],before:{status:{state:'ready'}}};
+  assert.notEqual(sequence.commands[0].after.worldSha256,after.worldSha256);
+  assert.equal(validateDemoHandoffSequence(sequence,authored,mode,setup),true);
+  assert.throws(()=>validateDemoHandoffSequence(sequence,authored));
+  for(const edit of [
+    s=>s.freshLearnerStart.click.trusted=false,
+    s=>s.freshLearnerStart.click.ms=9,
+    s=>s.freshLearnerStart.window.sourceContentSha256='c'.repeat(64),
+    s=>s.freshLearnerStart.state.frameIdentity={...s.frameIdentity,documentToken:'other'},
+    s=>delete s.freshLearnerStart,
+    ...[{targets:[8,3,4]},{velocity:1},{time:1}].map(change=>s=>{
+      const handoff=s.commands[2].after;
+      handoff.worldJson=JSON.stringify({...JSON.parse(world),...change});
+      handoff.worldSha256=hash(handoff.worldJson);
+    }),
+  ]){
+    const broken=structuredClone(sequence);
+    edit(broken);assert.throws(()=>validateDemoHandoffSequence(broken,authored,mode,setup));
+  }
+});

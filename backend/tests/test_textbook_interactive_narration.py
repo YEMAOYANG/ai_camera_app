@@ -116,6 +116,74 @@ assert.equal(clips.length,5);
         with self.assertRaises(ValueError):
             without_audio_helper(earlier.replace("previous.pause();", "", 1))
 
+    @unittest.skipUnless(shutil.which("node"), "Node is required for the asynchronous audio behaviour check")
+    def test_courseware_coalesces_active_duplicate_without_losing_the_pending_or_explicit_replay(self):
+        urls = {"find-cat": "/api/classroom-media/room-1/media/a.wav",
+                "try-again": "/api/classroom-media/room-1/media/b.wav"}
+        bound = bind_interactive_audio(activity(), urls, "room-1", source_media=True, coalesce_repeats=True)
+        self.assertEqual(bind_interactive_audio(bound, urls, "room-1", source_media=True), bound)
+        self.assertEqual(without_audio_helper(bound, source_media=True), activity())
+        code = bound.split('<script id="mira-pre-recorded-audio">', 1)[1].split("</script>", 1)[0]
+        scenario = """
+const assert=require('node:assert/strict'), events=[], clips=[], handlers={};
+global.parent={}; global.document={documentElement:{dataset:{}}};
+global.CustomEvent=class{constructor(_,init){this.detail=init.detail;}};
+global.window={dispatchEvent:e=>events.push(e.detail),addEventListener:(type,fn)=>handlers[type]=fn};
+global.Audio=class{
+  constructor(url){this.url=url;this.currentTime=0;this.pauses=0;clips.push(this);}
+  play(){return new Promise(resolve=>{this.start=resolve;});}
+  pause(){this.pauses++;}
+};
+PLACE_GENERATED_HELPER
+const visible=(value,source=parent)=>handlers.message({source,data:{type:'MIRA_NARRATION_VISIBILITY',visible:value}});
+const states=(id,status)=>events.filter(event=>event.cueId===id&&event.status===status).length;
+(async()=>{
+  visible(true);
+  const playing=window.miraNarrate('find-cat');
+  const hint=clips[0];
+  await window.miraNarrate('find-cat');
+  assert.equal(clips.length,1);
+  hint.start(); await playing;
+  assert.equal(states('find-cat','playing'),1);
+  hint.currentTime=4.58;
+  await window.miraNarrate('try-again');
+  await window.miraNarrate('find-cat');
+  assert.equal(clips.length,1);
+  assert.equal(hint.pauses,0);
+  assert.equal(hint.currentTime,4.58);
+  hint.currentTime=4.64;hint.onended();
+  assert.equal(states('find-cat','ready'),1);
+  assert.equal(clips[1].url.endsWith('/b.wav'),true);
+  clips[1].start();await Promise.resolve();clips[1].onended();
+  const later=window.miraNarrate('find-cat');
+  clips[2].start();await later;
+  assert.equal(states('find-cat','playing'),2);
+  // The existing success / manual replay path explicitly cancels first.
+  window.miraCancelNarration();
+  const replay=window.miraNarrate('find-cat');
+  assert.equal(clips[2].pauses,1);assert.equal(clips.length,4);
+  clips[3].start();await replay;
+  window.miraCancelNarration();
+  const success=window.miraNarrate('try-again');
+  assert.equal(clips[3].pauses,1);assert.equal(clips[4].url.endsWith('/b.wav'),true);
+  const staleEnd=clips[4].onended;
+  visible(false,{});
+  assert.equal(clips[4].pauses,0);
+  visible(false);
+  assert.equal(clips[4].pauses,1);
+  await window.miraNarrate('find-cat'); await window.miraNarrate('find-cat');
+  assert.equal(clips.length,5);
+  clips[4].start();assert.equal(await success,false);staleEnd();
+  assert.equal(events.at(-1).status,'hidden');
+  visible(true);assert.equal(clips.length,6);
+  clips[5].start();await Promise.resolve();clips[5].onended();
+  visible(false);visible(true);assert.equal(clips.length,6);
+})().catch(error=>{console.error(error);process.exitCode=1;});
+"""
+        result = subprocess.run([shutil.which("node"), "-e", scenario.replace("PLACE_GENERATED_HELPER", code)],
+                                text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_missing_extra_or_external_audio_is_rejected(self):
         for urls in ({}, {"unknown": "/api/classroom-media/room-1/audio/x.wav"},
                      {"find-cat": "https://example.org/a.wav", "try-again": "/api/classroom-media/room-1/audio/y.wav"},

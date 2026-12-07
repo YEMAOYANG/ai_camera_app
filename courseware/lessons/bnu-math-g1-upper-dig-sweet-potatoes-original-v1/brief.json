@@ -1,0 +1,144 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "scope": "offline planning, no artwork, audio, live input or review claimed",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "unitId": "03026b1a-805d-4b4e-9f2a-4e6b30561f07",
+    "nodeId": "5a92a774-faaa-4e58-8975-32c1c885fab7",
+    "gradeCode": "primary_1",
+    "subject": "math",
+    "volume": "upper"
+  },
+  "notesSha256": "1a5b620f43aa9b15253c6533a8944560d5b175e08291f1183a1006be8a96f3a6",
+  "goals": [
+    "用一一对应比较10以内的两个量，由未配对的部分说明差多少。",
+    "操作两个量，使较少一边添、较多一边减，或将一个从较多一边转到较少一边，并说明两边变化。",
+    "用等号表达等量。分别求两边结果，理解等号两边可以是数或算式。",
+    "用折纸数量、等式填空和等量积木天平迁移并口头表述。"
+  ],
+  "sceneStructure": [
+    {
+      "scene": "opening",
+      "type": "slide",
+      "teaching": "Two harvest baskets with pairable, horizontally aligned markers. Children count 6 and 4 and notice two unmatched pieces, then describe how they know."
+    },
+    {
+      "scene": "add-or-remove",
+      "type": "slide",
+      "teaching": "On separate 6 and 4 models, first add 2 to the shorter row and verify 6 each; then reset, take 2 from the longer row and verify 4 each. The basket and off-board bucket make movement explicit."
+    },
+    {
+      "scene": "share-one",
+      "type": "slide",
+      "teaching": "Reset 6 and 4, move one from long to short, verify 5 each, and make 6−1=4+1 truthful by lighting each side in order. Explain why giving two reverses which row is longer."
+    },
+    {
+      "scene": "align-rows",
+      "type": "interactive",
+      "template": "compareSnake",
+      "version": 1,
+      "goal": "Compare marker quantities independently through count bars and matching number of dots. Do not require symbol reading for the click; use narration.",
+      "levels": [
+        {
+          "anchor": 3,
+          "relation": "eq",
+          "correct": 3,
+          "distractors": [
+            2,
+            5
+          ]
+        },
+        {
+          "anchor": 4,
+          "relation": "gt",
+          "correct": 6,
+          "distractors": [
+            3,
+            4
+          ]
+        },
+        {
+          "anchor": 6,
+          "relation": "lt",
+          "correct": 5,
+          "distractors": [
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "two-sides",
+      "type": "slide",
+      "teaching": "Use identical blocks to compare 7 and 5 without invoking a weight inference. Match a verified equal expression of each distinct form (two numbers, expression and number, two expressions)."
+    },
+    {
+      "scene": "match-equal",
+      "type": "interactive",
+      "template": "magnetMarbles",
+      "version": 1,
+      "goal": "Match a moving picture rail with an identical numerical quantity from a distinct starting construction; use stock ID pairs, separate visible dot/rod chunks and unambiguous single accepted IDs.",
+      "levels": [
+        {
+          "cueGroup": [
+            2,
+            2
+          ],
+          "candidateTotals": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "cueGroup": [
+            3,
+            3
+          ],
+          "candidateTotals": [
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "cueGroup": [
+            4,
+            3
+          ],
+          "candidateTotals": [
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "picture-quiz",
+      "type": "quiz",
+      "sixChecks": [
+        "one-to-one 5 vs 4",
+        "add 3 to 4 to match 7",
+        "remove 2 from 8 to match 6",
+        "transfer one from 7 to 5",
+        "match results of two arithmetic descriptions",
+        "balance identical blocks"
+      ]
+    },
+    {
+      "scene": "spoken-recap",
+      "type": "slide",
+      "teaching": "Invite parent observation of child explaining a next original pair of collections. Separate a spoken explanation from click-derived evidence."
+    }
+  ],
+  "weeklyPractice": [
+    "represent two rows with counters",
+    "choose a single-side adjustment",
+    "move one across rows and check both quantities",
+    "verify both sides of an equation"
+  ],
+  "visualSources": "Original teaching framing; all counts, positions and mathematical marks drawn in code, and any later raster treatment independent from official figures."
+}

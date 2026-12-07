@@ -1,0 +1,666 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "整理房间",
+  "description": "用同一条规则找出共同特点，整理并检查。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "从物品的实际用途讲清分类。"
+    }
+  },
+  "images": {
+    "ball": {
+      "file": "assets/ball.png"
+    },
+    "book": {
+      "file": "assets/book.png"
+    },
+    "butterfly": {
+      "file": "assets/butterfly.png"
+    },
+    "car": {
+      "file": "assets/car.png"
+    },
+    "groups-right": {
+      "file": "assets/groups-right.png"
+    },
+    "groups-wrong": {
+      "file": "assets/groups-wrong.png"
+    },
+    "hat": {
+      "file": "assets/hat.png"
+    },
+    "pencil": {
+      "file": "assets/pencil.png"
+    },
+    "rabbit": {
+      "file": "assets/rabbit.png"
+    },
+    "shirt": {
+      "file": "assets/shirt.png"
+    },
+    "sparrow": {
+      "file": "assets/sparrow.png"
+    },
+    "turtle": {
+      "file": "assets/turtle.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "observe",
+      "type": "slide",
+      "title": "同类放在一起才好找",
+      "template": "picture-points",
+      "data": {
+        "title": "同类放在一起才好找",
+        "picture": "groups-wrong",
+        "points": [
+          "先看最左格",
+          "选定一个规则",
+          "只把同类放一起"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "柜里的六样东西已经摆整齐了，但每格是不是分对了？"
+        },
+        {
+          "say": "先只看离我们最左边的一格，认一认里面有什么。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "书和帽子放在一起，书拿来读，帽子戴在头上。"
+        },
+        {
+          "say": "排得整齐也好看，可找帽子时还要翻到书那里。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "今天按用途分：学习时用、穿戴时用、玩耍时用。"
+        },
+        {
+          "say": "想把东西送到哪个柜，先问自己平常拿它做什么。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "帽子是出门戴的，可以和衣物放在一起。"
+        },
+        {
+          "say": "然后看下一个物品。每件都送一次，一件也别漏掉。"
+        }
+      ]
+    },
+    {
+      "key": "closet",
+      "type": "interactive",
+      "title": "把物品推回同类柜",
+      "page": "closet",
+      "widgetType": "closet",
+      "startImage": "groups-wrong",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "今天按用途归位。先看每个柜上的样品是在做什么。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "看我先想现在这件东西的用途，再找同类，不看颜色。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "绕到物品身后，用方向键朝选好的柜子一步一步推。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "第一件进柜了。能进这个柜，因为它跟样品用途相近。"
+        },
+        {
+          "say": "找到一样的用处以后，还得想从物品的哪边推。"
+        },
+        {
+          "say": "换你归位。先认物品的用途，再决定推去哪里。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "只比较用处。穿戴用和玩耍用不能混着放。"
+        },
+        {
+          "say": "没法往前推，就绕到物品后面再试。"
+        },
+        {
+          "say": "归位成功。这件物品和样品是同一类。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "closet-3",
+        "hint": "closet-13",
+        "retry": "closet-14",
+        "praise": "closet-15"
+      }
+    },
+    {
+      "key": "check-groups",
+      "type": "slide",
+      "title": "分完再检查每一格",
+      "template": "picture-points",
+      "data": {
+        "title": "分完再检查每一格",
+        "picture": "groups-right",
+        "points": [
+          "学习用：书和笔",
+          "穿戴用：衣和帽",
+          "玩耍用：球和车"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看看新的柜子。三格都整理了，我们沿着左到右检查。"
+        },
+        {
+          "say": "检查的是同一格的用途能不能说到一起。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边有书和笔。一个读，一个写，都是学习时会用的。"
+        },
+        {
+          "say": "先不用看颜色，一蓝一黄也能属于同一类。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "中间那格是上衣和帽子，都可以穿戴。"
+        },
+        {
+          "say": "先对比共同的用处，再把这两样记成检查过。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "最后一格的球和玩具车，都是玩耍时用的。"
+        },
+        {
+          "say": "三格都检查到了，六件物品各放在一个地方。"
+        }
+      ]
+    },
+    {
+      "key": "room-match",
+      "type": "interactive",
+      "title": "把物品送到同类样品旁",
+      "page": "room-match",
+      "widgetType": "room-match",
+      "startImage": "groups-right",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "再来练按用途找伙伴。先看弹珠上画的是什么。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "我先想这是什么时候用的，再比较前面每张样品图。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "左右键转动发射器，瞄准你选的样品，再发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "配对了。我比较的是用途，外形不一样也能成一类。"
+        },
+        {
+          "say": "瞄准后要看清弹珠要飞向哪一张，不能只看颜色。"
+        },
+        {
+          "say": "轮到你。认清弹珠上的物品，找用途相近的伙伴。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先说说它是学习用、穿戴用，还是玩耍用。"
+        },
+        {
+          "say": "先把目标看清，再转到面向那张图的位置。"
+        },
+        {
+          "say": "找到了用途相近的样品。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "room-match-3",
+        "hint": "room-match-13",
+        "retry": "room-match-14",
+        "praise": "room-match-15"
+      }
+    },
+    {
+      "key": "flight",
+      "type": "slide",
+      "title": "换一个例子，仍然只用一条规则",
+      "template": "picture-points",
+      "data": {
+        "title": "换一个例子，仍然只用一条规则",
+        "picture": "sparrow",
+        "points": [
+          "先说标准",
+          "找同样会飞的",
+          "不能只看长相"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这里是一只麻雀。它会扇动翅膀，从地面飞起来。"
+        },
+        {
+          "say": "这次不是整理衣物。我们按会不会飞给动物分组。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先约定这条规则，不按大小，不按身体的颜色。"
+        },
+        {
+          "say": "麻雀会飞，所以它进会飞的一组。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "蝴蝶样子和麻雀不同，它也能飞，就和麻雀同组。"
+        },
+        {
+          "say": "想想兔子：它会跳，一般不会在空中飞行。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "会跳和会飞不一样，因此兔子放在另一组。"
+        },
+        {
+          "say": "每次遇到新的动物，都用同一个问题检查它。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "找同一类",
+      "intro": [
+        "听清每题用的标准，再看图。",
+        "选好以后，想想它们有什么共同点。"
+      ],
+      "questions": [
+        {
+          "id": "middle-wear",
+          "question": "中间一格收穿戴用品。图中哪件在中间？",
+          "visual": {
+            "kind": "asset",
+            "image": "groups-right",
+            "alt": "三格物品图"
+          },
+          "options": {
+            "A": {
+              "label": "书",
+              "visual": {
+                "kind": "asset",
+                "image": "book",
+                "alt": "书"
+              }
+            },
+            "B": {
+              "label": "上衣",
+              "visual": {
+                "kind": "asset",
+                "image": "shirt",
+                "alt": "上衣"
+              }
+            },
+            "C": {
+              "label": "玩具车",
+              "visual": {
+                "kind": "asset",
+                "image": "car",
+                "alt": "玩具车"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "按明确标准分类",
+          "analysis": "上衣就在中间一格，可以穿在身上。"
+        },
+        {
+          "id": "repair-left",
+          "question": "把左格的帽子拿出来。它该和哪件按穿戴用途放一起？",
+          "visual": {
+            "kind": "asset",
+            "image": "groups-wrong",
+            "alt": "三格物品图"
+          },
+          "options": {
+            "A": {
+              "label": "上衣",
+              "visual": {
+                "kind": "asset",
+                "image": "shirt",
+                "alt": "上衣"
+              }
+            },
+            "B": {
+              "label": "铅笔",
+              "visual": {
+                "kind": "asset",
+                "image": "pencil",
+                "alt": "铅笔"
+              }
+            },
+            "C": {
+              "label": "玩具车",
+              "visual": {
+                "kind": "asset",
+                "image": "car",
+                "alt": "玩具车"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "按明确标准分类",
+          "analysis": "帽子戴在头上，上衣穿在身上，都是穿戴用的。"
+        },
+        {
+          "id": "match-pencil",
+          "question": "图中的铅笔用来写。按用途找学习用品伙伴。",
+          "visual": {
+            "kind": "asset",
+            "image": "pencil",
+            "alt": "铅笔"
+          },
+          "options": {
+            "A": {
+              "label": "帽子",
+              "visual": {
+                "kind": "asset",
+                "image": "hat",
+                "alt": "帽子"
+              }
+            },
+            "B": {
+              "label": "球",
+              "visual": {
+                "kind": "asset",
+                "image": "ball",
+                "alt": "球"
+              }
+            },
+            "C": {
+              "label": "书",
+              "visual": {
+                "kind": "asset",
+                "image": "book",
+                "alt": "书"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "按明确标准分类",
+          "analysis": "铅笔写字，书用来读，都是学习时会用的。"
+        },
+        {
+          "id": "flight-with-bird",
+          "question": "这只麻雀会飞。哪只动物也会飞？",
+          "visual": {
+            "kind": "asset",
+            "image": "sparrow",
+            "alt": "麻雀"
+          },
+          "options": {
+            "A": {
+              "label": "兔子",
+              "visual": {
+                "kind": "asset",
+                "image": "rabbit",
+                "alt": "兔子"
+              }
+            },
+            "B": {
+              "label": "蝴蝶",
+              "visual": {
+                "kind": "asset",
+                "image": "butterfly",
+                "alt": "蝴蝶"
+              }
+            },
+            "C": {
+              "label": "乌龟",
+              "visual": {
+                "kind": "asset",
+                "image": "turtle",
+                "alt": "乌龟"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "按明确标准分类",
+          "analysis": "蝴蝶和麻雀都有飞行能力，符合会飞这个标准。"
+        },
+        {
+          "id": "flight-no",
+          "question": "按会不会飞分组。哪只动物和兔子同组？",
+          "visual": {
+            "kind": "asset",
+            "image": "rabbit",
+            "alt": "兔子"
+          },
+          "options": {
+            "A": {
+              "label": "乌龟",
+              "visual": {
+                "kind": "asset",
+                "image": "turtle",
+                "alt": "乌龟"
+              }
+            },
+            "B": {
+              "label": "蝴蝶",
+              "visual": {
+                "kind": "asset",
+                "image": "butterfly",
+                "alt": "蝴蝶"
+              }
+            },
+            "C": {
+              "label": "麻雀",
+              "visual": {
+                "kind": "asset",
+                "image": "sparrow",
+                "alt": "麻雀"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "按明确标准分类",
+          "analysis": "兔子和乌龟都不会飞；样子不同不影响这个分类。"
+        },
+        {
+          "id": "play-pair",
+          "question": "图中是玩具车。哪件也用来玩耍？",
+          "visual": {
+            "kind": "asset",
+            "image": "car",
+            "alt": "玩具车"
+          },
+          "options": {
+            "A": {
+              "label": "书",
+              "visual": {
+                "kind": "asset",
+                "image": "book",
+                "alt": "书"
+              }
+            },
+            "B": {
+              "label": "上衣",
+              "visual": {
+                "kind": "asset",
+                "image": "shirt",
+                "alt": "上衣"
+              }
+            },
+            "C": {
+              "label": "球",
+              "visual": {
+                "kind": "asset",
+                "image": "ball",
+                "alt": "球"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "按明确标准分类",
+          "analysis": "球也用来玩耍，和玩具车属于同一用途类别。"
+        }
+      ]
+    },
+    {
+      "key": "recap",
+      "type": "slide",
+      "title": "用同一个规则整理书包",
+      "template": "picture-points",
+      "data": {
+        "title": "用同一个规则整理书包",
+        "picture": "groups-right",
+        "points": [
+          "先说规则",
+          "按规则归位",
+          "逐件查漏"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看看三格里不同形状的物品，想想每格为什么能成一组。"
+        },
+        {
+          "say": "下课请你真整理一个书包，让家人听你的办法。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "开始前先想一句话：学习要用的东西怎么放？"
+        },
+        {
+          "say": "比如书册放一个格，随手要用的笔放笔袋。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "拿到一件东西就判断它是哪类，然后把它放好。"
+        },
+        {
+          "say": "问家人能不能按你的说法找到那件东西。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "最后再看一圈，有没有还没归位的东西。"
+        },
+        {
+          "say": "在家把实物归好，再说你是怎样分类的。"
+        }
+      ]
+    }
+  ]
+}

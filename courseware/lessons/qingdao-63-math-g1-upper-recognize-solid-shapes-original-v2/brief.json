@@ -1,0 +1,203 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "认识长方体、正方体、圆柱、球",
+  "lessonTitle": "认识长方体、正方体、圆柱、球",
+  "binding": {
+    "editionId": "smartedu-math-six-year-g1-upper-b26657ba",
+    "revisionId": "directory-00cf347683932b7178a95d16",
+    "nodeId": "cc5afa94-0e7b-468a-9e9a-0135993ae60e",
+    "unitId": "11b54073-1cdb-4253-bf7d-69899db05c74",
+    "unitTitle": "第3章 创意拼搭——认识立体图形",
+    "lessonTitle": "3.1　认识长方体、正方体、圆柱、球",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1"
+    ],
+    "slug": "qingdao-63-math-g1-upper-recognize-solid-shapes-original-v2",
+    "teachingRevision": "2",
+    "officialChapterId": "cc5afa94-0e7b-468a-9e9a-0135993ae60e",
+    "officialMaterialId": "5473cf22-1b37-4f30-8618-edbc7c2510c7",
+    "printedPages": [
+      66,
+      67,
+      68,
+      69,
+      70,
+      71
+    ],
+    "publisher": "青岛出版社"
+  },
+  "goals": [
+    "在创意拼搭情境中按形状逐层分类，直观认识长方体、正方体、圆柱和球四种立体图形，能说出名称并辨认生活中的同类物品。",
+    "通过观察和比较，知道长方体长长方方、每个面平平的、相对的两个面一样大且不易滚动，正方体方方正正、六个面平平的且大小完全一样、不易滚动，能区分二者。",
+    "通过观察和比较，知道圆柱直直的、上下一样粗、上下两个平平的面是圆的，立着稳、放倒能前后滚动；球圆圆鼓鼓的，没有平平的面，能向四面八方滚动。",
+    "能在不同摆放姿态和组合图形中辨认、分类计数四种立体图形并比较数量多少；课后在生活中寻找四类物品整理分享给家人。"
+  ],
+  "objectives": [
+    "在创意拼搭情境中按形状逐层分类，直观认识长方体、正方体、圆柱和球四种立体图形，能说出名称并辨认生活中的同类物品。",
+    "通过观察和比较，知道长方体长长方方、每个面平平的、相对的两个面一样大且不易滚动，正方体方方正正、六个面平平的且大小完全一样、不易滚动，能区分二者。",
+    "通过观察和比较，知道圆柱直直的、上下一样粗、上下两个平平的面是圆的，立着稳、放倒能前后滚动；球圆圆鼓鼓的，没有平平的面，能向四面八方滚动。",
+    "能在不同摆放姿态和组合图形中辨认、分类计数四种立体图形并比较数量多少；课后在生活中寻找四类物品整理分享给家人。"
+  ],
+  "narrative": "从创意小火车零件出发按形状分类，观察对比长方体与正方体、圆柱与球的外形和滚动特征，通过分类搬运和百变姿态寻同类两款小游戏巩固识别，再练习积木小桥分类计数比较，最后布置家庭寻物整理表。",
+  "pages": [
+    {
+      "id": "classify-shapes",
+      "action": "按形状分一分"
+    },
+    {
+      "id": "cuboid-and-cube",
+      "action": "长方体和正方体"
+    },
+    {
+      "id": "cylinder-and-sphere",
+      "action": "圆柱和球"
+    },
+    {
+      "id": "sort-solid-objects",
+      "action": "把物体送回图形家"
+    },
+    {
+      "id": "count-and-compare",
+      "action": "数一数，比一比"
+    },
+    {
+      "id": "find-same-solid",
+      "action": "百变姿态找同类"
+    },
+    {
+      "id": "find-in-life",
+      "action": "生活中的立体图形"
+    },
+    {
+      "id": "picture-check",
+      "action": "看图想一想"
+    }
+  ],
+  "games": [
+    {
+      "page": "sort-solid-objects",
+      "template": "sortingDepot",
+      "knowledgeRule": "classification",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "ownerApprovedOn": "2026-11-09",
+      "rationale": "把铅笔盒、魔方、电池、排球等生活物品推入对应立体图形托盘，直接考查按形状分类与实物抽象能力；第1关2件开阔场地，第2关3件加1处挡板，第3关4类齐全加2处挡板。"
+    },
+    {
+      "page": "find-same-solid",
+      "template": "compareSnake",
+      "knowledgeRule": "shape_match",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.compareSnake",
+      "ownerApprovedOn": "2026-11-09",
+      "rationale": "以右侧基准立体图形为参照，操控小蛇寻找不同摆放方向（平放/竖立/躺倒）和不同颜色的同类立体图形，直接突破姿态变化和长方体/正方体混淆难点。"
+    }
+  ],
+  "goalMap": [
+    {
+      "goal": 1,
+      "teaching": [
+        "classify-shapes",
+        "sort-solid-objects"
+      ],
+      "assessment": [
+        "identify-cuboid"
+      ],
+      "official": [
+        "印66",
+        "印67",
+        "教案2",
+        "课件3-10"
+      ]
+    },
+    {
+      "goal": 2,
+      "teaching": [
+        "cuboid-and-cube",
+        "sort-solid-objects",
+        "find-same-solid"
+      ],
+      "assessment": [
+        "distinguish-cube"
+      ],
+      "official": [
+        "印67",
+        "教案3",
+        "课件11-15"
+      ]
+    },
+    {
+      "goal": 3,
+      "teaching": [
+        "cylinder-and-sphere",
+        "sort-solid-objects",
+        "find-same-solid"
+      ],
+      "assessment": [
+        "roll-property-cylinder"
+      ],
+      "official": [
+        "印67",
+        "教案3",
+        "课件16-20"
+      ]
+    },
+    {
+      "goal": 4,
+      "teaching": [
+        "count-and-compare",
+        "find-same-solid",
+        "find-in-life"
+      ],
+      "assessment": [
+        "count-cylinders-mixed",
+        "compare-counts-new",
+        "线下待观察"
+      ],
+      "official": [
+        "印68-71",
+        "教案4",
+        "作业练习第1页"
+      ]
+    }
+  ],
+  "pictureQuiz": [
+    {
+      "id": "identify-cuboid",
+      "scope": "在生活物品中辨认长方体"
+    },
+    {
+      "id": "distinguish-cube",
+      "scope": "区分正方体与长方体"
+    },
+    {
+      "id": "roll-property-cylinder",
+      "scope": "根据圆柱的特征辨认图形"
+    },
+    {
+      "id": "count-cylinders-mixed",
+      "scope": "在不同摆放方向中分类计数圆柱"
+    },
+    {
+      "id": "compare-counts-new",
+      "scope": "分类计数并比较两种立体图形的数量"
+    }
+  ],
+  "afterClassExercise": {
+    "prompt": "和大人一起在家里寻找形状是长方体、正方体、圆柱和球的物品，摸一摸、看一看，用实物、画画或照片整理进四类表格并讲给家人听，实际完成待观察。",
+    "observation": "待观察"
+  },
+  "lessonsCombined": [
+    "lesson_1"
+  ],
+  "source": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-solid-shapes-original-v2/official-notes.json",
+    "sha256": "785369157ef75bb520842be0d547aeb0dea129d5fb7756798200e81fe6e4769a"
+  }
+}

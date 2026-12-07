@@ -1,0 +1,462 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "观察物体",
+  "binding": {
+    "editionId": "smartedu-science-six-year-g1-upper-c8fce409",
+    "revisionId": "directory-75aa016e0697084a2d2428f9",
+    "unitId": "6883457a-c7e2-4695-9f17-4a6602506531",
+    "nodeId": "c65ebdc2-e304-4543-a273-6cc8444306bd",
+    "subject": "science",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "lessonTitle": "第1课 观察物体",
+    "unitTitle": "第1单元 认识常见的物体",
+    "classHour": "integrated_all",
+    "classHours": [
+      "lesson_1"
+    ],
+    "printedPages": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "pdfPages": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "teachingRevision": "1"
+  },
+  "goals": [
+    "能用颜色、形状、已知材料和用途等线索描述一件文具，并用多条线索区分相似物品。",
+    "能在安全样品上根据要观察的特征选择眼看、轻摸、掂一掂、轻按或用简单工具量一量。",
+    "能用正确的观察方法比较两件样品的轻重、软硬、薄厚、长短或大小，并说清谁比谁怎样。",
+    "能用图或短句如实记录物品、观察方法和实际发现，区分可见证据与还没观察的内容。",
+    "知道观察时文具不入口，能在成人陪同下用摸和听获得布袋内文具的线索，再取出核对。"
+  ],
+  "pagePlan": [
+    {
+      "id": "two-clues",
+      "type": "slide",
+      "title": "颜色相同，怎么分",
+      "play": "两件同色文具，合看形状与用途。"
+    },
+    {
+      "id": "match-clues",
+      "type": "interactive",
+      "title": "把两条线索配在一起",
+      "play": "听两条线索，瞄准实际目标后射击移动靶。"
+    },
+    {
+      "id": "weigh-press",
+      "type": "slide",
+      "title": "轻重和软硬，要怎么比",
+      "play": "橡皮和黑板擦按官方课件第10页的两件课堂样品示范，分别用手掂，报告实测相对轻重；继续轻按比较软硬。"
+    },
+    {
+      "id": "write-a-record",
+      "type": "slide",
+      "title": "把掂出来的发现记下来",
+      "play": "示范同一份记录中的物品、分别用手掂和黑板擦比橡皮重。"
+    },
+    {
+      "id": "align-compare",
+      "type": "slide",
+      "title": "纸带贴齐再比",
+      "play": "同一端贴住同一条竖线，只看另一端比较纸带长度。"
+    },
+    {
+      "id": "measure-thickness",
+      "type": "slide",
+      "title": "从零线量薄厚",
+      "play": "共底线贴住格尺零线，从侧面读两块到第2和第4格，报告图中相对厚度。"
+    },
+    {
+      "id": "material-size",
+      "type": "slide",
+      "title": "材料和大小怎么看",
+      "play": "同一比例下比同形卡片大小，辨认材质线索并区分已知材料。"
+    },
+    {
+      "id": "photo-two-views",
+      "type": "interactive",
+      "title": "给同一件文具拍两面",
+      "play": "等同一文具切到指定的正交视角，手动对准、快门，记录两张实际拍摄的模拟图片。"
+    },
+    {
+      "id": "quiz",
+      "type": "quiz",
+      "title": "用对办法找线索",
+      "play": "六张迁移题，判断线索、方法、记录和视角。"
+    },
+    {
+      "id": "family-observe",
+      "type": "slide",
+      "title": "袋里先找线索",
+      "play": "用新袋谜实例完成候选短橡皮/长硬盒、由长硬触觉排除短橡皮、把轻碰声加入证据、取出打开同物验证。成人陪同，文具不入口，亲子实做与口述仍待观察。"
+    }
+  ],
+  "assessmentBlueprint": [
+    {
+      "skill": "合用文具特征",
+      "intent": "三张新图为蓝布笔袋、同色塑料尺、红布笔袋。听颜色和能装文具两条线索选择。",
+      "correctPosition": "A",
+      "options": [
+        "蓝色布笔袋",
+        "蓝色塑料直尺",
+        "红色布笔袋"
+      ],
+      "asset": "quiz-a"
+    },
+    {
+      "skill": "选择轻重观察方法",
+      "intent": "两件大小相近的新样品，听题选择观察哪种方法能得到轻重证据。",
+      "correctPosition": "B",
+      "options": [
+        "用眼看两个样品的颜色",
+        "手掌分别托住两个安全样品掂量",
+        "用短尺量侧面厚度"
+      ],
+      "asset": "quiz-b"
+    },
+    {
+      "skill": "用轻按证据比较软硬",
+      "intent": "听题后从三幅同角度真实示意选出轻按后绿色垫更容易留下凹痕的记录，不只凭颜色判断。",
+      "correctPosition": "C",
+      "options": [
+        "米色垫轻按后有凹痕",
+        "两垫轻按后都没有明显凹痕",
+        "绿色垫轻按后有凹痕"
+      ],
+      "asset": "quiz-c"
+    },
+    {
+      "skill": "选择正确厚薄视角",
+      "intent": "新物品是两个方形笔记本，选择底边排齐并能看清两本侧面厚度的图。",
+      "correctPosition": "A",
+      "options": [
+        "两个侧面放在同一底线上",
+        "两个封面的正面轮廓",
+        "两个被托起的合拢纸本"
+      ],
+      "asset": "quiz-d"
+    },
+    {
+      "skill": "对齐后读长短记录",
+      "intent": "左端对齐的两根新纸条，听到黄色比蓝色长，找出记录准确的图。",
+      "correctPosition": "B",
+      "options": [
+        "蓝纸条较长",
+        "黄纸条较长",
+        "两条一样长"
+      ],
+      "asset": "quiz-e"
+    },
+    {
+      "skill": "记录实际可见特征",
+      "intent": "老师描述新盒子只确认了绿色和长方形。哪张图卡保留这两条可见记录？",
+      "correctPosition": "C",
+      "options": [
+        "橙色长方形盒子图卡",
+        "绿色圆盒图卡",
+        "绿色长方形盒子图卡"
+      ],
+      "asset": "quiz-f"
+    }
+  ],
+  "afterClassPractice": [
+    "在家请成人陪同观察、整理书包物品，选一件用图或短句说清物品和实际发现。家庭整理活动保留，正式分类方法留给下一课。",
+    "请成人挑选一件适合触摸的文具放进布袋。孩子先摸形状，再听动静，根据线索猜一猜，拿出来核对。",
+    "真实口述、画图、触摸和掂量请成人观察。课程只记录屏幕上可核对的作答。"
+  ],
+  "evidenceScope": "只根据真实屏幕交互和作答记录选择、比较及记录证据。口述、纸笔、触觉、听辨与真实比较由成人观察。",
+  "approvedGameTemplates": [
+    {
+      "sceneId": "scene-match-clues",
+      "templateId": "magnetMarbles",
+      "version": 1,
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "pair_match",
+      "progression": [
+        "同形线索的不同颜色",
+        "同色物的不同结构",
+        "同类线索与多个目标按次序匹配"
+      ]
+    },
+    {
+      "sceneId": "scene-photo-two-views",
+      "templateId": "shutterScout",
+      "version": 1,
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "observe_state",
+      "progression": [
+        "橡皮正交两个方向",
+        "硬笔盒先侧后顶",
+        "拉链笔袋较快切换方向后拍全"
+      ]
+    }
+  ],
+  "criticalVisualChecks": [
+    {
+      "id": "photo-requested-top-v2",
+      "sceneId": "scene-photo-two-views",
+      "phase": "handoff",
+      "targetId": "photo-observation-rail",
+      "region": [
+        0.37735849056603776,
+        0.04924242424242424,
+        0.24528301886792453,
+        0.9090909090909091
+      ],
+      "colorCore": {
+        "rgb": [
+          251,
+          121,
+          23
+        ],
+        "tolerance": 22
+      },
+      "minimum": {
+        "width": 40,
+        "height": 16,
+        "area": 670
+      },
+      "baseline": {
+        "path": "visual-baselines/photo-requested-top-v2.png",
+        "sha256": "5e8ef2446e47ee0ff76bcfbd120a3ad59b6d7c7d67984eff88ae9cb3128fd965",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, original V2 640x360 pictures",
+        "sourceScreenshotSha256": "39a7696a55bd955c3426f9a83db21295090ffe690e0b82d44a6079694be97316",
+        "cropPixels": [
+          206,
+          118,
+          258,
+          148
+        ],
+        "observedColorCore": {
+          "width": 47,
+          "height": 21,
+          "area": 981
+        }
+      }
+    },
+    {
+      "id": "ruler-zero-and-ticks",
+      "sceneId": "scene-measure-thickness",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.05625497769028069,
+        0.2691076454329404,
+        0.1357557813215458,
+        0.6822257294317101
+      ],
+      "colorCore": {
+        "rgb": [
+          244,
+          211,
+          131
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 15,
+        "height": 53,
+        "area": 685
+      },
+      "baseline": {
+        "path": "visual-baselines/ruler-zero-and-ticks.png",
+        "sha256": "ad07591e0054fa1e90e1d13246cf6ea286aaf46c8558a20753c8b922277b587e",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, original V2 640x360 pictures",
+        "sourceScreenshotSha256": "b6b0c0d9e6500cb317cb8676a8191b608b2777bdc63702c8255c44542f58e5fe",
+        "cropPixels": [
+          225,
+          168,
+          246,
+          232
+        ],
+        "observedColorCore": {
+          "width": 19,
+          "height": 64,
+          "area": 963
+        }
+      }
+    },
+    {
+      "id": "ruler-blue-two-grids",
+      "sceneId": "scene-measure-thickness",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.21140444205776163,
+        0.5889009561040545,
+        0.29090524568902676,
+        0.30913353364874363
+      ],
+      "colorCore": {
+        "rgb": [
+          56,
+          133,
+          164
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 30,
+        "height": 20,
+        "area": 630
+      },
+      "baseline": {
+        "path": "visual-baselines/ruler-blue-two-grids.png",
+        "sha256": "d2255faa9416381a547c20c76e0fa239b3417a27f375ce6d2ce9a01c891267cf",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, original V2 640x360 pictures",
+        "sourceScreenshotSha256": "b6b0c0d9e6500cb317cb8676a8191b608b2777bdc63702c8255c44542f58e5fe",
+        "cropPixels": [
+          249,
+          198,
+          294,
+          227
+        ],
+        "observedColorCore": {
+          "width": 36,
+          "height": 24,
+          "area": 864
+        }
+      }
+    },
+    {
+      "id": "ruler-orange-four-grids",
+      "sceneId": "scene-measure-thickness",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.6186717860223991,
+        0.2797674224553109,
+        0.2715115626430916,
+        0.6076072902751167
+      ],
+      "colorCore": {
+        "rgb": [
+          211,
+          106,
+          54
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 32,
+        "height": 42,
+        "area": 1380
+      },
+      "baseline": {
+        "path": "visual-baselines/ruler-orange-four-grids.png",
+        "sha256": "2f642b2782d0f077efec80000f9721b217748500234a4a4bc5dca787ae843e19",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, original V2 640x360 pictures",
+        "sourceScreenshotSha256": "b6b0c0d9e6500cb317cb8676a8191b608b2777bdc63702c8255c44542f58e5fe",
+        "cropPixels": [
+          312,
+          169,
+          354,
+          226
+        ],
+        "observedColorCore": {
+          "width": 39,
+          "height": 51,
+          "area": 1908
+        }
+      }
+    },
+    {
+      "id": "family-choice-blue-case",
+      "sceneId": "scene-family-observe",
+      "phase": "slide-initial",
+      "targetId": "image_left-picture",
+      "region": [
+        0.24726075650194954,
+        0.15454450644000625,
+        0.729474283228386,
+        0.8353710753043286
+      ],
+      "colorCore": {
+        "rgb": [
+          112,
+          174,
+          220
+        ],
+        "tolerance": 22
+      },
+      "minimum": {
+        "width": 33,
+        "height": 6,
+        "area": 215
+      },
+      "baseline": {
+        "path": "visual-baselines/family-choice-blue-case.png",
+        "sha256": "2272bda80179efa19bf3c1d7653cf08f973e2410825e388ce85a29ccc0787a51",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, real nested 640×360 V4 prevoice",
+        "sourceScreenshotSha256": "6d63eaac8471c318a1d99e87bfdec4d7c43b36ac9debaa1d1f876cb0f2ee7a8b",
+        "cropPixels": [
+          237,
+          171,
+          285,
+          193
+        ],
+        "observedColorCore": {
+          "width": 41,
+          "height": 8,
+          "area": 294
+        }
+      }
+    },
+    {
+      "id": "family-open-blue-case",
+      "sceneId": "scene-family-observe",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture-detail",
+      "region": [
+        0.04329605760152396,
+        0.20420229436792817,
+        0.6365829845266952,
+        0.7344368114935058
+      ],
+      "colorCore": {
+        "rgb": [
+          76,
+          129,
+          174
+        ],
+        "tolerance": 22
+      },
+      "minimum": {
+        "width": 14,
+        "height": 10,
+        "area": 92
+      },
+      "baseline": {
+        "path": "visual-baselines/family-open-blue-case.png",
+        "sha256": "f100e122a7a04d777b188c619f0f0f5c56d6465ea3140a55343764350e0c7072",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, real nested 640×360 V4 prevoice",
+        "sourceScreenshotSha256": "6d63eaac8471c318a1d99e87bfdec4d7c43b36ac9debaa1d1f876cb0f2ee7a8b",
+        "cropPixels": [
+          334,
+          197,
+          369,
+          221
+        ],
+        "observedColorCore": {
+          "width": 18,
+          "height": 13,
+          "area": 129
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+.guessing-game-rail {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.guessing-game-rail[hidden] { display: none; }
+.guessing-game-rail canvas { position: absolute; inset: 0; }
+.guessing-game-dots {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  box-sizing: border-box;
+  object-fit: contain;
+  background: #fff1d6;
+  border: 2px solid #527163;
+  border-radius: 7px;
+}

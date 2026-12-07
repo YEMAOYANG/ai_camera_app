@@ -13,6 +13,7 @@ import math
 import re
 import shutil
 import sys
+import time
 from pathlib import Path
 
 from PIL import Image
@@ -31,6 +32,7 @@ MEDIA_REFERENCE = re.compile(
 )
 VERIFICATION_EVIDENCE = 'verification-evidence.json'
 AUTHOR_MODEL_PLACEHOLDERS = {'codex', 'codex gpt-6', 'claude'}
+OFFICIAL_DIRECTORY_ROOT = Path(__file__).resolve().parents[2] / 'backend/content/textbooks/official-directories-v1'
 
 
 def _check_author_models(author_models, page_author_models):
@@ -69,6 +71,42 @@ def _load(path):
         raise PackageError('input_unreadable', f'{path}: {exc}') from exc
 
 
+def _reviewed_directory_aliases(scope):
+    backend = str(Path(__file__).resolve().parents[2] / 'backend')
+    sys.path.insert(0, backend)
+    try:
+        from content import textbook_catalog as catalog
+        from core.errors import ApiError
+
+        edition, revision, node = (scope[key] for key in ('editionId', 'revisionId', 'nodeId'))
+        current = catalog.directory_period_groups()
+        historical = catalog.directory_period_group_history().values()
+        group = next((row for row in (*current, *historical)
+                      if (row['editionId'], row['revisionId']) == (edition, revision)
+                      and node in row['nodeIds']), None)
+        if group is None:
+            return ()
+        if not all(catalog.identifier(group[key]) for key in ('editionId', 'revisionId')):
+            raise ValueError('directory_period_group_invalid')
+        root = OFFICIAL_DIRECTORY_ROOT.resolve(strict=True)
+        manifest_path = root / f"{group['editionId']}.{group['revisionId']}.json"
+        if manifest_path.is_symlink():
+            raise ValueError('directory_period_group_manifest_invalid')
+        manifest = catalog.validate_manifest(_load(manifest_path))
+        if (manifest['editionId'], manifest['revisionId']) != (edition, revision):
+            raise ValueError('directory_period_group_manifest_invalid')
+        approved = catalog.reviewed_directory_period_group(manifest, node)
+        if approved is None:
+            raise ValueError('directory_period_group_invalid')
+        if approved['nodeIds'][0] != node:
+            raise ValueError('directory_period_group_primary_required')
+        return tuple(approved['nodeIds'][1:])
+    except (ApiError, ValueError, OSError) as exc:
+        raise PackageError(getattr(exc, 'code', str(exc)), 'identity.directoryAliasNodeIds') from exc
+    finally:
+        sys.path.remove(backend)
+
+
 def estimate_minutes(body):
     """Rough lesson length: speech at 4 characters a second, 100 seconds per interactive page, 60 per quiz question and
     20 per slide, rounded up to 5 minutes and kept between 10 and 60."""
@@ -102,7 +140,7 @@ def _visual_baseline_attachments(brief, lesson):
         raise PackageError('visual_baseline_invalid', 'criticalVisualChecks must be a list')
     reserved = {'media', 'body.json', 'identity.json', 'brief.json', 'official-notes.json',
                 'roster.json', 'verification.json', VERIFICATION_EVIDENCE,
-                'audit-receipt.json', 'play-receipt.json', 'owner-waiver.json'}
+                'audit-receipt.json', 'play-receipt.json', 'owner-waiver.json', 'marked-classroom-voice'}
     attachments = {}
     for item in checks:
         if not isinstance(item, dict):
@@ -230,7 +268,7 @@ def _check_verification_evidence(build, body, notes, verification):
 def package_lesson(lesson_dir, build_dir, out_dir, *, edition_id, revision_id, node_id, teacher_code, author_models,
                    page_author_models=(), teaching_revision='1', g7_owner_quote=None,
                    g7_confirmed_at=None, confirmation=None, student_activity_controls=False,
-                   g7_owner_decisions_path=None):
+                   g7_owner_decisions_path=None, marked_voice_bundle_path=None):
     """author_models wrote lines or questions and so may not verify them; page_author_models wrote only page code, which
     the verifier does not read, so one of them may verify. Both are recorded as authors."""
     lesson, build, out = Path(lesson_dir), Path(build_dir), Path(out_dir)
@@ -240,6 +278,7 @@ def package_lesson(lesson_dir, build_dir, out_dir, *, edition_id, revision_id, n
     confirmation = _checked_confirmation(confirmation)
     scope = {'editionId': edition_id, 'revisionId': revision_id, 'nodeId': node_id,
              'teachingRevision': str(teaching_revision)}
+    aliases = _reviewed_directory_aliases(scope)
     models = list(author_models) + [model for model in page_author_models if model not in author_models]
     adjudication = None
     if g7_owner_decisions_path is None:
@@ -272,9 +311,19 @@ def package_lesson(lesson_dir, build_dir, out_dir, *, edition_id, revision_id, n
         except ValueError as exc:
             raise PackageError(str(exc), '') from exc
     grade = _load(build / 'draft.json').get('grade')
+    marked_voice_options = {}
+    if marked_voice_bundle_path is not None:
+        from courseware.tools import marked_classroom_voice as recorded
+        try:
+            marked_voice = recorded.validate_bundle(marked_voice_bundle_path, body, build / 'media',
+                identity=scope, trusted_source=lesson, now_ms=int(time.time() * 1000))
+        except (OSError, ValueError, TypeError, KeyError, recorded.marked.ApiError,
+                recorded.marked.transport_tools.PronunciationProbeError) as exc:
+            raise PackageError('marked_voice_evidence_invalid', str(exc)) from exc
+        marked_voice_options['marked_voice'] = marked_voice
     checked = check.check_classroom(body, build / 'media', notes=notes, roster=roster, receipt=receipt,
                                     play_receipt=play_receipt, verification=verification, grade=grade,
-                                    teaching=True, require_play=True)
+                                    teaching=True, require_play=True, **marked_voice_options)
     try:
         checked = check.apply_g7_owner_waiver(checked, waiver, body, notes, verification)
         if adjudication is not None:
@@ -290,7 +339,7 @@ def package_lesson(lesson_dir, build_dir, out_dir, *, edition_id, revision_id, n
     verifier = str(verification.get('verifier', {}).get('model', '')).lower()
     if waiver is None and (not verifier or verifier in {str(m).lower() for m in author_models}):
         raise PackageError('verifier_not_independent', verifier or 'no verifier recorded')
-    goals = brief.get('goals')
+    goals = brief.get('goals', brief.get('objectives'))
     if not isinstance(goals, list) or not goals or not all(isinstance(g, str) and g.strip() for g in goals):
         raise PackageError('brief_goals_missing', 'brief.json needs a non-empty goals list')
     title = body.get('stage', {}).get('name')
@@ -299,10 +348,14 @@ def package_lesson(lesson_dir, build_dir, out_dir, *, edition_id, revision_id, n
     identity = {**scope,
                 'title': title, 'objective': '；'.join(g.strip() for g in goals), 'teacherCode': teacher_code,
                 'authorModels': models, 'estimatedMinutes': estimate_minutes(body)}
+    if aliases:
+        identity['directoryAliasNodeIds'] = list(aliases)
     if confirmation is not None:
         identity['confirmation'] = confirmation
     if student_activity_controls:
         identity['studentActivityControls'] = True
+    if marked_voice_bundle_path is not None:
+        identity['markedClassroomVoice'] = recorded.marked.digest(marked_voice.playback_metadata)
     attachments = _visual_baseline_attachments(brief, lesson)
     out.mkdir(parents=True)
     _copy_referenced_media(body, build / 'media', out / 'media')
@@ -310,6 +363,8 @@ def package_lesson(lesson_dir, build_dir, out_dir, *, edition_id, revision_id, n
         shutil.copyfile(build / name, out / name)
     shutil.copyfile(lesson / 'brief.json', out / 'brief.json')
     _copy_visual_baselines(attachments, out)
+    if marked_voice_bundle_path is not None:
+        recorded.copy_bundle(marked_voice_bundle_path, out / recorded.BUNDLE_NAME)
     if (build / VERIFICATION_EVIDENCE).is_file():
         from courseware.tools import verify_runtime_supplement as runtime
         try:
@@ -359,6 +414,7 @@ def main(argv=None):
     parser.add_argument('--waive-g7-owner-quote')
     parser.add_argument('--waive-g7-confirmed-at')
     parser.add_argument('--g7-owner-decisions', type=Path, help='existing owner decisions, separate from the model evidence')
+    parser.add_argument('--marked-voice-bundle', type=Path, help='exact recorded-voice and native listening bundle')
     parser.add_argument('--student-activity-controls', action='store_true',
                         help='request controls for approved templates, verified against the local source at G8')
     args = parser.parse_args(argv)
@@ -376,7 +432,8 @@ def main(argv=None):
                                   g7_owner_quote=args.waive_g7_owner_quote,
                                   g7_confirmed_at=args.waive_g7_confirmed_at, confirmation=confirmation,
                                   student_activity_controls=args.student_activity_controls,
-                                  g7_owner_decisions_path=args.g7_owner_decisions)
+                                  g7_owner_decisions_path=args.g7_owner_decisions,
+                                  marked_voice_bundle_path=args.marked_voice_bundle)
     except PackageError as exc:
         print(f'PackageError: {exc.args[0]}: {exc.args[1] if len(exc.args) > 1 else ""}', file=sys.stderr)
         return 1

@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "mira.courseware.prevoice-native-interaction-plan.v1",
+  "scenes": [
+    {
+      "sceneId": "scene-order-the-frames",
+      "steps": [
+        {
+          "input": "down",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "down",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "up",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "down",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "up",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "up",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "right",
+          "holdMs": 90,
+          "settleMs": 100
+        },
+        {
+          "input": "action",
+          "holdMs": 90,
+          "settleMs": 400
+        },
+        {
+          "input": "right",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "right",
+          "holdMs": 90,
+          "settleMs": 400
+        }
+      ],
+      "captures": [
+        {
+          "afterStep": 0,
+          "phase": "player-initial"
+        },
+        {
+          "afterStep": 4,
+          "phase": "after-two-errors"
+        },
+        {
+          "afterStep": 7,
+          "phase": "before-action"
+        },
+        {
+          "afterStep": 10,
+          "phase": "player-result"
+        }
+      ]
+    },
+    {
+      "sceneId": "scene-sort-the-clues",
+      "steps": [
+        {
+          "input": "up",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "right",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "right",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "down",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "down",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "left",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "right",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "up",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "up",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "left",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "left",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "down",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "right",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "up",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "right",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "down",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "left",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "down",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "right",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "right",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "action",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "action",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "action",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "left",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "down",
+          "holdMs": 90,
+          "settleMs": 370
+        },
+        {
+          "input": "right",
+          "holdMs": 90,
+          "settleMs": 370
+        }
+      ],
+      "captures": [
+        {
+          "afterStep": 0,
+          "phase": "player-initial"
+        },
+        {
+          "afterStep": 20,
+          "phase": "after-two-errors"
+        },
+        {
+          "afterStep": 20,
+          "phase": "before-action"
+        },
+        {
+          "afterStep": 26,
+          "phase": "player-result"
+        }
+      ]
+    }
+  ]
+}

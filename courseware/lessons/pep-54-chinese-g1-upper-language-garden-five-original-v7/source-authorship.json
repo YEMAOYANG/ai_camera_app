@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "mira.courseware.source-authorship.v1",
+  "stage": "original-offline-design",
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "currentAuthor": {
+    "agent": "/root/snow_painters",
+    "model": "gpt-6.2-sol",
+    "actualTurnContext": {
+      "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+      "turnId": "01a22c28-e550-7132-8c05-f1f66283d5f6",
+      "timestamp": "2026-11-30T11:13:27.419Z",
+      "rawLineSha256WithLF": "8e68fff5568434afc79e202922a6804317d5bb57b8f774fee82806ee186e2599"
+    }
+  },
+  "historicalReuse": {
+    "enabled": false,
+    "sourceNode": "u5-l5",
+    "sourceContentKey": "11bfb7ab0805147cf8c7e3e3c9e6357e642c96f494c9fe9986d02f51d601883b",
+    "why": "仅见旧版发布键；工作坊作者模型和 PCM 对应未核实。无沿用。"
+  },
+  "sourceInputRefs": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/official-notes.json",
+      "sha256": "026fa1424c9deceedc6d89fd314eca23d1cfce83445a7e68dfc9956623033518"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/brief.json",
+      "sha256": "9d08cbd00aaf14dcb2e4c5bbaca559e78bdc6ce4adb07bc3bc2571f71ba9183d"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/lesson.json",
+      "sha256": "1e3e8d181d1e55442e6a946c45215918259a66ab8b8cd4a649ec8aae73421779"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-bubbles.html",
+      "sha256": "f2053d49bb254d174bd51fcb02ee199ef5fe99c900c519903099c03b66eea353"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-bubbles.js",
+      "sha256": "3d37d5207d4bd90d71c71389504e44c116f69f7575149ae32146e8b4b2c50cbf"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-depot.html",
+      "sha256": "f2053d49bb254d174bd51fcb02ee199ef5fe99c900c519903099c03b66eea353"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-five-original-v1/pages/garden-five-depot.js",
+      "sha256": "c3d8495e6f3c64640afc25ca74c58e34e0c31bff9c38bb46cb69cb635ebc0c40"
+    }
+  ],
+  "additionalAuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22c2b-7d6c-7da1-9dc2-600b0850f137",
+    "timestamp": "2026-11-30T11:16:17.450Z",
+    "rawLineSha256WithLF": "49a90b76ee9e78b4da660fdd4f347eebfab7b7bff57be40759f18bc9409cd23a",
+    "scope": "原创教学源、游戏数据和看图小检查。"
+  },
+  "successor": {
+    "teachingRevision": "6",
+    "precedingSourceAuthorshipSha256": "20135883531a8c6d064fc7662eb15232d13011f2bd4af144e119ed6389e4958c",
+    "scope": "Correct exact speech findings, clarify sequential boat crossing with a coded bridge diagram, and mirror the true first teacher result in the existing lesson-local rails. Both approved templates and every frozen quiz remain unchanged.",
+    "currentSourcePins": {
+      "lesson.json": "b0623c809d7afee4955f0b095c3adf1adb71254f0db24570a179f86cfda8d33e",
+      "brief.json": "fdd8b686819fe09c5f6d4cbdba9cda5e8dcb45d57f7193066c7b1725bc3bae9f",
+      "official-notes.json": "026fa1424c9deceedc6d89fd314eca23d1cfce83445a7e68dfc9956623033518",
+      "art/render_diagrams.py": "971c5349241d32f6e32d6697954dcc661c621c8f7fcb4f413867c1b75fa0059b",
+      "assets/opposites.png": "2175fc8941d43e8a76f5fbd5e2ded00dfdb926d636619625babe395d3113c8eb",
+      "pages/garden-five-bubbles.css": "18f7b58d76f0f213389d80d0032c616540c34301931e42248f99e73d26433d35",
+      "pages/garden-five-bubbles.html": "0eca02f6709da424075a94fa55bb95bcb15745eb4df8111e3b4eba71192a876f",
+      "pages/garden-five-bubbles.js": "a874f476daf440032b8c321578cec1dfaf276e99e111aafbff7d865e6c9e8d78",
+      "pages/garden-five-depot.css": "f7beee6f31887202b1fef563b0edd3b52c99dc3f8602f81c9a58709121d72da6",
+      "pages/garden-five-depot.html": "71a4672bb3f939f3e23c3f1ce7a021bd0defb153b3696a4573bb70ebc93cefb1",
+      "pages/garden-five-depot.js": "4fef75428581b664eb98596d9cc79b12ca938501fc38bf3ff6101d028b6618bc",
+      "art/test_diagrams.py": "988c2991fc913e88b26d9b2056106b9ca7f2231654b24c9189b6ee98a5cf29a6",
+      "assets/opposite-examples.png": "bbffe1d449da86f8ffe5cb69eebff4eed2c6b7587c4865eb21e464f849cb82b7",
+      "assets/two-time-plans.png": "b31ed824cf5797034f22f54ecfc9a5dc066b015870f63e052aaf27c6e2173ec1",
+      "assets/opposites-with-order.png": "26314ec58993078797c0965c473e7a4cf2cfc748bb9cbdc3b8501e9820994061",
+      "assets/opposites-position-door.png": "c0b5d6eafec09f4b23bdf108c1e5b26378693ab88b472fa179e7948321c0b33d",
+      "assets/opposites-boat-stages.png": "69a770fd72ad10d62a22ddc6a780b1d046394e9f3d7ba46faffc240675840680",
+      "visual-baselines/boat-green-before.png": "512e917d98f48cb0fe318eafb320fb3555a074c3804c0675241cf29371cede1a",
+      "visual-baselines/boat-orange-first.png": "ce051c3a68188e6d3afd11eba6a76fd57d4eb22e4043493691b9ab0dc2aa661b",
+      "visual-baselines/boat-green-later.png": "ed6335c0518236052dbb806ec75a8844d28ab4e9ccd7d7f7e34cd81fe33c5bf3",
+      "visual-baselines/boat-orange-later.png": "fd6e6b9ec5786ea782029b376c6679c575d128b3ede64c56b220d0e71870a02d",
+      "visual-baselines/bridge-first.png": "c101709e950cc7d2b95faf61d3dcee23a2a48c5a031c3cad0fea82602ac5e66f",
+      "visual-baselines/bridge-later.png": "df3efac54f8c0d897d5bb2f6feeb270b5c22da0759d990485118058dd96e6184"
+    },
+    "diagramFontSha256": "dd2f0628d302f322a2e9c3cf3253d5e73f418275e1f1421c84a7c65ce5a87777",
+    "diagramPriorImageSha256": "87c18aa8416735a5f9c8361184047c886d2e07f9965c5abb0a0b22f8b055e8e4",
+    "derivedIllustrations": {
+      "opposite-examples.png": {
+        "rendererSha256": "48c9f1fbfd38451b636d2264bb7435ffd002138ed360c3b5d379028602e065b1",
+        "fontSha256": "876af2cd4854644e7f3e7feb2f688997fdb3343c6df6693611209c9dfb47ccec"
+      },
+      "two-time-plans.png": {
+        "rendererSha256": "48c9f1fbfd38451b636d2264bb7435ffd002138ed360c3b5d379028602e065b1",
+        "newBytesSha256": "b31ed824cf5797034f22f54ecfc9a5dc066b015870f63e052aaf27c6e2173ec1",
+        "unchangedApprovedInputs": {
+          "time-plan.png": "93294a8a6cf21607669a55b358acd7fcf7c08087dbc5a4d8753c6ef0ff9493db",
+          "spring-seeds.png": "a5ee19da10704ba7d59d073d4b2cedc67b764d46d50152a3e65ec65f1fd08a6c",
+          "spring-plot.png": "caae71fd08e40006c4fb87230e8d4e87cd5009480398d07e01a2d0ff8cab617d"
+        }
+      },
+      "opposites-with-order.png": {
+        "rendererSha256": "c84fc81c4b7d934bd3de1986a205a7da9feac75256dd275ad92b27147576bf9f",
+        "unchangedApprovedInputs": {
+          "opposites.png": "2175fc8941d43e8a76f5fbd5e2ded00dfdb926d636619625babe395d3113c8eb"
+        }
+      }
+    },
+    "preLayoutSourceAuthorshipSha256": "02447c6df71f5963d3e83d1c0a46bfd8b791b4ed6f256db97859dd5f5a85e576",
+    "presentationScope": "Only p01: retain the entire prior copy and the same bridge geometry, separate the picture regions using the stock two-columns slide.",
+    "preVisualContractSourceAuthorshipSha256": "200fcc809249ea4c1b1d2d98fbde80a9afdb343806acf8f7ba0ebfffdc79fcc3"
+  }
+}

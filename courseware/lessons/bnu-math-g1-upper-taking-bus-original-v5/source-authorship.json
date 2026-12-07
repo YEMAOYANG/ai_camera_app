@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "mira.courseware.source-authorship.v1",
+  "nodeId": "9265605d-5ee4-4514-a25c-26a455c43418",
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "agent": "snow_painters",
+  "turns": [
+    "01a22f8e-484d-72f1-91d9-44934bc1e78a",
+    "01a22f96-6ce1-7632-9210-271b3a3d8f51",
+    "01a22fa5-ae1d-79b0-a8a5-8e65ef154503",
+    "01a22fac-605b-78b3-bde4-f57afe8ed395",
+    "01a23562-71f1-7ac2-a4a7-0c56a90079b3",
+    "01a24187-5807-7820-a0d5-3bfdd91fec01"
+  ],
+  "sourceFiles": [
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-taking-bus-original-v5/art-source/render_counted_art.py",
+      "sha256": "35f7c254948e3097ad0f840815119a1fb583dd1628f39677cdb4ffee9eda7f4d"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-taking-bus-original-v5/brief.json",
+      "sha256": "6efad6864de586618774910f28ca87ecb2e382a3937f868cf1e9c61236d10cee"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-taking-bus-original-v5/lesson.json",
+      "sha256": "1d5a7c6075882c10f03908c98a0908551798fd86d3e2f110e0905535e26680ac"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-taking-bus-original-v5/manuscript.json",
+      "sha256": "3726c7234172e76123e93754886e5e443493347bd9fbf568bb55bea4d2146013"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-taking-bus-original-v5/official-notes.json",
+      "sha256": "85b9b5ce34a2c377a4b38e3bfc3aff09387f93ada061023b2eec52e97d70c16e"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-taking-bus-original-v5/pages/beat-counts.css",
+      "sha256": "ba2dd55f8209cd1e7d8102dffaa1b7f5cce8e525619d55811781d64229b9dba0"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-taking-bus-original-v5/pages/beat-counts.html",
+      "sha256": "fcccc2075c49d8543e6b16a5ebca9a29b7fd8cf65d0bd1e60ecdda11d11bf7c3"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-taking-bus-original-v5/pages/beat-counts.js",
+      "sha256": "b9536d354aebae0368a2ab523ddcbab6014b0c0247f87d8c7c76f1dd2f1c3870"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-taking-bus-original-v5/pages/station-maze.css",
+      "sha256": "3eacea1051d4d609e630970f7731c7ae2f7af4d6f5140cef0fefa1c4262a20d1"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-taking-bus-original-v5/pages/station-maze.html",
+      "sha256": "82e3ac0de1fc2d19fa088fcb7bd63f9335cd44dd87ce96d402f9b266fb030df5"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-taking-bus-original-v5/pages/station-maze.js",
+      "sha256": "1b3d3a79add6c9c25ff6fae5936c42c293d72bb89a8a4c2073311081f108995c"
+    }
+  ],
+  "baselineObservation": {
+    "path": "output/courseware-lessons/bnu-math-g1-upper-taking-bus/original-v1/candidate-v2-prevoice/critical-visual-check-candidates.json",
+    "sha256": "5e389bbd21b69fae180d1fcddefba9a9f95bf04ebc51953c5217298b5bb81744"
+  },
+  "priorFrozenAuthorship": {
+    "path": "courseware/lessons/bnu-math-g1-upper-taking-bus-original-v4/source-authorship.json",
+    "sha256": "06ef4c770babdfa051ec89a8c3c730045c3501aa7f18d4ce0a0c82c4517a2012"
+  },
+  "continuation": {
+    "modelEvidence": {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-taking-bus/original-v1/candidate-v5/author-turn-context.json",
+      "sha256": "3198e3d92bf363245f6020df20f21054eb026c8f5065cb35394c90207e8dadc5"
+    },
+    "changes": [
+      "p02-16",
+      "p05-5"
+    ],
+    "priorG7": {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-taking-bus/original-v1/candidate-v4-prevoice/g7-v4-exact-receipt.json",
+      "sha256": "37f13e4ed315d7bb587b09c3ee78e3ecc526d366ae6cfda7c92076c29de2507b"
+    },
+    "preciseVisualChange": "p02-16只指实际图中绿色车上总量框，橙色单列的是新增量。",
+    "unsubmittedEarlierV5Source": [
+      {
+        "path": "output/courseware-lessons/bnu-math-g1-upper-taking-bus/original-v1/candidate-v5/v5-unsubmitted-pre-green-source/brief.json",
+        "sha256": "e45e6c92c2dac9d76f96fe97dad40280166b43ed1e0e389d27ffcd3acb3634c8"
+      },
+      {
+        "path": "output/courseware-lessons/bnu-math-g1-upper-taking-bus/original-v1/candidate-v5/v5-unsubmitted-pre-green-source/lesson.json",
+        "sha256": "b43b5f475cd29f7b6fd15c2069ebcd31dc869d69d0a9941e88b012eb96986d8e"
+      },
+      {
+        "path": "output/courseware-lessons/bnu-math-g1-upper-taking-bus/original-v1/candidate-v5/v5-unsubmitted-pre-green-source/manuscript.json",
+        "sha256": "5e6796055dffe35ed529a5b17bad506397914105a1330a232b0280481917daae"
+      },
+      {
+        "path": "output/courseware-lessons/bnu-math-g1-upper-taking-bus/original-v1/candidate-v5/v5-unsubmitted-pre-green-source/source-authorship.json",
+        "sha256": "1762b73ca6fbc851ba08811956a9ec656b41c943bc06aa9a8f91f23beab865e2"
+      }
+    ]
+  }
+}

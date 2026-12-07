@@ -1,0 +1,669 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "猜数游戏",
+  "grade": 1,
+  "description": "合并与遮盖揭开六的两部分。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "teacher-math",
+      "color": "#E8A22F",
+      "persona": "用短句讲清合并、遮盖和分法，让孩子有时间看图与实际说理由。"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "把两盘合起来",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "把两盘合起来",
+        "picture": "combine-model",
+        "points": [
+          "数第一盘",
+          "接着数",
+          "说出总数"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "扣子店有两个盘子。今天我们替店员数扣子。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左盘有五粒。想知道两盘一共有多少。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右盘有一粒。接着五往后数一格，就是六。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "五是左盘的数，一是右盘的数，六是两盘总数。"
+        },
+        {
+          "say": "两部分合到一起求总数，就用加法。"
+        },
+        {
+          "say": "把盘子换个位置，数量没变，合起来还是六。"
+        },
+        {
+          "say": "也可以每粒只点一次，从头数一遍核对。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "盖住一盘还知道多少",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "盖住一盘还知道多少",
+        "picture": "hidden-model",
+        "points": [
+          "认总数",
+          "去掉已知",
+          "看留下的"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "六粒扣子分在两盘。一盘盖住了，猜猜里面有几粒。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先认清六是总数，不是眼前盘里的数。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "眼前见到两粒；在六格图里圈出这两粒。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "暂时把圈住的两粒排除，留下四粒。盖住的盘里有四粒。"
+        },
+        {
+          "say": "所以用六减二。减掉的是已经知道的那一部分。"
+        },
+        {
+          "say": "揭开后再合起来验一验。两粒和四粒正好是六。"
+        },
+        {
+          "say": "若只告诉你打开的盘有两粒，却不说总数，就无法确定。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "把能拼成六的扣子配在一起",
+      "type": "interactive",
+      "page": "p03",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先看落下来的扣子卡，再数底行两块。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "第一张有四粒。跟底下的两粒相加才够六。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向键让它挨着两粒卡，再按放下。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "两块合成六得了一颗星，底下这对卡片收好了。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "你也先配这张四粒卡，熟悉怎样移动和放下。"
+        },
+        {
+          "say": "接下来换一张卡，想好还缺几粒。"
+        },
+        {
+          "say": "先数两块的总数。没到六可以再找另一块。"
+        }
+      ],
+      "widgetType": "game",
+      "startImage": "button-shop"
+    },
+    {
+      "key": "p04",
+      "title": "每次只挪一粒",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "每次只挪一粒",
+        "picture": "ordered-six",
+        "points": [
+          "从一边空着开始",
+          "挪一粒",
+          "直到另一边空"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "我把六粒扣子先全放在右盘，左盘一粒都没有。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左盘的零就是说这个盘是空的，右盘有六。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "每次从右盘拿一粒到左盘。左边多一粒，右边少一粒。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "一直挪到右盘空下，表中七种摆法都能找到。"
+        },
+        {
+          "say": "哪怕是同一批扣子，左一右五跟左五右一要分开记。"
+        },
+        {
+          "say": "两边一起数总是六，因为只是换了盘子。"
+        },
+        {
+          "say": "指一栏说左边多少右边多少，再检查下一栏。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "title": "接一串，看看哪边还放得下",
+      "type": "interactive",
+      "page": "p05",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "两个篮的空位合起来是六格。先看每篮还差多少。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这一串两颗。左篮的两格刚好能装。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "把车停在落点下方。方框键可以切换要装的篮。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "两颗进了左篮，两格都满了。右篮仍有四格。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "你先照着接两颗，看看左篮怎样被填满。"
+        },
+        {
+          "say": "下一串只看它有几颗，再决定该装进哪一篮。"
+        },
+        {
+          "say": "两边填满后一起数。它们合起来还是六。"
+        }
+      ],
+      "widgetType": "game",
+      "startImage": "button-shop"
+    },
+    {
+      "key": "p06",
+      "title": "说一个生活算式",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "说一个生活算式",
+        "picture": "home-story",
+        "points": [
+          "由图说两个部分",
+          "由图说总数",
+          "请家人猜藏起的数"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "桌上两个盘子。左盘两粒扣子，右盘四粒。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "现在要问一共多少，所以把两盘合起来。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "拿六粒豆子放进两个杯子。让家人只看一个杯子。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "告诉家人总数，再问另一个杯子里有多少。"
+        },
+        {
+          "say": "说减法时要讲清从六减的是什么。揭开两杯再验一验。"
+        },
+        {
+          "say": "换你来猜，让家人把已知数量说清楚。"
+        },
+        {
+          "say": "最后选一种摆法，画出来并写一条加法或减法。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "title": "听一听，挑出合适的图",
+      "type": "quiz",
+      "questions": [
+        {
+          "id": "join",
+          "question": "两框一共几粒？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-join",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "4",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "4"
+              }
+            },
+            "B": {
+              "label": "6",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-6",
+                "alt": "6"
+              }
+            },
+            "C": {
+              "label": "5",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-5",
+                "alt": "5"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "先看每框，再合起来数，一共六粒。",
+          "skill": "把两个部分合起来"
+        },
+        {
+          "id": "hidden",
+          "question": "两盒共有六粒，打开的一盒有一粒。盖住几粒？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-hidden",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "4",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "4"
+              }
+            },
+            "B": {
+              "label": "6",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-6",
+                "alt": "6"
+              }
+            },
+            "C": {
+              "label": "5",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-5",
+                "alt": "5"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "六是总数，先排除看见的一粒，盖住五粒。",
+          "skill": "由总数和一部分求另一部分"
+        },
+        {
+          "id": "empty",
+          "question": "六粒都在右盘。找左空右六的图。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-empty",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "6和0",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-6-0",
+                "alt": "6和0"
+              }
+            },
+            "B": {
+              "label": "1和5",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-1-5",
+                "alt": "1和5"
+              }
+            },
+            "C": {
+              "label": "0和6",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-0-6",
+                "alt": "0和6"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "左盘是空的，所以左边是零，右边是六。",
+          "skill": "读左右有序分法"
+        },
+        {
+          "id": "move",
+          "question": "从右盘挪一粒到左盘。找挪完的图。",
+          "visual": {
+            "kind": "asset",
+            "image": "pair-2-4",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "3和3",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-3-3",
+                "alt": "3和3"
+              }
+            },
+            "B": {
+              "label": "1和5",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-1-5",
+                "alt": "1和5"
+              }
+            },
+            "C": {
+              "label": "2和4",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-2-4",
+                "alt": "2和4"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "左由二变三，右由四变三，总量不变。",
+          "skill": "一粒转移保持总数"
+        },
+        {
+          "id": "remove",
+          "question": "六颗豆子取走四颗。剩下几颗？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-remove",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "4",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "4"
+              }
+            },
+            "B": {
+              "label": "2",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-2",
+                "alt": "2"
+              }
+            },
+            "C": {
+              "label": "6",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-6",
+                "alt": "6"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "从六颗里排除取走的四颗，留下二颗。",
+          "skill": "用减法求剩余"
+        },
+        {
+          "id": "choose",
+          "question": "左盘三粒，要合成六，右盘放哪张？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-pair",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "1",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-1",
+                "alt": "1"
+              }
+            },
+            "B": {
+              "label": "4",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "4"
+              }
+            },
+            "C": {
+              "label": "3",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "3"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "还差三粒。三和三合起来是六。",
+          "skill": "用补足解释加法"
+        }
+      ],
+      "intro": [
+        "听清是合起来，还是找另一个部分。"
+      ]
+    }
+  ],
+  "images": {
+    "button-shop": {
+      "file": "assets/button-shop.png"
+    },
+    "combine-model": {
+      "file": "assets/combine-model.png"
+    },
+    "hidden-model": {
+      "file": "assets/hidden-model.png"
+    },
+    "tile-background": {
+      "file": "assets/tile-background.png"
+    },
+    "ordered-six": {
+      "file": "assets/ordered-six.png"
+    },
+    "orchard-background": {
+      "file": "assets/orchard-background.png"
+    },
+    "single-fruit": {
+      "file": "assets/single-fruit.png"
+    },
+    "fruit-cart": {
+      "file": "assets/fruit-cart.png"
+    },
+    "home-story": {
+      "file": "assets/home-story.png"
+    },
+    "quiz-join": {
+      "file": "assets/quiz-join.png"
+    },
+    "quiz-hidden": {
+      "file": "assets/quiz-hidden.png"
+    },
+    "quiz-empty": {
+      "file": "assets/quiz-empty.png"
+    },
+    "quiz-remove": {
+      "file": "assets/quiz-remove.png"
+    },
+    "quiz-pair": {
+      "file": "assets/quiz-pair.png"
+    },
+    "dots-0": {
+      "file": "assets/dots-0.png"
+    },
+    "dots-1": {
+      "file": "assets/dots-1.png"
+    },
+    "dots-2": {
+      "file": "assets/dots-2.png"
+    },
+    "dots-3": {
+      "file": "assets/dots-3.png"
+    },
+    "dots-4": {
+      "file": "assets/dots-4.png"
+    },
+    "dots-5": {
+      "file": "assets/dots-5.png"
+    },
+    "dots-6": {
+      "file": "assets/dots-6.png"
+    },
+    "pair-6-0": {
+      "file": "assets/pair-6-0.png"
+    },
+    "pair-1-5": {
+      "file": "assets/pair-1-5.png"
+    },
+    "pair-0-6": {
+      "file": "assets/pair-0-6.png"
+    },
+    "pair-3-3": {
+      "file": "assets/pair-3-3.png"
+    },
+    "pair-2-4": {
+      "file": "assets/pair-2-4.png"
+    }
+  }
+}

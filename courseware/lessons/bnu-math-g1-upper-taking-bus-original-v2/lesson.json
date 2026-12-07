@@ -1,0 +1,1263 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "乘车",
+  "description": "看两次前后变化，用10以内的连加、连减和加减混合解决问题。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "把每一次变化和中间数讲给孩子听。"
+    }
+  },
+  "images": {
+    "beat-stage": {
+      "file": "assets/beat-stage.png"
+    },
+    "choir-difference": {
+      "file": "assets/choir-difference.png"
+    },
+    "choir-groups": {
+      "file": "assets/choir-groups.png"
+    },
+    "choir-rows": {
+      "file": "assets/choir-rows.png"
+    },
+    "dots-1": {
+      "file": "assets/dots-1.png"
+    },
+    "dots-10": {
+      "file": "assets/dots-10.png"
+    },
+    "dots-2": {
+      "file": "assets/dots-2.png"
+    },
+    "dots-3": {
+      "file": "assets/dots-3.png"
+    },
+    "dots-4": {
+      "file": "assets/dots-4.png"
+    },
+    "dots-5": {
+      "file": "assets/dots-5.png"
+    },
+    "dots-6": {
+      "file": "assets/dots-6.png"
+    },
+    "dots-7": {
+      "file": "assets/dots-7.png"
+    },
+    "dots-8": {
+      "file": "assets/dots-8.png"
+    },
+    "dots-9": {
+      "file": "assets/dots-9.png"
+    },
+    "maze-stage": {
+      "file": "assets/maze-stage.png"
+    },
+    "p01-end": {
+      "file": "assets/p01-end.png"
+    },
+    "p01-middle": {
+      "file": "assets/p01-middle.png"
+    },
+    "p01-start": {
+      "file": "assets/p01-start.png"
+    },
+    "p02-end": {
+      "file": "assets/p02-end.png"
+    },
+    "p02-middle": {
+      "file": "assets/p02-middle.png"
+    },
+    "p02-start": {
+      "file": "assets/p02-start.png"
+    },
+    "p03-end": {
+      "file": "assets/p03-end.png"
+    },
+    "p03-middle": {
+      "file": "assets/p03-middle.png"
+    },
+    "p03-start": {
+      "file": "assets/p03-start.png"
+    },
+    "p07-end": {
+      "file": "assets/p07-end.png"
+    },
+    "p07-middle": {
+      "file": "assets/p07-middle.png"
+    },
+    "p07-start": {
+      "file": "assets/p07-start.png"
+    },
+    "prop-beat-ball": {
+      "file": "assets/prop-beat-ball.png"
+    },
+    "prop-shuttle": {
+      "file": "assets/prop-shuttle.png"
+    },
+    "q01-0": {
+      "file": "assets/q01-0.png"
+    },
+    "q01-1": {
+      "file": "assets/q01-1.png"
+    },
+    "q01-2": {
+      "file": "assets/q01-2.png"
+    },
+    "q02-0": {
+      "file": "assets/q02-0.png"
+    },
+    "q02-1": {
+      "file": "assets/q02-1.png"
+    },
+    "q02-2": {
+      "file": "assets/q02-2.png"
+    },
+    "q03-0": {
+      "file": "assets/q03-0.png"
+    },
+    "q03-1": {
+      "file": "assets/q03-1.png"
+    },
+    "q03-2": {
+      "file": "assets/q03-2.png"
+    },
+    "q04-0": {
+      "file": "assets/q04-0.png"
+    },
+    "q04-1": {
+      "file": "assets/q04-1.png"
+    },
+    "q04-2": {
+      "file": "assets/q04-2.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "template": "two-columns",
+      "title": "每站都有人上来",
+      "data": {
+        "title": "每站都有人上来",
+        "left": {
+          "heading": "起初",
+          "body": "原有"
+        },
+        "right": {
+          "heading": "再看两步怎么变",
+          "body": "左到右，先算第一步"
+        },
+        "left_picture": "p01-start",
+        "right_picture": "p01-middle",
+        "right_picture_detail": "p01-end",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                21,
+                147,
+                318,
+                361
+              ]
+            },
+            "right-picture": {
+              "box": [
+                368,
+                143,
+                613,
+                180
+              ]
+            },
+            "right-picture-detail": {
+              "box": [
+                368,
+                327,
+                613,
+                183
+              ]
+            }
+          },
+          "text": {
+            "title": {
+              "box": [
+                38,
+                6,
+                924,
+                75
+              ],
+              "fontSize": 36
+            },
+            "left-heading": {
+              "box": [
+                24,
+                83,
+                303,
+                56
+              ],
+              "fontSize": 23
+            },
+            "right-heading": {
+              "box": [
+                370,
+                83,
+                606,
+                56
+              ],
+              "fontSize": 23
+            },
+            "left-body": {
+              "box": [
+                24,
+                512,
+                303,
+                49
+              ],
+              "fontSize": 18
+            },
+            "right-body": {
+              "box": [
+                370,
+                512,
+                606,
+                49
+              ],
+              "fontSize": 18
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "快看窗里的小圆片。每一个都记一位乘客。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "车出发时坐着一位乘客。后两站会怎样？"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "第一站上来两位，给车里添两个圆片。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "原来一位再加两位，现在有三位。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "第二站上来四位。接着添，不用从一开始。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "三位再加四位，车里现在有七位。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "一加二加四，先算一加二，再用三加四。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "问第二站后的人数，别把第一站的三当成最后答案。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "template": "two-columns",
+      "title": "下了车，再有人上车",
+      "data": {
+        "title": "下了车，再有人上车",
+        "left": {
+          "heading": "起初",
+          "body": "原有"
+        },
+        "right": {
+          "heading": "再看两步怎么变",
+          "body": "左到右，先算第一步"
+        },
+        "left_picture": "p02-start",
+        "right_picture": "p02-middle",
+        "right_picture_detail": "p02-end",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                21,
+                147,
+                318,
+                361
+              ]
+            },
+            "right-picture": {
+              "box": [
+                368,
+                143,
+                613,
+                180
+              ]
+            },
+            "right-picture-detail": {
+              "box": [
+                368,
+                327,
+                613,
+                183
+              ]
+            }
+          },
+          "text": {
+            "title": {
+              "box": [
+                38,
+                6,
+                924,
+                75
+              ],
+              "fontSize": 36
+            },
+            "left-heading": {
+              "box": [
+                24,
+                83,
+                303,
+                56
+              ],
+              "fontSize": 23
+            },
+            "right-heading": {
+              "box": [
+                370,
+                83,
+                606,
+                56
+              ],
+              "fontSize": 23
+            },
+            "left-body": {
+              "box": [
+                24,
+                512,
+                303,
+                49
+              ],
+              "fontSize": 18
+            },
+            "right-body": {
+              "box": [
+                370,
+                512,
+                606,
+                49
+              ],
+              "fontSize": 18
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这趟小车出发时有六位。圆片先摆六个。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "这一站先下去两位，划掉两个圆片。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "六减二等于四。留下的四个还是车里的人。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "车门口三位又上来，这时要添三个圆片。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "四加三等于七，所以车上现在有七位。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "我把发生的顺序记成六减二加三。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "先减出实际留下的四位，再拿四加新来的三位。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "如果你要告诉下一站的司机，别用路边的人来数。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "template": "two-columns",
+      "title": "两次下车都要减",
+      "data": {
+        "title": "两次下车都要减",
+        "left": {
+          "heading": "起初",
+          "body": "原有"
+        },
+        "right": {
+          "heading": "再看两步怎么变",
+          "body": "左到右，先算第一步"
+        },
+        "left_picture": "p03-start",
+        "right_picture": "p03-middle",
+        "right_picture_detail": "p03-end",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                21,
+                147,
+                318,
+                361
+              ]
+            },
+            "right-picture": {
+              "box": [
+                368,
+                143,
+                613,
+                180
+              ]
+            },
+            "right-picture-detail": {
+              "box": [
+                368,
+                327,
+                613,
+                183
+              ]
+            }
+          },
+          "text": {
+            "title": {
+              "box": [
+                38,
+                6,
+                924,
+                75
+              ],
+              "fontSize": 36
+            },
+            "left-heading": {
+              "box": [
+                24,
+                83,
+                303,
+                56
+              ],
+              "fontSize": 23
+            },
+            "right-heading": {
+              "box": [
+                370,
+                83,
+                606,
+                56
+              ],
+              "fontSize": 23
+            },
+            "left-body": {
+              "box": [
+                24,
+                512,
+                303,
+                49
+              ],
+              "fontSize": 18
+            },
+            "right-body": {
+              "box": [
+                370,
+                512,
+                606,
+                49
+              ],
+              "fontSize": 18
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "小车到了活动站，出发时车里有九位。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "先从前门下三位，划去圆图里对应的三个。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "九减三，车里还在的有六位。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "再从后门下两位，从这六位里再减两位。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "留下四位，两个门下来的都不能算。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "九减三减二，照着车门打开的次序记。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "先算出的六，表示前门下车以后的人数。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "算式最后的四才是前门、后门都下完之后的人数。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "interactive",
+      "title": "站牌迷宫：先到第一站",
+      "widgetType": "station-maze",
+      "page": "station-maze",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "你开的是这辆小车，方向键能让它沿格子走。"
+        },
+        {
+          "highlight": "#station-sequence"
+        },
+        {
+          "say": "窗里起先有两位，第一站再上两位。"
+        },
+        {
+          "highlight": "#station-sequence"
+        },
+        {
+          "say": "两位加两位是四位，先按这四位找站牌。"
+        },
+        {
+          "highlight": "#station-markers"
+        },
+        {
+          "say": "另一块牌上的数是下一站的人数，别先去。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "我沿着空格开，到了四个点的牌才算停对。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#station-markers"
+        },
+        {
+          "say": "车现在停在四个点的站。下一步从四位接着算。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "换你开时回到起点，沿路听清每一站的变化。"
+        },
+        {
+          "say": "两位在车里。先上两位，再上三位。按先后找站牌。"
+        },
+        {
+          "say": "先想第一站后的人数，再看牌上几点。"
+        },
+        {
+          "say": "一站一站算。把第一次上来的添在原来的后面。"
+        },
+        {
+          "say": "你先走四人的站，再走七人的站。"
+        },
+        {
+          "say": "原来十位。先下三位，后下两位。按先后找站牌。"
+        },
+        {
+          "say": "先看第一站下车的是哪一组。"
+        },
+        {
+          "say": "从十里去掉第一组，再用留下的数接着算。"
+        },
+        {
+          "say": "先到七人的站，再到五人的站。"
+        },
+        {
+          "say": "车上有五位。先下两位，再上四位。按先后找站牌。"
+        },
+        {
+          "say": "下车要变少，上车才变多。"
+        },
+        {
+          "say": "先从五里去掉两位，再看下一站。"
+        },
+        {
+          "say": "第一次剩三位，第二次变成七位。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "p04-l1-goal": "p04-18",
+        "p04-l1-hint": "p04-19",
+        "p04-l1-hint2": "p04-20",
+        "p04-l1-praise": "p04-21",
+        "p04-l2-goal": "p04-22",
+        "p04-l2-hint": "p04-23",
+        "p04-l2-hint2": "p04-24",
+        "p04-l2-praise": "p04-25",
+        "p04-l3-goal": "p04-26",
+        "p04-l3-hint": "p04-27",
+        "p04-l3-hint2": "p04-28",
+        "p04-l3-praise": "p04-29"
+      }
+    },
+    {
+      "key": "p05",
+      "type": "interactive",
+      "title": "节拍球：找每次变化后的点组",
+      "widgetType": "beat-counts",
+      "page": "beat-counts",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#beat-demo"
+        },
+        {
+          "say": "排练厅原来有五位，先到了三位新同学。"
+        },
+        {
+          "highlight": "#beat-demo"
+        },
+        {
+          "say": "把五个点和三个点合起来，先得到八个。"
+        },
+        {
+          "highlight": "#beat-markers"
+        },
+        {
+          "say": "上面几个靶用点数记人数，先找八个点的。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用左右键调发射方向，让虚线沿着八点靶。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "瞄准以后再发射，让它飞到第一步的人数。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#beat-markers"
+        },
+        {
+          "say": "标出来的八点是第一步，算下一步要接着用它。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "现在从第一步重新开始。先数点，再瞄准。"
+        },
+        {
+          "say": "排练厅五位，先来三位，再走两位。请打两次变化的点组。"
+        },
+        {
+          "say": "先把五个和三个合起来。"
+        },
+        {
+          "say": "第二下要从上次找到的人数再减。"
+        },
+        {
+          "say": "第一下八位，第二下六位。"
+        },
+        {
+          "say": "排练厅七位，先走四位，又来两位。请打两次的点组。"
+        },
+        {
+          "say": "第一下是减少，另一个动作等会儿再算。"
+        },
+        {
+          "say": "先划掉离开的四个，再用留下的数。"
+        },
+        {
+          "say": "第一下三位，第二下五位。"
+        },
+        {
+          "say": "排练厅四位。先来一位，再来四位。找两次的点组。"
+        },
+        {
+          "say": "第一次到了以后，先看看结果。"
+        },
+        {
+          "say": "第二次数的是合上的全部，别只数最后来的。"
+        },
+        {
+          "say": "第一次五位，第二次有九位。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "p05-l1-goal": "p05-18",
+        "p05-l1-hint": "p05-19",
+        "p05-l1-hint2": "p05-20",
+        "p05-l1-praise": "p05-21",
+        "p05-l2-goal": "p05-22",
+        "p05-l2-hint": "p05-23",
+        "p05-l2-hint2": "p05-24",
+        "p05-l2-praise": "p05-25",
+        "p05-l3-goal": "p05-26",
+        "p05-l3-hint": "p05-27",
+        "p05-l3-hint2": "p05-28",
+        "p05-l3-praise": "p05-29"
+      }
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "template": "two-columns",
+      "title": "合唱团能提出两个问题",
+      "data": {
+        "title": "合唱团能提出两个问题",
+        "left": {
+          "heading": "先按两排看",
+          "body": "前排和后排"
+        },
+        "right": {
+          "heading": "还能分成几组",
+          "body": "左到右，先算第一步"
+        },
+        "left_picture": "choir-rows",
+        "right_picture": "choir-groups",
+        "right_picture_detail": "choir-difference",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                21,
+                147,
+                318,
+                361
+              ]
+            },
+            "right-picture": {
+              "box": [
+                368,
+                143,
+                613,
+                180
+              ]
+            },
+            "right-picture-detail": {
+              "box": [
+                368,
+                327,
+                613,
+                183
+              ]
+            }
+          },
+          "text": {
+            "title": {
+              "box": [
+                38,
+                6,
+                924,
+                75
+              ],
+              "fontSize": 36
+            },
+            "left-heading": {
+              "box": [
+                24,
+                83,
+                303,
+                56
+              ],
+              "fontSize": 23
+            },
+            "right-heading": {
+              "box": [
+                370,
+                83,
+                606,
+                56
+              ],
+              "fontSize": 23
+            },
+            "left-body": {
+              "box": [
+                24,
+                512,
+                303,
+                49
+              ],
+              "fontSize": 18
+            },
+            "right-body": {
+              "box": [
+                370,
+                512,
+                606,
+                49
+              ],
+              "fontSize": 18
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "合唱团分两排。先看看你想知道什么。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "前排四位、后排五位，把两排合起来是九位。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "从另一边看，左边三位、中间两位、右边四位。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "三加二先得五，再加四也是九位。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "问题同样问一共多少，两种分组都没有重复数。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "如果先不数左右两组，中间有几位？"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "先从九里减左边三位，再减右边四位，剩两位。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "换个问题，算式也会换。问完要指清楚是哪一组。"
+        }
+      ]
+    },
+    {
+      "key": "check",
+      "type": "quiz",
+      "title": "听一听，两次变化后有几件",
+      "intro": [
+        "先听题，看看你要数的是哪一个时候。"
+      ],
+      "questions": [
+        {
+          "id": "q01",
+          "question": "原有三本漫画，先加一本，再加两本。最后有几本？",
+          "skill": "two-stage-addition",
+          "answer": [
+            "B"
+          ],
+          "analysis": "三加一先得四，再加两本，最后六本。",
+          "options": {
+            "A": {
+              "label": "五本",
+              "visual": {
+                "kind": "asset",
+                "image": "q01-0",
+                "alt": "五本"
+              }
+            },
+            "B": {
+              "label": "六本",
+              "visual": {
+                "kind": "asset",
+                "image": "q01-1",
+                "alt": "六本"
+              }
+            },
+            "C": {
+              "label": "七本",
+              "visual": {
+                "kind": "asset",
+                "image": "q01-2",
+                "alt": "七本"
+              }
+            }
+          }
+        },
+        {
+          "id": "q02",
+          "question": "果盘有八个果子，先收走三个，再添两个。收走以后还没添时，有几个？",
+          "skill": "intermediate-quantity",
+          "answer": [
+            "C"
+          ],
+          "analysis": "问的是中间，不是最后。八减三得五。",
+          "options": {
+            "A": {
+              "label": "七个",
+              "visual": {
+                "kind": "asset",
+                "image": "q02-0",
+                "alt": "七个"
+              }
+            },
+            "B": {
+              "label": "三个",
+              "visual": {
+                "kind": "asset",
+                "image": "q02-1",
+                "alt": "三个"
+              }
+            },
+            "C": {
+              "label": "五个",
+              "visual": {
+                "kind": "asset",
+                "image": "q02-2",
+                "alt": "五个"
+              }
+            }
+          }
+        },
+        {
+          "id": "q03",
+          "question": "贝壳盒里原来有七个，拿出两个，又拿出三个。盒里剩几个？",
+          "skill": "two-stage-subtraction",
+          "answer": [
+            "A"
+          ],
+          "analysis": "先算七减二得五，再算五减三得二。",
+          "options": {
+            "A": {
+              "label": "两个",
+              "visual": {
+                "kind": "asset",
+                "image": "q03-0",
+                "alt": "两个"
+              }
+            },
+            "B": {
+              "label": "四个",
+              "visual": {
+                "kind": "asset",
+                "image": "q03-1",
+                "alt": "四个"
+              }
+            },
+            "C": {
+              "label": "五个",
+              "visual": {
+                "kind": "asset",
+                "image": "q03-2",
+                "alt": "五个"
+              }
+            }
+          }
+        },
+        {
+          "id": "q04",
+          "question": "花瓶里原有三枝，先添三枝，后拿出两枝。哪张图和故事相同？",
+          "skill": "choose-ordered-change",
+          "answer": [
+            "C"
+          ],
+          "analysis": "先添三枝，后来拿出两枝，这两个方向和次序都要对。",
+          "options": {
+            "A": {
+              "label": "先移出后添入",
+              "visual": {
+                "kind": "asset",
+                "image": "q04-0",
+                "alt": "先移出后添入"
+              }
+            },
+            "B": {
+              "label": "先添三枝后拿一枝",
+              "visual": {
+                "kind": "asset",
+                "image": "q04-1",
+                "alt": "先添三枝后拿一枝"
+              }
+            },
+            "C": {
+              "label": "先添三枝后拿两枝",
+              "visual": {
+                "kind": "asset",
+                "image": "q04-2",
+                "alt": "先添三枝后拿两枝"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "type": "slide",
+      "template": "two-columns",
+      "title": "回家试着画三幅图",
+      "data": {
+        "title": "回家试着画三幅图",
+        "left": {
+          "heading": "起初",
+          "body": "原有"
+        },
+        "right": {
+          "heading": "再看两步怎么变",
+          "body": "左到右，先算第一步"
+        },
+        "left_picture": "p07-start",
+        "right_picture": "p07-middle",
+        "right_picture_detail": "p07-end",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                21,
+                147,
+                318,
+                361
+              ]
+            },
+            "right-picture": {
+              "box": [
+                368,
+                143,
+                613,
+                180
+              ]
+            },
+            "right-picture-detail": {
+              "box": [
+                368,
+                327,
+                613,
+                183
+              ]
+            }
+          },
+          "text": {
+            "title": {
+              "box": [
+                38,
+                6,
+                924,
+                75
+              ],
+              "fontSize": 36
+            },
+            "left-heading": {
+              "box": [
+                24,
+                83,
+                303,
+                56
+              ],
+              "fontSize": 23
+            },
+            "right-heading": {
+              "box": [
+                370,
+                83,
+                606,
+                56
+              ],
+              "fontSize": 23
+            },
+            "left-body": {
+              "box": [
+                24,
+                512,
+                303,
+                49
+              ],
+              "fontSize": 18
+            },
+            "right-body": {
+              "box": [
+                370,
+                512,
+                606,
+                49
+              ],
+              "fontSize": 18
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "纸上摆四颗棋子。大人先拿走两颗，再放回一颗。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "先画原来的四颗，划去两颗，写下还在的两颗。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "再补画放回的一颗，现在有三颗。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "四减二加一，写出来就能看出先发生什么。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "两次添是连加，两次拿走是连减，有添有拿是混合。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "都先用前两个数算出第一步，再算第二步。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "换成你自己的小故事，问问大人每一步发生什么。"
+        },
+        {
+          "spotlight": "right-picture-detail"
+        },
+        {
+          "say": "图上的圈对着物件来数，不漏，也不重复。"
+        }
+      ]
+    }
+  ]
+}

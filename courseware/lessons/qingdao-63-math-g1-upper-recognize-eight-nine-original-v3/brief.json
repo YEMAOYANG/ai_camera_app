@@ -1,0 +1,139 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lessonTitle": "8、9的认识",
+  "title": "8、9的认识",
+  "source": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v3/official-notes.json",
+    "sha256": "9822e07437b0c55141eae1b347c4427b9deb6b034fadf00fd1c8e2fb39f43b4e"
+  },
+  "binding": {
+    "editionId": "smartedu-math-six-year-g1-upper-b26657ba",
+    "revisionId": "directory-00cf347683932b7178a95d16",
+    "nodeId": "0579e937-3419-4b50-a8be-c1c115ca7e14",
+    "unitId": "c49e414d-fc4c-46c0-9d9e-0cc4727bcb2b",
+    "unitTitle": "第2章  6~10数的认识和加减法",
+    "lessonTitle": "8、9的认识",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1"
+    ],
+    "slug": "qingdao-63-math-g1-upper-recognize-eight-nine-original-v3",
+    "teachingRevision": "3",
+    "officialChapterId": "0579e937-3419-4b50-a8be-c1c115ca7e14",
+    "officialMaterialId": "5473cf22-1b37-4f30-8618-edbc7c2510c7",
+    "printedPages": [
+      33,
+      34,
+      35,
+      36
+    ],
+    "publisher": "青岛出版社"
+  },
+  "lessonsCombined": [
+    "lesson_1"
+  ],
+  "objectives": [
+    "通过生活图提出数量问题；用一物对应一点的方法计数8、9，按序一个不漏，理解不同实物只要同样多即可用同一数字表示。",
+    "认读8、9，按原课件写法观察起笔、路线和收笔，用纸笔模仿；实际书写待成人观察。",
+    "用计数珠表现七添一到八、八再添一到九；指出八的相邻数，依数量和一一对应理解并使用小于、大于、等于。",
+    "分清同一排的总数与指定方向数到的第几个，先确定起点和方向，再不漏不重地数；可迁移到多行图／重复标记。",
+    "把数的认识迁移到生活物品、依数补画与比较，回家找8和9并说清是数量还是位置。"
+  ],
+  "goals": [
+    "通过生活图提出数量问题；用一物对应一点的方法计数8、9，按序一个不漏，理解不同实物只要同样多即可用同一数字表示。",
+    "认读8、9，按原课件写法观察起笔、路线和收笔，用纸笔模仿；实际书写待成人观察。",
+    "用计数珠表现七添一到八、八再添一到九；指出八的相邻数，依数量和一一对应理解并使用小于、大于、等于。",
+    "分清同一排的总数与指定方向数到的第几个，先确定起点和方向，再不漏不重地数；可迁移到多行图／重复标记。",
+    "把数的认识迁移到生活物品、依数补画与比较，回家找8和9并说清是数量还是位置。"
+  ],
+  "pages": [
+    {
+      "id": "museum-count",
+      "title": "一物对一点",
+      "action": "slide"
+    },
+    {
+      "id": "write-eight",
+      "title": "沿着路线写八",
+      "action": "slide"
+    },
+    {
+      "id": "write-nine",
+      "title": "沿着路线写九",
+      "action": "slide"
+    },
+    {
+      "id": "bead-neighbors",
+      "title": "添一颗，找到邻数",
+      "action": "slide"
+    },
+    {
+      "id": "compare-sides",
+      "title": "把两边排齐再比较",
+      "action": "slide"
+    },
+    {
+      "id": "ordered-trail",
+      "title": "九个和第九个",
+      "action": "slide"
+    },
+    {
+      "id": "pattern-count",
+      "title": "按行数和找位置",
+      "action": "slide"
+    },
+    {
+      "id": "fill-and-check",
+      "title": "接着画，再比较",
+      "action": "slide"
+    },
+    {
+      "id": "number-depot",
+      "title": "把点卡送到数牌旁",
+      "action": "interactive"
+    },
+    {
+      "id": "compare-trail",
+      "title": "小蛇比较数量",
+      "action": "interactive"
+    },
+    {
+      "id": "picture-check",
+      "title": "看图做小检查",
+      "action": "quiz"
+    }
+  ],
+  "afterClassExercise": [
+    "找一组8件或9件的生活物品，按顺序数给家人看。",
+    "纸上各练写三次8和9，由家人观察。"
+  ],
+  "games": [
+    {
+      "page": "number-depot",
+      "template": "sortingDepot",
+      "version": 1,
+      "knowledgeRule": "classification",
+      "levels": 3,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "compare-trail",
+      "template": "compareSnake",
+      "version": 1,
+      "knowledgeRule": "comparison",
+      "levels": 3,
+      "entryPoint": "K.gameTemplates.compareSnake",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "pictureQuiz": [
+    "工具板混合方头圆头，只数九方头，C。",
+    "原创等距空位从左数第八三角，最右为第九，A。",
+    "上下对齐的托板上九下七，选9>7，B。",
+    "9号出发，沿反方向经过8、7，不把起点计为经过，A。"
+  ]
+}

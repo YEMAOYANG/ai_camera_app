@@ -16,6 +16,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import stat
+from urllib.parse import parse_qsl, urlsplit
 
 from PIL import Image
 from tools.courseware_backup import BackupError, _clone_file
@@ -29,7 +30,9 @@ SEQUENCE_CONTRACT = 'mira.courseware.authored-demo-handoff-sequence.v1'
 MANIFEST = 'manifest.json'
 PROMPT = Path(__file__).with_name('prompts') / 'verify_runtime_supplement.v1.md'
 SHA = re.compile(r'[a-f0-9]{64}\Z')
-PHASES = {'initial', 'first-result', 'player-initial', 'player-result', 'after-two-errors', 'no-input-start', 'before-action'}
+LEVEL_INITIAL_PHASES = {'level-2-initial': 2, 'level-3-initial': 3}
+PHASES = {'initial', 'first-result', 'player-initial', 'player-result', 'after-two-errors',
+          'no-input-start', 'before-action', 'level-complete', 'after-error-idle-start', *LEVEL_INITIAL_PHASES}
 
 
 def canonical(value):
@@ -306,9 +309,13 @@ def _require_no_input_pairs(selections, captures):
         if 'no-input-start' in phases or ('player-initial' in phases and
                 '_noInputEvidence' in captures.get((sid, 'player-initial'), ({}, None))[0]):
             _require({'no-input-start', 'player-initial'} <= set(phases), 'no_input_pair_not_selected')
+        if any('_afterErrorIdleEvidence' in captures.get((sid, phase), ({}, None))[0]
+               for phase in phases):
+            _require({'after-error-idle-start', 'after-two-errors', 'player-result'} <= set(phases),
+                     'after_error_idle_sequence_not_selected')
 
 
-def _sequence_observation(observation):
+def _sequence_observation(observation, baseline_mode=None, after_error_ms=None):
     """Validate causal continuity, not a claimed reset or a renamed player image."""
     sequence = observation.get('demoBeforeHandoff', {})
     _require(sequence.get('schemaVersion') == SEQUENCE_CONTRACT, 'sequence_contract_invalid')
@@ -366,9 +373,48 @@ def _sequence_observation(observation):
              and 'demo:action:1' in handoff['before'].get('log', []), 'sequence_demo_not_observed')
     at(handoff['after'], False, 0)
     reset = handoff['after']
+    setup_input = observation.get('setupInput', {})
+    _pointer(setup_input)
+    learner_start = sequence.get('freshLearnerStart')
+    reset_world = prepare['after']['worldJson']
+    if baseline_mode == 'trusted-public-start':
+        _require(isinstance(learner_start, dict)
+                 and set(learner_start) == {'mode', 'click', 'state', 'rendered', 'window', 'target', 'playfield'}
+                 and learner_start['mode'] == baseline_mode, 'sequence_learner_baseline_missing')
+        fresh, drawn = learner_start['state'], learner_start['rendered']
+        click, target = learner_start['click'], learner_start['target']
+        _require(isinstance(click, dict) and set(click) == {'trusted', 'ms'} and click['trusted'] is True
+                 and type(click['ms']) in (int, float) and math.isfinite(click['ms'])
+                 and setup_input.get('events') == [setup_input['down'], setup_input['up']]
+                 and setup_input.get('before', {}).get('status', {}).get('state') == 'ready',
+                 'sequence_learner_start_untrusted')
+        for bounds, minimum in ((target, 44), (learner_start['playfield'], 0)):
+            _require(isinstance(bounds, dict) and bounds.get('samplePointsHit') is True
+                     and isinstance(bounds.get('visible'), dict)
+                     and all(type(bounds['visible'].get(side)) in (float, int)
+                             and math.isfinite(bounds['visible'][side]) and bounds['visible'][side] > 0
+                             and bounds['visible'][side] >= minimum
+                             for side in ('width', 'height')), 'sequence_learner_start_geometry_invalid')
+        for row in (fresh, drawn):
+            state(row)
+            at(row, False, 0)
+            _require(row['status'].get('state') == 'play' and row['status'].get('misses') == 0
+                     and row['status'].get('levelMisses') == 0 and row.get('score') == 0
+                     and row.get('paused') is False, 'sequence_learner_start_counter_invalid')
+        _require(drawn.get('observedAnimationFrames') == 2
+                 and window(learner_start['window']) == (fresh['epochMs'], drawn['epochMs'])
+                 and setup_input['up']['ms'] <= click['ms']
+                 and identity['timeOrigin'] + click['ms'] <= fresh['epochMs']
+                 and drawn['epochMs'] <= prepare['before']['epochMs'],
+                 'sequence_learner_start_order_invalid')
+        _require(reset['status'].get('levelMisses') == 0, 'sequence_reset_not_observed')
+        reset_world = fresh['worldJson']
+    else:
+        _require(baseline_mode is None and 'freshLearnerStart' not in sequence,
+                 'sequence_learner_baseline_unbound')
     _require(reset.get('paused') is False and reset['status'].get('state') == 'play'
              and reset['status'].get('misses') == 0 and reset.get('score') == 0
-             and reset['worldSha256'] == prepare['after']['worldSha256'], 'sequence_reset_not_observed')
+             and reset['worldJson'] == reset_world, 'sequence_reset_not_observed')
     at(handoff_rendered, False, 0)
     _require(handoff_rendered.get('score') == 0 and handoff_rendered['status'].get('misses') == 0,
              'sequence_reset_not_observed')
@@ -388,12 +434,13 @@ def _sequence_observation(observation):
               run['before']['epochMs'], run['after']['epochMs'], first_rendered['epochMs'], *teacher_windows[2:],
               handoff['before']['epochMs'], handoff['after']['epochMs'], handoff_rendered['epochMs']]
     _require(all(a <= b for a, b in zip(epochs, epochs[1:])), 'sequence_order_invalid')
-    _pointer(observation.get('setupInput', {}))
-    _require(identity['timeOrigin'] + observation['setupInput']['up']['ms'] <= epochs[0],
+    _require(identity['timeOrigin'] + setup_input['up']['ms'] <= epochs[0],
              'sequence_start_order_invalid')
     previous = handoff_rendered['epochMs']
     rows = observation.get('captures', [])
     _require(rows and rows[0].get('phase') == 'player-initial', 'sequence_player_initial_missing')
+    previous_trace = []
+    completed = None
     for capture in rows:
         stamp = capture.get('sequenceFrame', {})
         _require(stamp.get('phase') == capture.get('phase') and stamp.get('execution') == 'trusted-operator',
@@ -407,29 +454,261 @@ def _sequence_observation(observation):
                      and not capture.get('trustedInputs'),
                      'sequence_player_reset_invalid')
         input_end = rows[0]['sequenceFrame']['endEpochMs']
-        for trace in capture.get('trustedInputs', []):
+        level = 1
+        traces = capture.get('trustedInputs', [])
+        if completed is not None:
+            completed_trace, completed_state = completed
+            count = len(completed_trace)
+            _require(capture['phase'] in LEVEL_INITIAL_PHASES and traces[:count] == completed_trace
+                     and len(traces) == count + 1 and traces[count].get('input') == 'next-level'
+                     and traces[count].get('before', {}).get('status') == completed_state['status']
+                     and traces[count]['before'].get('progress') == completed_state['progress'],
+                     'level_completion_transition_changed')
+            completed = None
+        for trace in traces:
             low, high = window(trace.get('sequenceWindow', {}))
             _pointer(trace)
             down = identity['timeOrigin'] + trace['down']['ms']
             up = identity['timeOrigin'] + trace['up']['ms']
             _require(input_end <= low <= down <= up <= high <= start, 'sequence_input_order_invalid')
             input_end = high
+            if trace.get('input') == 'next-level':
+                before, after = trace.get('before'), trace.get('after')
+                _require(isinstance(before, dict) and isinstance(after, dict)
+                         and isinstance(before.get('status'), dict) and isinstance(after.get('status'), dict),
+                         'next_level_transition_invalid')
+                from_status, to_status = before.get('status', {}), after.get('status', {})
+                _require(trace.get('events') == [trace['down'], trace['up']]
+                         and type(from_status.get('level')) is int and from_status['level'] == level
+                         and type(to_status.get('level')) is int and to_status['level'] == level + 1
+                         and from_status.get('state') == 'between' and to_status.get('state') == 'play'
+                         and from_status.get('auto') is False and to_status.get('auto') is False
+                         and type(from_status.get('levels')) is int
+                         and to_status.get('levels') == from_status['levels'] and level < from_status['levels']
+                         and type(from_status.get('misses')) is int and from_status['misses'] >= 0
+                         and to_status.get('misses') == from_status['misses']
+                         and type(to_status.get('levelMisses')) is int and to_status['levelMisses'] == 0
+                         and type(after.get('progress')) is int and after['progress'] == 0,
+                         'next_level_transition_invalid')
+                level += 1
+        expected_level = LEVEL_INITIAL_PHASES.get(capture['phase'])
+        if expected_level is not None or level > 1:
+            status = capture.get('state', {}).get('status', {})
+            _require(traces[:len(previous_trace)] == previous_trace
+                     and type(status.get('level')) is int and status['level'] == level,
+                     'next_level_capture_state_invalid')
+        if expected_level is not None:
+            capture_state = capture['state']
+            _require(level == expected_level and traces and traces[-1].get('input') == 'next-level'
+                     and PurePosixPath(capture['screenshot']['path']).name == f"{sid}-{capture['phase']}.png"
+                     and capture['screenshot']['sha256'] not in (
+                         initial['screenshot']['sha256'], first['screenshot']['sha256'], rows[0]['screenshot']['sha256'])
+                     and status.get('state') == 'play' and status.get('auto') is False
+                     and status.get('misses') == traces[-1]['after']['status']['misses']
+                     and type(status.get('levelMisses')) is int and status['levelMisses'] == 0
+                     and type(capture_state.get('progress')) is int and capture_state['progress'] == 0,
+                     'next_level_initial_invalid')
+        if capture['phase'] == 'level-complete':
+            result = capture.get('state', {})
+            status = result.get('status', {})
+            goal = result.get('levelCompletion', {})
+            _require(isinstance(goal, dict) and set(goal) == {'template', 'version', 'routeLength', 'routeIndex'}
+                     and goal['template'] == 'platformHop' and type(goal['version']) is int and goal['version'] == 1
+                     and type(goal['routeLength']) is int and goal['routeLength'] > 0
+                     and type(goal['routeIndex']) is int and goal['routeIndex'] == goal['routeLength']
+                     and type(result.get('progress')) is int and result['progress'] == goal['routeLength']
+                     and result.get('world', {}).get('i') == goal['routeIndex']
+                     and status.get('state') == 'between' and status.get('auto') is False and status.get('level') == level
+                     and traces and traces[:len(previous_trace)] == previous_trace
+                     and PurePosixPath(capture['screenshot']['path']).name == f'{sid}-level-complete.png'
+                     and capture['screenshot']['sha256'] not in (
+                         initial['screenshot']['sha256'], first['screenshot']['sha256'], rows[0]['screenshot']['sha256']),
+                     'level_completion_not_observed')
+            completed = (traces, result)
+        previous_trace = traces
+    _require(completed is None, 'level_completion_transition_missing')
+    idle = observation.get('afterErrorIdle')
+    if after_error_ms is None:
+        _require(idle is None, 'after_error_idle_unbound')
+    else:
+        _require(isinstance(idle, dict) and idle.get('schemaVersion') == 'mira.courseware.prevoice-after-error-idle.v1'
+                 and type(after_error_ms) is int and 1 <= after_error_ms <= 5000
+                 and idle.get('durationMs') == after_error_ms, 'after_error_idle_contract_invalid')
+        before, after = idle['before'], idle['after']
+        for row in (before, after):
+            state(row)
+            _require(row['status'].get('state') == 'play' and row['status'].get('auto') is False
+                     and row['status'].get('level') == 1 and row['status'].get('misses', 0) >= 2
+                     and row.get('paused') is False and json.loads(row['worldJson']).get('moving') is False,
+                     'after_error_idle_game_not_stopped')
+        _require(before['worldSha256'] == after['worldSha256'], 'after_error_idle_world_changed')
+        start = idle['startCapture']
+        end = next((row for row in rows if row['phase'] == 'after-two-errors'), {})
+        resumed = next((row for row in rows if row['phase'] == 'player-result'), {})
+        directions = resumed.get('trustedInputs', [])
+        trace = end.get('trustedInputs', [])
+        _require(start.get('phase') == 'after-error-idle-start' and start.get('ok') is True
+                 and start.get('profile', {}).get('passed') is True and start.get('renderChain') is True
+                 and start.get('trustedInputs') == trace and trace
+                 and start.get('state', {}).get('world', {}).get('moving') is False
+                 and end.get('state', {}).get('world', {}).get('moving') is False
+                 and idle.get('endCaptureSha256') == end.get('screenshot', {}).get('sha256')
+                 and start.get('screenshot', {}).get('path') != end.get('screenshot', {}).get('path')
+                 and len(directions) == len(trace) + 1 and directions[:-1] == trace
+                 and directions[-1]['input'] in ('left', 'right', 'up', 'down')
+                 and resumed['state']['progress'] > end['state']['progress'],
+                 'after_error_idle_frames_or_resume_changed')
+        start_frame, end_frame = start['sequenceFrame'], end['sequenceFrame']
+        a, b = window(start_frame)
+        c, d = window(end_frame)
+        _require(start_frame.get('execution') == 'passive-observation' and start_frame.get('phase') == start['phase']
+                 and window(trace[-1]['sequenceWindow'])[1] <= before['epochMs'] <= a <= b
+                 and b+after_error_ms <= c <= d <= after['epochMs'] <= window(directions[-1]['sequenceWindow'])[0],
+                 'after_error_idle_interval_changed')
+        samples = idle.get('samples', [])
+        _require(2 <= len(samples) <= 1000 and all(number(t) for t in samples)
+                 and all(a < b for a, b in zip(samples, samples[1:]))
+                 and b <= samples[0] <= samples[-1] <= c and samples[-1] >= b + after_error_ms,
+                 'after_error_idle_frames_not_observed')
+        surfaces = idle.get('surfaces', [])
+        _require(len(surfaces) == 3 and {s['surface'] for s in surfaces} == {'game', 'native', 'student-shell'},
+                 'after_error_idle_surfaces_missing')
+        for surface in surfaces:
+            low, high = surface['before'], surface['after']
+            _require(low.get('visibilityObserved') is True and high.get('visibilityObserved') is True
+                     and all(low.get(k) and low.get(k) == high.get(k) for k in ('token', 'documentToken', 'timeOrigin'))
+                     and low['epochMs'] <= before['epochMs'] <= after['epochMs'] <= high['epochMs']
+                     and low.get('events') == [] and high.get('events') == []
+                     and low.get('invalidations') == [] and high.get('invalidations') == [],
+                     'after_error_idle_surface_changed')
+        idle_summary = {'requestedMs': after_error_ms, 'elapsedBetweenImagesMs': c-b,
+                        'sameWorldSha256': before['worldSha256'], 'trustedResumeDirection': directions[-1]['input'],
+                        'stoppedAtMisses': before['status']['misses'], 'samples': len(samples)}
     context = {'sourceActionIds': {key: authored[key]['actionId'] for key in ('prepare', 'run', 'handoff')},
                'throughHandoffActionsSha256': authored['throughHandoffActionsSha256'],
                'observedTeacherResultProgress': handoff['before']['progress'],
                'observedHandoffProgress': reset['progress'], 'actualWorldMatchesInitial': True}
+    if learner_start is not None:
+        context['comparisonBaseline'] = baseline_mode
     passive = _no_input_pictures(observation, identity, authored['sourceContentSha256'],
                                 handoff_rendered['epochMs'], rows[0])
     result = []
     for capture, execution in ([(initial, 'autopilot'), (first, 'autopilot')] +
                                ([(passive[0], 'passive-observation')] if passive else []) +
+                               ([(idle['startCapture'], 'passive-observation')] if idle else []) +
                                [(c, 'trusted-operator') for c in rows]):
         copied = deepcopy(capture)
         copied['_sequenceEvidence'] = {**context, 'frame': deepcopy(capture['sequenceFrame'])}
         if passive and capture['phase'] in ('no-input-start', 'player-initial'):
             copied['_noInputEvidence'] = deepcopy(passive[1])
+        if idle and capture['phase'] in ('after-error-idle-start', 'after-two-errors', 'player-result'):
+            copied['_afterErrorIdleEvidence'] = deepcopy(idle_summary)
         result.append((copied, execution))
     return result
+
+
+def _descriptor_witness(report, observation):
+    witness = observation.get('descriptorWitness')
+    fields = {'sceneId', 'expected', 'actual', 'browserJsonReads', 'gateway', 'completedBrowser',
+              'href', 'status', 'method', 'responseSha256', 'descriptor', 'equivalentCompletedGets'}
+    sid = observation.get('sceneId')
+    _require(observation.get('type') == 'game' and isinstance(witness, dict) and set(witness) == fields
+             and witness['sceneId'] == sid and witness['method'] == 'GET'
+             and witness['status'] == 200 and isinstance(witness['responseSha256'], str)
+             and SHA.fullmatch(witness['responseSha256']), 'descriptor_witness_invalid')
+    expected = witness['expected']
+    _require(isinstance(expected, dict) and set(expected) == {
+        'schemaVersion', 'releaseSha256', 'contentSha256', 'template', 'version'}
+             and all(isinstance(witness[field], dict) and canonical(expected) == canonical(witness[field])
+                     for field in ('actual', 'descriptor'))
+             and expected['schemaVersion'] == 'mira.textbook.student-activity-controls.v1'
+             and all(isinstance(expected[key], str) and SHA.fullmatch(expected[key])
+                     for key in ('releaseSha256', 'contentSha256'))
+             and isinstance(expected['template'], str) and re.fullmatch(r'[A-Za-z][A-Za-z0-9]{0,63}', expected['template'])
+             and type(expected['version']) is int and expected['version'] == 1, 'descriptor_witness_mismatch')
+    binding = report['sourceBinding']
+    fixture_sha = digest(canonical({'schemaVersion': IMAGE_SCHEMA, 'draft': binding['draft'],
+                                    'notes': binding['notes'], 'source': binding['files']}))
+    _require(expected['releaseSha256'] == fixture_sha, 'descriptor_fixture_changed')
+    href = witness['href']
+    _require(isinstance(href, str), 'descriptor_request_changed')
+    url = urlsplit(href)
+    _require(url.scheme == 'http' and re.fullmatch(r'127\.0\.0\.1:[1-9][0-9]{0,4}', url.netloc)
+             and url.port <= 65535 and url.path == '/api/classroom' and not url.fragment
+             and sorted(parse_qsl(url.query, keep_blank_values=True)) == [('id', 'tbpub_' + fixture_sha[:24]), ('scene', sid)],
+             'descriptor_request_changed')
+    count = witness['equivalentCompletedGets']
+    gateway, completed = witness['gateway'], witness['completedBrowser']
+    _require(type(count) is int and count >= 1 and isinstance(gateway, list) and isinstance(completed, list)
+             and len(gateway) == len(completed) == count and gateway == completed
+             and all(isinstance(row, dict) and set(row) == {'status', 'contentType'}
+                     and row['status'] == 200 and isinstance(row['contentType'], str)
+                     and re.match(r'application/json(?:;|$)', row['contentType'], re.I) for row in gateway),
+             'descriptor_completion_changed')
+    reads = witness['browserJsonReads']
+    _require(isinstance(reads, list) and len(reads) <= count and all(isinstance(row, dict)
+             and set(row) == {'status', 'jsonError'} and row['status'] == 200
+             and (row['jsonError'] is None or isinstance(row['jsonError'], str) and len(row['jsonError']) <= 180)
+             for row in reads), 'descriptor_browser_read_changed')
+    return expected
+
+
+def _auxiliary_slide_visuals(observation):
+    """Admit stock metadata without treating it as G7 visual or semantic proof."""
+    block = observation['criticalVisualChecks']
+    _require(observation.get('type') == 'slide' and observation.get('firstResult') is None
+             and isinstance(block, dict) and {'passed', 'checks'} <= set(block) <= {'passed', 'checks', 'textCapture'}
+             and block['passed'] is True and isinstance(block['checks'], list) and 0 < len(block['checks']) <= 128,
+             'auxiliary_slide_checks_invalid')
+    ids = set()
+    for row in block['checks']:
+        fields = {'id', 'phase', 'baselineSha256', 'passed', 'geometry', 'baselineFeature', 'feature'}
+        _require(isinstance(row, dict)
+                 and fields <= set(row) <= fields | {'targetType', 'targetId', 'textBinding', 'passiveTextContribution'}
+                 and row['phase'] == 'slide-initial' and row['passed'] is True
+                 and isinstance(row['id'], str) and bool(row['id']) and row['id'] not in ids
+                 and isinstance(row['geometry'], dict) and SHA.fullmatch(str(row['baselineSha256']))
+                 and all(isinstance(row[k], dict) and set(row[k]) == {'width', 'height', 'area'}
+                         and all(type(n) is int and n > 0 for n in row[k].values())
+                         for k in ('baselineFeature', 'feature')), 'auxiliary_slide_check_invalid')
+        if 'targetType' in row:
+            _require(row['targetType'] == 'text' and isinstance(row.get('targetId'), str)
+                     and isinstance(row.get('textBinding'), dict), 'auxiliary_slide_text_invalid')
+        else:
+            _require(not ({'targetId', 'textBinding', 'passiveTextContribution'} & set(row)),
+                     'auxiliary_slide_text_invalid')
+        ids.add(row['id'])
+    if 'textCapture' in block:
+        capture = block['textCapture']
+        _require(isinstance(capture, dict) and set(capture) == {
+                    'sha256', 'captureStartedEpochMs', 'captureFinishedEpochMs', 'regions', 'path'}
+                 and SHA.fullmatch(str(capture['sha256'])) and isinstance(capture['path'], str)
+                 and isinstance(capture['regions'], list)
+                 and all(isinstance(row, dict) and set(row) == {'id', 'targetId', 'before', 'after'}
+                         for row in capture['regions'])
+                 and sorted((row['id'], row['targetId']) for row in capture['regions'])
+                 == sorted((row['id'], row['targetId']) for row in block['checks']
+                           if row.get('targetType') == 'text'),
+                 'auxiliary_slide_text_capture_invalid')
+    else:
+        _require(not any(row.get('targetType') == 'text' for row in block['checks']),
+                 'auxiliary_slide_text_capture_invalid')
+
+
+def _auxiliary_slide_declarations(report, read_source):
+    observations = [row for row in report['observations'] if 'criticalVisualChecks' in row]
+    if not observations:
+        return
+    source = Path(report['sourceBinding']['source'])
+    declarations = json.loads(read_source(source / 'brief.json')).get('criticalVisualChecks', [])
+    for observation in observations:
+        expected = {(check['id'], check['baseline']['sha256'], check.get('targetType'),
+                     check['targetId'] if check.get('targetType') == 'text' else None)
+                    for check in declarations if check['sceneId'] == observation['sceneId']
+                    and check['phase'] == 'slide-initial'}
+        actual = {(check['id'], check['baselineSha256'], check.get('targetType'), check.get('targetId'))
+                  for check in observation['criticalVisualChecks']['checks']}
+        _require(actual == expected, 'auxiliary_slide_declarations_changed')
 
 
 def _collector(report):
@@ -453,9 +732,15 @@ def _collector(report):
             _require('demoBeforeHandoff' not in observation and all(
                 'sequenceFrame' not in c and all('sequenceWindow' not in t for t in c.get('trustedInputs', []))
                 for c in observation.get('captures', [])), 'sequence_schema_relabelled')
+        has_descriptor = 'descriptorWitness' in observation
+        if has_descriptor:
+            _descriptor_witness(report, observation)
         if report['schemaVersion'] == IMAGE_SCHEMA:
             _require(set(observation) <= {'sceneId', 'type', 'execution', 'initial', 'firstResult',
-                                          'imageSemantics', 'ok'}, 'unrecognized_collector_extension')
+                                          'imageSemantics', 'ok', 'descriptorWitness', 'criticalVisualChecks'},
+                     'unrecognized_collector_extension')
+            if 'criticalVisualChecks' in observation:
+                _auxiliary_slide_visuals(observation)
             _require(observation.get('execution') == 'autopilot' or observation.get('type') == 'slide',
                      'execution_invalid')
             rows = [observation.get('initial'), observation.get('firstResult')]
@@ -472,8 +757,15 @@ def _collector(report):
             _pointer(observation.get('setupInput'))
             rows = observation.get('captures', [])
             execution = 'trusted-operator'
-        pairs = (_sequence_observation(observation) if report['schemaVersion'] == SEQUENCE_SCHEMA
-                 else [(row, execution) for row in rows])
+        if report['schemaVersion'] == SEQUENCE_SCHEMA:
+            plan = report.get('interactionPlan', {})
+            _require(isinstance(plan, dict) and isinstance(plan.get('scenes', []), list),
+                     'interaction_plan_changed')
+            recipe = next((r for r in plan.get('scenes', [])
+                           if isinstance(r, dict) and r.get('sceneId') == observation['sceneId']), {})
+            pairs = _sequence_observation(observation, recipe.get('handoffBaseline'), recipe.get('afterErrorIdleMs'))
+        else:
+            pairs = [(row, execution) for row in rows]
         if report['schemaVersion'] == TEACHER_INPUT_SCHEMA:
             teacher = observation.get('teacherImages', {})
             _require(set(teacher) == {'authored', 'initial', 'firstResult'}, 'teacher_images_missing')
@@ -489,15 +781,31 @@ def _collector(report):
             phase = capture.get('phase', 'initial')
             _require(phase in PHASES and capture.get('ok', True) is True
                      and capture.get('profile', {}).get('passed') is True, 'capture_invalid')
+            if phase in LEVEL_INITIAL_PHASES or phase == 'level-complete':
+                _require(report['schemaVersion'] == SEQUENCE_SCHEMA and execution == 'trusted-operator',
+                         'next_level_requires_sequence')
             if phase == 'no-input-start':
                 _require(execution == 'passive-observation' and '_noInputEvidence' in capture,
                          'no_input_start_without_contract')
+            if phase == 'after-error-idle-start':
+                _require(report['schemaVersion'] == SEQUENCE_SCHEMA and execution == 'passive-observation'
+                         and '_afterErrorIdleEvidence' in capture, 'after_error_idle_start_without_contract')
             if observation.get('type') != 'slide':
                 _require(capture.get('renderChain') is True, 'render_chain_invalid')
+            if has_descriptor:
+                profile = capture['profile']
+                frames = profile.get('frames')
+                _require(profile.get('mode') == 'private-student-web-equivalent'
+                         and profile.get('outerViewport') == [640, 360] and isinstance(frames, list)
+                         and len(frames) == 2 and frames[-1].get('classroomIframe') is True
+                         and frames[-1].get('childViewport') == [640, 300], 'descriptor_capture_profile_changed')
             if execution == 'trusted-operator':
                 trace = capture.get('trustedInputs')
+                inputs = ('left', 'right', 'up', 'down', 'action')
+                if report['schemaVersion'] == SEQUENCE_SCHEMA:
+                    inputs += ('next-level',)
                 _require(isinstance(trace, list) and all(t.get('trusted') is True and t.get('input') in
-                         ('left', 'right', 'up', 'down', 'action') and
+                         inputs and
                          type(t.get('holdMs')) is int and 1 <= t['holdMs'] <= 2000 and
                          type(t.get('settleMs')) is int and 0 <= t['settleMs'] <= 10000
                          for t in trace), 'trusted_trace_invalid')
@@ -530,6 +838,26 @@ def _pointer(row):
 
 
 def _setup_bindings(report, draft):
+    if any('criticalVisualChecks' in observation for observation in report['observations']):
+        slides = {scene['id'] for scene in _body(draft)['scenes'] if scene['type'] == 'slide'}
+        _require(report['schemaVersion'] == IMAGE_SCHEMA and all(
+            observation['sceneId'] in slides for observation in report['observations']
+            if 'criticalVisualChecks' in observation), 'auxiliary_slide_source_changed')
+    witnesses = [observation for observation in report['observations'] if 'descriptorWitness' in observation]
+    if witnesses:
+        from courseware.kit.game_templates import _CALL
+        body = _body(draft)
+        scenes = {scene['id']: scene for scene in body['scenes']}
+        prefix = '/api/classroom-media/' + body['stage']['id'] + '/'
+        for observation in witnesses:
+            descriptor = observation['descriptorWitness']['descriptor']
+            scene = scenes.get(observation['sceneId'], {})
+            content = scene.get('content', {})
+            html = content.get('html')
+            _require(scene.get('type') == content.get('type') == 'interactive' and isinstance(html, str)
+                     and set(_CALL.findall(html)) == {descriptor['template']}, 'descriptor_authored_scene_changed')
+            projected = html.replace(prefix, '/api/classroom-media/tbpub_' + descriptor['releaseSha256'][:24] + '/')
+            _require(digest(projected.encode()) == descriptor['contentSha256'], 'descriptor_authored_content_changed')
     if report['schemaVersion'] not in (ACTION_SCHEMA, SEQUENCE_SCHEMA, TEACHER_INPUT_SCHEMA):
         return
     fingerprint = report.get('runtimeFingerprint', {})
@@ -562,6 +890,20 @@ def _setup_bindings(report, draft):
             _require(observation['teacherImages']['authored'] == authored_demo_sequence(scene),
                      'teacher_images_source_changed')
         recipe = next(r for r in plan['scenes'] if r['sceneId'] == scene['id'])
+        if any(c['phase'] == 'level-complete' for c in recipe['captures']):
+            template = Path(__file__).parents[1] / 'kit/game_templates/platformHop.js'
+            _require(report['schemaVersion'] == SEQUENCE_SCHEMA
+                     and template.read_text(encoding='utf-8').strip() in scene['content']['html'],
+                     'level_completion_template_changed')
+        if 'afterErrorIdleMs' in recipe:
+            template = Path(__file__).parents[1] / 'kit/game_templates/compareSnake.js'
+            _require(report['schemaVersion'] == SEQUENCE_SCHEMA
+                     and template.read_text(encoding='utf-8').strip() in scene['content']['html'],
+                     'after_error_idle_template_changed')
+        if 'handoffBaseline' in recipe:
+            _require(report['schemaVersion'] == SEQUENCE_SCHEMA
+                     and observation['demoBeforeHandoff'].get('freshLearnerStart', {}).get('mode')
+                     == recipe['handoffBaseline'], 'sequence_learner_baseline_unbound')
         _require(len(observation['captures']) == len(recipe['captures']), 'plan_capture_changed')
         for capture, spec in zip(observation['captures'], recipe['captures']):
             _require(capture['phase'] == spec['phase'] and
@@ -594,8 +936,18 @@ def _summary(sid, phase, capture, execution):
                               for t in capture.get('trustedInputs', [])]}
     if '_sequenceEvidence' in capture:
         result['sameFrameAuthoredSequence'] = deepcopy(capture['_sequenceEvidence'])
+    if phase == 'level-complete':
+        result['levelCompletion'] = deepcopy(state['levelCompletion'])
+        result['visibleCounters']['level'] = state['status']['level']
+    if any(t['input'] == 'next-level' for t in result['trustedInputs']):
+        status = state['status']
+        result['visibleCounters']['level'] = status['level']
+        if type(status.get('levelMisses')) is int:
+            result['visibleCounters']['levelMisses'] = status['levelMisses']
     if '_noInputEvidence' in capture:
         result['passiveNoInputInterval'] = deepcopy(capture['_noInputEvidence'])
+    if '_afterErrorIdleEvidence' in capture:
+        result['stoppedAfterErrors'] = deepcopy(capture['_afterErrorIdleEvidence'])
     return result
 
 
@@ -664,6 +1016,7 @@ def build_bundle(*, body_path, draft_path, notes_path, source, receipt, selectio
              and digest(notes_raw) == binding['notes']['sha256'], 'draft_or_notes_changed')
     draft, body, notes = json.loads(draft_raw), _body(json.loads(body_raw)), json.loads(notes_raw)
     _setup_bindings(report, draft)
+    _auxiliary_slide_declarations(report, _regular)
     _require(_normalized(draft) == _normalized(body), 'body_not_same_authored_draft')
     goal_raw = _regular(goal_evidence) if goal_evidence is not None else None
     _selection_scope(_body(draft), notes, selections, json.loads(goal_raw) if goal_raw else None)
@@ -757,6 +1110,7 @@ def load_bundle(path, body, notes):
         _require(digest(raw) == original['sha256'] and len(raw) == original['byteSize'], 'snapshot_changed')
         snapshot_raw[original['path']] = raw
     _pins(manifest, raw_inputs, snapshot_raw)
+    _auxiliary_slide_declarations(inputs['receipt'], lambda path: snapshot_raw[str(path)])
     expected = {(s['sceneId'], phase) for s in manifest['selections'] for phase in s['phases']}
     _require({(c['sceneId'], c['phase']) for c in manifest['captures']} == expected, 'capture_set_changed')
     _require(len(manifest['captures']) == len(expected), 'capture_duplicate')
@@ -773,6 +1127,9 @@ def load_bundle(path, body, notes):
 
 
 def install(supplement, destination):
+    if supplement.manifest.get('schemaVersion') == 'mira.courseware.verifier-context-supplement.v1':
+        from courseware.tools import verify_authored_context_links as authored
+        return authored.install(supplement, destination)
     if supplement.manifest.get('schemaVersion') == 'mira.courseware.g7-runtime-supplement.v2':
         from courseware.tools import verify_runtime_excerpt
         return verify_runtime_excerpt.install(supplement, destination)
@@ -800,13 +1157,20 @@ def copy_evidence_bundles(evidence, source, destination, *, depth=0):
         return
     record = evidence.get('runtimeSupplement')
     if record is not None:
-        _require(SHA.fullmatch(str(record.get('sha256', ''))), 'evidence_record_changed')
-        root = Path(source) / 'runtime-supplements' / record['sha256']
-        # Use retained local input blobs, never the absolute origin labels.
-        body = json.loads(_read_ref(root, record['manifest']['inputs']['body']))
-        notes = json.loads(_read_ref(root, record['manifest']['inputs']['notes']))
-        supplement = from_evidence(evidence, Path(source) / 'media', _body(body), notes)
-        install(supplement, destination)
+        if record.get('schemaVersion') == 'mira.courseware.verifier-context-supplement.v1':
+            from courseware.tools import verify_authored_context_links as authored
+            authored.copy_record(record, source, destination, depth=depth)
+        elif record.get('schemaVersion') in ('mira.courseware.official-material-supplement.v1', 'mira.courseware.official-material-supplement.v2', 'mira.courseware.official-material-supplement.v3'):
+            from courseware.tools import verify_official_material_supplement as official
+            official.copy_record(record, source, destination, depth=depth)
+        else:
+            _require(SHA.fullmatch(str(record.get('sha256', ''))), 'evidence_record_changed')
+            root = Path(source) / 'runtime-supplements' / record['sha256']
+            # Use retained local input blobs, never the absolute origin labels.
+            body = json.loads(_read_ref(root, record['manifest']['inputs']['body']))
+            notes = json.loads(_read_ref(root, record['manifest']['inputs']['notes']))
+            supplement = from_evidence(evidence, Path(source) / 'media', _body(body), notes)
+            install(supplement, destination)
     prior = evidence.get('prior')
     if isinstance(prior, dict) and isinstance(prior.get('evidenceUtf8'), str):
         copy_evidence_bundles(json.loads(prior['evidenceUtf8']), source, destination, depth=depth + 1)
@@ -816,6 +1180,12 @@ def from_evidence(evidence, media, body, notes, *, virtual=False):
     record = evidence.get('runtimeSupplement') if isinstance(evidence, dict) else None
     if record is None:
         return None
+    if isinstance(record, dict) and record.get('schemaVersion') in ('mira.courseware.official-material-supplement.v1', 'mira.courseware.official-material-supplement.v2', 'mira.courseware.official-material-supplement.v3'):
+        from courseware.tools import verify_official_material_supplement as official
+        return official.from_record(record, media, body, notes, virtual=virtual)
+    if isinstance(record, dict) and record.get('schemaVersion') == 'mira.courseware.verifier-context-supplement.v1':
+        from courseware.tools import verify_authored_context_links as authored
+        return authored.from_record(record, media, body, notes, virtual=virtual)
     if isinstance(record, dict) and record.get('schemaVersion') == 'mira.courseware.g7-runtime-supplement.v2':
         from courseware.tools import verify_runtime_excerpt
         return verify_runtime_excerpt.from_evidence(record, media, body, notes, virtual=virtual)
@@ -836,6 +1206,12 @@ def attach_requests(requests, supplement, media, *, virtual=False):
     """Add only explicit speech/goal items; quiz dictionaries are never touched."""
     if supplement is None:
         return requests
+    if supplement.manifest.get('schemaVersion') in ('mira.courseware.official-material-supplement.v1', 'mira.courseware.official-material-supplement.v2', 'mira.courseware.official-material-supplement.v3'):
+        from courseware.tools import verify_official_material_supplement as official
+        return official.attach_requests(requests, supplement, media, virtual=virtual)
+    if supplement.manifest.get('schemaVersion') == 'mira.courseware.verifier-context-supplement.v1':
+        from courseware.tools import verify_authored_context_links as authored
+        return authored.attach_requests(requests, supplement, media, virtual=virtual)
     if supplement.manifest.get('schemaVersion') == 'mira.courseware.g7-runtime-supplement.v2':
         from courseware.tools import verify_runtime_excerpt
         return verify_runtime_excerpt.attach_requests(requests, supplement, media, virtual=virtual)
@@ -895,6 +1271,12 @@ def runtime_prompt(items):
 
 def plain_requests(requests, supplement, body, notes):
     """Reconstruct the unchanged authored requests and validate the exact add-on."""
+    if supplement.manifest.get('schemaVersion') in ('mira.courseware.official-material-supplement.v1', 'mira.courseware.official-material-supplement.v2', 'mira.courseware.official-material-supplement.v3'):
+        from courseware.tools import verify_official_material_supplement as official
+        return official.plain_requests(requests, supplement, body, notes)
+    if supplement.manifest.get('schemaVersion') == 'mira.courseware.verifier-context-supplement.v1':
+        from courseware.tools import verify_authored_context_links as authored
+        return authored.plain_requests(requests, supplement, body, notes)
     from courseware.tools import verify
     result = []
     for request in requests:
@@ -922,6 +1304,9 @@ def plain_requests(requests, supplement, body, notes):
 def for_requests(evidence, requests, body, notes):
     if 'runtimeSupplement' not in evidence:
         return None
+    if evidence['runtimeSupplement'].get('schemaVersion') == 'mira.courseware.verifier-context-supplement.v1':
+        from courseware.tools import verify_authored_context_links as authored
+        return authored.for_requests(evidence, requests, body, notes)
     paths = [request['images'][p['attachment'] - 1] for request in requests for item in request['items']
              for p in item.get('pictures', []) if 'runtimeSha256' in p]
     _require(bool(paths), 'runtime_pictures_missing')
@@ -933,6 +1318,11 @@ def runtime_picture_hashes(requests, media):
     for request in requests:
         for item in request['items']:
             for picture in item.get('pictures', []):
+                if 'officialMaterialSha256' in picture:
+                    from courseware.tools import verify_official_material_supplement as official
+                    filename = request['images'][picture['attachment'] - 1]
+                    result[filename] = official.attachment_hash(picture, filename, media)
+                    continue
                 if 'runtimeSha256' not in picture:
                     continue
                 _require(SHA.fullmatch(str(picture['runtimeSha256'])) and
@@ -958,7 +1348,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     selections = json.loads(args.selections.read_bytes()) if args.selections else []
     for value in args.select or []:
-        match = re.fullmatch(r'(speech|teaching)=([A-Za-z0-9_-]+)@([A-Za-z0-9_-]+):([a-z,-]+)', value)
+        match = re.fullmatch(r'(speech|teaching)=([A-Za-z0-9_-]+)@([A-Za-z0-9_-]+):([a-z0-9,-]+)', value)
         if not match:
             parser.error('select requires KIND=ID@SCENE:PHASE,PHASE')
         selections.append(dict(zip(('kind', 'id', 'sceneId', 'phases'),

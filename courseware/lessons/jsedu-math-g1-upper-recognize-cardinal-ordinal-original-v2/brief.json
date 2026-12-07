@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "认识几和第几",
+  "goals": [
+    "同一队列中一物一数说总数；由明示的起点按方向数到指定物，区分几与第几。",
+    "知道改变数的起点会改位置的说法但总数相同；找前后有几个，队首离开后重新从当前开头数。",
+    "按给出的方向取放或替换指定位置，用自己的话和图说明总量与位置。"
+  ],
+  "pages": [
+    {
+      "key": "p01",
+      "title": "五个和第五个"
+    },
+    {
+      "key": "p02",
+      "title": "从哪一头数"
+    },
+    {
+      "key": "p03",
+      "title": "按整组数量送到货架"
+    },
+    {
+      "key": "p04",
+      "title": "有人离队后再数"
+    },
+    {
+      "key": "p05",
+      "title": "听位置点位送货"
+    },
+    {
+      "key": "p06",
+      "title": "自己摆一排说给家人听"
+    },
+    {
+      "key": "p07",
+      "title": "看图说几个和第几个"
+    }
+  ],
+  "games": [
+    {
+      "page": "p03",
+      "template": "sortingDepot",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "ownerApprovedOn": "2026-11-09",
+      "templateSourceSha256": "3d0c4b37fe2fb4400460f75a44d311065652311716b9bcc110bdf0e2990f485e",
+      "catalogSha256": "1f04d478644e68af67bc264bf46227ece3d94d9c4070e8a8dd219846a48f4753"
+    },
+    {
+      "page": "p05",
+      "template": "listenDelivery",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.listenDelivery",
+      "ownerApprovedOn": "2026-11-09",
+      "templateSourceSha256": "3bcbf62c10d5142e340d3cd4267fb4b31fc8cc58c4ede2d12a7ded24cfe4fda4",
+      "catalogSha256": "1f04d478644e68af67bc264bf46227ece3d94d9c4070e8a8dd219846a48f4753"
+    }
+  ],
+  "assessment": {
+    "interactive": "按计数样例分类与按起点序数选站；只记录实际搬运与交付。",
+    "family": "摆换、画图及口头理由由家人观察。"
+  },
+  "weeklyQuestionSource": "官方教材印16–17和原配套目标，六题原创。",
+  "binding": {
+    "editionId": "jsedu-math-g1-upper-2022-standard",
+    "revisionId": "directory-9d19e596f40fcc7287c3653d",
+    "nodeId": "d113b1e3-c356-4dd8-a77f-4cca0294e550",
+    "teachingRevision": "v2"
+  }
+}

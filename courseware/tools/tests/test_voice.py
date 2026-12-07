@@ -149,6 +149,7 @@ class VoiceTests(unittest.TestCase):
             '52494646bfffff7f57415645666d74201000000001000100'
             'c05d000080bb000002001000646174619bffff7f')
         data = header + b'\xfd\xff' * 86400
+        self.assertEqual(_validate_wav(data), 3600)
         result = self.run_lines(post=lambda u, p: (200, answer(data)))
         name = 'tts-a-' + hashlib.sha256(data).hexdigest() + '.wav'
         self.assertEqual(result['files']['a'], name)

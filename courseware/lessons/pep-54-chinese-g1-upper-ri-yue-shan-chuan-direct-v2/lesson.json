@@ -1,0 +1,1053 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "日月山川",
+  "description": "观察自然形状，找线索认八字，跟示范在纸上练四字。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "引导孩子观察形状、说出依据、跟范例安全练字。"
+    }
+  },
+  "images": {
+    "sun": {
+      "file": "assets/sun.png"
+    },
+    "moon": {
+      "file": "assets/moon.png"
+    },
+    "mountain": {
+      "file": "assets/mountain.png"
+    },
+    "river": {
+      "file": "assets/river.png"
+    },
+    "water": {
+      "file": "assets/water.png"
+    },
+    "fire": {
+      "file": "assets/fire.png"
+    },
+    "field": {
+      "file": "assets/field.png"
+    },
+    "grain": {
+      "file": "assets/grain.png"
+    },
+    "new-sun": {
+      "file": "assets/new-sun.png"
+    },
+    "new-moon": {
+      "file": "assets/new-moon.png"
+    },
+    "new-mountain": {
+      "file": "assets/new-mountain.png"
+    },
+    "new-river": {
+      "file": "assets/new-river.png"
+    },
+    "new-water": {
+      "file": "assets/new-water.png"
+    },
+    "new-fire": {
+      "file": "assets/new-fire.png"
+    },
+    "new-field": {
+      "file": "assets/new-field.png"
+    },
+    "new-grain": {
+      "file": "assets/new-grain.png"
+    },
+    "exhibit-start": {
+      "file": "assets/exhibit-start.png"
+    },
+    "route-start": {
+      "file": "assets/route-start.png"
+    },
+    "boxes-strokes": {
+      "file": "assets/boxes-strokes.png"
+    },
+    "stems-strokes": {
+      "file": "assets/stems-strokes.png"
+    },
+    "glyph-sun": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "日"
+              }
+            ]
+          }
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    "glyph-moon": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "月"
+              }
+            ]
+          }
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    "glyph-mountain": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "山"
+              }
+            ]
+          }
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    "glyph-river": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "川"
+              }
+            ]
+          }
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    "glyph-water": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "水"
+              }
+            ]
+          }
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    "glyph-fire": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "火"
+              }
+            ]
+          }
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    "glyph-field": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "田"
+              }
+            ]
+          }
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    },
+    "glyph-grain": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "禾"
+              }
+            ]
+          }
+        ],
+        "size": [
+          224,
+          224
+        ]
+      }
+    }
+  },
+  "scenes": [
+    {
+      "key": "sky",
+      "type": "slide",
+      "title": "先看天上的轮廓",
+      "template": "two-columns",
+      "data": {
+        "title": "先看天上的轮廓",
+        "left": {
+          "heading": "日",
+          "body": "太阳　日出"
+        },
+        "right": {
+          "heading": "月",
+          "body": "月牙　月亮"
+        },
+        "left_picture": "sun",
+        "right_picture": "moon"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "天上的两张图，哪张是圆的？先用手指比一比。"
+        },
+        {
+          "say": "左边的太阳像个圆盘。知道它是谁，再去找字。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "太阳也可以叫日。现在写的日，外框是直的。"
+        },
+        {
+          "say": "外框里的小横留下了认字线索。看见日出，就想到太阳出来。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边的月牙是弯的。这里又细，又有两个尖尖的角。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "它对应月字。月亮有圆有弯，图上画的是月牙。"
+        },
+        {
+          "say": "两张颜色都能变。认太阳和月牙时，先看样子。"
+        }
+      ]
+    },
+    {
+      "key": "mountains-rivers",
+      "type": "slide",
+      "title": "走高处还是走水路",
+      "template": "two-columns",
+      "data": {
+        "title": "走高处还是走水路",
+        "left": {
+          "heading": "山",
+          "body": "山峰有高有低"
+        },
+        "right": {
+          "heading": "川",
+          "body": "河流沿两岸向前"
+        },
+        "left_picture": "mountain",
+        "right_picture": "river"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "小满要去看山。她应该走向高处，还是找河边？"
+        },
+        {
+          "say": "左边山峰一座挨一座，中间最高。手指沿着山顶走。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "山字也能看出高低。中间一竖高，像中间的山峰。"
+        },
+        {
+          "say": "站在低处是山脚，往上才到山顶。两个词都用山。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边有一条长长的河。水沿着两边河岸往前流。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "川指河流。三笔排成一列，能提醒我们想起同一方向。"
+        },
+        {
+          "say": "山要看高低，川要看延伸的水路。小满先往山上走。"
+        }
+      ]
+    },
+    {
+      "key": "marble-gallery",
+      "type": "interactive",
+      "title": "弹珠给图找字",
+      "page": "marble-gallery",
+      "widgetType": "game",
+      "startImage": "exhibit-start",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "marble-goal": "marble-gallery-13",
+        "marble-hint": "marble-gallery-14",
+        "marble-help": "marble-gallery-15",
+        "marble-praise": "marble-gallery-16"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "先看发射器里的圆太阳。它要找一张汉字牌。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "太阳可以叫日。看中间，日的框里只有一小横。"
+        },
+        {
+          "say": "要是找月字，图应该留着月牙的线索。这一发不是月牙。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "让发射器正对中间，再按上箭头图案发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "配对上的字牌变成了太阳印章。先认字，才知道瞄哪儿。"
+        },
+        {
+          "say": "换你从第一关开始。看弹珠上的图，再找上面的字。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "看看弹珠上的图。找到对应的汉字，再转一转，按上箭头。"
+        },
+        {
+          "say": "先看图的形状，再给它找一张字牌。"
+        },
+        {
+          "say": "看看亮起的位置。把发射器慢慢转向那里。"
+        },
+        {
+          "say": "这一关的图和字都配上了。"
+        }
+      ]
+    },
+    {
+      "key": "water-fire",
+      "type": "slide",
+      "title": "流下去还是往上跳",
+      "template": "two-columns",
+      "data": {
+        "title": "流下去还是往上跳",
+        "left": {
+          "heading": "水",
+          "body": "水滴会流"
+        },
+        "right": {
+          "heading": "火",
+          "body": "火苗往上伸"
+        },
+        "left_picture": "water",
+        "right_picture": "fire"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "水杯里的水流出来了。你能顺着这条水线往下指吗？"
+        },
+        {
+          "say": "水落下来，边上溅起小水珠。大水线和小水珠不一样大。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "水字一笔在中间，两边也有短笔。这样想，容易记住它。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "火苗的尖尖往上，下面靠着柴。这两张图不是一个样。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "看火字，旁边有小点和小撇，像大火焰旁的小火苗。"
+        },
+        {
+          "say": "说火苗要用火字。遇到真火，我们离远，先找大人。"
+        },
+        {
+          "say": "回来看两张图，朝下流的这一张，对上水字。"
+        }
+      ]
+    },
+    {
+      "key": "field-grain",
+      "type": "slide",
+      "title": "田里长出了什么",
+      "template": "two-columns",
+      "data": {
+        "title": "田里长出了什么",
+        "left": {
+          "heading": "田",
+          "body": "田垄把田地隔开"
+        },
+        "right": {
+          "heading": "禾",
+          "body": "茎叶和下垂的穗"
+        },
+        "left_picture": "field",
+        "right_picture": "grain"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "从高处看，田垄把田分成几小块。你能沿着线指一指吗？"
+        },
+        {
+          "say": "那些一道道分隔是田垄。它们给每块地留下边界。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "田字外边也有框，框里有横有竖，像地分成了几块。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边只看一株庄稼。中间是茎，旁边有叶，上面是穗。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "这样的庄稼可以帮助我们记禾字。禾上面先有短撇。"
+        },
+        {
+          "say": "下面横竖撇捺像木字，添上面的一撇，就成禾。"
+        },
+        {
+          "say": "田和禾里都能找到线，却提醒我们看不一样的东西。"
+        }
+      ]
+    },
+    {
+      "key": "trail-delivery",
+      "type": "interactive",
+      "title": "给自然展台送字牌",
+      "page": "trail-delivery",
+      "widgetType": "game",
+      "startImage": "route-start",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "pick-field": "trail-delivery-13",
+        "send-field": "trail-delivery-14",
+        "pick-grain": "trail-delivery-15",
+        "send-grain": "trail-delivery-16",
+        "pick-water": "trail-delivery-17",
+        "send-water": "trail-delivery-18",
+        "pick-fire": "trail-delivery-19",
+        "send-fire": "trail-delivery-20",
+        "route-hint": "trail-delivery-21",
+        "route-help": "trail-delivery-22",
+        "route-praise": "trail-delivery-23"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小车要先拿字牌，再过路送给正确的图站。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先接田牌。看字里面是个十，四周还有外框。"
+        },
+        {
+          "say": "到对岸才找图站。有围起来的几块田地，才是给田牌的站。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我开到田牌旁边，停好再按右边的方按钮。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "车已经取到田牌。取到还没送完，要听下一句。"
+        },
+        {
+          "say": "换你来。车挡住路就先停一停，等空路再开。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先拿田牌。找有外框，里面有个十的字。"
+        },
+        {
+          "say": "把田牌送到田地的图站。"
+        },
+        {
+          "say": "这回拿禾牌。找上面多一个短撇的字。"
+        },
+        {
+          "say": "把禾牌送到有一株带穗庄稼的图站。"
+        },
+        {
+          "say": "现在拿水牌。看中间一道，两旁有短笔。"
+        },
+        {
+          "say": "把水牌送到正在倒水的图站。"
+        },
+        {
+          "say": "现在拿火牌。听清是火，找左边先有一点的字。"
+        },
+        {
+          "say": "把火牌送到有火苗的图站。"
+        },
+        {
+          "say": "先分清现在是拿牌，还是把牌送到对岸。"
+        },
+        {
+          "say": "看亮起的那一站。如果路上有车，等它走过去。"
+        },
+        {
+          "say": "这一关的字牌送齐了。"
+        }
+      ]
+    },
+    {
+      "key": "write-boxes",
+      "type": "slide",
+      "title": "把日和田写稳",
+      "template": "picture-points",
+      "data": {
+        "title": "把日和田写稳",
+        "picture": "boxes-strokes",
+        "points": [
+          "日：先立外框，最后封口",
+          "田：中间横竖都要留位置",
+          "在田字格里对齐"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "上排和下排都要写外框。哪个字中间还要写个十？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "日先写竖、横折，再写框里的短横。"
+        },
+        {
+          "say": "最后一横把下面合上，框的上边和下边差不多宽。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "写田也先写竖、横折。中间先写横，再写竖。"
+        },
+        {
+          "say": "最后用一横封底。日里面一横，田里面还有一竖。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "对照田字格，两个字都放在中间，左右留点空。"
+        },
+        {
+          "say": "先跟我用手比一遍。回到纸书，请大人看看顺序。"
+        }
+      ]
+    },
+    {
+      "key": "write-stems",
+      "type": "slide",
+      "title": "点和捺用的力不一样",
+      "template": "picture-points",
+      "data": {
+        "title": "点和捺用的力不一样",
+        "picture": "stems-strokes",
+        "points": [
+          "点短，捺舒展开",
+          "火：点、短撇、长撇、捺",
+          "禾：短撇、横、竖、长撇、捺"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "想让火字和禾字站稳，哪一笔要写得更舒展？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "点短短的，按一下收起来。捺长一些，往右下伸。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "火先点，接着写右边的短撇，再写长撇和捺。"
+        },
+        {
+          "say": "两笔长的不挤在一起，下面像两条脚分开站。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "禾上面先写短撇，再写横和竖，把竖放中间。"
+        },
+        {
+          "say": "再向左写长撇，向右写捺。看末尾两笔怎么伸开。"
+        },
+        {
+          "say": "自己在纸上各写一个。请大人看你先写哪一笔。"
+        }
+      ]
+    },
+    {
+      "key": "transfer",
+      "type": "slide",
+      "title": "换张图，线索还在吗",
+      "template": "two-columns",
+      "data": {
+        "title": "换张图，线索还在吗",
+        "left": {
+          "heading": "先找轮廓",
+          "body": "同一种东西也有不同画法"
+        },
+        "right": {
+          "heading": "再看里面",
+          "body": "有的字靠里面线索"
+        },
+        "left_picture": "new-mountain",
+        "right_picture": "field"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边换了一张新图，右边是我们刚才看过的田。还能认出来吗？"
+        },
+        {
+          "say": "左图颜色浅，几个尖顶有高有低，所以能认出山。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "要认字，就找山峰高低的线索。不是记哪一块绿色。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "回看右边的彩图。斜斜的田垄，把田分成几块。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "这回光看外面不够，要看里面的分隔，才容易想到田字。"
+        },
+        {
+          "say": "找到线索后，还能说一个词。左图是山峰，右图是田地。"
+        },
+        {
+          "say": "回家换另一张图，也试试先找线索，再告诉家人为什么。"
+        }
+      ]
+    },
+    {
+      "key": "picture-quiz",
+      "type": "quiz",
+      "title": "换张图再找字",
+      "intro": [
+        "我来念题，你先找能用的线索。",
+        "这几张图换了新地方，想一想还能用什么办法。"
+      ],
+      "questions": [
+        {
+          "id": "rmsc-q1",
+          "question": "小屋上方是圆圆的太阳。哪张字牌能让你想到它？",
+          "skill": "看新图认日",
+          "answer": [
+            "A"
+          ],
+          "analysis": "太阳也叫日。日字框里只有一横。",
+          "options": {
+            "A": {
+              "label": "日",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-sun",
+                "alt": "日"
+              }
+            },
+            "B": {
+              "label": "月",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-moon",
+                "alt": "月"
+              }
+            },
+            "C": {
+              "label": "田",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-field",
+                "alt": "田"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "new-sun",
+            "alt": "村屋上方圆圆的太阳"
+          }
+        },
+        {
+          "id": "rmsc-q2",
+          "question": "我说河川的川。哪张图可以放在川字旁边？",
+          "skill": "听词辨川和水",
+          "answer": [
+            "B"
+          ],
+          "analysis": "川指河流。这张图从两岸能看出河往前延伸。",
+          "options": {
+            "A": {
+              "label": "水壶往碗里倒水",
+              "visual": {
+                "kind": "asset",
+                "image": "new-water",
+                "alt": "水壶往碗里倒水"
+              }
+            },
+            "B": {
+              "label": "绕过沙洲的河",
+              "visual": {
+                "kind": "asset",
+                "image": "new-river",
+                "alt": "绕过沙洲的河"
+              }
+            },
+            "C": {
+              "label": "起伏的山峰",
+              "visual": {
+                "kind": "asset",
+                "image": "new-mountain",
+                "alt": "起伏的山峰"
+              }
+            }
+          }
+        },
+        {
+          "id": "rmsc-q3",
+          "question": "要给禾字找一张图。你会选哪张？",
+          "skill": "借茎叶与穗认禾",
+          "answer": [
+            "C"
+          ],
+          "analysis": "禾可以用一株带穗的庄稼来记。看中间的茎和顶上的穗。",
+          "options": {
+            "A": {
+              "label": "分了几格的地块",
+              "visual": {
+                "kind": "asset",
+                "image": "new-field",
+                "alt": "分了几格的地块"
+              }
+            },
+            "B": {
+              "label": "屋顶上方的太阳",
+              "visual": {
+                "kind": "asset",
+                "image": "new-sun",
+                "alt": "屋顶上方的太阳"
+              }
+            },
+            "C": {
+              "label": "一株带穗的庄稼",
+              "visual": {
+                "kind": "asset",
+                "image": "new-grain",
+                "alt": "一株带穗的庄稼"
+              }
+            }
+          }
+        },
+        {
+          "id": "rmsc-q4",
+          "question": "这张图里有几格种着庄稼的地。哪张字牌可以表示它？",
+          "skill": "用内部线索认田",
+          "answer": [
+            "B"
+          ],
+          "analysis": "田有外框，里面还有横和竖，像田地被分成小块。",
+          "options": {
+            "A": {
+              "label": "山",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-mountain",
+                "alt": "山"
+              }
+            },
+            "B": {
+              "label": "田",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-field",
+                "alt": "田"
+              }
+            },
+            "C": {
+              "label": "日",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-sun",
+                "alt": "日"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "new-field",
+            "alt": "由土路分隔的田地"
+          }
+        },
+        {
+          "id": "rmsc-q5",
+          "question": "我读一个字，火。哪张图可以放在火字旁边？",
+          "skill": "从新景认火",
+          "answer": [
+            "A"
+          ],
+          "analysis": "灯罩里的烛火有往上伸的火苗。旁边两幅分别画月牙和水。",
+          "options": {
+            "A": {
+              "label": "灯罩护住的火苗",
+              "visual": {
+                "kind": "asset",
+                "image": "new-fire",
+                "alt": "灯罩护住的火苗"
+              }
+            },
+            "B": {
+              "label": "柳树上方弯月",
+              "visual": {
+                "kind": "asset",
+                "image": "new-moon",
+                "alt": "柳树上方弯月"
+              }
+            },
+            "C": {
+              "label": "水壶往碗里倒水",
+              "visual": {
+                "kind": "asset",
+                "image": "new-water",
+                "alt": "水壶往碗里倒水"
+              }
+            }
+          }
+        },
+        {
+          "id": "rmsc-q6",
+          "question": "看柳树上方那一点弯弯的亮光。哪个字表示天上的这个东西？",
+          "skill": "看新图认月",
+          "answer": [
+            "C"
+          ],
+          "analysis": "弯弯的月牙是月亮的一种样子。说月牙，要用月字。",
+          "options": {
+            "A": {
+              "label": "川",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-river",
+                "alt": "川"
+              }
+            },
+            "B": {
+              "label": "日",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-sun",
+                "alt": "日"
+              }
+            },
+            "C": {
+              "label": "月",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-moon",
+                "alt": "月"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "new-moon",
+            "alt": "柳树上方的月牙"
+          }
+        }
+      ]
+    },
+    {
+      "key": "recap",
+      "type": "slide",
+      "title": "把图和字带回家",
+      "template": "summary",
+      "data": {
+        "title": "把图和字带回家",
+        "items": [
+          "日、月、山、川：找外形",
+          "水、火、田、禾：多找一道线索",
+          "写日、火、田、禾",
+          "回纸书第13、14页"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "item-1"
+        },
+        {
+          "say": "今天看了天上和地上的图。先想太阳、月亮、山和河。"
+        },
+        {
+          "say": "山看高低，川看水路。说理由时，可以先指那一处。"
+        },
+        {
+          "spotlight": "item-2"
+        },
+        {
+          "say": "水和火看方向，田看格子，禾看一株庄稼的穗。"
+        },
+        {
+          "say": "找张新图，认完再用自己的话告诉大人，你看了哪里。"
+        },
+        {
+          "spotlight": "item-3"
+        },
+        {
+          "say": "日和田先看框。火先点，禾先短撇，末笔都是捺。"
+        },
+        {
+          "spotlight": "item-4"
+        },
+        {
+          "say": "翻回第十三和第十四页。和家人指图轮流读，再写四个字。"
+        },
+        {
+          "say": "请大人看看笔顺，也听听你能不能举个没有练过的例子。"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+#harvest-size-rail { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+#harvest-size-rail[hidden] { display: none; }
+#harvest-size-rail canvas, #harvest-size-rail img { position: absolute; }
+#harvest-size-rail canvas { inset: 0; }
+#harvest-size-rail img {
+  width: 40px; height: 42px; box-sizing: border-box; object-fit: contain;
+  background: #fff8e8; border: 1px solid #355646; border-radius: 5px;
+}
+#harvest-size-rail img[data-visited="true"] { border: 2px solid #bc5a35; }

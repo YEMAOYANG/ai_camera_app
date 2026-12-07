@@ -1,0 +1,193 @@
+K.ready({title:"先找中间数"});
+const config = {
+  "title": "先找中间数",
+  "sub": "听当前这一步，选一张数卡。",
+  "doneText": "两步配齐",
+  "voiceLead": true,
+  "stepVoiceLead": true,
+  "levels": [
+    {
+      "queue": [
+        "signal-0-first",
+        "signal-0-next"
+      ],
+      "targets": [
+        {
+          "x": 410,
+          "value": 6
+        },
+        {
+          "x": 640,
+          "value": 5
+        },
+        {
+          "x": 870,
+          "value": 8
+        }
+      ],
+      "pairs": [
+        [
+          "signal-0-first",
+          5
+        ],
+        [
+          "signal-0-next",
+          8
+        ]
+      ],
+      "speed": 455,
+      "drift": 0,
+      "targetWidth": 176,
+      "targetHeight": 128,
+      "listenOnly": true
+    },
+    {
+      "queue": [
+        "signal-1-first",
+        "signal-1-next"
+      ],
+      "targets": [
+        {
+          "x": 410,
+          "value": 5
+        },
+        {
+          "x": 640,
+          "value": 3
+        },
+        {
+          "x": 870,
+          "value": 1
+        }
+      ],
+      "pairs": [
+        [
+          "signal-1-first",
+          5
+        ],
+        [
+          "signal-1-next",
+          1
+        ]
+      ],
+      "speed": 467,
+      "drift": 0,
+      "targetWidth": 176,
+      "targetHeight": 128,
+      "listenOnly": true
+    },
+    {
+      "queue": [
+        "signal-2-first",
+        "signal-2-next"
+      ],
+      "targets": [
+        {
+          "x": 410,
+          "value": 4
+        },
+        {
+          "x": 640,
+          "value": 2
+        },
+        {
+          "x": 870,
+          "value": 6
+        }
+      ],
+      "pairs": [
+        [
+          "signal-2-first",
+          6
+        ],
+        [
+          "signal-2-next",
+          2
+        ]
+      ],
+      "speed": 479,
+      "drift": 0,
+      "targetWidth": 176,
+      "targetHeight": 128,
+      "listenOnly": true
+    }
+  ],
+  "cues": [
+    {
+      "goal": "goal0",
+      "steps": [
+        "goal0",
+        "step0"
+      ],
+      "hint": "hint",
+      "hint2": "help",
+      "praise": "praise"
+    },
+    {
+      "goal": "goal1",
+      "steps": [
+        "goal1",
+        "step1"
+      ],
+      "hint": "hint",
+      "hint2": "help",
+      "praise": "praise"
+    },
+    {
+      "goal": "goal2",
+      "steps": [
+        "goal2",
+        "step2"
+      ],
+      "hint": "hint",
+      "hint2": "help",
+      "praise": "praise"
+    }
+  ],
+  "art": {
+    "backdrop": "__IMG:game-background__"
+  }
+};
+const game = K.gameTemplates.magnetMarbles(config);
+const taskLabels = {
+  'signal-0-first': '1 + 4', 'signal-0-next': '5 + 3',
+  'signal-1-first': '7 − 2', 'signal-1-next': '5 − 4',
+  'signal-2-first': '10 − 4', 'signal-2-next': '6 − 4'
+};
+const setup = game.setup;
+game.setup = context => {
+  setup(context);
+  context.follow('#game-goal', () => ({x:240, y:23, w:450, h:130}));
+};
+const draw = game.draw;
+game.draw = (context, canvas) => {
+  draw(context, canvas);
+  const data = context.data;
+  const state = data?.w;
+  if (!state) return;
+  const panel = (x, y, width, height) => {
+    K.draw.rr(canvas, x, y, width, height, 19);
+    canvas.fillStyle = '#fff7e4'; canvas.fill();
+    canvas.strokeStyle = '#173c37'; canvas.lineWidth = 7; canvas.stroke();
+  };
+  const hit = state.locked;
+  const heldTeacherResult = context.auto && context.autoLoop && hit;
+  const queue = data.level.queue;
+  const activeIndex = heldTeacherResult ? 0 : state.i;
+  const label = taskLabels[queue[activeIndex]];
+  if (label !== undefined) {
+    panel(240, 23, 450, 130);
+    K.draw.text(canvas, activeIndex === 0 ? '第一步' : '第二步', 330, 89, 35, '#173c37');
+    K.draw.text(canvas, label, 534, 89, 73, '#173c37');
+  }
+  for (const target of state.targets) {
+    if (target.used) continue;
+    panel(target.x - 72, 179, 144, 100);
+    K.draw.text(canvas, String(target.value), target.x, 229, 84, '#173c37');
+  }
+  if (hit) {
+    panel(805, 335, 194, 105);
+    K.draw.text(canvas, String(hit.value), 902, 388, 80, '#173c37');
+  }
+};
+K.game(game);

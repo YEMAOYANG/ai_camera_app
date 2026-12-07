@@ -1,0 +1,307 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lessonTitle": "搭搭拼拼",
+  "officialHours": [
+    "lesson_1"
+  ],
+  "allOfficialHoursCombined": true,
+  "goals": [
+    "看积木作品，找出各块形状并按形状逐件点数，说清每种多少。",
+    "看彩纸样图，先想组成，再用纸片在平面拼出或创作一个图案并介绍。",
+    "和同伴或家人轮流描述与摆放，同图样或清单回头核对。"
+  ],
+  "pages": [
+    {
+      "scene": "blocks-flat",
+      "title": "积木和彩纸哪里不一样",
+      "purpose": "slide"
+    },
+    {
+      "scene": "car-build",
+      "title": "从车找各块",
+      "purpose": "slide"
+    },
+    {
+      "scene": "group-count",
+      "title": "按形状分开点数",
+      "purpose": "slide"
+    },
+    {
+      "scene": "block-sorting",
+      "title": "把积木送回同形盒",
+      "purpose": "game"
+    },
+    {
+      "scene": "paper-sample",
+      "title": "看样图选纸片",
+      "purpose": "slide"
+    },
+    {
+      "scene": "fit-paper",
+      "title": "转纸片来对边",
+      "purpose": "game"
+    },
+    {
+      "scene": "tell-and-place",
+      "title": "你说我摆",
+      "purpose": "slide"
+    },
+    {
+      "scene": "quiz",
+      "title": "看新图试一试",
+      "purpose": "quiz"
+    },
+    {
+      "scene": "family-make",
+      "title": "再拼一件自己的作品",
+      "purpose": "slide"
+    }
+  ],
+  "gameRules": [
+    {
+      "scene": "block-sorting",
+      "template": "sortingDepot",
+      "knowledgeRule": "classification"
+    },
+    {
+      "scene": "fit-paper",
+      "template": "shapeBridge",
+      "knowledgeRule": "shape_compose"
+    }
+  ],
+  "pictureQuizPlan": [
+    "block_shape_count",
+    "paper_shape_count",
+    "same_shape_rotated",
+    "fit_shape_by_edges",
+    "count_once_hidden_piece"
+  ],
+  "criticalVisualChecks": [
+    {
+      "id": "car-roller-orange",
+      "sceneId": "scene-car-build",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.5799967416153393,
+        0.5592945776873489,
+        0.1272595334451437,
+        0.17756943169978512
+      ],
+      "colorCore": {
+        "rgb": [
+          215,
+          124,
+          69
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 6,
+        "height": 4,
+        "area": 21
+      },
+      "baseline": {
+        "path": "visual-baselines/car-roller-orange.png",
+        "sha256": "1acd80aabd3d3e5d68f1c65aa2e05be868034d4af0d01d1e3f275e15c63c2d07",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "car-roller-blue",
+      "sceneId": "scene-car-build",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.707256275060483,
+        0.5592945776873489,
+        0.1336225101174009,
+        0.17756943169978512
+      ],
+      "colorCore": {
+        "rgb": [
+          89,
+          131,
+          175
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 6,
+        "height": 4,
+        "area": 21
+      },
+      "baseline": {
+        "path": "visual-baselines/car-roller-blue.png",
+        "sha256": "a6f421d018b68ab283b7d3e546700485318606c681cefde3490ee302d065ac92",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "paper-roof-triangle",
+      "sceneId": "scene-paper-sample",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.5609078115985678,
+        0.20415571428777865,
+        0.10817060342837215,
+        0.24859720437969918
+      ],
+      "colorCore": {
+        "rgb": [
+          65,
+          135,
+          120
+        ],
+        "tolerance": 17
+      },
+      "minimum": {
+        "width": 9,
+        "height": 10,
+        "area": 63
+      },
+      "baseline": {
+        "path": "visual-baselines/paper-roof-triangle.png",
+        "sha256": "73c0791afce5fb7bc9cb1945bf92cc9ee4c31deea090eca3e3de595417f21aa4",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "sort-rect-card",
+      "sceneId": "scene-block-sorting",
+      "phase": "handoff",
+      "targetId": "block-view",
+      "region": [
+        0.028662420382165606,
+        0.3181818181818182,
+        0.20382165605095542,
+        0.5
+      ],
+      "colorCore": {
+        "rgb": [
+          65,
+          135,
+          120
+        ],
+        "tolerance": 19
+      },
+      "minimum": {
+        "width": 13,
+        "height": 4,
+        "area": 43
+      },
+      "baseline": {
+        "path": "visual-baselines/sort-rect-card.png",
+        "sha256": "3cd1276afc7c22276d2002cf33448c13e8c5c1184a4790f64f21bff7abbda93e",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "fit-falling-vertical",
+      "sceneId": "scene-fit-paper",
+      "phase": "handoff",
+      "targetId": "fit-view",
+      "region": [
+        0.0330188679245283,
+        0.038461538461538464,
+        0.08962264150943396,
+        0.5576923076923077
+      ],
+      "colorCore": {
+        "rgb": [
+          221,
+          154,
+          86
+        ],
+        "tolerance": 19
+      },
+      "minimum": {
+        "width": 8,
+        "height": 10,
+        "area": 78
+      },
+      "baseline": {
+        "path": "visual-baselines/fit-falling-vertical.png",
+        "sha256": "75f8aa365768c008f42cb703a38827c3affc259ecd4b67ec05506f6a5ee0e2c8",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "fit-horizontal-opening",
+      "sceneId": "scene-fit-paper",
+      "phase": "handoff",
+      "targetId": "fit-view",
+      "region": [
+        0.3018867924528302,
+        0.07692307692307693,
+        0.13679245283018868,
+        0.34615384615384615
+      ],
+      "colorCore": {
+        "rgb": [
+          230,
+          227,
+          204
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 10,
+        "height": 8,
+        "area": 77
+      },
+      "baseline": {
+        "path": "visual-baselines/fit-horizontal-opening.png",
+        "sha256": "6571e9a7a4f3bca817da4adeebba96e1efdae42437d45879ae9c46a5e9367a4d",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    }
+  ],
+  "criticalVisualReviewNotes": [
+    "作品和拆件对应同样数量，隐蔽件仅在拆图或清楚的多视图问。",
+    "同色/异色、大小或摆向改变不改变形状。",
+    "平面纸只平放拼成一个完整图案。shapeBridge 只承担这节的矩形对边练习。",
+    "真实作品、口述与交换分别请家人观察。"
+  ],
+  "afterClassExercises": [
+    "动手搭一个积木作品，再介绍每种积木多少块。",
+    "任选几张彩纸创作并把过程讲给家人，互换描述和摆放角色。"
+  ],
+  "assessmentPlacement": {
+    "byQuestion": [
+      "B",
+      "A",
+      "A",
+      "C",
+      "B"
+    ],
+    "largestShare": "2/5"
+  },
+  "binding": {
+    "editionId": "jsedu-math-g1-upper-2022-standard",
+    "revisionId": "directory-9d19e596f40fcc7287c3653d",
+    "nodeId": "9e459d79-44ff-403c-8e1e-9466f303cb03",
+    "teachingRevision": "2"
+  },
+  "games": [
+    {
+      "sceneId": "scene-block-sorting",
+      "templateId": "sortingDepot",
+      "version": 1,
+      "knowledgeRule": "classification"
+    },
+    {
+      "sceneId": "scene-fit-paper",
+      "templateId": "shapeBridge",
+      "version": 1,
+      "knowledgeRule": "shape_compose"
+    }
+  ]
+}

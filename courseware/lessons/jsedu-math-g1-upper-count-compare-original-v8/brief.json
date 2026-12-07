@@ -1,0 +1,536 @@
+{
+  "title": "数数比比",
+  "stage": "original_offline",
+  "objectives": [
+    "听到一至十的目标数，逐件拿取或逐个做记号，最后复数核对。",
+    "数出十件并重排，用完整的一一对应说明没有添拿时数量不变。",
+    "一组对一组逐个配，看哪边剩下；根据参照做出更多、更少或相同。",
+    "根据每份两个的规则，一份份配齐，从空位说明缺几件。"
+  ],
+  "notes": {
+    "path": "courseware/lessons/jsedu-math-g1-upper-count-compare-original-v1/official-notes.json",
+    "sha256": "d97df1a59b53696e3a01e681b879409c4b2a4a8d03f6755b665d607126c54885"
+  },
+  "sceneDraft": [
+    {
+      "key": "count-one-by-one",
+      "scene": "流星标本柜",
+      "visual": "六个逐件放进格子的真实画面状态示意。每幅图有五片同批圆片，上排待拿，下排入格，最后点数五片。页底四片和四个圈逐一对齐。",
+      "script": [
+        "听见五，就要拿五片。图从空盒开始，一幅接一幅看每次多放了哪一片。",
+        "每幅图上边是待拿的，下边是放好的。看左上第一幅，盒子先空着。",
+        "看标一、二的两幅。每次上边少一片，盒里多一片。边放边数一、二。",
+        "看三、四。第三、第四片各进一格，已经放好的圆片别回头再数。",
+        "到标五这幅，第五格填满就停。再点一遍盒里的五片：一、二、三、四、五。",
+        "再听到四，改用笔记。看最下方，四片下面各有一个圈。",
+        "一片配一圈。从左到右再点一遍圈：一、二、三、四。",
+        "圆片是物件，空心圈是记号。一片只记一圈，四个圈记下四片。"
+      ]
+    },
+    {
+      "key": "rearrange-ten",
+      "scene": "十枚贝壳换位",
+      "visual": "左图两行与右图弯路，用同一套一到十的记号逐件对应。讲解指向两个大图里的一号记号。",
+      "script": [
+        "左边十枚排成两行。每枚有一个记号，用来认出搬的是哪一枚。",
+        "从左边第一行数五枚，再接着数第二行。最后数到十。",
+        "看左图的一号圆片，再看右边弯路开头的一号。一样的记号，说明是同一枚。",
+        "二号对二号，三号对三号，一直到十号。每枚贝壳都只有一个新位置。",
+        "先在左图认出一枚，再用同一个记号到右图找。每枚都能找到，没有添拿。",
+        "沿右边弯线从一号开始，每个位置只点一枚，再数一遍。",
+        "数到十。右图每个记号在左图也只有一个，还是原来那十枚。"
+      ]
+    },
+    {
+      "key": "compare-paired",
+      "scene": "长绳边的两组扣子",
+      "visual": "上半部6对4画四条实际配对线。下部三个各自独立的框都以三枚为参照，依次用2、3、4枚显示更少、相同、更多。",
+      "script": [
+        "先看分隔线上面，两行扣子长短不同。哪一行多？",
+        "看最左一条线，上面第一枚和下面第一枚配成一对。",
+        "沿下一条线配第二对。配好的扣子不再找别的伙伴。",
+        "照这样配，下面四枚都找到了伙伴，画出了四条连线。",
+        "上面右边还有两枚没配到，所以上面一行比下面多。",
+        "再看分隔线下面。每个框的下排都是三枚参照，上排要跟下排比。",
+        "看左框，上面两枚都配完，下面还剩一枚，所以上面少。",
+        "看中框，两排各三枚，配完都没有剩，所以上面和下面一样多。",
+        "看右框，下面三枚配完，上面四枚还剩一枚，所以上面多。"
+      ]
+    },
+    {
+      "key": "two-each",
+      "scene": "给车站小托盘装徽章",
+      "visual": "三个托盘各有两孔，静态图是[2,1,0]。数第二盘与最右盘的三个空位，口头指出按每份两个补齐所需的徽章。",
+      "script": [
+        "这回每个托盘要放两枚徽章。看托盘里的两个位置。",
+        "第一个盘放满两个。它不用再加。",
+        "第二个盘只有一枚，剩一个空位，缺一枚。",
+        "最右边空着，两个位置都要补上。",
+        "先把第二盘补好，再补最右边两个空位。",
+        "现在还空着三个位置。这三个空位补满，每盘才正好两枚。",
+        "刚才比较时一边各拿一个配对。这里每一盘要找两枚。"
+      ]
+    },
+    {
+      "key": "home-recall",
+      "scene": "柜台值班交接",
+      "visual": "旧三种图拆并展示：计数格、两列同伴、每盘双孔。",
+      "script": [
+        "报几就拿几个。每取一件说一个数。",
+        "检查时从一端数，已数过的不再数。",
+        "只挪位置，没有添拿，数量不改变。",
+        "比两组时一个对一个，看看哪边有剩下。",
+        "每份两个时，看每个盘自己的两个位置。",
+        "课后找家人报一个数，你拿相同个数的小物。",
+        "再画同样多的记号，请家人和你逐个对一对。",
+        "另找三个小盘，和家人看看每盘放两个需要几枚。"
+      ]
+    }
+  ],
+  "games": [
+    {
+      "id": "listen-count",
+      "template": "magnetMarbles@1",
+      "rule": "listen_match",
+      "levels": 3,
+      "learningGate": "先听目标数量，瞄准并发射，只命中点阵数量精确相等的移动靶得分。各靶均代码绘同样面积和样式。",
+      "progression": [
+        "1-4两候选慢速",
+        "5-7三个候选",
+        "8-10三个候选，点形排列变化但不过密"
+      ],
+      "page": "listen-count"
+    },
+    {
+      "id": "compare-count",
+      "template": "compareSnake@1",
+      "rule": "comparison",
+      "levels": 3,
+      "learningGate": "操纵蛇走格避撞，只吃比参照多/少或一样多的数量图；成功后基准更新，由录音先提醒眼下比较关系。",
+      "progression": [
+        "gt、2选择",
+        "lt、3候选",
+        "eq 与 gt 两关内连续回合，均逐步证据"
+      ],
+      "page": "compare-count"
+    }
+  ],
+  "quizDesign": [
+    {
+      "skill": "听数取量",
+      "idea": "参照在语音内；三个图片选择不同数目，标签只是序号。"
+    },
+    {
+      "skill": "按数做记号",
+      "idea": "新数量和新图形，不在题干附原示范，区分漏画与多一。"
+    },
+    {
+      "skill": "重排守恒",
+      "idea": "独立呈现相同六件改变位置与一张添一、一张少一的选项，结果靠逐个数。"
+    },
+    {
+      "skill": "一一配对比较",
+      "idea": "新数据，提供对齐线索但不标正确关系。"
+    },
+    {
+      "skill": "从参照造更多",
+      "idea": "不同列长度，只有一组个数更大，统一底框与无关颜色。"
+    },
+    {
+      "skill": "一盘两个",
+      "idea": "新组合，只有一种摆放使每盘正好两枚；题干不展示成品。"
+    }
+  ],
+  "homeEvidence": "离屏实际活动，只写待观察，不把点击记作会画、会说或会合作",
+  "authorship": {
+    "model": "gpt-6.2-sol",
+    "scope": "原创课件脚本与证据方案",
+    "legacyEditableUsed": false
+  },
+  "criticalVisualChecks": [
+    {
+      "id": "marble-left-candidate",
+      "sceneId": "scene-listen-count",
+      "phase": "handoff",
+      "targetId": "count-reading-rail",
+      "region": [
+        0.28794642857142855,
+        0.052083333333333336,
+        0.09821428571428571,
+        0.078125
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          91,
+          88
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 22
+      },
+      "baseline": {
+        "path": "visual-baselines/marble-left-candidate.png",
+        "sha256": "3389ceccc21768cdbd32dd28259858602da53b1ea0d0cda17fe0d1b0fec87238",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol; captured private native 640 real source"
+      }
+    },
+    {
+      "id": "marble-middle-candidate",
+      "sceneId": "scene-listen-count",
+      "phase": "handoff",
+      "targetId": "count-reading-rail",
+      "region": [
+        0.43526785714285715,
+        0.052083333333333336,
+        0.09598214285714286,
+        0.078125
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          91,
+          88
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 22
+      },
+      "baseline": {
+        "path": "visual-baselines/marble-middle-candidate.png",
+        "sha256": "2323b2d0167d7d08c198c9d7aa1f4f8bcbeda2a1d1acdd307456c8397bc30d10",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol; captured private native 640 real source"
+      }
+    },
+    {
+      "id": "snake-current-candidate",
+      "sceneId": "scene-compare-count",
+      "phase": "handoff",
+      "targetId": "count-reading-rail",
+      "region": [
+        0.3638392857142857,
+        0.052083333333333336,
+        0.12276785714285714,
+        0.078125
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          91,
+          88
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 22
+      },
+      "baseline": {
+        "path": "visual-baselines/snake-current-candidate.png",
+        "sha256": "83d3abd984a2239ce37963e1baa48848e8c09e7ead2f9744af4fe697cdc9c4a7",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol; captured private native 640 real source"
+      }
+    },
+    {
+      "id": "snake-current-reference",
+      "sceneId": "scene-compare-count",
+      "phase": "handoff",
+      "targetId": "count-reading-rail",
+      "region": [
+        0.4375,
+        0.7760416666666666,
+        0.08482142857142858,
+        0.078125
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          91,
+          88
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 22
+      },
+      "baseline": {
+        "path": "visual-baselines/snake-current-reference.png",
+        "sha256": "de9fe4bcff1dedbcf4b71882b39ea2692c0407322ecec9e2395126f16baab57a",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol; captured private native 640 real source"
+      }
+    },
+    {
+      "id": "count-one-token",
+      "sceneId": "scene-count-one-by-one",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.06145833333333333,
+        0.024074074074074074,
+        0.05416666666666667,
+        0.09259259259259259
+      ],
+      "colorCore": {
+        "rgb": [
+          39,
+          109,
+          104
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/count-one-token.png",
+        "sha256": "c75c829f5827f8ddc02d4e5024b5735552cf08191d4330f073fe787b6ff5250a",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (exact true 640 V5 teaching slide)",
+        "sourceScreenshotSha256": "8a6d724d50ac3871eeffe9e5c049b8fff55fc8d1a842e354b05c85aad97028c0",
+        "cropPixels": [
+          223,
+          145,
+          231,
+          154
+        ],
+        "observedColorCore": {
+          "width": 6,
+          "height": 7,
+          "area": 30
+        }
+      }
+    },
+    {
+      "id": "ten-left-token",
+      "sceneId": "scene-rearrange-ten",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.03125,
+        0.2537037037037037,
+        0.07604166666666666,
+        0.1259259259259259
+      ],
+      "colorCore": {
+        "rgb": [
+          39,
+          109,
+          104
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/ten-left-token.png",
+        "sha256": "f15d13a067b3c008aade7132c6f5daea268fb539ae3dcba2fe4f0b3a89ceada1",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (exact true 640 V5 teaching slide)",
+        "sourceScreenshotSha256": "9bdd001b6a201bad5031c123cf6bc4ef473ed0e12af099cbd2ab2f6f0015f24d",
+        "cropPixels": [
+          218,
+          168,
+          230,
+          179
+        ],
+        "observedColorCore": {
+          "width": 9,
+          "height": 10,
+          "area": 60
+        }
+      }
+    },
+    {
+      "id": "ten-right-token",
+      "sceneId": "scene-rearrange-ten",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.540625,
+        0.1,
+        0.06770833333333333,
+        0.12407407407407407
+      ],
+      "colorCore": {
+        "rgb": [
+          39,
+          109,
+          104
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/ten-right-token.png",
+        "sha256": "e02503955e976f47e8bfb3e331d7b8db5e36ceccea7bfe5c32518370a046a1c7",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (exact true 640 V5 teaching slide)",
+        "sourceScreenshotSha256": "9bdd001b6a201bad5031c123cf6bc4ef473ed0e12af099cbd2ab2f6f0015f24d",
+        "cropPixels": [
+          306,
+          153,
+          317,
+          164
+        ],
+        "observedColorCore": {
+          "width": 9,
+          "height": 9,
+          "area": 56
+        }
+      }
+    },
+    {
+      "id": "pairs-top-token",
+      "sceneId": "scene-compare-paired",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.059375,
+        0.05740740740740741,
+        0.07916666666666666,
+        0.14074074074074075
+      ],
+      "colorCore": {
+        "rgb": [
+          39,
+          109,
+          104
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/pairs-top-token.png",
+        "sha256": "152205395baab889380af88d1834a7b40ec9a21e09890dfd50a262281fa3e02e",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (exact true 640 V5 teaching slide)",
+        "sourceScreenshotSha256": "b6c33f1403752fd1167cf3090a75b6522109ac9792bbe5995e532bf4d9a6a216",
+        "cropPixels": [
+          223,
+          149,
+          235,
+          161
+        ],
+        "observedColorCore": {
+          "width": 11,
+          "height": 11,
+          "area": 88
+        }
+      }
+    },
+    {
+      "id": "pairs-bottom-token",
+      "sceneId": "scene-compare-paired",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.059375,
+        0.26851851851851855,
+        0.07916666666666666,
+        0.1388888888888889
+      ],
+      "colorCore": {
+        "rgb": [
+          195,
+          81,
+          63
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/pairs-bottom-token.png",
+        "sha256": "b54acee22f846b3fde80fc184612b2e48450b42b9be3da9e381deea394ef022b",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (exact true 640 V5 teaching slide)",
+        "sourceScreenshotSha256": "b6c33f1403752fd1167cf3090a75b6522109ac9792bbe5995e532bf4d9a6a216",
+        "cropPixels": [
+          223,
+          169,
+          235,
+          182
+        ],
+        "observedColorCore": {
+          "width": 10,
+          "height": 11,
+          "area": 83
+        }
+      }
+    },
+    {
+      "id": "two-per-tray-token",
+      "sceneId": "scene-two-each",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.06987185667598765,
+        0.3914210408504858,
+        0.08617674360629747,
+        0.1933583895475459
+      ],
+      "colorCore": {
+        "rgb": [
+          195,
+          81,
+          63
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/two-per-tray-token.png",
+        "sha256": "b401c5fd740490cd383650fcff240fb2f516e10f524d76071821dd229c833935",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol; captured private native 640 real source"
+      }
+    }
+  ],
+  "binding": {
+    "editionId": "jsedu-math-g1-upper-2022-standard",
+    "revisionId": "directory-9d19e596f40fcc7287c3653d",
+    "nodeId": "1a3030e6-907a-4f8a-9025-cccf88bca8ba",
+    "teachingRevision": "8",
+    "sourceSlug": "jsedu-math-g1-upper-count-compare-original-v8"
+  },
+  "schemaVersion": "mira.courseware.brief.v1",
+  "goals": [
+    "听到一至十的目标数，逐件拿取或逐个做记号，最后复数核对。",
+    "数出十件并重排，用完整的一一对应说明没有添拿时数量不变。",
+    "一组对一组逐个配，看哪边剩下；根据参照做出更多、更少或相同。",
+    "根据每份两个的规则，一份份配齐，从空位说明缺几件。"
+  ]
+}

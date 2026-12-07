@@ -1,0 +1,428 @@
+{
+  "title": "认识1～5",
+  "stage": "original_offline_plan",
+  "lessonsCombined": [
+    "认识1~3",
+    "认识4、5"
+  ],
+  "objectives": [
+    "数清一类物品，一物应一个数词，用1～5表示总数。",
+    "用同一排数珠逐次添一，说明1到5的顺序。",
+    "辨认并按日字格示范1到5的笔向，4和5按两笔写，离屏描写可观察。",
+    "从新图数一类物品，与形状或颜色无关；按目标数补齐可见缺量。"
+  ],
+  "source": {
+    "path": "courseware/lessons/jsedu-math-g1-upper-recognize-1-to-5-original-v1/official-notes.json",
+    "sha256": "275a68c8e03a9c0464fae08406ab3fd3771754718e65c25e5fc955ba23b43c74"
+  },
+  "narrative": "小满整理自然观察角：同样的数可以在不同材料里找到，随后拨珠记录，再练写记号。",
+  "pages": [
+    {
+      "id": "look-count-1-3",
+      "action": "原创观察角三类清楚实物；孩子每次只找一种，老师依次点亮每件并把已数标记留在图上，展示手指/数粒/数字互相对应。",
+      "example": "一只风铃、两块观察牌、三束草，逐类完整演示。"
+    },
+    {
+      "id": "more-one-to-5",
+      "action": "用同一根由代码画的数珠轴。每次揭示增加一颗并保留原珠，分别读1到5；再取五组不同素材，用各组相同计数法找4或5。"
+    },
+    {
+      "id": "match-quantity",
+      "template": "magnetMarbles@1",
+      "knowledgeRule": "listen_match",
+      "levels": 3,
+      "action": "听数字后检查等样式数量候选，移动瞄准和发射；两段窗口分别覆盖1–3和4–5，再混合。"
+    },
+    {
+      "id": "write-1-3",
+      "action": "从日字格正确起点分步产生可见笔迹，用触笔或家长观察的纸笔描写；先读为何第一笔从起点向指定方向，再让孩子跟写。"
+    },
+    {
+      "id": "write-4-5",
+      "action": "各演示两笔。第二笔揭示前保留第一笔及真实起笔点；准备可辨亮线轨迹、无答案性计时，纸笔完成才可说练写。"
+    },
+    {
+      "id": "number-order-hop",
+      "template": "platformHop@1",
+      "knowledgeRule": "ordered_route",
+      "levels": 3,
+      "action": "按数珠多一的顺序由听目标进到独立次序，跳落不同高度平台。候选点阵加放大数字均为本课目标，盲图可数；起跳和着陆都实际受控。"
+    },
+    {
+      "id": "fill-and-review",
+      "action": "先数已经摆上的数量，按一个一个补到明确目标。保留逐步动作和最终图，再请离屏在家找物、用数字记。"
+    }
+  ],
+  "pictureQuiz": [
+    {
+      "skill": "数总量",
+      "scope": "新图只数指定对象且不做颜色暗示"
+    },
+    {
+      "skill": "数字与量",
+      "scope": "用1–5真实数字匹配数量"
+    },
+    {
+      "skill": "顺序添一",
+      "scope": "给新数珠状态，选加一后的数量"
+    },
+    {
+      "skill": "补量",
+      "scope": "选补足而非选择已经有的"
+    },
+    {
+      "skill": "同量",
+      "scope": "不同实物组可同量"
+    },
+    {
+      "skill": "写4或5路径辨认",
+      "scope": "选真实第一笔或起点，绝不把图片选择写成会写"
+    }
+  ],
+  "assets": "位置、点数、珠、格、过渡路径与手指数量均代码保真；环境和游戏角色用同风原创图。",
+  "offlineEvidence": "书写、口说数量与生活实际找物均待观察。",
+  "authorModel": "gpt-6.2-sol",
+  "criticalVisualChecks": [
+    {
+      "id": "marble-visible-dots",
+      "sceneId": "scene-match-quantity",
+      "phase": "handoff",
+      "targetId": "number-reading-rail",
+      "region": [
+        0.3,
+        0.08,
+        0.38,
+        0.13
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          91,
+          88
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 23
+      },
+      "baseline": {
+        "path": "visual-baselines/marble-visible-dots.png",
+        "sha256": "1caeaf33708edbb459b3beb378959634e1a00e5f2fbd49b5fce43af7872642b1",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 640 真机静音人工核验"
+      }
+    },
+    {
+      "id": "order-left-glyph",
+      "sceneId": "scene-number-order",
+      "phase": "handoff",
+      "targetId": "number-reading-rail",
+      "region": [
+        0.14,
+        0.04,
+        0.09,
+        0.17
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          91,
+          88
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 7,
+        "height": 14,
+        "area": 50
+      },
+      "baseline": {
+        "path": "visual-baselines/order-left-glyph.png",
+        "sha256": "9b0bc708121e53eea8daaf5ab15d66ed11dd4f4de355dcd8157a1352c603c06b",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 640 真机静音人工核验"
+      }
+    },
+    {
+      "id": "order-right-glyph",
+      "sceneId": "scene-number-order",
+      "phase": "handoff",
+      "targetId": "number-reading-rail",
+      "region": [
+        0.64,
+        0.04,
+        0.09,
+        0.17
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          91,
+          88
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 7,
+        "height": 14,
+        "area": 50
+      },
+      "baseline": {
+        "path": "visual-baselines/order-right-glyph.png",
+        "sha256": "e4061977d1765328315e76846d30af19dde62cd3487f91ca348e06bc03402f75",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 640 真机静音人工核验"
+      }
+    },
+    {
+      "id": "one-two-core",
+      "sceneId": "scene-one-two",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.03,
+        0.03,
+        0.94,
+        0.94
+      ],
+      "colorCore": {
+        "rgb": [
+          169,
+          67,
+          49
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 22
+      },
+      "baseline": {
+        "path": "visual-baselines/one-two-core.png",
+        "sha256": "5de7adf26658daa63b25525760679dcd9fb84de10f2d664d0be49c4407878031",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 640 真机静音人工核验"
+      }
+    },
+    {
+      "id": "three-four-core",
+      "sceneId": "scene-three-four",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.03,
+        0.03,
+        0.94,
+        0.94
+      ],
+      "colorCore": {
+        "rgb": [
+          169,
+          67,
+          49
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 22
+      },
+      "baseline": {
+        "path": "visual-baselines/three-four-core.png",
+        "sha256": "612e0d5181eb448302c4345aaba19a0fe2dc25f893d6ce7eb0bb6ba374153903",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 640 真机静音人工核验"
+      }
+    },
+    {
+      "id": "four-five-core",
+      "sceneId": "scene-four-five",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.03,
+        0.03,
+        0.94,
+        0.94
+      ],
+      "colorCore": {
+        "rgb": [
+          169,
+          67,
+          49
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 22
+      },
+      "baseline": {
+        "path": "visual-baselines/four-five-core.png",
+        "sha256": "be6b3ae88e7983e866bcc9b9819d00609d71f5f12d6878eddee3d1ae96aacb12",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 640 真机静音人工核验"
+      }
+    },
+    {
+      "id": "write-one-core",
+      "sceneId": "scene-write-one",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.03,
+        0.03,
+        0.94,
+        0.94
+      ],
+      "colorCore": {
+        "rgb": [
+          38,
+          91,
+          87
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 8,
+        "area": 24
+      },
+      "baseline": {
+        "path": "visual-baselines/write-one-core.png",
+        "sha256": "94cb1d72c07ecabee86ed58eecb8dd0a3b52ad32fa436a7faa10d7166feb1030",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 640 真机静音人工核验"
+      }
+    },
+    {
+      "id": "write-two-core",
+      "sceneId": "scene-write-two",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.03,
+        0.03,
+        0.94,
+        0.94
+      ],
+      "colorCore": {
+        "rgb": [
+          38,
+          91,
+          87
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 8,
+        "area": 24
+      },
+      "baseline": {
+        "path": "visual-baselines/write-two-core.png",
+        "sha256": "63d4ad42856c24aa32ceef82e1b62eb49747858b3f4063fc87fd4597fe6e85d4",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 640 真机静音人工核验"
+      }
+    },
+    {
+      "id": "write-three-core",
+      "sceneId": "scene-write-three",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.03,
+        0.03,
+        0.94,
+        0.94
+      ],
+      "colorCore": {
+        "rgb": [
+          38,
+          91,
+          87
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 6,
+        "height": 8,
+        "area": 24
+      },
+      "baseline": {
+        "path": "visual-baselines/write-three-core.png",
+        "sha256": "a7049e4b34a7eab87116c8b8345a5af70204f7985d4648c8ddd74b5362bf38ec",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 640 真机静音人工核验"
+      }
+    },
+    {
+      "id": "write-4-core",
+      "sceneId": "scene-write-4",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.03,
+        0.03,
+        0.94,
+        0.94
+      ],
+      "colorCore": {
+        "rgb": [
+          169,
+          67,
+          49
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 3,
+        "height": 7,
+        "area": 19
+      },
+      "baseline": {
+        "path": "visual-baselines/write-4-core.png",
+        "sha256": "02eff1f1d1a15fe1b57c4ddbf454ed3d763e0e6f0d47f0e0f2a3fef123b2d8f1",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 640 真机静音人工核验"
+      }
+    },
+    {
+      "id": "write-5-core",
+      "sceneId": "scene-write-5",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.03,
+        0.03,
+        0.94,
+        0.94
+      ],
+      "colorCore": {
+        "rgb": [
+          169,
+          67,
+          49
+        ],
+        "tolerance": 12
+      },
+      "minimum": {
+        "width": 5,
+        "height": 3,
+        "area": 15
+      },
+      "baseline": {
+        "path": "visual-baselines/write-5-core.png",
+        "sha256": "015e572274549814c543b8d5487b1858c106c45455d53ccf9e5d45488389f7b7",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol, 640 真机静音人工核验"
+      }
+    }
+  ]
+}

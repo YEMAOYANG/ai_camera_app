@@ -1,0 +1,617 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "走进美丽乡村",
+  "description": "用一一对应数清数量，区分一共有多少和第几个。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用具体乡村例子讲清计数和位置。"
+    }
+  },
+  "images": {
+    "count-10": {
+      "file": "assets/count-10.png"
+    },
+    "count-3": {
+      "file": "assets/count-3.png"
+    },
+    "count-4": {
+      "file": "assets/count-4.png"
+    },
+    "count-5": {
+      "file": "assets/count-5.png"
+    },
+    "count-6": {
+      "file": "assets/count-6.png"
+    },
+    "count-7": {
+      "file": "assets/count-7.png"
+    },
+    "count-8": {
+      "file": "assets/count-8.png"
+    },
+    "count-9": {
+      "file": "assets/count-9.png"
+    },
+    "digit-10": {
+      "file": "assets/digit-10.png"
+    },
+    "digit-2": {
+      "file": "assets/digit-2.png"
+    },
+    "digit-3": {
+      "file": "assets/digit-3.png"
+    },
+    "digit-4": {
+      "file": "assets/digit-4.png"
+    },
+    "digit-5": {
+      "file": "assets/digit-5.png"
+    },
+    "digit-6": {
+      "file": "assets/digit-6.png"
+    },
+    "digit-7": {
+      "file": "assets/digit-7.png"
+    },
+    "digit-8": {
+      "file": "assets/digit-8.png"
+    },
+    "digit-9": {
+      "file": "assets/digit-9.png"
+    },
+    "position-left": {
+      "file": "assets/position-left.png"
+    },
+    "position-right": {
+      "file": "assets/position-right.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "one-each",
+      "type": "slide",
+      "data": {
+        "title": "一块标记只数一次",
+        "picture": "count-5",
+        "points": [
+          "定起点",
+          "一块对一个数",
+          "最后数到五"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "村口摊主摆好了标记牌。我们来报出这组有多少块。"
+        },
+        {
+          "say": "先只看图上这些绿牌，旁边的东西留到下一次。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "挑左边第一块当起点，沿着同一排往右数。"
+        },
+        {
+          "say": "每走过一块就说一个数，手和嘴一起走。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "用手指依次碰这五块，说一、二、三、四、五。"
+        },
+        {
+          "say": "指过的就跳过，手指不会回去碰同一块。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "最后一块数到五，所以整组一共有五块。"
+        },
+        {
+          "say": "换成五块木片，每块配一个标记，也一样多。"
+        }
+      ],
+      "title": "一块标记只数一次",
+      "template": "picture-points"
+    },
+    {
+      "key": "big-groups",
+      "type": "slide",
+      "data": {
+        "title": "分两排也能数清",
+        "picture": "count-9",
+        "points": [
+          "先数完第一排",
+          "接着数下一排",
+          "最后数是总数"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "仓里的标记多起来了。图上有两排，同一块只数一次。"
+        },
+        {
+          "say": "我们还是从左边开始，每数一块就停一下。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先数上面这一排，从一数到五。"
+        },
+        {
+          "say": "到了排尾，先用手指停在最后一块。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再回到第二排左边，接着从六开始。"
+        },
+        {
+          "say": "下面这排还有四块，接着数六、七、八、九。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "最后数到九，表示两排加在一起一共有九块。"
+        },
+        {
+          "say": "如果下面再摆一块，刚才数出的九再往后数到十。"
+        }
+      ],
+      "title": "分两排也能数清",
+      "template": "picture-points"
+    },
+    {
+      "key": "ordinal",
+      "type": "slide",
+      "data": {
+        "title": "一共有六块，橙牌排第三",
+        "picture": "position-left",
+        "points": [
+          "跟蓝箭头找起点",
+          "橙牌排第几",
+          "再回答总数"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "村里排起一行标记。请先看蓝箭头，它从左边指向右边。"
+        },
+        {
+          "say": "这次我们问橙色那块的位置，还会问整排有多少。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "从箭头起点旁边的第一块开始，向右逐块数。"
+        },
+        {
+          "say": "看到橙色那块就停住，不必数后面的。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "第一块是绿牌，第二块也是绿牌，橙牌是第三块。"
+        },
+        {
+          "say": "第三只说明橙牌的位置，后面的绿牌依然在队里。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "如果问题问一共有多少，就继续一直数到最右边。"
+        },
+        {
+          "say": "最后数到六，所以总数是六，橙牌从左起仍是第三。"
+        }
+      ],
+      "title": "一共有六块，橙牌排第三",
+      "template": "picture-points"
+    },
+    {
+      "key": "pair-quantity",
+      "type": "interactive",
+      "title": "把数量送到数字牌",
+      "page": "pair-quantity",
+      "widgetType": "pair-quantity",
+      "startImage": "count-3",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先看弹珠上的标记图，把每个小块数一次。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "示范的图有三块，我数一、二、三，再找数字三。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用左右键转动发射器，瞄准数字牌，再按发射键。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "图和数字配对了，因为三块标记的总数就是三。"
+        },
+        {
+          "say": "数字三能表示三块木片，也能表示三件别的东西。"
+        },
+        {
+          "say": "接下来轮到你，每次先数清总数，再瞄准同样多的数字。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "从一边开始，每一块只数一次。"
+        },
+        {
+          "say": "想一想最后数到了几，再找表示同样多的牌。"
+        },
+        {
+          "say": "这张数字牌和图中的标记数量配对了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "pair-quantity-3",
+        "hint": "pair-quantity-13",
+        "retry": "pair-quantity-14",
+        "praise": "pair-quantity-15"
+      }
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "数一数，说位置",
+      "intro": [
+        "看图，先听清要数总量还是位置。",
+        "一块接一块数，选能回答问题的数字。"
+      ],
+      "questions": [
+        {
+          "id": "small-total",
+          "question": "图上这些绿块一共有几块？",
+          "skill": "数量或位置",
+          "answer": [
+            "B"
+          ],
+          "analysis": "从左到右每块只数一次，最后数到四。",
+          "visual": {
+            "kind": "asset",
+            "image": "count-4",
+            "alt": "计数或位置图形"
+          },
+          "options": {
+            "A": {
+              "label": "3",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "计数或位置图形"
+              }
+            },
+            "B": {
+              "label": "4",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-4",
+                "alt": "计数或位置图形"
+              }
+            },
+            "C": {
+              "label": "5",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-5",
+                "alt": "计数或位置图形"
+              }
+            }
+          }
+        },
+        {
+          "id": "rows-total",
+          "question": "两排绿块合起来一共有几块？",
+          "skill": "数量或位置",
+          "answer": [
+            "A"
+          ],
+          "analysis": "上面数到五，下面接着数六、七、八。",
+          "visual": {
+            "kind": "asset",
+            "image": "count-8",
+            "alt": "计数或位置图形"
+          },
+          "options": {
+            "A": {
+              "label": "8",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-8",
+                "alt": "计数或位置图形"
+              }
+            },
+            "B": {
+              "label": "5",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-5",
+                "alt": "计数或位置图形"
+              }
+            },
+            "C": {
+              "label": "9",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-9",
+                "alt": "计数或位置图形"
+              }
+            }
+          }
+        },
+        {
+          "id": "largest-total",
+          "question": "每块只数一次，哪张数字牌可以表示图上的总数？",
+          "skill": "数量或位置",
+          "answer": [
+            "C"
+          ],
+          "analysis": "两排各五块，数完最后一块时数到十。",
+          "visual": {
+            "kind": "asset",
+            "image": "count-10",
+            "alt": "计数或位置图形"
+          },
+          "options": {
+            "A": {
+              "label": "5",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-5",
+                "alt": "计数或位置图形"
+              }
+            },
+            "B": {
+              "label": "9",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-9",
+                "alt": "计数或位置图形"
+              }
+            },
+            "C": {
+              "label": "10",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-10",
+                "alt": "计数或位置图形"
+              }
+            }
+          }
+        },
+        {
+          "id": "ordinal-left",
+          "question": "顺着蓝箭头数，橙色牌排第几？",
+          "skill": "数量或位置",
+          "answer": [
+            "B"
+          ],
+          "analysis": "箭头从左往右指，依次经过两张绿牌，橙牌是第三。",
+          "visual": {
+            "kind": "asset",
+            "image": "position-left",
+            "alt": "计数或位置图形"
+          },
+          "options": {
+            "A": {
+              "label": "2",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-2",
+                "alt": "计数或位置图形"
+              }
+            },
+            "B": {
+              "label": "3",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "计数或位置图形"
+              }
+            },
+            "C": {
+              "label": "6",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-6",
+                "alt": "计数或位置图形"
+              }
+            }
+          }
+        },
+        {
+          "id": "ordinal-right",
+          "question": "从蓝箭头指出的方向数，橙牌排第几？",
+          "skill": "数量或位置",
+          "answer": [
+            "A"
+          ],
+          "analysis": "箭头从右往左指，先过两张绿牌，再到第三张橙牌。",
+          "visual": {
+            "kind": "asset",
+            "image": "position-right",
+            "alt": "计数或位置图形"
+          },
+          "options": {
+            "A": {
+              "label": "3",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "计数或位置图形"
+              }
+            },
+            "B": {
+              "label": "5",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-5",
+                "alt": "计数或位置图形"
+              }
+            },
+            "C": {
+              "label": "7",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-7",
+                "alt": "计数或位置图形"
+              }
+            }
+          }
+        },
+        {
+          "id": "total-not-position",
+          "question": "这排一共有几块？把绿色和橙色都数上。",
+          "skill": "数量或位置",
+          "answer": [
+            "C"
+          ],
+          "analysis": "问题问总数。橙牌的位置是第三，但整排有六块。",
+          "visual": {
+            "kind": "asset",
+            "image": "position-left",
+            "alt": "计数或位置图形"
+          },
+          "options": {
+            "A": {
+              "label": "3",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "计数或位置图形"
+              }
+            },
+            "B": {
+              "label": "5",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-5",
+                "alt": "计数或位置图形"
+              }
+            },
+            "C": {
+              "label": "6",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-6",
+                "alt": "计数或位置图形"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "recap",
+      "type": "slide",
+      "data": {
+        "title": "数一数，再说清问的是什么",
+        "picture": "position-right",
+        "points": [
+          "先定起点",
+          "数到最后是总量",
+          "数到目标是位置"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "现在看看这排标记，箭头在右边，所以这次从右往左数。"
+        },
+        {
+          "say": "换一个起点，整排并没有多出或少掉任何一块。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先指出起点旁边那块，再按箭头的方向一块块走。"
+        },
+        {
+          "say": "每块只数一次，已经数过的就别回头。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "如果问一共有多少，数到最左边才停，最后是七。"
+        },
+        {
+          "say": "如果只是问橙色牌，碰到它时就停，不用数整排。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "从右边数，橙色牌排第三。总共有七块。"
+        },
+        {
+          "say": "下课找几样同类物品，问问家人一共有多少。"
+        },
+        {
+          "say": "再排一排，从一头数，问其中一件排第几。"
+        }
+      ],
+      "title": "数一数，再说清问的是什么",
+      "template": "picture-points"
+    }
+  ]
+}

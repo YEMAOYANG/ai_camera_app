@@ -8,6 +8,8 @@ import sys
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from contextvars import ContextVar
 from pathlib import Path
 from threading import Lock
 
@@ -18,9 +20,40 @@ class VoiceError(Exception):
 
 # Seconds to wait before each retry; the speech service answers 429 when several lessons are voiced at once.
 RETRY_DELAYS = (1, 4, 10, 25)
+_DISPATCH_POST = ContextVar('courseware_voice_dispatch_post', default=None)
+
+
+def _payload_sha256(payload):
+    return hashlib.sha256(json.dumps(
+        payload, ensure_ascii=False, sort_keys=True, separators=(',', ':'),
+        allow_nan=False).encode('utf-8')).hexdigest()
+
+
+@contextmanager
+def _recorded_post_scope(claim_path, url, payload):
+    """Permit only the exact transport whose dispatch claim is already durable."""
+    digest = _payload_sha256(payload)
+    try:
+        claim = json.loads(Path(claim_path).read_bytes())
+    except (OSError, ValueError) as exc:
+        raise VoiceError('media_dispatch_required', 'A persisted dispatch claim is required before TTS.') from exc
+    if (not isinstance(claim, dict)
+            or claim.get('schemaVersion') != 'mira.courseware.media-dispatch.v1'
+            or claim.get('url') != url or claim.get('payload') != payload
+            or claim.get('payloadSha256') != digest
+            or not isinstance(claim.get('claimedAt'), str)):
+        raise VoiceError('media_dispatch_required', 'The dispatch claim must bind this exact TTS request.')
+    token = _DISPATCH_POST.set((url, digest))
+    try:
+        yield
+    finally:
+        _DISPATCH_POST.reset(token)
 
 
 def default_post(url, payload):
+    if _DISPATCH_POST.get() != (url, _payload_sha256(payload)):
+        raise VoiceError('media_dispatch_required',
+                         'Run courseware.tools.media_dispatch for missing voice media; this CLI only reuses cached clips.')
     request = urllib.request.Request(
         url, data=json.dumps(payload).encode('utf-8'),
         headers={'Content-Type': 'application/json'}, method='POST',
@@ -39,6 +72,7 @@ def _wav_bytes(body):
 
 
 def _validate_wav(data):
+    """Validate the PCM clip and return its actual whole-millisecond duration, rounded up."""
     if len(data) < 12 or data[:4] != b'RIFF' or data[8:12] != b'WAVE':
         raise VoiceError('wav_invalid', 'expected RIFF/WAVE header')
     offset = 12
@@ -62,7 +96,8 @@ def _validate_wav(data):
             frame_size = channels * 2
             if payload % frame_size or not 0.3 <= payload / (rate * frame_size) <= 60:
                 raise VoiceError('wav_invalid', 'invalid PCM payload length or duration')
-            return
+            samples_per_second = rate * frame_size
+            return (payload * 1000 + samples_per_second - 1) // samples_per_second
         if start + size > len(data):
             break
         if chunk_id == b'fmt ':
@@ -166,6 +201,8 @@ def voice_lines(lines, media_dir, *, post, cache_path,
                 _validate_wav(data)
                 break
             except Exception as exc:
+                if isinstance(exc, VoiceError) and exc.args[0] == 'media_dispatch_required':
+                    raise
                 data = None
                 error = f'{exc.args[0]}: {exc.args[1]}' if isinstance(exc, VoiceError) else str(exc)
                 if attempt + 1 < attempts:

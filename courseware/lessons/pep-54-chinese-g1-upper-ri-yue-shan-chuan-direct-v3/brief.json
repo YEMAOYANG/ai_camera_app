@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "binding": {
+    "editionId": "pep-54-chinese-g1-upper-2022-standard",
+    "revisionId": "directory-75c88883ddde9a0e5b2f4a3f",
+    "unitId": "a6703f65-3671-448c-a99b-d864355f2746",
+    "nodeId": "127a23b4-13e5-4789-9bab-189f12c3ceb0",
+    "classHours": [
+      "lesson_1",
+      "lesson_2"
+    ],
+    "teachingRevision": "direct-v3"
+  },
+  "title": "日月山川",
+  "goals": [
+    "观察太阳、月亮、山峰、河流、水、火焰、田地、禾苗的有用特征，借图认读日、月、山、川、水、火、田、禾。",
+    "用自己的话说一处画面与字形的相似点，把找轮廓或内部线索的方法用到新的事物图。",
+    "观察田字格的中线和关键笔画，认点和捺，按顺序练写日、火、田、禾。纸笔书写由家人实际观察。"
+  ],
+  "scenario": "小满的自然图卡要送到展台。先找太阳、月牙、山峰和河流的外形，再看水火田禾的内部线索，最后用新图自己说明。",
+  "pageSequence": [
+    {
+      "scene": "sky",
+      "purpose": "太阳和月牙如何用外形认字"
+    },
+    {
+      "scene": "mountains-rivers",
+      "purpose": "用山顶和河水走向比较山与川"
+    },
+    {
+      "scene": "marble-gallery",
+      "purpose": "看物体图发弹珠，找对应现代字形"
+    },
+    {
+      "scene": "water-fire",
+      "purpose": "比较水的流动和火焰的形状"
+    },
+    {
+      "scene": "field-grain",
+      "purpose": "内部田垄区别田，茎叶和谷穗区别禾"
+    },
+    {
+      "scene": "trail-delivery",
+      "purpose": "听指令拾取字牌，避让障碍后交给相应图站"
+    },
+    {
+      "scene": "write-boxes",
+      "purpose": "田字格日田收口，比较内横和内十"
+    },
+    {
+      "scene": "write-stems",
+      "purpose": "点与捺，火和禾逐笔示范"
+    },
+    {
+      "scene": "transfer",
+      "purpose": "从展台旧图走到生活新图，能说认图理由"
+    },
+    {
+      "scene": "picture-quiz",
+      "purpose": "独立从新图和字形中找答案"
+    },
+    {
+      "scene": "recap",
+      "purpose": "回顾八字和方法，口头解释和书写请家人实际观察"
+    }
+  ],
+  "games": [
+    {
+      "scene": "marble-gallery",
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "version": 1,
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "pair_match",
+      "progression": "首关正前方一个配对，接着两发分别对准不同靶，末关三发和移动靶。把具体图形配现代目标字。",
+      "page": "marble-gallery",
+      "template": "magnetMarbles",
+      "templateSourceSha256": "06064522da222ea1df3f6e8d44bb15abdb598e14145efe7ca262c11b4ee3cec1"
+    },
+    {
+      "scene": "trail-delivery",
+      "entryPoint": "K.gameTemplates.listenDelivery",
+      "version": 1,
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRule": "listen_pick_deliver",
+      "progression": "先接田牌再过一条慢车道，逐步增至两笔订单及多条移动路线。先听词识别字牌，到对岸找对应事物。",
+      "page": "trail-delivery",
+      "template": "listenDelivery",
+      "templateSourceSha256": "3bcbf62c10d5142e340d3cd4267fb4b31fc8cc58c4ede2d12a7ded24cfe4fda4"
+    }
+  ],
+  "afterClass": {
+    "target": "回纸书印13、14，用新的实物、照片作图字联系；说与字有关的事物，再按范字练写日火田禾。",
+    "weeklyQuestionSource": [
+      "听音与图片匹配八字",
+      "根据轮廓和内部线索迁移",
+      "看图识别与用字",
+      "比较写字的部件或笔画"
+    ]
+  },
+  "quizPlan": {
+    "items": 6,
+    "answers": [
+      "A",
+      "B",
+      "C",
+      "B",
+      "A",
+      "C"
+    ],
+    "evidence": "独立看新图与字形作答，朗读和写字另请家人观察。"
+  }
+}

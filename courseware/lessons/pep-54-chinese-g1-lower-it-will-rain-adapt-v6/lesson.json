@@ -1,0 +1,1501 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "要下雨了",
+  "description": "听动物对话、找故事线索、用图片复述，再试一试六个字和不同说话口气。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "用自然普通话带一年级孩子从动作图和角色对话里找线索。"
+    }
+  },
+  "images": {
+    "rabbit-clouds": {
+      "file": "assets/rabbit-clouds.png"
+    },
+    "overcast": {
+      "file": "assets/overcast.png"
+    },
+    "wet-leaf": {
+      "file": "assets/wet-leaf.png"
+    },
+    "free-time": {
+      "file": "assets/free-time.png"
+    },
+    "stuffy": {
+      "file": "assets/stuffy.png"
+    },
+    "rush": {
+      "file": "assets/rush.png"
+    },
+    "news": {
+      "file": "assets/news.png"
+    },
+    "water-surface": {
+      "file": "assets/water-surface.png"
+    },
+    "bend": {
+      "file": "assets/bend.png"
+    },
+    "bright": {
+      "file": "assets/bright.png"
+    },
+    "dry-leaf": {
+      "file": "assets/dry-leaf.png"
+    },
+    "busy": {
+      "file": "assets/busy.png"
+    },
+    "stand": {
+      "file": "assets/stand.png"
+    },
+    "bird-icon": {
+      "file": "assets/bird-icon.png"
+    },
+    "fish-icon": {
+      "file": "assets/fish-icon.png"
+    },
+    "ant-icon": {
+      "file": "assets/ant-icon.png"
+    },
+    "rain-icon": {
+      "file": "assets/rain-icon.png"
+    },
+    "weather-boat": {
+      "file": "assets/weather-boat-overhead.png"
+    },
+    "weather-boat-pop": {
+      "file": "assets/weather-boat-overhead.png"
+    },
+    "maze-rover": {
+      "file": "assets/maze-rover-overhead.png"
+    },
+    "maze-rover-pop": {
+      "file": "assets/maze-rover-overhead.png"
+    },
+    "game-sticker": {
+      "file": "assets/game-sticker.png"
+    },
+    "weather-backdrop": {
+      "file": "assets/weather-backdrop.png"
+    },
+    "maze-backdrop": {
+      "file": "assets/maze-backdrop.png"
+    },
+    "low-flight-board": {
+      "file": "assets/low-flight-board.png"
+    },
+    "fish-water-board": {
+      "file": "assets/fish-water-board.png"
+    },
+    "message-board": {
+      "file": "assets/message-board.png"
+    },
+    "rain-result-board": {
+      "file": "assets/rain-result-board.png"
+    },
+    "weather-game-start": {
+      "file": "assets/weather-game-start.png"
+    },
+    "maze-game-start": {
+      "file": "assets/maze-game-start.png"
+    },
+    "write-this-look-card": {
+      "file": "assets/write-this-look-card.png"
+    },
+    "write-fish-surface-card": {
+      "file": "assets/write-fish-surface-card.png"
+    },
+    "write-ask-add-card": {
+      "file": "assets/write-ask-add-card.png"
+    },
+    "voice-practice-board": {
+      "file": "assets/voice-practice-board.png"
+    },
+    "rain-sticker": {
+      "file": "assets/rain-sticker.png"
+    },
+    "quiz-1-a": {
+      "file": "assets/quiz-1-a.png"
+    },
+    "quiz-1-b": {
+      "file": "assets/quiz-1-b.png"
+    },
+    "quiz-1-c": {
+      "file": "assets/quiz-1-c.png"
+    },
+    "quiz-2-a": {
+      "file": "assets/quiz-2-a.png"
+    },
+    "quiz-2-b": {
+      "file": "assets/quiz-2-b.png"
+    },
+    "quiz-2-c": {
+      "file": "assets/quiz-2-c.png"
+    },
+    "quiz-3-a": {
+      "file": "assets/quiz-3-a.png"
+    },
+    "quiz-3-b": {
+      "file": "assets/quiz-3-b.png"
+    },
+    "quiz-3-c": {
+      "file": "assets/quiz-3-c.png"
+    },
+    "quiz-4-a": {
+      "file": "assets/quiz-4-a.png"
+    },
+    "quiz-4-b": {
+      "file": "assets/quiz-4-b.png"
+    },
+    "quiz-4-c": {
+      "file": "assets/quiz-4-c.png"
+    },
+    "quiz-5-a": {
+      "file": "assets/quiz-5-a.png"
+    },
+    "quiz-5-b": {
+      "file": "assets/quiz-5-b.png"
+    },
+    "quiz-5-c": {
+      "file": "assets/quiz-5-c.png"
+    },
+    "quiz-6-a": {
+      "file": "assets/quiz-6-a.png"
+    },
+    "quiz-6-b": {
+      "file": "assets/quiz-6-b.png"
+    },
+    "quiz-6-c": {
+      "file": "assets/quiz-6-c.png"
+    },
+    "word-practice-board": {
+      "file": "assets/word-practice-board.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "clouds-before-rain",
+      "type": "slide",
+      "title": "天色变了，小兔看见什么",
+      "template": "picture-points",
+      "data": {
+        "title": "天色变了，小兔看见什么",
+        "picture": "rabbit-clouds",
+        "points": [
+          "阴沉沉",
+          "弯腰 · 腰",
+          "要下雨 · 要"
+        ]
+      },
+      "script": [
+        {
+          "say": "故事从山坡上开始。小兔正低着头忙呢。"
+        },
+        {
+          "say": "它直起身子。你看，天还像晴天那么亮吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "灰云挡住了阳光，天色暗了。这样的天就叫阴沉沉。"
+        },
+        {
+          "say": "看阴沉沉三个字。最前面的阴是第一声，说天光暗下来了。"
+        },
+        {
+          "say": "后两个一样的字都是沉，读第二声。连起来读阴沉沉。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "小兔弯下身子割草。你也试一试，身体是从哪儿弯的？"
+        },
+        {
+          "say": "听，小兔弯下腰。弯腰后面是身体中间的腰，读第一声。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "先认标题里的要，第四声。要下雨，表示雨快来了。"
+        },
+        {
+          "say": "弯下身体找弯腰的腰，事情快发生就找要下雨的要。"
+        },
+        {
+          "say": "小兔看见燕子飞得低，会问燕子什么？"
+        }
+      ]
+    },
+    {
+      "key": "recognize-cloud-characters",
+      "type": "slide",
+      "title": "阴、沉、腰、要",
+      "template": "big-word",
+      "data": {
+        "title": "阴、沉、腰、要",
+        "word": "阴沉腰要",
+        "picture": "rabbit-clouds",
+        "hint": "阴沉沉　弯腰　要下雨"
+      },
+      "script": [
+        {
+          "say": "看看这四个大字，听我说，再用画里的线索来认。"
+        },
+        {
+          "spotlight": "word"
+        },
+        {
+          "say": "云遮住天光，天空变阴。第一个阴读第一声。"
+        },
+        {
+          "say": "天阴沉沉。跟在阴后面的是沉，沉读第二声。"
+        },
+        {
+          "say": "故事开头，小兔弯着腰割草。身体中间的腰读第一声。"
+        },
+        {
+          "say": "标题是要下雨了。要读第四声，表示雨快来了。"
+        },
+        {
+          "spotlight": "hint"
+        },
+        {
+          "say": "哪个字能接在弯后面？弯腰的腰，在第三个位置。"
+        },
+        {
+          "say": "最后一个要放进要下雨，说明雨快来了。"
+        }
+      ]
+    },
+    {
+      "key": "swallow-answer",
+      "type": "slide",
+      "title": "燕子怎么飞得这样低",
+      "template": "picture-points",
+      "data": {
+        "title": "燕子怎么飞得这样低",
+        "picture": "low-flight-board",
+        "points": [
+          "低飞",
+          "潮湿 · 忙着捉虫",
+          "怎么这么低呀 · 还在捉虫呢"
+        ]
+      },
+      "script": [
+        {
+          "say": "一只燕子飞过来。它离图里的草尖远吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "燕子就在草尖上方。飞得这么低，小兔觉得奇怪。"
+        },
+        {
+          "say": "燕子在追小虫。得飞到小虫的高度，它才捉得着。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "故事里空气潮湿，虫翅沾了小水珠，小虫就飞不高。"
+        },
+        {
+          "say": "潮湿是有湿气。燕子一直追虫，这叫忙着捉虫。忙读第二声。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "小兔想问，燕子怎么飞得这样低呀？"
+        },
+        {
+          "say": "回到小兔刚开口那会儿。呀读轻声，问完等燕子答。"
+        },
+        {
+          "say": "燕子还在捉虫呢！听句尾的呢，也是轻声，提醒你动作还在继续。"
+        }
+      ]
+    },
+    {
+      "key": "recognize-swallow-characters",
+      "type": "slide",
+      "title": "呀、忙、呢",
+      "template": "big-word",
+      "data": {
+        "title": "呀、忙、呢",
+        "word": "呀忙呢",
+        "picture": "low-flight-board",
+        "hint": "怎么飞得低呀　忙着捉虫　还在捉虫呢"
+      },
+      "script": [
+        {
+          "say": "燕子在追虫。这三个字里，哪两个常待在一句话的末尾？"
+        },
+        {
+          "spotlight": "word"
+        },
+        {
+          "say": "怎么飞得这么低呀？第一个就是呀，读轻声。小兔在问。"
+        },
+        {
+          "say": "燕子忙着捉虫。中间那个忙是第二声，说明它手上有事做。"
+        },
+        {
+          "say": "燕子还在捉虫呢。最后那个呢读轻声，捉虫这件事还在继续。"
+        },
+        {
+          "spotlight": "hint"
+        },
+        {
+          "say": "我再问一次，燕子怎么飞得这么低呀？在大字里找句末的呀。"
+        },
+        {
+          "say": "再听，燕子正忙着捉虫呢。句末的呢，轻轻读。"
+        }
+      ]
+    },
+    {
+      "key": "fish-answer",
+      "type": "slide",
+      "title": "小鱼在水面的哪一边",
+      "template": "picture-points",
+      "data": {
+        "title": "小鱼在水面的哪一边",
+        "picture": "fish-water-board",
+        "points": [
+          "水面 · 闷得透不过气",
+          "空气 · 有空",
+          "听见了吗 · 回屋吧"
+        ]
+      },
+      "script": [
+        {
+          "say": "小兔到了池边。看上面两幅图，哪条鱼离水面更近？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "水的表面叫水面。鱼游到水面透气。水面的面读第四声。"
+        },
+        {
+          "say": "鱼觉得水里闷，就游上来透气。句子里的闷读第一声。"
+        },
+        {
+          "say": "屋里又闷又热，小朋友拿手擦汗。这样的感觉叫闷热。"
+        },
+        {
+          "say": "左边中间的小船浮在水上。它贴着的那层是水面。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "鱼到水面透气。空气里的空读第一声，后面是气。"
+        },
+        {
+          "say": "事情做完就有空玩一会儿。有空的空读第四声，表示有时间。"
+        },
+        {
+          "say": "同一个空字，和气合在一起指空气，跟在有后面指有时间。"
+        },
+        {
+          "say": "右下角的孩子停下来歇会儿。他有时间，就叫有空。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "小鱼催小兔回家。接着，我用自己编的话来问你。"
+        },
+        {
+          "say": "听见了吗？句末是轻声的吗，说话的人在等你答。"
+        },
+        {
+          "say": "咱们回屋吧。句末是轻声的吧，说话的人在提个主意。"
+        }
+      ]
+    },
+    {
+      "key": "recognize-water-characters",
+      "type": "slide",
+      "title": "面、空、闷",
+      "template": "big-word",
+      "data": {
+        "title": "面、空、闷",
+        "word": "面空闷",
+        "picture": "fish-water-board",
+        "hint": "水面　空气　有空　闷得慌"
+      },
+      "script": [
+        {
+          "say": "跟小兔到池边，听词，再找鱼游到的地方和词里的字。"
+        },
+        {
+          "spotlight": "word"
+        },
+        {
+          "say": "水的表面叫水面。水后面的面读第四声，找第一个字。"
+        },
+        {
+          "say": "鱼游上来透气。空气里的空读第一声，是中间那个字。"
+        },
+        {
+          "say": "事情做完就有空了。同一个空，这回读第四声，说你有时间。"
+        },
+        {
+          "say": "鱼待在水里闷，不舒服。这个闷读第一声。"
+        },
+        {
+          "spotlight": "hint"
+        },
+        {
+          "say": "我说池塘的水面。你能指出面吗？我说忙完有空。空读哪一声？"
+        },
+        {
+          "say": "这次是第四声。听清空旁边的词，再认它的读音。"
+        }
+      ]
+    },
+    {
+      "key": "recognize-pond-particles",
+      "type": "slide",
+      "title": "吗、吧",
+      "template": "big-word",
+      "data": {
+        "title": "吗、吧",
+        "word": "吗吧",
+        "picture": "fish-water-board",
+        "hint": "听见了吗　回屋吧"
+      },
+      "script": [
+        {
+          "say": "听老师新编的两句话，不是小鱼的原话。"
+        },
+        {
+          "spotlight": "word"
+        },
+        {
+          "say": "你听见水声了吗？声音落在轻声的吗，左边那个字。"
+        },
+        {
+          "say": "说完这句要等一会儿，因为对方还没说听见没有。"
+        },
+        {
+          "say": "咱们回屋吧。声音落在轻声的吧，右边那个字。"
+        },
+        {
+          "say": "咱们包括我和你。回屋吧，是柔和地提议。"
+        },
+        {
+          "spotlight": "hint"
+        },
+        {
+          "say": "我问你看到了吗，句末找左边的吗。别把它当成回屋吧。"
+        },
+        {
+          "say": "我提议一起走吧，就找右边的吧。用整句话来认句末的字。"
+        }
+      ]
+    },
+    {
+      "key": "send-news",
+      "type": "slide",
+      "title": "消息从池边传到谁那儿",
+      "template": "picture-points",
+      "data": {
+        "title": "消息从池边传到谁那儿",
+        "picture": "message-board",
+        "points": [
+          "消息 · 消 · 息",
+          "小兔告诉蚂蚁",
+          "连忙"
+        ]
+      },
+      "script": [
+        {
+          "say": "小鱼说完，小兔提起篮子，朝家的方向跑去。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "让别人也知道一件新听来的事，就是把消息告诉他。"
+        },
+        {
+          "say": "听，小兔把快下雨的消息告诉蚂蚁。消息第一个字消是第一声。"
+        },
+        {
+          "say": "紧跟着的字是息。在消息里读轻声，连起来读，说的是新听到的事。"
+        },
+        {
+          "say": "你猜小兔一路问过燕子和鱼，要把什么告诉伙伴？"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "小兔在路边遇见蚂蚁，把快下雨的事说给它们听。"
+        },
+        {
+          "say": "蚂蚁也说快下雨了。它们正顶着东西往前搬。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "听到蚂蚁也这样说，小兔更信要下雨，就加快了脚步。"
+        },
+        {
+          "say": "上课铃一响，我马上把书拿出来。这就是连忙。"
+        },
+        {
+          "say": "刚听到下雨就跑去拿伞，也是听完立刻去做。"
+        }
+      ]
+    },
+    {
+      "key": "recognize-news-characters",
+      "type": "slide",
+      "title": "消、息",
+      "template": "big-word",
+      "data": {
+        "title": "消、息",
+        "word": "消息",
+        "picture": "message-board",
+        "hint": "把快下雨的消息告诉伙伴"
+      },
+      "script": [
+        {
+          "say": "小兔从池边跑过来。它要告诉蚂蚁什么新听到的事？"
+        },
+        {
+          "spotlight": "word"
+        },
+        {
+          "say": "小兔说快下雨了。它把这件事告诉蚂蚁，叫传消息。"
+        },
+        {
+          "say": "看消息这两个大字。前一个消读第一声，三点水在左边。"
+        },
+        {
+          "say": "后一个是息。在消息这个词里，息要读轻声。"
+        },
+        {
+          "say": "听一句新话，开船的消息传到岸上了。你听到的是哪两个字？"
+        },
+        {
+          "spotlight": "hint"
+        },
+        {
+          "say": "先找第一声的消，再找到轻声的息，把两个字连着读。"
+        },
+        {
+          "say": "刚听到的事传给别人，就是把消息告诉别人。"
+        }
+      ]
+    },
+    {
+      "key": "rain-then",
+      "type": "slide",
+      "title": "先找线索，再看雨落下来",
+      "template": "picture-points",
+      "data": {
+        "title": "先找线索，再看雨落下来",
+        "picture": "rain-result-board",
+        "points": [
+          "先听说 · 再相信",
+          "雷声后落雨",
+          "故事里的观察",
+          "从左到右讲故事"
+        ]
+      },
+      "script": [
+        {
+          "say": "小兔一路往家跑。雨到底是哪一幕才下的？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "从上面最左边看起。谁贴着草尖飞？"
+        },
+        {
+          "say": "再看右边一格。小鱼把嘴探到水面边。"
+        },
+        {
+          "say": "往右一格，蚂蚁顶着东西。它们听见了消息。"
+        },
+        {
+          "say": "燕子低飞，小鱼浮上来，蚂蚁搬东西。依次接起来。"
+        },
+        {
+          "say": "线索接上了，小兔从拿不准，变成加快步子往家跑。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右下角已经画出雨了。落雨前，小兔先听到什么？"
+        },
+        {
+          "say": "先是一声雷，接着雨点落下来。下雨的消息成真了。"
+        },
+        {
+          "say": "复述时，把小兔遇到谁放前面，把落雨放最后。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "见到燕子、鱼和蚂蚁，小兔明白雨可能快来了。"
+        },
+        {
+          "say": "生活里遇到相似的情况，还要看看天，再作判断。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "手指从左向右走一遍。每停一格，就说一个动作。"
+        },
+        {
+          "say": "试着用先、接着、最后，把这几个动作说进故事。"
+        },
+        {
+          "say": "等会儿开泡泡车，也照故事的顺序去找画面。"
+        }
+      ]
+    },
+    {
+      "key": "match-a-voice",
+      "type": "slide",
+      "title": "先听词，再认画面",
+      "template": "picture-points",
+      "data": {
+        "title": "先听词，再认画面",
+        "picture": "word-practice-board",
+        "points": [
+          "看光线",
+          "看叶面",
+          "看动作"
+        ]
+      },
+      "script": [
+        {
+          "say": "画是两张一组。听我说个词，你能挑出其中一张吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先看第一组。哪一张有亮亮的太阳？"
+        },
+        {
+          "say": "阴沉沉说的是天光很暗。看，灰云遮住了亮光。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "两片叶子长得像，一片带着小水珠，一片干干的。"
+        },
+        {
+          "say": "听到潮湿，找找哪片叶子上有一颗颗小水珠。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "第三组画的是同一个孩子。站着和捡东西，身子一样直吗？"
+        },
+        {
+          "say": "腰弯下去，手就能碰到围巾。找找这幅画。"
+        },
+        {
+          "say": "你也挑一个刚听过的词，说说图上哪个地方跟它相合。"
+        },
+        {
+          "say": "听清一个词，再和画面对一对。"
+        },
+        {
+          "say": "下一页开泡泡艇，把这个办法拿去试一试。"
+        }
+      ]
+    },
+    {
+      "key": "listen-for-weather-words",
+      "type": "interactive",
+      "title": "泡泡艇听词找图",
+      "page": "listen-for-weather-words",
+      "widgetType": "game",
+      "startImage": "weather-game-start",
+      "script": [
+        {
+          "say": "听到一个词，泡泡艇该往哪张画开？我先来。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#weather-listen-mark"
+        },
+        {
+          "say": "听我说，阴沉沉。这两张画里的天光有差别。"
+        },
+        {
+          "highlight": "#weather-first-cloud"
+        },
+        {
+          "say": "灰云挡住天光，这边的天暗。所以我选这幅。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我用箭头移动小艇，让它停到灰云图下面。"
+        },
+        {
+          "say": "船头对好灰云图，再点圆泡泡键，让泡泡往上飘。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "我只演这一发。现在你从头开，没听清就重听。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "听我说，阴沉沉。找这个词说的是哪一张。"
+        },
+        {
+          "say": "潮湿。看叶子的表面，找听到的词。"
+        },
+        {
+          "say": "听清这个词，水面。现在找对应的画。"
+        },
+        {
+          "say": "闷热。想想人又闷又热时，会有什么动作。"
+        },
+        {
+          "say": "连忙。想想这个词，再从画里找。"
+        },
+        {
+          "say": "弯腰。听完了，挑一张和这个词相配的画。"
+        },
+        {
+          "say": "消息。你听到这个词，想到了哪幅画？"
+        },
+        {
+          "say": "有空。哪一幅画让你想到有空？"
+        },
+        {
+          "say": "先重听，再各看一眼。想好以后再吹泡泡。"
+        },
+        {
+          "say": "看看亮起来的图，试着把小艇开到它下面。"
+        },
+        {
+          "say": "这一关里，泡泡接住了要找的画。"
+        }
+      ],
+      "gameAudio": {
+        "word-dark": "listen-for-weather-words-13",
+        "word-wet": "listen-for-weather-words-14",
+        "word-surface": "listen-for-weather-words-15",
+        "word-stuffy": "listen-for-weather-words-16",
+        "word-rush": "listen-for-weather-words-17",
+        "word-bend": "listen-for-weather-words-18",
+        "word-news": "listen-for-weather-words-19",
+        "word-free": "listen-for-weather-words-20",
+        "word-hint": "listen-for-weather-words-21",
+        "word-hint-again": "listen-for-weather-words-22",
+        "word-praise": "listen-for-weather-words-23"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "choose-the-scene",
+      "type": "interactive",
+      "title": "泡泡车串起故事",
+      "page": "choose-the-scene",
+      "widgetType": "game",
+      "startImage": "maze-game-start",
+      "script": [
+        {
+          "say": "几幕故事要接顺。听第一句，泡泡车该先去哪儿？"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#maze-listen-mark"
+        },
+        {
+          "say": "想想小兔先见到谁。它飞得离草尖很近。"
+        },
+        {
+          "highlight": "#maze-first-swallow"
+        },
+        {
+          "say": "这儿有燕子和草尖。先到这一格，故事才从头接上。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "车在起点。我顺着通道开过去，先停在燕子那格。"
+        },
+        {
+          "say": "接到一张再听下一句。后面有软挡板，吹泡泡就能打开。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "车到了第一站。换你从起点开，先重听第一句。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "故事里的第一位是谁？听清，再去找那个画面。"
+        },
+        {
+          "say": "燕子过后，小兔又遇见谁？想想故事里的先后。"
+        },
+        {
+          "say": "鱼说完话，小兔又遇见谁？想想接下来的故事。"
+        },
+        {
+          "say": "蚂蚁之后，小兔听到了雷声。接着天上落下什么？"
+        },
+        {
+          "say": "片段收齐后，把泡泡车开到小旗那格。"
+        },
+        {
+          "say": "先重听刚才的提示，想清是哪一幕，再开车。"
+        },
+        {
+          "say": "先别急着开车。再想想，故事接着发生了什么？"
+        },
+        {
+          "say": "这一关的画面，按故事顺序接起来了。"
+        }
+      ],
+      "gameAudio": {
+        "maze-begin": "choose-the-scene-13",
+        "maze-after-bird": "choose-the-scene-14",
+        "maze-after-fish": "choose-the-scene-15",
+        "maze-after-ant": "choose-the-scene-16",
+        "maze-exit": "choose-the-scene-17",
+        "maze-hint": "choose-the-scene-18",
+        "maze-hint-again": "choose-the-scene-19",
+        "maze-praise": "choose-the-scene-20"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "write-this-look",
+      "type": "slide",
+      "title": "写好这和看",
+      "template": "picture-points",
+      "data": {
+        "title": "写好这和看",
+        "picture": "write-this-look-card",
+        "points": [
+          "这 · 先文，后走之",
+          "看 · 先上，后目",
+          "纸上试一格"
+        ]
+      },
+      "script": [
+        {
+          "say": "做两张字卡，一张写这，一张写看。先找最长的笔。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "写“这”字，先写“文”，末笔要改成长点。"
+        },
+        {
+          "say": "然后写走之，点、横折折撇、捺。捺舒展开向右。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "写看先写短撇和两横，长撇再伸向左下。"
+        },
+        {
+          "say": "目从左竖起笔。接着横折、里边两横，最下面封口。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "先用手指顺着橙色的长笔比划，看看它往哪边伸。"
+        },
+        {
+          "say": "拿笔前，跟我看清长笔该留在哪一格。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "我对着大田字格示范怎么安排位置。"
+        },
+        {
+          "say": "这的文放在中间偏右，走之在左下。"
+        },
+        {
+          "say": "平捺伸向右下格，托住上面的文。"
+        },
+        {
+          "say": "看的撇和两横在上半格，长撇伸向左下。"
+        },
+        {
+          "say": "目放在下半格略偏右，左竖靠近竖中线。"
+        },
+        {
+          "say": "先看清这几个位置，再对照着在纸上写。"
+        }
+      ]
+    },
+    {
+      "key": "write-fish-surface",
+      "type": "slide",
+      "title": "写好鱼和面",
+      "template": "picture-points",
+      "data": {
+        "title": "写好鱼和面",
+        "picture": "write-fish-surface-card",
+        "points": [
+          "鱼 · 最后一横",
+          "面 · 先横，再撇",
+          "纸上比一比"
+        ]
+      },
+      "script": [
+        {
+          "say": "看“鱼”字最下面的长横。再比比“面”的头一横。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "鱼头先写短撇和横撇。中间的田，上宽下窄。"
+        },
+        {
+          "say": "田底下留着空。最后一笔长横从这里托住田。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "写面先摆一横。从这横中间的下方往左下撇。"
+        },
+        {
+          "say": "接着写左竖、横折，再写里面的两竖。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "比较两张图。鱼的长横在底下，面的头一横在上面。"
+        },
+        {
+          "say": "接着看面的框，给框里的笔画留出地方。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "面的框里先写两横，第九笔再横着封底。"
+        },
+        {
+          "say": "里面两横，加上封底的一横，别少写一笔。"
+        },
+        {
+          "say": "看大田字格：鱼的上部从上半格起笔。"
+        },
+        {
+          "say": "田放中间，下边长横跨过左右两半格。"
+        },
+        {
+          "say": "面的第一横在上半格，外框跨过竖中线。"
+        },
+        {
+          "say": "框内两竖分开，两横排匀，封底横放在下半格。"
+        },
+        {
+          "say": "把位置看清楚，再在纸上写鱼和面。"
+        }
+      ]
+    },
+    {
+      "key": "write-ask-add",
+      "type": "slide",
+      "title": "两个口放在哪儿",
+      "template": "picture-points",
+      "data": {
+        "title": "两个口放在哪儿",
+        "picture": "write-ask-add-card",
+        "points": [
+          "问 · 先框，后口",
+          "加 · 先力，后口",
+          "比较口的位置"
+        ]
+      },
+      "script": [
+        {
+          "say": "看问和加这两格。写小口以前，得给它们留地方。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "问先搭出门框。点、竖、横折钩，依次写。"
+        },
+        {
+          "say": "框里添个口。左竖、横折、横，把口放在中间。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "加字先写左边的力。横折钩起头，接着向左下撇。"
+        },
+        {
+          "say": "右半格写小口，先竖，再横折，最后一横把口封上。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "指给我看，问把口包在哪儿，加把口放在哪边？"
+        },
+        {
+          "say": "想写得匀，先看小口在里面还是在右边，再下笔。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看大田字格，我先给门字框留出左右位置。"
+        },
+        {
+          "say": "问的门框两边分在左右半格，里面留空。"
+        },
+        {
+          "say": "小口放在框里中间略靠下，两边都留空。"
+        },
+        {
+          "say": "加的力放左半格，口放右半格。"
+        },
+        {
+          "say": "力的撇伸向左下，右边小口别写得太大。"
+        },
+        {
+          "say": "把六个字的位置和笔顺合起来，在纸上慢慢写。"
+        }
+      ]
+    },
+    {
+      "key": "read-with-voices",
+      "type": "slide",
+      "title": "换口气读一句",
+      "template": "picture-points",
+      "data": {
+        "title": "换口气读一句",
+        "picture": "voice-practice-board",
+        "points": [
+          "？",
+          "，",
+          "！"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                80,
+                100,
+                840,
+                188
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                50,
+                306,
+                280,
+                240
+              ],
+              "fontSize": 140
+            },
+            "point-2": {
+              "box": [
+                360,
+                306,
+                280,
+                240
+              ],
+              "fontSize": 140
+            },
+            "point-3": {
+              "box": [
+                670,
+                306,
+                280,
+                240
+              ],
+              "fontSize": 140
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "听老师给图里的人配音。你能听出是谁在问吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "这只纸船是你折的吗？我问身边的同伴，等他答。"
+        },
+        {
+          "say": "把末尾的那个吗念轻些。说完留一点时间给他回答。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "门边有水洼，慢一点儿吧。我在逗号那儿停了一下。"
+        },
+        {
+          "say": "提醒别人，得把慢一点儿说清楚。末尾的吧轻一些。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "呀，你的小纸船折好啦！我看到纸船，觉得很惊喜。"
+        },
+        {
+          "say": "换一种口气。快进屋，雨一下子下大了！"
+        },
+        {
+          "say": "把快读重，别人就听得出我着急。你也跟着试试。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "听老师说，给故事选画面",
+      "intro": [
+        "先听我问一件事，再看三张图。想好了，就选一张。"
+      ],
+      "questions": [
+        {
+          "id": "which-action-helps",
+          "question": "草尖上方的小虫飞不高。燕子怎样飞才追得上？",
+          "skill": "extract-evidence",
+          "answer": [
+            "B"
+          ],
+          "analysis": "小虫挨着草尖，燕子飞到差不多的高度，就能跟上小虫。",
+          "options": {
+            "A": {
+              "label": "飞在半空",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-a",
+                "alt": "半空的燕子离草尖有一大段"
+              }
+            },
+            "B": {
+              "label": "沿草尖飞",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-b",
+                "alt": "燕子在草尖上方追一只小虫"
+              }
+            },
+            "C": {
+              "label": "停在枝上",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-c",
+                "alt": "燕子落在树枝上"
+              }
+            }
+          }
+        },
+        {
+          "id": "fish-near-surface",
+          "question": "后来小鱼说水里太闷。想想小兔刚到池边，看到小鱼做了什么？",
+          "skill": "extract-evidence",
+          "answer": [
+            "A"
+          ],
+          "analysis": "水和空气交界的地方是水面。鱼把头探到水面边，就能透气。",
+          "options": {
+            "A": {
+              "label": "贴着水线",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-a",
+                "alt": "橙鱼头靠着水线，水面起了波纹"
+              }
+            },
+            "B": {
+              "label": "靠近石头",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-b",
+                "alt": "鱼在池底石头旁，水线很高"
+              }
+            },
+            "C": {
+              "label": "在水里游",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-c",
+                "alt": "鱼游在水中间，离水线还远"
+              }
+            }
+          }
+        },
+        {
+          "id": "who-heard-the-news",
+          "question": "离开池塘后，小兔把快下雨的消息先说给路上的谁？",
+          "skill": "story-order",
+          "answer": [
+            "C"
+          ],
+          "analysis": "小兔从鱼那儿听到消息。往家跑时，碰到搬东西的蚂蚁，就把消息告诉了它们。",
+          "options": {
+            "A": {
+              "label": "路边的燕子",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-a",
+                "alt": "小兔面对停在石头上的燕子"
+              }
+            },
+            "B": {
+              "label": "池里的小鱼",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-b",
+                "alt": "小兔蹲在池边和橙鱼讲话"
+              }
+            },
+            "C": {
+              "label": "搬东西的蚂蚁",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-c",
+                "alt": "小兔弯身子，对着背包裹的蚂蚁讲话"
+              }
+            }
+          }
+        },
+        {
+          "id": "when-free",
+          "question": "女孩说有空就来。哪幅图能从刚才画画的事，看出她现在有空了？",
+          "skill": "word-context",
+          "answer": [
+            "B"
+          ],
+          "analysis": "画已摆到架上，桌上也没画具了。手头的事做完了，女孩有时间了。这里的空读第四声。",
+          "options": {
+            "A": {
+              "label": "还在画",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-a",
+                "alt": "手里拿笔，画还摊在桌上"
+              }
+            },
+            "B": {
+              "label": "画完了",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-b",
+                "alt": "画和用具已经收起来，女孩正坐着歇息"
+              }
+            },
+            "C": {
+              "label": "拿扇子扇风",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-c",
+                "alt": "女孩对着窗户扇风，旁边有两道风线"
+              }
+            }
+          }
+        },
+        {
+          "id": "question-voice",
+          "question": "听，这只纸船是谁折的呀？哪幅图里也有人在向伙伴发问？",
+          "skill": "role-intonation",
+          "answer": [
+            "A"
+          ],
+          "analysis": "这个孩子朝伙伴摊开手，看着人家的脸，在等一句回答。问句要给对方留时间。",
+          "options": {
+            "A": {
+              "label": "等伙伴答",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-a",
+                "alt": "两个伙伴对着，孩子摊手看着对方"
+              }
+            },
+            "B": {
+              "label": "拿纸船欢呼",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-b",
+                "alt": "孩子露出笑脸，举高一只红纸船"
+              }
+            },
+            "C": {
+              "label": "伸手提醒",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-5-c",
+                "alt": "孩子举起手叫伙伴慢一点，前面是水洼"
+              }
+            }
+          }
+        },
+        {
+          "id": "write-wen",
+          "question": "给问字添上小口。看看哪张图里，小口放在合适的地方。",
+          "skill": "write-six",
+          "answer": [
+            "C"
+          ],
+          "analysis": "问先写外面的门字框，再在框内添一个小口。小口居中，左右都留一点白。",
+          "options": {
+            "A": {
+              "label": "口贴左墙",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-a",
+                "alt": "小口挨着门字框左边那条竖"
+              }
+            },
+            "B": {
+              "label": "口跑到外面",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-b",
+                "alt": "小口在门字框的右外边"
+              }
+            },
+            "C": {
+              "label": "口放框中间",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-6-c",
+                "alt": "小口在门字框的里面，左右有空隙"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "listen-and-retell",
+      "type": "slide",
+      "title": "把雨声剧场带回家",
+      "template": "picture-points",
+      "data": {
+        "title": "把雨声剧场带回家",
+        "picture": "rain-sticker",
+        "points": [
+          "三条线索",
+          "小兔怎么想",
+          "和家人换角色"
+        ]
+      },
+      "script": [
+        {
+          "say": "今天跟小兔走完这一段。你还记得那三条线索吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "燕子跟着小虫低飞。水里闷，小鱼上到水面透气。"
+        },
+        {
+          "say": "蚂蚁忙着搬东西。小兔在路旁把消息告诉了它们。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "小兔先想问清楚，后来加快脚步，边跑边喊要下雨了。"
+        },
+        {
+          "say": "雷声响了，雨点跟着下来。小兔听到的消息应验了。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "去纸书找一段对话，跟家里人把这一幕演一演。"
+        },
+        {
+          "say": "一个人问，一个人答。再换过来，听听口气怎么变。"
+        },
+        {
+          "say": "挑两个你想练的字，照田字格写给家人看看。"
+        }
+      ]
+    }
+  ]
+}

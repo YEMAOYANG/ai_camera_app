@@ -1,0 +1,990 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "我是中国人",
+  "description": "借自己的家、共同的祖国和真实合作活动理解原书三句话，认识国名、首都和五十六个民族。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "耐心地指图说生活例子，按步骤示范，再让孩子动。"
+    }
+  },
+  "images": {
+    "family-cook": {
+      "file": "assets/family-cook.png"
+    },
+    "studio-group": {
+      "file": "assets/studio-group.png"
+    },
+    "album-group": {
+      "file": "assets/album-group.png"
+    },
+    "beijing-hall": {
+      "file": "assets/beijing-hall.png"
+    },
+    "many-children": {
+      "file": "assets/many-children.png"
+    },
+    "invite-seat": {
+      "file": "assets/invite-seat.png"
+    },
+    "pass-brush": {
+      "file": "assets/pass-brush.png"
+    },
+    "album-home": {
+      "file": "assets/album-home.png"
+    },
+    "postal-park": {
+      "file": "assets/postal-park.png"
+    },
+    "post-car": {
+      "file": "assets/post-car.png"
+    },
+    "post-car-move": {
+      "file": "assets/post-car-move.png"
+    },
+    "road-cart": {
+      "file": "assets/road-cart.png"
+    },
+    "album-sticker": {
+      "file": "assets/album-sticker.png"
+    },
+    "family-card": {
+      "file": "assets/family-card.png"
+    },
+    "beijing-card": {
+      "file": "assets/beijing-card.png"
+    },
+    "studio-card": {
+      "file": "assets/studio-card.png"
+    },
+    "family-dock": {
+      "file": "assets/family-dock.png"
+    },
+    "beijing-dock": {
+      "file": "assets/beijing-dock.png"
+    },
+    "studio-dock": {
+      "file": "assets/studio-dock.png"
+    },
+    "workshop-floor": {
+      "file": "assets/workshop-floor.png"
+    },
+    "chair": {
+      "file": "assets/chair.png"
+    },
+    "paper": {
+      "file": "assets/paper.png"
+    },
+    "brush": {
+      "file": "assets/brush.png"
+    },
+    "seat-dock": {
+      "file": "assets/seat-dock.png"
+    },
+    "paper-dock": {
+      "file": "assets/paper-dock.png"
+    },
+    "brush-dock": {
+      "file": "assets/brush-dock.png"
+    },
+    "quiz-bridge": {
+      "file": "assets/quiz-bridge.png"
+    },
+    "quiz-beijing": {
+      "file": "assets/quiz-beijing.png"
+    },
+    "quiz-bookshop": {
+      "file": "assets/quiz-bookshop.png"
+    },
+    "quiz-ball-invite": {
+      "file": "assets/quiz-ball-invite.png"
+    },
+    "quiz-ball-away": {
+      "file": "assets/quiz-ball-away.png"
+    },
+    "quiz-ball-close": {
+      "file": "assets/quiz-ball-close.png"
+    },
+    "quiz-spade-hold": {
+      "file": "assets/quiz-spade-hold.png"
+    },
+    "quiz-spade-pass": {
+      "file": "assets/quiz-spade-pass.png"
+    },
+    "quiz-spade-store": {
+      "file": "assets/quiz-spade-store.png"
+    },
+    "quiz-talk-turn": {
+      "file": "assets/quiz-talk-turn.png"
+    },
+    "quiz-talk-away": {
+      "file": "assets/quiz-talk-away.png"
+    },
+    "quiz-talk-listen": {
+      "file": "assets/quiz-talk-listen.png"
+    },
+    "name-long": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          720,
+          420
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "中"
+              },
+              {
+                "glyph": "华"
+              },
+              {
+                "glyph": "人"
+              },
+              {
+                "glyph": "民"
+              },
+              {
+                "glyph": "共"
+              },
+              {
+                "glyph": "和"
+              },
+              {
+                "glyph": "国"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "name-capital": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          720,
+          420
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "北"
+              },
+              {
+                "glyph": "京"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "name-short": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          720,
+          420
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "中"
+              },
+              {
+                "glyph": "国"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "count-fifty": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          720,
+          420
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "5"
+              },
+              {
+                "glyph": "0"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "count-sixty-five": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          720,
+          420
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "6"
+              },
+              {
+                "glyph": "5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "count-fifty-six": {
+      "glyph": {
+        "layout": "rows",
+        "size": [
+          720,
+          420
+        ],
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "5"
+              },
+              {
+                "glyph": "6"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "一张合照，两种说法",
+      "template": "two-columns",
+      "data": {
+        "title": "一张合照，两种说法",
+        "left": {
+          "heading": "我的小家",
+          "body": "和家人的照片"
+        },
+        "right": {
+          "heading": "班里的同学",
+          "body": "一起做画册"
+        },
+        "left_picture": "family-cook",
+        "right_picture": "studio-group"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "桌上有张合照。想一想，哪一张是家人的照片？"
+        },
+        {
+          "say": "左边的大人和孩子坐在一起递饺子。这是家人。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边是小满班里的同学，他们在一起做一本画册。"
+        },
+        {
+          "say": "有的孩子住得近，有的每天从远一点的地方来。"
+        },
+        {
+          "say": "住在不同地方，也可以同班一起学习。"
+        },
+        {
+          "say": "小满和同学还有一个共同的家，叫作祖国。"
+        },
+        {
+          "say": "画册先收一张家里的照片，再留一页给祖国。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "中国，也叫中华人民共和国",
+      "template": "picture-points",
+      "data": {
+        "title": "中国，也叫中华人民共和国",
+        "picture": "album-group",
+        "points": [
+          "简称：中国",
+          "全称：中华人民共和国",
+          "同一个祖国"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "画册到了新的一页。题签上要写祖国的名字。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "日常说起这个名字，我们常常说，中国。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "它还有一个完整名字，中华人民共和国。"
+        },
+        {
+          "say": "一个说得短，一个说得长。你猜，是两个国家吗？"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "中国是简称，中华人民共和国说得更完整。"
+        },
+        {
+          "say": "这两个名字说的都是我们刚才找到的中国。"
+        },
+        {
+          "say": "和我再说一遍这个完整名字。中华人民共和国。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "在图里认识北京",
+      "template": "title-picture",
+      "data": {
+        "title": "在图里认识北京",
+        "picture": "beijing-hall",
+        "caption": "北京是中国的首都"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "寄一张城市明信片，写哪个城市？先看看照片。"
+        },
+        {
+          "say": "画里有一座红墙、重檐的城楼，叫北京天安门。"
+        },
+        {
+          "say": "天安门是一处地方。它所在的城市，叫北京。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "北京是中国的首都。首都是一个国家的重要城市。"
+        },
+        {
+          "say": "明信片说到这座城，写城市名就写北京。"
+        },
+        {
+          "say": "如果它写的是国家全称，就写中华人民共和国。"
+        },
+        {
+          "say": "北京说的是城市名，中国说的是国家名。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "interactive",
+      "title": "听口令给活动寄卡",
+      "page": "post-album-cards",
+      "widgetType": "post-album-cards",
+      "startImage": "studio-group",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "邮车要寄一张家里的照片。先想想要找谁的照片。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "照片上大人和孩子端着一只碗。找这张家庭照片。"
+        },
+        {
+          "say": "旁边红墙黄屋顶的照片，是北京那张。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小车要停在合照卡旁，再按方框键取卡。"
+        },
+        {
+          "say": "过路时先停一停，前面没有小车经过再走。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "先看卡上是谁，再看哪一张图能接收。"
+        },
+        {
+          "say": "如果忘了这一步，点小喇叭把口令听完。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "轮到你。先拿图片卡，再把它交到对应的图旁。"
+        },
+        {
+          "say": "请拿大人和孩子端碗的照片。"
+        },
+        {
+          "say": "把照片送到画着碗的收件箱。"
+        },
+        {
+          "say": "请拿北京天安门的照片。"
+        },
+        {
+          "say": "送到有北京城楼图的地方。"
+        },
+        {
+          "say": "请拿两个同学一起画画的照片。"
+        },
+        {
+          "say": "送到有画册和画笔图的收件箱。"
+        },
+        {
+          "say": "听清这一步找哪张图，再去拿或投递。"
+        },
+        {
+          "say": "可以先停一下，重新听口令。"
+        },
+        {
+          "say": "这关的照片都送到该去的地方。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "take-family-card": "p04-15",
+        "give-family-dock": "p04-16",
+        "take-beijing-card": "p04-17",
+        "give-beijing-dock": "p04-18",
+        "take-studio-card": "p04-19",
+        "give-studio-dock": "p04-20",
+        "post-hint": "p04-21",
+        "post-help": "p04-22",
+        "post-praise": "p04-23"
+      }
+    },
+    {
+      "key": "p05",
+      "type": "slide",
+      "title": "认识五十六个民族",
+      "template": "picture-points",
+      "data": {
+        "title": "认识五十六个民族",
+        "picture": "many-children",
+        "points": [
+          "56个民族",
+          "生活习惯可以不同",
+          "共同生活在中国"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看这些孩子。有的画山，有的在山下涂上颜色。"
+        },
+        {
+          "say": "他们用不同颜色，一起完成一张山水画。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "看老师指的数字，五十六。中国有五十六个民族。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "有的人过节跳舞，有的人跟家人一起做饭。"
+        },
+        {
+          "say": "仅看衣服和样子，看不出一个人属于哪个民族。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "各民族的人共同生活在中国，都能一起学习和做事。"
+        },
+        {
+          "say": "他们做事的方法有不同，也可以是相亲相助的一家。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "title": "一起做，把位置留出来",
+      "template": "two-columns",
+      "data": {
+        "title": "一起做，把位置留出来",
+        "left": {
+          "heading": "给人留位置",
+          "body": "把空椅拉近"
+        },
+        "right": {
+          "heading": "把工具传过去",
+          "body": "用完轮给下一位"
+        },
+        "left_picture": "invite-seat",
+        "right_picture": "pass-brush"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "一起画画时，新同伴来了。怎样让他也能参加？"
+        },
+        {
+          "say": "把空椅拉近一点。他有地方坐，才能和我们画。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "只有一盒画笔怎么办？先用的人把笔传过去。"
+        },
+        {
+          "say": "每个人都能用一会儿，就能画出自己的部分。"
+        },
+        {
+          "say": "不认识别人家的习惯，可以先问，再听他说。"
+        },
+        {
+          "say": "给人位置，轮着用东西，都是尊重同伴的办法。"
+        },
+        {
+          "say": "人和人想法不一样，也可以一起完成同一张画。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "type": "interactive",
+      "title": "给合做小队推材料",
+      "page": "push-workshop-supplies",
+      "widgetType": "push-workshop-supplies",
+      "startImage": "studio-group",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看女孩指着的小椅子图。先想哪件东西要送过去。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "画纸让人写画。要坐下，需要能坐的小椅子。"
+        },
+        {
+          "say": "画具和座位各有用处，合做时要送对。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小车要站在椅子背后，才能把它推到桌边。"
+        },
+        {
+          "say": "推的时候留条路，别把另一件材料堵住。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "椅子先送到了。画纸也在这一关，要送去另一个位置。"
+        },
+        {
+          "say": "遇到墙就绕过去，不用推得很快。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "现在你来推。先看图里的人需要什么。"
+        },
+        {
+          "say": "看图里需要什么。把用得上的东西推过去。"
+        },
+        {
+          "say": "先想大家缺哪一件，再从材料背后推。"
+        },
+        {
+          "say": "下一步先想想，再从材料的另一侧试着推。"
+        },
+        {
+          "say": "这关的人都收到用得上的材料。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "sort-intro": "p07-15",
+        "sort-hint": "p07-16",
+        "sort-help": "p07-17",
+        "sort-praise": "p07-18"
+      }
+    },
+    {
+      "key": "p08",
+      "type": "quiz",
+      "title": "能认、能想的小检查",
+      "intro": [
+        "先听老师说完，再看三张图。"
+      ],
+      "questions": [
+        {
+          "id": "full-name",
+          "question": "给祖国资料卡选一张完整国名牌。你选哪张？",
+          "skill": "辨认简称和完整国名",
+          "answer": [
+            "A"
+          ],
+          "analysis": "中华人民共和国是中国的完整国名。北京是城市名。",
+          "options": {
+            "A": {
+              "label": "中华人民共和国",
+              "visual": {
+                "kind": "asset",
+                "image": "name-long",
+                "alt": "中华人民共和国"
+              }
+            },
+            "B": {
+              "label": "北京",
+              "visual": {
+                "kind": "asset",
+                "image": "name-capital",
+                "alt": "北京"
+              }
+            },
+            "C": {
+              "label": "中国",
+              "visual": {
+                "kind": "asset",
+                "image": "name-short",
+                "alt": "中国"
+              }
+            }
+          }
+        },
+        {
+          "id": "capital-city",
+          "question": "我们想找中国首都的那张新明信片。是哪张？",
+          "skill": "识别北京是中国首都",
+          "answer": [
+            "B"
+          ],
+          "analysis": "北京是中国的首都。中间那张是北京天安门的新角度。",
+          "options": {
+            "A": {
+              "label": "江边桥梁",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-bridge",
+                "alt": "江边桥梁"
+              }
+            },
+            "B": {
+              "label": "北京",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-beijing",
+                "alt": "北京"
+              }
+            },
+            "C": {
+              "label": "书店",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-bookshop",
+                "alt": "书店"
+              }
+            }
+          }
+        },
+        {
+          "id": "ethnic-groups",
+          "question": "问一问，中国一共有多少个民族？选数字图。",
+          "skill": "知道中国有56个民族",
+          "answer": [
+            "C"
+          ],
+          "analysis": "我国有五十六个民族。先听清五十，再听六。",
+          "options": {
+            "A": {
+              "label": "五十",
+              "visual": {
+                "kind": "asset",
+                "image": "count-fifty",
+                "alt": "五十"
+              }
+            },
+            "B": {
+              "label": "六十五",
+              "visual": {
+                "kind": "asset",
+                "image": "count-sixty-five",
+                "alt": "六十五"
+              }
+            },
+            "C": {
+              "label": "五十六",
+              "visual": {
+                "kind": "asset",
+                "image": "count-fifty-six",
+                "alt": "五十六"
+              }
+            }
+          }
+        },
+        {
+          "id": "invite-new",
+          "question": "球场边有人想一起玩。哪张图留下了一起玩的机会？",
+          "skill": "辨认欢迎参与的行为",
+          "answer": [
+            "A"
+          ],
+          "analysis": "拿球的孩子伸手示意加入，给新伙伴留了位置。",
+          "options": {
+            "A": {
+              "label": "拿着球向新伙伴伸手",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-ball-invite",
+                "alt": "拿着球向新伙伴伸手"
+              }
+            },
+            "B": {
+              "label": "抱球走开",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-ball-away",
+                "alt": "抱球走开"
+              }
+            },
+            "C": {
+              "label": "两人面对面抱球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-ball-close",
+                "alt": "两人面对面抱球"
+              }
+            }
+          }
+        },
+        {
+          "id": "take-turn",
+          "question": "共享一把儿童小铲，怎么让两位同伴都用到？",
+          "skill": "按图判断轮流和共享",
+          "answer": [
+            "B"
+          ],
+          "analysis": "先用的人把小铲交给下一位，两个人都能用。",
+          "options": {
+            "A": {
+              "label": "自己紧抱小铲",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-spade-hold",
+                "alt": "自己紧抱小铲"
+              }
+            },
+            "B": {
+              "label": "上一位传给下一位",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-spade-pass",
+                "alt": "上一位传给下一位"
+              }
+            },
+            "C": {
+              "label": "把小铲放进玩具箱",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-spade-store",
+                "alt": "把小铲放进玩具箱"
+              }
+            }
+          }
+        },
+        {
+          "id": "respect-listen",
+          "question": "同伴讲家里过节的办法。哪张图是在认真听？",
+          "skill": "识别尊重不同习惯的行为",
+          "answer": [
+            "C"
+          ],
+          "analysis": "朝着说话的人，等他说完，是尊重同伴。",
+          "options": {
+            "A": {
+              "label": "说话时向同伴伸手指",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-talk-turn",
+                "alt": "说话时向同伴伸手指"
+              }
+            },
+            "B": {
+              "label": "扭头看别处",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-talk-away",
+                "alt": "扭头看别处"
+              }
+            },
+            "C": {
+              "label": "面对说话同伴听",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-talk-listen",
+                "alt": "面对说话同伴听"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p09",
+      "type": "slide",
+      "title": "回到原书读给家人听",
+      "template": "picture-points",
+      "data": {
+        "title": "回到原书读给家人听",
+        "picture": "album-home",
+        "points": [
+          "第一句 · 我",
+          "第二句 · 我们",
+          "第三句 · 一家人"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "翻到课本第三页。请找到图上方排成三行的话。"
+        },
+        {
+          "say": "我们先在图里练说，再照着课本把同一个意思读出来。"
+        },
+        {
+          "say": "手指按住自己在读的一行，读到圆圆的句号再停。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先想象我给新朋友介绍自己。听我怎样说。"
+        },
+        {
+          "say": "你好，我叫小禾，我是中国人。"
+        },
+        {
+          "say": "先读书上第一句。说的是自己，读到句号就停一下。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再请图里的伙伴一起说。这里从我变成了我们。"
+        },
+        {
+          "say": "你、我，还有图里的伙伴，我们都是中国人。"
+        },
+        {
+          "say": "把手指移到原书第二句。读完这一句，再停一下。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "画里的伙伴有不同的习惯，还能一起画画、互相帮忙。"
+        },
+        {
+          "say": "我会对伙伴说，大家互相照顾，中华民族是一家。"
+        },
+        {
+          "say": "对照书上第三句。读出一家人互相关心的意思。"
+        },
+        {
+          "say": "手指从第一行移到第三行，把原书三句话完整读一遍。"
+        },
+        {
+          "say": "请家人听你在哪里停。也可以再做张祖国信息卡。"
+        },
+        {
+          "say": "下次和同伴合作，请家人留意你有没有给人留位置。"
+        }
+      ]
+    }
+  ]
+}

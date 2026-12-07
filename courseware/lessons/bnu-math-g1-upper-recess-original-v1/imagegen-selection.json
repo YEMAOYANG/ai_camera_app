@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "mira.courseware.imagegen-selection.v1",
+  "tool": "Codex built-in imagegen",
+  "prompts": {
+    "path": "courseware/lessons/bnu-math-g1-upper-recess-original-v1/image-prompts.json",
+    "sha256": "0d35b15cadeecb7447e6d842a278ecbe6a7e96915018220c46ca9afd91320f8b"
+  },
+  "artComposer": {
+    "path": "courseware/lessons/bnu-math-g1-upper-recess-original-v1/assets/code/compose_recess_art.py",
+    "sha256": "95c2a2b020b02510fb4894986697f673e1759e0732b0919e1a45bbdafa6d5a97"
+  },
+  "numericArtSource": {
+    "path": "courseware/lessons/bnu-math-g1-upper-recess-original-v1/assets/code/render_recess_diagrams.py",
+    "sha256": "0695787ad080274ec3b34aabc71db12656e664176c20d6dea59c623879620f10"
+  },
+  "originals": [
+    {
+      "id": "recess-places",
+      "round": 1,
+      "filename": "exec-724f7104-5110-43cc-99db-f0b2e96b6fa6.png",
+      "path": "output/courseware-lessons/bnu-math-g1-upper-recess/original-v1/imagegen/places-source.png",
+      "sha256": "da1a0dcfeae9989b047ccf39b64a7b3ab6c4c971a5f56889c264ce98408e8b85"
+    },
+    {
+      "id": "recess-game-objects",
+      "round": 1,
+      "filename": "exec-71ea64b5-d465-4289-9fe3-59304e922a50.png",
+      "path": "output/courseware-lessons/bnu-math-g1-upper-recess/original-v1/imagegen/objects-source.png",
+      "sha256": "2c7b7e7f3fb8dd968af42b7fc2fb1e308466a3333e3bcb82643d3d09e04f3dfa"
+    }
+  ],
+  "selectedAssets": {
+    "recess-school-opener": {
+      "role": "share-eight approved game start overlay",
+      "path": "courseware/lessons/bnu-math-g1-upper-recess-original-v1/assets/recess-school-opener.png",
+      "sha256": "c8f32abbdf222903e7c26bbcbc2c56825afcbfde229d4c927d0614de69a7e7e8"
+    },
+    "recess-school-math": {
+      "role": "join-two-roles playground context plus untouched exact count geometry",
+      "path": "courseware/lessons/bnu-math-g1-upper-recess-original-v1/assets/recess-school-math.png",
+      "sha256": "9f1494bee03e2cc7acaa7083e56588bd327e5d86d05f5a9c4ee550b2b83e99c1"
+    },
+    "recess-home-math": {
+      "role": "home-transfer family context plus untouched exact count geometry",
+      "path": "courseware/lessons/bnu-math-g1-upper-recess-original-v1/assets/recess-home-math.png",
+      "sha256": "abc700be0aa0fe17369922cfdddc662440c48ba1238d2f554b77838664b8af95"
+    },
+    "recess-court-backdrop": {
+      "role": "share-eight neutral playfield",
+      "path": "courseware/lessons/bnu-math-g1-upper-recess-original-v1/assets/recess-court-backdrop.png",
+      "sha256": "e40bfb99aca702b545145daf67e3ff58623f15d79ccc351e77aa661f6ac10285"
+    },
+    "recess-marble-backdrop": {
+      "role": "pair-nine neutral playfield and start",
+      "path": "courseware/lessons/bnu-math-g1-upper-recess-original-v1/assets/recess-marble-backdrop.png",
+      "sha256": "b4ae3f56c0e19e158092d4e40984a0ef65822bf91b016c2b829e62b2fe4c0f9b"
+    },
+    "recess-court-cart": {
+      "role": "share-eight empty collection cart",
+      "path": "courseware/lessons/bnu-math-g1-upper-recess-original-v1/assets/recess-court-cart.png",
+      "sha256": "801f7d3fe400382c046211077e49884cf9119ae8b9c52d5bf6314ce422e822cb"
+    },
+    "recess-marble": {
+      "role": "pair-nine blank marble under live numeric token",
+      "path": "courseware/lessons/bnu-math-g1-upper-recess-original-v1/assets/recess-marble.png",
+      "sha256": "67002171f062c7dd6c201cfd376da639f84cafb5ba3feb335981964d783f33cd"
+    },
+    "recess-court-reward": {
+      "role": "share-eight reward",
+      "path": "courseware/lessons/bnu-math-g1-upper-recess-original-v1/assets/recess-court-reward.png",
+      "sha256": "0053dcd648c330ee4a97e35b1ac298ce6a2c0693e6884b165f27966750b31497"
+    },
+    "recess-marble-reward": {
+      "role": "pair-nine successful match reward",
+      "path": "courseware/lessons/bnu-math-g1-upper-recess-original-v1/assets/recess-marble-reward.png",
+      "sha256": "6757ec27be6e66bb6e8eb560e53387fa13fcc300dbdbc302fede6a1a9f07e3ed"
+    }
+  },
+  "selection": "原始两个780px缩图、上版后各裁片和调整后开场760px核对；四道具 alpha 通过，两个拼图数学图像素保持原样。",
+  "runtimeReal640": "pending"
+}

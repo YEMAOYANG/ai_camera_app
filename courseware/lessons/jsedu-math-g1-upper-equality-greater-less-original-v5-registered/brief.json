@@ -1,0 +1,260 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lessonTitle": "认识=和＞、＜",
+  "title": "认识＝和＞、＜",
+  "binding": {
+    "editionId": "jsedu-math-g1-upper-2022-standard",
+    "revisionId": "directory-9d19e596f40fcc7287c3653d",
+    "nodeId": "3d6297cd-fc36-41fc-9f70-e5aea1201acd",
+    "unitId": "da2cbffb-7910-40aa-a2f9-a533738887df",
+    "unitTitle": "一 0～5的认识和加减法",
+    "lessonTitle": "认识=和＞、＜",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1",
+      "lesson_2"
+    ],
+    "teachingRevision": "5"
+  },
+  "officialHours": [
+    "lesson_1",
+    "lesson_2"
+  ],
+  "allOfficialHoursCombined": true,
+  "goals": [
+    "逐一配对后据剩余判定同样多、多或少；读、写和用＝、＞、＜表示0–5范围的数量关系。",
+    "理解同一比较反过来表达时两数位置及符号随之改变；规范描写符号，等号两条平行等长线，大小号各一笔。",
+    "用同一单位数折线段数；掌握0–5顺序、边界及同一大小约束可能多解、相等约束单解。",
+    "将数量、编号、序位与事序用于不同生活场景；能按原量补到5、用共有等量组判断三色同量。"
+  ],
+  "pages": [
+    {
+      "key": "same",
+      "title": "两组圆片一样多吗？"
+    },
+    {
+      "key": "unequal",
+      "title": "有剩下的一边怎样记？"
+    },
+    {
+      "key": "reverse",
+      "title": "交换位置，怎样读？"
+    },
+    {
+      "key": "snake",
+      "title": "带小蛇沿路比一比"
+    },
+    {
+      "key": "write-eq",
+      "title": "写两条一样长的横线"
+    },
+    {
+      "key": "write-angle",
+      "title": "尖角向哪边？"
+    },
+    {
+      "key": "fill",
+      "title": "谁要再补几片？"
+    },
+    {
+      "key": "marbles",
+      "title": "把关系发到正确的靶"
+    },
+    {
+      "key": "equal-through",
+      "title": "借一排圆片做比较"
+    },
+    {
+      "key": "axis",
+      "title": "数线上能找到几个答案？"
+    },
+    {
+      "key": "measurement",
+      "title": "两条线怎样比长度？"
+    },
+    {
+      "key": "race",
+      "title": "车号和名次有什么不同？"
+    },
+    {
+      "key": "labor",
+      "title": "哪件事先做？"
+    },
+    {
+      "key": "finish",
+      "title": "把数用到更多地方"
+    },
+    {
+      "key": "quiz",
+      "title": "看图试一试"
+    }
+  ],
+  "assessment": [
+    "which-mark",
+    "read-left",
+    "missing",
+    "fill-five",
+    "find-car"
+  ],
+  "weeklyQuestionSource": [
+    "用新数量对检验一一对应和三种关系",
+    "图示识别0–5间相邻数与补数",
+    "不同编号与方向的序位判别"
+  ],
+  "games": [
+    {
+      "templateId": "compareSnake",
+      "templateVersion": 1,
+      "rule": "comparison",
+      "levels": "3关，更多→更少→同样多；回转避障，当前数量随吃到的卡变。",
+      "sceneId": "scene-snake",
+      "template": "compareSnake",
+      "version": 1
+    },
+    {
+      "templateId": "magnetMarbles",
+      "templateVersion": 1,
+      "rule": "pair_match",
+      "levels": "3关。左右两组一一配对再选符号，靠方向和发射击靶；前关静靶，后关有缓慢漂移及换方向。",
+      "sceneId": "scene-marbles",
+      "template": "magnetMarbles",
+      "version": 1
+    }
+  ],
+  "artReuse": {
+    "snake-stage": {
+      "source": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/assets/harvest-samples-stage.png",
+      "sha256": "7dd04a3b6a92c4858e1ba1efdef6e07528299043dc100263433ed43e5a08ee7e",
+      "status": "exact_bytes_reuse_pending_this_lesson_visual_acceptance",
+      "originalEvidence": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/art-source/imagegen-receipts.json"
+    },
+    "snake-frame": {
+      "source": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/assets/garden-snake.png",
+      "sha256": "988cbdfb76d53e0f2b0035471d859e30ff72b2f3edf16a001df4240d98323ac5",
+      "status": "exact_bytes_reuse_pending_this_lesson_visual_acceptance",
+      "originalEvidence": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/art-source/imagegen-receipts.json"
+    },
+    "snake-reward": {
+      "source": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/assets/harvest-sticker.png",
+      "sha256": "4dba274a067115ec65355eb7e2c84475c839c1125f646258fd5c033fe34a7c2b",
+      "status": "exact_bytes_reuse_pending_this_lesson_visual_acceptance",
+      "originalEvidence": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v3/art-source/imagegen-receipts.json"
+    },
+    "marble-stage": {
+      "source": "courseware/lessons/jsedu-math-g1-upper-recognize-zero-original-v4/assets/marble-workshop.png",
+      "sha256": "03ad8e2768dc0d25c6c9f0484ab0a506935b7844a2a29122c2d241458993383d",
+      "status": "exact_bytes_reuse_pending_this_lesson_visual_acceptance",
+      "originalEvidence": "output/courseware-lessons/jsedu-math-g1-upper-recognize-zero/imagegen-v1/first-round-result.json"
+    },
+    "marble-frame": {
+      "source": "courseware/lessons/jsedu-math-g1-upper-recognize-zero-original-v4/assets/marble-frame.png",
+      "sha256": "c2009860e135179ecb682219aa64be288e69bf1170b1be8fccb60a4645beea14",
+      "status": "exact_bytes_reuse_pending_this_lesson_visual_acceptance",
+      "originalEvidence": "output/courseware-lessons/jsedu-math-g1-upper-recognize-zero/imagegen-v1/first-round-result.json"
+    },
+    "marble-reward": {
+      "source": "courseware/lessons/jsedu-math-g1-upper-recognize-zero-original-v4/assets/reward-leaf.png",
+      "sha256": "c0f962b45f69bab1b8b52ae22d89ef0045a5d719579e798481f61e9045f7c7d5",
+      "status": "exact_bytes_reuse_pending_this_lesson_visual_acceptance",
+      "originalEvidence": "output/courseware-lessons/jsedu-math-g1-upper-recognize-zero/imagegen-v1/first-round-result.json"
+    }
+  },
+  "criticalVisualChecks": [
+    {
+      "id": "snake-reference-whole-dot",
+      "sceneId": "scene-snake",
+      "phase": "handoff",
+      "targetId": "compare-guide",
+      "region": [
+        0.1509433962264151,
+        0.28125,
+        0.14150943396226415,
+        0.46875
+      ],
+      "colorCore": {
+        "rgb": [
+          43,
+          114,
+          124
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 20
+      },
+      "baseline": {
+        "path": "visual-baselines/snake-reference-whole-dot.png",
+        "sha256": "61b6136fd82cbd47472c4d83a2129109b280d0db879ba56d652a19019a17c3ec",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "marbles-left-group-dot",
+      "sceneId": "scene-marbles",
+      "phase": "handoff",
+      "targetId": "relation-guide",
+      "region": [
+        0.09433962264150944,
+        0.15625,
+        0.12264150943396226,
+        0.71875
+      ],
+      "colorCore": {
+        "rgb": [
+          43,
+          114,
+          124
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 20
+      },
+      "baseline": {
+        "path": "visual-baselines/marbles-left-group-dot.png",
+        "sha256": "09a6e705e9203837f4525cdd4f0cc53f32b019b236ef7d312e90b467081a3356",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "marbles-right-group-dot",
+      "sceneId": "scene-marbles",
+      "phase": "handoff",
+      "targetId": "relation-guide",
+      "region": [
+        0.24056603773584906,
+        0.15625,
+        0.1179245283018868,
+        0.71875
+      ],
+      "colorCore": {
+        "rgb": [
+          182,
+          77,
+          48
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 20
+      },
+      "baseline": {
+        "path": "visual-baselines/marbles-right-group-dot.png",
+        "sha256": "61be6ca7f8c509abf261b7d186bacb477f10419129c131bbefc687e90617d5c9",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1453 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "Review Module Unit 2：公园小导游",
+  "description": "按外研一起一年级下册64–65页完整复习：听图说特征、建议与回应、单复数问答；原创两种实时小游戏与六题图片小检查。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "Mia 老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Jennifer",
+      "avatar": "teacher-english",
+      "color": "#73966B",
+      "persona": "用自然短句、具体图例和完整英语问答引导一年级孩子；先指清对象再说明为什么，不把点图或按键当作会说。"
+    }
+  },
+  "images": {
+    "thin-man": {
+      "file": "assets/thin-man.png"
+    },
+    "fat-man": {
+      "file": "assets/fat-man.png"
+    },
+    "tall-woman": {
+      "file": "assets/tall-woman.png"
+    },
+    "short-woman": {
+      "file": "assets/short-woman.png"
+    },
+    "long-snake": {
+      "file": "assets/long-snake.png"
+    },
+    "short-snake": {
+      "file": "assets/short-snake.png"
+    },
+    "big-lion": {
+      "file": "assets/big-lion.png"
+    },
+    "small-lion": {
+      "file": "assets/small-lion.png"
+    },
+    "quiz-small-ball": {
+      "file": "assets/quiz-small-ball.png"
+    },
+    "quiz-big-ball": {
+      "file": "assets/quiz-big-ball.png"
+    },
+    "quiz-long-rope": {
+      "file": "assets/quiz-long-rope.png"
+    },
+    "quiz-short-rope": {
+      "file": "assets/quiz-short-rope.png"
+    },
+    "play-football": {
+      "file": "assets/play-football.png"
+    },
+    "sing-together": {
+      "file": "assets/sing-together.png"
+    },
+    "dance-together": {
+      "file": "assets/dance-together.png"
+    },
+    "swim-together": {
+      "file": "assets/swim-together.png"
+    },
+    "tired-girl": {
+      "file": "assets/tired-girl.png"
+    },
+    "ready-girl": {
+      "file": "assets/ready-girl.png"
+    },
+    "quiz-tired-boy": {
+      "file": "assets/quiz-tired-boy.png"
+    },
+    "quiz-ready-boy": {
+      "file": "assets/quiz-ready-boy.png"
+    },
+    "park-story": {
+      "file": "assets/park-story.png"
+    },
+    "bubble-cart": {
+      "file": "assets/bubble-cart.png"
+    },
+    "bubble-cart-pop": {
+      "file": "assets/bubble-cart-pop.png"
+    },
+    "park-sticker": {
+      "file": "assets/park-sticker.png"
+    },
+    "one-cat": {
+      "file": "assets/one-cat.png"
+    },
+    "two-cats": {
+      "file": "assets/two-cats.png"
+    },
+    "one-doctor": {
+      "file": "assets/one-doctor.png"
+    },
+    "two-doctors": {
+      "file": "assets/two-doctors.png"
+    },
+    "one-hand": {
+      "file": "assets/one-hand.png"
+    },
+    "two-hands": {
+      "file": "assets/two-hands.png"
+    },
+    "one-book": {
+      "file": "assets/one-book.png"
+    },
+    "two-books": {
+      "file": "assets/two-books.png"
+    },
+    "quiz-one-dog": {
+      "file": "assets/quiz-one-dog.png"
+    },
+    "quiz-two-dogs": {
+      "file": "assets/quiz-two-dogs.png"
+    },
+    "quiz-one-bird": {
+      "file": "assets/quiz-one-bird.png"
+    },
+    "quiz-two-birds": {
+      "file": "assets/quiz-two-birds.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "people",
+      "type": "slide",
+      "title": "看准是谁，再说特征",
+      "template": "two-columns",
+      "data": {
+        "title": "看准是谁，再说特征",
+        "left": {
+          "heading": "thin",
+          "body": "看图，再听完整句子"
+        },
+        "right": {
+          "heading": "fat",
+          "body": "先指清说的是谁"
+        },
+        "left_picture": "thin-man",
+        "right_picture": "fat-man",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                65,
+                185,
+                400,
+                285
+              ]
+            },
+            "right-picture": {
+              "box": [
+                535,
+                185,
+                400,
+                285
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                68,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                538,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "公园的图卡要找小导游了。"
+        },
+        {
+          "say": "两张图里的叔叔都站在平地上。"
+        },
+        {
+          "say": "先看左边这位，身体的轮廓比较瘦。"
+        },
+        {
+          "say": "我们可以说：He's thin."
+        },
+        {
+          "say": "he 说的是这位叔叔，thin 说他瘦。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看右边这位，身体的轮廓比较胖。"
+        },
+        {
+          "say": "说这位叔叔胖，可以说：He's fat."
+        },
+        {
+          "say": "同样都是叔叔，要看清说的是哪一位。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "再指指瘦的那位，把整句话说给大人听。"
+        },
+        {
+          "say": "我们是在描述特征，不是在评谁更好。"
+        }
+      ]
+    },
+    {
+      "key": "height",
+      "type": "slide",
+      "title": "站在同一条线上比高矮",
+      "template": "two-columns",
+      "data": {
+        "title": "站在同一条线上比高矮",
+        "left": {
+          "heading": "tall",
+          "body": "看图，再听完整句子"
+        },
+        "right": {
+          "heading": "short",
+          "body": "先指清说的是谁"
+        },
+        "left_picture": "tall-woman",
+        "right_picture": "short-woman",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                65,
+                185,
+                400,
+                285
+              ]
+            },
+            "right-picture": {
+              "box": [
+                535,
+                185,
+                400,
+                285
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                68,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                538,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这两位阿姨谁比较高？先别急着说。"
+        },
+        {
+          "say": "比较之前，要先让两位站在一样高的地面上。"
+        },
+        {
+          "say": "沿着身体向上看，左边头顶的位置更高。"
+        },
+        {
+          "say": "说她高，可以说：She's tall."
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边阿姨的头顶低一些，她比较矮。"
+        },
+        {
+          "say": "说她矮，可以说：She's short."
+        },
+        {
+          "say": "这里 she 指阿姨，short 说的是矮。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "如果一位站上台阶，就不能这样直接比。"
+        },
+        {
+          "say": "先看她们站在哪里，再比较头顶的位置。"
+        },
+        {
+          "say": "现在两位站在同一地面上，高矮就清楚了。"
+        }
+      ]
+    },
+    {
+      "key": "length",
+      "type": "slide",
+      "title": "蛇的 short 说的是短",
+      "template": "two-columns",
+      "data": {
+        "title": "蛇的 short 说的是短",
+        "left": {
+          "heading": "long",
+          "body": "看图，再听完整句子"
+        },
+        "right": {
+          "heading": "short",
+          "body": "先指清说的是谁"
+        },
+        "left_picture": "long-snake",
+        "right_picture": "short-snake",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                65,
+                185,
+                400,
+                285
+              ]
+            },
+            "right-picture": {
+              "box": [
+                535,
+                185,
+                400,
+                285
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                68,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                538,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "换成两条蛇，short 还在说高矮吗？"
+        },
+        {
+          "say": "看，它们都朝右伸展开了。"
+        },
+        {
+          "say": "从头看到尾，左边这条延伸得更远。"
+        },
+        {
+          "say": "描述长的这条，可以说：It's long."
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边的蛇从头到尾占的长度少。"
+        },
+        {
+          "say": "描述短的这条，可以说：It's short."
+        },
+        {
+          "say": "it 指这条蛇，short 在这里说短。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "刚才说阿姨矮，现在说蛇短。"
+        },
+        {
+          "say": "先看描述的是谁，再理解这个词的意思。"
+        },
+        {
+          "say": "你可以用手从蛇头比到蛇尾，再说一遍。"
+        }
+      ]
+    },
+    {
+      "key": "size",
+      "type": "slide",
+      "title": "同一把尺子看大和小",
+      "template": "two-columns",
+      "data": {
+        "title": "同一把尺子看大和小",
+        "left": {
+          "heading": "big",
+          "body": "看图，再听完整句子"
+        },
+        "right": {
+          "heading": "small",
+          "body": "先指清说的是谁"
+        },
+        "left_picture": "big-lion",
+        "right_picture": "small-lion",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                65,
+                185,
+                400,
+                285
+              ]
+            },
+            "right-picture": {
+              "box": [
+                535,
+                185,
+                400,
+                285
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                68,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                538,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "两只狮子放在同样大的图卡上。"
+        },
+        {
+          "say": "两只都能看见完整身体，先比较整体。"
+        },
+        {
+          "say": "左边这只整体高一些，也宽一些。"
+        },
+        {
+          "say": "我们可以描述它：It's big."
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边这只完整的身体占的地方少一些。"
+        },
+        {
+          "say": "我们可以描述它：It's small."
+        },
+        {
+          "say": "这里看的是整个身体，不是只看尾巴长短。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "图卡不能一张放大、一张缩小了再比。"
+        },
+        {
+          "say": "在这两张画里，左边狮子画得大，右边画得小。"
+        },
+        {
+          "say": "听到 big 或 small，再指到对应的狮子。"
+        }
+      ]
+    },
+    {
+      "key": "feature-bubbles",
+      "type": "interactive",
+      "title": "听特征，开车吹泡泡",
+      "page": "feature-bubbles",
+      "widgetType": "wordBubbles-v1",
+      "startImage": "park-story",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#review-picture-pair"
+        },
+        {
+          "say": "公园小车要把泡泡送给符合口令的图。"
+        },
+        {
+          "say": "先听这句：He's thin."
+        },
+        {
+          "say": "两张都是叔叔，左边的轮廓比较瘦。"
+        },
+        {
+          "say": "所以这次要找左边这位，不是较胖的那位。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "左右箭头移小车，泡泡键向上发射。"
+        },
+        {
+          "say": "图在慢慢漂，发射时要对准它将到的位置。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "老师只吹这一发，先看泡泡碰到了谁。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#review-earned"
+        },
+        {
+          "say": "这张留下的图，是刚才被泡泡碰到的瘦叔叔。"
+        },
+        {
+          "say": "这次既听对了特征，也把泡泡送到了图上。"
+        },
+        {
+          "say": "交给你时，图和分数会回到开头。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "你从第一句口令开始，听完再移动小车。"
+        },
+        {
+          "say": "如果没碰准，可以重听，再看图漂向哪里。"
+        },
+        {
+          "say": "He's thin."
+        },
+        {
+          "say": "He's fat."
+        },
+        {
+          "say": "She's tall."
+        },
+        {
+          "say": "She's short."
+        },
+        {
+          "say": "It's long."
+        },
+        {
+          "say": "It's short."
+        },
+        {
+          "say": "It's big."
+        },
+        {
+          "say": "It's small."
+        },
+        {
+          "say": "再听一次，先看清这句话说谁。"
+        },
+        {
+          "say": "图漂慢了。比较同一对图片，再对准。"
+        },
+        {
+          "say": "泡泡碰到了符合口令的图。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "thin-man": "feature-bubbles-20",
+        "fat-man": "feature-bubbles-21",
+        "tall-woman": "feature-bubbles-22",
+        "short-woman": "feature-bubbles-23",
+        "long-snake": "feature-bubbles-24",
+        "short-snake": "feature-bubbles-25",
+        "big-lion": "feature-bubbles-26",
+        "small-lion": "feature-bubbles-27",
+        "feature-hint": "feature-bubbles-28",
+        "feature-help": "feature-bubbles-29",
+        "feature-praise": "feature-bubbles-30"
+      }
+    },
+    {
+      "key": "invitation",
+      "type": "slide",
+      "title": "一起做点什么",
+      "template": "two-columns",
+      "data": {
+        "title": "一起做点什么",
+        "left": {
+          "heading": "Let’s play football.",
+          "body": "看图，再听完整句子"
+        },
+        "right": {
+          "heading": "Let’s sing.",
+          "body": "先指清说的是谁"
+        },
+        "left_picture": "play-football",
+        "right_picture": "sing-together",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                65,
+                185,
+                400,
+                285
+              ]
+            },
+            "right-picture": {
+              "box": [
+                535,
+                185,
+                400,
+                285
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                68,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                538,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看到踢球的图，你想邀请谁一起玩？"
+        },
+        {
+          "say": "一位可以邀请另一位：Let's play football."
+        },
+        {
+          "say": "这不是说“我在踢球”，是在说“一起踢球吧”。"
+        },
+        {
+          "say": "let's 把说话的人和被邀请的人放在一起。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "换到唱歌的活动，也可以发出邀请。"
+        },
+        {
+          "say": "Let's sing. 就是一起唱歌吧。"
+        },
+        {
+          "say": "先看想一起做哪件事，再说出邀请。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "你也可以对大人说一遍踢球的邀请。"
+        },
+        {
+          "say": "大人要不要参加，还需要听他的回答。"
+        },
+        {
+          "say": "我们下一步就来听听两种不同的回应。"
+        }
+      ]
+    },
+    {
+      "key": "reply",
+      "type": "slide",
+      "title": "答应，也能说明累了",
+      "template": "two-columns",
+      "data": {
+        "title": "答应，也能说明累了",
+        "left": {
+          "heading": "OK.",
+          "body": "看图，再听完整句子"
+        },
+        "right": {
+          "heading": "No, I’m tired.",
+          "body": "先指清说的是谁"
+        },
+        "left_picture": "ready-girl",
+        "right_picture": "tired-girl",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                65,
+                185,
+                400,
+                285
+              ]
+            },
+            "right-picture": {
+              "box": [
+                535,
+                185,
+                400,
+                285
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                68,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                538,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "有人邀请：Let's dance. 一起跳舞吧。"
+        },
+        {
+          "say": "先看左边，她站着，脸上带着笑。"
+        },
+        {
+          "say": "愿意一起跳，就可以回答：OK."
+        },
+        {
+          "say": "这句简短的回应是在答应对方。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边这位坐在长椅上，低着头。"
+        },
+        {
+          "say": "她如果正觉得累，就可以这样回答。"
+        },
+        {
+          "say": "她可以说：No, I'm tired."
+        },
+        {
+          "say": "这句是在说现在累了，不想参加这次活动。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "同样的邀请，可以有不同的回答。"
+        },
+        {
+          "say": "先看自己当下的状态，再把意思说清楚。"
+        },
+        {
+          "say": "不必每一次都答应，也可以礼貌说明原因。"
+        }
+      ]
+    },
+    {
+      "key": "one-many",
+      "type": "slide",
+      "title": "一只，还是一组",
+      "template": "two-columns",
+      "data": {
+        "title": "一只，还是一组",
+        "left": {
+          "heading": "What’s this?",
+          "body": "看图，再听完整句子"
+        },
+        "right": {
+          "heading": "What are these?",
+          "body": "先指清说的是谁"
+        },
+        "left_picture": "one-cat",
+        "right_picture": "two-cats",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                65,
+                185,
+                400,
+                285
+              ]
+            },
+            "right-picture": {
+              "box": [
+                535,
+                185,
+                400,
+                285
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                68,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                538,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "小导游来到动物图卡前，先数清对象。"
+        },
+        {
+          "say": "左边只有一只猫，我们就问这一只。"
+        },
+        {
+          "say": "What's this? 是在问这是什么。"
+        },
+        {
+          "say": "It's a cat. 回答的是这一只猫。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边有两只猫，一起组成这一组。"
+        },
+        {
+          "say": "问这一组，要说：What are these?"
+        },
+        {
+          "say": "They're cats. 回答的是这些猫。"
+        },
+        {
+          "say": "两只都要算进去，不能只指其中一只。"
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先辨是一只还是一组，再把完整问答连起来。"
+        },
+        {
+          "say": "你指左边，我来问；再请大人和你换角色。"
+        }
+      ]
+    },
+    {
+      "key": "new-objects",
+      "type": "slide",
+      "title": "换成图书也一样",
+      "template": "two-columns",
+      "data": {
+        "title": "换成图书也一样",
+        "left": {
+          "heading": "one book",
+          "body": "看图，再听完整句子"
+        },
+        "right": {
+          "heading": "two books",
+          "body": "先指清说的是谁"
+        },
+        "left_picture": "one-book",
+        "right_picture": "two-books",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                65,
+                185,
+                400,
+                285
+              ]
+            },
+            "right-picture": {
+              "box": [
+                535,
+                185,
+                400,
+                285
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                68,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                538,
+                472,
+                394,
+                58
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "换成图书，还能用刚才的问法吗？"
+        },
+        {
+          "say": "左边放着一本完整的书，只有这一件。"
+        },
+        {
+          "say": "我们问：What's this?"
+        },
+        {
+          "say": "回答：It's a book."
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边是两本分开放的书，不是一本打开的书。"
+        },
+        {
+          "say": "这是多件同类物品，问的是这一组。"
+        },
+        {
+          "say": "我们问：What are these?"
+        },
+        {
+          "say": "回答：They're books."
+        },
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "猫换成了书，先看一件或一组的办法没变。"
+        },
+        {
+          "say": "把问的对象指清楚，回答就不会指错。"
+        },
+        {
+          "say": "接下来的图路还会遇到人物和身体部位。"
+        }
+      ]
+    },
+    {
+      "key": "picture-route",
+      "type": "interactive",
+      "title": "沿着口令开车找图",
+      "page": "picture-route",
+      "widgetType": "bubbleMaze-v1",
+      "startImage": "park-story",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#review-picture-pair"
+        },
+        {
+          "say": "图卡藏在公园图路里，小车要按口令去拜访。"
+        },
+        {
+          "say": "首句是：It's a cat. 说的是一只猫。"
+        },
+        {
+          "say": "两张图都是猫，一张一只，一张两只。"
+        },
+        {
+          "say": "所以先去一只猫的图卡，再听下一句。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "方向箭头开车，墙会挡路，不能直接穿过。"
+        },
+        {
+          "say": "遇到可打破的浅色墙，朝着它按泡泡键。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "老师先开到第一张图，看看这一次留下了什么。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "highlight": "#review-earned"
+        },
+        {
+          "say": "这里留下了一只猫的图，首个目标已拜访。"
+        },
+        {
+          "say": "小车要听完下一条口令，才知道接着去哪张。"
+        },
+        {
+          "say": "这次只演第一个目标，交给你时从起点重新来。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "你从起点听第一句，再按方向箭头出发。"
+        },
+        {
+          "say": "每个目标按口令走过后，再开进小旗出口。"
+        },
+        {
+          "say": "What's this? It's a cat."
+        },
+        {
+          "say": "What are these? They're cats."
+        },
+        {
+          "say": "What's this? It's a doctor."
+        },
+        {
+          "say": "What are these? They're doctors."
+        },
+        {
+          "say": "What are these? They're hands."
+        },
+        {
+          "say": "What's this? It's a hand."
+        },
+        {
+          "say": "What are these? They're books."
+        },
+        {
+          "say": "What's this? It's a book."
+        },
+        {
+          "say": "这关的图都拜访过了，开到小旗出口。"
+        },
+        {
+          "say": "先听这句是在说一个，还是在说一组。"
+        },
+        {
+          "say": "目标图亮起来了，沿通道慢慢靠近。"
+        },
+        {
+          "say": "这关的图按口令找齐了，小车到了出口。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "route-one-cat": "picture-route-20",
+        "route-two-cats": "picture-route-21",
+        "route-one-doctor": "picture-route-22",
+        "route-two-doctors": "picture-route-23",
+        "route-two-hands": "picture-route-24",
+        "route-one-hand": "picture-route-25",
+        "route-two-books": "picture-route-26",
+        "route-one-book": "picture-route-27",
+        "route-exit": "picture-route-28",
+        "route-hint": "picture-route-29",
+        "route-help": "picture-route-30",
+        "route-praise": "picture-route-31"
+      }
+    },
+    {
+      "key": "check",
+      "type": "quiz",
+      "title": "换些图片来听一听",
+      "intro": [
+        "每题先听完整的句子，再看图来选。",
+        "可以重听题目，选好后再到下一题。"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "听：It's small. 哪张球的图片符合？",
+          "skill": "听懂大小特征",
+          "answer": [
+            "B"
+          ],
+          "analysis": "两个球用相同画幅和相同尺度画出。小的那一个符合 small。",
+          "options": {
+            "A": {
+              "label": "大蓝球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-big-ball",
+                "alt": "大蓝球"
+              }
+            },
+            "B": {
+              "label": "小蓝球",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-small-ball",
+                "alt": "小蓝球"
+              }
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question": "听：It's short. 这次说的是哪根绳？",
+          "skill": "根据物体理解长短",
+          "answer": [
+            "A"
+          ],
+          "analysis": "这次描述绳子，short 指短。两根同样粗的绳里，较短的那根符合。",
+          "options": {
+            "A": {
+              "label": "短绳",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-short-rope",
+                "alt": "短绳"
+              }
+            },
+            "B": {
+              "label": "长绳",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-long-rope",
+                "alt": "长绳"
+              }
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question": "听邀请：Let's swim. 可以选哪项活动？",
+          "skill": "听懂具体活动建议",
+          "answer": [
+            "C"
+          ],
+          "analysis": "swim 指游泳。说话的人邀请对方一起游泳，泳池里划水的图符合。",
+          "options": {
+            "A": {
+              "label": "一起踢球",
+              "visual": {
+                "kind": "asset",
+                "image": "play-football",
+                "alt": "一起踢球"
+              }
+            },
+            "B": {
+              "label": "一起唱歌",
+              "visual": {
+                "kind": "asset",
+                "image": "sing-together",
+                "alt": "一起唱歌"
+              }
+            },
+            "C": {
+              "label": "一起游泳",
+              "visual": {
+                "kind": "asset",
+                "image": "swim-together",
+                "alt": "一起游泳"
+              }
+            }
+          }
+        },
+        {
+          "id": "q4",
+          "question": "听回应：No, I'm tired. 哪位小朋友这样回答？",
+          "skill": "理解说明疲惫的回应",
+          "answer": [
+            "A"
+          ],
+          "analysis": "这句说明现在累了。图里的男孩闭着眼，低头坐在长椅上休息，符合这句回应；精神饱满、准备加入活动的男孩不符合。",
+          "options": {
+            "A": {
+              "label": "闭着眼低头坐在长椅上的男孩",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-tired-boy",
+                "alt": "走累坐下休息的男孩"
+              }
+            },
+            "B": {
+              "label": "精神饱满准备加入的男孩",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-ready-boy",
+                "alt": "精神饱满准备加入的男孩"
+              }
+            },
+            "C": {
+              "label": "正在跳舞的小朋友",
+              "visual": {
+                "kind": "asset",
+                "image": "dance-together",
+                "alt": "正在跳舞的小朋友"
+              }
+            }
+          }
+        },
+        {
+          "id": "q5",
+          "question": "听问答：What are these? They're dogs. 选对应的图。",
+          "skill": "听单复数问答找一组动物",
+          "answer": [
+            "B"
+          ],
+          "analysis": "问答说的是一组狗。两只狗的图同时符合 dogs 和一组对象；一只狗与两只鸟都不符合。",
+          "options": {
+            "A": {
+              "label": "一只狗",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-one-dog",
+                "alt": "一只狗"
+              }
+            },
+            "B": {
+              "label": "两只狗",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-two-dogs",
+                "alt": "两只狗"
+              }
+            },
+            "C": {
+              "label": "两只鸟",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-two-birds",
+                "alt": "两只鸟"
+              }
+            }
+          }
+        },
+        {
+          "id": "q6",
+          "question": "听问答：What's this? It's a bird. 选对应的图。",
+          "skill": "听单数问答找单个动物",
+          "answer": [
+            "C"
+          ],
+          "analysis": "这次问的是单个对象，回答是一只鸟。一只鸟的图符合；两只鸟不是这句问答的对象，一只狗也不是鸟。",
+          "options": {
+            "A": {
+              "label": "一只狗",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-one-dog",
+                "alt": "一只狗"
+              }
+            },
+            "B": {
+              "label": "两只鸟",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-two-birds",
+                "alt": "两只鸟"
+              }
+            },
+            "C": {
+              "label": "一只鸟",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-one-bird",
+                "alt": "一只鸟"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "recap",
+      "type": "slide",
+      "title": "把问法带到生活里",
+      "template": "picture-points",
+      "data": {
+        "title": "把问法带到生活里",
+        "picture": "park-story",
+        "points": [
+          "看清对象，再说特征",
+          "邀请以后，听对方回应",
+          "分清一件或一组，再问答"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "回到公园门口，我们把三种办法带走。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "描述以前，先指清说的是哪一个。"
+        },
+        {
+          "say": "看高矮要站在同一地面，长短要看头到尾。"
+        },
+        {
+          "say": "同一个 short，跟着对象可以说矮，也可以说短。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "想一起活动，就发出具体的邀请。"
+        },
+        {
+          "say": "听到邀请，可以答应，也能说明自己累了。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "问这是什么以前，先看一件还是一组。"
+        },
+        {
+          "say": "回家拿一件物品或两件同类物品，跟大人互问互答。"
+        },
+        {
+          "say": "再邀请大人做一项活动，听听真实的回应。"
+        },
+        {
+          "say": "你怎样说英语，请大人听见后再记录。"
+        }
+      ]
+    }
+  ]
+}

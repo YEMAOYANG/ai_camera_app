@@ -1,0 +1,77 @@
+{
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "authorRole": "official review, lesson, games, quiz and authored art geometry",
+  "independentTextPreflight": {
+    "model": "gpt-6.1-terra",
+    "role": "read-only text review, not authorship and not formal G7"
+  },
+  "lessonNodeId": "5e9b0d87-b876-4a96-a613-a78fa6a412e2",
+  "materializedAssetsSha256": "ca3b08db3ddf8d290a59668d1c3c49fb396824822673eae755803293f45bba32",
+  "originalAuthorTrace": {
+    "lesson-final-edit.tool-output.original.jsonl": {
+      "originalOrdinal": 16373,
+      "path": "authoring-evidence/lesson-final-edit.tool-output.original.jsonl",
+      "sha256": "a8376248d86aa84d1623166e86749e4b422c68b25b54f5cca8fa5b2a283e9283"
+    },
+    "lesson-final-edit.toolcall.original.jsonl": {
+      "originalOrdinal": 16370,
+      "path": "authoring-evidence/lesson-final-edit.toolcall.original.jsonl",
+      "sha256": "f131acdf17263c3fb52936920a42cfa77577786da4581ac1ecc195f108839ddf"
+    },
+    "lesson-game-steps.tool-output.original.jsonl": {
+      "originalOrdinal": 16227,
+      "path": "authoring-evidence/lesson-game-steps.tool-output.original.jsonl",
+      "sha256": "ea3064711ec9a1f3c2d9d49dc7519658c60c07fc3359b5d0eb3a23d16a16d777"
+    },
+    "lesson-game-steps.toolcall.original.jsonl": {
+      "originalOrdinal": 16224,
+      "path": "authoring-evidence/lesson-game-steps.toolcall.original.jsonl",
+      "sha256": "a7339ab93222b7cbfc47fd52ea5d080ea0feb8c49747d886edf663f5624e13a7"
+    },
+    "lesson-original.tool-output.original.jsonl": {
+      "originalOrdinal": 16088,
+      "path": "authoring-evidence/lesson-original.tool-output.original.jsonl",
+      "sha256": "3419eb36daedf9c669ff994f8d55ddb6fd8fe337a776452348c2420264e1f122"
+    },
+    "lesson-original.toolcall.original.jsonl": {
+      "originalOrdinal": 16085,
+      "path": "authoring-evidence/lesson-original.toolcall.original.jsonl",
+      "sha256": "5c8c3ff47d109b5b48c9e022f9fa53479f41f0f491d0eafe7bae9e9a10ac454b"
+    },
+    "turn-context.original.jsonl": {
+      "originalOrdinal": 15917,
+      "path": "authoring-evidence/turn-context.original.jsonl",
+      "sha256": "29bad151e0db78fa2329bfa1b18ab339cedd8f099ecff98b1730168b714d7271"
+    }
+  },
+  "originalPrintEvidenceSha256": "554eca4a2331a69a3d9c6038907407e53d6e1b0d11c79cb058100bd3b2bea301",
+  "paidProviderAuthoring": false,
+  "revisionNote": "The text preflight found two gameplay cues that disclosed the right-hand component. The course author rewrote them in original wording as deliberately indirect clues; reviewer suggestions were not copied verbatim.",
+  "schemaVersion": "mira.courseware.author-provenance.v1",
+  "sourcePins": {
+    "brief.json": "61f553aab92009b656cc964146194cb54993c2d94d3c2e59714db0e4e19b1787",
+    "lesson.json": "99c97286048ca614196aca4820d7b5762c4ee7f210933998f0819e7640bf63d1",
+    "official-notes.json": "bb21301aabbc62d2bd0c0f6cbe3b3114e275128866a8cc8811aa23ea3456696a",
+    "pages/qing-marbles.js": "8a79520ae14f9e52f799335b4a8820da5401e07cfb92158680d79dc4c53391a4",
+    "pages/riddle-depot.js": "08af067c7455627be9cdf6d6525f0f55a65f2a736766e6c96a3dc7a025fed3e2",
+    "pages/riddle-rail.js": "02aea5383f4bb17cdd59beacec264ce0e916f95ad2ae52763371a0a1771b7f72",
+    "render_art.py": "f50ba769621455001dc1d09450f3e36e3e7d2ea82a71fdfbddc02f87f41a9718"
+  },
+  "sourceTurn": {
+    "model": "gpt-6.2-sol",
+    "originalTurnContextLineSha256": "29bad151e0db78fa2329bfa1b18ab339cedd8f099ecff98b1730168b714d7271",
+    "sessionId": "01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53",
+    "timestamp": "2026-12-05T06:32:57.107Z",
+    "turnId": "01a244e7-e1db-7a31-8a89-fe53e9647faf"
+  },
+  "visualRevisionAudit": {
+    "baseSource": "courseware/lessons/pep-54-chinese-g1-lower-guess-character-riddles-original-v1",
+    "baseSourceManifestSha256": "55b637693df6a472a7fdee4d4ddf575a40fec25db07d26dc93d0eb1fa4712e8c",
+    "exactFrozenLessonSha256": "1b0c4cf4ec8473b354af1284697de1523890aceedc4974c3bc1a01c9ad8f5644",
+    "reason": "V1 fit produced a 212×119.25 actual game board, teaching clues/formation too small as seen in retained 640 screenshots. V2 repeats slot/viewport measuring on actual state.",
+    "firstV2SourceManifestSha256": "71bc7fe33bc28d632cab8fba681f65e4f916790f4a88759014b0825762aa4eff",
+    "firstV2Source": "courseware/lessons/pep-54-chinese-g1-lower-guess-character-riddles-original-v2"
+  }
+}

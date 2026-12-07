@@ -1,0 +1,19 @@
+#sun-compact-pictures {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+#sun-compact-pictures[hidden] { display: none; }
+#sun-compact-pictures canvas { position: absolute; inset: 0; }
+#sun-compact-pictures img {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  object-fit: contain;
+  border: 2px solid #fff3d7;
+  border-radius: 6px;
+  background: #fff3d7;
+}
+#sun-compact-pictures img.earned { border-color: #1e674f; }

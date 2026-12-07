@@ -1,0 +1,158 @@
+{
+  "schemaVersion": "mira.courseware.strict-illustration-sources.v1",
+  "receipts": {},
+  "legacyCrops": {
+    "hop-cover": {
+      "receipt": {
+        "path": "art-source/first-round-crops.json",
+        "sha256": "7088a86ee14615d90396a0c6ab387e8888197e533a1760a12d4b08406ea36006"
+      },
+      "promptPlan": {
+        "path": "art-source/imagegen-v1-first-only-plan.json",
+        "sha256": "f42b2a1207fbc19d3860ca9da3538f66b0353c86712758d5beb2e66850d4381a"
+      },
+      "master": {
+        "path": "art-source/observatory-scenes.original.png",
+        "sha256": "dfa2785196217506cd6b8ab747b7afa80e978abe338b38b965f1ac5e49c06942"
+      },
+      "intent": {
+        "path": "art-source/observatory-scenes.intent.json",
+        "sha256": "2ac262018881e4ff87aebda98f11cca32396c3dfe752e07c4b64973c591612dd"
+      },
+      "result": {
+        "path": "art-source/observatory-scenes.result.json",
+        "sha256": "b695501df064b41e81edb7d4cf928159a1945e9b8c78f3e341b943b483d30af9"
+      },
+      "originId": "observatory-scenes",
+      "renderer": {
+        "path": "number_diagrams.py",
+        "sha256": "c1f98bb5b1a73ce738e30f99565a3191808bdcb8ecffb2ec525b7e6da1a2c8c4"
+      },
+      "output": {
+        "path": "assets/hop-cover.png",
+        "sha256": "927cf519893e95be442c2437ab3c747f4346a698eb07516fe7fbed070c95da45"
+      },
+      "crop": [
+        785,
+        41,
+        1501,
+        485
+      ],
+      "thumbnailMax": [
+        730,
+        520
+      ],
+      "clearNearWhiteFromBorder": false
+    },
+    "marble-background": {
+      "receipt": {
+        "path": "art-source/first-round-crops.json",
+        "sha256": "7088a86ee14615d90396a0c6ab387e8888197e533a1760a12d4b08406ea36006"
+      },
+      "promptPlan": {
+        "path": "art-source/imagegen-v1-first-only-plan.json",
+        "sha256": "f42b2a1207fbc19d3860ca9da3538f66b0353c86712758d5beb2e66850d4381a"
+      },
+      "master": {
+        "path": "art-source/observatory-scenes.original.png",
+        "sha256": "dfa2785196217506cd6b8ab747b7afa80e978abe338b38b965f1ac5e49c06942"
+      },
+      "intent": {
+        "path": "art-source/observatory-scenes.intent.json",
+        "sha256": "2ac262018881e4ff87aebda98f11cca32396c3dfe752e07c4b64973c591612dd"
+      },
+      "result": {
+        "path": "art-source/observatory-scenes.result.json",
+        "sha256": "b695501df064b41e81edb7d4cf928159a1945e9b8c78f3e341b943b483d30af9"
+      },
+      "originId": "observatory-scenes",
+      "renderer": {
+        "path": "number_diagrams.py",
+        "sha256": "c1f98bb5b1a73ce738e30f99565a3191808bdcb8ecffb2ec525b7e6da1a2c8c4"
+      },
+      "output": {
+        "path": "assets/marble-background.png",
+        "sha256": "2f285fe9c0f90a3d3c98ba2d379178d7b905f6dba5980481c2eab79bd693dd28"
+      },
+      "crop": [
+        31,
+        528,
+        748,
+        983
+      ],
+      "thumbnailMax": [
+        730,
+        520
+      ],
+      "clearNearWhiteFromBorder": false
+    },
+    "marble-sprite": {
+      "receipt": {
+        "path": "art-source/first-round-crops.json",
+        "sha256": "7088a86ee14615d90396a0c6ab387e8888197e533a1760a12d4b08406ea36006"
+      },
+      "promptPlan": {
+        "path": "art-source/imagegen-v1-first-only-plan.json",
+        "sha256": "f42b2a1207fbc19d3860ca9da3538f66b0353c86712758d5beb2e66850d4381a"
+      },
+      "master": {
+        "path": "art-source/observe-cutouts.original.png",
+        "sha256": "526b6bc99b6e1f2d08bc6c90cab7a16f4b189f5c24d08d2540f03167cc62be7c"
+      },
+      "intent": {
+        "path": "art-source/observe-cutouts.intent.json",
+        "sha256": "9a436604fd9c11409dccfa3acf1dc38d1d74b41b41a7613b9a7801e142b8d12c"
+      },
+      "result": {
+        "path": "art-source/observe-cutouts.result.json",
+        "sha256": "8f9b126271d7d5b3ebbe570e05c8e4596ce16979314a33a465f6fd734de2cb7f"
+      },
+      "originId": "observe-cutouts",
+      "renderer": {
+        "path": "number_diagrams.py",
+        "sha256": "c1f98bb5b1a73ce738e30f99565a3191808bdcb8ecffb2ec525b7e6da1a2c8c4"
+      },
+      "output": {
+        "path": "assets/marble-sprite.png",
+        "sha256": "9fffb23052add78ec99fbc74fdff54a68b4a7c0740fa16e9fbfca98284eb8d64"
+      },
+      "crop": [
+        966,
+        579,
+        1346,
+        944
+      ],
+      "thumbnailMax": [
+        205,
+        200
+      ],
+      "clearNearWhiteFromBorder": true
+    }
+  },
+  "composites": {
+    "marble-cover": {
+      "receipt": {
+        "path": "art-source/first-round-bound-compositions.json",
+        "sha256": "79cc55448755bf0f2dc7f54931d7d90cb38a5bec444c7af7961da664839142dc"
+      },
+      "renderer": {
+        "path": "number_diagrams.py",
+        "sha256": "c1f98bb5b1a73ce738e30f99565a3191808bdcb8ecffb2ec525b7e6da1a2c8c4"
+      },
+      "background": "marble-background",
+      "sprite": "marble-sprite",
+      "backgroundFit": [
+        720,
+        445
+      ],
+      "spriteContain": [
+        116,
+        116
+      ],
+      "spriteCenter": [
+        360,
+        307
+      ]
+    }
+  }
+}

@@ -1,0 +1,1534 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "1～5的认识",
+  "description": "一物一数，用数珠逐一添一，规范写数字。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/instructor.png",
+      "color": "#386c56",
+      "persona": "从看得见的数、珠和笔路引导孩子一一核对。"
+    }
+  },
+  "images": {
+    "write-1-step-1": {
+      "file": "assets/write-1-step-1.png"
+    },
+    "beads-5": {
+      "file": "assets/beads-5.png"
+    },
+    "beads-4": {
+      "file": "assets/beads-4.png"
+    },
+    "write-4-step-2": {
+      "file": "assets/write-4-step-2.png"
+    },
+    "beads-1": {
+      "file": "assets/beads-1.png"
+    },
+    "write-4-step-1": {
+      "file": "assets/write-4-step-1.png"
+    },
+    "beads-3": {
+      "file": "assets/beads-3.png"
+    },
+    "beads-2": {
+      "file": "assets/beads-2.png"
+    },
+    "write-3-step-1": {
+      "file": "assets/write-3-step-1.png"
+    },
+    "write-5-step-2": {
+      "file": "assets/write-5-step-2.png"
+    },
+    "write-5-step-1": {
+      "file": "assets/write-5-step-1.png"
+    },
+    "write-2-step-1": {
+      "file": "assets/write-2-step-1.png"
+    },
+    "mixed-materials": {
+      "file": "assets/mixed-materials.png"
+    },
+    "marked-flags": {
+      "file": "assets/marked-flags.png"
+    },
+    "three-flags": {
+      "file": "assets/three-flags.png"
+    },
+    "three-pencils": {
+      "file": "assets/three-pencils.png"
+    },
+    "home-count": {
+      "file": "assets/home-count.png"
+    },
+    "beads-before-1": {
+      "file": "assets/beads-before-1.png"
+    },
+    "beads-before-2": {
+      "file": "assets/beads-before-2.png"
+    },
+    "beads-before-3": {
+      "file": "assets/beads-before-3.png"
+    },
+    "beads-before-4": {
+      "file": "assets/beads-before-4.png"
+    },
+    "marble-cover": {
+      "file": "assets/marble-cover.png"
+    },
+    "marble-background": {
+      "file": "assets/marble-background.png"
+    },
+    "marble-sprite": {
+      "file": "assets/marble-sprite.png"
+    },
+    "hop-cover": {
+      "file": "assets/hop-cover.png"
+    },
+    "hop-background": {
+      "file": "assets/hop-background.png"
+    },
+    "hop-idle": {
+      "file": "assets/hop-idle.png"
+    },
+    "hop-jump": {
+      "file": "assets/hop-jump.png"
+    },
+    "hop-run": {
+      "file": "assets/hop-run.png"
+    },
+    "squares-5": {
+      "file": "assets/squares-5.png"
+    },
+    "squares-4": {
+      "file": "assets/squares-4.png"
+    },
+    "digit-1": {
+      "file": "assets/digit-1.png"
+    },
+    "digit-3": {
+      "file": "assets/digit-3.png"
+    },
+    "digit-2": {
+      "file": "assets/digit-2.png"
+    },
+    "squares-3": {
+      "file": "assets/squares-3.png"
+    },
+    "digit-5": {
+      "file": "assets/digit-5.png"
+    },
+    "digit-4": {
+      "file": "assets/digit-4.png"
+    },
+    "dots-1": {
+      "file": "assets/dots-1.png"
+    },
+    "dots-3": {
+      "file": "assets/dots-3.png"
+    },
+    "dots-2": {
+      "file": "assets/dots-2.png"
+    },
+    "quiz-new-row": {
+      "file": "assets/quiz-new-row.png"
+    },
+    "quiz-two-narrow": {
+      "file": "assets/quiz-two-narrow.png"
+    },
+    "dots-5": {
+      "file": "assets/dots-5.png"
+    },
+    "dots-4": {
+      "file": "assets/dots-4.png"
+    },
+    "quiz-mixed": {
+      "file": "assets/quiz-mixed.png"
+    },
+    "one-object": {
+      "file": "assets/one-object.png"
+    },
+    "five-boards": {
+      "file": "assets/five-boards.png"
+    },
+    "quiz-repair-two-mistake": {
+      "file": "assets/quiz-repair-two-mistake.png"
+    },
+    "quiz-repair-two-down": {
+      "file": "assets/quiz-repair-two-down.png"
+    },
+    "quiz-repair-two-left": {
+      "file": "assets/quiz-repair-two-left.png"
+    },
+    "quiz-repair-two-right": {
+      "file": "assets/quiz-repair-two-right.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "count-one-kind",
+      "title": "先定一种再来数",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "先定一种再来数",
+        "left": {
+          "heading": "先看材料",
+          "body": "全部材料"
+        },
+        "right": {
+          "heading": "只数木牌",
+          "body": "一块一片"
+        },
+        "left_picture": "mixed-materials",
+        "right_picture": "marked-flags",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                175,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                175,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                57,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                523,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "自然角的物品混在一起。我们先数木牌。"
+        },
+        {
+          "say": "看木牌的边和形状，其他材料先不数。"
+        },
+        {
+          "say": "从左边开始。指一块就读一个数。"
+        },
+        {
+          "say": "一、二、三。读到三，这里有三块木牌。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图还是刚才那些材料。"
+        },
+        {
+          "say": "一块木牌下方有一片，木牌和圆片一一对上。"
+        },
+        {
+          "say": "检查每块木牌都对着一片。"
+        },
+        {
+          "say": "三个圆片可以记成数字三。"
+        }
+      ]
+    },
+    {
+      "key": "same-number",
+      "title": "不同的物品，同一个数",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "不同的物品，同一个数",
+        "left": {
+          "heading": "木牌",
+          "body": "木牌"
+        },
+        "right": {
+          "heading": "草束",
+          "body": "草束"
+        },
+        "left_picture": "three-flags",
+        "right_picture": "three-pencils",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                175,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                175,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                57,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                523,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "这边只留下刚才数出的三块木牌。"
+        },
+        {
+          "say": "一块木牌对应一个圆片。圆片有三个。"
+        },
+        {
+          "say": "再看另一边。草束的样子和木牌不同。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "一束草对一个圆片，从一头数。"
+        },
+        {
+          "say": "一、二、三。草束也是三束。"
+        },
+        {
+          "say": "物品不同，只要同样多，就用同一个数。"
+        },
+        {
+          "say": "木牌和草束都能用三来记。"
+        }
+      ]
+    },
+    {
+      "key": "count-new-groups",
+      "title": "从一件数到五件",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "从一件数到五件",
+        "left": {
+          "heading": "一块圆片",
+          "body": "先看圆片"
+        },
+        "right": {
+          "heading": "五块木牌",
+          "body": "再看木牌"
+        },
+        "left_picture": "one-object",
+        "right_picture": "five-boards",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                175,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                175,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                57,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                523,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图是一块亮亮的圆片。用手指着它读一。"
+        },
+        {
+          "say": "再看四周，没有第二块。总数就是一。"
+        },
+        {
+          "say": "数完圆片，换一种实物继续练。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右边一横排木牌。指一块，读一个数。"
+        },
+        {
+          "say": "从最左边向右读：一、二、三、四、五。"
+        },
+        {
+          "say": "读到五，这排木牌就全数完了。"
+        },
+        {
+          "say": "这里一共有五块，可以用数字五来记。"
+        }
+      ]
+    },
+    {
+      "key": "beads-one-two",
+      "title": "一添一是二",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "一添一是二",
+        "left": {
+          "heading": "原来",
+          "body": "一颗"
+        },
+        "right": {
+          "heading": "添一以后",
+          "body": "新添一颗"
+        },
+        "left_picture": "beads-before-1",
+        "right_picture": "beads-2",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                175,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                175,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                57,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                523,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图。这根横杆上有一颗珠。"
+        },
+        {
+          "say": "从靠左的珠开始，数到一。"
+        },
+        {
+          "say": "记住旧珠的位置，再看下一图。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "原有的青珠还在原来的位置。"
+        },
+        {
+          "say": "靠右的红珠是这一回新添的一颗。"
+        },
+        {
+          "say": "从头逐颗数，读到二。现在共有二颗。"
+        },
+        {
+          "say": "一添上一颗得到二。"
+        },
+        {
+          "say": "只再放一颗，数珠的总数就往后进一个。"
+        }
+      ]
+    },
+    {
+      "key": "beads-three",
+      "title": "二添一是三",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "二添一是三",
+        "left": {
+          "heading": "原来",
+          "body": "两颗"
+        },
+        "right": {
+          "heading": "添一以后",
+          "body": "新添一颗"
+        },
+        "left_picture": "beads-before-2",
+        "right_picture": "beads-3",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                175,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                175,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                57,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                523,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图。这根横杆上有二颗珠。"
+        },
+        {
+          "say": "从靠左的珠开始，数到二。"
+        },
+        {
+          "say": "记住旧珠的位置，再看下一图。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "原有的青珠还在原来的位置。"
+        },
+        {
+          "say": "靠右的红珠是这一回新添的一颗。"
+        },
+        {
+          "say": "从头逐颗数，读到三。现在共有三颗。"
+        },
+        {
+          "say": "二添上一颗得到三。"
+        },
+        {
+          "say": "旧珠和新珠都要数，不能只数红色的。"
+        }
+      ]
+    },
+    {
+      "key": "beads-four",
+      "title": "三添一是四",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "三添一是四",
+        "left": {
+          "heading": "原来",
+          "body": "三颗"
+        },
+        "right": {
+          "heading": "添一以后",
+          "body": "新添一颗"
+        },
+        "left_picture": "beads-before-3",
+        "right_picture": "beads-4",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                175,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                175,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                57,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                523,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图。这根横杆上有三颗珠。"
+        },
+        {
+          "say": "从靠左的珠开始，数到三。"
+        },
+        {
+          "say": "记住旧珠的位置，再看下一图。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "原有的青珠还在原来的位置。"
+        },
+        {
+          "say": "靠右的红珠是这一回新添的一颗。"
+        },
+        {
+          "say": "从头逐颗数，读到四。现在共有四颗。"
+        },
+        {
+          "say": "三添上一颗得到四。"
+        },
+        {
+          "say": "颜色帮助找新增的珠，所有珠都算一颗。"
+        }
+      ]
+    },
+    {
+      "key": "beads-five",
+      "title": "四添一是五",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "四添一是五",
+        "left": {
+          "heading": "原来",
+          "body": "四颗"
+        },
+        "right": {
+          "heading": "添一以后",
+          "body": "新添一颗"
+        },
+        "left_picture": "beads-before-4",
+        "right_picture": "beads-5",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                175,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                175,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                57,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                523,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图。这根横杆上有四颗珠。"
+        },
+        {
+          "say": "从靠左的珠开始，数到四。"
+        },
+        {
+          "say": "记住旧珠的位置，再看下一图。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "原有的青珠还在原来的位置。"
+        },
+        {
+          "say": "靠右的红珠是这一回新添的一颗。"
+        },
+        {
+          "say": "从头逐颗数，读到五。现在共有五颗。"
+        },
+        {
+          "say": "四添上一颗得到五。"
+        },
+        {
+          "say": "把每步的数连起来读：一、二、三、四、五。"
+        }
+      ]
+    },
+    {
+      "key": "write-one",
+      "title": "从红点写数字一",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "从红点写数字一",
+        "picture": "write-1-step-1",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                56,
+                98,
+                848,
+                430
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "准备一支笔和一张田字格纸。等一会儿照着写。"
+        },
+        {
+          "say": "背坐直，胸离桌一拳，眼离纸一尺。"
+        },
+        {
+          "say": "捏笔的手指离笔尖约一寸。"
+        },
+        {
+          "say": "竖中线把格分成左右两半。一写在左半。"
+        },
+        {
+          "say": "找左半格靠上、靠近中线的红点。"
+        },
+        {
+          "say": "顺红线斜向左下。到箭头处收笔。"
+        },
+        {
+          "say": "写一笔就够。请在纸格左半试写一个。"
+        }
+      ]
+    },
+    {
+      "key": "write-two",
+      "title": "从红点写数字二",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "从红点写数字二",
+        "picture": "write-2-step-1",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                56,
+                98,
+                848,
+                430
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "二也写在左半格。先指左上方的红点。"
+        },
+        {
+          "say": "从点向右上绕过顶弯，接着向下转。"
+        },
+        {
+          "say": "斜向左下写到弯折处。"
+        },
+        {
+          "say": "笔不停，沿底下这段横线朝右。"
+        },
+        {
+          "say": "到了箭头才收笔，整段一笔写成。"
+        },
+        {
+          "say": "请沿图用手划一次，再到纸格里练。"
+        },
+        {
+          "say": "转到下边时，先到左侧，再沿箭头朝右。"
+        }
+      ]
+    },
+    {
+      "key": "write-three",
+      "title": "从红点写数字三",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "从红点写数字三",
+        "picture": "write-3-step-1",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                56,
+                98,
+                848,
+                430
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "三仍写在左半。起点在左上方红点。"
+        },
+        {
+          "say": "从红点往右绕成上面的弯。"
+        },
+        {
+          "say": "沿上弯向内收，来到中间。"
+        },
+        {
+          "say": "笔不断，再向右下绕成下面的弯。"
+        },
+        {
+          "say": "绕到底部，向左收在箭头处。"
+        },
+        {
+          "say": "请在纸格写一个三，看看上下两个弯。"
+        },
+        {
+          "say": "上下两段都向右鼓出来，中间向左收。"
+        }
+      ]
+    },
+    {
+      "key": "write-four",
+      "title": "分两笔写数字四",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "分两笔写数字四",
+        "left": {
+          "heading": "第一笔",
+          "body": "先写折笔"
+        },
+        "right": {
+          "heading": "第二笔",
+          "body": "再写斜笔"
+        },
+        "left_picture": "write-4-step-1",
+        "right_picture": "write-4-step-2",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                175,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                175,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                57,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                523,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "先看左格。四的第一笔从高处红点起。"
+        },
+        {
+          "say": "斜向左下，再在拐点处转向右。"
+        },
+        {
+          "say": "右边箭头处收笔。先停一下。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右格。深线是写好的第一笔。"
+        },
+        {
+          "say": "从另一个红点起，斜向左下。"
+        },
+        {
+          "say": "这笔穿过刚才的横线，在低处箭头收笔。"
+        },
+        {
+          "say": "照着两幅图，在纸格先写折笔，再写斜笔。"
+        }
+      ]
+    },
+    {
+      "key": "write-five",
+      "title": "分两笔写数字五",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "分两笔写数字五",
+        "left": {
+          "heading": "第一笔",
+          "body": "先写弯笔"
+        },
+        "right": {
+          "heading": "第二笔",
+          "body": "再写横笔"
+        },
+        "left_picture": "write-5-step-1",
+        "right_picture": "write-5-step-2",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                28,
+                175,
+                438,
+                264
+              ]
+            },
+            "right-picture": {
+              "box": [
+                494,
+                175,
+                438,
+                264
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                57,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            },
+            "right-body": {
+              "box": [
+                523,
+                447,
+                380,
+                82
+              ],
+              "fontSize": 22
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "五先写左格这条红线。"
+        },
+        {
+          "say": "红点起，斜向左下，接着朝右绕成大弯。"
+        },
+        {
+          "say": "沿着弯的底边回到左侧箭头，收笔。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右格。大弯已经写好。"
+        },
+        {
+          "say": "回到上边红点，沿短横向右写到底。"
+        },
+        {
+          "say": "请在左半格里先写弯笔，再补上短横。"
+        },
+        {
+          "say": "可以请家长看起点、笔向和两笔的先后。"
+        }
+      ]
+    },
+    {
+      "key": "pair-numbers",
+      "type": "interactive",
+      "title": "数字和点卡结对",
+      "widgetType": "pair-numbers",
+      "page": "pair-numbers",
+      "startImage": "marble-cover",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "pair-goal": "pair-numbers-12",
+        "pair-hint": "pair-numbers-13",
+        "pair-retry": "pair-numbers-14",
+        "pair-done": "pair-numbers-15"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "先看弹珠上的数。这次要找三个圆点。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "从一边数点，只找和三一样多的那张。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向键调准角度，对准后按发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才那一发配对成功。接着还会有不同的数。"
+        },
+        {
+          "say": "现在换你。每次先看新数字，再逐个点数，对上才发射。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "看弹珠上的数字，再找同样多个圆点。"
+        },
+        {
+          "say": "先看弹珠上的数，再从一头点数。"
+        },
+        {
+          "say": "把每张卡单独数一遍，每个点只数一次。"
+        },
+        {
+          "say": "这一关的数字和点卡全都配上了。"
+        }
+      ]
+    },
+    {
+      "key": "follow-number-order",
+      "type": "interactive",
+      "title": "按顺序跳",
+      "widgetType": "follow-number-order",
+      "page": "follow-number-order",
+      "startImage": "hop-cover",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "order-from-one": "follow-number-order-12",
+        "order-after-one": "follow-number-order-13",
+        "order-hint": "follow-number-order-14",
+        "order-retry": "follow-number-order-15",
+        "order-done": "follow-number-order-16"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "从起点出发。先想我们拨珠时最先读哪个数。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "第一块是一。落到一后，再找多一的数。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向键跑近，再按跳跃落到台面。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "现在已经落到第一个正确台面。"
+        },
+        {
+          "say": "换你。从起点走，先读这一关要从哪个数接下去。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "从一开始，按一颗一颗添珠的顺序跳。"
+        },
+        {
+          "say": "起点是一。下一块找二，再接着跳。"
+        },
+        {
+          "say": "想想现在台面的数，比它多一的是几？"
+        },
+        {
+          "say": "先找下一块台面，跑近一点再跳。"
+        },
+        {
+          "say": "你按顺序跳完了这一关。"
+        }
+      ]
+    },
+    {
+      "key": "find-at-home",
+      "title": "生活里也能找到数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "生活里也能找到数",
+        "picture": "home-count",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                56,
+                98,
+                848,
+                430
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这张图有几束草，有几块木牌？"
+        },
+        {
+          "say": "先选草束这一类，只用手指点草束。"
+        },
+        {
+          "say": "再从头找木牌，每块木牌只数一回。"
+        },
+        {
+          "say": "两种物品的数分开记在自己的纸上。"
+        },
+        {
+          "say": "去家里再找两类东西，数给家人听。"
+        },
+        {
+          "say": "请家人看看你有没有漏数，也别数重复。"
+        },
+        {
+          "say": "可以先数杯子，再清楚说一共有几个。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "看图认数",
+      "intro": [
+        "先听题，再看图。",
+        "每题只选一张。"
+      ],
+      "questions": [
+        {
+          "id": "qingdao-count-q1",
+          "question": "只数三角片，把个数用数字记下来。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-mixed",
+            "alt": "请看图形或笔路"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-4",
+                "alt": "请看图形或笔路"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-2",
+                "alt": "请看图形或笔路"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-5",
+                "alt": "请看图形或笔路"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "指定对象一一计数",
+          "analysis": "四个三角片，用数字四。圆片不数。"
+        },
+        {
+          "id": "qingdao-count-q2",
+          "question": "看题图里的数，选同样多的一组方片。",
+          "visual": {
+            "kind": "asset",
+            "image": "digit-5",
+            "alt": "请看图形或笔路"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "squares-3",
+                "alt": "请看图形或笔路"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "squares-4",
+                "alt": "请看图形或笔路"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "squares-5",
+                "alt": "请看图形或笔路"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "数字对应数量",
+          "analysis": "右边一组选到第五块时正好数完。"
+        },
+        {
+          "id": "qingdao-count-q3",
+          "question": "再放进去一枚圆片，里面就有几个？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-new-row",
+            "alt": "请看图形或笔路"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-4",
+                "alt": "请看图形或笔路"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "请看图形或笔路"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-2",
+                "alt": "请看图形或笔路"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "原量添一",
+          "analysis": "原来两枚，放一枚进去，一共三枚。"
+        },
+        {
+          "id": "qingdao-count-q4",
+          "question": "找出与题图竖线一样多的圆点。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-two-narrow",
+            "alt": "请看图形或笔路"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-2",
+                "alt": "请看图形或笔路"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "请看图形或笔路"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "请看图形或笔路"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "不同形状同量",
+          "analysis": "一条竖线对一个圆点，两个正好。"
+        },
+        {
+          "id": "qingdao-count-q5",
+          "question": "小朋友写二，最后一小段画歪了。哪张图把它改对了？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-repair-two-mistake",
+            "alt": "请看图形或笔路"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-repair-two-down",
+                "alt": "请看图形或笔路"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-repair-two-left",
+                "alt": "请看图形或笔路"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-repair-two-right",
+                "alt": "请看图形或笔路"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "从新错例判断写数末段方向",
+          "analysis": "左半格的二写到底下，最后一段要向右平着写。"
+        }
+      ]
+    }
+  ]
+}

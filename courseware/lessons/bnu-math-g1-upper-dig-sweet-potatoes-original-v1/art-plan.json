@@ -1,0 +1,32 @@
+{
+  "status": "sealed_prompt_plan_no_generation",
+  "lesson": "挖红薯",
+  "sourceNotesSha256": "1a5b620f43aa9b15253c6533a8944560d5b175e08291f1183a1006be8a96f3a6",
+  "visualConstraints": "Only optional themed backgrounds and individual props. All quantities, positions, arrows, geometry, chip marks and text are drawn by code and never generated. Keep all target visuals answer-neutral. No reference copying.",
+  "boards": [
+    {
+      "id": "field-opener",
+      "prompt": "Original warm field-book illustration, cozy muted pumpkin, jade and parchment tones; picture-board for Chinese first grade arithmetic about a sweet potato harvest. Wide late-afternoon garden, an older boy and younger girl in practical clothes near the lower outer corners, with broad plain cream space in the middle for overlaying a separate mathematical diagram. Distant greenhouse fence, field soil, simple friendly characters, clean matte gouache, no words, no watermarks, no numbers, no visible potatoes, no lists or counts. One background only.",
+      "roles": [
+        "opening-context"
+      ]
+    },
+    {
+      "id": "single-props",
+      "prompt": "Three separate ordinary classroom prop cutouts on white with oversized gutters: empty wicker basket, one isolated stylized sweet potato, one plain green reusable bowl viewed slightly from above. Same cozy matte painterly style, highly readable silhouettes, soft highlights, no extra items, no numbers, no words, no shadows reaching a neighboring panel. Never prearrange sets or rows.",
+      "roles": [
+        "empty-basket-prop",
+        "single-potato-prop",
+        "empty-class-bowl-prop"
+      ]
+    },
+    {
+      "id": "game-shells",
+      "prompt": "Two isolated wide neutral game backgrounds stacked with a generous white gutter. Top: pale sand and faded leaf shapes at the far corners around a large clear center with no grid objects. Bottom: quiet teal craft-table texture with soft warm light only at the upper left, very plain center. Original playful arithmetic presentation, high legibility, no targeting devices, no counters, no numbers, no letters, no templates replicated.",
+      "roles": [
+        "compare-game-background",
+        "same-amount-game-background"
+      ]
+    }
+  ]
+}

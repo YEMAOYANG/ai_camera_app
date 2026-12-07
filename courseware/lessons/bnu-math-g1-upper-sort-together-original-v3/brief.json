@@ -1,0 +1,401 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lessonTitle": "一起来分类",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "a7c634e4-4c0c-42a4-87f6-948ab75d2639",
+    "unitId": "7f715d6c-c41b-4fef-a7d0-e7258ee0299e",
+    "officialChapterId": "a7c634e4-4c0c-42a4-87f6-948ab75d2639",
+    "officialMaterialId": "968d4f7e-49f2-401a-a535-48f61891592b",
+    "subject": "math",
+    "volume": "upper",
+    "gradeCode": "primary_1",
+    "lessonTitle": "一起来分类",
+    "publisher": "北京师范大学出版社",
+    "slug": "bnu-math-g1-upper-sort-together-original-v3",
+    "printedPages": [
+      45,
+      46,
+      47
+    ],
+    "pdfPages": [
+      49,
+      50,
+      51
+    ],
+    "teachingRevision": "3"
+  },
+  "goals": [
+    "先观察物品的共同特点，再确定一个标准，把同类放在一起。逐件检查有无漏放或混放，并用口语说理由。",
+    "能用学科或用途分同一组书，用不同可见特征分同一组笔；能用颜色与形状重新分同一组图形。",
+    "能按要求用清楚的标准分成两类或三类，说明同一标准结果一致，换标准分法可能改变。能把方法迁移到生活。"
+  ],
+  "pageSequence": [
+    {
+      "sceneId": "scene-p01",
+      "title": "先看看，再定怎么分",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p02",
+      "title": "同一叠书，先按科目",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p03",
+      "title": "换成按用途，同一叠书重分",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p04",
+      "title": "推车整理书和笔",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-p05",
+      "title": "看笔尾，不同时看颜色",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p05b",
+      "title": "换颜色，笔尾先不管",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p06a",
+      "title": "先看看原来的九张图形卡",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p06",
+      "title": "同一组图，先按颜色分",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p06b",
+      "title": "再按颜色分，组员还是一样",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p07",
+      "title": "还是这些卡，按形状重分",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p07b",
+      "title": "只问是不是圆，分成两类",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p08",
+      "title": "开艇找到合规则的分类图",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-p09",
+      "title": "检查每个物品，按同一标准",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p10",
+      "title": "分类小检查",
+      "type": "quiz"
+    },
+    {
+      "sceneId": "scene-p11",
+      "title": "回家试两种分法",
+      "type": "slide"
+    }
+  ],
+  "pictureQuiz": [
+    "subject",
+    "use",
+    "eraser",
+    "shape",
+    "two-colors",
+    "use-complete"
+  ],
+  "familyTask": "和大人按两种标准分文具，查漏放、混放，并说出每组共有的特点。",
+  "games": [
+    {
+      "page": "shelf-depot",
+      "templateId": "sortingDepot",
+      "version": 1,
+      "knowledgeRule": "classification",
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "nativeMapping": "student activity controls source certification"
+    },
+    {
+      "page": "shape-bubbles",
+      "templateId": "wordBubbles",
+      "version": 1,
+      "knowledgeRule": "listen_match",
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.wordBubbles",
+      "nativeMapping": "student activity controls source certification"
+    }
+  ],
+  "sourceSha256": "fc76662bc99ccf43648040b8c57af7227dfff1813acb8908b0b9f992fab70010",
+  "criticalVisualChecks": [
+    {
+      "id": "depot-red-book",
+      "sceneId": "scene-p04",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.04,
+        0.065,
+        0.076,
+        0.143
+      ],
+      "colorCore": {
+        "rgb": [
+          214,
+          88,
+          66
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-red-book.png",
+        "sha256": "0b8d09db4ae24dc152ffc9dce2caf86372a73ff46f453126b7863c22435ad9cc",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (current stock private 640×360 real initial or learner handoff)",
+        "sourceScreenshotSha256": "93088a8b39a7d5dfb7f6e283fc821e76a2582b5ba56f853e29ff7af68d781fb0",
+        "cropPixels": [
+          135,
+          159,
+          150,
+          175
+        ],
+        "observedColorCore": {
+          "width": 9,
+          "height": 14,
+          "area": 66
+        }
+      }
+    },
+    {
+      "id": "depot-green-pad",
+      "sceneId": "scene-p04",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.04,
+        0.28,
+        0.076,
+        0.143
+      ],
+      "colorCore": {
+        "rgb": [
+          56,
+          131,
+          84
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-green-pad.png",
+        "sha256": "1d8892c78f20efe3c806f412c4ceb44c5f21f4b6d4191b33723805d1eea26c69",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (current stock private 640×360 real initial or learner handoff)",
+        "sourceScreenshotSha256": "93088a8b39a7d5dfb7f6e283fc821e76a2582b5ba56f853e29ff7af68d781fb0",
+        "cropPixels": [
+          135,
+          184,
+          150,
+          200
+        ],
+        "observedColorCore": {
+          "width": 11,
+          "height": 15,
+          "area": 137
+        }
+      }
+    },
+    {
+      "id": "boat-color-red-group",
+      "sceneId": "scene-p08",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.515,
+        0.055,
+        0.131,
+        0.148
+      ],
+      "colorCore": {
+        "rgb": [
+          214,
+          88,
+          66
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 10
+      },
+      "baseline": {
+        "path": "visual-baselines/boat-color-red-group.png",
+        "sha256": "7fa1f5353885d8c7df5829363c2a6678a07da470515ef815005b887f4f9b7783",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (current stock private 640×360 real initial or learner handoff)",
+        "sourceScreenshotSha256": "8cb8c19d11b13568067b56b459207a2c73c5c614465d2eb9ef5317b0e614345a",
+        "cropPixels": [
+          236,
+          157,
+          262,
+          174
+        ],
+        "observedColorCore": {
+          "width": 8,
+          "height": 7,
+          "area": 41
+        }
+      }
+    },
+    {
+      "id": "boat-shape-green-round",
+      "sceneId": "scene-p08",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.323,
+        0.045,
+        0.06,
+        0.155
+      ],
+      "colorCore": {
+        "rgb": [
+          56,
+          131,
+          84
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 10
+      },
+      "baseline": {
+        "path": "visual-baselines/boat-shape-green-round.png",
+        "sha256": "2fa88e55cabd8d65b9314f99926d370eca0bee5b602fe1992298f4de2ccc8910",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (current stock private 640×360 real initial or learner handoff)",
+        "sourceScreenshotSha256": "8cb8c19d11b13568067b56b459207a2c73c5c614465d2eb9ef5317b0e614345a",
+        "cropPixels": [
+          195,
+          156,
+          207,
+          174
+        ],
+        "observedColorCore": {
+          "width": 4,
+          "height": 7,
+          "area": 25
+        }
+      }
+    },
+    {
+      "id": "pen-eraser-cap",
+      "sceneId": "scene-p05",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.106,
+        0.294,
+        0.15,
+        0.219
+      ],
+      "colorCore": {
+        "rgb": [
+          255,
+          153,
+          174
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 3,
+        "height": 2,
+        "area": 5
+      },
+      "baseline": {
+        "path": "visual-baselines/pen-eraser-cap.png",
+        "sha256": "77deb721db7bc63f358a78cb7013b2cc25a165cdb50f575c60cb4b98ad6c5cf3",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (current stock private 640×360 real initial or learner handoff)",
+        "sourceScreenshotSha256": "d3c531abfb628add0d3823a7e43346f9f938c90e3854d4971981758bead1c78c",
+        "cropPixels": [
+          269,
+          165,
+          287,
+          180
+        ],
+        "observedColorCore": {
+          "width": 5,
+          "height": 2,
+          "area": 10
+        }
+      }
+    },
+    {
+      "id": "shape-square",
+      "sceneId": "scene-p07",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.421,
+        0.138,
+        0.115,
+        0.22
+      ],
+      "colorCore": {
+        "rgb": [
+          214,
+          88,
+          66
+        ],
+        "tolerance": 20
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 10
+      },
+      "baseline": {
+        "path": "visual-baselines/shape-square.png",
+        "sha256": "8fcd0b2749507711de2cf7bf85f01e9d804e9f8fc30d1c2ba72f2db6a16cd40a",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (current stock private 640×360 real initial or learner handoff)",
+        "sourceScreenshotSha256": "3dca83611cf1a3f6ca9c8ce75a54f98a57e437f2c696dee8611142c60493a9cd",
+        "cropPixels": [
+          310,
+          154,
+          324,
+          169
+        ],
+        "observedColorCore": {
+          "width": 5,
+          "height": 10,
+          "area": 49
+        }
+      }
+    }
+  ]
+}

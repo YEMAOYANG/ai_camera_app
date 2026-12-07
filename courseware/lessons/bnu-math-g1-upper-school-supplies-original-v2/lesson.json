@@ -1,0 +1,882 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "文具",
+  "description": "在文具场景认读6—9，练习逐个点数、等量表示和补画。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "引导孩子亲手点数，向家人说清楚数与数量。"
+    }
+  },
+  "images": {
+    "activity-room": {
+      "file": "assets/activity-room.png"
+    },
+    "add-two": {
+      "file": "assets/add-two.png"
+    },
+    "classroom-backdrop": {
+      "file": "assets/classroom-backdrop.png"
+    },
+    "count-seven": {
+      "file": "assets/count-seven.png"
+    },
+    "hop-cover": {
+      "file": "assets/hop-cover.png"
+    },
+    "hopper": {
+      "file": "assets/hopper.png"
+    },
+    "match-cover": {
+      "file": "assets/match-cover.png"
+    },
+    "near-learn": {
+      "file": "assets/near-learn.png"
+    },
+    "order-learn": {
+      "file": "assets/order-learn.png"
+    },
+    "quiz-add-1": {
+      "file": "assets/quiz-add-1.png"
+    },
+    "quiz-add-2": {
+      "file": "assets/quiz-add-2.png"
+    },
+    "quiz-add-3": {
+      "file": "assets/quiz-add-3.png"
+    },
+    "quiz-erasers-6": {
+      "file": "assets/quiz-erasers-6.png"
+    },
+    "quiz-erasers-8": {
+      "file": "assets/quiz-erasers-8.png"
+    },
+    "quiz-erasers-9": {
+      "file": "assets/quiz-erasers-9.png"
+    },
+    "quiz-near-0": {
+      "file": "assets/quiz-near-0.png"
+    },
+    "quiz-near-1": {
+      "file": "assets/quiz-near-1.png"
+    },
+    "quiz-near-2": {
+      "file": "assets/quiz-near-2.png"
+    },
+    "quiz-number-6": {
+      "file": "assets/quiz-number-6.png"
+    },
+    "quiz-number-7": {
+      "file": "assets/quiz-number-7.png"
+    },
+    "quiz-number-9": {
+      "file": "assets/quiz-number-9.png"
+    },
+    "quiz-order-0": {
+      "file": "assets/quiz-order-0.png"
+    },
+    "quiz-order-1": {
+      "file": "assets/quiz-order-1.png"
+    },
+    "quiz-order-2": {
+      "file": "assets/quiz-order-2.png"
+    },
+    "recap-desk": {
+      "file": "assets/recap-desk.png"
+    },
+    "same-eight": {
+      "file": "assets/same-eight.png"
+    },
+    "supply-sticker": {
+      "file": "assets/supply-sticker.png"
+    },
+    "token-dots-6": {
+      "file": "assets/token-dots-6.png"
+    },
+    "token-dots-7": {
+      "file": "assets/token-dots-7.png"
+    },
+    "token-dots-8": {
+      "file": "assets/token-dots-8.png"
+    },
+    "token-dots-9": {
+      "file": "assets/token-dots-9.png"
+    },
+    "write-6": {
+      "file": "assets/write-6.png"
+    },
+    "write-7": {
+      "file": "assets/write-7.png"
+    },
+    "write-8": {
+      "file": "assets/write-8.png"
+    },
+    "write-9": {
+      "file": "assets/write-9.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "count",
+      "type": "slide",
+      "title": "一支接一支数",
+      "template": "picture-points",
+      "data": {
+        "title": "一支接一支数",
+        "picture": "count-seven",
+        "points": [
+          "先定起点",
+          "换到下一排",
+          "最后一个数是总数"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "请看这组彩笔。说它有几支，要先把每一支数到。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "从上排的左边数，不从中间跳着数。"
+        },
+        {
+          "say": "一支说一个数。上排一、二、三、四、五。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "上排数完，再到下排左边。接着说六、七。"
+        },
+        {
+          "say": "每支都只点一次，手指就不会绕回来重数。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "最后说到七，所以这组有七支彩笔。"
+        },
+        {
+          "say": "如果交换两支的位置，彩笔没增没少，还是七支。"
+        }
+      ]
+    },
+    {
+      "key": "same",
+      "type": "slide",
+      "title": "换成点子也一样多",
+      "template": "picture-points",
+      "data": {
+        "title": "换成点子也一样多",
+        "picture": "same-eight",
+        "points": [
+          "一物配一个点",
+          "换外形不换数量",
+          "用数码记数量"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左边两排圆点和下面的小棒。它们的样子不一样。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "上面两行圆点，各有四个。逐排点数到八。"
+        },
+        {
+          "say": "下面每个圆点都能配一根小棒，不漏，也不多配。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "把圆点换成小棒，仍然一个对一个，所以也是八。"
+        },
+        {
+          "say": "如果少配一根，就会有一个圆点找不到自己的小棒。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "右边的八是数码。它能记下圆点和小棒的总数。"
+        },
+        {
+          "say": "回家还可以数文具，画同样多的简图来记。"
+        }
+      ]
+    },
+    {
+      "key": "supply-match",
+      "type": "interactive",
+      "title": "把同样多的卡配起来",
+      "page": "supply-match",
+      "widgetType": "courseware",
+      "startImage": "match-cover",
+      "script": [
+        {
+          "say": "点卡从上面出现。先数点，再找下面一样多的数卡。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "先看要移动的点卡。上排五点，下排再数一个。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先数五，再数六。这张卡上总共有六个点。"
+        },
+        {
+          "highlight": "#supply-six"
+        },
+        {
+          "say": "下边有六和七两张数卡。数到六，所以找六。"
+        },
+        {
+          "say": "按左右方向键移到六旁边，再按落下键。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "点卡和六配成一对，两张卡会消失。"
+        },
+        {
+          "say": "轮到你时从第一张点卡开始。先数清，再移动。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先数点卡的点，再找一样多的数卡。"
+        },
+        {
+          "say": "用手指着数，别来回跳。"
+        },
+        {
+          "say": "想想最后数到几，再认下边的数。"
+        },
+        {
+          "say": "这一关的点卡和数卡都配好了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "match-goal": "supply-match-14",
+        "match-hint": "supply-match-15",
+        "match-help": "supply-match-16",
+        "match-praise": "supply-match-17"
+      }
+    },
+    {
+      "key": "order",
+      "type": "slide",
+      "title": "六、七、八、九排队",
+      "template": "picture-points",
+      "data": {
+        "title": "六、七、八、九排队",
+        "picture": "order-learn",
+        "points": [
+          "从六开始",
+          "再多一个",
+          "遮一张想一想"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看这四张数卡。数数时，可以按从小到大的顺序读。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "第一张是六。接着数一个，就到了七。"
+        },
+        {
+          "say": "七比六多一个，所以七排在六的后面。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "七后面接八，八后面接九，每往后一个都多一。"
+        },
+        {
+          "say": "读一遍，六、七、八、九。别把八和七换位置。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "如果遮住七与九之间的数，先回想七的下一个。"
+        },
+        {
+          "say": "七接着数就是八。也可以想，九的前一个数是八。"
+        }
+      ]
+    },
+    {
+      "key": "number-hop",
+      "type": "interactive",
+      "title": "沿数字路按顺序跳",
+      "page": "number-hop",
+      "widgetType": "courseware",
+      "startImage": "hop-cover",
+      "script": [
+        {
+          "say": "把小跳手送到数字路上。每次落在下一个数。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小跳手在左边起点。第一关从六开始。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "第一个台子是六。第一跳选这里，别越过它。"
+        },
+        {
+          "highlight": "#number-route"
+        },
+        {
+          "say": "从六往后数，先是七，再是八，最后是九。"
+        },
+        {
+          "say": "按住向右箭头，再按跳键。跳到六台子上。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "小跳手先落到六。下一跳要找比六多一的数。"
+        },
+        {
+          "say": "轮到你时回到起点。每次看清再跳。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "按从小到大的顺序跳。"
+        },
+        {
+          "say": "记住刚才落在哪个数。"
+        },
+        {
+          "say": "先想下一个数，再按方向和跳键。"
+        },
+        {
+          "say": "这个路线已经走到九。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hop-goal": "number-hop-14",
+        "hop-hint": "number-hop-15",
+        "hop-help": "number-hop-16",
+        "hop-praise": "number-hop-17"
+      }
+    },
+    {
+      "key": "make-eight",
+      "type": "slide",
+      "title": "六个点补到八个",
+      "template": "picture-points",
+      "data": {
+        "title": "六个点补到八个",
+        "picture": "add-two",
+        "points": [
+          "先认原有的六个",
+          "接着数七、八",
+          "再点一次检查"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这张图有两种颜色。先看橙色，再看绿色怎样补进来。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "橙色点先有六个。从上到下逐排点一次。"
+        },
+        {
+          "say": "目标要八个，还缺几个？先别猜，接着数。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "第一颗绿色点让六变七。再补一颗，七变八。"
+        },
+        {
+          "say": "数到八就停，正好补两颗，不再补第三颗。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "把两种颜色合在一起，按行一颗一颗数，最后是八。"
+        },
+        {
+          "say": "以后遇到补画，先数原有几个，再接着数到目标。"
+        }
+      ]
+    },
+    {
+      "key": "write-six-seven",
+      "type": "slide",
+      "title": "对照数卡写六和七",
+      "template": "two-columns",
+      "data": {
+        "title": "对照数卡写六和七",
+        "left": {
+          "heading": "6",
+          "body": "对照原书范例"
+        },
+        "left_picture": "write-6",
+        "right": {
+          "heading": "7",
+          "body": "用纸笔练习"
+        },
+        "right_picture": "write-7"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左边的六。下面围出一个小圈，上面弯着伸向右上。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "从图上的红点起笔，沿着箭头往左下方弯。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "继续沿箭头转一圈。写完看下面的小圈有没有收好。"
+        },
+        {
+          "say": "现在先用手指比一比，再在纸上练。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看右边的七。上面横着，斜线从右上往左下。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "从红点向右写横，到右端转向左下，笔不要离开纸。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "用纸写一遍，对照原书范字。让家人看看有没有写反。"
+        }
+      ]
+    },
+    {
+      "key": "write-eight-nine",
+      "type": "slide",
+      "title": "对照数卡写八和九",
+      "template": "two-columns",
+      "data": {
+        "title": "对照数卡写八和九",
+        "left": {
+          "heading": "8",
+          "body": "对照原书范例"
+        },
+        "left_picture": "write-8",
+        "right": {
+          "heading": "9",
+          "body": "用纸笔练习"
+        },
+        "right_picture": "write-9"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左边是八。上下各有一圈，中间收窄。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "从图上端红点向左转，再穿过中间向右下写。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "下面绕一圈，再向右上收笔。两圈连成一个八。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图从上方红点向左绕一圈，再顺右侧斜着往下。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "对照六看，九的圈在上面，六的圈在下面。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "请把九和八写在纸上，让家人看圈的位置和写的方向。"
+        }
+      ]
+    },
+    {
+      "key": "near",
+      "type": "slide",
+      "title": "数格子，看谁更近",
+      "template": "title-picture",
+      "data": {
+        "title": "数格子，看谁更近",
+        "picture": "near-learn",
+        "caption": "起点不算一步"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "红色标记在七。两个小方块谁离它近？"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "绿方块在三。沿格子从三往右走到四，是一步。"
+        },
+        {
+          "say": "再走到五、六、七，总共需要四步。起点三不算一步。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "蓝方块在九。往左到八是一步，再到七是第二步。"
+        },
+        {
+          "say": "两边用同样大的格。两步比四步少，所以蓝方块更近。"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "不能只看哪个数大。要数离目标要走几格。"
+        },
+        {
+          "say": "换个目标，两个方块谁近也可能改变。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "type": "quiz",
+      "title": "换新文具和数卡试一试",
+      "intro": [
+        "听清题意，想一想再选。"
+      ],
+      "questions": [
+        {
+          "id": "new-eight",
+          "skill": "count_quantity",
+          "question": "哪张图上正好有八块橡皮？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "逐个数第二张，最后数到八，一共有八块橡皮。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-erasers-6",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-erasers-8",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-erasers-9",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "new-order",
+          "skill": "number_order",
+          "question": "哪张图上的数卡按从小到大的顺序排好了？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "六接着是七，七接着是八，最后是九。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-order-1",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-order-2",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-order-0",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "new-add",
+          "skill": "complete_quantity",
+          "question": "先有六颗橙点。哪张图加好绿点后，一共有九颗？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "从六接着数七、八、九，需要加三颗绿点。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-add-1",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-add-2",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-add-3",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "new-near",
+          "skill": "grid_distance",
+          "question": "哪张图里的绿方块比蓝方块离红色标记更近？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二张从四到红色标记只要走一格，从八到标记要走三格。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-near-0",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-near-1",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-near-2",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "new-digit",
+          "skill": "numeral_recognition",
+          "question": "听到九，哪张是这个数？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "九的圈在上方。六的圈在下方，七没有圈。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-number-9",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-number-6",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-number-7",
+                "alt": "3号图"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "recap",
+      "type": "slide",
+      "title": "用数介绍一组自己的文具",
+      "template": "picture-points",
+      "data": {
+        "title": "用数介绍一组自己的文具",
+        "picture": "recap-desk",
+        "points": [
+          "数清楚",
+          "补够再停",
+          "回家在纸上写"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "今天我们不只认了数卡。还能把一组物品的个数说给别人。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先给自己定一个起点，接着一件一件点数。"
+        },
+        {
+          "say": "最后一个数就是总数。点图和小棒都可以帮忙记。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "需要补画时，从已有个数接着数，数到目标就停。"
+        },
+        {
+          "say": "比较远近时，两边用一样大的格，从各自的起点数步。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "用家里的文具再试一次。找六到九件同类物品。"
+        },
+        {
+          "say": "告诉家人有几件，再照课本范例在纸上练写。"
+        }
+      ]
+    }
+  ]
+}

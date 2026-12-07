@@ -1,0 +1,860 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lessonTitle": "8、9的认识",
+  "title": "8、9的认识",
+  "source": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-recognize-eight-nine-original-v4/official-notes.json",
+    "sha256": "9822e07437b0c55141eae1b347c4427b9deb6b034fadf00fd1c8e2fb39f43b4e"
+  },
+  "binding": {
+    "editionId": "smartedu-math-six-year-g1-upper-b26657ba",
+    "revisionId": "directory-00cf347683932b7178a95d16",
+    "nodeId": "0579e937-3419-4b50-a8be-c1c115ca7e14",
+    "unitId": "c49e414d-fc4c-46c0-9d9e-0cc4727bcb2b",
+    "unitTitle": "第2章  6~10数的认识和加减法",
+    "lessonTitle": "8、9的认识",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1"
+    ],
+    "slug": "qingdao-63-math-g1-upper-recognize-eight-nine-original-v4",
+    "teachingRevision": "4",
+    "officialChapterId": "0579e937-3419-4b50-a8be-c1c115ca7e14",
+    "officialMaterialId": "5473cf22-1b37-4f30-8618-edbc7c2510c7",
+    "printedPages": [
+      33,
+      34,
+      35,
+      36
+    ],
+    "publisher": "青岛出版社"
+  },
+  "lessonsCombined": [
+    "lesson_1"
+  ],
+  "objectives": [
+    "通过生活图提出数量问题；用一物对应一点的方法计数8、9，按序一个不漏，理解不同实物只要同样多即可用同一数字表示。",
+    "认读8、9，按原课件写法观察起笔、路线和收笔，用纸笔模仿；实际书写待成人观察。",
+    "用计数珠表现七添一到八、八再添一到九；指出八的相邻数，依数量和一一对应理解并使用小于、大于、等于。",
+    "分清同一排的总数与指定方向数到的第几个，先确定起点和方向，再不漏不重地数；可迁移到多行图／重复标记。",
+    "把数的认识迁移到生活物品、依数补画与比较，回家找8和9并说清是数量还是位置。"
+  ],
+  "goals": [
+    "通过生活图提出数量问题；用一物对应一点的方法计数8、9，按序一个不漏，理解不同实物只要同样多即可用同一数字表示。",
+    "认读8、9，按原课件写法观察起笔、路线和收笔，用纸笔模仿；实际书写待成人观察。",
+    "用计数珠表现七添一到八、八再添一到九；指出八的相邻数，依数量和一一对应理解并使用小于、大于、等于。",
+    "分清同一排的总数与指定方向数到的第几个，先确定起点和方向，再不漏不重地数；可迁移到多行图／重复标记。",
+    "把数的认识迁移到生活物品、依数补画与比较，回家找8和9并说清是数量还是位置。"
+  ],
+  "pages": [
+    {
+      "id": "museum-count",
+      "title": "一物对一点",
+      "action": "slide"
+    },
+    {
+      "id": "write-eight",
+      "title": "沿着路线写八",
+      "action": "slide"
+    },
+    {
+      "id": "write-nine",
+      "title": "沿着路线写九",
+      "action": "slide"
+    },
+    {
+      "id": "bead-neighbors",
+      "title": "添一颗，找到邻数",
+      "action": "slide"
+    },
+    {
+      "id": "compare-sides",
+      "title": "把两边排齐再比较",
+      "action": "slide"
+    },
+    {
+      "id": "ordered-trail",
+      "title": "九个和第九个",
+      "action": "slide"
+    },
+    {
+      "id": "pattern-count",
+      "title": "按行数和找位置",
+      "action": "slide"
+    },
+    {
+      "id": "fill-and-check",
+      "title": "接着画，再比较",
+      "action": "slide"
+    },
+    {
+      "id": "number-depot",
+      "title": "把点卡送到数牌旁",
+      "action": "interactive"
+    },
+    {
+      "id": "compare-trail",
+      "title": "小蛇比较数量",
+      "action": "interactive"
+    },
+    {
+      "id": "picture-check",
+      "title": "看图做小检查",
+      "action": "quiz"
+    }
+  ],
+  "afterClassExercise": [
+    "找一组8件或9件的生活物品，按顺序数给家人看。",
+    "纸上各练写三次8和9，由家人观察。"
+  ],
+  "games": [
+    {
+      "page": "number-depot",
+      "template": "sortingDepot",
+      "version": 1,
+      "knowledgeRule": "classification",
+      "levels": 3,
+      "entryPoint": "K.gameTemplates.sortingDepot",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "compare-trail",
+      "template": "compareSnake",
+      "version": 1,
+      "knowledgeRule": "comparison",
+      "levels": 3,
+      "entryPoint": "K.gameTemplates.compareSnake",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "pictureQuiz": [
+    "工具板混合方头圆头，只数九方头，C。",
+    "原创九个有标记的位置，从左数第八画的是三角形，A。",
+    "上下对齐的托板上九下七，选9>7，B。",
+    "9号出发，沿反方向经过8、7，不把起点计为经过，A。"
+  ],
+  "criticalVisualChecks": [
+    {
+      "id": "snake-teacher-result-nine",
+      "sceneId": "scene-compare-trail",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.35259433962264153,
+        0.07861635220125786,
+        0.06839622641509434,
+        0.14675052410901468
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          62,
+          52
+        ],
+        "tolerance": 8
+      },
+      "minimum": {
+        "width": 9,
+        "height": 12,
+        "area": 68
+      },
+      "baseline": {
+        "path": "visual-baselines/snake-teacher-result-nine.png",
+        "sha256": "b81fe1b81ec353a455859b3cf6edeb309a79c1148a7643e707e186acea71fa65",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      },
+      "actionId": "compare-trail-8",
+      "speechActionId": "compare-trail-9"
+    },
+    {
+      "id": "snake-teacher-result-greater",
+      "sceneId": "scene-compare-trail",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.43278301886792453,
+        0.0870020964360587,
+        0.06367924528301887,
+        0.12159329140461216
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          62,
+          52
+        ],
+        "tolerance": 8
+      },
+      "minimum": {
+        "width": 8,
+        "height": 8,
+        "area": 32
+      },
+      "baseline": {
+        "path": "visual-baselines/snake-teacher-result-greater.png",
+        "sha256": "19c78230ccc1eef83bb86ca7ce7b41722f758eb65ed07c130ae27d29a5a9f573",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      },
+      "actionId": "compare-trail-8",
+      "speechActionId": "compare-trail-9"
+    },
+    {
+      "id": "snake-teacher-result-eight",
+      "sceneId": "scene-compare-trail",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.4988207547169811,
+        0.07023060796645703,
+        0.07311320754716981,
+        0.15513626834381553
+      ],
+      "colorCore": {
+        "rgb": [
+          32,
+          62,
+          52
+        ],
+        "tolerance": 8
+      },
+      "minimum": {
+        "width": 9,
+        "height": 12,
+        "area": 69
+      },
+      "baseline": {
+        "path": "visual-baselines/snake-teacher-result-eight.png",
+        "sha256": "755f8165360b622c10f7a7649c4cff27d3d7cd4e5ccd947d897b5275755ac820",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      },
+      "actionId": "compare-trail-8",
+      "speechActionId": "compare-trail-9"
+    },
+    {
+      "id": "snake-level-complete-nine",
+      "sceneId": "scene-compare-trail",
+      "phase": "level-complete",
+      "targetId": "gm",
+      "region": [
+        0.35259433962264153,
+        0.07861635220125786,
+        0.06839622641509434,
+        0.14675052410901468
+      ],
+      "colorCore": {
+        "rgb": [
+          28,
+          52,
+          43
+        ],
+        "tolerance": 8
+      },
+      "minimum": {
+        "width": 9,
+        "height": 12,
+        "area": 68
+      },
+      "baseline": {
+        "path": "visual-baselines/snake-level-complete-nine.png",
+        "sha256": "36c10481bc1646950a14811adf6bf5d1ce16b7201b8d99b540c1fc6ae48a216d",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "snake-level-complete-greater",
+      "sceneId": "scene-compare-trail",
+      "phase": "level-complete",
+      "targetId": "gm",
+      "region": [
+        0.43278301886792453,
+        0.0870020964360587,
+        0.06367924528301887,
+        0.12159329140461216
+      ],
+      "colorCore": {
+        "rgb": [
+          28,
+          52,
+          43
+        ],
+        "tolerance": 8
+      },
+      "minimum": {
+        "width": 8,
+        "height": 8,
+        "area": 32
+      },
+      "baseline": {
+        "path": "visual-baselines/snake-level-complete-greater.png",
+        "sha256": "5b4caef40aedf772d31854fc90f5b8379550e2ade73d875de3cb098865084642",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "snake-level-complete-eight",
+      "sceneId": "scene-compare-trail",
+      "phase": "level-complete",
+      "targetId": "gm",
+      "region": [
+        0.4988207547169811,
+        0.07023060796645703,
+        0.07311320754716981,
+        0.15513626834381553
+      ],
+      "colorCore": {
+        "rgb": [
+          28,
+          52,
+          43
+        ],
+        "tolerance": 8
+      },
+      "minimum": {
+        "width": 9,
+        "height": 12,
+        "area": 69
+      },
+      "baseline": {
+        "path": "visual-baselines/snake-level-complete-eight.png",
+        "sha256": "b8b1940ff2734ffd006561d8723fc4747e257a30a5dc4d6439cb31aa420d984f",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-eight-dot-1",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.027122641509433963,
+        0.3553459119496855,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          179,
+          84,
+          48
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-eight-dot-1.png",
+        "sha256": "d79eec2df6c73b6421bab39dfe5b41d4d4061feb92534dbe7098d6590177c16c",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-eight-dot-2",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.06485849056603774,
+        0.3553459119496855,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          179,
+          84,
+          48
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-eight-dot-2.png",
+        "sha256": "109e659f27634bb088a43365158171cd62790bbf47f055f1a2f5a0f64e5a8694",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-eight-dot-3",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.10259433962264151,
+        0.3553459119496855,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          179,
+          84,
+          48
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-eight-dot-3.png",
+        "sha256": "25c057fa37ff2529b0504e715b457024a1dc030594760be7ed59ae2b4387809a",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-eight-dot-4",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.027122641509433963,
+        0.4056603773584906,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          179,
+          84,
+          48
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-eight-dot-4.png",
+        "sha256": "a41fe5a1741a1906d19d8ec65a96eb62ddd14f71286ceb5ddae94bde1794409f",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-eight-dot-5",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.06485849056603774,
+        0.4056603773584906,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          179,
+          84,
+          48
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-eight-dot-5.png",
+        "sha256": "1c6e6beef3dc88df1ceebe25d7f3be323dfbd5dbdd8371f97faec86a1d93a9ef",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-eight-dot-6",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.10259433962264151,
+        0.4056603773584906,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          179,
+          84,
+          48
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-eight-dot-6.png",
+        "sha256": "a4868a847b8dfb958cac656f57397732a00a96e2b1aa42afeef5ebb5e1f9b3c2",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-eight-dot-7",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.027122641509433963,
+        0.4643605870020964,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          179,
+          84,
+          48
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-eight-dot-7.png",
+        "sha256": "9f137db2f624c122d1b635c9b725d12f34d2a08d8c705e198b8997502c67b22b",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-eight-dot-8",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.06485849056603774,
+        0.4643605870020964,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          179,
+          84,
+          48
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-eight-dot-8.png",
+        "sha256": "716c5720b27e5239f31dac63594dd0be22d4ece99ae5adcee8c08a11f77e6939",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-nine-dot-1",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.8714622641509434,
+        0.3553459119496855,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          104,
+          133
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-nine-dot-1.png",
+        "sha256": "8bc2e5b21ff96d2e81009cffb7e7c1300b2fc88e2bc81eb75dc9475b22f64d4e",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-nine-dot-2",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.9044811320754716,
+        0.3553459119496855,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          104,
+          133
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-nine-dot-2.png",
+        "sha256": "bf2682b214170b6c07cd1baba4839cc7e59bb0c126485c373fda1702ff396548",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-nine-dot-3",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.9422169811320755,
+        0.3553459119496855,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          104,
+          133
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-nine-dot-3.png",
+        "sha256": "72a80d6e60f54c8b0783c70cd3d71f0d46e298cb09f6ba2011e81c2248403f01",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-nine-dot-4",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.8714622641509434,
+        0.4056603773584906,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          104,
+          133
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-nine-dot-4.png",
+        "sha256": "d9e30f58fb314ef4dc6c6264f1a0a619a1e8866c77cce7c71e5a30c3d01db01d",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-nine-dot-5",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.9044811320754716,
+        0.4056603773584906,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          104,
+          133
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-nine-dot-5.png",
+        "sha256": "d8d9abc59ba1d460c07931995a249d0e7e61ad44a50e4c448b5431f3aec58275",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-nine-dot-6",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.9422169811320755,
+        0.4056603773584906,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          104,
+          133
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-nine-dot-6.png",
+        "sha256": "b296b11adecb22eb334661ff76010b5156bb1a8399c89cb95d5d2535bfe2dcfa",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-nine-dot-7",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.8714622641509434,
+        0.4643605870020964,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          104,
+          133
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-nine-dot-7.png",
+        "sha256": "846722f021555beb64fc7431a228ede8a256337185763008b9b8f63ad3471bc2",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-nine-dot-8",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.9044811320754716,
+        0.4643605870020964,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          104,
+          133
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-nine-dot-8.png",
+        "sha256": "8db1ef70c6d6a02cc6f799bc792c8dd975654293f8667d36e800abc447e4d08e",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    },
+    {
+      "id": "depot-nine-dot-9",
+      "sceneId": "scene-number-depot",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.9422169811320755,
+        0.4643605870020964,
+        0.03537735849056604,
+        0.06289308176100629
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          104,
+          133
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/depot-nine-dot-9.png",
+        "sha256": "4fe696a06dd3daf91d03acbc56641759ab9b39998e5ee3ec9ecf7ccf82acf1b4",
+        "approved": true,
+        "reviewedBy": "snow_painters"
+      }
+    }
+  ]
+}

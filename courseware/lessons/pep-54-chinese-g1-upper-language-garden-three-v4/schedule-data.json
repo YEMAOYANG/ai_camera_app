@@ -1,0 +1,96 @@
+{
+  "schedule": {
+    "days": [
+      "周一",
+      "周二",
+      "周三",
+      "周四",
+      "周五"
+    ],
+    "rows": [
+      {
+        "id": "am1",
+        "label": "上午第一节",
+        "subjects": [
+          "chinese",
+          "math",
+          "art",
+          "pe",
+          "music"
+        ]
+      },
+      {
+        "id": "am2",
+        "label": "上午第二节",
+        "subjects": [
+          "pe",
+          "chinese",
+          "math",
+          "music",
+          "art"
+        ]
+      },
+      {
+        "id": "pm1",
+        "label": "下午第一节",
+        "subjects": [
+          "art",
+          "music",
+          "pe",
+          "chinese",
+          "math"
+        ]
+      }
+    ],
+    "subjects": {
+      "chinese": "打开的书和铅笔",
+      "math": "计数用具与数字卡",
+      "art": "画笔和调色盘",
+      "pe": "足球和跑步的小朋友",
+      "music": "孩子敲手鼓"
+    }
+  },
+  "routeCaseTargets": [
+    [
+      {
+        "day": "周二",
+        "row": "am1",
+        "answerSubject": "math"
+      },
+      {
+        "day": "周四",
+        "row": "am1",
+        "answerSubject": "pe"
+      }
+    ],
+    [
+      {
+        "day": "周三",
+        "row": "am2",
+        "answerSubject": "math"
+      },
+      {
+        "day": "周一",
+        "row": "pm1",
+        "answerSubject": "art"
+      }
+    ],
+    [
+      {
+        "day": "周四",
+        "row": "am2",
+        "answerSubject": "music"
+      },
+      {
+        "day": "周五",
+        "row": "pm1",
+        "answerSubject": "math"
+      },
+      {
+        "day": "周三",
+        "row": "am1",
+        "answerSubject": "art"
+      }
+    ]
+  ]
+}

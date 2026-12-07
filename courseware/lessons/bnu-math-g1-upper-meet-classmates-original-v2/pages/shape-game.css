@@ -1,0 +1,13 @@
+.meet-compact-rail, #meet-shape-wires {
+  position: fixed;
+  pointer-events: none;
+  z-index: 4;
+}
+.meet-compact-rail {
+  left: 50%;
+  top: 2px;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 46px;
+}
+#meet-shape-wires { inset: 0; }

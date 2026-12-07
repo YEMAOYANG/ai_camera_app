@@ -1,0 +1,40 @@
+{
+  "status": "audio_unsubmitted-no-verified-source",
+  "requiredAuthenticInitials": [
+    "z",
+    "zh",
+    "c",
+    "ch",
+    "s",
+    "sh"
+  ],
+  "requiresDistinctControl": [
+    "须标准普通话发音，清楚比较舌尖前与舌尖后。",
+    "成组短声母录音须明确是否送气、塞擦或擦音、是否夹入整韵母。",
+    "字母名称或整个音节不能代替孤立声母。",
+    "需有 WAV 原始授权、各段哈希、 及分别听辨和盲听。"
+  ],
+  "extraStudentClips": {
+    "p07:real-initial": "真实普通话 sh 独立重录，与游戏示范不同 take",
+    "p07:motion": "先播刷牙动作词，再等孩子选图。"
+  },
+  "visualOpen": [
+    "六个词语配图全部待原创，意义和视觉可识别性尚未核。",
+    "课程表需要与真实孩子最小宽度一同实测。",
+    "课表数字、动物数量、形状和词组的精确数字用代码，插画另做。"
+  ],
+  "waivers": [],
+  "deterministicArtRequirements": {
+    "coded-class-table": "Use the exact 5×3 table in schedule-data.json. Printed grid and every coordinate. The subject icons need true visual meaning and must match the delivery cards.",
+    "coded-quiz-table-*": "Use one separate new timetable for all three options. Wednesday first afternoon period is music; display inline as required and test it with covered non-target text.",
+    "coded-strokes-wu-xia": "Use official p42 writing order and four geometry stages; preserve hands-on evidence as pending.",
+    "count-landscape": "Place all objects by explicit code list for a future fixed count, independently of decorative background.",
+    "coded-quiz-count-*": "Three alternatives use pigeon/flower counts 3/5, 5/3, 4/5. Positions and quantities only from deterministic code.",
+    "phrase-1": "Reuse two occurrences of the same approved cup crop at the same size for a true comparison.",
+    "phrase-2": "One pupil maintains one activity, no text or precise count needed.",
+    "phrase-3": "The target object appears exactly once, code positions the other same-family objects.",
+    "phrase-4": "Represent an original stylized story silhouette. Code places three head silhouettes and six arms. No prompt-generated number claims.",
+    "phrase-5": "Use several visibly different colors on meaningful daily objects. The expression does not assert exactly five or six.",
+    "phrase-6": "Suitable drawing of a fully completed real activity. The expression does not assert an exact count of ten."
+  }
+}

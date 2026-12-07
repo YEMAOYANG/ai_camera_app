@@ -1,0 +1,28 @@
+.egg-detail-rail[hidden] { display: none; }
+.egg-detail-rail {
+  position: fixed;
+  display: flex;
+  z-index: 4;
+  box-sizing: border-box;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  border: 1px solid #816c4c;
+  border-radius: 6px;
+  background: #fff3d6;
+}
+.egg-detail-rail img, .egg-detail-slot {
+  box-sizing: border-box;
+  display: block;
+  flex: 0 0 auto;
+  width: 15px;
+  height: 20px;
+  object-fit: contain;
+}
+.egg-detail-slot {
+  border: 1px dashed #65462d;
+  border-radius: 7px;
+  background: #fffdf5;
+}
+.egg-detail-rail.egg-number-rail img { width: 39px; height: 39px; }

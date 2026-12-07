@@ -1,0 +1,1073 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "认识加法",
+  "grade": 1,
+  "description": "把两份合起来，读写并计算5以内的加法。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "teacher-math",
+      "color": "#E8A22F",
+      "persona": "让每个数都对应手边看得见的物体或数轴走过的一步。"
+    }
+  },
+  "images": {
+    "dots-1": {
+      "file": "assets/dots-1.png"
+    },
+    "dots-2": {
+      "file": "assets/dots-2.png"
+    },
+    "dots-3": {
+      "file": "assets/dots-3.png"
+    },
+    "dots-4": {
+      "file": "assets/dots-4.png"
+    },
+    "dots-5": {
+      "file": "assets/dots-5.png"
+    },
+    "fruit-cart": {
+      "file": "assets/fruit-cart.png"
+    },
+    "fruit-start": {
+      "file": "assets/fruit-start.png"
+    },
+    "fruit-total": {
+      "file": "assets/fruit-total.png"
+    },
+    "group-by-color": {
+      "file": "assets/group-by-color.png"
+    },
+    "group-mat": {
+      "file": "assets/group-mat.png"
+    },
+    "line-four-one": {
+      "file": "assets/line-four-one.png"
+    },
+    "line-one-three": {
+      "file": "assets/line-one-three.png"
+    },
+    "line-two-one": {
+      "file": "assets/line-two-one.png"
+    },
+    "line-two-three": {
+      "file": "assets/line-two-three.png"
+    },
+    "number-1": {
+      "file": "assets/number-1.png"
+    },
+    "number-2": {
+      "file": "assets/number-2.png"
+    },
+    "number-3": {
+      "file": "assets/number-3.png"
+    },
+    "orchard-background": {
+      "file": "assets/orchard-background.png"
+    },
+    "quiz-add-symbol": {
+      "file": "assets/quiz-add-symbol.png"
+    },
+    "quiz-first-second": {
+      "file": "assets/quiz-first-second.png"
+    },
+    "quiz-formula-1-4": {
+      "file": "assets/quiz-formula-1-4.png"
+    },
+    "quiz-formula-2-2": {
+      "file": "assets/quiz-formula-2-2.png"
+    },
+    "quiz-formula-3-1": {
+      "file": "assets/quiz-formula-3-1.png"
+    },
+    "quiz-hop-one-four": {
+      "file": "assets/quiz-hop-one-four.png"
+    },
+    "quiz-hop-one-two-false": {
+      "file": "assets/quiz-hop-one-two-false.png"
+    },
+    "quiz-hop-two-three-false": {
+      "file": "assets/quiz-hop-two-three-false.png"
+    },
+    "quiz-two-single": {
+      "file": "assets/quiz-two-single.png"
+    },
+    "single-fruit": {
+      "file": "assets/single-fruit.png"
+    },
+    "sum-add": {
+      "file": "assets/sum-add.png"
+    },
+    "sum-plus": {
+      "file": "assets/sum-plus.png"
+    },
+    "sum-start": {
+      "file": "assets/sum-start.png"
+    },
+    "sum-total": {
+      "file": "assets/sum-total.png"
+    },
+    "symbol-equal": {
+      "file": "assets/symbol-equal.png"
+    },
+    "symbol-higher": {
+      "file": "assets/symbol-higher.png"
+    },
+    "symbol-plus": {
+      "file": "assets/symbol-plus.png"
+    },
+    "tile-background": {
+      "file": "assets/tile-background.png"
+    },
+    "story-fruit": {
+      "file": "assets/story-fruit.png"
+    },
+    "story-building": {
+      "file": "assets/story-building.png"
+    },
+    "quiz-parts-0": {
+      "file": "assets/quiz-parts-0.png"
+    },
+    "quiz-parts-1": {
+      "file": "assets/quiz-parts-1.png"
+    },
+    "quiz-parts-2": {
+      "file": "assets/quiz-parts-2.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "fruit",
+      "title": "托盘里一共几个水果？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "托盘里一共几个水果？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "fruit-start",
+        "right_picture": "fruit-total",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图托盘里已经有水果。一个格放一个。"
+        },
+        {
+          "say": "先数盘里原有的水果，一、二。"
+        },
+        {
+          "say": "盘外这一个还没放进去，先不算在盘里。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图，原来两个还在，这一个放进第三格。"
+        },
+        {
+          "say": "从头一个一个数，一、二、三。一起有三个。"
+        },
+        {
+          "say": "两个添上一个，也可以说成把两部分合起来。"
+        }
+      ]
+    },
+    {
+      "key": "name-parts",
+      "title": "加号把哪两部分合起来？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "加号把哪两部分合起来？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "sum-start",
+        "right_picture": "sum-add",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图把水果换成方块，一个方块只代表一个水果。"
+        },
+        {
+          "say": "蓝色这一组有两块。亮框里的二记原来的两个。"
+        },
+        {
+          "say": "这个二，是加号前面的加数。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图亮框移到加号后面的一。它表示添的那一个。"
+        },
+        {
+          "say": "这一也是加数。现在算的是两个部分合起来有多少。"
+        },
+        {
+          "say": "两个加数对应两组方块，每个方块只算一次。"
+        }
+      ]
+    },
+    {
+      "key": "name-result",
+      "title": "怎么读这个算式？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "怎么读这个算式？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "sum-plus",
+        "right_picture": "sum-total",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左图的十字形，这是加号。"
+        },
+        {
+          "say": "前面是原来的二，后面是添的一。"
+        },
+        {
+          "say": "把两份合起来，二加一。先说到这里。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看右图，亮框圈了最后的三。"
+        },
+        {
+          "say": "三是计算结果，叫作和。等号表示两边的数量相等。"
+        },
+        {
+          "say": "连着读，二加一等于三。三就是全部水果的个数。"
+        }
+      ]
+    },
+    {
+      "key": "tile",
+      "title": "落下点块，拼成指定总数",
+      "type": "interactive",
+      "page": "tile",
+      "startImage": "tile-background",
+      "widgetType": "phaser",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#tile-guide"
+        },
+        {
+          "say": "看上边粗框的三个点。这是这次要凑出的总数。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "我要让落下的一点块挨着底下的两点块。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "用方向键把方块移到邻格，再按落下。看我做一次。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "一点和两点合起来是三。配对的两块已经离开棋盘。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "现在换一组新点块交给你，先数目标，再移块。"
+        },
+        {
+          "say": "如果拼得不合目标，先数两块合在一起有几点。"
+        },
+        {
+          "say": "每块先单独数，再想两块合起来有几点。"
+        },
+        {
+          "say": "凑错了，先看粗框里要凑的总数。"
+        },
+        {
+          "say": "这两块合起来正好是指定的点数。"
+        }
+      ],
+      "gameAudio": {
+        "hint": "tile-13",
+        "help": "tile-14",
+        "praise": "tile-15"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "count-on",
+      "title": "接着数，从哪里出发？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "接着数，从哪里出发？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "line-two-one",
+        "right_picture": "line-two-three",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图蓝点在二，先站在二上。添一个要迈几步？"
+        },
+        {
+          "say": "从二向右跳一格，嘴里接着念三。"
+        },
+        {
+          "say": "起点二已经知道了，所以第一步念三，不念二。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图还是站在二，这回添三个。看图上有三道弧。"
+        },
+        {
+          "say": "每迈一格，念下一个数：三、四、五。"
+        },
+        {
+          "say": "比左图多走两格，所以三步到五。二加三得五。"
+        }
+      ]
+    },
+    {
+      "key": "start-vs-step",
+      "title": "还是三步，为什么到得不同？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "还是三步，为什么到得不同？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "line-one-three",
+        "right_picture": "line-two-three",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "两幅图都有三道弧。先看左图的蓝点。"
+        },
+        {
+          "say": "这次从一开始。第一步到二，第二步到三。"
+        },
+        {
+          "say": "第三步到四。所以一加三得到四。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图从二开始。每道弧仍跨一格，也走三步。"
+        },
+        {
+          "say": "这回依次走到三、四、五。二加三得五。"
+        },
+        {
+          "say": "添的数量一样，起点不一样，结果也会变。"
+        }
+      ]
+    },
+    {
+      "key": "next-number",
+      "title": "都添一个，各到哪里？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "都添一个，各到哪里？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "line-two-one",
+        "right_picture": "line-four-one",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "想一想，只添一个，在数线上要走几步？"
+        },
+        {
+          "say": "看左图，从二出发。跨一格到三。"
+        },
+        {
+          "say": "所以二添一到三。三是二的下一个数。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图蓝点在四，这回也只走一步。"
+        },
+        {
+          "say": "四右边紧挨着五，所以四添一到五。"
+        },
+        {
+          "say": "添一只走一格，到原来那个数的下一个数。"
+        }
+      ]
+    },
+    {
+      "key": "harvest",
+      "title": "接住果串，凑齐两篮",
+      "type": "interactive",
+      "page": "harvest",
+      "startImage": "orchard-background",
+      "widgetType": "phaser",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#harvest-guide"
+        },
+        {
+          "say": "上面两边的空圈是篮位，中间实心点记这串果子。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小车要接住三个果子。左篮有三个空位，装得下。"
+        },
+        {
+          "highlight": "#harvest-guide"
+        },
+        {
+          "say": "接下来小车会移到果串下方，用左篮接。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "上方左篮三个空位已填满，右篮还有空位。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "现在换了篮位。你先数，按换篮键可以换边。"
+        },
+        {
+          "say": "如果当前篮放不下，先看空位，再换另一个篮。"
+        },
+        {
+          "say": "先看下来的果串，再看哪边空位够。"
+        },
+        {
+          "say": "先数篮里的空位。用换篮键选空位够的一边。"
+        },
+        {
+          "say": "这一串接进篮里了。"
+        }
+      ],
+      "gameAudio": {
+        "hint": "harvest-13",
+        "help": "harvest-14",
+        "praise": "harvest-15"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "two-views",
+      "title": "同样的五枚圆片，可以怎样分？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "同样的五枚圆片，可以怎样分？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "group-mat",
+        "right_picture": "group-by-color",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "两张图的圆片都没搬动。先看左图下方两条线。"
+        },
+        {
+          "say": "左面长线连前四枚，右面短线单独连末尾一枚。"
+        },
+        {
+          "say": "按位置分，四枚和一枚合起来，四加一得五。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "看右图，蓝线在上，橙线在下。换一种分法。"
+        },
+        {
+          "say": "蓝线连全体两枚蓝片，橙线连全体三枚橙片。"
+        },
+        {
+          "say": "按颜色分是二加三，还是五枚，每一枚只进一组。"
+        }
+      ]
+    },
+    {
+      "key": "new-story",
+      "title": "给一道算式想一个故事",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "给一道算式想一个故事",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "story-fruit",
+        "right_picture": "story-building",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图用两个框分别放水果。先数蓝框，再数橙框。"
+        },
+        {
+          "say": "想象把三枚水果和两枚水果都装进同一个袋子。"
+        },
+        {
+          "say": "只问一共有几枚，所以三加二，合起来五枚。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图是搭积木。蓝框原有四块，橙框还可以添一块。"
+        },
+        {
+          "say": "把那一块也用上，总共五块。四加一等于五。"
+        },
+        {
+          "say": "题材能换，但两部分数的是同一种单位。"
+        }
+      ]
+    },
+    {
+      "key": "recap",
+      "title": "见到“合起来”，我们怎么做？",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "见到“合起来”，我们怎么做？",
+        "left": {
+          "heading": "左图",
+          "body": "看图"
+        },
+        "right": {
+          "heading": "右图",
+          "body": "看图"
+        },
+        "left_picture": "fruit-total",
+        "right_picture": "line-two-three",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                32,
+                183,
+                455,
+                219
+              ]
+            },
+            "right-picture": {
+              "box": [
+                513,
+                183,
+                455,
+                219
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "左图是水果盘。原来的两个和新添的一个要合起来。"
+        },
+        {
+          "say": "每个水果只点一次，它们合在一起一共三个。"
+        },
+        {
+          "say": "加号两边写两部分，等号后面写总数。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右图用数线。蓝点是二，代表已经有的部分。"
+        },
+        {
+          "say": "接着走几格，看另一个加数。这张图再走三格。"
+        },
+        {
+          "say": "回家用小方块摆一次，再说清起点、步数和最后的和。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "title": "看图试一试",
+      "type": "quiz",
+      "intro": [
+        "先听清要找什么，再看图。"
+      ],
+      "questions": [
+        {
+          "id": "parts-to-sum",
+          "question": "哪张算式先写上排的片数，再加下排的片数？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-formula-2-2",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-formula-3-1",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-formula-1-4",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "上排三片，下排一片。三添一合起来是四片。",
+          "skill": "从两份数量列加法",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-first-second",
+            "alt": "本题图卡"
+          }
+        },
+        {
+          "id": "two-ones",
+          "question": "把图中两排合起来，一共有几片？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "number-3",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "number-1",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "number-2",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "上面一片，下面一片，逐个数就是两片。",
+          "skill": "逐一点数两部分的总数",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-two-single",
+            "alt": "本题图卡"
+          }
+        },
+        {
+          "id": "four-hops",
+          "question": "从一出发，接着数四个数。哪张图画对了？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-hop-one-four",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-hop-two-three-false",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-hop-one-two-false",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "从一处向右共跨四格，依次到二、三、四、五。",
+          "skill": "根据起点和步数接着数"
+        },
+        {
+          "id": "which-symbol",
+          "question": "先看两组方块。算合起来的总数，空框放哪个符号？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "symbol-higher",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "symbol-plus",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "symbol-equal",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "两组各有两片，是合成四片。两个加数之间要放加号。",
+          "skill": "认识连接两部分的加号",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-add-symbol",
+            "alt": "本题图卡"
+          }
+        },
+        {
+          "id": "find-addends",
+          "question": "哪张图圈出了加号前后两个加数？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-parts-0",
+                "alt": "本题图卡"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-parts-1",
+                "alt": "本题图卡"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-parts-2",
+                "alt": "本题图卡"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "三和一是合起来的两个部分。等号后面的四是和，不是加数。",
+          "skill": "辨认两个加数和计算结果"
+        }
+      ]
+    }
+  ]
+}

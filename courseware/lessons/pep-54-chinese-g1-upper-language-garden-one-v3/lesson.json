@@ -1,0 +1,963 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "语文园地一",
+  "description": "看图数雪花、比字、写字，读鹅和窗花，听指令按顺序做。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "带孩子用图和声音一步步观察的老师。"
+    }
+  },
+  "images": {
+    "snow-reeds": {
+      "file": "assets/snow-reeds.png"
+    },
+    "snow-6": {
+      "file": "assets/snow-6.png"
+    },
+    "snow-7": {
+      "file": "assets/snow-7.png"
+    },
+    "snow-8": {
+      "file": "assets/snow-8.png"
+    },
+    "snow-9": {
+      "file": "assets/snow-9.png"
+    },
+    "snow-10": {
+      "file": "assets/snow-10.png"
+    },
+    "snow-number-strip": {
+      "file": "assets/snow-number-strip.png"
+    },
+    "shape-pairs": {
+      "file": "assets/shape-pairs.png"
+    },
+    "writing-posture": {
+      "file": "assets/writing-posture.png"
+    },
+    "writing-rules": {
+      "file": "assets/writing-rules.png"
+    },
+    "four-writing-models": {
+      "file": "assets/four-writing-models.png"
+    },
+    "goose-pond": {
+      "file": "assets/goose-pond.png"
+    },
+    "command-two-steps": {
+      "file": "assets/command-two-steps.png"
+    },
+    "bubbles-boat": {
+      "file": "assets/bubbles-boat.png"
+    },
+    "post-van": {
+      "file": "assets/post-van.png"
+    },
+    "pencil": {
+      "file": "assets/pencil.png"
+    },
+    "book": {
+      "file": "assets/book.png"
+    },
+    "ruler": {
+      "file": "assets/ruler.png"
+    },
+    "pencilcase": {
+      "file": "assets/pencilcase.png"
+    },
+    "shelf": {
+      "file": "assets/shelf.png"
+    },
+    "tray": {
+      "file": "assets/tray.png"
+    },
+    "grandma-window": {
+      "file": "assets/grandma-window.png"
+    },
+    "paper-fish": {
+      "file": "assets/paper-fish.png"
+    },
+    "paper-magpie": {
+      "file": "assets/paper-magpie.png"
+    },
+    "paper-hen": {
+      "file": "assets/paper-hen.png"
+    },
+    "goose-paddle": {
+      "file": "assets/goose-paddle.png"
+    },
+    "goose-bank": {
+      "file": "assets/goose-bank.png"
+    },
+    "goose-nest": {
+      "file": "assets/goose-nest.png"
+    },
+    "beads-6": {
+      "file": "assets/beads-6.png"
+    },
+    "beads-7": {
+      "file": "assets/beads-7.png"
+    },
+    "beads-8": {
+      "file": "assets/beads-8.png"
+    },
+    "glyph-ri": {
+      "file": "assets/glyph-ri.png"
+    },
+    "glyph-mu": {
+      "file": "assets/glyph-mu.png"
+    },
+    "glyph-tian": {
+      "file": "assets/glyph-tian.png"
+    },
+    "field-inside": {
+      "file": "assets/field-inside.png"
+    },
+    "stroke-across": {
+      "file": "assets/stroke-across.png"
+    },
+    "stroke-down": {
+      "file": "assets/stroke-down.png"
+    },
+    "stroke-slant": {
+      "file": "assets/stroke-slant.png"
+    },
+    "order-correct": {
+      "file": "assets/order-correct.png"
+    },
+    "order-reverse": {
+      "file": "assets/order-reverse.png"
+    },
+    "order-other": {
+      "file": "assets/order-other.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "猜猜飘来的是什么",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "猜猜飘来的是什么",
+        "picture": "snow-reeds",
+        "caption": "看看样子，再找谜语里的线索"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "冬天的芦苇边，天上飞来许多小片片。你猜是什么？"
+        },
+        {
+          "say": "先看那些小片片，白白的，有些在空中飘。"
+        },
+        {
+          "say": "再看芦苇前的地面，白色已经铺出一块。"
+        },
+        {
+          "say": "谜语说这些片片越数越多，最后一下子数不清。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "如果是纸片，落在芦苇上，常常还看得出一整片。"
+        },
+        {
+          "say": "雪花又轻又白，挨在一起就难分出哪一小片了。"
+        },
+        {
+          "say": "两条线索合在一起，原来猜的是雪花。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "每一片只数一次",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "每一片只数一次",
+        "picture": "snow-number-strip",
+        "caption": "数目和数词能够一一对应"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "雪花在图上挤成几堆。怎么数才不会漏掉？"
+        },
+        {
+          "say": "先从左边第一片起，按图上的顺序指过去。"
+        },
+        {
+          "say": "我来数，第一排三片，接着第二排也有三片。"
+        },
+        {
+          "say": "数到最后一片正好是六。这堆就有六片。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "看第二格。在这六片旁添一片，手再往后指一下，数到七。"
+        },
+        {
+          "say": "接下来每次各添一片，先变八，再变九，最后变十。"
+        },
+        {
+          "say": "再重新指一次。一朵一朵走过去，别回头重复数。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "听数词，追雪花图卡",
+      "type": "interactive",
+      "startImage": "snow-reeds",
+      "page": "snow-count-bubbles",
+      "widgetType": "snow-count-bubbles",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先听清要几片。听见六，我就把图上的雪花逐个数一遍。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "手指点左右箭头，带小船沿着下面移动。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "对准刚刚数好的图卡，再按圆圈按钮吹泡泡。"
+        },
+        {
+          "say": "如果图卡在移动，就等船移到图卡前面再吹。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "用最后数到的数来比，别只看哪个图卡更大。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你。先听数词，按顺序数完，再开船瞄准。"
+        },
+        {
+          "say": "遇到两张差一片的卡，慢下来重新数一次。"
+        },
+        {
+          "say": "找有六片雪花的图。"
+        },
+        {
+          "say": "找有七片雪花的图。"
+        },
+        {
+          "say": "找有八片雪花的图。"
+        },
+        {
+          "say": "找有九片雪花的图。"
+        },
+        {
+          "say": "找有十片雪花的图。"
+        },
+        {
+          "say": "停一下，先听清老师说的数。"
+        },
+        {
+          "say": "每片数一次。慢一点，再对准图。"
+        },
+        {
+          "say": "听到的数和图里数到的片数相合。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "count-six": "p03-14",
+        "count-seven": "p03-15",
+        "count-eight": "p03-16",
+        "count-nine": "p03-17",
+        "count-ten": "p03-18",
+        "count-hint": "p03-19",
+        "count-help": "p03-20",
+        "count-praise": "p03-21"
+      }
+    },
+    {
+      "key": "p04",
+      "title": "三对字，哪里不一样",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "三对字，哪里不一样",
+        "picture": "shape-pairs",
+        "points": [
+          "人和天：先看上面",
+          "口和田：再看框里面",
+          "日和目：数里面的横"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这几对字很像。有的地方一样，有的地方多几笔。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "人像两条斜线分开。天在撇捺之外，上面还有两横。"
+        },
+        {
+          "say": "用眼睛先找上面，再认人和天，不要只看下面的斜笔。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "口和田都有方框。口里面空着，田里面有交叉的线。"
+        },
+        {
+          "say": "就像同样两扇窗，一扇没有格，一扇里面分了格。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "日和目也都是框。日中间一横，目中间有两横。"
+        },
+        {
+          "say": "遇到很像的字，先指出里面有几条，再说是哪一个。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "title": "写字先坐好，再看笔顺",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "写字先坐好，再看笔顺",
+        "left": {
+          "heading": "坐姿和握笔",
+          "body": "坐端正，握好笔。"
+        },
+        "left_picture": "writing-posture",
+        "right": {
+          "heading": "先看顺序",
+          "body": "先横后竖；先撇后捺。"
+        },
+        "right_picture": "writing-rules"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "刚想写字，纸却离得太远了。先把纸放到手够得着的地方。"
+        },
+        {
+          "say": "看图里小朋友坐得端正，一只手拿笔，一只手扶着纸。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "坐好再把笔握稳。写的时候，请身边的大人帮你看。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再找书上十字红线的第一笔，先从左往右写横。"
+        },
+        {
+          "say": "写第二笔才往下走，一横一竖在中间碰到。"
+        },
+        {
+          "say": "田字也有横和竖，把书拿近，看范字示出的顺序。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "八先写左边的撇，再写右边的捺。禾的末两笔也是这个顺序。"
+        },
+        {
+          "say": "我们把两条提醒留在心里，遇到范字就对着看。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "title": "看看六、七、八、十",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "看看六、七、八、十",
+        "picture": "four-writing-models",
+        "caption": "打开原书，对着红色笔顺练写"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这四个字都住进田字格，先比一比各自的笔画。"
+        },
+        {
+          "say": "六上面先有一点，再有一横。下面的两笔向两边分开。"
+        },
+        {
+          "say": "七的第二笔先往下，弯过去以后再往上带一个钩。"
+        },
+        {
+          "say": "那一笔叫竖弯钩。看原书红字，一笔要连在一起。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "八左边先撇，右边再捺，像在下面分开走两条路。"
+        },
+        {
+          "say": "十先写一横，再用一竖穿过横的中间。"
+        },
+        {
+          "say": "回印十五页，沿纸书上的红字看先后，再在纸上写。"
+        },
+        {
+          "say": "写完请大人看看每笔的方向和先后。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "title": "池里有一只鹅",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "池里有一只鹅",
+        "picture": "goose-pond",
+        "caption": "看鹅的颈，听鹅的声，再看水纹"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "画里白鹅到了池塘。它抬起头，脖子是直的吗？"
+        },
+        {
+          "say": "头下面那一段弯起来，像弧线。古诗里的曲项说的就是这处。"
+        },
+        {
+          "say": "向天歌就是说它扬着头，好像正在对着天空叫。"
+        },
+        {
+          "say": "再看看鹅身上的白羽和旁边绿绿的水，两种颜色分得清。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "红红的脚掌朝水里拨，旁边就能看见一圈圈水纹。"
+        },
+        {
+          "say": "我连着读两小句，白毛浮绿水，红掌拨清波。"
+        },
+        {
+          "say": "读到逗号轻轻停一停。回书上的整首诗，也试着这样读。"
+        }
+      ]
+    },
+    {
+      "key": "p08",
+      "title": "我说你做，先听完整",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "我说你做，先听完整",
+        "picture": "command-two-steps",
+        "caption": "说清楚，按先后做"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "桌上要收铅笔。怎样说，伙伴更容易明白？"
+        },
+        {
+          "say": "我先说一遍，先拿铅笔，再把它放进笔盒。"
+        },
+        {
+          "say": "听的人找到先和再。先说的动作做完，才轮到后面的。"
+        },
+        {
+          "say": "指一指图上左边，手先拿起来。再指右边，手才把笔放进去。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "只有一步时，可以只说拿起铅笔，让伙伴先听清。"
+        },
+        {
+          "say": "发令时声音要让伙伴听见，每个字尽量说清楚。"
+        },
+        {
+          "say": "听的人先把话听完。如果没听清，可以请对方再说一次。"
+        },
+        {
+          "say": "回家时轮流换角色，一个说清楚，另一个照顺序做。"
+        }
+      ]
+    },
+    {
+      "key": "p09",
+      "title": "听指令，按顺序送工具",
+      "type": "interactive",
+      "startImage": "command-two-steps",
+      "page": "listen-order-post",
+      "widgetType": "listen-order-post",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "这次听到先拿铅笔。看看哪张图是铅笔，先别急着过马路。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "方向键把车开到铅笔图旁，按方框按钮拿起。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "听到送去笔盒，再找笔盒图的站；行车前先看路。"
+        },
+        {
+          "say": "等巡车走开，再向前开。到收件图旁还要按方框。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "拿和送有先后，记清楚现在正在做哪一步。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你，听完这一步再开车。先拿到物品，才能送过去。"
+        },
+        {
+          "say": "想不起来就停在安全的边上，按小喇叭再听一次。"
+        },
+        {
+          "say": "先拿一支铅笔。"
+        },
+        {
+          "say": "再把铅笔送到笔盒的图那里。"
+        },
+        {
+          "say": "先拿一本书。"
+        },
+        {
+          "say": "再把书送到书架的图那里。"
+        },
+        {
+          "say": "先拿一把直尺。"
+        },
+        {
+          "say": "再把直尺送到桌上圆盘的图那里。"
+        },
+        {
+          "say": "先在边上停一下。听听这一句要取还是送。"
+        },
+        {
+          "say": "不用跳着做。听完这一句，再做当前的动作。"
+        },
+        {
+          "say": "工具送到画好的站点，刚才的指令按顺序做完啦。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "post-pick-pencil": "p09-14",
+        "post-drop-pencil": "p09-15",
+        "post-pick-book": "p09-16",
+        "post-drop-book": "p09-17",
+        "post-pick-ruler": "p09-18",
+        "post-drop-ruler": "p09-19",
+        "post-hint": "p09-20",
+        "post-help": "p09-21",
+        "post-praise": "p09-22"
+      }
+    },
+    {
+      "key": "p10",
+      "title": "和家人一起看窗花",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "和家人一起看窗花",
+        "picture": "grandma-window",
+        "caption": "翻到第十八页，和大人一起读"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "窗边贴了红红的剪纸。你觉得这张窗花像什么？"
+        },
+        {
+          "say": "先看纸边的形状。从尾巴往前看，像一条鱼。"
+        },
+        {
+          "say": "书上除了鱼，还有花、鸟和好几种别的形象。"
+        },
+        {
+          "say": "找一找桌边的花样。不认识的地方，先问问身边的大人。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "读到一个图样，就在书上找它；找到了，再接着往下读。"
+        },
+        {
+          "say": "请大人先读一段。你可以用手指出书里说的是哪张图。"
+        },
+        {
+          "say": "读完说说喜欢哪一幅。想动手剪，请大人在旁边帮忙。"
+        }
+      ]
+    },
+    {
+      "key": "p11",
+      "type": "quiz",
+      "title": "小检查：换个地方找线索",
+      "intro": [
+        "先听题，再看图选。",
+        "换了画面，也可以用刚学的办法。"
+      ],
+      "questions": [
+        {
+          "id": "garden-one-new-quantity",
+          "question": "听，七颗圆珠。哪张图对应七？",
+          "skill": "听懂七并逐个数",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二张逐个数到七。第一张少一颗，第三张多一颗。",
+          "options": {
+            "A": {
+              "label": "六个圆珠",
+              "visual": {
+                "kind": "asset",
+                "image": "beads-6",
+                "alt": "六个圆珠"
+              }
+            },
+            "B": {
+              "label": "七个圆珠",
+              "visual": {
+                "kind": "asset",
+                "image": "beads-7",
+                "alt": "七个圆珠"
+              }
+            },
+            "C": {
+              "label": "八个圆珠",
+              "visual": {
+                "kind": "asset",
+                "image": "beads-8",
+                "alt": "八个圆珠"
+              }
+            }
+          }
+        },
+        {
+          "id": "garden-one-new-glyph",
+          "question": "相框里有两条横线。哪张字卡的框里面也是两横？",
+          "skill": "比较日、目等形近字的框内笔画",
+          "answer": [
+            "A"
+          ],
+          "analysis": "目字的框里有两横。日只有一横，田里面是交叉的线。",
+          "options": {
+            "A": {
+              "label": "目字",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-mu",
+                "alt": "目字"
+              }
+            },
+            "B": {
+              "label": "日字",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-ri",
+                "alt": "日字"
+              }
+            },
+            "C": {
+              "label": "田字",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-tian",
+                "alt": "田字"
+              }
+            }
+          }
+        },
+        {
+          "id": "garden-one-new-stroke",
+          "question": "写田时写到框里面，先写横还是先写竖？看图选方向。",
+          "skill": "用先横后竖观察田的笔画",
+          "answer": [
+            "C"
+          ],
+          "analysis": "田字框里先写中间的横，再写竖。选从左往右的横线。",
+          "options": {
+            "A": {
+              "label": "朝下的竖线",
+              "visual": {
+                "kind": "asset",
+                "image": "stroke-down",
+                "alt": "朝下的竖线"
+              }
+            },
+            "B": {
+              "label": "向左下方的撇线",
+              "visual": {
+                "kind": "asset",
+                "image": "stroke-slant",
+                "alt": "向左下方的撇线"
+              }
+            },
+            "C": {
+              "label": "从左往右的横线",
+              "visual": {
+                "kind": "asset",
+                "image": "stroke-across",
+                "alt": "从左往右的横线"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "field-inside",
+            "alt": "田字内侧的交叉笔画"
+          }
+        },
+        {
+          "id": "garden-one-new-goose",
+          "question": "画一张能够看出鹅用脚拨水的图。哪张最合适？",
+          "skill": "看图理解拨清波",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二张的鹅脚在水里划，脚边有一道水纹。其他鹅的脚没有拨水。",
+          "options": {
+            "A": {
+              "label": "在岸上走的鹅",
+              "visual": {
+                "kind": "asset",
+                "image": "goose-bank",
+                "alt": "在岸上走的鹅"
+              }
+            },
+            "B": {
+              "label": "红脚在水中划的鹅",
+              "visual": {
+                "kind": "asset",
+                "image": "goose-paddle",
+                "alt": "红脚在水中划的鹅"
+              }
+            },
+            "C": {
+              "label": "坐在窝里的鹅",
+              "visual": {
+                "kind": "asset",
+                "image": "goose-nest",
+                "alt": "坐在窝里的鹅"
+              }
+            }
+          }
+        },
+        {
+          "id": "garden-one-new-order",
+          "question": "先拿一张黄纸，再放到圆盘里。哪张图的两步和指令相同？",
+          "skill": "听懂两步指令的顺序",
+          "answer": [
+            "A"
+          ],
+          "analysis": "第一张左边先拿黄纸，右边才放圆盘。第二张把两步倒过来，第三张拿的是尺。",
+          "options": {
+            "A": {
+              "label": "先拿黄纸再放圆盘",
+              "visual": {
+                "kind": "asset",
+                "image": "order-correct",
+                "alt": "先拿黄纸再放圆盘"
+              }
+            },
+            "B": {
+              "label": "先放圆盘再拿黄纸",
+              "visual": {
+                "kind": "asset",
+                "image": "order-reverse",
+                "alt": "先放圆盘再拿黄纸"
+              }
+            },
+            "C": {
+              "label": "先拿直尺再放圆盘",
+              "visual": {
+                "kind": "asset",
+                "image": "order-other",
+                "alt": "先拿直尺再放圆盘"
+              }
+            }
+          }
+        },
+        {
+          "id": "garden-one-new-paper",
+          "question": "想在《剪窗花》里找到带尾巴的鲤鱼。哪张是这种图样？",
+          "skill": "根据儿歌中的词找对应窗花",
+          "answer": [
+            "C"
+          ],
+          "analysis": "第三张剪纸有鱼肚子和鱼的尾巴，对应鲤鱼。前两张都是鸟。",
+          "options": {
+            "A": {
+              "label": "剪纸鸡",
+              "visual": {
+                "kind": "asset",
+                "image": "paper-hen",
+                "alt": "剪纸鸡"
+              }
+            },
+            "B": {
+              "label": "剪纸喜鹊",
+              "visual": {
+                "kind": "asset",
+                "image": "paper-magpie",
+                "alt": "剪纸喜鹊"
+              }
+            },
+            "C": {
+              "label": "剪纸鲤鱼",
+              "visual": {
+                "kind": "asset",
+                "image": "paper-fish",
+                "alt": "剪纸鲤鱼"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p12",
+      "title": "今天学的办法带回家",
+      "type": "slide",
+      "template": "summary",
+      "data": {
+        "title": "今天学的办法带回家",
+        "items": [
+          "数清楚，再比字",
+          "按笔顺写，读节奏",
+          "听完再做，和家人读"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "item-1"
+        },
+        {
+          "say": "数图时，按一个方向指，每个东西只数一次。"
+        },
+        {
+          "say": "遇到长得像的字，先看看上面和框里哪处不一样。"
+        },
+        {
+          "spotlight": "item-2"
+        },
+        {
+          "say": "写字前先坐好。回书上照红字看先后，再写。"
+        },
+        {
+          "say": "读《咏鹅》时，回想鹅抬头、浮在水里和脚拨水的画面。"
+        },
+        {
+          "spotlight": "item-3"
+        },
+        {
+          "say": "和家人玩一次先做什么、再做什么，听完整再行动。"
+        },
+        {
+          "say": "打开原书第十八页，和家人分几段读《剪窗花》。"
+        },
+        {
+          "say": "说话、朗读和写字，都请大人实际看一看、听一听。"
+        }
+      ]
+    }
+  ]
+}

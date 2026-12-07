@@ -1,0 +1,912 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "2 江南",
+  "description": "借儿歌的声音和莲塘的画认识《江南》，听懂小鱼游到哪边，回到教材练读、背诵和写字。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "安静地和孩子读诗，在图里找一句话的依据，鼓励孩子自己试着说出来。"
+    }
+  },
+  "images": {
+    "jiangnan-cover": {
+      "file": "assets/jiangnan-cover.png"
+    },
+    "pick-photo": {
+      "file": "assets/pick-photo.png"
+    },
+    "dense-photo": {
+      "file": "assets/dense-photo.png"
+    },
+    "fish-play-photo": {
+      "file": "assets/fish-play-photo.png"
+    },
+    "gap-photo": {
+      "file": "assets/gap-photo.png"
+    },
+    "word-game-cover": {
+      "file": "assets/word-game-cover.png"
+    },
+    "direction-game-cover": {
+      "file": "assets/direction-game-cover.png"
+    },
+    "quiz-lotus-single": {
+      "file": "assets/quiz-lotus-single.png"
+    },
+    "quiz-lotus-dense": {
+      "file": "assets/quiz-lotus-dense.png"
+    },
+    "quiz-lotus-sparse": {
+      "file": "assets/quiz-lotus-sparse.png"
+    },
+    "quiz-fish-between": {
+      "file": "assets/quiz-fish-between.png"
+    },
+    "quiz-fish-outside": {
+      "file": "assets/quiz-fish-outside.png"
+    },
+    "quiz-fish-over-leaf": {
+      "file": "assets/quiz-fish-over-leaf.png"
+    },
+    "game-backdrop": {
+      "file": "assets/game-backdrop.png"
+    },
+    "fish-frame": {
+      "file": "assets/fish-frame.png"
+    },
+    "fish-move": {
+      "file": "assets/fish-move.png"
+    },
+    "pond-sticker": {
+      "file": "assets/pond-sticker.png"
+    },
+    "pond-compass": {
+      "file": "assets/pond-compass.png"
+    },
+    "quiz-fish-west": {
+      "file": "assets/quiz-fish-west.png"
+    },
+    "quiz-fish-north": {
+      "file": "assets/quiz-fish-north.png"
+    },
+    "quiz-fish-east": {
+      "file": "assets/quiz-fish-east.png"
+    },
+    "ke-grid": {
+      "file": "assets/ke-grid.png"
+    },
+    "ye-grid": {
+      "file": "assets/ye-grid.png"
+    },
+    "dong-grid": {
+      "file": "assets/dong-grid.png"
+    },
+    "xi-grid": {
+      "file": "assets/xi-grid.png"
+    },
+    "kou-grid": {
+      "file": "assets/kou-grid.png"
+    },
+    "bei-grid": {
+      "file": "assets/bei-grid.png"
+    },
+    "nan-grid": {
+      "file": "assets/nan-grid.png"
+    },
+    "direction-east": {
+      "file": "assets/direction-east.png"
+    },
+    "direction-west": {
+      "file": "assets/direction-west.png"
+    },
+    "direction-south": {
+      "file": "assets/direction-south.png"
+    },
+    "direction-north": {
+      "file": "assets/direction-north.png"
+    },
+    "center-lotus": {
+      "file": "assets/center-lotus.png"
+    },
+    "poem-recall": {
+      "file": "assets/poem-recall.png"
+    },
+    "pick-game-close": {
+      "file": "assets/pick-game-close.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "pond-intro",
+      "type": "slide",
+      "title": "先跟着声音到莲塘",
+      "template": "picture-points",
+      "data": {
+        "title": "先跟着声音到莲塘",
+        "picture": "jiangnan-cover",
+        "points": [
+          "江南，第一声和第二声",
+          "汉乐府民歌",
+          "从诗里找动静"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "水边的花和鱼会把我们带到哪里？先看一看这片莲塘。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "题目叫《江南》。江，第一声。南，第二声。"
+        },
+        {
+          "say": "这两个字放在题目里，是一个地方的名字。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "题目下面写着汉乐府。这是一首民歌。"
+        },
+        {
+          "say": "听这首诗时，可以想象有人一边采莲，一边唱。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "莲叶长得密，小鱼有地方穿来穿去。"
+        },
+        {
+          "say": "我们先听人在做什么，再听鱼接着往哪里游。"
+        }
+      ]
+    },
+    {
+      "key": "plants",
+      "type": "slide",
+      "title": "这一塘莲叶有什么不同",
+      "template": "two-columns",
+      "data": {
+        "title": "这一塘莲叶有什么不同",
+        "left": {
+          "heading": "采莲",
+          "body": "从莲株上摘取"
+        },
+        "left_picture": "pick-photo",
+        "right": {
+          "heading": "田田",
+          "body": "莲叶挨得密"
+        },
+        "right_picture": "dense-photo"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "小船到了能采莲的地方。孩子伸手去够花梗上的莲蓬。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "这句说江南可以采莲。可，读第三声，表示可以。"
+        },
+        {
+          "say": "采，第三声。手伸去摘一样东西，这个动作叫采。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "莲，第二声。图里是一塘长着莲叶的水。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "比较这片水面，许多大圆叶挨在一起。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "诗里说莲叶何田田。田田让我们想到叶子又多又密。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "只看到一片叶不能说这里密；要看这么多叶怎么挨着。"
+        },
+        {
+          "say": "先读江南，再读可采莲。读到田田时想想挤在一起的叶。"
+        }
+      ]
+    },
+    {
+      "key": "play-words",
+      "type": "slide",
+      "title": "小鱼到莲叶哪里玩",
+      "template": "two-columns",
+      "data": {
+        "title": "小鱼到莲叶哪里玩",
+        "left": {
+          "heading": "鱼戏",
+          "body": "鱼在水里游来游去"
+        },
+        "left_picture": "fish-play-photo",
+        "right": {
+          "heading": "间",
+          "body": "在几片叶子中间"
+        },
+        "right_picture": "gap-photo"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "鱼在哪里？去左边图里找小鱼身体和尾巴。"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "戏在这首诗里是游玩。戏读第四声。"
+        },
+        {
+          "say": "小鱼在莲叶旁穿过去，使这一塘像在动。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "你可以把鱼戏读成一小段，让听的人先知道是谁在玩。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边两片叶没有盖严，能看见中间的水。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "间在这里是中间，读第一声。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "诗句说鱼戏莲叶间，就是小鱼在莲叶中间游玩。"
+        },
+        {
+          "say": "再读后面，想想它会游到这片叶的哪一边。"
+        }
+      ]
+    },
+    {
+      "key": "word-pictures",
+      "title": "听词开泡泡艇",
+      "type": "interactive",
+      "page": "word-pictures",
+      "widgetType": "courseware",
+      "startImage": "word-game-cover",
+      "script": [
+        {
+          "say": "采莲、田田、莲叶间分别是什么画？先听词，再让泡泡找画。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#jiangnan-bubble-cue"
+        },
+        {
+          "say": "第一句口令是采莲。听清这是人在做的动作。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "要找手伸向莲株、准备摘取的那幅画。"
+        },
+        {
+          "say": "一片静静的叶子没有人在采。先用意思排除它。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用箭头把小艇开到图牌下面，再吹一个泡泡。"
+        },
+        {
+          "say": "不要急着吹。要让泡泡对准画经过的地方。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "采莲图是这一回合要找的。接下来轮到你。"
+        },
+        {
+          "say": "从第一条口令重新开始，每回合都要听清，再找画。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "听，采莲。找有人伸手摘取的画。"
+        },
+        {
+          "say": "听，田田。找许多莲叶挨在一起的画。"
+        },
+        {
+          "say": "听，莲叶间。找几片叶子的中间。"
+        },
+        {
+          "say": "听，鱼戏。找小鱼在叶丛里游玩的画。"
+        },
+        {
+          "say": "重新听这个词，想一想说的是谁或者什么地方。"
+        },
+        {
+          "say": "图漂慢了。先找对画，再把小艇开到画下面。"
+        },
+        {
+          "say": "你听清了词，也让泡泡碰到了对应的图。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "pick": "word-pictures-15",
+        "dense": "word-pictures-16",
+        "gap": "word-pictures-17",
+        "play": "word-pictures-18",
+        "words-hint": "word-pictures-19",
+        "words-help": "word-pictures-20",
+        "words-praise": "word-pictures-21"
+      }
+    },
+    {
+      "key": "pond-directions",
+      "type": "slide",
+      "title": "四个方向都从塘心看",
+      "template": "picture-points",
+      "data": {
+        "title": "四个方向都从塘心看",
+        "picture": "pond-compass",
+        "points": [
+          "先找塘心",
+          "东和西相对",
+          "南和北相对"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "如果小鱼绕着一片大莲叶游，怎样说清它去了哪边？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "这张塘图用中间的大莲叶当作找方向的起点。"
+        },
+        {
+          "say": "先找到塘心。同一个位置才好比较它的四边。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "读东，第一声。图里东在右，西在左。"
+        },
+        {
+          "say": "这张图是朝北摆的。用图的方向看，不跟着自己转身。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "图里南在下，北在上。北，读第三声。"
+        },
+        {
+          "say": "诗里莲叶还在，句尾换成四个方向，写小鱼不断游动。"
+        },
+        {
+          "say": "读鱼戏莲叶，再留一点时间把方向说清。"
+        }
+      ]
+    },
+    {
+      "key": "fish-directions",
+      "title": "听方向，引小鱼绕莲叶",
+      "type": "interactive",
+      "page": "fish-directions",
+      "widgetType": "courseware",
+      "startImage": "direction-game-cover",
+      "script": [
+        {
+          "say": "今天的莲塘从上面看，先找中间那片大莲叶。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#jiangnan-pond-center"
+        },
+        {
+          "say": "四边都从这片叶比较。听清这次从哪一边游过。"
+        },
+        {
+          "highlight": "#jiangnan-compass-east"
+        },
+        {
+          "say": "开头要去东边。这张图的北朝上，东就落在右边。"
+        },
+        {
+          "say": "往哪边游取决于中间的位置。先停下来找准方向。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用大箭头向那边开。先看看这一关能去哪些位置。"
+        },
+        {
+          "say": "中心位置不跟着小鱼移动，找每一站都可以再看它。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "第一站找到了东边。你来时从第一条口令开始。"
+        },
+        {
+          "say": "听完一个方向再走一步。接齐了再开到小旗。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "小鱼先去莲叶东边。"
+        },
+        {
+          "say": "小鱼再去莲叶西边。"
+        },
+        {
+          "say": "小鱼游到莲叶南边。"
+        },
+        {
+          "say": "小鱼游到莲叶北边。"
+        },
+        {
+          "say": "方向都找好了，再开到小旗。"
+        },
+        {
+          "say": "先找中间的大莲叶，再听方向。"
+        },
+        {
+          "say": "照着这张图上北下南、左西右东，再找一遍。"
+        },
+        {
+          "say": "小鱼找对了这些方向。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "east": "fish-directions-15",
+        "west": "fish-directions-16",
+        "south": "fish-directions-17",
+        "north": "fish-directions-18",
+        "fish-exit": "fish-directions-19",
+        "fish-hint": "fish-directions-20",
+        "fish-help": "fish-directions-21",
+        "fish-praise": "fish-directions-22"
+      }
+    },
+    {
+      "key": "write-ke-ye",
+      "type": "slide",
+      "title": "可和叶的格子",
+      "template": "two-columns",
+      "data": {
+        "title": "可和叶的格子",
+        "left": {
+          "heading": "可",
+          "body": "照着原书的红色范字练"
+        },
+        "left_picture": "ke-grid",
+        "right": {
+          "heading": "叶",
+          "body": "看清口的位置再写"
+        },
+        "right_picture": "ye-grid"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "可和叶看着都带一个口。它们怎么摆才各是自己的样子？"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "看可字，口在横的下方。识别可的时候，可以找这一点。"
+        },
+        {
+          "say": "先看整格，别把口挪到可的左边。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "可先写横，再写竖、横折、横，最后写竖钩。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看叶。口放左边，十放右边。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "同一个口，在两个字里面的位置变了。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "叶先写竖、横折、横，右边接着写横、竖。"
+        },
+        {
+          "say": "屏幕选对字不能看见写得怎样，写在纸上请大人帮你看。"
+        }
+      ]
+    },
+    {
+      "key": "write-dong-xi",
+      "type": "slide",
+      "title": "东和西的格子",
+      "template": "two-columns",
+      "data": {
+        "title": "东和西的格子",
+        "left": {
+          "heading": "东",
+          "body": "看整体字形"
+        },
+        "left_picture": "dong-grid",
+        "right": {
+          "heading": "西",
+          "body": "按原书第六十三页练"
+        },
+        "right_picture": "xi-grid"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "鱼游到东，又游到西。这两个方向的字长得一样吗？"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "东的字形中间聚在一起，下方笔画像分向两边。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "东按横、撇折、竖钩、撇、点的先后写。"
+        },
+        {
+          "say": "不用赶快，看看整字有没有挤出格子。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "西的外边有框的样子。框里还有笔画。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "对照东，西的外轮廓更像围起的四边。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "西从横、竖、横折开始，接着撇、竖弯、横。"
+        },
+        {
+          "say": "把东、西两个字放在塘图旁边，再读一读。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "换上新图，听题再选",
+      "type": "quiz",
+      "intro": [
+        "先听题，再看三幅图。",
+        "你可以自己选一张你认为合适的画。"
+      ],
+      "questions": [
+        {
+          "id": "q-dense",
+          "skill": "image_terms",
+          "question": "听到田田，你会用哪幅新莲塘图来配？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "图里许多莲叶挨得密。只有一片叶或叶子相隔远，不能表现出田田。",
+          "options": {
+            "A": {
+              "label": "水面孤零零一片莲叶",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-lotus-single",
+                "alt": "水面孤零零一片莲叶"
+              }
+            },
+            "B": {
+              "label": "许多莲叶紧密挨着",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-lotus-dense",
+                "alt": "许多莲叶紧密挨着"
+              }
+            },
+            "C": {
+              "label": "几片远远分开的莲叶",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-lotus-sparse",
+                "alt": "几片远远分开的莲叶"
+              }
+            }
+          }
+        },
+        {
+          "id": "q-gap",
+          "skill": "image_terms",
+          "question": "哪张新画里的小鱼在几片莲叶之间？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "鱼两边都有莲叶，位置是叶间。鱼在外面或在叶上方的画不能表示叶间。",
+          "options": {
+            "A": {
+              "label": "鱼在两片莲叶夹着的水里",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-fish-between",
+                "alt": "鱼在两片莲叶夹着的水里"
+              }
+            },
+            "B": {
+              "label": "鱼在莲叶外的水里",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-fish-outside",
+                "alt": "鱼在莲叶外的水里"
+              }
+            },
+            "C": {
+              "label": "鱼在莲叶上方投影的位置",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-fish-over-leaf",
+                "alt": "鱼在莲叶上方投影的位置"
+              }
+            }
+          }
+        },
+        {
+          "id": "q-east",
+          "skill": "directions",
+          "question": "这张图的北朝上。哪张画里的鱼在中间莲叶的东边？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "北在上时，东在右。鱼在中间莲叶右边。",
+          "options": {
+            "A": {
+              "label": "鱼在大叶左边",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-fish-west",
+                "alt": "鱼在大叶左边"
+              }
+            },
+            "B": {
+              "label": "鱼在大叶上边",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-fish-north",
+                "alt": "鱼在大叶上边"
+              }
+            },
+            "C": {
+              "label": "鱼在大叶右边",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-fish-east",
+                "alt": "鱼在大叶右边"
+              }
+            }
+          }
+        },
+        {
+          "id": "q-ye",
+          "skill": "character_shape",
+          "question": "听到叶子的叶，哪一张是那个字？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "左边口，右边十，组成叶。可的口在横下面，只画口也不完整。",
+          "options": {
+            "A": {
+              "label": "叶字图",
+              "visual": {
+                "kind": "asset",
+                "image": "ye-grid",
+                "alt": "叶字图"
+              }
+            },
+            "B": {
+              "label": "可字图",
+              "visual": {
+                "kind": "asset",
+                "image": "ke-grid",
+                "alt": "可字图"
+              }
+            },
+            "C": {
+              "label": "口字图",
+              "visual": {
+                "kind": "asset",
+                "image": "kou-grid",
+                "alt": "口字图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q-bei",
+          "skill": "word_reading",
+          "question": "听到北边的北，哪一张卡是准确的字？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "北边的北用北。东和南也是方位字，但读音和指的位置都不同。",
+          "options": {
+            "A": {
+              "label": "东字图",
+              "visual": {
+                "kind": "asset",
+                "image": "dong-grid",
+                "alt": "东字图"
+              }
+            },
+            "B": {
+              "label": "北字图",
+              "visual": {
+                "kind": "asset",
+                "image": "bei-grid",
+                "alt": "北字图"
+              }
+            },
+            "C": {
+              "label": "南字图",
+              "visual": {
+                "kind": "asset",
+                "image": "nan-grid",
+                "alt": "南字图"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "retell",
+      "type": "slide",
+      "title": "从莲叶想到整首诗",
+      "template": "picture-points",
+      "data": {
+        "title": "从莲叶想到整首诗",
+        "picture": "poem-recall",
+        "points": [
+          "先想采莲和田田",
+          "再想鱼戏和四个方向",
+          "课后还可以朗读、背诵和写字"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "我们又回到这片塘。怎样用今天的画想起整首诗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先想江南可以采莲，接着看见莲叶挨得密。"
+        },
+        {
+          "say": "念短句时，换个意思的地方可以轻轻停一下。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再想小鱼在叶间游，接着换东、西、南、北四边。"
+        },
+        {
+          "say": "那些反复出现的话，让你感到小鱼在来回游。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "回家照原书读一遍，再试着离开文字背一遍。"
+        },
+        {
+          "say": "四个字照课本第六十三页练，请大人看纸上的字。"
+        },
+        {
+          "say": "刚才我们只记录了你选的图。读、背和写请大人另观察。"
+        }
+      ]
+    }
+  ]
+}

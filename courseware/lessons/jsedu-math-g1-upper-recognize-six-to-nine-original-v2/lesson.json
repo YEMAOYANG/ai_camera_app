@@ -1,0 +1,1409 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "认识6～9",
+  "description": "数一数、写一写、比一比、分一分",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "引导有序数、看清笔轨并用数量画面解释比较和分组。"
+    }
+  },
+  "images": {
+    "bead-step": {
+      "file": "assets/bead-step.png"
+    },
+    "compare-rows": {
+      "file": "assets/compare-rows.png"
+    },
+    "count-six": {
+      "file": "assets/count-six.png"
+    },
+    "digit-1": {
+      "file": "assets/digit-1.png"
+    },
+    "digit-2": {
+      "file": "assets/digit-2.png"
+    },
+    "digit-3": {
+      "file": "assets/digit-3.png"
+    },
+    "digit-5": {
+      "file": "assets/digit-5.png"
+    },
+    "digit-7": {
+      "file": "assets/digit-7.png"
+    },
+    "digit-8": {
+      "file": "assets/digit-8.png"
+    },
+    "digit-9": {
+      "file": "assets/digit-9.png"
+    },
+    "distance": {
+      "file": "assets/distance.png"
+    },
+    "fill-seven-nine": {
+      "file": "assets/fill-seven-nine.png"
+    },
+    "fill-target": {
+      "file": "assets/fill-target.png"
+    },
+    "game-background": {
+      "file": "assets/game-background.png"
+    },
+    "number-line": {
+      "file": "assets/number-line.png"
+    },
+    "opt-bike": {
+      "file": "assets/opt-bike.png"
+    },
+    "opt-both": {
+      "file": "assets/opt-both.png"
+    },
+    "opt-bus": {
+      "file": "assets/opt-bus.png"
+    },
+    "opt-lower": {
+      "file": "assets/opt-lower.png"
+    },
+    "opt-rock": {
+      "file": "assets/opt-rock.png"
+    },
+    "opt-upper": {
+      "file": "assets/opt-upper.png"
+    },
+    "orchard-fruit": {
+      "file": "assets/orchard-fruit.png"
+    },
+    "ordinal": {
+      "file": "assets/ordinal.png"
+    },
+    "quiz-compare": {
+      "file": "assets/quiz-compare.png"
+    },
+    "quiz-distance": {
+      "file": "assets/quiz-distance.png"
+    },
+    "quiz-ordinal": {
+      "file": "assets/quiz-ordinal.png"
+    },
+    "quiz-quantity": {
+      "file": "assets/quiz-quantity.png"
+    },
+    "quiz-split": {
+      "file": "assets/quiz-split.png"
+    },
+    "represent-6-7": {
+      "file": "assets/represent-6-7.png"
+    },
+    "represent-8-9": {
+      "file": "assets/represent-8-9.png"
+    },
+    "split-eight-nine": {
+      "file": "assets/split-eight-nine.png"
+    },
+    "split-seven": {
+      "file": "assets/split-seven.png"
+    },
+    "split-six": {
+      "file": "assets/split-six.png"
+    },
+    "target-6": {
+      "file": "assets/target-6.png"
+    },
+    "target-7": {
+      "file": "assets/target-7.png"
+    },
+    "target-8": {
+      "file": "assets/target-8.png"
+    },
+    "target-9": {
+      "file": "assets/target-9.png"
+    },
+    "trace-eight": {
+      "file": "assets/trace-eight.png"
+    },
+    "trace-nine": {
+      "file": "assets/trace-nine.png"
+    },
+    "trace-seven": {
+      "file": "assets/trace-seven.png"
+    },
+    "trace-six": {
+      "file": "assets/trace-six.png"
+    },
+    "units": {
+      "file": "assets/units.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "先分类，再一个一个数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先分类，再一个一个数",
+        "picture": "count-six",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先只数左边框里的风筝。每个都数一次。"
+        },
+        {
+          "say": "手指每指一个，嘴巴就说出下一个数。"
+        },
+        {
+          "say": "从左向右指完一排，再去下一排。"
+        },
+        {
+          "say": "五个风筝数完，再数下边这个，读六。"
+        },
+        {
+          "say": "最后读到六，意思是这组一共有六个。"
+        },
+        {
+          "say": "另一组也是六，即使东西长得不一样。"
+        },
+        {
+          "say": "用一根手指去指，也可以用圆片一对一摆。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "五个一组，认出六和七",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "五个一组，认出六和七",
+        "picture": "represent-6-7",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左边的六个铃铛。把上面五个先圈住。"
+        },
+        {
+          "say": "一只手张开是五根，再伸一根，一共六根。"
+        },
+        {
+          "say": "再连着看积木，五格一条，旁边多放一块。"
+        },
+        {
+          "say": "铃铛、手指和方块数相同，都能写成六。"
+        },
+        {
+          "say": "看右边的七个铃铛。这里比刚才多一个。"
+        },
+        {
+          "say": "旁边的小手这次伸两根，积木也添一块。"
+        },
+        {
+          "say": "五再添两件就是七。最后看这组写作七。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "一样的五格，接着认八和九",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "一样的五格，接着认八和九",
+        "picture": "represent-8-9",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左边先圈出五只纸船，再数圈外的三只。"
+        },
+        {
+          "say": "把一只整手和另外三根手指合起来看。"
+        },
+        {
+          "say": "五格下面多三块，数量也是八。"
+        },
+        {
+          "say": "八只纸船、八根手指、八块积木都写作八。"
+        },
+        {
+          "say": "看右边。五架纸飞机外面还有四架。"
+        },
+        {
+          "say": "用整手和四根手指摆出来，是九根。"
+        },
+        {
+          "say": "五格再放四块也是九。有九件就能写九。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "title": "每添一颗，数变大一点",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "每添一颗，数变大一点",
+        "picture": "bead-step",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "从上往下看。每一排左边对齐，都从五开始。"
+        },
+        {
+          "say": "最上面有五颗珠。下面第一排右端多一颗。"
+        },
+        {
+          "say": "跟着右端看，五添一是六，所以六比五大。"
+        },
+        {
+          "say": "六后面再添一颗是七，珠子一颗也没拿走。"
+        },
+        {
+          "say": "七添一变八。八再添一，到了九。"
+        },
+        {
+          "say": "每挪到下一排，只多一颗，数就大一。"
+        },
+        {
+          "say": "请等会儿自己拿小圆片，试着逐个添。"
+        }
+      ]
+    },
+    {
+      "key": "p18",
+      "title": "听数量，找对圆点组",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "count-targets",
+      "startImage": "game-background",
+      "script": [
+        {
+          "say": "弹珠要碰对点阵。先听清要找几个点。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "听到六，先找五个连在一起的一排。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "再看下面还有一个，五添一才是六。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "这关的六点在中间。看我对准发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "中间的点卡退下了，左右两张还在。"
+        },
+        {
+          "say": "接下来听新口令，按它的数量重新数。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先照示范做一步。换新口令后，重新数。"
+        },
+        {
+          "say": "先点数，每个点只数一次。"
+        },
+        {
+          "say": "先看五个一排，再数下面的点。"
+        },
+        {
+          "say": "这一轮的各组都找齐了。"
+        },
+        {
+          "say": "请找一共有六个圆点的那组。"
+        },
+        {
+          "say": "请找一共有七个圆点的那组。"
+        },
+        {
+          "say": "请找一共有八个圆点的那组。"
+        },
+        {
+          "say": "请找一共有九个圆点的那组。"
+        }
+      ],
+      "gameAudio": {
+        "hint": "p18-14",
+        "help": "p18-15",
+        "praise": "p18-16",
+        "number-6": "p18-17",
+        "number-7": "p18-18",
+        "number-8": "p18-19",
+        "number-9": "p18-20"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p05",
+      "title": "在格子里写六",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "在格子里写六",
+        "picture": "trace-six",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看六上面的短箭头，箭头向左下。"
+        },
+        {
+          "say": "上面这段先斜着往左下走。"
+        },
+        {
+          "say": "再看范字，下半部有一个圆圈。"
+        },
+        {
+          "say": "细看相连的地方，弯线和圆圈要接好。"
+        },
+        {
+          "say": "右边虚线和左边范字一样。"
+        },
+        {
+          "say": "手指沿斜段与下圈比划一遍。"
+        },
+        {
+          "say": "请在纸上先描范字，再自己写一个六。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "title": "在格子里写七",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "在格子里写七",
+        "picture": "trace-seven",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看七的顶横，红箭头向右。"
+        },
+        {
+          "say": "横线在格子上半部，从左向右写。"
+        },
+        {
+          "say": "再从横线右端接长斜线。"
+        },
+        {
+          "say": "斜着走向下面，和顶横连在一起。"
+        },
+        {
+          "say": "右边的虚线也是一横一斜。"
+        },
+        {
+          "say": "请先沿虚线比划，再在纸上描。"
+        },
+        {
+          "say": "和范字一样，斜线的下端偏左。"
+        },
+        {
+          "say": "自己写一个七，看看两段有没有接上。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "title": "在格子里写八",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "在格子里写八",
+        "picture": "trace-eight",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "八有上圈和下圈，中间有交叉。"
+        },
+        {
+          "say": "看上环里的短箭头，这里朝左下弯。"
+        },
+        {
+          "say": "沿着虚线看看，上下两圈连在一起。"
+        },
+        {
+          "say": "八可以一笔写完，中间不必抬笔。"
+        },
+        {
+          "say": "上圈靠上，下圈靠下，别把下圈挤掉。"
+        },
+        {
+          "say": "右格的虚线是给你顺着描的。"
+        },
+        {
+          "say": "先沿范字描一遍，再在纸上写。"
+        }
+      ]
+    },
+    {
+      "key": "p08",
+      "title": "在格子里写九",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "在格子里写九",
+        "picture": "trace-nine",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看九在格子里的样子，圆圈在上边。"
+        },
+        {
+          "say": "上环里的短箭头，在这里朝左下弯。"
+        },
+        {
+          "say": "往下看，圈旁边的长尾伸进下半格。"
+        },
+        {
+          "say": "九是上圈下尾。六的圈在下边。"
+        },
+        {
+          "say": "看右边的虚线，圈和尾巴是相连的。"
+        },
+        {
+          "say": "先在纸上描，再自己写一个九。"
+        },
+        {
+          "say": "请大人看看上圈和下尾是否分清。"
+        }
+      ]
+    },
+    {
+      "key": "p09",
+      "title": "正着读、倒着读，找邻数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "正着读、倒着读，找邻数",
+        "picture": "number-line",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先看这条尺。相邻两条刻线的间隔一样长。"
+        },
+        {
+          "say": "从左边的零开始读，往右每走一格，多一。"
+        },
+        {
+          "say": "右边倒着读，往左每走一格，就小一。"
+        },
+        {
+          "say": "把手指放在七，左边紧挨六，右边紧挨八。"
+        },
+        {
+          "say": "七的两个邻数是六和八。"
+        },
+        {
+          "say": "再看下排空格。左边相邻是四，右边是六。"
+        },
+        {
+          "say": "先说空格里的数，再用上面的尺核对。"
+        }
+      ]
+    },
+    {
+      "key": "p10",
+      "title": "数大格判断离谁近",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "数大格判断离谁近",
+        "picture": "distance",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两条尺间隔一样长，都从七的刻线开始走。"
+        },
+        {
+          "say": "向左走到三，一格两格，接三格四格。"
+        },
+        {
+          "say": "向右走到九，只有两格。"
+        },
+        {
+          "say": "要数的是两个刻线之间的空段。"
+        },
+        {
+          "say": "起点的刻线不能算作一格。"
+        },
+        {
+          "say": "同样长的大格走得少，就离得近。"
+        },
+        {
+          "say": "所以下面这条路短，七离九更近。"
+        }
+      ]
+    },
+    {
+      "key": "p11",
+      "title": "先配对，再读大于、小于和等于",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先配对，再读大于、小于和等于",
+        "picture": "compare-rows",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "一起看这三组圆点。左边全都排整齐。"
+        },
+        {
+          "say": "上面八个，中间六个，下面八个。"
+        },
+        {
+          "say": "先比上面和中间。对齐的六个可以配对。"
+        },
+        {
+          "say": "上面还多两个，所以八大于六。"
+        },
+        {
+          "say": "再比上面和下面，两组都是八个。"
+        },
+        {
+          "say": "全都能配对，没有剩，八等于八。"
+        },
+        {
+          "say": "最后比中间和下面。中间六小于八。"
+        },
+        {
+          "say": "看三条式子。大于、小于的开口都朝多的数。"
+        }
+      ]
+    },
+    {
+      "key": "p12",
+      "title": "一共有几个，谁排第几个",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "一共有几个，谁排第几个",
+        "picture": "ordinal",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "沿这支队首箭头看，左边的小红旗是起点。"
+        },
+        {
+          "say": "这一排每辆小车都数一次，从一数到八。"
+        },
+        {
+          "say": "数到最后说八，表示总共有八辆车。"
+        },
+        {
+          "say": "再只指带圆标的车，数到它就停。"
+        },
+        {
+          "say": "从左数到圆标车，数到第四辆。"
+        },
+        {
+          "say": "它前面有三辆，后面是另外四辆。"
+        },
+        {
+          "say": "第四说的是位置，不代表这里只有四辆。"
+        }
+      ]
+    },
+    {
+      "key": "p13",
+      "title": "数一组，还是数一件",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "数一组，还是数一件",
+        "picture": "units",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "有四个盒子。先指着盒子，一盒一盒数。"
+        },
+        {
+          "say": "数到四，所以这列有四盒积木。"
+        },
+        {
+          "say": "每盒里有两块。换成一块一块数，再来一遍。"
+        },
+        {
+          "say": "左边两块、再两块，往后一直数到八。"
+        },
+        {
+          "say": "说四时，我们数的是盒。说八时，数的是块。"
+        },
+        {
+          "say": "同一幅图可以得到两个数，因为单位变了。"
+        },
+        {
+          "say": "说完整，四盒积木里一共有八块。"
+        }
+      ]
+    },
+    {
+      "key": "p14",
+      "title": "读总数，再接着补图",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "读总数，再接着补图",
+        "picture": "fill-target",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "大框外写的是要画到的总数。"
+        },
+        {
+          "say": "先看左边，框外写八，框里已有五个圆。"
+        },
+        {
+          "say": "把五先记住，再接着数六、七、八。"
+        },
+        {
+          "say": "每多画一圆，就读一个数。到八以后停。"
+        },
+        {
+          "say": "右边画的是同一组补完的样子。"
+        },
+        {
+          "say": "现在数一数新颜色的圆，补进三个。"
+        },
+        {
+          "say": "换成九个的目标，你也可以在纸上接着画。"
+        }
+      ]
+    },
+    {
+      "key": "p14b",
+      "title": "把七和九补足",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "把七和九补足",
+        "picture": "fill-seven-nine",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这次看另外两个不同的总数。"
+        },
+        {
+          "say": "左框外写七。绿色圆表示已经有四个。"
+        },
+        {
+          "say": "接着数五、六、七，补上的三个用黄色。"
+        },
+        {
+          "say": "右框外写九。绿色圆已经有七个。"
+        },
+        {
+          "say": "接着数八、九，所以只补两个。"
+        },
+        {
+          "say": "同样在纸上补图，先认清框外的数。"
+        },
+        {
+          "say": "补完回头数整个框里有多少，再核对。"
+        }
+      ]
+    },
+    {
+      "key": "p15",
+      "title": "六颗分两边，按顺序找齐",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "六颗分两边，按顺序找齐",
+        "picture": "split-six",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看第一行。两个框里合起来有六片。"
+        },
+        {
+          "say": "先让左盘有一个，右边留着五个。"
+        },
+        {
+          "say": "把两个盘换过来，还可以读成五和一。"
+        },
+        {
+          "say": "对比下一行，像从右往左移了一片。"
+        },
+        {
+          "say": "交换盘子，还有四和二。"
+        },
+        {
+          "say": "下一行是三和三，换边还是一样。"
+        },
+        {
+          "say": "每次从右边挪一片，总数不变，不会漏掉。"
+        }
+      ]
+    },
+    {
+      "key": "p16",
+      "title": "七颗也按顺序分",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "七颗也按顺序分",
+        "picture": "split-seven",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这次两边合起来是七片，每边至少一片。"
+        },
+        {
+          "say": "顺着图从上往下看，先分一个和六个。"
+        },
+        {
+          "say": "两个盘换方向读，读成六和一。"
+        },
+        {
+          "say": "下一行左多一片，右少一片，是二和五。"
+        },
+        {
+          "say": "再下一行，三和四，交换是四和三。"
+        },
+        {
+          "say": "不用重数总数。只是把一片换了地方。"
+        },
+        {
+          "say": "现在照着看，把这些成对的方法说给大人听。"
+        }
+      ]
+    },
+    {
+      "key": "p17",
+      "title": "八和九，也能有序找齐",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "八和九，也能有序找齐",
+        "picture": "split-eight-nine",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "八的表里，左边这一份从一片往上加。"
+        },
+        {
+          "say": "右边这一份从七片往下减。总数仍是八。"
+        },
+        {
+          "say": "遇到四和四，反过来也一样，只记一次。"
+        },
+        {
+          "say": "看右边是九。第一行一和八。"
+        },
+        {
+          "say": "往下每行，左边多一，右边少一。"
+        },
+        {
+          "say": "读到四和五，每一行都可以反过来读。"
+        },
+        {
+          "say": "请另拿九个圆片验证。说说为何总数不变。"
+        }
+      ]
+    },
+    {
+      "key": "p19",
+      "title": "接果子，填满两边",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "split-orchard",
+      "startImage": "game-background",
+      "script": [
+        {
+          "say": "有两只篮子。先数篮里还空几个格。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先指左篮。它只有两个空格。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这一串有两颗，正好能放进左篮。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "看我让小车在中间接。箭头可以移动。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "左篮里已经有两颗果子，两个格都填了。"
+        },
+        {
+          "say": "这是六颗果子分两份时的一小步。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先照示范做一步。换新口令后，重新数。"
+        },
+        {
+          "say": "这次共有六颗。左篮装二，右篮装四。"
+        },
+        {
+          "say": "这次共有七颗。左篮装三，右篮装四。"
+        },
+        {
+          "say": "这次共有九颗。左篮装四，右篮装五。"
+        },
+        {
+          "say": "听到新一串，先看篮子里还空几格。"
+        },
+        {
+          "say": "看看果子会落在哪里，把小车移过去。"
+        },
+        {
+          "say": "果串不能拆。数一数哪边有足够空格。"
+        },
+        {
+          "say": "两个篮的格子都填满了。"
+        }
+      ],
+      "gameAudio": {
+        "six": "p19-14",
+        "seven": "p19-15",
+        "nine": "p19-16",
+        "keep": "p19-17",
+        "hint": "p19-18",
+        "help": "p19-19",
+        "praise": "p19-20"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "quiz",
+      "title": "换图试一试",
+      "type": "quiz",
+      "intro": [
+        "先听题，再看图。"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "看小旗这一组。一共有几面？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "按排列数，先五个，再两个，合起来七。",
+          "skill": "识别实物总量并对应数字",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-quantity",
+            "alt": "数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-9",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-7",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-8",
+                "alt": "选项图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question": "从三角这端开始数。排第四的图案是什么？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "从三角这一端数，每个图案都数一次，第四个是黄色厢车。",
+          "skill": "从给定起点识别序位",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-ordinal",
+            "alt": "数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "opt-bus",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "opt-bike",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "opt-rock",
+                "alt": "选项图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question": "看两组点，哪一组更多？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "两排从左边对齐，上排比下排多三个点。",
+          "skill": "用对应或数量比较大小",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-compare",
+            "alt": "数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "opt-both",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "opt-lower",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "opt-upper",
+                "alt": "选项图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q4",
+          "question": "从六出发，沿尺走到谁用的格更少？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "六到八两格，六到三三格，六到一五格，两格最少。",
+          "skill": "用等距格数判断远近",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-distance",
+            "alt": "数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-1",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-8",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "选项图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q5",
+          "question": "两边合起来要有九个。空盘还差几个？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "已有六个，接着数七、八、九，还需三个。",
+          "skill": "按指定总数补全另一部分",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-split",
+            "alt": "数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-5",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-2",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "digit-3",
+                "alt": "选项图"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

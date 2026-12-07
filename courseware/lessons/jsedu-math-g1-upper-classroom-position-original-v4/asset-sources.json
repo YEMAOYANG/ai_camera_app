@@ -1,0 +1,64 @@
+{
+  "boards": {
+    "classroom": {
+      "path": "output/courseware-lessons/jsedu-math-g1-upper-classroom-position/original-v1/imagegen-classroom-first.png",
+      "sha256": "ae7181072068515e8cb58bfb62d238078da1ccfe347b9c6c2855ac2db90353f8",
+      "provider": "Codex built-in ImageGen",
+      "prompt": "Wide landscape two-panel production contact sheet, clean cream horizontal and vertical gutters with two clearly separate compositions. Matte gouache fine paper grain, warm cream/pine green palette and muted apricot. Left panel: original Chinese first-grade classroom, view from behind three children with heads and bodies facing the green blank front chalkboard, left and right bodies unambiguously share direction, no readable marks or decor around board. Clean and cozy. Right panel: simple empty corridor floor viewed from above, wide warm quiet space, no arrows, furniture, people or symbols, appropriate backdrop for an educational computer game. No text, numbers, labels, flags or instructions."
+    },
+    "characters": {
+      "path": "output/courseware-lessons/jsedu-math-g1-upper-classroom-position/original-v1/imagegen-characters-first.png",
+      "sha256": "2a2ac779931254147055b9eb082c4c8ce90a3a2460995ddbac217b41a4f089ff",
+      "provider": "Codex built-in ImageGen",
+      "prompt": "Transparent asset board, 2x2 separated cells with wide genuine-alpha gutters. Cohesive fine-grain matte gouache, clean child-readable silhouettes, pine green and cream with tangerine accents. Top left one delivery robot low with apricot cap and cream bumpers side profile oriented right; top right same robot happier action pose, retain same proportions and no external effect. Bottom left one teal round bubble motor small friendly rover; bottom right same teal rover with raised nozzle, no floating bubbles. No classroom desks, letters, numbers, arrows, grids, countries or text. Each single character isolated with no other objects, strong dark contour. Together exactly four sprite poses."
+    }
+  },
+  "deterministic": [
+    "render_diagrams.py",
+    "crop_art.py"
+  ],
+  "assets": {
+    "classroom-opening.png": "73e4236ed392781fe534df8e96048dc65ad086ef9161da926265d596fd829a48",
+    "corridor.png": "40c45f47fef845a7e7edc5866b24944a128f92aab9c2046f3b14ba46e03b6e1b",
+    "direction-left.png": "a6d205ff3f9051e321b4f922de90a8fd47ecdb61951f9f3c89c2fb07e3228c76",
+    "direction-middle.png": "fffe9dff9b08cd150d47e2bba7e40f298a8a3211c95837a0a59a33b2166c2484",
+    "direction-right.png": "0c0a4ac8db5d237a5ddcd062f3fb5e6555e66ce7ddb4f411fb8b988bc3b519cb",
+    "drums.png": "ca3c5817c50282bf9d58af8949079b1a93000a3fd8986b39b79ceff1b5670f3a",
+    "flag-variant-1.png": "ac043b8e037e2d83acdb3272a51fa14110d38b24b03fb6138744c7c5a4bff87f",
+    "flag-variant-2.png": "77fa5917fb6655c3ae50e6e8857559f8d07d8d5341c689e8fbb571721f4b79bb",
+    "flag-variant-3.png": "39508fc9a681d817e1e391b6fc9677ce4b47fd8da7fcbe0a67d92601710a396b",
+    "forward.png": "bb25e29ee9c3c167188295e345499357a8f92141ea7b2e510b3b07b12cc00319",
+    "icon-bag.png": "73db4fd559597edbd6352978fe4032083f369b7a7b1c18be0986fda199f9a9a2",
+    "icon-bird.png": "56a43d0247c32704307be329b416bae556f9fafa3a6418167e6eb83d2ca57fc7",
+    "icon-boat.png": "59e76159d90f6a3a1355597aed7f445e39c08082a9cc2c62cde42b2f603c50b7",
+    "icon-cup.png": "5cad8a4f8be1ad25eb1dbe0016e65955c4cf1379cd4d5654677e1dcfb7a54b81",
+    "icon-flag.png": "27cf0f1da1cb280b96d867dd01ce3f3056a204baa46feea7e171876376c6301a",
+    "icon-grass.png": "0ab136303edee4b7df24447235d97f5f0182dd663104db182a1b67adacd589d8",
+    "icon-large-drum.png": "d173a7d8ef8b280805f96c4c5a13a5c13f8208e62103bc765ee19281128d9314",
+    "icon-moon.png": "f1869fdc2cf7f6902d8b1861fa51d3e80571b482efd37b1459169791df9a9b29",
+    "icon-rabbit.png": "b9c7f5945bccab4fb1603b44f03f569fa26eac7c379821eff4418ff07a1a26e9",
+    "icon-small-drum.png": "5ae4bfc7026c342786694a3109882208cf764adcb367eac7c8c4f9a7f38a1c1f",
+    "icon-tree.png": "285c7fa6b1d63800e651a518c79d4442c3a3b9afbde073c478cdd98ecdd534dc",
+    "left-to-right.png": "0dbc96cbc37043d29e81185f1af8e57cbcbdc08bca7e6fe089f9a44a5279566c",
+    "ordinal-1.png": "842627ffa7e743af93316479d015c819c3601d5fae754ce71c58331c604860c4",
+    "ordinal-2.png": "d190dcc2c3c26fbe9b39e22adc0eb25cf199bdbfef98fd552a3af485a5c590f1",
+    "ordinal-3.png": "dcb4956624ba5467621701b726c42d5fd24bf0e600a4af01a0293a7e3c17fe88",
+    "ordinal-quiz.png": "af565360a96a8d9873becd26af46ee84fbccbed41fde2c2b8148e04436412f4a",
+    "orientation.png": "d3be3cf33e9585101111a5e85d487ae675003f4cbf8519a2a5abd92788eecc62",
+    "picnic.png": "ecbc87d5f9a9efa4421db3a2dbf19ea524907042f3f869846ce305b37fd39658",
+    "queue-after.png": "6ce7a9c8b1b4ed709b9156eb5a7a73a53ac45d84c19973af9273d8bb3ea43d6f",
+    "queue.png": "ffc863bc99a2d31a68b24654f44a2a58761ba52826846383f9271ffdcb2e852a",
+    "rearward.png": "02031fdfbe06f5619a7c9a56e7a89b95f9a3fbbe5bf7491325cbd0b2852adf4f",
+    "reciprocal-boat.png": "47a2eeabd43fe49ac108f83d9cfd2a01be5cae7479fe8ba187d21524dd6ff0f7",
+    "reciprocal-tree.png": "f8b585926b6bee9c52a80e3cfd27de6074caa1f24a313ddc77b3d2a96ee6ce02",
+    "reference.png": "cc8b697a5d154ac514deeb9e334921f77765a20856ffa284925281d4520c03c6",
+    "right-to-left.png": "af9823b14132338fe6027375aff82aa2f858a23843d43d907d6a80b33756419a",
+    "robot-action.png": "2795a2a771a9f49ec88c5bdc2e94ae6373c4e930f8a9c0e617a548d8be8fe27e",
+    "robot.png": "45ebcb7487949d585d62616b376dfd70d03d0def14c71ed29dddf41fd9e1fe21",
+    "rover-action.png": "05753dc135fb876918086bbbf0f4aae098250e723d48cf5395efd3bd0e534d49",
+    "rover.png": "f058b4daf7d932a6fff8781632d1119559c0baf28800b09445bb4551cf54ccc2",
+    "search.png": "1e2ae8892ba1119cc1a76fa53ce911d489d761bb06ef4fa6d54901bda8ad8c49",
+    "seat.png": "d4cc526dd9ac9d3fdcd055f61b94781e731bf5db82ee576956233f91d352e744",
+    "stop.png": "7418188a63b4924ca5776133dfaa55e9cd09e45e94b67bfaad07ad14f2e0a081"
+  }
+}

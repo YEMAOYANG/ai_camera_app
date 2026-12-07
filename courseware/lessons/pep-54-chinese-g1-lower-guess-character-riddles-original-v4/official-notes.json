@@ -1,0 +1,299 @@
+{
+  "schemaVersion": "mira.courseware.official-notes.v1",
+  "binding": {
+    "editionId": "pep-54-chinese-g1-lower-2022-standard",
+    "revisionId": "directory-f86410d4c55a777d77e310cc",
+    "nodeId": "5e9b0d87-b876-4a96-a613-a78fa6a412e2",
+    "unitId": "72570811-4158-4ef8-babe-a4c08c9da08d",
+    "classHours": []
+  },
+  "reviewedAt": "2026-12-05T06:35:41.261633+00:00",
+  "reviewedBy": "Codex gpt-6.2-sol",
+  "objectiveBasis": "依据准确五四教材印8–9整理的原创教学目标。",
+  "classHourCoverage": "准确版本的两套官方完整清单均无配套课时，教材正文、认写与练习全部合为一门。",
+  "contentBoundary": "印7属小青蛙，印8–9属猜字谜，印10起语文园地一。",
+  "resources": {
+    "teachingDesign": {
+      "status": "not_provided",
+      "evidence": "准确同册官方 national_lesson 和 prepare_lesson 两套完整清单唯一分片均 HTTP 200 空数组；该课名与节点均零匹配。",
+      "evidencePath": "output/courseware-lessons/pep-54-chinese-g1-lower-guess-character-riddles/official/exact-target-resource-review.json"
+    },
+    "courseware": {
+      "status": "not_provided",
+      "evidence": "准确同册官方 national_lesson 和 prepare_lesson 两套完整清单唯一分片均 HTTP 200 空数组；该课名与节点均零匹配。",
+      "evidencePath": "output/courseware-lessons/pep-54-chinese-g1-lower-guess-character-riddles/official/exact-target-resource-review.json"
+    },
+    "learningTaskSheet": {
+      "status": "not_provided",
+      "evidence": "准确同册官方 national_lesson 和 prepare_lesson 两套完整清单唯一分片均 HTTP 200 空数组；该课名与节点均零匹配。",
+      "evidencePath": "output/courseware-lessons/pep-54-chinese-g1-lower-guess-character-riddles/official/exact-target-resource-review.json"
+    },
+    "afterClassExercise": {
+      "status": "not_provided",
+      "evidence": "准确同册官方 national_lesson 和 prepare_lesson 两套完整清单唯一分片均 HTTP 200 空数组；该课名与节点均零匹配。",
+      "evidencePath": "output/courseware-lessons/pep-54-chinese-g1-lower-guess-character-riddles/official/exact-target-resource-review.json"
+    },
+    "video": {
+      "status": "not_provided",
+      "evidence": "准确同册官方 national_lesson 和 prepare_lesson 两套完整清单唯一分片均 HTTP 200 空数组；该课名与节点均零匹配。",
+      "evidencePath": "output/courseware-lessons/pep-54-chinese-g1-lower-guess-character-riddles/official/exact-target-resource-review.json"
+    },
+    "textbook": {
+      "status": "reviewed",
+      "pageRefs": [
+        8,
+        9
+      ],
+      "findings": [
+        "印8第一则用左右结构、物象和雨水线索推知左禾右火合成秋。页旁提示第一句先判断左右结构。",
+        "印9第二则用讠、忄、日、氵和组成后的字义倒推共同部件青，得到请、情、晴、清。页旁提示在要猜的字上加不同偏旁可组新字。",
+        "印9认读猜、边、凉、喜、欢、时、怕、攻、令、感、动、万、无，教材标出的部首为冫、又、攵、力；田字格范字为字、红、动、万、无、明。课末有互猜字谜迁移。"
+      ]
+    },
+    "nationalCharacterStandard": {
+      "status": "reviewed",
+      "pageRefs": [
+        13,
+        25,
+        67,
+        75,
+        97
+      ],
+      "findings": [
+        "GF 0023—2020规范汉字笔顺表的相应汉字行，核对可见规范字形；课件没有教授这些迁移字的笔顺。"
+      ],
+      "sourceEvidence": {
+        "path": "output/courseware-lessons/pep-54-chinese-g1-lower-little-frog/official/source/gf0023-2020-stroke-order.pdf",
+        "sha256": "0ff0890afc34c5e486edeebafb05350dec69a7bf0d1d75044d7d3f7b722ec3d0",
+        "bytes": 51412684
+      },
+      "url": "https://jw.beijing.gov.cn/language/bzgf/202105/P020210512414220837538.pdf"
+    },
+    "familiarUpperTextbook": {
+      "status": "reviewed",
+      "pageRefs": [
+        74
+      ],
+      "findings": [
+        "同版一年级上册日月明正文呈现日月合明、双木合林。只作为熟字迁移的外部事实核对，不是本课新识字范围。"
+      ],
+      "sourceEvidence": {
+        "path": "output/courseware-lessons/pep-54-chinese-g1-upper-ri-yue-ming/official/textbook-079.jpg",
+        "sha256": "a1f9af81f32ccd5022decfb794f8bfc7fe4aa74b0e494ced92bd4f96f5621082",
+        "bytes": 803460
+      }
+    },
+    "priorLowerTextbook": {
+      "status": "reviewed",
+      "pageRefs": [
+        6
+      ],
+      "findings": [
+        "本册前课小青蛙印6首行在河水语境显示河的字形。"
+      ],
+      "sourceEvidence": {
+        "path": "output/courseware-lessons/pep-54-chinese-g1-lower-little-frog/official/textbook/ebook-11.jpg",
+        "sha256": "3c1e5b7e990aa59ec32623e3883d8e1b28a8f56ba9f441e3477cf01a88e45e4a",
+        "bytes": 740251
+      }
+    },
+    "currentLexicon": {
+      "status": "reviewed",
+      "pageRefs": [
+        "休/基本解释",
+        "河/基本解释",
+        "叶/现代简体字头"
+      ],
+      "findings": [
+        "公开正文只核休、河、叶的现代字形及常用义。直访HTML为403，保留的是公开正文阅读记录。"
+      ],
+      "sourceEvidence": {
+        "path": "output/courseware-lessons/pep-54-chinese-g1-lower-guess-character-riddles/official/external-facts/zdic-reading-notes.json",
+        "sha256": "e3fd74b71d7fe9664350b4ddaad9515b4365135559f62497c6843b75def693a2",
+        "bytes": 1637
+      }
+    }
+  },
+  "officialTextbook": {
+    "title": "（根据2022年版课程标准修订）义务教育教科书（五·四学制）·语文一年级下册",
+    "publisher": "人民教育出版社",
+    "resourceId": "7f4f199b-aab1-49b4-90e5-e36cfe975f02",
+    "assetRevision": "1772437091779",
+    "printedPages": [
+      8,
+      9
+    ],
+    "assetPages": [
+      13,
+      14
+    ],
+    "pageProof": [
+      {
+        "ebookPage": 1,
+        "path": "output/courseware-lessons/pep-54-chinese-g1-lower-little-frog/official/textbook/ebook-01.jpg",
+        "sha256": "d8b8f751362b2b765104f67d78d878ed4b3438b6d102b10316ee6aad7fcfce76",
+        "bytes": 1185585
+      },
+      {
+        "ebookPage": 2,
+        "path": "output/courseware-lessons/pep-54-chinese-g1-lower-little-frog/official/textbook/ebook-02.jpg",
+        "sha256": "29c52be0f1146777457973e7266544162ffebaae22e3564952bbd00a06e4e659",
+        "bytes": 258196
+      },
+      {
+        "ebookPage": 3,
+        "path": "output/courseware-lessons/pep-54-chinese-g1-lower-little-frog/official/textbook/ebook-03.jpg",
+        "sha256": "c5a06fbf00b7cb58530f852ea64283189ddb58bb7c31c1f646736951ec8b2aa7",
+        "bytes": 289670
+      },
+      {
+        "ebookPage": 12,
+        "printedPage": 7,
+        "path": "output/courseware-lessons/pep-54-chinese-g1-lower-little-frog/official/textbook/ebook-12.jpg",
+        "sha256": "7b77dba7f2c5d3d57c5043e3aa968d5b9aaa90b2d23c6f2e1c44b836d2fd4643",
+        "bytes": 775910
+      },
+      {
+        "ebookPage": 13,
+        "printedPage": 8,
+        "path": "output/courseware-lessons/pep-54-chinese-g1-lower-little-frog/official/textbook/ebook-13.jpg",
+        "sha256": "8a03740199e8169b2b82e38190a05774cff6ade4e9238be5d692dfcf79715ffa",
+        "bytes": 251690
+      },
+      {
+        "ebookPage": 14,
+        "printedPage": 9,
+        "path": "output/courseware-lessons/pep-54-chinese-g1-lower-little-frog/official/textbook/ebook-14.jpg",
+        "sha256": "4a7873666655e84347c91938e9a3190762ef46adfebf54bf4c3c9d67d1fb431b",
+        "bytes": 462735
+      },
+      {
+        "ebookPage": 15,
+        "printedPage": 10,
+        "path": "output/courseware-lessons/pep-54-chinese-g1-lower-guess-character-riddles/official/textbook/ebook-15.jpg",
+        "sha256": "ba49fce91e66fefda7711d22bbcfb696d1d2ee0f762346bd60edd8b726a54877",
+        "bytes": 453461
+      }
+    ],
+    "findings": [
+      "印8第一则用左右结构、物象和雨水线索推知左禾右火合成秋。页旁提示第一句先判断左右结构。",
+      "印9第二则用讠、忄、日、氵和组成后的字义倒推共同部件青，得到请、情、晴、清。页旁提示在要猜的字上加不同偏旁可组新字。",
+      "印9认读猜、边、凉、喜、欢、时、怕、攻、令、感、动、万、无，教材标出的部首为冫、又、攵、力；田字格范字为字、红、动、万、无、明。课末有互猜字谜迁移。"
+    ]
+  },
+  "sourceEvidence": {
+    "exactReview": {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-lower-guess-character-riddles/official/exact-target-resource-review.json",
+      "sha256": "554eca4a2331a69a3d9c6038907407e53d6e1b0d11c79cb058100bd3b2bea301",
+      "bytes": 5026
+    }
+  },
+  "objectives": [
+    "能用左右位置和两条生活线索找到禾、火，并解释它们为什么合成秋。",
+    "能从请、情、晴、清的共同部分和字义倒推青，并选正确部件组字。",
+    "联系熟悉情境认读教材13字，识别冫、又、攵、力，照范例在纸上练6字。",
+    "能用位置或部件给熟悉的另一个字编线索，并听别人猜。"
+  ],
+  "keyPoint": "按位置和含义验证每条线索并合字；换偏旁之后用新字的意思验回去。",
+  "difficultPoint": "区分共同部件与变化部件，不凭颜色、声音或单条线索猜；写字由纸面观察。",
+  "factChecks": [
+    {
+      "claims": [
+        "休的左部是单人旁、右部是木。本课情境采用歇息义，只按图义和现代字形选搭配。"
+      ],
+      "sources": [
+        {
+          "resource": "nationalCharacterStandard",
+          "pageRefs": [
+            25
+          ],
+          "finding": "休规范字形，左侧亻、右侧木。"
+        },
+        {
+          "resource": "currentLexicon",
+          "pageRefs": [
+            "休/基本解释"
+          ],
+          "finding": "现代字头从亻和木，采用歇息义。"
+        }
+      ]
+    },
+    {
+      "claims": [
+        "河的左部是三点水，右部是可。本课情境把它放在河流里。"
+      ],
+      "sources": [
+        {
+          "resource": "nationalCharacterStandard",
+          "pageRefs": [
+            97
+          ],
+          "finding": "河的左右字形是氵和可。"
+        },
+        {
+          "resource": "priorLowerTextbook",
+          "pageRefs": [
+            6
+          ],
+          "finding": "河水情境中的河字形跟规范表一致。"
+        },
+        {
+          "resource": "currentLexicon",
+          "pageRefs": [
+            "河/基本解释"
+          ],
+          "finding": "河指水道；现代左三点水，右边可。"
+        }
+      ]
+    },
+    {
+      "claims": [
+        "课堂谜卡里用口在左、十在右描述现代简体叶。这个摆法只说明字形和方位。"
+      ],
+      "sources": [
+        {
+          "resource": "nationalCharacterStandard",
+          "pageRefs": [
+            13
+          ],
+          "finding": "叶为口在左、十在右。"
+        },
+        {
+          "resource": "currentLexicon",
+          "pageRefs": [
+            "叶/现代简体字头"
+          ],
+          "finding": "现代简体显示同一形态；采用常见树叶义。"
+        }
+      ]
+    },
+    {
+      "claims": [
+        "明的左日右月；林由两个木左右放置。作为旧例的新线索任务。"
+      ],
+      "sources": [
+        {
+          "resource": "nationalCharacterStandard",
+          "pageRefs": [
+            75
+          ],
+          "finding": "明字左右分别日和月。"
+        },
+        {
+          "resource": "nationalCharacterStandard",
+          "pageRefs": [
+            67
+          ],
+          "finding": "林字左右两部分均来自木。"
+        },
+        {
+          "resource": "familiarUpperTextbook",
+          "pageRefs": [
+            74
+          ],
+          "finding": "正文分别列日月构明、双木构林。"
+        }
+      ]
+    }
+  ]
+}

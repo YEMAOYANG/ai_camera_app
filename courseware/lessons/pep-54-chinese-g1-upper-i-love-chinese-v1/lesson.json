@@ -1,0 +1,632 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "我爱学语文",
+  "description": "从图找依据，分辨读、写、讲、听，按先后把一个听来的小故事说完整。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "温和清楚，指着图给孩子解释原因，提醒孩子在做出第一步前先听和观察。"
+    }
+  },
+  "images": {
+    "literacy-cover": {
+      "file": "assets/literacy-cover.png"
+    },
+    "read-picture": {
+      "file": "assets/read-picture.png"
+    },
+    "write-picture": {
+      "file": "assets/write-picture.png"
+    },
+    "tell-picture": {
+      "file": "assets/tell-picture.png"
+    },
+    "listen-picture": {
+      "file": "assets/listen-picture.png"
+    },
+    "story-first": {
+      "file": "assets/story-first.png"
+    },
+    "story-middle": {
+      "file": "assets/story-middle.png"
+    },
+    "story-last": {
+      "file": "assets/story-last.png"
+    },
+    "school-reading-bench": {
+      "file": "assets/school-reading-bench.png"
+    },
+    "quiz-reading": {
+      "file": "assets/quiz-reading.png"
+    },
+    "quiz-writing": {
+      "file": "assets/quiz-writing.png"
+    },
+    "quiz-gardening": {
+      "file": "assets/quiz-gardening.png"
+    },
+    "quiz-listening": {
+      "file": "assets/quiz-listening.png"
+    },
+    "quiz-speaking": {
+      "file": "assets/quiz-speaking.png"
+    },
+    "quiz-alone-reading": {
+      "file": "assets/quiz-alone-reading.png"
+    },
+    "quiz-fill-cup": {
+      "file": "assets/quiz-fill-cup.png"
+    },
+    "quiz-take-cup": {
+      "file": "assets/quiz-take-cup.png"
+    },
+    "quiz-cup-on-table": {
+      "file": "assets/quiz-cup-on-table.png"
+    },
+    "story-road": {
+      "file": "assets/story-road.png"
+    },
+    "school-desk-background": {
+      "file": "assets/school-desk-background.png"
+    },
+    "letter-rover": {
+      "file": "assets/letter-rover.png"
+    },
+    "letter-rover-move": {
+      "file": "assets/letter-rover-move.png"
+    },
+    "letter-sticker": {
+      "file": "assets/letter-sticker.png"
+    },
+    "dock-reading": {
+      "file": "assets/dock-reading.png"
+    },
+    "dock-writing": {
+      "file": "assets/dock-writing.png"
+    },
+    "school-write-library": {
+      "file": "assets/school-write-library.png"
+    },
+    "school-read-window": {
+      "file": "assets/school-read-window.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "library",
+      "type": "slide",
+      "title": "语文角的四件事",
+      "data": {
+        "title": "语文角的四件事",
+        "picture": "literacy-cover",
+        "points": [
+          "看图认活动",
+          "从手和眼睛找依据",
+          "用一句话说出来"
+        ]
+      },
+      "template": "picture-points",
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "语文角里大家都很忙。你能看出他们在做哪几件事吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "打开课本可以看到读书和写字，也能看到讲、听故事。"
+        },
+        {
+          "say": "今天的语文角就有这些事，我们一件件认。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看那本打开的书，还有桌上放着的纸和笔。"
+        },
+        {
+          "say": "书和纸笔是线索。还要看孩子怎样用它们。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "说的时候先说谁在做什么，再指给我们看。"
+        },
+        {
+          "say": "比如我说，同学的眼睛看着打开的书。"
+        },
+        {
+          "say": "说出看到了什么，别人就知道你是怎样认出来的。"
+        }
+      ]
+    },
+    {
+      "key": "read-write",
+      "type": "slide",
+      "title": "看清读书和写字",
+      "data": {
+        "title": "看清读书和写字",
+        "left": {
+          "heading": "读书",
+          "body": "看书页里的内容"
+        },
+        "left_picture": "read-picture",
+        "right": {
+          "heading": "写字",
+          "body": "用笔在纸上写"
+        },
+        "right_picture": "write-picture"
+      },
+      "template": "two-columns",
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "桌子上都有学习用品。这两个同学在做同一件事吗？"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "先看左边，她的手拿着打开的书。"
+        },
+        {
+          "say": "眼睛看的是书页。我们可以根据这个动作认出读书。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "读书时可以从图里发现故事，也会慢慢认识更多字。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "右边同学眼睛盯着纸，手里握笔。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "笔尖碰的是纸面。他正在写字。"
+        },
+        {
+          "say": "写下来的字可以留下来，自己和别人还能再看。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "纸和笔是线索。笔在纸上写，才是判断的依据。"
+        }
+      ]
+    },
+    {
+      "key": "sort-actions",
+      "type": "interactive",
+      "title": "给读书和写字图找位置",
+      "page": "sort-actions",
+      "widgetType": "courseware",
+      "startImage": "literacy-cover",
+      "script": [
+        {
+          "say": "同学都在桌前。只看桌子，猜不出他们在做什么。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先看第一张图里的孩子。她的眼睛在看摊开的书。"
+        },
+        {
+          "highlight": "#literacy-reading-dock"
+        },
+        {
+          "say": "这个托盘有一本打开的书，画着读书的活动。"
+        },
+        {
+          "say": "把注意力放在孩子怎样用书、怎样用笔。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用箭头把车开到图牌身后，再朝托盘方向推。"
+        },
+        {
+          "say": "记得先摆好小车的位置，一次推一张。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看一看刚才这张图的去处。它和读书托盘的活动一样。"
+        },
+        {
+          "say": "等轮到你，请从头认两张图，给这两张都找位置。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "仔细看两张图里的手和眼睛，再把图牌推向合适的托盘。"
+        },
+        {
+          "say": "找一找，谁看着打开的书，谁手里有笔？"
+        },
+        {
+          "say": "先看孩子怎样用书本和纸笔，再到图牌后面推。"
+        },
+        {
+          "say": "每张图都找到了和自己活动一致的位置。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "sort-goal": "sort-actions-15",
+        "sort-hint": "sort-actions-16",
+        "sort-help": "sort-actions-17",
+        "sort-praise": "sort-actions-18"
+      }
+    },
+    {
+      "key": "tell-listen",
+      "type": "slide",
+      "title": "谁在讲，谁在听",
+      "data": {
+        "title": "谁在讲，谁在听",
+        "left": {
+          "heading": "把故事讲出来",
+          "body": "用话说发生了什么"
+        },
+        "left_picture": "tell-picture",
+        "right": {
+          "heading": "听懂故事",
+          "body": "听着话，想画面"
+        },
+        "right_picture": "listen-picture"
+      },
+      "template": "two-columns",
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "朋友围成一圈，谁正在讲，谁在听呢？"
+        },
+        {
+          "spotlight": "left-heading"
+        },
+        {
+          "say": "拿着小松果的孩子张着嘴，手还比着滚过去的样子。"
+        },
+        {
+          "say": "讲话的孩子把事情说出来。同伴就能跟着他的话想画面。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "比如他说，松果滚到了叶子下面。"
+        },
+        {
+          "say": "把东西和地方都说出来，同伴就明白要找什么。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "画里的另一位同学朝讲话的孩子看，正在听这个故事。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "听的人可以想，谁在找松果？松果到了哪里？"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "听完一小段，你可以试着说一句自己听懂的事。"
+        },
+        {
+          "say": "等讲的人说完再告诉他，这样他的话就不会被打断。"
+        }
+      ]
+    },
+    {
+      "key": "story-order",
+      "type": "interactive",
+      "title": "听短故事，开车接画",
+      "page": "story-order",
+      "widgetType": "courseware",
+      "startImage": "story-first",
+      "script": [
+        {
+          "say": "松果去哪儿了？听完小故事，再按先后接画。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#literacy-listen-cue"
+        },
+        {
+          "say": "把这一句准备好：小青手捧松果，走到石头旁。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "画里松果还在手上，所以这是开始。"
+        },
+        {
+          "say": "后来松果滚到叶子下面，最后小青拨开叶子捡回松果。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "听完要找的那一句，就把车开到相应的画牌。"
+        },
+        {
+          "say": "可以重听。听见说叶子时，想想松果到底还在不在地上。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "这次演示接到的是开头，因为松果还在他的手上。"
+        },
+        {
+          "say": "你来时从第一张开始。三张都要接，接完再开向小旗。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先找小青捧着松果走到石头旁的画。"
+        },
+        {
+          "say": "再找松果滚到了叶子下面的画。"
+        },
+        {
+          "say": "最后找小青拨开叶子捡回松果的画。"
+        },
+        {
+          "say": "三幅画都接好了，开车去小旗。"
+        },
+        {
+          "say": "停一下，重听这句说松果在哪里。"
+        },
+        {
+          "say": "照着听到的那一步找图，再把车开过去。"
+        },
+        {
+          "say": "先到石边、松果滚走、捡回松果。故事图接好了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "first": "story-order-15",
+        "middle": "story-order-16",
+        "last": "story-order-17",
+        "flag": "story-order-18",
+        "route-hint": "story-order-19",
+        "route-help": "story-order-20",
+        "route-praise": "story-order-21"
+      }
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "换一组图想想",
+      "intro": [
+        "听老师读题，再看三张不同的图。",
+        "每道题选一张你认为合适的图。"
+      ],
+      "questions": [
+        {
+          "id": "picture-reading",
+          "skill": "read_write",
+          "question": "哪幅图里的同学正在读书？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "他眼睛看着手里打开的书。手里有笔的同学在写，戴手套的同学在照料花盆。",
+          "options": {
+            "A": {
+              "label": "看着打开的图画书",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-reading",
+                "alt": "看着打开的图画书"
+              }
+            },
+            "B": {
+              "label": "在纸上写字",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-writing",
+                "alt": "在纸上写字"
+              }
+            },
+            "C": {
+              "label": "给盆里的花松土",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-gardening",
+                "alt": "给盆里的花松土"
+              }
+            }
+          }
+        },
+        {
+          "id": "picture-speaker",
+          "skill": "tell_listen",
+          "question": "看口型和旁边同伴的动作，哪幅图中央的人正在讲故事？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "中央同学说话、伸手表演。坐着朝同伴看的是在听，自己看书的是读书。",
+          "options": {
+            "A": {
+              "label": "坐着听同伴讲话",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-listening",
+                "alt": "坐着听同伴讲话"
+              }
+            },
+            "B": {
+              "label": "同伴围坐，中央孩子说话并比画",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-speaking",
+                "alt": "同伴围坐，中央孩子说话并比画"
+              }
+            },
+            "C": {
+              "label": "自己看书",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-alone-reading",
+                "alt": "自己看书"
+              }
+            }
+          }
+        },
+        {
+          "id": "picture-story",
+          "skill": "story_order",
+          "question": "小柚接水，又把杯子放在桌上。哪幅图是最后一步？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "后来杯子到了桌上。接水是先做的，把空杯从架上拿下还在接水之前。",
+          "options": {
+            "A": {
+              "label": "水从水龙头流进手里的杯子",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-fill-cup",
+                "alt": "水从水龙头流进手里的杯子"
+              }
+            },
+            "B": {
+              "label": "从架子上拿下空杯",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-take-cup",
+                "alt": "从架子上拿下空杯"
+              }
+            },
+            "C": {
+              "label": "装着水的杯子放在桌上",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-cup-on-table",
+                "alt": "装着水的杯子放在桌上"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "learn-together",
+      "type": "slide",
+      "title": "今天学语文，做了哪些事",
+      "data": {
+        "title": "今天学语文，做了哪些事",
+        "picture": "literacy-cover",
+        "points": [
+          "读书和写字",
+          "讲故事和听故事",
+          "用画面接起先后"
+        ]
+      },
+      "template": "picture-points",
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "回到语文角。怎样用一句话介绍今天的活动？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "会用眼睛跟着书页看，就可以参加读书。"
+        },
+        {
+          "say": "用笔在纸上练习写出来，留下自己写的内容。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "讲的人把发生的事用话说完整，听的人跟着想。"
+        },
+        {
+          "say": "比如我听到小青从叶子下找回了松果。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "复述时可以说先、接着、最后，把句子接起来。"
+        },
+        {
+          "say": "回家请大人听你说一个自己听懂的新故事。"
+        },
+        {
+          "say": "今天的选图记录只告诉我们你选了哪张图。"
+        },
+        {
+          "say": "实际读、写和讲得怎样，请家人一起看看。"
+        }
+      ]
+    }
+  ]
+}

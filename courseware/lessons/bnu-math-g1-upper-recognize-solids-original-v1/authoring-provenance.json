@@ -1,0 +1,135 @@
+{
+  "authorModel": "gpt-6.2-sol",
+  "authorTurn": {
+    "id": "01a22f95-6b25-7033-9c9a-5dd5385011b0",
+    "rolloutId": "01a22b70-d577-7e51-b77b-0654ee22861a"
+  },
+  "nodeId": "98faa454-f5c4-4f58-974c-2507606d5fcf",
+  "authoringScope": "Exact original teaching text, count and roll directions with program-drawn solids and six picture questions; both game mechanisms are already-approved stock; only lesson groups and images are authored.",
+  "notes": {
+    "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/official-notes.json",
+    "sha256": "46747fa9056a793f0d77a98fbcd977347944abf59c4a88c93ea227fc94021114"
+  },
+  "draft": {
+    "path": "output/courseware-lessons/bnu-math-g1-upper-recognize-solids/v1-offline-frozen/draft.json",
+    "sha256": "4d07074df7279b8bbce8f26c9c3ec483fcabe9d4b651e1fb6360d74c46241c50"
+  },
+  "sourceFiles": [
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/build-models.png",
+      "sha256": "aac998dc042bf5242c2ac3afa3173b067031745871340277d79258a02fceebfb"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/collection.png",
+      "sha256": "050879a13921ecca99f28f251daa6759e8060fb220c23c767d61c44087cb324b"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/count-models.png",
+      "sha256": "063780996889cef09aee80d7cc11515b5b5f91b9406fc3ca195ef6af38a30bcd"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/cube-olive.png",
+      "sha256": "a49228fe28c9b8827b286e4a5c9fd18aa7e9e5833f38c9d7b21854078fea1ce5"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/cube-red.png",
+      "sha256": "1255f01ef43d0bfa26f8f2d81446072e4fa01a4bee2c1fbf27032381aaa4e3c3"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/cylinder-side.png",
+      "sha256": "6ebec774155b722d4cafdb73ad354703c2a50479ec4692fdc82fc4625f3c4eb4"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/cylinder-up.png",
+      "sha256": "0418dd379dd4d81cf6373ac15200423de59c91b587061adfa58600f1c2922d76"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/dots-1.png",
+      "sha256": "8de7c4a6c00ac8d96febbda26756d3906b5c196a6b474a11534048235682eb66"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/dots-2.png",
+      "sha256": "51835e85e2b352ef9bc0b270ca695e99b0f6ce1923bfb07dfa6cd3f4ce7ceeaf"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/dots-3.png",
+      "sha256": "4185f3c3d1db96e18a44de36374a8759959a0c16b080711ee92ec5a6a9c931bf"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/flat-box.png",
+      "sha256": "3229d61994e043a3877aed49862dcb812bba001853aab48efd5f745fb7eb0c65"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/flat-models.png",
+      "sha256": "2f85cfd1012422587f9f991d8446d4409e4694995ac3fac85d02d1eb17c5223e"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/long-box.png",
+      "sha256": "c8fbd71815dcf70e19cb5b4d9787408c473095c887c6118993ae09c1d58519ff"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/match-cover.png",
+      "sha256": "8350554058661d7aafc56eb6ee4b4e3939318abbea327cdb2e4870f350a5b822"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/quiz-count.png",
+      "sha256": "84b272c3df0bd9256fea2ee9f2457c577b10d661ed2dfaf23e74d62e7608e965"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/quiz-roll.png",
+      "sha256": "998b9e490800add78eafaf48c08e07868dca61037da563a8a04c3b41c9491fd6"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/quiz-stack.png",
+      "sha256": "aac998dc042bf5242c2ac3afa3173b067031745871340277d79258a02fceebfb"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/rolling-models.png",
+      "sha256": "e064b114c2ad73ef9077577efb5a099e3a6a6ff8e25cfa3aa3ea7b4c2d8148f3"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/sort-cover.png",
+      "sha256": "308e193a6d1eaf20656871a15f1493c0f04ade1c9f2932dce99dace0158f921a"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/sphere-jade.png",
+      "sha256": "2f8a6ffbd8a561ee13ba00862e8638bab91567e00a36cf9e9596f14fb3b1d2a8"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/assets/sphere-peach.png",
+      "sha256": "18070e1a058c59c1d4b1279688f8f94121f7600c5d0ffb7985e72eac6bd2859a"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/brief.json",
+      "sha256": "0f44e7cfe906f94610bd628a5d28aaa2d1f69670dfd7729c4af43ce7ebb4c504"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/lesson.json",
+      "sha256": "46b3cdc6bad2cd526b6e0a81478bf891117dae5a9993ced3dfd841b9f793188d"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/official-notes.json",
+      "sha256": "46747fa9056a793f0d77a98fbcd977347944abf59c4a88c93ea227fc94021114"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/pages/shape-neighbors.html",
+      "sha256": "006584be2baba5c35467746ba82ed1ba59393fb26b0cecaa7d4c2362f9f69cc4"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/pages/shape-neighbors.js",
+      "sha256": "9a434444f2ab8320ab0ac538566eea3ab4096b724584e2f29db2e6084359e552"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/pages/solid-sort.html",
+      "sha256": "006584be2baba5c35467746ba82ed1ba59393fb26b0cecaa7d4c2362f9f69cc4"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/pages/solid-sort.js",
+      "sha256": "21b7e962e19f5d71f63e639e32a2257a91c3ddd94f8dc0435005668427aeded1"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-recognize-solids-original-v1/solid_diagrams.py",
+      "sha256": "480c013781bba324dddb395ab080568840101733baf82fe74661c656a1c9a0a8"
+    }
+  ]
+}

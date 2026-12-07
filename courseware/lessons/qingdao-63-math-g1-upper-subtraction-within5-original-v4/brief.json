@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lessonTitle": "5以内数的减法",
+  "title": "5以内数的减法",
+  "source": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-subtraction-within5-original-v4/official-notes.json",
+    "sha256": "98b5cbe5d7ece623ed2e27320b1d33999f1b52908e2ce123f2929727e16652ed"
+  },
+  "binding": {
+    "editionId": "smartedu-math-six-year-g1-upper-b26657ba",
+    "revisionId": "directory-00cf347683932b7178a95d16",
+    "nodeId": "90adad73-1339-458d-bbcc-7c83e2ae33c6",
+    "unitId": "784fc293-8bc8-428c-8bf6-2bc6945faf81",
+    "unitTitle": "第1章 1~5数的认识和加减法",
+    "lessonTitle": "5以内数的减法",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1",
+      "lesson_2"
+    ],
+    "slug": "qingdao-63-math-g1-upper-subtraction-within5-original-v4",
+    "teachingRevision": "4",
+    "officialChapterId": "90adad73-1339-458d-bbcc-7c83e2ae33c6",
+    "officialMaterialId": "5473cf22-1b37-4f30-8618-edbc7c2510c7",
+    "printedPages": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "publisher": "青岛出版社",
+    "directoryAliasNodeIds": [
+      "65020dae-bed0-43a1-bfe8-bbec8f99f4ed"
+    ]
+  },
+  "lessonsCombined": [
+    "lesson_1",
+    "lesson_2"
+  ],
+  "objectives": [
+    "从实际图或在场物提出求剩下多少的问题，区分原来整体、去掉部分和保留下来的部分。",
+    "用倒指被去除的数、实物一一代替、画圈划去和数组成说明同一个5以内减法；写读减号、等号与整条式，追问每个数表示什么。",
+    "用一一配对验证减少后是否与另一组同样多；先标出减哪里的物、减几件、剩多少、另一组保持多少，再解释等号。",
+    "从两次连续减少的图讲两个式，第一次剩余成为第二次原量；用定式画图/找生活问题，在章内找相关式和遮住的未知部分作周练。",
+    "在两个盘子不等的生活题中，比较减较多一边、增较少一边、移一件使同时加减后的状态；从可见变化解释何时同样多。"
+  ],
+  "goals": [
+    "从实际图或在场物提出求剩下多少的问题，区分原来整体、去掉部分和保留下来的部分。",
+    "用倒指被去除的数、实物一一代替、画圈划去和数组成说明同一个5以内减法；写读减号、等号与整条式，追问每个数表示什么。",
+    "用一一配对验证减少后是否与另一组同样多；先标出减哪里的物、减几件、剩多少、另一组保持多少，再解释等号。",
+    "从两次连续减少的图讲两个式，第一次剩余成为第二次原量；用定式画图/找生活问题，在章内找相关式和遮住的未知部分作周练。",
+    "在两个盘子不等的生活题中，比较减较多一边、增较少一边、移一件使同时加减后的状态；从可见变化解释何时同样多。"
+  ],
+  "pages": [
+    {
+      "id": "shelves-change",
+      "title": "架上还剩几辆",
+      "action": "slide"
+    },
+    {
+      "id": "show-the-whole",
+      "title": "一辆换一片",
+      "action": "slide"
+    },
+    {
+      "id": "count-and-split",
+      "title": "还可以怎样数",
+      "action": "slide"
+    },
+    {
+      "id": "read-subtraction",
+      "title": "读写这一条减法",
+      "action": "slide"
+    },
+    {
+      "id": "pack-workshop",
+      "title": "把点心分别装好",
+      "action": "interactive"
+    },
+    {
+      "id": "compare-leftovers",
+      "title": "拿走后一样多吗",
+      "action": "slide"
+    },
+    {
+      "id": "match-tool-count",
+      "title": "找出减完的剩余数",
+      "action": "interactive"
+    },
+    {
+      "id": "two-removals",
+      "title": "第二次从几开始",
+      "action": "slide"
+    },
+    {
+      "id": "three-equal-ways",
+      "title": "两边一样多的做法",
+      "action": "slide"
+    },
+    {
+      "id": "take-away-stories",
+      "title": "讲一个新的减法故事",
+      "action": "slide"
+    },
+    {
+      "id": "draw-and-find",
+      "title": "照式画图，再找同组算式",
+      "action": "slide"
+    },
+    {
+      "id": "picture-check",
+      "title": "看图做小检查",
+      "action": "quiz"
+    }
+  ],
+  "games": [
+    {
+      "page": "pack-workshop",
+      "template": "orchardCatch",
+      "knowledgeRule": "split_quantity",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "match-tool-count",
+      "template": "magnetMarbles",
+      "knowledgeRule": "pair_match",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "pictureQuiz": [
+    "遮盖操作新例4盖3露1，同时区分三种量，B唯一。",
+    "原五件中去4：上排只余1，下排2件不动，选真后态，C唯一。",
+    "磁片分两次移开：5移1余4，再移3余1，A唯一。",
+    "新罐总5露3，遮住2，家庭隐藏物关系迁移，B唯一。"
+  ],
+  "afterClassExercise": {
+    "title": "借还以后再来数",
+    "activity": "摆5个以内安全物件。分两次拿走，画一画并列两个式，再用纸格倒退到伙伴格。",
+    "evidence": "线下待观察"
+  }
+}

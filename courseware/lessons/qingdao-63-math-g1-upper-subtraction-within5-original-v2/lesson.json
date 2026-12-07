@@ -1,0 +1,1186 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "5以内数的减法",
+  "description": "从原有量中去掉一部分，数剩余并对齐比较。",
+  "grade": 1,
+  "images": {
+    "shelf-start-five": {
+      "file": "assets/shelf-start-five.png"
+    },
+    "shelf-five-take-two": {
+      "file": "assets/shelf-five-take-two.png"
+    },
+    "model-five-before": {
+      "file": "assets/model-five-before.png"
+    },
+    "model-five-cross-two": {
+      "file": "assets/model-five-cross-two.png"
+    },
+    "back-from-five-two": {
+      "file": "assets/back-from-five-two.png"
+    },
+    "split-five-two-three": {
+      "file": "assets/split-five-two-three.png"
+    },
+    "equation-five-two": {
+      "file": "assets/equation-five-two.png"
+    },
+    "pairs-four-three-before": {
+      "file": "assets/pairs-four-three-before.png"
+    },
+    "pairs-four-three-after": {
+      "file": "assets/pairs-four-three-after.png"
+    },
+    "kite-stories-step-one": {
+      "file": "assets/kite-stories-step-one.png"
+    },
+    "kite-stories-step-two": {
+      "file": "assets/kite-stories-step-two.png"
+    },
+    "equivalence-base": {
+      "file": "assets/equivalence-base.png"
+    },
+    "equivalence-three-outcomes": {
+      "file": "assets/equivalence-three-outcomes.png"
+    },
+    "finish-crayon": {
+      "file": "assets/finish-crayon.png"
+    },
+    "quiz-1-stem": {
+      "file": "assets/quiz-1-stem.png"
+    },
+    "quiz-1-a": {
+      "file": "assets/quiz-1-a.png"
+    },
+    "quiz-1-b": {
+      "file": "assets/quiz-1-b.png"
+    },
+    "quiz-1-c": {
+      "file": "assets/quiz-1-c.png"
+    },
+    "quiz-2-stem": {
+      "file": "assets/quiz-2-stem.png"
+    },
+    "quiz-2-a": {
+      "file": "assets/quiz-2-a.png"
+    },
+    "quiz-2-b": {
+      "file": "assets/quiz-2-b.png"
+    },
+    "quiz-2-c": {
+      "file": "assets/quiz-2-c.png"
+    },
+    "quiz-3-stem": {
+      "file": "assets/quiz-3-stem.png"
+    },
+    "quiz-3-a": {
+      "file": "assets/quiz-3-a.png"
+    },
+    "quiz-3-b": {
+      "file": "assets/quiz-3-b.png"
+    },
+    "quiz-3-c": {
+      "file": "assets/quiz-3-c.png"
+    },
+    "quiz-4-stem": {
+      "file": "assets/quiz-4-stem.png"
+    },
+    "quiz-4-a": {
+      "file": "assets/quiz-4-a.png"
+    },
+    "quiz-4-b": {
+      "file": "assets/quiz-4-b.png"
+    },
+    "quiz-4-c": {
+      "file": "assets/quiz-4-c.png"
+    },
+    "pack-workshop-cover": {
+      "file": "assets/pack-workshop-cover.png"
+    },
+    "match-tool-count-cover": {
+      "file": "assets/match-tool-count-cover.png"
+    },
+    "pack-cart": {
+      "file": "assets/pack-cart.png"
+    },
+    "prop-bun": {
+      "file": "assets/prop-bun.png"
+    },
+    "pack-wood-stage": {
+      "file": "assets/pack-wood-stage.png"
+    },
+    "visible-hidden-four-one": {
+      "file": "assets/visible-hidden-four-one.png"
+    }
+  },
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/instructor.png",
+      "color": "#386c56",
+      "persona": "用真实前后状态和两组一一对应解释5以内的减法。"
+    }
+  },
+  "scenes": [
+    {
+      "key": "shelves-change",
+      "title": "架上还剩几辆",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "架上还剩几辆",
+        "left": {
+          "heading": "原来",
+          "body": "一共有五辆"
+        },
+        "right": {
+          "heading": "借走以后",
+          "body": "车架上还剩多少"
+        },
+        "left_picture": "shelf-start-five",
+        "right_picture": "shelf-five-take-two",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "小车借阅站开门了。请看左图的架子。"
+        },
+        {
+          "say": "小车都在架上，沿着格子一点一点数。"
+        },
+        {
+          "say": "五个位置各有一辆，所以原来有五辆。"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "看右图，两辆车已被借走，摆在架子外。"
+        },
+        {
+          "say": "借出去的那两辆还在图里，但不在架上。"
+        },
+        {
+          "say": "要问架上还剩几辆，只数没有离开的。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "前后都看一眼。你数到架上了几辆？"
+        }
+      ]
+    },
+    {
+      "key": "show-the-whole",
+      "title": "一辆换一片",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "一辆换一片",
+        "left": {
+          "heading": "先摆原来的量",
+          "body": "每辆对一片"
+        },
+        "right": {
+          "heading": "去掉两个",
+          "body": "数没划掉的"
+        },
+        "left_picture": "model-five-before",
+        "right_picture": "model-five-cross-two",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "每辆小车用一片代表。左图排出五片。"
+        },
+        {
+          "say": "五片都在，代表的是借走以前的五辆。"
+        },
+        {
+          "say": "先摆全，才知道我们从多少里拿走。"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "右图最后两片有斜线，表示这两辆借走了。"
+        },
+        {
+          "say": "三片没有划线，才代表还在架上的三辆。"
+        },
+        {
+          "say": "如果真拿五根小棒来摆，也可以拿走两根。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "数一数留在原地的小棒，结果同样是三。"
+        }
+      ]
+    },
+    {
+      "key": "count-and-split",
+      "title": "还可以怎样数",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "还可以怎样数",
+        "left": {
+          "heading": "数减少的步数",
+          "body": "从五开始往回数"
+        },
+        "right": {
+          "heading": "用分解来想",
+          "body": "五能分成两部分"
+        },
+        "left_picture": "back-from-five-two",
+        "right_picture": "split-five-two-three",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "左图从五开始。拿走一辆，往回数到四。"
+        },
+        {
+          "say": "再拿走一辆，继续往回数到三。"
+        },
+        {
+          "say": "我们只走了两步。五是出发数，不算一步。"
+        },
+        {
+          "say": "到了三，说明留在架上的有三辆。"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "右图从五分出两份。两片借走，另一份留下。"
+        },
+        {
+          "say": "五能分成二和三。知道拿走二，就知道余三。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "往回数和分成两份，都在解决同一件事。"
+        }
+      ]
+    },
+    {
+      "key": "read-subtraction",
+      "title": "读写这一条减法",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "读写这一条减法",
+        "left": {
+          "heading": "原有与去掉",
+          "body": "斜线表示去掉"
+        },
+        "right": {
+          "heading": "记成算式",
+          "body": "五减二等于三"
+        },
+        "left_picture": "model-five-cross-two",
+        "right_picture": "equation-five-two",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "左边五片都属于原来在架上的物品。"
+        },
+        {
+          "say": "后来去掉两片。剩的和去掉的别数混。"
+        },
+        {
+          "say": "请用手指出没有划线的那一组。"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "看右边。五是原来的数，短横线是减号。"
+        },
+        {
+          "say": "减号右边的二，是刚才借走的两辆。"
+        },
+        {
+          "say": "等号右边的三，是现在架上还剩的量。"
+        },
+        {
+          "say": "写减号时画一条短横，和两条横的等号分清。"
+        },
+        {
+          "say": "照右图写一遍，请大人看看算式的位置。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "五减二等于三。左边算出来，也就是三。"
+        }
+      ]
+    },
+    {
+      "key": "pack-workshop",
+      "title": "把点心分别装好",
+      "type": "interactive",
+      "page": "pack-workshop",
+      "widgetType": "pack-workshop",
+      "startImage": "pack-workshop-cover",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "两只篮要把全部点心分成两组。看哪边有空格。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "第一串有两块。左篮正好有两格，准备接到这里。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向键移动小车。“换篮”能切换接到的点心要放在哪边。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "这一次左篮接走了两块，另一篮还没装。"
+        },
+        {
+          "say": "轮到你，两个篮会清空。先选篮，再把车停在落点下面。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "看清每串有多少，再找有足够空位的篮。"
+        },
+        {
+          "say": "先接住整串，别等它掉出小车。"
+        },
+        {
+          "say": "看看两只篮各空几格。已经放进去的也要算上。"
+        },
+        {
+          "say": "这一关两篮都按各自的格数装好了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "pack-workshop-12",
+        "hint": "pack-workshop-13",
+        "help": "pack-workshop-14",
+        "praise": "pack-workshop-15"
+      }
+    },
+    {
+      "key": "compare-leftovers",
+      "title": "拿走后一样多吗",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "拿走后一样多吗",
+        "left": {
+          "heading": "先排好再比较",
+          "body": "较多的一排多一件"
+        },
+        "right": {
+          "heading": "拿走一件以后",
+          "body": "两排逐个配好"
+        },
+        "left_picture": "pairs-four-three-before",
+        "right_picture": "pairs-four-three-after",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "两组轮子放在工坊，先看左图，一排四个。"
+        },
+        {
+          "say": "另一排三个，从左边排齐，再一对一地看。"
+        },
+        {
+          "say": "原来四的那排还有一个没有配上。"
+        },
+        {
+          "say": "如果收走那个多出的轮子，能配齐吗？"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "右图已经移走一个。保留的都在实线框里。"
+        },
+        {
+          "say": "四拿走一后还剩三。右图三对都能配好。"
+        },
+        {
+          "say": "两边现在各有三件。这是在核对减法结果。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "如果只问原来两排一样多吗，答案不一样。"
+        }
+      ]
+    },
+    {
+      "key": "match-tool-count",
+      "title": "找出减完的剩余数",
+      "type": "interactive",
+      "page": "match-tool-count",
+      "widgetType": "match-tool-count",
+      "startImage": "match-tool-count-cover",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看左边五个标记。划去的两枚已经取走。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "数没有划线的。找一个和留下量相同的数。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "方向键调发射口。老师按一次发射，试试。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "打中了三，留下的三枚和三的牌配上了。"
+        },
+        {
+          "say": "现在回到开始。先找没划去的，再瞄准发射。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "数图里还留着的，选合适的数字靶。"
+        },
+        {
+          "say": "斜线代表去掉，别数在剩下里面。"
+        },
+        {
+          "say": "先逐个点没划线的，再看哪张数字牌表示它。"
+        },
+        {
+          "say": "这关每幅图，都配到了它自己的剩余数。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "match-tool-count-12",
+        "hint": "match-tool-count-13",
+        "help": "match-tool-count-14",
+        "praise": "match-tool-count-15"
+      }
+    },
+    {
+      "key": "two-removals",
+      "title": "第二次从几开始",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "第二次从几开始",
+        "left": {
+          "heading": "第一段",
+          "body": "从五只到两只"
+        },
+        "right": {
+          "heading": "第二段",
+          "body": "两只中又收一只"
+        },
+        "left_picture": "kite-stories-step-one",
+        "right_picture": "kite-stories-step-two",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "左图原来摆着五只风筝。先收走三只。"
+        },
+        {
+          "say": "那三只到了旁边的收纳箱，架上剩两只。"
+        },
+        {
+          "say": "先记一笔，五减三等于二。"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "右图从留下的两只开始看，不能从五重数。"
+        },
+        {
+          "say": "又收走一只，就是从这两只中再拿走一只。"
+        },
+        {
+          "say": "还留一只。第二笔记二减一等于一。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "一次的剩余，成了下一次的原有数。"
+        }
+      ]
+    },
+    {
+      "key": "three-equal-ways",
+      "title": "两边一样多的做法",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "两边一样多的做法",
+        "left": {
+          "heading": "原有两组",
+          "body": "一边少一边多"
+        },
+        "right": {
+          "heading": "两边最后配齐",
+          "body": "试三种办法"
+        },
+        "left_picture": "equivalence-base",
+        "right_picture": "equivalence-three-outcomes",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "左图两套配件一边有两个，另一边有四个。"
+        },
+        {
+          "say": "逐一找搭档，多的那边有两个配不上。"
+        },
+        {
+          "say": "你想让它们一样多，可以从哪一边动手？"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "右图第一行，少的补两个，两个加两个得四。"
+        },
+        {
+          "say": "第二行，多的拿掉两个，四减二得二。"
+        },
+        {
+          "say": "第三行，从四那边挪一个给二那边。"
+        },
+        {
+          "say": "一边四减一得三，另一边二加一也得三。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "三种方法能使两边相等，同样多的数不必都相同。"
+        }
+      ]
+    },
+    {
+      "key": "take-away-stories",
+      "title": "讲一个新的减法故事",
+      "type": "slide",
+      "template": "two-columns",
+      "data": {
+        "title": "讲一个新的减法故事",
+        "left": {
+          "heading": "图讲故事",
+          "body": "先有四块，再用一块"
+        },
+        "right": {
+          "heading": "看式画图",
+          "body": "露出的和遮住的"
+        },
+        "left_picture": "finish-crayon",
+        "right_picture": "visible-hidden-four-one",
+        "presentation": {
+          "pictures": {
+            "left-picture": {
+              "box": [
+                40,
+                174,
+                422,
+                281
+              ]
+            },
+            "right-picture": {
+              "box": [
+                510,
+                174,
+                422,
+                281
+              ]
+            }
+          },
+          "text": {
+            "left-body": {
+              "box": [
+                44,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            },
+            "right-body": {
+              "box": [
+                514,
+                470,
+                395,
+                57
+              ],
+              "fontSize": 23
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "left-picture"
+        },
+        {
+          "say": "左图格架原来有四块画板。后来借走一块。"
+        },
+        {
+          "say": "画板已经离开格架，空出来的格别误数。"
+        },
+        {
+          "say": "三块仍在格架，四减一等于三。"
+        },
+        {
+          "laser": "right-picture"
+        },
+        {
+          "say": "右图上边的四点表示全数。下边露着一点。"
+        },
+        {
+          "say": "我们要问有几片被袋子遮住。可以从四减去露出的那一片。"
+        },
+        {
+          "say": "四减一等于三，所以遮住三片，并不是把袋里的移走。"
+        },
+        {
+          "laser": "right-body"
+        },
+        {
+          "say": "总数和两部分有关。你可以再摆一摆，讲给大人听。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "看图做小检查",
+      "type": "quiz",
+      "intro": [
+        "先听问题，再看每张图。",
+        "每次选一张。数不准，可以回头再数。"
+      ],
+      "questions": [
+        {
+          "id": "sub-1",
+          "question": "从四个圆点中划去三个。哪张图把原来的、划去的和留下的数量都记对了？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-1-stem",
+            "alt": "数量关系图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-a",
+                "alt": "数量关系图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-b",
+                "alt": "数量关系图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-1-c",
+                "alt": "数量关系图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "区分原有、已移出和余量",
+          "analysis": "原来有四点，划去三个，还剩一点。"
+        },
+        {
+          "id": "sub-2",
+          "question": "从上排拿走有斜线的四件。哪张图是拿完以后，两排真实的样子？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-2-stem",
+            "alt": "数量关系图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-a",
+                "alt": "数量关系图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-b",
+                "alt": "数量关系图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-2-c",
+                "alt": "数量关系图"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "根据减后状态重建两行并判断是否一样多",
+          "analysis": "上排原有五件，去掉四件，留一件。下排两件没动，上排比下排少。"
+        },
+        {
+          "id": "sub-3",
+          "question": "磁片要分两次移开。哪张图把两次的起头和结果都记对了？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-3-stem",
+            "alt": "数量关系图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-a",
+                "alt": "数量关系图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-b",
+                "alt": "数量关系图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-3-c",
+                "alt": "数量关系图"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "用第一次余量作为第二次原量",
+          "analysis": "原有五块，先移一块剩四块。从这四块里再移三块，最后剩一块。"
+        },
+        {
+          "id": "sub-4",
+          "question": "看图中全部的点和露出来的点。哪项表示盖板后遮住的部分？",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-4-stem",
+            "alt": "数量关系图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-a",
+                "alt": "数量关系图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-b",
+                "alt": "数量关系图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-4-c",
+                "alt": "数量关系图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "由总量和可见部分推知被遮挡量",
+          "analysis": "总共五个，露着三个。五减三等于二，遮挡处有两个。"
+        }
+      ]
+    }
+  ]
+}

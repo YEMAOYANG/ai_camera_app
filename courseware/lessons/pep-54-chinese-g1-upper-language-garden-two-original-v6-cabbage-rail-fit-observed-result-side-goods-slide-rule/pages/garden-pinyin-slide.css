@@ -1,0 +1,10 @@
+.garden-compact-rail { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.garden-compact-rail[hidden] { display: none; }
+.garden-compact-rail canvas { position: absolute; inset: 0; }
+.garden-compact-rail span {
+  position: absolute; display: grid; place-items: center;
+  width: 42px; height: 36px; box-sizing: border-box;
+  color: #193d31; background: #fff5db; border: 2px solid #8baf97;
+  border-radius: 6px; font: 700 25px/1 Arial, sans-serif;
+}
+.garden-compact-rail span.earned { background: #f5d689; border-color: #7c6134; }

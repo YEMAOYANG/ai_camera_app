@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "课间",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "b3c0eb71-81cf-4300-9b97-90143733901a",
+    "schoolSystem": "six_year",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "classHour": "complete",
+    "lessonTitle": "课间",
+    "unitTitle": "10以内数加与减",
+    "officialMaterialId": "968d4f7e-49f2-401a-a535-48f61891592b",
+    "textbookResourceId": "e9a3cef0-a95c-4ad6-93c2-eb0aaadc8891",
+    "teacherCode": "mira_math_clear",
+    "teachingRevision": "1"
+  },
+  "officialNotesSha256": "8880ac35ed872b41eccfad15dd0ec92bbf2e5d5e86d30e8a72e0c34fab55cf66",
+  "pages": [
+    {
+      "key": "join-two-roles",
+      "kind": "slide",
+      "title": "两组人合起来"
+    },
+    {
+      "key": "change-how-to-group",
+      "kind": "slide",
+      "title": "换个角度分八人"
+    },
+    {
+      "key": "ordered-eight",
+      "kind": "slide",
+      "title": "八个怎样有序分"
+    },
+    {
+      "key": "fill-to-eight",
+      "kind": "slide",
+      "title": "画到刚好八个"
+    },
+    {
+      "key": "share-eight",
+      "kind": "interactive",
+      "title": "把八个分进两篮"
+    },
+    {
+      "key": "nine-square",
+      "kind": "slide",
+      "title": "九格涂色分两组"
+    },
+    {
+      "key": "ordered-nine",
+      "kind": "slide",
+      "title": "依次移动一个"
+    },
+    {
+      "key": "fill-to-nine",
+      "kind": "slide",
+      "title": "从五个补到九个"
+    },
+    {
+      "key": "pair-nine",
+      "kind": "interactive",
+      "title": "开弹珠找凑九伙伴"
+    },
+    {
+      "key": "picture-check",
+      "kind": "quiz",
+      "title": "听题，看图选"
+    },
+    {
+      "key": "home-transfer",
+      "kind": "slide",
+      "title": "把分法讲给家人"
+    }
+  ],
+  "goals": [
+    "根据现场两类物品的组别写出合起来和从整体去一部分的对应算式，说明每个数表示什么。",
+    "用配对、画图和从0开始依次移动一个的方法，整理8的分合并求未知的一部分。",
+    "通过9格涂色和分9个物品，用同一整体与两部分写对应加减算式，并完整有序列举9的分法。",
+    "在图意活动与开放算式盒中用总量核对缺数及上下文，向家人解释至少一组加减对应。"
+  ],
+  "keyPoint": "8和9的有序分合、整体与两个部分、由加想到减；每一步都从看得见的分组或移动解释。",
+  "difficultPoint": "在两类人数或两种标记中对准所问组别；保留总数，根据有序移动写加法和对应减法。",
+  "afterClass": [
+    "分8个物品，左组从空开始，每次移一个并读两组数量。",
+    "用9支笔或九宫格做同样的有序分法，把同一张图写成一加一减并解释。"
+  ],
+  "games": [
+    {
+      "page": "share-eight",
+      "template": "orchardCatch",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "rule": "split_quantity",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "pair-nine",
+      "template": "magnetMarbles",
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "rule": "sum_pair",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "officialHourPlan": [
+    {
+      "hour": 1,
+      "pages": [
+        "join-two-roles",
+        "change-how-to-group",
+        "ordered-eight",
+        "fill-to-eight",
+        "share-eight"
+      ],
+      "scope": "8"
+    },
+    {
+      "hour": 2,
+      "pages": [
+        "nine-square",
+        "ordered-nine",
+        "fill-to-nine",
+        "pair-nine",
+        "picture-check",
+        "home-transfer"
+      ],
+      "scope": "9 and transfer"
+    }
+  ],
+  "visualStatus": "正式情境、两款游戏背景与角色已绑定 ImageGen；数字和数量一律由代码绘制。真实课堂640与声音待验。"
+}

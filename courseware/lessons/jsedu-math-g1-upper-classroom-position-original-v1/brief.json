@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "binding": {
+    "editionId": "jsedu-math-g1-upper-2022-standard",
+    "revisionId": "directory-9d19e596f40fcc7287c3653d",
+    "nodeId": "0a1ba578-32cb-4bc0-9225-bee11643405b",
+    "unitId": "bec2d1f0-2f11-4c3c-b9fe-b2b54070ce32",
+    "officialChapterId": "0a1ba578-32cb-4bc0-9225-bee11643405b",
+    "officialMaterialId": "c25c89ae-4df4-4959-8353-dc7114049fdd",
+    "subject": "math",
+    "volume": "upper",
+    "gradeCode": "primary_1",
+    "lessonTitle": "我在教室里的位置",
+    "publisher": "江苏凤凰教育出版社",
+    "slug": "jsedu-math-g1-upper-classroom-position-original-v1",
+    "printedPages": [
+      32,
+      33
+    ],
+    "pdfPages": [
+      38,
+      39
+    ],
+    "teachingRevision": "1"
+  },
+  "sourceSha256": "eced577cc6d808437d8deff0a55dd2ef16fcc704fd97b8e52a7f983abb37f45e",
+  "lessonTitle": "我在教室里的位置",
+  "goals": [
+    "面对同一方位，以自己或给定同学为参照说前后左右，并在交换参照后说明互相的位置。",
+    "先找参照人，再按方位反找指定同学；用图和新例练习同一参照两侧。",
+    "同一座位从前往后、后往前、左往右、右往左数并解释起边及数向；迁移到真实队伍的口头描述。"
+  ],
+  "pageSequence": [
+    {
+      "sceneId": "scene-p01",
+      "title": "先跟他朝一边",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p02",
+      "title": "先找参照人，再找邻座",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p03",
+      "title": "换参照，位置不动",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p03b",
+      "title": "改从小船的位置说",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p04",
+      "title": "线索里先找谁",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p05",
+      "title": "从前往后数",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p05b",
+      "title": "从后往前数",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p06",
+      "title": "从左往右数",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p06b",
+      "title": "从右往左数",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p07",
+      "title": "帮座位送图卡",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-p08",
+      "title": "按数向走过座位",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-quiz",
+      "title": "换个地方找位置",
+      "type": "quiz"
+    },
+    {
+      "sceneId": "scene-p09",
+      "title": "在队伍里说位置",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p09b",
+      "title": "人真移动，就重新找",
+      "type": "slide"
+    }
+  ],
+  "games": [
+    {
+      "page": "desk-delivery",
+      "templateId": "listenDelivery",
+      "version": 1,
+      "knowledgeRule": "listen_pick_deliver",
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.listenDelivery",
+      "nativeMapping": "student activity controls source certification"
+    },
+    {
+      "page": "count-maze",
+      "templateId": "bubbleMaze",
+      "version": 1,
+      "knowledgeRule": "ordered_route",
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.bubbleMaze",
+      "nativeMapping": "student activity controls source certification"
+    }
+  ],
+  "pictureQuiz": [
+    "q1",
+    "q2",
+    "q3",
+    "q4"
+  ],
+  "familyTask": "搭一个真实队伍说明位置、交换起边和参照；口述未验证时标待观察。"
+}

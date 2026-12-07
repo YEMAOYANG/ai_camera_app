@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "mira.courseware.imagegen-plan.v1",
+  "status": "complete_prompt_batch_no_send",
+  "boards": [
+    {
+      "id": "contrast-stationery",
+      "purpose": "课堂和分类玩法用刻意交叉的同类异色、同色异类；原观察课的单件配色不足以提供两种类别的约束对照。",
+      "prompt": "Original early-primary science gouache cut-paper still-life asset atlas on pale warm cream paper, 3 columns by 2 rows of generously spaced clean cuttable individual props. Overhead orthographic, full contours, no overlaps, no cast shadows beyond each tile, no text, no rulers, no labels, no numbers, no grid lines. Exactly one of these props centered in each tile in reading order: cobalt-blue sketch pencil with plain wooden tip, burnt orange sketch pencil of same kind, cobalt-blue rectangular hinged case, burnt orange rectangular hinged case of same kind, green pencil with plain wooden tip, green rectangular hinged case of same kind. Use the same honest subdued palette and child-friendly paper texture throughout. Matte finish, crisp simple silhouettes, safe age-appropriate objects. No artificial length cues to infer in later comparison; precise alignment and labels are applied separately by code.",
+      "crops": [
+        {
+          "key": "blue-pencil",
+          "row": 1,
+          "column": 1,
+          "grid": [
+            3,
+            2
+          ]
+        },
+        {
+          "key": "orange-pencil",
+          "row": 1,
+          "column": 2,
+          "grid": [
+            3,
+            2
+          ]
+        },
+        {
+          "key": "blue-case",
+          "row": 1,
+          "column": 3,
+          "grid": [
+            3,
+            2
+          ]
+        },
+        {
+          "key": "orange-case",
+          "row": 2,
+          "column": 1,
+          "grid": [
+            3,
+            2
+          ]
+        },
+        {
+          "key": "green-pencil",
+          "row": 2,
+          "column": 2,
+          "grid": [
+            3,
+            2
+          ]
+        },
+        {
+          "key": "green-case",
+          "row": 2,
+          "column": 3,
+          "grid": [
+            3,
+            2
+          ]
+        }
+      ],
+      "referenceImages": [],
+      "transparentBackground": false
+    },
+    {
+      "id": "family-closet",
+      "purpose": "家庭实做指导，提供相同袖形不同颜色、同色不同袖形的衣物；当前同版观察原图是布袋和文具。",
+      "prompt": "An original picture-book gouache paper-collage clothing asset atlas, very pale warm cream background, four isolated cuttable top garments in a generous 2 by 2 layout with no touching. Overhead flat-lay with uncluttered contours. Top left ochre short-sleeve tee; top right blue short-sleeve tee; bottom left ochre long-sleeve shirt; bottom right blue long-sleeve shirt. Sleeves are open and visibly different, centered neckline, same approximate torso scale. Unbranded, no printed letters, no tape, no numbers, no wardrobe, no people. Soft paper texture, small controlled paint shading, clean silhouettes.",
+      "crops": [
+        {
+          "key": "ochre-short",
+          "row": 1,
+          "column": 1,
+          "grid": [
+            2,
+            2
+          ]
+        },
+        {
+          "key": "blue-short",
+          "row": 1,
+          "column": 2,
+          "grid": [
+            2,
+            2
+          ]
+        },
+        {
+          "key": "ochre-long",
+          "row": 2,
+          "column": 1,
+          "grid": [
+            2,
+            2
+          ]
+        },
+        {
+          "key": "blue-long",
+          "row": 2,
+          "column": 2,
+          "grid": [
+            2,
+            2
+          ]
+        }
+      ],
+      "referenceImages": [],
+      "transparentBackground": false
+    },
+    {
+      "id": "unseen-transfer",
+      "purpose": "独立转移题所需要的远离教学与游戏的新道具。",
+      "prompt": "Original early-primary science gouache paper-collage prop atlas on pale warm cream paper, three rows of four isolated props with generous cut margins. Overhead flat-lay, crisp whole shapes, no writing, no grouping marks, no answers. Row 1: blue round coaster, ochre round coaster, blue square coaster, ochre square coaster. Row 2: green triangular pennant, ochre triangular pennant, green circular badge, ochre circular badge. Row 3: blue cloth grocery tote with two unmistakable loop handles, ochre lunch container with distinct carry handle, large blue fabric bin without handles, small ochre fabric bin without handles. No object crosses its cell. In the same quiet soft paper style as a school workbook, keep silhouettes high contrast even when reduced.",
+      "crops": [
+        {
+          "key": "blue-disc",
+          "row": 1,
+          "column": 1,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        {
+          "key": "ochre-disc",
+          "row": 1,
+          "column": 2,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        {
+          "key": "blue-square",
+          "row": 1,
+          "column": 3,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        {
+          "key": "ochre-square",
+          "row": 1,
+          "column": 4,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        {
+          "key": "green-pennant",
+          "row": 2,
+          "column": 1,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        {
+          "key": "ochre-pennant",
+          "row": 2,
+          "column": 2,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        {
+          "key": "green-badge",
+          "row": 2,
+          "column": 3,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        {
+          "key": "ochre-badge",
+          "row": 2,
+          "column": 4,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        {
+          "key": "blue-tote",
+          "row": 3,
+          "column": 1,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        {
+          "key": "ochre-carrier",
+          "row": 3,
+          "column": 2,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        {
+          "key": "blue-bin",
+          "row": 3,
+          "column": 3,
+          "grid": [
+            4,
+            3
+          ]
+        },
+        {
+          "key": "ochre-bin",
+          "row": 3,
+          "column": 4,
+          "grid": [
+            4,
+            3
+          ]
+        }
+      ],
+      "referenceImages": [],
+      "transparentBackground": false
+    }
+  ],
+  "provider": "codex-built-in-imagegen",
+  "purpose": "原创教与练普通对象，不生成数量、序位或解答布局",
+  "minimumDiskFreeGiB": 5,
+  "maximumRegenerationRoundsPerBoard": 2,
+  "firstAttemptsPerBoard": 1,
+  "reviewMaxDimensionPx": 800
+}

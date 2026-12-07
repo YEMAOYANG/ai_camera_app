@@ -1,0 +1,900 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "收获的季节：比一比，称一称",
+  "description": "用大小顺序和轻重证据帮农园整理收来的果实。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用具体课堂情境引导孩子倾听、观察和解释数学线索。"
+    }
+  },
+  "images": {
+    "harvest-sizes": {
+      "file": "assets/harvest-sizes.png"
+    },
+    "compare-methods": {
+      "file": "assets/compare-methods.png"
+    },
+    "balanced-pans": {
+      "file": "assets/balanced-pans.png"
+    },
+    "shared-reference": {
+      "file": "assets/shared-reference.png"
+    },
+    "size-weight-different": {
+      "file": "assets/size-weight-different.png"
+    },
+    "hop-ready": {
+      "file": "assets/hop-ready.png"
+    },
+    "hop-run": {
+      "file": "assets/hop-run.png"
+    },
+    "hop-air": {
+      "file": "assets/hop-air.png"
+    },
+    "fruit-biggest": {
+      "file": "assets/fruit-biggest.png"
+    },
+    "fruit-large": {
+      "file": "assets/fruit-large.png"
+    },
+    "fruit-medium": {
+      "file": "assets/fruit-medium.png"
+    },
+    "fruit-small": {
+      "file": "assets/fruit-small.png"
+    },
+    "fruit-tiny": {
+      "file": "assets/fruit-tiny.png"
+    },
+    "harvest-hop-stage": {
+      "file": "assets/harvest-hop-stage.png"
+    },
+    "harvest-sticker": {
+      "file": "assets/harvest-sticker.png"
+    },
+    "weigh-sample-1": {
+      "file": "assets/weigh-sample-1.png"
+    },
+    "weigh-sample-2": {
+      "file": "assets/weigh-sample-2.png"
+    },
+    "weigh-sample-3": {
+      "file": "assets/weigh-sample-3.png"
+    },
+    "weigh-sample-4": {
+      "file": "assets/weigh-sample-4.png"
+    },
+    "weigh-sample-5": {
+      "file": "assets/weigh-sample-5.png"
+    },
+    "weigh-sample-6": {
+      "file": "assets/weigh-sample-6.png"
+    },
+    "weigh-sample-7": {
+      "file": "assets/weigh-sample-7.png"
+    },
+    "weigh-sample-8": {
+      "file": "assets/weigh-sample-8.png"
+    },
+    "weigh-sample-9": {
+      "file": "assets/weigh-sample-9.png"
+    },
+    "garden-snake": {
+      "file": "assets/garden-snake.png"
+    },
+    "harvest-samples-stage": {
+      "file": "assets/harvest-samples-stage.png"
+    },
+    "apple-order-acb": {
+      "file": "assets/apple-order-acb.png"
+    },
+    "apple-order-abc": {
+      "file": "assets/apple-order-abc.png"
+    },
+    "apple-order-cab": {
+      "file": "assets/apple-order-cab.png"
+    },
+    "scale-wood-high": {
+      "file": "assets/scale-wood-high.png"
+    },
+    "scale-wood-even": {
+      "file": "assets/scale-wood-even.png"
+    },
+    "scale-wood-low": {
+      "file": "assets/scale-wood-low.png"
+    },
+    "bridge-stone-heavier": {
+      "file": "assets/bridge-stone-heavier.png"
+    },
+    "bridge-stone-lighter": {
+      "file": "assets/bridge-stone-lighter.png"
+    },
+    "bridge-even": {
+      "file": "assets/bridge-even.png"
+    },
+    "foam-low": {
+      "file": "assets/foam-low.png"
+    },
+    "foam-high": {
+      "file": "assets/foam-high.png"
+    },
+    "foam-even": {
+      "file": "assets/foam-even.png"
+    },
+    "harvest-home": {
+      "file": "assets/harvest-home.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "给三只南瓜排队",
+      "template": "picture-points",
+      "data": {
+        "title": "给三只南瓜排队",
+        "picture": "harvest-sizes",
+        "points": [
+          "用同一处起点",
+          "先找最大的",
+          "最后是最小的"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                10,
+                107,
+                980,
+                375
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                26,
+                487,
+                299,
+                65
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                350,
+                487,
+                299,
+                65
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                674,
+                487,
+                299,
+                65
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "这三个南瓜离我们一样远，怎么给它们排队？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先把三只南瓜放在同一张桌上。"
+        },
+        {
+          "say": "画上同一条底线，这样看得出谁占的地方大。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "左边那只占的地方最多，先给它一个位置。"
+        },
+        {
+          "say": "剩下两只比一比，谁的外边沿更宽，谁排中间。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "最后这只比另外两只都小，放在队伍尾巴。"
+        },
+        {
+          "say": "顺着这排再看一次。从大到小，每一只一点点变小。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "先猜，再换一种办法",
+      "template": "picture-points",
+      "data": {
+        "title": "先猜，再换一种办法",
+        "picture": "compare-methods",
+        "points": [
+          "看看",
+          "掂掂",
+          "称称"
+        ]
+      },
+      "script": [
+        {
+          "say": "只用眼睛看看，就能断定谁更重吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边的小篮装了几颗石子，右边的篮还是空的。"
+        },
+        {
+          "say": "篮子原来相同，多装东西的一篮会重一些。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "换成两件能安全拿起的物品。两手各拿一件，轻轻掂一掂。"
+        },
+        {
+          "say": "手里只觉得差不多，就先把猜想记在心里。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "感觉容易错，那就换一台两边一样长的天平。"
+        },
+        {
+          "say": "一边放一件，手离开，等平稳以后再看。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "看平稳后的两只盘",
+      "template": "picture-points",
+      "data": {
+        "title": "看平稳后的两只盘",
+        "picture": "balanced-pans",
+        "points": [
+          "空盘先一样高",
+          "哪边低",
+          "换边仍一样"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                10,
+                107,
+                980,
+                375
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                26,
+                487,
+                299,
+                65
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                350,
+                487,
+                299,
+                65
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                674,
+                487,
+                299,
+                65
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "两盘一高一低。怎样确定哪件东西更重？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先看空天平，它的两盘起初一样高。"
+        },
+        {
+          "say": "同一支杆，两边一样长，比较才公平。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "现在两边各放一件。手离开，等它停下来。"
+        },
+        {
+          "say": "左盘下沉，放在左盘里的样品就更重。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "把两件物品换边再称，原来重的物品还是压低那一边。"
+        },
+        {
+          "say": "如果静止后两盘一样高，这两件样品就一样重。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "slide",
+      "title": "用同一只番茄把两次连起来",
+      "template": "picture-points",
+      "data": {
+        "title": "用同一只番茄把两次连起来",
+        "picture": "shared-reference",
+        "points": [
+          "第一次",
+          "第二次",
+          "接起来"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                10,
+                107,
+                980,
+                375
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                26,
+                487,
+                299,
+                65
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                350,
+                487,
+                299,
+                65
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                674,
+                487,
+                299,
+                65
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "南瓜和小辣椒没一起称，我们能知道谁重吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "图左，南瓜那边低。这个南瓜比这只番茄重。"
+        },
+        {
+          "say": "记住番茄上那片小绿叶，待会用的还是这一只。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "图右，还是那只番茄。它的盘比小辣椒的盘低。"
+        },
+        {
+          "say": "所以这只番茄比这个辣椒重。"
+        },
+        {
+          "say": "别只看长短。右图细辣椒比较长，托盘却比番茄的高。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "番茄放在中间，两句话就能接起来。"
+        },
+        {
+          "say": "南瓜比番茄重，番茄比辣椒重。这个南瓜也比这个辣椒重。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "type": "slide",
+      "title": "大和重是两件事",
+      "template": "picture-points",
+      "data": {
+        "title": "大和重是两件事",
+        "picture": "size-weight-different",
+        "points": [
+          "只看大小",
+          "换天平看重量",
+          "各有自己的根据"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                10,
+                107,
+                980,
+                375
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                26,
+                487,
+                299,
+                65
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                350,
+                487,
+                299,
+                65
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                674,
+                487,
+                299,
+                65
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "say": "那个灯笼椒看起来大，为什么它的盘反而高？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "两个样品在同一条线上。灯笼椒占的地方更多。"
+        },
+        {
+          "say": "土豆的外边沿比较窄，所以看起来小一些。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "现在看两只盘。右边的土豆压得盘更低。"
+        },
+        {
+          "say": "显得大的灯笼椒，称起来反而比较轻。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "所以一件东西可以大又轻，也可以小又重。"
+        },
+        {
+          "say": "绿色和土黄色也只是外面的样子。颜色不能告诉我们轻重。"
+        },
+        {
+          "say": "换成别的食材时，重新观察或再称。别只看外壳大小。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "type": "interactive",
+      "title": "按大小跳过果园",
+      "page": "harvest-hop",
+      "widgetType": "harvest-hop",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看几块台面上的南瓜。先找占地方最大的那只。"
+        },
+        {
+          "say": "每块台面一样宽。要比较的是瓜的外边，不比较台面。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "靠近边，按跳跃，再看你想落在哪一块台面。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才落在大南瓜那一站。下一站找比它小一点的。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "现在交给你，从第一关开始。先听顺序，再自己跳。"
+        },
+        {
+          "say": "从大到小跳。先找最大的南瓜，再比较没跳过的。"
+        },
+        {
+          "say": "这回从小到大。选完一只，再找比它大一点的。"
+        },
+        {
+          "say": "这次多了一站，从最大的开始，再一个一个找小。"
+        },
+        {
+          "say": "先看看每个果实的外边。每次找最接近的下一只。"
+        },
+        {
+          "say": "找到了先对准平台。可以重新回安全的位置练一下。"
+        },
+        {
+          "say": "沿着果实大小跳完啦。再从头看顺序。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hop-desc": "p06-12",
+        "hop-asc": "p06-13",
+        "hop-more": "p06-14",
+        "hop-hint": "p06-15",
+        "hop-help": "p06-16",
+        "hop-win": "p06-17"
+      }
+    },
+    {
+      "key": "p07",
+      "type": "interactive",
+      "title": "按天平证据走菜园",
+      "page": "harvest-samples",
+      "widgetType": "harvest-samples",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看上面的天平卡。每张卡左边都放这轮的参照样品。"
+        },
+        {
+          "say": "候选在右边。哪张卡右盘低，右边的样品就重。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "顺着卡下的线找棋盘上的样品，再用箭头转弯过去。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看留下的卡。右边土豆的盘低，左边这个灯笼椒轻。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "现在你来。先听这轮找什么，再看天平和路线。"
+        },
+        {
+          "say": "找一个比眼前样品更重的。看它那一边的托盘。"
+        },
+        {
+          "say": "这回找更轻的。听完，再找候选托盘抬起来的一图。"
+        },
+        {
+          "say": "找和这个样品一样重的。看看哪一对盘停在一样高。"
+        },
+        {
+          "say": "看两盘，不光看食物大小。先找本轮比较的样品。"
+        },
+        {
+          "say": "先看两只托盘，再决定小蛇该往哪个方向转。"
+        },
+        {
+          "say": "回想两只盘的高低，或者是不是一样高。用它说出理由。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "heavier": "p07-12",
+        "lighter": "p07-13",
+        "equal": "p07-14",
+        "mass-hint": "p07-15",
+        "mass-help": "p07-16",
+        "mass-win": "p07-17"
+      }
+    },
+    {
+      "key": "p08",
+      "type": "quiz",
+      "title": "在别处也能比较",
+      "intro": [
+        "先听题，再看每幅图示比较的是什么。"
+      ],
+      "questions": [
+        {
+          "id": "size-order",
+          "question": "哪一排是从最大的苹果排到最小的？",
+          "skill": "同标准比较大小",
+          "answer": [
+            "B"
+          ],
+          "analysis": "从左到右，每个苹果都比前一个小。",
+          "options": {
+            "A": {
+              "label": "苹果排列甲",
+              "visual": {
+                "kind": "asset",
+                "image": "apple-order-acb",
+                "alt": "苹果排列甲"
+              }
+            },
+            "B": {
+              "label": "苹果排列乙",
+              "visual": {
+                "kind": "asset",
+                "image": "apple-order-abc",
+                "alt": "苹果排列乙"
+              }
+            },
+            "C": {
+              "label": "苹果排列丙",
+              "visual": {
+                "kind": "asset",
+                "image": "apple-order-cab",
+                "alt": "苹果排列丙"
+              }
+            }
+          }
+        },
+        {
+          "id": "scale-heavy",
+          "question": "空天平是平的。哪幅图里，小木块比布团重？",
+          "skill": "看天平两盘",
+          "answer": [
+            "C"
+          ],
+          "analysis": "小木块的盘低，布团的盘高，所以这块木块更重。",
+          "options": {
+            "A": {
+              "label": "托盘图甲",
+              "visual": {
+                "kind": "asset",
+                "image": "scale-wood-high",
+                "alt": "托盘图甲"
+              }
+            },
+            "B": {
+              "label": "托盘图乙",
+              "visual": {
+                "kind": "asset",
+                "image": "scale-wood-even",
+                "alt": "托盘图乙"
+              }
+            },
+            "C": {
+              "label": "托盘图丙",
+              "visual": {
+                "kind": "asset",
+                "image": "scale-wood-low",
+                "alt": "托盘图丙"
+              }
+            }
+          }
+        },
+        {
+          "id": "shared-cup",
+          "question": "两次用同一个杯子比。哪张图里石头比布球重？",
+          "skill": "用共同物体传递比较",
+          "answer": [
+            "A"
+          ],
+          "analysis": "石头比杯子重，杯子比布球重，所以石头比布球重。",
+          "options": {
+            "A": {
+              "label": "两次比较甲",
+              "visual": {
+                "kind": "asset",
+                "image": "bridge-stone-heavier",
+                "alt": "两次比较甲"
+              }
+            },
+            "B": {
+              "label": "两次比较乙",
+              "visual": {
+                "kind": "asset",
+                "image": "bridge-stone-lighter",
+                "alt": "两次比较乙"
+              }
+            },
+            "C": {
+              "label": "两次比较丙",
+              "visual": {
+                "kind": "asset",
+                "image": "bridge-even",
+                "alt": "两次比较丙"
+              }
+            }
+          }
+        },
+        {
+          "id": "big-light",
+          "question": "哪一幅图表示大泡棉球比小石块轻？",
+          "skill": "区分大小和轻重",
+          "answer": [
+            "B"
+          ],
+          "analysis": "大泡棉球的盘较高。石块小一些，却把另一盘压得更低。",
+          "options": {
+            "A": {
+              "label": "泡棉球天平甲",
+              "visual": {
+                "kind": "asset",
+                "image": "foam-low",
+                "alt": "泡棉球天平甲"
+              }
+            },
+            "B": {
+              "label": "泡棉球天平乙",
+              "visual": {
+                "kind": "asset",
+                "image": "foam-high",
+                "alt": "泡棉球天平乙"
+              }
+            },
+            "C": {
+              "label": "泡棉球天平丙",
+              "visual": {
+                "kind": "asset",
+                "image": "foam-even",
+                "alt": "泡棉球天平丙"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p09",
+      "type": "slide",
+      "title": "回家找两件安全物品",
+      "template": "picture-points",
+      "data": {
+        "title": "回家找两件安全物品",
+        "picture": "harvest-home",
+        "points": [
+          "先定比哪一项",
+          "说出实际方法",
+          "让家人听懂"
+        ]
+      },
+      "script": [
+        {
+          "say": "如果家里没有南瓜，还能试一试今天的比较吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "找两件小小的、安全能拿起的物品。"
+        },
+        {
+          "say": "用这两件物品先比大小，再比轻重。比较的还是同一对。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "比大小可以把两个放在一条线上看。"
+        },
+        {
+          "say": "轻重接近时，请家人用家里的称重工具帮忙。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "告诉家人，哪件比较大，哪件比较重，又是怎么知道的。"
+        },
+        {
+          "say": "两项分别说，也可以分两栏画出来。一样重也写清楚。"
+        }
+      ]
+    }
+  ]
+}

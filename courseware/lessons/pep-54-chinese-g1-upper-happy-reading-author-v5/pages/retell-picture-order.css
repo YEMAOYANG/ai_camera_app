@@ -1,0 +1,13 @@
+.reading-picture-rail { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+.reading-picture-rail[hidden] { display: none; }
+.reading-picture-rail canvas { position: absolute; inset: 0; }
+.reading-picture-rail img {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  box-sizing: border-box;
+  border: 2px solid #fff3d7;
+  border-radius: 6px;
+  background: #fff3d7;
+  object-fit: cover;
+}

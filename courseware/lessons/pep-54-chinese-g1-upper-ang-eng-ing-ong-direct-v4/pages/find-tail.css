@@ -1,0 +1,14 @@
+.phonics-compact-rail { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.phonics-compact-rail[hidden] { display: none; }
+.phonics-compact-rail canvas { position: absolute; inset: 0; }
+.phonics-compact-rail img {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  box-sizing: border-box;
+  object-fit: contain;
+  background: #fff4d9;
+  border: 2px solid #e2c47e;
+  border-radius: 6px;
+}
+.phonics-compact-rail img.earned { border-color: #1e674f; }

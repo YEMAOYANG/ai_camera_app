@@ -1,0 +1,987 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "挖红薯",
+  "description": "用对应和实际移动理解等号两边数量相同。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/instructor.png",
+      "color": "#386c56",
+      "persona": "让儿童实际对位、移动、计算再判断等量。"
+    }
+  },
+  "images": {
+    "add-remove": {
+      "file": "assets/add-remove.png"
+    },
+    "balance": {
+      "file": "assets/balance.png"
+    },
+    "compare-cover": {
+      "file": "assets/compare-cover.png"
+    },
+    "dots-1": {
+      "file": "assets/dots-1.png"
+    },
+    "dots-2": {
+      "file": "assets/dots-2.png"
+    },
+    "dots-3": {
+      "file": "assets/dots-3.png"
+    },
+    "dots-4": {
+      "file": "assets/dots-4.png"
+    },
+    "dots-5": {
+      "file": "assets/dots-5.png"
+    },
+    "dots-6": {
+      "file": "assets/dots-6.png"
+    },
+    "dots-7": {
+      "file": "assets/dots-7.png"
+    },
+    "marbles-cover": {
+      "file": "assets/marbles-cover.png"
+    },
+    "pair-4-6": {
+      "file": "assets/pair-4-6.png"
+    },
+    "pair-5-4": {
+      "file": "assets/pair-5-4.png"
+    },
+    "pair-5-5": {
+      "file": "assets/pair-5-5.png"
+    },
+    "pair-6-5": {
+      "file": "assets/pair-6-5.png"
+    },
+    "pair-6-6": {
+      "file": "assets/pair-6-6.png"
+    },
+    "pair-7-6": {
+      "file": "assets/pair-7-6.png"
+    },
+    "q-add": {
+      "file": "assets/q-add.png"
+    },
+    "q-balance": {
+      "file": "assets/q-balance.png"
+    },
+    "q-expression": {
+      "file": "assets/q-expression.png"
+    },
+    "q-one": {
+      "file": "assets/q-one.png"
+    },
+    "q-remove": {
+      "file": "assets/q-remove.png"
+    },
+    "q-transfer": {
+      "file": "assets/q-transfer.png"
+    },
+    "q1-bottom": {
+      "file": "assets/q1-bottom.png"
+    },
+    "q1-left": {
+      "file": "assets/q1-left.png"
+    },
+    "q1-right": {
+      "file": "assets/q1-right.png"
+    },
+    "recap-pairs": {
+      "file": "assets/recap-pairs.png"
+    },
+    "source-rows": {
+      "file": "assets/source-rows.png"
+    },
+    "transfer": {
+      "file": "assets/transfer.png"
+    },
+    "split-2-2": {
+      "file": "assets/split-2-2.png"
+    },
+    "split-3-3": {
+      "file": "assets/split-3-3.png"
+    },
+    "split-4-3": {
+      "file": "assets/split-4-3.png"
+    },
+    "dots-8": {
+      "file": "assets/dots-8.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "compare-rows",
+      "type": "slide",
+      "title": "一对一摆，马上看出差几个",
+      "template": "picture-points",
+      "data": {
+        "title": "一对一摆，马上看出差几个",
+        "picture": "source-rows",
+        "points": [
+          "从一端对齐",
+          "先找成对",
+          "再数剩下"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                96,
+                705,
+                448
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                748,
+                111,
+                220,
+                121
+              ],
+              "fontSize": 28
+            },
+            "point-2": {
+              "box": [
+                748,
+                250,
+                220,
+                121
+              ],
+              "fontSize": 28
+            },
+            "point-3": {
+              "box": [
+                748,
+                389,
+                220,
+                121
+              ],
+              "fontSize": 28
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两篮红薯各摆一排。看看哪一排更长。"
+        },
+        {
+          "say": "用一个圆片表示一个红薯，看看两排差几个。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "从左起，把上排第一个和下排第一个对齐。"
+        },
+        {
+          "say": "接着摆下一对。一个只对一个，别配两次。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "下排的四个已经配好。看，上排还剩几个？"
+        },
+        {
+          "say": "上排还有两个没配对。这就是两排相差的数。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "上排六个，下排四个。所以上排比下排多两个。"
+        },
+        {
+          "say": "用手从左往右指，讲清哪两个没有伙伴。"
+        }
+      ]
+    },
+    {
+      "key": "add-remove",
+      "type": "slide",
+      "title": "补短的一排，也可以移走长的一排",
+      "template": "picture-points",
+      "data": {
+        "title": "补短的一排，也可以移走长的一排",
+        "picture": "add-remove",
+        "points": [
+          "起点六和四",
+          "下排添二",
+          "上排拿二"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                96,
+                705,
+                448
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                748,
+                111,
+                220,
+                121
+              ],
+              "fontSize": 28
+            },
+            "point-2": {
+              "box": [
+                748,
+                250,
+                220,
+                121
+              ],
+              "fontSize": 28
+            },
+            "point-3": {
+              "box": [
+                748,
+                389,
+                220,
+                121
+              ],
+              "fontSize": 28
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两篮原来有六个和四个。怎么变成一样多？"
+        },
+        {
+          "say": "上下两幅图都从六和四开始。请分开看。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先让长排不动，在短排末尾补上两个。"
+        },
+        {
+          "say": "从左数到右。补完两排各六个，个个有伙伴。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "回到原来的摆法。这回从长排末尾拿走两个。"
+        },
+        {
+          "say": "拿走的放进旁边的小盒，别数进长排。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "上幅六对六，下幅四对四，结果都一样多。"
+        },
+        {
+          "say": "你选哪一种？讲清哪一排变了，变了几个。"
+        }
+      ]
+    },
+    {
+      "key": "share-one",
+      "type": "slide",
+      "title": "把一个从长排转给短排",
+      "template": "picture-points",
+      "data": {
+        "title": "把一个从长排转给短排",
+        "picture": "transfer",
+        "points": [
+          "从长排移出一",
+          "往短排补进一",
+          "两边各五"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                96,
+                705,
+                448
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                748,
+                111,
+                220,
+                121
+              ],
+              "fontSize": 28
+            },
+            "point-2": {
+              "box": [
+                748,
+                250,
+                220,
+                121
+              ],
+              "fontSize": 28
+            },
+            "point-3": {
+              "box": [
+                748,
+                389,
+                220,
+                121
+              ],
+              "fontSize": 28
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两排重新摆成六和四。没有从外边添东西。"
+        },
+        {
+          "say": "看左图，把长排末尾一个移到短排末尾。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "长排由六变五。六减一算的是它还剩几个。"
+        },
+        {
+          "say": "短排由四变五。四加一算的是它现在有几个。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "两个算式各算一遍，都得五，可以用等号连。"
+        },
+        {
+          "say": "等号在叫我们检查，两边表示的量是否相同。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "要是一次送两个，两排会变成四和六。"
+        },
+        {
+          "say": "这就只是把哪边多换过来。用手指试着移一次。"
+        }
+      ]
+    },
+    {
+      "key": "align-rows",
+      "type": "interactive",
+      "title": "找能配对的数量圆片",
+      "widgetType": "align-rows",
+      "page": "align-rows",
+      "startImage": "compare-cover",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "align-rows-3",
+        "hint": "align-rows-13",
+        "retry": "align-rows-14",
+        "praise": "align-rows-15"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "数一数参照点阵。第一关找跟它一样多的食物。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "颜色不同也能一样多。请让一个点对一个点。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向按钮转弯，朝选好的点阵走。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "我吃到了同样多的点阵。每个点都能对上。"
+        },
+        {
+          "say": "后面会找更多或更少，听清关系再数。"
+        },
+        {
+          "say": "换你。看参照，选一个目标，再按方向。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "眼睛先看参照点阵，可以从左到右数。"
+        },
+        {
+          "say": "看数量不看颜色。回安全起点还能再找。"
+        },
+        {
+          "say": "找到了。说说参照和刚选中数量的关系。"
+        }
+      ]
+    },
+    {
+      "key": "two-sides",
+      "type": "slide",
+      "title": "让天平两边真的一样多",
+      "template": "picture-points",
+      "data": {
+        "title": "让天平两边真的一样多",
+        "picture": "balance",
+        "points": [
+          "积木要一样",
+          "先算两边",
+          "相等才连"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                96,
+                705,
+                448
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                748,
+                111,
+                220,
+                121
+              ],
+              "fontSize": 28
+            },
+            "point-2": {
+              "box": [
+                748,
+                250,
+                220,
+                121
+              ],
+              "fontSize": 28
+            },
+            "point-3": {
+              "box": [
+                748,
+                389,
+                220,
+                121
+              ],
+              "fontSize": 28
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左盘七块，右盘五块。这些积木都一样重。"
+        },
+        {
+          "say": "从左盘移一块到右盘。你猜两盘会变成几块？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "七减一是六，五加一也是六。右图两盘一样多。"
+        },
+        {
+          "say": "两个算式都得到六，所以中间可以写等号。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "也能只从左盘拿两块，让两盘各有五块。"
+        },
+        {
+          "say": "或只给右盘补上两块，两盘各有七块。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "等号两边写法可以不同。要看每边表示几个。"
+        },
+        {
+          "say": "碰到两边都有算式，先各自算，再检查是否相等。"
+        }
+      ]
+    },
+    {
+      "key": "match-equal",
+      "type": "interactive",
+      "title": "瞄准一样多的点阵",
+      "widgetType": "match-equal",
+      "page": "match-equal",
+      "startImage": "marbles-cover",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "match-equal-3",
+        "hint": "match-equal-13",
+        "retry": "match-equal-14",
+        "praise": "match-equal-15"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "把弹珠的两组点合起来数。找总数相同的靶。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "看我先数弹珠两组，再看靶上的完整点阵。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "指向选好的靶，按发射，看弹珠碰到靶。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "正好配成同一个数。排列不同，总数相等。"
+        },
+        {
+          "say": "靶会移动。先选对数量，再慢慢微调。"
+        },
+        {
+          "say": "轮到你。先数两小组，再说合在一起几个。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "数弹珠时别漏掉任何一小组。"
+        },
+        {
+          "say": "猜不准就用手指点数，慢一点也没关系。"
+        },
+        {
+          "say": "配上了。请分别说清两个点阵的数量。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "小检查：哪边一样多",
+      "intro": [
+        "听清是哪一种做法，再看图。",
+        "每题只选一个答案。"
+      ],
+      "questions": [
+        {
+          "id": "sweet-1",
+          "question": "从左往右配对。哪张图圈出上排没配对的红薯？",
+          "visual": {
+            "kind": "asset",
+            "image": "q-one",
+            "alt": "五个和四个红薯图"
+          },
+          "options": {
+            "A": {
+              "label": "上排左端",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-left",
+                "alt": "上排左端"
+              }
+            },
+            "B": {
+              "label": "上排右端",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-right",
+                "alt": "上排右端"
+              }
+            },
+            "C": {
+              "label": "下排右端",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-bottom",
+                "alt": "下排右端"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "一一对应",
+          "analysis": "四对从左往右排。只剩上排最右边一个没有伙伴。"
+        },
+        {
+          "id": "sweet-2",
+          "question": "只给下边短排添。添几个才和长排一样多？",
+          "visual": {
+            "kind": "asset",
+            "image": "q-add",
+            "alt": "七个和四个圆片"
+          },
+          "options": {
+            "A": {
+              "label": "三个",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "三个"
+              }
+            },
+            "B": {
+              "label": "两个",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-2",
+                "alt": "两个"
+              }
+            },
+            "C": {
+              "label": "四个",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "四个"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "添少的一边",
+          "analysis": "四个和七个配对后差三个，四加三得到七。"
+        },
+        {
+          "id": "sweet-3",
+          "question": "只从上边长排拿走。拿走几个才一样多？",
+          "visual": {
+            "kind": "asset",
+            "image": "q-remove",
+            "alt": "八个和六个圆片"
+          },
+          "options": {
+            "A": {
+              "label": "三个",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "三个"
+              }
+            },
+            "B": {
+              "label": "一个",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-1",
+                "alt": "一个"
+              }
+            },
+            "C": {
+              "label": "两个",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-2",
+                "alt": "两个"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "移去多出的部分",
+          "analysis": "八减二是六，短排仍有六，正好一样多。"
+        },
+        {
+          "id": "sweet-4",
+          "question": "把上排一个送给下排。现在是哪张图？",
+          "visual": {
+            "kind": "asset",
+            "image": "q-transfer",
+            "alt": "七个送一个给五个"
+          },
+          "options": {
+            "A": {
+              "label": "七个和六个",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-7-6",
+                "alt": "七个和六个"
+              }
+            },
+            "B": {
+              "label": "六个和六个",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-6-6",
+                "alt": "六个和六个"
+              }
+            },
+            "C": {
+              "label": "六个和五个",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-6-5",
+                "alt": "六个和五个"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "跨排转移改变两边",
+          "analysis": "上排由七到六，下排由五到六，得到两个六。"
+        },
+        {
+          "id": "sweet-5",
+          "question": "选一张总数和左图两组点合计一样多的点阵。",
+          "visual": {
+            "kind": "asset",
+            "image": "q-expression",
+            "alt": "两点加四点图"
+          },
+          "options": {
+            "A": {
+              "label": "六个",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-6",
+                "alt": "六个"
+              }
+            },
+            "B": {
+              "label": "七个",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-7",
+                "alt": "七个"
+              }
+            },
+            "C": {
+              "label": "五个",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-5",
+                "alt": "五个"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "判断式子与数等量",
+          "analysis": "两颗加四颗是六颗，另一边也须是六。"
+        },
+        {
+          "id": "sweet-6",
+          "question": "只从左盘移一块到右盘。选最后两盘的数量。",
+          "visual": {
+            "kind": "asset",
+            "image": "q-balance",
+            "alt": "同样方块的六四天平"
+          },
+          "options": {
+            "A": {
+              "label": "四个和六个",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-4-6",
+                "alt": "四个和六个"
+              }
+            },
+            "B": {
+              "label": "五个和四个",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-5-4",
+                "alt": "五个和四个"
+              }
+            },
+            "C": {
+              "label": "五个和五个",
+              "visual": {
+                "kind": "asset",
+                "image": "pair-5-5",
+                "alt": "五个和五个"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "用同量说明平衡",
+          "analysis": "左盘六减一是五，右盘四加一也是五，两盘各五块。"
+        }
+      ]
+    },
+    {
+      "key": "spoken-recap",
+      "type": "slide",
+      "title": "把等量办法讲给家人听",
+      "template": "picture-points",
+      "data": {
+        "title": "把等量办法讲给家人听",
+        "picture": "recap-pairs",
+        "points": [
+          "先对一对",
+          "再动一动",
+          "说出两边"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                96,
+                705,
+                448
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                748,
+                111,
+                220,
+                121
+              ],
+              "fontSize": 28
+            },
+            "point-2": {
+              "box": [
+                748,
+                250,
+                220,
+                121
+              ],
+              "fontSize": 28
+            },
+            "point-3": {
+              "box": [
+                748,
+                389,
+                220,
+                121
+              ],
+              "fontSize": 28
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "请家人把棋子摆成两排，一排六个，一排八个。"
+        },
+        {
+          "say": "现在你当老师，让两排棋子最后一样多。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先一个对一个，指出相差几个。"
+        },
+        {
+          "say": "再决定添、拿走，还是往另一排送。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "补短排，看看补完是不是一个对一个。"
+        },
+        {
+          "say": "挪一个，别忘记原先多的少一，少的多一。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "说说两排最后各几个。能一一配对才一样多。"
+        },
+        {
+          "say": "请家人听完告诉你，哪一步还想再摆一次。"
+        }
+      ]
+    }
+  ]
+}

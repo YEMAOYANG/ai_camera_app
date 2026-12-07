@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "认识减法",
+  "lessonTitle": "认识减法",
+  "binding": {
+    "editionId": "jsedu-math-g1-upper-2022-standard",
+    "revisionId": "directory-9d19e596f40fcc7287c3653d",
+    "nodeId": "af37ddbc-010f-4992-9e94-17862dc14cc3",
+    "unitId": "da2cbffb-7910-40aa-a2f9-a533738887df",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "title": "认识减法",
+    "teacherCode": "mira_math_clear",
+    "teachingRevision": "4",
+    "authorModels": [
+      "gpt-6.2-sol"
+    ]
+  },
+  "officialHours": [
+    "lesson_1",
+    "lesson_2",
+    "lesson_3"
+  ],
+  "allOfficialHoursCombined": true,
+  "goals": [
+    "从原有、去掉和剩下理解减法，会看减号并说明被减数、减数、差",
+    "5以内从对应起点倒数，按减数逐格回退，辨析加减相反方向和连续各去1",
+    "理解减0不变、同数相减差0，完成5以内混算及按结果或相同起数整理",
+    "图、方块、数线与式互换，为同一算式找不同真实生活故事"
+  ],
+  "pages": [
+    {
+      "key": "story",
+      "title": "篮里还剩几只风车？"
+    },
+    {
+      "key": "blocks",
+      "title": "用方块记下来"
+    },
+    {
+      "key": "formula",
+      "title": "这个减法算式怎样读？"
+    },
+    {
+      "key": "marbles",
+      "title": "配给还剩的数"
+    },
+    {
+      "key": "line-start",
+      "title": "数线从哪里退？"
+    },
+    {
+      "key": "line-result",
+      "title": "退两格到哪里？"
+    },
+    {
+      "key": "remaining-slots",
+      "title": "接完一串，还空几格？"
+    },
+    {
+      "key": "repeat",
+      "title": "再少一块，从几开始？"
+    },
+    {
+      "key": "zero",
+      "title": "减掉零，还是剩下零？"
+    },
+    {
+      "key": "organize",
+      "title": "算式怎样排有规律？"
+    },
+    {
+      "key": "same-result",
+      "title": "找得数相同的两张卡"
+    },
+    {
+      "key": "tell",
+      "title": "用新图讲减法"
+    },
+    {
+      "key": "quiz",
+      "title": "看图想一想"
+    }
+  ],
+  "assessment": [
+    "original-quantity",
+    "no-removal",
+    "two-steps",
+    "all-removed",
+    "which-story"
+  ],
+  "games": [
+    {
+      "templateId": "magnetMarbles",
+      "templateVersion": 1,
+      "rule": "pair_match",
+      "levels": "三关，教师不同场景，依据去掉后的余量与有效靶配对",
+      "sceneId": "scene-marbles"
+    },
+    {
+      "templateId": "orchardCatch",
+      "templateVersion": 1,
+      "rule": "exact_quantity",
+      "levels": "三关，整串实接，按总位减已填数量判断实际空位；独立教师首例。",
+      "sceneId": "scene-remaining-slots"
+    }
+  ],
+  "practiceVsQuiz": "课堂图、数线和游戏各用独立例图；测验使用新图识别原数、减0、到0、两步倒数和新故事算式。",
+  "weeklyQuestionSource": [
+    "迁移看图列式和画图解释",
+    "数线与含0混算",
+    "同值或同起量组织及另讲故事"
+  ],
+  "criticalVisualChecks": [
+    {
+      "id": "subtract-number-line-three",
+      "sceneId": "scene-line-start",
+      "targetId": "image_left-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.5,
+        0.6304347826086957,
+        0.13725490196078433,
+        0.2391304347826087
+      ],
+      "colorCore": {
+        "rgb": [
+          78,
+          99,
+          113
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 6,
+        "area": 9
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-number-line-three.png",
+        "sha256": "300b38f344362b77ddd80e892c095849bf1384d43daada2377ce88b30e7dd371",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "subtract-orchard-current-fruit",
+      "sceneId": "scene-remaining-slots",
+      "targetId": "slots-reference",
+      "phase": "handoff",
+      "region": [
+        0.4386792452830189,
+        0.2727272727272727,
+        0.09433962264150944,
+        0.48484848484848486
+      ],
+      "colorCore": {
+        "rgb": [
+          188,
+          82,
+          39
+        ],
+        "tolerance": 22
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 20
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-orchard-current-fruit.png",
+        "sha256": "2dd329cae4541182972ec3328d29f0a31f11ba3978cc85948277cbf19c7ebaac",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    }
+  ]
+}

@@ -1,0 +1,774 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "lessonTitle": "得数是10的加法及相应的减法",
+  "binding": {
+    "editionId": "jsedu-math-g1-upper-2022-standard",
+    "revisionId": "directory-9d19e596f40fcc7287c3653d",
+    "nodeId": "b50f4f65-3cd8-4f60-96b1-b162cb0fbae4",
+    "unitId": "eded269d-b720-4883-a647-4f9ac2006651",
+    "unitTitle": "四 10 的认识和加减法",
+    "lessonTitle": "得数是10的加法及相应的减法",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1"
+    ],
+    "slug": "jsedu-math-g1-upper-add-subtract-ten-original-v2",
+    "teachingRevision": "2",
+    "officialChapterId": "b50f4f65-3cd8-4f60-96b1-b162cb0fbae4",
+    "officialMaterialId": "932af069-bc0a-41b7-aa94-1eaff1c99323",
+    "printedPages": [
+      66,
+      67
+    ],
+    "pdfPages": [
+      72,
+      73
+    ],
+    "publisher": "江苏凤凰教育出版社"
+  },
+  "sourceSha256": "40316b020a104fa1012b619b43ebb618cd010bf2dd3867f02f126f080fcb3906",
+  "goals": [
+    "依据同一图提出一合并和两个求剩余的问题，列一加两减，解释式中三个数在图中的意义；以等距线数步和由加推减两种方法计算。",
+    "利用固定十个双面物件辨两类，在不同结果中各列相关算式；同数只记一个减式，0与10也互补。",
+    "用同样长的十格系统整理互补并解释此增彼减与和不变；在新图和乱序符号中选择并核算。",
+    "用每两个圈一组的方法从生活新情境求可分几组，逐个点数把总件数、每组数、组数分开；课后用实物与家人说发现，口述和纸笔另待观察。"
+  ],
+  "goalMap": [
+    {
+      "goal": 1,
+      "teaching": [
+        "p01",
+        "p02",
+        "p03",
+        "p04",
+        "p05"
+      ],
+      "assessment": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "official": [
+        "印66",
+        "正式配套课件2–5"
+      ]
+    },
+    {
+      "goal": 2,
+      "teaching": [
+        "p06",
+        "p12"
+      ],
+      "assessment": [
+        "q4",
+        "家中两次实际抛十片待观察"
+      ],
+      "official": [
+        "印66",
+        "正式配套课件6–12、30"
+      ]
+    },
+    {
+      "goal": 3,
+      "teaching": [
+        "p07",
+        "p08",
+        "p08b",
+        "p10",
+        "p11"
+      ],
+      "assessment": [
+        "q4",
+        "两游戏后关真实新条件",
+        "纸笔/口述待观察"
+      ],
+      "official": [
+        "印66–67",
+        "正式配套课件13–27"
+      ]
+    },
+    {
+      "goal": 4,
+      "teaching": [
+        "p09",
+        "p09b",
+        "p12"
+      ],
+      "assessment": [
+        "q5",
+        "让身边人看实际分组和听说明"
+      ],
+      "official": [
+        "印67",
+        "正式配套课件28–30"
+      ]
+    }
+  ],
+  "pageSequence": [
+    {
+      "sceneId": "scene-p01",
+      "title": "两盘合起来",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p02",
+      "title": "先看整个框",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p03",
+      "title": "换一个问题",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p04",
+      "title": "从七向右走三格",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p05",
+      "title": "从十往左数",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p06",
+      "title": "十片，两种可能",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p07",
+      "title": "一边多一个",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p08",
+      "title": "先判断符号",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p08b",
+      "title": "核对口算",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p09",
+      "title": "每两枚给一袋",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p09b",
+      "title": "数的是袋数",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-p10",
+      "title": "听数，找相应的差",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-p11",
+      "title": "双篮凑足十",
+      "type": "interactive"
+    },
+    {
+      "sceneId": "scene-p12",
+      "title": "换一例，讲给人听",
+      "type": "slide"
+    },
+    {
+      "sceneId": "scene-quiz",
+      "title": "换个图，自己找根据",
+      "type": "quiz"
+    }
+  ],
+  "games": [
+    {
+      "page": "ten-minus-marbles",
+      "templateId": "magnetMarbles",
+      "version": 1,
+      "knowledgeRule": "listen_match",
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "ten-pairs-orchard",
+      "templateId": "orchardCatch",
+      "version": 1,
+      "knowledgeRule": "split_quantity",
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "pictureQuiz": [
+    "q1",
+    "q2",
+    "q3",
+    "q4",
+    "q5"
+  ],
+  "familyTask": "和身边大人用相同十片做两次；按本次两面数得的结果列一加两减并说清楚，等分时不重列；交换口述一对合十数和相关减法。实际操作、口述或纸笔留待观察。",
+  "criticalVisualChecks": [
+    {
+      "id": "left-number-card",
+      "sceneId": "scene-p10",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.26414622641509433,
+        0.2651907756813417,
+        0.08491509433962263,
+        0.11741719077568134
+      ],
+      "colorCore": {
+        "rgb": [
+          26,
+          60,
+          53
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 5,
+        "area": 14
+      },
+      "baseline": {
+        "path": "visual-baselines/left-number-card.png",
+        "sha256": "4c96836b78ca9f388b5ec756e0bc47c9877c3aee61bedf6906362855313e7f9e",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "ccea7316a4b1e7e04d02ed8ec162132e52997d3876fa2701a105d7cde9626dbd",
+        "cropPixels": [
+          182,
+          182,
+          200,
+          196
+        ],
+        "observedColorCore": {
+          "width": 5,
+          "height": 7,
+          "area": 18
+        }
+      }
+    },
+    {
+      "id": "middle-number-card",
+      "sceneId": "scene-p10",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.4575424528301887,
+        0.2651907756813417,
+        0.0896320754716981,
+        0.11741719077568134
+      ],
+      "colorCore": {
+        "rgb": [
+          26,
+          60,
+          53
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 5,
+        "area": 13
+      },
+      "baseline": {
+        "path": "visual-baselines/middle-number-card.png",
+        "sha256": "32059366e51308a9085081be769d96fc8e32f93c5a0f94778a43d9afd42e3fa3",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "ccea7316a4b1e7e04d02ed8ec162132e52997d3876fa2701a105d7cde9626dbd",
+        "cropPixels": [
+          223,
+          182,
+          242,
+          196
+        ],
+        "observedColorCore": {
+          "width": 6,
+          "height": 8,
+          "area": 25
+        }
+      }
+    },
+    {
+      "id": "right-number-card",
+      "sceneId": "scene-p10",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.6462216981132075,
+        0.2568050314465409,
+        0.08491509433962263,
+        0.12580293501048218
+      ],
+      "colorCore": {
+        "rgb": [
+          26,
+          60,
+          53
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 5,
+        "area": 14
+      },
+      "baseline": {
+        "path": "visual-baselines/right-number-card.png",
+        "sha256": "0c8b2c60419c7993a99627e288128e60b715facd4ed439f23c6386d2734ceb15",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "ccea7316a4b1e7e04d02ed8ec162132e52997d3876fa2701a105d7cde9626dbd",
+        "cropPixels": [
+          263,
+          181,
+          281,
+          196
+        ],
+        "observedColorCore": {
+          "width": 5,
+          "height": 5,
+          "area": 16
+        }
+      }
+    },
+    {
+      "id": "basket-left-inner-slot",
+      "sceneId": "scene-p11",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.11320283018867924,
+        0.17294758909853247,
+        0.042462264150943396,
+        0.09225995807127883
+      ],
+      "colorCore": {
+        "rgb": [
+          226,
+          211,
+          183
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 16
+      },
+      "baseline": {
+        "path": "visual-baselines/basket-left-inner-slot.png",
+        "sha256": "85b5b135a573239c45e581d3b092bd1b68c975eda7fd6079b81215ff56896373",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "23b1c4bd8b56f2f27556aed06df3e447424f49e5dcc1d3e61311dccfc6ef2cdf",
+        "cropPixels": [
+          150,
+          171,
+          159,
+          182
+        ],
+        "observedColorCore": {
+          "width": 6,
+          "height": 7,
+          "area": 33
+        }
+      }
+    },
+    {
+      "id": "basket-right-inner-slot",
+      "sceneId": "scene-p11",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.8396179245283019,
+        0.17294758909853247,
+        0.037745283018867926,
+        0.08387421383647799
+      ],
+      "colorCore": {
+        "rgb": [
+          226,
+          211,
+          183
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 16
+      },
+      "baseline": {
+        "path": "visual-baselines/basket-right-inner-slot.png",
+        "sha256": "6b8b180bf8bc7aba433b2df0d50582c89f07a0116dbabeb9505948f0c34d3394",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "23b1c4bd8b56f2f27556aed06df3e447424f49e5dcc1d3e61311dccfc6ef2cdf",
+        "cropPixels": [
+          304,
+          171,
+          312,
+          181
+        ],
+        "observedColorCore": {
+          "width": 5,
+          "height": 5,
+          "area": 23
+        }
+      }
+    },
+    {
+      "id": "active-falling-fruit-core",
+      "sceneId": "scene-p11",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.4669764150943396,
+        0.30711949685534595,
+        0.06604716981132076,
+        0.20966037735849055
+      ],
+      "colorCore": {
+        "rgb": [
+          215,
+          24,
+          24
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 6
+      },
+      "baseline": {
+        "path": "visual-baselines/active-falling-fruit-core.png",
+        "sha256": "0b45fa49c6c350f0c885dbfcad25b0a15454250b4fbd9ac67dbd8826855f08a2",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "23b1c4bd8b56f2f27556aed06df3e447424f49e5dcc1d3e61311dccfc6ef2cdf",
+        "cropPixels": [
+          225,
+          187,
+          239,
+          212
+        ],
+        "observedColorCore": {
+          "width": 5,
+          "height": 5,
+          "area": 13
+        }
+      }
+    },
+    {
+      "id": "aligned-representation-square",
+      "sceneId": "scene-p01",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.07066681359655565,
+        0.6589286340775761,
+        0.06574838390257919,
+        0.12523981294031938
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          119,
+          99
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 6,
+        "area": 53
+      },
+      "baseline": {
+        "path": "visual-baselines/aligned-representation-square.png",
+        "sha256": "f6b2fe5a076995a142c147abd19b1917324d4b1ba25eaabd9e1065faa48b6753",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "507169c3b10c879638b611224416b462eed702bef24f7ab6a0d06402cc63500d",
+        "cropPixels": [
+          228,
+          207,
+          242,
+          219
+        ],
+        "observedColorCore": {
+          "width": 10,
+          "height": 11,
+          "area": 103
+        }
+      }
+    },
+    {
+      "id": "left-crossed-tile",
+      "sceneId": "scene-p02",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.07066681359655565,
+        0.6589286340775761,
+        0.0563570992428764,
+        0.12523981294031938
+      ],
+      "colorCore": {
+        "rgb": [
+          180,
+          200,
+          212
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/left-crossed-tile.png",
+        "sha256": "908244bce9dc6a5ff817e039328dae2b6a26752a48e8c4302fda6afdff439cbe",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "755cc4e4e240e49295af1032e3877658237afdd9f90406b1b1eee541c18a55b5",
+        "cropPixels": [
+          228,
+          207,
+          240,
+          219
+        ],
+        "observedColorCore": {
+          "width": 6,
+          "height": 8,
+          "area": 28
+        }
+      }
+    },
+    {
+      "id": "right-crossed-tile",
+      "sceneId": "scene-p03",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.6857959588070879,
+        0.6589286340775761,
+        0.07044402623243057,
+        0.12523981294031938
+      ],
+      "colorCore": {
+        "rgb": [
+          180,
+          200,
+          212
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/right-crossed-tile.png",
+        "sha256": "18506a19a6da17a3d9d5663992c6aa8dceae9feaa85117785cd4873a5e8822d8",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "0e466a402030402e6f2ca5d35c1001b6b00f863c715c1f0741b74fc696d0a37d",
+        "cropPixels": [
+          359,
+          207,
+          374,
+          219
+        ],
+        "observedColorCore": {
+          "width": 7,
+          "height": 9,
+          "area": 34
+        }
+      }
+    },
+    {
+      "id": "solid-face",
+      "sceneId": "scene-p06",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.07536245592640703,
+        0.22066233316994283,
+        0.05166145691302501,
+        0.12523981294031938
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          119,
+          99
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 6,
+        "height": 6,
+        "area": 30
+      },
+      "baseline": {
+        "path": "visual-baselines/solid-face.png",
+        "sha256": "faafdc84adc8c0cc9ad17846c505eed20fc400a452f24c73e5c3ed6589874b66",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "2177e585bfb39acfa13375246870a6eacf02bb172ca25bcdea0ab1198a5cd242",
+        "cropPixels": [
+          229,
+          165,
+          240,
+          177
+        ],
+        "observedColorCore": {
+          "width": 10,
+          "height": 11,
+          "area": 79
+        }
+      }
+    },
+    {
+      "id": "ordered-complement-first-green",
+      "sceneId": "scene-p07",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.0647175374879089,
+        0.20913888670156122,
+        0.06703196455082164,
+        0.09099961075422751
+      ],
+      "colorCore": {
+        "rgb": [
+          24,
+          119,
+          99
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 3,
+        "area": 24
+      },
+      "baseline": {
+        "path": "visual-baselines/ordered-complement-first-green.png",
+        "sha256": "8b8e5332ac3f892c8b74eb07813278bef5fd1d8cb874a7914014d1e369f44953",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "8c0dab7acc2a65241ae91308224fd1f14fb89d731f39a9cce63c8299d81095e0",
+        "cropPixels": [
+          235,
+          163,
+          248,
+          172
+        ],
+        "observedColorCore": {
+          "width": 13,
+          "height": 5,
+          "area": 61
+        }
+      }
+    },
+    {
+      "id": "first-two-object-group-background",
+      "sceneId": "scene-p09b",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.05188424427715009,
+        0.23109724509631505,
+        0.1690525151593098,
+        0.5530712019215804
+      ],
+      "colorCore": {
+        "rgb": [
+          226,
+          237,
+          225
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 16,
+        "height": 24,
+        "area": 550
+      },
+      "baseline": {
+        "path": "visual-baselines/first-two-object-group-background.png",
+        "sha256": "5f423572e801e7046a238916523de2660619842b1fe80ef75f24cd7f4f76e1e0",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "4a35af4dbe940f1e4f3e31afac620c24cf9e66e602a8cdb7f545f8d9e2f84891",
+        "cropPixels": [
+          224,
+          166,
+          260,
+          219
+        ],
+        "observedColorCore": {
+          "width": 31,
+          "height": 46,
+          "area": 1132
+        }
+      }
+    },
+    {
+      "id": "leftward-start-ring",
+      "sceneId": "scene-p05",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.8970998636504005,
+        0.7319730175621816,
+        0.08453095322198474,
+        0.12523981294031938
+      ],
+      "colorCore": {
+        "rgb": [
+          200,
+          105,
+          72
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 8
+      },
+      "baseline": {
+        "path": "visual-baselines/leftward-start-ring.png",
+        "sha256": "a4417b6558f3d7b0e07c2edea425b056a78e505770c7f1910669e7f8b6807338",
+        "approved": true,
+        "reviewedBy": "author:gpt-6.2-sol (private true 640×360)",
+        "sourceScreenshotSha256": "692830407425eb29359c4a8dea1a17710bc9db10737393a1574e1072aa3dbe5c",
+        "cropPixels": [
+          404,
+          214,
+          422,
+          226
+        ],
+        "observedColorCore": {
+          "width": 6,
+          "height": 6,
+          "area": 13
+        }
+      }
+    }
+  ]
+}

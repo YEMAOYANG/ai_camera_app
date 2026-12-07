@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "mira.courseware.illustration-plan.v1",
+  "mode": "builtin_imagegen",
+  "plannedCallCount": 3,
+  "sourceBinding": {
+    "editionId": "pep-54-chinese-g1-upper-2022-standard",
+    "revisionId": "directory-75c88883ddde9a0e5b2f4a3f",
+    "nodeId": "246d4d3c-d04b-499d-8baa-0c694d69f186",
+    "gradeCode": "primary_1",
+    "subject": "chinese",
+    "volume": "upper",
+    "schoolSystem": "five_four",
+    "lessonTitle": "3 口耳目手足",
+    "unitTitle": "第一单元 · 识字",
+    "classHour": "complete",
+    "classHours": [
+      "lesson_1",
+      "lesson_2",
+      "lesson_3",
+      "lesson_4"
+    ],
+    "teachingRevision": "1",
+    "teacherCode": "mira_chinese_gentle",
+    "officialActivityIds": [
+      "5b520b02-950e-2c9b-6331-74e28e3a7d66",
+      "0afc196f-008e-4627-3898-7be6f41906ce"
+    ],
+    "officialMaterialId": "52df02ab-09f6-4fb3-9b39-34f38b2419ab",
+    "textbookResourceId": "7775818d-f3ac-4f53-b43d-af3918a8634a"
+  },
+  "outputs": [
+    {
+      "id": "daily-actions",
+      "grid": [
+        3,
+        2
+      ],
+      "useCase": "scientific-educational",
+      "prompt": "Original picture-book art for first grade Chinese learning. Matte warm watercolor/gouache, thin pencil grain, warm cream paper, spruce green with soft persimmon and teal. Same trio throughout: 7-year-old east Asian girl with cropped black hair and teal cardigan, 7-year-old east Asian boy in mustard top and navy trousers, shy 7-year-old east Asian girl with braid and brick-red top. Clear anatomy, age-appropriate, clothed, relaxed natural body shapes. Each cell is a self-contained image with safe 8% margins; never overlap across tile boundaries. No text, symbols, labels, overlays, logos, arrows or Hanzi. No copying official textbook artwork. Landscape two rows by three equal columns. Top left group calmly arriving at a school story exhibition, one child leaning gaze toward pictorial stage display and a second child clearly opening their mouth to greet a peer; top middle girl with teal cardigan speaking kindly to a peer (side face open mouth, her hands relaxed); top right child pausing to listen to a softly chime from a desk bell, unobstructed visible ear and sound source. Bottom left braids girl examining a colorful small bird in branches, clearly identifiable eyes facing bird; bottom middle close view of children’s two hands holding and folding one real paper bookmark, the shared action clear; bottom right full mustard shirt child deliberately walking up low school porch steps, emphasize shoe and foot supporting body, both legs plausible.",
+      "assets": [
+        "cover",
+        "say-hello",
+        "hear-desk-bell",
+        "look-at-bird",
+        "fold-bookmark",
+        "walk-steps"
+      ]
+    },
+    {
+      "id": "posture-and-metaphors",
+      "grid": [
+        4,
+        2
+      ],
+      "useCase": "scientific-educational",
+      "prompt": "Original picture-book art for first grade Chinese learning. Matte warm watercolor/gouache, thin pencil grain, warm cream paper, spruce green with soft persimmon and teal. Same trio throughout: 7-year-old east Asian girl with cropped black hair and teal cardigan, 7-year-old east Asian boy in mustard top and navy trousers, shy 7-year-old east Asian girl with braid and brick-red top. Clear anatomy, age-appropriate, clothed, relaxed natural body shapes. Each cell is a self-contained image with safe 8% margins; never overlap across tile boundaries. No text, symbols, labels, overlays, logos, arrows or Hanzi. No copying official textbook artwork. Two rows by four equal columns. Top row: upright calm standing child, intentionally straight and front-facing, pine tree in separate cell with a clean straight trunk, firmly seated child with foot flat and head balanced, traditional broad bronze bell sitting stable on a flat display plinth. Bottom: same child walking naturally with one foot ahead and balanced shoulders, mild breeze moving leaves and loose ribbon with no drawn gust marks, same child resting on their side under light blanket with knees gently bent, a display of a simple curved traditional bow without any arrow, held by no human. Keep full figures and nearby furniture inside cell, calm educational contrast.",
+      "assets": [
+        "stand-calm",
+        "pine-straight",
+        "sit-stable",
+        "bell-plinth",
+        "walk-balanced",
+        "gentle-breeze",
+        "lie-relaxed",
+        "curved-bow"
+      ]
+    },
+    {
+      "id": "quiz-variants",
+      "grid": [
+        3,
+        3
+      ],
+      "useCase": "scientific-educational",
+      "prompt": "Original picture-book art for first grade Chinese learning. Matte warm watercolor/gouache, thin pencil grain, warm cream paper, spruce green with soft persimmon and teal. Same trio throughout: 7-year-old east Asian girl with cropped black hair and teal cardigan, 7-year-old east Asian boy in mustard top and navy trousers, shy 7-year-old east Asian girl with braid and brick-red top. Clear anatomy, age-appropriate, clothed, relaxed natural body shapes. Each cell is a self-contained image with safe 8% margins; never overlap across tile boundaries. No text, symbols, labels, overlays, logos, arrows or Hanzi. No copying official textbook artwork. Three columns by three equal rows; each cell has an entirely different action on similar light paper. Row 1: teal girl listening to a ringing bicycle bell while bicycle and ear visible, mustard child watching a small drifting kite, brick-red girl drinking from a child-safe cup. Row 2: hands buttoning a raincoat close detail, same aged child standing with straight torso at a garden bus-stop, another child sitting calmly on a different wooden waiting bench with feet flat. Row 3: awkward slumped pose at the same bench with torso obviously hunched, child walking steadily holding a closed cup on a clean indoor path, another child doing a rushed run on the same path (no issue or injury; clear stride difference). No repeated school-porch, desk bell, bird or paper-folding examples.",
+      "assets": [
+        "hear-bike-bell",
+        "see-kite",
+        "drink-cup",
+        "button-coat",
+        "stand-garden",
+        "sit-bench",
+        "slump-bench",
+        "walk-cup",
+        "rush-cup"
+      ]
+    }
+  ],
+  "deterministic": [
+    "田字格、横折示意、笔画步骤、所有汉字字卡和指示线由代码精确排版。",
+    "所有图出图后先做≤800px联系张检查姿态、手脚、非目标人物、移出安全区，并按最大两轮重试。"
+  ]
+}

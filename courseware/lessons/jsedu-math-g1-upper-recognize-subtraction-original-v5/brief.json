@@ -1,0 +1,551 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "认识减法",
+  "lessonTitle": "认识减法",
+  "binding": {
+    "editionId": "jsedu-math-g1-upper-2022-standard",
+    "revisionId": "directory-9d19e596f40fcc7287c3653d",
+    "nodeId": "af37ddbc-010f-4992-9e94-17862dc14cc3",
+    "unitId": "da2cbffb-7910-40aa-a2f9-a533738887df",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "title": "认识减法",
+    "teacherCode": "mira_math_clear",
+    "teachingRevision": "5",
+    "authorModels": [
+      "gpt-6.2-sol"
+    ]
+  },
+  "officialHours": [
+    "lesson_1",
+    "lesson_2",
+    "lesson_3"
+  ],
+  "allOfficialHoursCombined": true,
+  "goals": [
+    "从原有、去掉和剩下理解减法，会看减号并说明被减数、减数、差",
+    "5以内从对应起点倒数，按减数逐格回退，辨析加减相反方向和连续各去1",
+    "理解减0不变、同数相减差0，完成5以内混算及按结果或相同起数整理",
+    "图、方块、数线与式互换，为同一算式找不同真实生活故事"
+  ],
+  "pages": [
+    {
+      "key": "story",
+      "title": "篮里还剩几只风车？"
+    },
+    {
+      "key": "blocks",
+      "title": "用方块记下来"
+    },
+    {
+      "key": "formula",
+      "title": "这个减法算式怎样读？"
+    },
+    {
+      "key": "marbles",
+      "title": "配给还剩的数"
+    },
+    {
+      "key": "line-start",
+      "title": "五减三，怎样看图和数线？"
+    },
+    {
+      "key": "line-result",
+      "title": "退两格到哪里？"
+    },
+    {
+      "key": "remaining-slots",
+      "title": "接完一串，还空几格？"
+    },
+    {
+      "key": "repeat",
+      "title": "再少一块，从几开始？"
+    },
+    {
+      "key": "zero",
+      "title": "减掉零，还是剩下零？"
+    },
+    {
+      "key": "organize",
+      "title": "算式怎样排有规律？"
+    },
+    {
+      "key": "same-result",
+      "title": "找得数相同的两张卡"
+    },
+    {
+      "key": "tell",
+      "title": "用新图讲减法"
+    },
+    {
+      "key": "quiz",
+      "title": "看图想一想"
+    }
+  ],
+  "assessment": [
+    "original-quantity",
+    "no-removal",
+    "two-steps",
+    "all-removed",
+    "which-story"
+  ],
+  "games": [
+    {
+      "templateId": "magnetMarbles",
+      "templateVersion": 1,
+      "rule": "pair_match",
+      "levels": "三关，教师不同场景，依据去掉后的余量与有效靶配对",
+      "sceneId": "scene-marbles"
+    },
+    {
+      "templateId": "orchardCatch",
+      "templateVersion": 1,
+      "rule": "exact_quantity",
+      "levels": "三关，整串实接，按总位减已填数量判断实际空位；独立教师首例。",
+      "sceneId": "scene-remaining-slots"
+    }
+  ],
+  "practiceVsQuiz": "课堂图、数线和游戏各用独立例图；测验使用新图识别原数、减0、到0、两步倒数和新故事算式。",
+  "weeklyQuestionSource": [
+    "迁移看图列式和画图解释",
+    "数线与含0混算",
+    "同值或同起量组织及另讲故事"
+  ],
+  "criticalVisualChecks": [
+    {
+      "id": "subtract-number-line-digit-0",
+      "sceneId": "scene-line-start",
+      "targetId": "image_right-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.04026918604581395,
+        0.6572186703268562,
+        0.09633865217375652,
+        0.32243972531298054
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          80,
+          89
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 6,
+        "area": 9
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-number-line-digit-0.png",
+        "sha256": "c63a34b04fe67e4113ce983f77fff549cc6c79b0b274e3b7187e7c9cf921b794",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/inventory"
+      }
+    },
+    {
+      "id": "subtract-number-line-digit-1",
+      "sceneId": "scene-line-start",
+      "targetId": "image_right-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.20542116120082513,
+        0.6572186703268562,
+        0.09633865217375652,
+        0.32243972531298054
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          80,
+          89
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 6,
+        "area": 9
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-number-line-digit-1.png",
+        "sha256": "e070ad08557930bec1dd5cf9d2b3e7fa029ea46ca848911840943651918b59ce",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/inventory"
+      }
+    },
+    {
+      "id": "subtract-number-line-digit-2",
+      "sceneId": "scene-line-start",
+      "targetId": "image_right-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.37057313635583633,
+        0.6572186703268562,
+        0.09633865217375652,
+        0.32243972531298054
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          80,
+          89
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 6,
+        "area": 9
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-number-line-digit-2.png",
+        "sha256": "5e0ad465355d09d9ba767ced2a31569cb132354fe646fe3174b00b48a63dc9e1",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/inventory"
+      }
+    },
+    {
+      "id": "subtract-number-line-digit-3",
+      "sceneId": "scene-line-start",
+      "targetId": "image_right-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.5278607317415612,
+        0.6572186703268562,
+        0.09633865217375652,
+        0.32243972531298054
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          80,
+          89
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 6,
+        "area": 9
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-number-line-digit-3.png",
+        "sha256": "c7f4ea9df1b8c79354aa22513bf80e55f79482e209e91e2ca3d5dc9d269d536d",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/inventory"
+      }
+    },
+    {
+      "id": "subtract-number-line-digit-4",
+      "sceneId": "scene-line-start",
+      "targetId": "image_right-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.6930127068965725,
+        0.6572186703268562,
+        0.09633865217375652,
+        0.32243972531298054
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          80,
+          89
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 6,
+        "area": 9
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-number-line-digit-4.png",
+        "sha256": "e330ab164c2b23911b7cbfd58c3ff4bb98cfe3d930b62bc148c3ae866bb3193e",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/inventory"
+      }
+    },
+    {
+      "id": "subtract-number-line-digit-5",
+      "sceneId": "scene-line-start",
+      "targetId": "image_right-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.8503003022822974,
+        0.6572186703268562,
+        0.09633865217375652,
+        0.32243972531298054
+      ],
+      "colorCore": {
+        "rgb": [
+          61,
+          80,
+          89
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 6,
+        "area": 9
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-number-line-digit-5.png",
+        "sha256": "0d9f6780660cc44ded74078c7c6e72911e1224b3b97dc3bbec4457798cebd063",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/inventory"
+      }
+    },
+    {
+      "id": "subtract-number-line-jump-1",
+      "sceneId": "scene-line-start",
+      "targetId": "image_right-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.7087414664351449,
+        0.1224405893199617,
+        0.19857558917447773,
+        0.5111849303742374
+      ],
+      "colorCore": {
+        "rgb": [
+          182,
+          96,
+          64
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 12,
+        "height": 7,
+        "area": 28
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-number-line-jump-1.png",
+        "sha256": "c9c1d988eb07399147d60d048018e5dfa253858dad461dcf4ade28040060388d",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/inventory"
+      }
+    },
+    {
+      "id": "subtract-number-line-jump-2",
+      "sceneId": "scene-line-start",
+      "targetId": "image_right-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.55145387104942,
+        0.1224405893199617,
+        0.19857558917447773,
+        0.5111849303742374
+      ],
+      "colorCore": {
+        "rgb": [
+          182,
+          96,
+          64
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 12,
+        "height": 7,
+        "area": 28
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-number-line-jump-2.png",
+        "sha256": "b2ff7dea43873ba8911b7da9d1706171fa99837df791662dfc28b261ff6f820d",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/inventory"
+      }
+    },
+    {
+      "id": "subtract-number-line-jump-3",
+      "sceneId": "scene-line-start",
+      "targetId": "image_right-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.39416627566369505,
+        0.1224405893199617,
+        0.20643996894376399,
+        0.5111849303742374
+      ],
+      "colorCore": {
+        "rgb": [
+          182,
+          96,
+          64
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 12,
+        "height": 7,
+        "area": 28
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-number-line-jump-3.png",
+        "sha256": "49e2e67fe62695007d0f282e25e3ec7100ec764feae712c187180f21d2a4ebc9",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/inventory"
+      }
+    },
+    {
+      "id": "subtract-number-line-start-5",
+      "sceneId": "scene-line-start",
+      "targetId": "image_right-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.8581646820515836,
+        0.46847346526559935,
+        0.08847427240447027,
+        0.22806712278235208
+      ],
+      "colorCore": {
+        "rgb": [
+          17,
+          108,
+          100
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 9
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-number-line-start-5.png",
+        "sha256": "f351d5665259835d43ba4bffc3ddc1a2ed4ce1eb255ef404544164346e31c6a2",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/inventory"
+      }
+    },
+    {
+      "id": "subtract-number-line-end-2",
+      "sceneId": "scene-line-start",
+      "targetId": "image_right-picture",
+      "phase": "slide-initial",
+      "region": [
+        0.37843751612512255,
+        0.5313885336193517,
+        0.07274551286589778,
+        0.1651520544285998
+      ],
+      "colorCore": {
+        "rgb": [
+          179,
+          92,
+          63
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 3,
+        "height": 3,
+        "area": 8
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-number-line-end-2.png",
+        "sha256": "aceaece2150ba9ddc4d8824846664663a29aef07efef90db3d61ae32af8b0e99",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/inventory"
+      }
+    },
+    {
+      "id": "subtract-orchard-current-apple-1",
+      "sceneId": "scene-remaining-slots",
+      "targetId": "slots-reference",
+      "phase": "handoff",
+      "region": [
+        0.4428066037735849,
+        0.3484848484848485,
+        0.04834905660377359,
+        0.3106060606060606
+      ],
+      "colorCore": {
+        "rgb": [
+          214,
+          35,
+          37
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 20
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-orchard-current-apple-1.png",
+        "sha256": "9bf99de7f407b68b8af87a08433a412a357573cfaa20e7e3463dabcf4e2a608c",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/inventory"
+      }
+    },
+    {
+      "id": "subtract-orchard-current-apple-2",
+      "sceneId": "scene-remaining-slots",
+      "targetId": "slots-reference",
+      "phase": "handoff",
+      "region": [
+        0.5088443396226415,
+        0.3484848484848485,
+        0.04834905660377359,
+        0.3106060606060606
+      ],
+      "colorCore": {
+        "rgb": [
+          214,
+          35,
+          37
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 20
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-orchard-current-apple-2.png",
+        "sha256": "9bf99de7f407b68b8af87a08433a412a357573cfaa20e7e3463dabcf4e2a608c",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/inventory"
+      }
+    },
+    {
+      "id": "subtract-orchard-current-apple-3",
+      "sceneId": "scene-remaining-slots",
+      "targetId": "slots-reference",
+      "phase": "handoff",
+      "region": [
+        0.5748820754716981,
+        0.3484848484848485,
+        0.04834905660377359,
+        0.3106060606060606
+      ],
+      "colorCore": {
+        "rgb": [
+          214,
+          35,
+          37
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 20
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-orchard-current-apple-3.png",
+        "sha256": "9bf99de7f407b68b8af87a08433a412a357573cfaa20e7e3463dabcf4e2a608c",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/inventory"
+      }
+    }
+  ]
+}

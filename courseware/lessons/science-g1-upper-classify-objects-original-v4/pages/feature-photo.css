@@ -1,0 +1,22 @@
+#activity-evidence {
+  position: fixed;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  height: 31px;
+  pointer-events: none;
+  align-items: center;
+}
+#activity-evidence[hidden] { display: none; }
+#activity-evidence div {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 2px;
+  border: 1px solid #fff8df;
+  border-radius: 4px;
+  background: #f7efd8;
+  font: 11px sans-serif;
+  color: #23423d;
+}
+#activity-evidence img { width: 24px; height: 27px; object-fit: contain; }

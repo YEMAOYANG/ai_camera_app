@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "binding": {
+    "editionId": "pep-54-chinese-g1-upper-2022-standard",
+    "revisionId": "directory-75c88883ddde9a0e5b2f4a3f",
+    "nodeId": "76553461-9fac-4704-a1ba-4209900991f1",
+    "lessonTitle": "语文园地一",
+    "unitTitle": "第一单元 · 识字",
+    "gradeCode": "primary_1",
+    "subject": "chinese",
+    "volume": "upper",
+    "schoolSystem": "five_four",
+    "classHour": "complete",
+    "classHours": [],
+    "teachingRevision": "1"
+  },
+  "lessonTitle": "语文园地一",
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "goals": [
+    "听懂六、七、八、九、十，逐个数出对应数量并找出雪谜线索。",
+    "比较人天、口田、日目的字形，用位置和笔画说出差别。",
+    "照原书观察六、七、八、十和竖弯钩，从十田、八禾辨认先横后竖、先撇后捺，留意坐正和握笔。",
+    "借图理解《咏鹅》的曲颈、白毛、红掌和水波，回原书练习有节奏地读。",
+    "听完整指令再按顺序行动，并在家实际清楚地发令。",
+    "借新剪纸图认出儿歌里的窗花，与家人一起读原书《剪窗花》。"
+  ],
+  "games": [
+    {
+      "page": "snow-count-bubbles",
+      "template": "wordBubbles",
+      "rule": "listen_match",
+      "version": 1,
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.wordBubbles",
+      "difficultyProgression": "两幅慢图仅差一片，再过渡到三幅漂移图，先数清再瞄准。"
+    },
+    {
+      "page": "listen-order-post",
+      "template": "listenDelivery",
+      "rule": "listen_order",
+      "version": 1,
+      "ownerApprovedOn": "2026-11-09",
+      "entryPoint": "K.gameTemplates.listenDelivery",
+      "difficultyProgression": "一条慢车道一项、两条车道两项，然后三条车道三项；完成当前口令再收到下一步。"
+    }
+  ],
+  "gameCatalogSha256": "1f04d478644e68af67bc264bf46227ece3d94d9c4070e8a8dd219846a48f4753",
+  "officialNotesPath": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-one-v5/official-notes.json",
+  "afterClass": {
+    "sourceTasks": [
+      "回印15读雪谜，复看数词和三对形近字。",
+      "照印16坐好、握笔、练写并朗读《咏鹅》。",
+      "照印17和家人轮流玩《我说你做》。",
+      "照印18与大人共读《剪窗花》，指认儿歌中的图样。"
+    ],
+    "destination": "目标、图题和家庭任务作周测题源。朗读、发令、实做、写字和握笔均待家人观察。"
+  },
+  "pageSequence": [
+    "找雪谜线索",
+    "逐个数六到十",
+    "看片数和六到十的数词",
+    "听数找图",
+    "三对形近字",
+    "书写姿势和规则",
+    "看四个范字",
+    "池里传来鹅声",
+    "发指令和听指令",
+    "按序送工具",
+    "大人一起读窗花",
+    "新情境小检查",
+    "回原书和家人试一试"
+  ],
+  "provenance": "全新原创，仅使用目标教材范围。",
+  "evidenceBoundary": "只记录系统实际动作、播放与答题；发令、实做、朗读、写字待观察。",
+  "officialNotesSha256": "e5c4907a2a652048b51718b81307bf88b0eb0805a23c8fbda44583186e5cca87",
+  "adaptationEvidence": {
+    "revision": "V5",
+    "basedOn": "target-v4",
+    "scope": "雪花逐片数词对应、六添一到七、真实操作与图文定位、形近字小检查。保留两批准模板。"
+  },
+  "criticalVisualChecks": [
+    {
+      "id": "garden-one-v5-six-flake",
+      "sceneId": "scene-p02",
+      "phase": "slide-initial",
+      "targetId": "image_left-picture",
+      "region": [
+        0.07326732673267326,
+        0.05846153846153846,
+        0.15445544554455445,
+        0.27076923076923076
+      ],
+      "colorCore": {
+        "rgb": [
+          34,
+          89,
+          114
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 9,
+        "height": 8,
+        "area": 34
+      },
+      "baseline": {
+        "path": "visual-baselines/six-flake.png",
+        "sha256": "ff2c766c9811bf73b581a3c60251e92ba3b7b802444df7e746d24352142e50ec",
+        "approved": true,
+        "reviewedBy": "V5 course author, genuine 640×360 screenshot; verifies teaching feature color and geometry"
+      }
+    },
+    {
+      "id": "garden-one-v5-seven-flake",
+      "sceneId": "scene-p02",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.7683168316831683,
+        0.05846153846153846,
+        0.15445544554455445,
+        0.27076923076923076
+      ],
+      "colorCore": {
+        "rgb": [
+          34,
+          89,
+          114
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 9,
+        "height": 8,
+        "area": 34
+      },
+      "baseline": {
+        "path": "visual-baselines/seven-flake.png",
+        "sha256": "97d16088de07bcf45bcf8b131522aeb0effbe4797ed5a619d0976dfb9c3e0a80",
+        "approved": true,
+        "reviewedBy": "V5 course author, genuine 640×360 screenshot; verifies teaching feature color and geometry"
+      }
+    },
+    {
+      "id": "garden-one-v5-six-final-number",
+      "sceneId": "scene-p02",
+      "phase": "slide-initial",
+      "targetId": "image_left-picture",
+      "region": [
+        0.5465346534653466,
+        0.7753846153846153,
+        0.1306930693069307,
+        0.2153846153846154
+      ],
+      "colorCore": {
+        "rgb": [
+          75,
+          95,
+          101
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 4,
+        "area": 8
+      },
+      "baseline": {
+        "path": "visual-baselines/six-final-number.png",
+        "sha256": "769f8b6e50c9feab723bdd8b81ad95fae924c93066c6cabe1f752fb9910115b5",
+        "approved": true,
+        "reviewedBy": "V5 course author, genuine 640×360 screenshot; verifies teaching feature color and geometry"
+      }
+    },
+    {
+      "id": "garden-one-v5-seven-final-number",
+      "sceneId": "scene-p02",
+      "phase": "slide-initial",
+      "targetId": "image_right-picture",
+      "region": [
+        0.5465346534653466,
+        0.7753846153846153,
+        0.1306930693069307,
+        0.2153846153846154
+      ],
+      "colorCore": {
+        "rgb": [
+          75,
+          95,
+          101
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 3,
+        "area": 7
+      },
+      "baseline": {
+        "path": "visual-baselines/seven-final-number.png",
+        "sha256": "f918fcd143a137d3f79c10e13bc8edbdfc98ab934912a6b8ca039fa747874f43",
+        "approved": true,
+        "reviewedBy": "V5 course author, genuine 640×360 screenshot; verifies teaching feature color and geometry"
+      }
+    },
+    {
+      "id": "garden-one-v5-ten-dense-flake",
+      "sceneId": "scene-p02-number-words",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.6855721393034826,
+        0.125,
+        0.05970149253731343,
+        0.16111111111111112
+      ],
+      "colorCore": {
+        "rgb": [
+          34,
+          89,
+          114
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 4,
+        "height": 5,
+        "area": 12
+      },
+      "baseline": {
+        "path": "visual-baselines/ten-dense-flake.png",
+        "sha256": "e6b271d19fea1b6cd6af0b5333649db1a176320bf8ea74f3406b346378822ce7",
+        "approved": true,
+        "reviewedBy": "V5 course author, genuine 640×360 screenshot; verifies teaching feature color and geometry"
+      }
+    },
+    {
+      "id": "garden-one-v5-nine-hanzi",
+      "sceneId": "scene-p02-number-words",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.4228855721393035,
+        0.5555555555555556,
+        0.14427860696517414,
+        0.4166666666666667
+      ],
+      "colorCore": {
+        "rgb": [
+          39,
+          63,
+          70
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 14,
+        "area": 42
+      },
+      "baseline": {
+        "path": "visual-baselines/nine-hanzi.png",
+        "sha256": "9e8a3058c7e27af186a22a11f2273eccc97fb1174af2904f7f0aaf49bbf02c5c",
+        "approved": true,
+        "reviewedBy": "V5 course author, genuine 640×360 screenshot; verifies teaching feature color and geometry"
+      }
+    }
+  ]
+}

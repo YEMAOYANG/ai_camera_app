@@ -1,0 +1,875 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "观察物体",
+  "description": "找文具的线索，比较两件物品，拍下看见的两个方向。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小科老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#287B94",
+      "persona": "清楚自然，先请孩子看，再用证据说原因。"
+    }
+  },
+  "images": {
+    "pink-pair": {
+      "file": "assets/pink-pair.png"
+    },
+    "hands-methods": {
+      "file": "assets/hands-methods.png"
+    },
+    "bag-family": {
+      "file": "assets/bag-family.png"
+    },
+    "game-match-cover": {
+      "file": "assets/game-match-cover.png"
+    },
+    "orange-eraser": {
+      "file": "assets/orange-eraser.png"
+    },
+    "blue-pencil": {
+      "file": "assets/blue-pencil.png"
+    },
+    "green-pouch": {
+      "file": "assets/green-pouch.png"
+    },
+    "blue-box": {
+      "file": "assets/blue-box.png"
+    },
+    "compare-diagram": {
+      "file": "assets/compare-diagram.png"
+    },
+    "eraser-top": {
+      "file": "assets/eraser-top.png"
+    },
+    "eraser-side": {
+      "file": "assets/eraser-side.png"
+    },
+    "box-top": {
+      "file": "assets/box-top.png"
+    },
+    "box-side": {
+      "file": "assets/box-side.png"
+    },
+    "case-top": {
+      "file": "assets/case-top.png"
+    },
+    "case-side": {
+      "file": "assets/case-side.png"
+    },
+    "quiz-match-a": {
+      "file": "assets/quiz-match-a.png"
+    },
+    "quiz-match-b": {
+      "file": "assets/quiz-match-b.png"
+    },
+    "quiz-match-c": {
+      "file": "assets/quiz-match-c.png"
+    },
+    "quiz-weight-a": {
+      "file": "assets/quiz-weight-a.png"
+    },
+    "quiz-weight-b": {
+      "file": "assets/quiz-weight-b.png"
+    },
+    "quiz-weight-c": {
+      "file": "assets/quiz-weight-c.png"
+    },
+    "quiz-softness-a": {
+      "file": "assets/quiz-softness-a.png"
+    },
+    "quiz-softness-b": {
+      "file": "assets/quiz-softness-b.png"
+    },
+    "quiz-softness-c": {
+      "file": "assets/quiz-softness-c.png"
+    },
+    "quiz-align-a": {
+      "file": "assets/quiz-align-a.png"
+    },
+    "quiz-align-b": {
+      "file": "assets/quiz-align-b.png"
+    },
+    "quiz-align-c": {
+      "file": "assets/quiz-align-c.png"
+    },
+    "quiz-view-a": {
+      "file": "assets/quiz-view-a.png"
+    },
+    "quiz-view-b": {
+      "file": "assets/quiz-view-b.png"
+    },
+    "quiz-view-c": {
+      "file": "assets/quiz-view-c.png"
+    },
+    "quiz-record-a": {
+      "file": "assets/quiz-record-a.png"
+    },
+    "quiz-record-b": {
+      "file": "assets/quiz-record-b.png"
+    },
+    "quiz-record-c": {
+      "file": "assets/quiz-record-c.png"
+    },
+    "pink-eraser": {
+      "file": "assets/pink-eraser.png"
+    },
+    "pink-marker": {
+      "file": "assets/pink-marker.png"
+    },
+    "quiz-match-stimulus": {
+      "file": "assets/quiz-match-stimulus.png"
+    },
+    "quiz-record-stimulus": {
+      "file": "assets/quiz-record-stimulus.png"
+    },
+    "compare-size-material": {
+      "file": "assets/compare-size-material.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "two-clues",
+      "type": "slide",
+      "title": "颜色相同，怎么分",
+      "template": "picture-points",
+      "data": {
+        "title": "颜色相同，怎么分",
+        "picture": "pink-pair",
+        "points": [
+          "先看颜色",
+          "再找形状",
+          "合起来说"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "桌上两件都是粉色的。哪件能擦掉铅笔印？"
+        },
+        {
+          "say": "先留一点时间。用眼把两件都看一遍。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "两件颜色相同。光说粉色，没法知道是哪件。"
+        },
+        {
+          "say": "左边是方方的橡皮，右边是有盖的细笔。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "左边这块没有笔尖，是用来擦铅笔印的。"
+        },
+        {
+          "say": "右边这支可以画线，盖子保护笔尖。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "我把颜色、形状和用途合起来说，就指得清。"
+        },
+        {
+          "say": "这些是图里这两件的线索。换了样品要重新看。"
+        }
+      ]
+    },
+    {
+      "key": "match-clues",
+      "type": "interactive",
+      "title": "把两条线索配在一起",
+      "page": "match-clues",
+      "widgetType": "game",
+      "startImage": "game-match-cover",
+      "script": [
+        {
+          "say": "观察台上有几件文具。谁能把两条线索都对上？"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先听任务：找一块橙色的方橡皮。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "两块橡皮都是方方的，再找颜色是哪一块。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用左右键移准心。等橙色方橡皮移过来，再发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "对上的图会收下来。颜色和外形要一起核对。"
+        },
+        {
+          "say": "轮到你。先听两条线索，再看准同一件。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "找橙色、方方的橡皮。"
+        },
+        {
+          "say": "找蓝色、有尖头的铅笔。"
+        },
+        {
+          "say": "找绿色、有拉链的笔袋。"
+        },
+        {
+          "say": "找蓝色、有长盖的笔盒。"
+        },
+        {
+          "say": "停一下，听清两条线索再找。"
+        },
+        {
+          "say": "一件一件看。颜色对了，再核对外形。"
+        },
+        {
+          "say": "这一关的目标都对上了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "erasure": "match-clues-13",
+        "pencil": "match-clues-14",
+        "pouch": "match-clues-15",
+        "box": "match-clues-16",
+        "recheck": "match-clues-17",
+        "help": "match-clues-18",
+        "pass": "match-clues-19"
+      }
+    },
+    {
+      "key": "weigh-press",
+      "type": "slide",
+      "title": "轻重和软硬，要怎么比",
+      "template": "picture-points",
+      "data": {
+        "title": "轻重和软硬，要怎么比",
+        "picture": "hands-methods",
+        "points": [
+          "掂轻重",
+          "轻按软硬",
+          "说清对象"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两件物品看起来差不多大，哪件更重？"
+        },
+        {
+          "say": "先猜一猜，再问用什么办法才能知道。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "图上是掂量的做法。先把一件放在掌心，轻轻掂。"
+        },
+        {
+          "say": "再掂另一件，也可以换手核对。别比手抬多高。"
+        },
+        {
+          "say": "换成新样品，得重新掂，再说谁比谁轻。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再轻按海绵和木块，按的时候用差不多大的力。"
+        },
+        {
+          "say": "这块海绵凹下去了，木块没有明显变形。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "所以这块海绵比这块木块软。只说这两件。"
+        },
+        {
+          "say": "观察时手要轻，学校里的文具可不能放进口中。"
+        }
+      ]
+    },
+    {
+      "key": "align-compare",
+      "type": "slide",
+      "title": "贴齐再看这一头",
+      "template": "picture-points",
+      "data": {
+        "title": "贴齐再看这一头",
+        "picture": "compare-diagram",
+        "points": [
+          "从纸带一头对齐",
+          "从底线比厚薄",
+          "画出看到的结果"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "如果两条纸带的一头没放齐，光看谁伸得远公平吗？"
+        },
+        {
+          "say": "看左边，两条纸带的左端已贴齐同一条线。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "现在看另一头，蓝带伸得更远，所以蓝带较长。"
+        },
+        {
+          "say": "如果一头没放齐，先放齐，再比另一头。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看右边，两块样品的底面都已经贴齐底线。"
+        },
+        {
+          "say": "从侧面看，橙色块顶面高一些，橙色块较厚。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "画下两件样品和共同的线，再说谁比谁怎样。"
+        },
+        {
+          "say": "这样大人能看见你用的办法，也知道你看到了什么。"
+        }
+      ]
+    },
+    {
+      "key": "material-size",
+      "type": "slide",
+      "title": "材料和大小怎么看",
+      "template": "picture-points",
+      "data": {
+        "title": "材料和大小怎么看",
+        "picture": "compare-size-material",
+        "points": [
+          "先认材料线索",
+          "相同方向比大小",
+          "只说看到的结果"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "上面有笔袋和笔盒，下面有两张同形的卡。"
+        },
+        {
+          "say": "先用眼找线索。你发现什么地方不一样？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "绿袋表面有织纹，这件的外层已知是布。"
+        },
+        {
+          "say": "蓝盒有硬盖和扣子，这件已知是塑料。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再看下面两张卡。我们都从正上面看。"
+        },
+        {
+          "say": "两张卡是用同样的比例画的，摆在一起就能比。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "橙卡的长边和短边都更长，这张橙卡更大。"
+        },
+        {
+          "say": "把两张卡和比较办法一起记下来。"
+        }
+      ]
+    },
+    {
+      "key": "photo-two-views",
+      "type": "interactive",
+      "title": "给同一件文具拍两面",
+      "page": "photo-two-views",
+      "widgetType": "game",
+      "startImage": "game-match-cover",
+      "script": [
+        {
+          "say": "屏幕里有同一件文具的两个模拟视图，看看有什么不同。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#photo-observation-rail"
+        },
+        {
+          "say": "先看上边的小图。从上面能看清橡皮的轮廓。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "等大图和小图方向相同，整件都要落进虚线框。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用箭头移动虚线框。方向和位置都对了，再按快门。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "这一张是俯视图，只记录刚刚拍到的那一面。"
+        },
+        {
+          "say": "侧面图能看清它的厚度。轮到你拍两面。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "给同一件文具拍到两个方向。"
+        },
+        {
+          "say": "这一张，从上面看。"
+        },
+        {
+          "say": "这一张，从侧面看。"
+        },
+        {
+          "say": "等小图和大图方向一致，再按快门。"
+        },
+        {
+          "say": "移动虚线框，让整件物品进框。"
+        },
+        {
+          "say": "这关该拍的照片都拍到了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "photo-goal": "photo-two-views-13",
+        "photo-top": "photo-two-views-14",
+        "photo-side": "photo-two-views-15",
+        "photo-hint": "photo-two-views-16",
+        "photo-help": "photo-two-views-17",
+        "photo-pass": "photo-two-views-18"
+      },
+      "observationCard": {
+        "title": "文具的两面观察",
+        "familyTask": "请大人陪你挑安全文具。先和大人用眼看，再用掂或轻按比较两件物品，画下方法和发现。也可请大人用不透明布袋藏一件安全文具，你摸一摸，听一听，取出来核对。文具不入口。",
+        "levels": [
+          {
+            "label": "橙色方橡皮",
+            "trials": [
+              {
+                "id": "same-object-two-views",
+                "label": "橙色方橡皮",
+                "top": {
+                  "eraser-top": {
+                    "label": "从上看见橡皮的长方形外轮廓",
+                    "image": "eraser-top"
+                  }
+                },
+                "side": {
+                  "eraser-side": {
+                    "label": "从侧面看见橡皮有厚度",
+                    "image": "eraser-side"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "蓝色长笔盒",
+            "trials": [
+              {
+                "id": "same-object-two-views",
+                "label": "蓝色长笔盒",
+                "top": {
+                  "box-top": {
+                    "label": "从上看见笔盒的长盖",
+                    "image": "box-top"
+                  }
+                },
+                "side": {
+                  "box-side": {
+                    "label": "从侧面看见笔盒立起的硬边",
+                    "image": "box-side"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "绿色扁笔袋",
+            "trials": [
+              {
+                "id": "same-object-two-views",
+                "label": "绿色扁笔袋",
+                "top": {
+                  "case-top": {
+                    "label": "从上看见笔袋宽的一面及拉链",
+                    "image": "case-top"
+                  }
+                },
+                "side": {
+                  "case-side": {
+                    "label": "从侧面看见笔袋扁扁的轮廓",
+                    "image": "case-side"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "quiz",
+      "type": "quiz",
+      "title": "用对办法找线索",
+      "intro": [
+        "每题先听，再看图。",
+        "找最能支持答案的那张。"
+      ],
+      "questions": [
+        {
+          "id": "match",
+          "skill": "两条线索",
+          "question": "两样都是绿色。哪一处能看出右边的胶棒有个盖子？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "圈出了胶棒上端的盖子和接缝。",
+          "options": {
+            "A": {
+              "label": "圈泡沫块",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-match-a",
+                "alt": "圈泡沫块"
+              }
+            },
+            "B": {
+              "label": "圈胶棒盖子和接缝",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-match-b",
+                "alt": "圈胶棒盖子和接缝"
+              }
+            },
+            "C": {
+              "label": "圈胶棒的下端",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-match-c",
+                "alt": "圈胶棒的下端"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-match-stimulus",
+            "alt": "绿色泡沫块和有深绿色盖子的胶棒"
+          }
+        },
+        {
+          "id": "weight",
+          "skill": "选比较方法",
+          "question": "想知道两件文具谁更重，哪种方法合适？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "在手里分别掂一掂，可以比较轻重。",
+          "options": {
+            "A": {
+              "label": "手掌掂文具",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-weight-a",
+                "alt": "手掌掂文具"
+              }
+            },
+            "B": {
+              "label": "用手轻按",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-weight-b",
+                "alt": "用手轻按"
+              }
+            },
+            "C": {
+              "label": "贴齐一端比长短",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-weight-c",
+                "alt": "贴齐一端比长短"
+              }
+            }
+          }
+        },
+        {
+          "id": "softness",
+          "skill": "比较软硬",
+          "question": "轻按黄海绵和蓝硬块，哪张图圈出了凹下去的地方？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "黄海绵被轻轻压凹的位置就在指尖下。",
+          "options": {
+            "A": {
+              "label": "圈住蓝硬块",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-softness-a",
+                "alt": "圈住蓝硬块"
+              }
+            },
+            "B": {
+              "label": "圈住黄海绵凹下处",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-softness-b",
+                "alt": "圈住黄海绵凹下处"
+              }
+            },
+            "C": {
+              "label": "圈住黄海绵边角",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-softness-c",
+                "alt": "圈住黄海绵边角"
+              }
+            }
+          }
+        },
+        {
+          "id": "align",
+          "skill": "比较长短",
+          "question": "两根纸带怎样放，才方便比长短？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "一头贴齐，再看另一头伸到哪。",
+          "options": {
+            "A": {
+              "label": "两条左边齐",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-align-a",
+                "alt": "两条左边齐"
+              }
+            },
+            "B": {
+              "label": "两头都错开",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-align-b",
+                "alt": "两头都错开"
+              }
+            },
+            "C": {
+              "label": "一条斜放",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-align-c",
+                "alt": "一条斜放"
+              }
+            }
+          }
+        },
+        {
+          "id": "view",
+          "skill": "选观察方向",
+          "question": "都是同一只紫托盘。哪张从侧面看，能看清薄厚？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "从侧面看能看清托盘底边到盘沿的高度。",
+          "options": {
+            "A": {
+              "label": "从上看紫托盘",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-view-a",
+                "alt": "从上看紫托盘"
+              }
+            },
+            "B": {
+              "label": "把俯视图转了方向",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-view-b",
+                "alt": "把俯视图转了方向"
+              }
+            },
+            "C": {
+              "label": "从侧面看紫托盘",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-view-c",
+                "alt": "从侧面看紫托盘"
+              }
+            }
+          }
+        },
+        {
+          "id": "record",
+          "skill": "按事实记录",
+          "question": "我只看了笔盒的外面。哪张记录只画了已看到的东西？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "红盖和扣子都看见了。盒里分几格，没打开就不能记。",
+          "options": {
+            "A": {
+              "label": "猜盒里有两个格子",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-record-a",
+                "alt": "猜盒里有两个格子"
+              }
+            },
+            "B": {
+              "label": "只记录看到的扣子",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-record-b",
+                "alt": "只记录看到的扣子"
+              }
+            },
+            "C": {
+              "label": "猜盒里有三个格子",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-record-c",
+                "alt": "猜盒里有三个格子"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-record-stimulus",
+            "alt": "外面可见鲑红盖和浅色扣子的合拢笔盒"
+          }
+        }
+      ]
+    },
+    {
+      "key": "family-observe",
+      "type": "slide",
+      "title": "把观察办法带回家",
+      "template": "picture-points",
+      "data": {
+        "title": "把观察办法带回家",
+        "picture": "bag-family",
+        "points": [
+          "先猜",
+          "再摸和听",
+          "取出来核对"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "我们用眼看过形状，也比较过轻重、软硬和薄厚。"
+        },
+        {
+          "say": "回家请大人找几件安全文具，选一件放进布袋。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先别打开。猜一猜袋里可能是哪件。"
+        },
+        {
+          "say": "猜错没关系，接下来要找证据。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "隔着袋子轻轻摸，想一想摸到的是圆边还是方角。"
+        },
+        {
+          "say": "请大人轻轻晃袋子，你来听一听。不要尝。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "把文具拿出，看看刚才的猜测对不对。"
+        },
+        {
+          "say": "对大人说你怎么观察，还可以画下真正发现的线索。"
+        }
+      ]
+    }
+  ]
+}

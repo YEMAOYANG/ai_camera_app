@@ -30,6 +30,8 @@ from PIL import Image, ImageDraw, ImageFont
 PROMPT = Path(__file__).with_name('prompts') / 'image_atlas.v1.md'
 KEY = re.compile(r'[a-z0-9][a-z0-9_-]{0,59}\Z')
 SOURCE = 'Codex built-in image_gen'
+ANTIGRAVITY_SOURCE = 'Antigravity built-in image_generator'
+ALLOWED_SOURCES = (SOURCE, ANTIGRAVITY_SOURCE)
 BACKGROUNDS = {
     'transparent': 'Use true transparent alpha for the background, including the margins. Do not draw a checkerboard.',
     'cream': 'Use one flat, uniform warm cream background across the atlas.',
@@ -129,8 +131,10 @@ def lock_source_directory(path):
         os.close(descriptor)
 
 
-def split_atlas(plan, lesson, sheet, prompt_bytes, *, inset=0, max_edge=512):
+def split_atlas(plan, lesson, sheet, prompt_bytes, *, inset=0, max_edge=512, source_generator=SOURCE):
     validate_plan(plan)
+    if source_generator not in ALLOWED_SOURCES:
+        raise ValueError(f'unsupported image generator source: {source_generator}')
     if not 0 <= inset <= 100 or not 128 <= max_edge <= 1024:
         raise ValueError('inset must be 0–100 and max-edge must be 128–1024 pixels')
     prompt = prompt_bytes.decode('utf-8')
@@ -169,7 +173,7 @@ def split_atlas(plan, lesson, sheet, prompt_bytes, *, inset=0, max_edge=512):
         pending.append((file, payload))
         assets.append({'assetKey': key, 'path': file.relative_to(lesson).as_posix(),
                        'sha256': sha256(payload).hexdigest(), 'width': crop.width, 'height': crop.height,
-                       'source': SOURCE, 'generatedSource': source, 'generatedSourceSha256': source_hash,
+                       'source': source_generator, 'generatedSource': source, 'generatedSourceSha256': source_hash,
                        'prompt': prompt, 'promptSha256': prompt_hash, 'sourceCrop': list(box),
                        'usedBy': asset['usedBy'], 'visualReview': 'pending'})
     receipt = source_dir / f'{plan["atlasId"]}.receipt.json'
@@ -222,6 +226,7 @@ def main():
     split.add_argument('--prompt-file', type=Path, required=True)
     split.add_argument('--inset', type=int, default=0)
     split.add_argument('--max-edge', type=int, default=512)
+    split.add_argument('--source', choices=ALLOWED_SOURCES, default=SOURCE)
     contact = subparsers.add_parser('contact', help='render one captioned review JPEG, at most 12 images and 1600 px')
     contact.add_argument('output', type=Path)
     contact.add_argument('images', nargs='+', type=Path)
@@ -240,7 +245,7 @@ def main():
             print(render_prompt(plan), end='')
             return
         print(split_atlas(plan, args.lesson, args.sheet, args.prompt_file.read_bytes(),
-                          inset=args.inset, max_edge=args.max_edge))
+                          inset=args.inset, max_edge=args.max_edge, source_generator=args.source))
     except (OSError, ValueError, Image.DecompressionBombError) as error:
         parser.exit(1, f'Image atlas: {error}\n')
 

@@ -5,12 +5,99 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { installPrivatePreviewProgress, observeDirectoryCourse, observePlayback, observePreviewClassroom, readPreviewBinding,
-  validateDirectoryLaunch } from '../student_playback.mjs';
+  validateDirectoryLaunch, bindPublishedOriginalAudio, publishedAudioFailureDiagnostic,
+  validatePublishedAudioBinding } from '../student_playback.mjs';
 
 const contentKey = 'a'.repeat(64);
 const directoryQuery = 'editionId=pep-chinese-g1&revisionId=review-1&unitId=unit-1';
 const contentsUrl = 'http://localhost:3000/api/learning/textbooks/pep-chinese-g1/contents?alignmentRevisionId=review-1';
 const coursePath = '/learning/textbooks/courses/' + contentKey;
+
+test('published original narration binds the clip actually played, not the first prefetched WAV', () => {
+  function wave(value) {
+    const raw = Buffer.alloc(44 + 16000, value);
+    raw.write('RIFF', 0); raw.writeUInt32LE(raw.length - 8, 4); raw.write('WAVEfmt ', 8);
+    raw.writeUInt32LE(16, 16); raw.writeUInt16LE(1, 20); raw.writeUInt16LE(1, 22);
+    raw.writeUInt32LE(8000, 24); raw.writeUInt32LE(16000, 28); raw.writeUInt16LE(2, 32);
+    raw.writeUInt16LE(16, 34); raw.write('data', 36); raw.writeUInt32LE(16000, 40);
+    return raw;
+  }
+  const classroomId = 'tbpub_' + contentKey.slice(0, 24);
+  const bodies = [wave(1), wave(2)];
+  const actions = bodies.map((bytes, i) => {
+    const sha256 = createHash('sha256').update(bytes).digest('hex');
+    return { sceneId: 'scene-' + i, actionId: 'speech-' + i,
+      path: '/api/classroom-media/' + classroomId + '/audio/' + sha256 + '.wav', sha256, byteSize: bytes.length };
+  });
+  const bindings = validatePublishedAudioBinding({ schemaVersion: 'mira.courseware.published-original-audio.v1',
+    contentKey, classroomId, releaseSha256: 'b'.repeat(64), actions }, contentKey, classroomId);
+  const documentKey = 'current-doc';
+  const playing = { type: 'playing', trusted: true, sameSrc: true, sceneId: 'scene-1',
+    duration: 1, rate: 1, muted: false, ms: 10, time: 0, documentKey };
+  const ended = { ...playing, type: 'ended', time: 1, ms: 1010, ended: true };
+  const clip = { clipId: 'actual-clip', documentKey, source: actions[1].path, initialTime: 0, events: [playing, ended] };
+  const responses = new Map([[actions[0].path, bodies[0]]]);
+  const validate = (candidate = clip) => bindPublishedOriginalAudio({ documentKey, clips: [candidate] }, bindings, responses);
+  assert.equal(validate(), null);
+  responses.set(actions[1].path, bodies[0]);
+  assert.equal(validate(), null);
+  responses.set(actions[1].path, bodies[1]);
+  assert.equal(validate()?.audioSha256, actions[1].sha256);
+  assert.equal(validate()?.actionId, 'speech-1');
+  for (const events of [[playing], [playing, { ...ended, time: .4 }], [playing, { ...ended, ms: 200 }],
+    [playing, { ...ended, type: 'seeking', ms: 500 }, ended], [playing, { ...ended, trusted: false }],
+    [playing, { ...ended, sameSrc: false }], [playing, { ...ended, documentKey: 'other' }],
+    [playing, { ...ended, sceneId: 'scene-0' }], [playing, { ...ended, rate: 1.5 }],
+    [playing, { ...ended, duration: 1.2, time: 1.2, ms: 1210 }]]) {
+    assert.equal(validate({ ...clip, events }), null);
+  }
+  const credential = 'never-record-private-grant';
+  const unknown = { ...clip, source: null, sourceKind: 'runtime-audio',
+    events: [{ ...playing, sceneId: credential, documentKey: credential, rawSrc: credential }] };
+  const incomplete = { ...clip, sourceKind: 'mapped-blob', events: [playing] };
+  const notFetched = { ...clip, sourceKind: 'classroom-http' };
+  const report = publishedAudioFailureDiagnostic({ documentKey, requestedDocument: true, audioPlayCalls: 3,
+    clips: [unknown, incomplete, notFetched] }, bindings, new Map([
+    [actions[0].path, bodies[0]], [credential, bodies[1]],
+  ]), { runtimeAudio: 1, privateRequest: credential });
+  assert.deepEqual(report.reasons, { 'source-unmapped': 1, 'no-trusted-ended': 1, 'matching-resource-missing': 1 });
+  assert.equal(report.clips[0].events[0].sceneId, null);
+  assert.equal(report.clips[1].actionId, 'speech-1');
+  assert.equal(report.resources.length, 1);
+  assert.equal(report.networkCounts.runtimeAudio, 1);
+  assert.ok(!JSON.stringify(report).includes(credential));
+  const absent = publishedAudioFailureDiagnostic(null, bindings, new Map());
+  assert.equal(absent.observerPresent, false);
+  assert.equal(absent.clipCount, 0);
+});
+
+test('provider-style 24 kHz PCM uses exact header sentinels and actual complete bytes', () => {
+  const classroomId = 'tbpub_' + contentKey.slice(0, 24);
+  const header = Buffer.from('52494646bfffff7f57415645666d74201000000001000100c05d000080bb000002001000646174619bffff7f', 'hex');
+  const raw = Buffer.concat([header, Buffer.alloc(192000)]);
+  const documentKey = 'current-document';
+  const playing = { type: 'playing', trusted: true, sameSrc: true, sceneId: 'scene-source',
+    duration: 4, rate: 1, muted: false, ms: 1845.6, time: 0, documentKey };
+  const ended = { ...playing, type: 'ended', time: 4, ms: 5859.2, ended: true };
+  const validate = (bytes, end = ended) => {
+    const sha256 = createHash('sha256').update(bytes).digest('hex');
+    const path = `/api/classroom-media/${classroomId}/audio/${sha256}.wav`;
+    const action = { sceneId: playing.sceneId, actionId: 'original-speech', path, sha256, byteSize: bytes.length };
+    const binding = validatePublishedAudioBinding({ schemaVersion: 'mira.courseware.published-original-audio.v1',
+      contentKey, classroomId, releaseSha256: 'b'.repeat(64), actions: [action] }, contentKey, classroomId);
+    const clip = { clipId: 'clip', documentKey, source: path, initialTime: 0, events: [playing, end] };
+    return bindPublishedOriginalAudio({ documentKey, clips: [clip] }, binding, new Map([[path, bytes]]));
+  };
+  assert.equal(validate(raw)?.durationMs, 4000);
+  const wrongSentinel = Buffer.from(raw);
+  wrongSentinel.writeUInt32LE(0xffffffff, 40);
+  const wrongFormat = Buffer.from(raw);
+  wrongFormat.writeUInt32LE(16000, 24);
+  for (const bytes of [wrongSentinel, wrongFormat, raw.subarray(0, -1), raw.subarray(0, -960),
+    Buffer.concat([raw, Buffer.alloc(960)])]) assert.equal(validate(bytes), null);
+  for (const duration of [3.98, 4.02])
+    assert.equal(validate(raw, { ...ended, duration, time: duration, ms: 1845.6 + duration * 1000 }), null);
+});
 
 function contents(selected = true) {
   const course = { contentKey, delivery: 'fixed_textbook' };

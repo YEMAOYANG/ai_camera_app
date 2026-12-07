@@ -1,0 +1,8 @@
+#compact-rail { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+#compact-rail[hidden] { display: none; }
+#compact-rail canvas, #compact-rail img { position: absolute; }
+#compact-rail canvas { inset: 0; }
+#compact-rail img {
+  width: 38px; height: 36px; border-radius: 5px; object-fit: contain;
+  background: #fff8e8; box-shadow: 0 0 0 1px #546d60;
+}

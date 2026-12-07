@@ -1,0 +1,18 @@
+#snow-count-detail {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+#snow-count-detail[hidden], #snow-count-detail img[hidden] { display: none; }
+#snow-count-detail canvas, #snow-count-detail img { position: absolute; }
+#snow-count-detail canvas { inset: 0; }
+#snow-count-detail img {
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  border: 2px solid #507e81;
+  border-radius: 6px;
+  background: #f4fbff;
+  object-fit: contain;
+}

@@ -1,0 +1,62 @@
+{
+  "sourceMode": "direct",
+  "identity": {
+    "editionId": "pep-54-chinese-g1-upper-2022-standard",
+    "revisionId": "directory-75c88883ddde9a0e5b2f4a3f",
+    "unitId": "a6703f65-3671-448c-a99b-d864355f2746",
+    "nodeId": "127a23b4-13e5-4789-9bab-189f12c3ceb0",
+    "classHours": [
+      "lesson_1",
+      "lesson_2"
+    ]
+  },
+  "exactTargetUnpublishedAtReadOnlyScan": true,
+  "legacySourceContentKey": "94761376a54e8b6f5c64e73957d9fed8e2dce920d1a6df5c7a210e199edcc723",
+  "legacySourceRecovery": {
+    "mode": "OpenMAIC Pro workbench generated with later manual derivations",
+    "sessionId": "82846c94-e800-48ad-a717-aad0d52d0cec",
+    "sourceReferences": [
+      {
+        "path": "output/textbook-operator-lessons/pep-chinese-g1-upper-2022-standard/u1-l4/teaching-3/authoring.json",
+        "sha256": "dabb237f2d30385f6af7b2ed3a97cef59c9d5a339bad00edc4a6eb89bde80f0e"
+      },
+      {
+        "path": "output/textbook-operator-lessons/pep-chinese-g1-upper-2022-standard/u1-l4/teaching-gameplay-2/source-contract.json",
+        "sha256": "ed2227f0330a5b2524a7cac36068a08d936c4240655ee46d10c1ceaabc6501be"
+      },
+      {
+        "path": "output/textbook-operator-lessons/pep-chinese-g1-upper-2022-standard/u1-l4/teaching-gameplay-2/publication/prepared-release.json",
+        "sha256": "2f3f6ec84c3949c057c4d46feb547eb931042afd0910e94cd05bbdbdaf78300e"
+      }
+    ],
+    "unverified": "旧生成会话的文本作者模型、后续作者模型的完整绑定及可编辑正式包未取得。旧版不作为新课正文、图片、题目或页面来源。"
+  },
+  "curriculumCheckOnly": {
+    "proof": {
+      "path": "output/courseware-production/grade1-other-versions/evidence/textbook-reuse.json",
+      "sha256": "67dc222b4d0f3116ecd8515120ada4615b50f8ba28a5811abfbf1ac5d859eac9"
+    },
+    "targetAndSourceSameLessonPages": true
+  },
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "newOfficialPageManifest": {
+    "path": "output/courseware-lessons/pep-54-chinese-g1-upper-ri-yue-shan-chuan/official/source-manifest.json",
+    "sha256": "e3f6b26d1268865af4f86c128b4c453f164a06118b4c835ebb8fe762040a472d"
+  },
+  "currentRevision": "direct-v2",
+  "v1ReviewDisposition": {
+    "receipt": "output/courseware-lessons/pep-54-chinese-g1-upper-ri-yue-shan-chuan/direct-v1-prevoice-ready/g7-first-v3/verification.json",
+    "sha256": "f1aaf35296949f0ba5152b2a78e8a387a744459f35c43b5125ef42e0de0b7d48",
+    "revised": [
+      "field-grain-2",
+      "trail-delivery-22",
+      "transfer-3",
+      "quiz_speech_6",
+      "quiz_speech_7",
+      "quiz_speech_8"
+    ],
+    "scope": "删除两处无法直接从画面确认的说法；路况改条件句；三道图像题先听题，再区分画面与字形。官方笔记、所有图和游戏代码逐字节保留。"
+  }
+}

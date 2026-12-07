@@ -1,0 +1,334 @@
+{
+  "schemaVersion": "mira.courseware.offline-brief.v1",
+  "title": "还剩下多少",
+  "nodeId": "353e4b9f-d55d-40f1-96b2-19eaa9453f3a",
+  "goals": [
+    "看懂移走前后，区分原有、去掉、留下的数量。",
+    "用移动计数物或划去圆圈表示5以内的移走过程，计算留下多少。",
+    "理解减号在去掉情境中的含义，读简单减法算式并将三个数与过程对应。",
+    "对不同日常情境选择相应的减法表示，并以新场景和新数据检查迁移。"
+  ],
+  "pageSequence": [
+    {
+      "id": "p01",
+      "title": "袋子里还留下什么",
+      "type": "slide"
+    },
+    {
+      "id": "p02",
+      "title": "把转走的一组画出来",
+      "type": "slide"
+    },
+    {
+      "id": "p03",
+      "title": "减法把三步记在一行",
+      "type": "slide"
+    },
+    {
+      "id": "p04",
+      "title": "接果车：装走一部分",
+      "type": "interactive"
+    },
+    {
+      "id": "p05",
+      "title": "弹珠台：只找还留下的一组",
+      "type": "interactive"
+    },
+    {
+      "id": "p06",
+      "title": "一眼看错，回头数留下的",
+      "type": "slide"
+    }
+  ],
+  "interaction": {
+    "p04": {
+      "template": "orchardCatch@1",
+      "rule": "split_quantity",
+      "levels": [
+        {
+          "capacity": [
+            2,
+            3
+          ],
+          "batches": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "audio": {
+            "goal": {
+              "id": "p04-l1-goal",
+              "text": "五颗里装走两颗，装走的进左篮。"
+            },
+            "hint": {
+              "id": "p04-l1-hint",
+              "text": "先把车停到落点下，再看这一串该进哪个篮。"
+            },
+            "hint2": {
+              "id": "p04-l1-hint2",
+              "text": "横着移动小车，接之前先数篮里已有几颗。"
+            },
+            "praise": {
+              "id": "p04-l1-praise",
+              "text": "你装走两颗，右篮留下三颗。"
+            }
+          }
+        },
+        {
+          "capacity": [
+            1,
+            3
+          ],
+          "batches": [
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "audio": {
+            "goal": {
+              "id": "p04-l2-goal",
+              "text": "四颗里装走一颗，其余留右篮。"
+            },
+            "hint": {
+              "id": "p04-l2-hint",
+              "text": "一串不能拆开，先数它有几颗。"
+            },
+            "hint2": {
+              "id": "p04-l2-hint2",
+              "text": "左篮只收一颗。接之前看清哪一串是一个。"
+            },
+            "praise": {
+              "id": "p04-l2-praise",
+              "text": "你装走一颗，右篮留下三颗。"
+            }
+          }
+        },
+        {
+          "capacity": [
+            2,
+            2
+          ],
+          "batches": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "audio": {
+            "goal": {
+              "id": "p04-l3-goal",
+              "text": "四颗里装走两颗。落点会换，留神看。"
+            },
+            "hint": {
+              "id": "p04-l3-hint",
+              "text": "先站到下一串的落点，再想它进哪个篮。"
+            },
+            "hint2": {
+              "id": "p04-l3-hint2",
+              "text": "数左篮已经收了几颗，再选这一次用哪个篮。"
+            },
+            "praise": {
+              "id": "p04-l3-praise",
+              "text": "你装走两颗，右篮留下两颗。"
+            }
+          }
+        }
+      ],
+      "result": "已入左/右篮的实际 fill，用同一水果剪影并按 model 计数。第一次接住两颗时只声明左篮实得两颗，整关成功才读余数。正式上架前确认孩子在640能辨落点、目标篮和各篮实际结果。"
+    },
+    "p05": {
+      "template": "magnetMarbles@1",
+      "rule": "pair_match",
+      "levels": [
+        {
+          "story": [
+            3,
+            2
+          ],
+          "targets": [
+            2,
+            1,
+            3
+          ],
+          "audio": {
+            "goal": {
+              "id": "p05-l1-goal",
+              "text": "摊上原有三枚木扣，拿走两枚。找留下的那组。"
+            },
+            "hint": {
+              "id": "p05-l1-hint",
+              "text": "先想三枚里拿走两枚，摊上还看得到几枚。"
+            },
+            "hint2": {
+              "id": "p05-l1-hint2",
+              "text": "在心里划去拿走的两枚，只数没划掉的。"
+            },
+            "praise": {
+              "id": "p05-l1-praise",
+              "text": "你打中了表示留下一枚的点组。"
+            }
+          }
+        },
+        {
+          "story": [
+            4,
+            2
+          ],
+          "targets": [
+            2,
+            3,
+            4
+          ],
+          "audio": {
+            "goal": {
+              "id": "p05-l2-goal",
+              "text": "盒里原有四枚木扣，取走两枚。找留下的那组。"
+            },
+            "hint": {
+              "id": "p05-l2-hint",
+              "text": "要找的是盒里还有几枚。"
+            },
+            "hint2": {
+              "id": "p05-l2-hint2",
+              "text": "把拿走的想成移到一边，再数留在盒里的。"
+            },
+            "praise": {
+              "id": "p05-l2-praise",
+              "text": "你打中了表示留下两枚的点组。"
+            }
+          }
+        },
+        {
+          "story": [
+            5,
+            2
+          ],
+          "targets": [
+            2,
+            3,
+            1
+          ],
+          "audio": {
+            "goal": {
+              "id": "p05-l3-goal",
+              "text": "架上原有五枚木扣，取走两枚。找留下的那组。"
+            },
+            "hint": {
+              "id": "p05-l3-hint",
+              "text": "别急着发射，先分清拿走的和还在架上的。"
+            },
+            "hint2": {
+              "id": "p05-l3-hint2",
+              "text": "先数对点组，再顺着虚线瞄准。"
+            },
+            "praise": {
+              "id": "p05-l3-praise",
+              "text": "你打中了表示留下三枚的点组。"
+            }
+          }
+        }
+      ],
+      "result": "原有总数和被移走的数字及图例一起入题，剩余以不同靶的点组呈现，判定由已认可的有向 ID 配对处理。首关一点靶居中。命中后按同一 world.locked 留下已中靶结果，并留教学指针。首次失误只提醒想想桌上还有几枚。"
+    }
+  },
+  "pictureQuiz": [
+    {
+      "id": "q01",
+      "skill": "remaining-count",
+      "prompt": "盒里原有五辆小车，滑走一辆。盒里还剩几辆？",
+      "correct": 1,
+      "options": [
+        1,
+        4,
+        3
+      ],
+      "explanation": "只数盒里的小车，滑走的一辆不算在里面，留下四辆。",
+      "art": "car-box"
+    },
+    {
+      "id": "q02",
+      "skill": "represent-removal",
+      "prompt": "原有四盏小灯，熄了三盏。哪张圈图表示这个过程？",
+      "correct": 2,
+      "options": [
+        [
+          4,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "explanation": "先画四个圈记原有，再划去三个记熄掉的，最后剩一盏。",
+      "art": "lanterns"
+    },
+    {
+      "id": "q03",
+      "skill": "interpret-subtrahend",
+      "prompt": "花盘原有五朵花，取走三朵。算式里的三指哪一组？",
+      "correct": 0,
+      "options": [
+        "taken",
+        "remaining",
+        "original"
+      ],
+      "explanation": "减号后面的三记被取走的三朵。盘里留下的有两朵。",
+      "art": "flower-tray"
+    },
+    {
+      "id": "q04",
+      "skill": "match-story-to-subtraction",
+      "prompt": "听二减一等于一，哪一张图讲的是这个故事？",
+      "correct": 2,
+      "options": [
+        [
+          5,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "explanation": "找到原来两个、取走一个的那张图，留下的才是一个。",
+      "art": "toy-boat"
+    }
+  ],
+  "homePractice": "和大人摆至多五件安全用品，拿走其中一部分，用圈和减法算式记下剩余；纸笔和复述待观察。",
+  "manuscriptSha256": "fc9efaa3bc3b165ff1b103a9a526d603628432461084ad613279e4e25bf8b925"
+}

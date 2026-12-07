@@ -1,0 +1,590 @@
+{
+  "schemaVersion": "mira.courseware.offline-authored-manuscript.v1",
+  "binding": {
+    "editionId": "bnu-math-g1-upper-2022-standard",
+    "revisionId": "directory-e68cc1123dd688eb563bb25c",
+    "nodeId": "9265605d-5ee4-4514-a25c-26a455c43418",
+    "unitId": "03026b1a-805d-4b4e-9f2a-4e6b30561f07",
+    "unitTitle": "第四单元 10以内数加与减",
+    "lessonTitle": "乘车",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1",
+      "lesson_2"
+    ],
+    "teachingRevision": "1"
+  },
+  "officialNotesSha256": "85b9b5ce34a2c377a4b38e3bfc3aff09387f93ada061023b2eec52e97d70c16e",
+  "teacher": "Ethan",
+  "pages": [
+    {
+      "id": "p01",
+      "title": "每站都有人上来",
+      "type": "slide",
+      "lines": [
+        {
+          "id": "p01-01",
+          "anchor": "start",
+          "text": "看车下面的大框。框里一个圆片，记一位乘客。"
+        },
+        {
+          "id": "p01-02",
+          "anchor": "start",
+          "text": "车出发时坐着一位乘客。后两站会怎样？"
+        },
+        {
+          "id": "p01-03",
+          "anchor": "stop1",
+          "text": "第一站上来两位，给车里添两个圆片。"
+        },
+        {
+          "id": "p01-04",
+          "anchor": "mid",
+          "text": "原来一位再加两位，现在有三位。"
+        },
+        {
+          "id": "p01-05",
+          "anchor": "stop2",
+          "text": "第二站上来四位。接着添，不用从一开始。"
+        },
+        {
+          "id": "p01-06",
+          "anchor": "end",
+          "text": "三位再加四位，车里现在有七位。"
+        },
+        {
+          "id": "p01-07",
+          "anchor": "equation",
+          "text": "一加二加四，先算一加二，再用三加四。"
+        },
+        {
+          "id": "p01-08",
+          "anchor": "end",
+          "text": "问第二站后的人数，别把第一站的三当成最后答案。"
+        }
+      ]
+    },
+    {
+      "id": "p02",
+      "title": "下了车，再有人上车",
+      "type": "slide",
+      "lines": [
+        {
+          "id": "p02-01",
+          "anchor": "start",
+          "text": "这趟小车出发时有六位。圆片先摆六个。"
+        },
+        {
+          "id": "p02-02",
+          "anchor": "stop1",
+          "text": "这一站先下去两位，划掉两个圆片。"
+        },
+        {
+          "id": "p02-03",
+          "anchor": "mid",
+          "text": "六减二等于四。留下的四个还是车里的人。"
+        },
+        {
+          "id": "p02-04",
+          "anchor": "stop2",
+          "text": "车门口三位又上来，这时要添三个圆片。"
+        },
+        {
+          "id": "p02-05",
+          "anchor": "end",
+          "text": "四加三等于七，所以车上现在有七位。"
+        },
+        {
+          "id": "p02-06",
+          "anchor": "equation",
+          "text": "我把发生的顺序记成六减二加三。"
+        },
+        {
+          "id": "p02-07",
+          "anchor": "mid",
+          "text": "先减出实际留下的四位，再拿四加新来的三位。"
+        },
+        {
+          "id": "p02-08",
+          "anchor": "end",
+          "text": "只数下边绿框里的圆片。车上一共有七位。"
+        }
+      ]
+    },
+    {
+      "id": "p03",
+      "title": "两次下车都要减",
+      "type": "slide",
+      "lines": [
+        {
+          "id": "p03-01",
+          "anchor": "start",
+          "text": "小车到了活动站，出发时车里有九位。"
+        },
+        {
+          "id": "p03-02",
+          "anchor": "stop1",
+          "text": "先从前门下三位，划去圆图里对应的三个。"
+        },
+        {
+          "id": "p03-03",
+          "anchor": "mid",
+          "text": "九减三，车里还在的有六位。"
+        },
+        {
+          "id": "p03-04",
+          "anchor": "stop2",
+          "text": "再从后门下两位，从这六位里再减两位。"
+        },
+        {
+          "id": "p03-05",
+          "anchor": "end",
+          "text": "留下四位，两个门下来的都不能算。"
+        },
+        {
+          "id": "p03-06",
+          "anchor": "equation",
+          "text": "九减三减二，照着车门打开的次序记。"
+        },
+        {
+          "id": "p03-07",
+          "anchor": "mid",
+          "text": "先算出的六，表示前门下车以后的人数。"
+        },
+        {
+          "id": "p03-08",
+          "anchor": "end",
+          "text": "算式最后的四才是前门、后门都下完之后的人数。"
+        }
+      ]
+    },
+    {
+      "id": "p04",
+      "title": "站牌迷宫：先到第一站",
+      "type": "interactive",
+      "lines": [
+        {
+          "id": "p04-01",
+          "anchor": "bus",
+          "text": "你开的是这辆小车，方向键能让它沿格子走。"
+        },
+        {
+          "id": "p04-02",
+          "anchor": "shelf",
+          "text": "看这一排数。最前面的二，记出发时的两位。第一个加二，记第一站上来的两位。"
+        },
+        {
+          "id": "p04-03",
+          "anchor": "shelf",
+          "text": "两位加两位是四位，先按这四位找站牌。"
+        },
+        {
+          "id": "p04-04",
+          "anchor": "targets",
+          "text": "另一块牌上的数是下一站的人数，别先去。"
+        },
+        {
+          "id": "p04-05",
+          "anchor": "move",
+          "text": "我沿着空格开，到了四个点的牌才算停对。"
+        },
+        {
+          "id": "p04-06",
+          "anchor": "result",
+          "text": "车现在停在四个点的站。下一步从四位接着算。"
+        },
+        {
+          "id": "p04-07",
+          "anchor": "handoff",
+          "text": "换你开时回到起点，沿路听清每一站的变化。"
+        }
+      ]
+    },
+    {
+      "id": "p05",
+      "title": "节拍球：找每次变化后的点组",
+      "type": "interactive",
+      "lines": [
+        {
+          "id": "p05-01",
+          "anchor": "story",
+          "text": "排练厅原来有五位，先到了三位新同学。"
+        },
+        {
+          "id": "p05-02",
+          "anchor": "story",
+          "text": "看上面的五和加三。五加三等于八。"
+        },
+        {
+          "id": "p05-03",
+          "anchor": "targets",
+          "text": "上面几个靶用点数记人数，先找八个点的。"
+        },
+        {
+          "id": "p05-04",
+          "anchor": "launcher",
+          "text": "用左右键调发射方向，让虚线沿着八点靶。"
+        },
+        {
+          "id": "p05-05",
+          "anchor": "release",
+          "text": "瞄准以后再发射，让它飞到第一步的人数。"
+        },
+        {
+          "id": "p05-06",
+          "anchor": "result",
+          "text": "标出来的八点是第一步，算下一步要接着用它。"
+        },
+        {
+          "id": "p05-07",
+          "anchor": "handoff",
+          "text": "现在从第一步重新开始。先数点，再瞄准。"
+        }
+      ]
+    },
+    {
+      "id": "p06",
+      "title": "合唱团能提出两个问题",
+      "type": "slide",
+      "lines": [
+        {
+          "id": "p06-01",
+          "anchor": "choir",
+          "text": "合唱团分两排。先看看你想知道什么。"
+        },
+        {
+          "id": "p06-02",
+          "anchor": "rows",
+          "text": "前排四位、后排五位，把两排合起来是九位。"
+        },
+        {
+          "id": "p06-03",
+          "anchor": "groups",
+          "text": "从另一边看，左边三位、中间两位、右边四位。"
+        },
+        {
+          "id": "p06-04",
+          "anchor": "groups",
+          "text": "三加二先得五，再加四也是九位。"
+        },
+        {
+          "id": "p06-05",
+          "anchor": "total",
+          "text": "问题同样问一共多少，两种分组都没有重复数。"
+        },
+        {
+          "id": "p06-06",
+          "anchor": "hide",
+          "text": "如果先不数左右两组，中间有几位？"
+        },
+        {
+          "id": "p06-07",
+          "anchor": "equation",
+          "text": "先从九里减左边三位，再减右边四位，剩两位。"
+        },
+        {
+          "id": "p06-08",
+          "anchor": "retell",
+          "text": "换个问题，算式也会换。问完要指清楚是哪一组。"
+        }
+      ]
+    },
+    {
+      "id": "p07",
+      "title": "回家试着画三幅图",
+      "type": "slide",
+      "lines": [
+        {
+          "id": "p07-01",
+          "anchor": "start",
+          "text": "纸上摆四颗棋子。大人先拿走两颗，再放回一颗。"
+        },
+        {
+          "id": "p07-02",
+          "anchor": "middle",
+          "text": "先画原来的四颗，划去两颗，写下还在的两颗。"
+        },
+        {
+          "id": "p07-03",
+          "anchor": "end",
+          "text": "再补画放回的一颗，现在有三颗。"
+        },
+        {
+          "id": "p07-04",
+          "anchor": "equation",
+          "text": "四减二加一，写出来就能看出先发生什么。"
+        },
+        {
+          "id": "p07-05",
+          "anchor": "variants",
+          "text": "两次添是连加，两次拿走是连减，有添有拿是混合。"
+        },
+        {
+          "id": "p07-06",
+          "anchor": "equation",
+          "text": "都先用前两个数算出第一步，再算第二步。"
+        },
+        {
+          "id": "p07-07",
+          "anchor": "home",
+          "text": "换成你自己的小故事，问问大人每一步发生什么。"
+        },
+        {
+          "id": "p07-08",
+          "anchor": "home",
+          "text": "图上的圈对着物件来数，不漏，也不重复。"
+        }
+      ]
+    }
+  ],
+  "games": {
+    "p04": {
+      "template": "bubbleMaze@1",
+      "page": "station-maze",
+      "knowledgeRule": "ordered_route",
+      "levels": [
+        {
+          "initial": 2,
+          "changes": [
+            2,
+            3
+          ],
+          "first": 4,
+          "last": 7,
+          "cues": {
+            "goal": {
+              "id": "p04-l1-goal",
+              "text": "两位在车里。先上两位，再上三位。按先后找站牌。"
+            },
+            "hint": {
+              "id": "p04-l1-hint",
+              "text": "先想第一站后的人数，再看牌上几点。"
+            },
+            "hint2": {
+              "id": "p04-l1-hint2",
+              "text": "一站一站算。把第一次上来的添在原来的后面。"
+            },
+            "praise": {
+              "id": "p04-l1-praise",
+              "text": "你先走四人的站，再走七人的站。"
+            }
+          }
+        },
+        {
+          "initial": 10,
+          "changes": [
+            -3,
+            -2
+          ],
+          "first": 7,
+          "last": 5,
+          "cues": {
+            "goal": {
+              "id": "p04-l2-goal",
+              "text": "原来十位。先下三位，后下两位。按先后找站牌。"
+            },
+            "hint": {
+              "id": "p04-l2-hint",
+              "text": "先看第一站下车的是哪一组。"
+            },
+            "hint2": {
+              "id": "p04-l2-hint2",
+              "text": "从十里去掉第一组，再用留下的数接着算。"
+            },
+            "praise": {
+              "id": "p04-l2-praise",
+              "text": "先到七人的站，再到五人的站。"
+            }
+          }
+        },
+        {
+          "initial": 5,
+          "changes": [
+            -2,
+            4
+          ],
+          "first": 3,
+          "last": 7,
+          "cues": {
+            "goal": {
+              "id": "p04-l3-goal",
+              "text": "车上有五位。先下两位，再上四位。按先后找站牌。"
+            },
+            "hint": {
+              "id": "p04-l3-hint",
+              "text": "下车要变少，上车才变多。"
+            },
+            "hint2": {
+              "id": "p04-l3-hint2",
+              "text": "先从五里去掉两位，再看下一站。"
+            },
+            "praise": {
+              "id": "p04-l3-praise",
+              "text": "第一次剩三位，第二次变成七位。"
+            }
+          }
+        }
+      ],
+      "semanticGate": "站牌数字或点数代表第一/第二变化后的确切人数，必须依正确时间顺序依次经过；真实世界 index 与已到站同步。启用听指令，顶部不展示直接的答案目标符号。自由走格和泡泡墙是即时操作。"
+    },
+    "p05": {
+      "template": "magnetMarbles@1",
+      "page": "beat-counts",
+      "knowledgeRule": "pair_match",
+      "levels": [
+        {
+          "initial": 5,
+          "changes": [
+            3,
+            -2
+          ],
+          "first": 8,
+          "last": 6,
+          "cues": {
+            "goal": {
+              "id": "p05-l1-goal",
+              "text": "排练厅五位，先来三位，再走两位。请打两次变化的点组。"
+            },
+            "hint": {
+              "id": "p05-l1-hint",
+              "text": "先把五个和三个合起来。"
+            },
+            "hint2": {
+              "id": "p05-l1-hint2",
+              "text": "第二下要从上次找到的人数再减。"
+            },
+            "praise": {
+              "id": "p05-l1-praise",
+              "text": "第一下八位，第二下六位。"
+            }
+          }
+        },
+        {
+          "initial": 7,
+          "changes": [
+            -4,
+            2
+          ],
+          "first": 3,
+          "last": 5,
+          "cues": {
+            "goal": {
+              "id": "p05-l2-goal",
+              "text": "排练厅七位，先走四位，又来两位。请打两次的点组。"
+            },
+            "hint": {
+              "id": "p05-l2-hint",
+              "text": "第一下是减少，另一个动作等会儿再算。"
+            },
+            "hint2": {
+              "id": "p05-l2-hint2",
+              "text": "先划掉离开的四个，再用留下的数。"
+            },
+            "praise": {
+              "id": "p05-l2-praise",
+              "text": "第一下三位，第二下五位。"
+            }
+          }
+        },
+        {
+          "initial": 4,
+          "changes": [
+            1,
+            4
+          ],
+          "first": 5,
+          "last": 9,
+          "cues": {
+            "goal": {
+              "id": "p05-l3-goal",
+              "text": "排练厅四位。先来一位，再来四位。找两次的点组。"
+            },
+            "hint": {
+              "id": "p05-l3-hint",
+              "text": "第一次到了以后，先看看结果。"
+            },
+            "hint2": {
+              "id": "p05-l3-hint2",
+              "text": "第二次数的是合上的全部，别只数最后来的。"
+            },
+            "praise": {
+              "id": "p05-l3-praise",
+              "text": "第一次五位，第二次有九位。"
+            }
+          }
+        }
+      ],
+      "semanticGate": "每关两个顺序发生的故事 token，各自只准命中该步算出的点数靶；各关三至四靶，含近邻干扰，实际接收项保持选中。第二次取用真正上一步输出人数。"
+    }
+  },
+  "quiz": [
+    {
+      "id": "q01",
+      "skill": "two-stage-addition",
+      "question": "原有三本漫画，先加一本，再加两本。最后有几本？",
+      "options": [
+        5,
+        6,
+        7
+      ],
+      "answer": 1,
+      "explain": "三加一先得四，再加两本，最后六本。",
+      "art": "book-covers-as-single-cutout"
+    },
+    {
+      "id": "q02",
+      "skill": "intermediate-quantity",
+      "question": "果盘有八个果子，先收走三个，再添两个。收走以后还没添时，有几个？",
+      "options": [
+        7,
+        3,
+        5
+      ],
+      "answer": 2,
+      "explain": "问的是中间，不是最后。八减三得五。",
+      "art": "fruit-on-plate-and-direction"
+    },
+    {
+      "id": "q03",
+      "skill": "two-stage-subtraction",
+      "question": "贝壳盒里原来有七个，拿出两个，又拿出三个。盒里剩几个？",
+      "options": [
+        2,
+        4,
+        5
+      ],
+      "answer": 0,
+      "explain": "先算七减二得五，再算五减三得二。",
+      "art": "shells-in-box"
+    },
+    {
+      "id": "q04",
+      "skill": "choose-ordered-change",
+      "question": "花瓶里原有三枝，先添三枝，后拿出两枝。哪张图和故事相同？",
+      "options": [
+        [
+          3,
+          -2,
+          3
+        ],
+        [
+          3,
+          3,
+          -1
+        ],
+        [
+          3,
+          3,
+          -2
+        ]
+      ],
+      "answer": 2,
+      "explain": "先添三枝，后来拿出两枝，这两个方向和次序都要对。",
+      "art": "three-time-step-flower-diagram"
+    }
+  ],
+  "homePractice": "用十件以内物品模拟两次增加或拿走。每次停住画一格并说明这个时候有几件，再列式。纸笔、复述与生活活动待观察。"
+}

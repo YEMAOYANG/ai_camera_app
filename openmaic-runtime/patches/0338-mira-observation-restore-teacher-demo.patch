@@ -1,0 +1,172 @@
+diff --git a/components/scene-renderers/InteractiveIframeHost.tsx b/components/scene-renderers/InteractiveIframeHost.tsx
+--- a/components/scene-renderers/InteractiveIframeHost.tsx
++++ b/components/scene-renderers/InteractiveIframeHost.tsx
+@@ -3,7 +3,7 @@
+ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react';
+ import { createPortal } from 'react-dom';
+ import { toast } from 'sonner';
+-import { requestsWidgetDemoResult, supportsRecordedWidgetReadiness, useWidgetIframeStore, type ReadyWidgetIframe } from '@/lib/store/widget-iframe';
++import { observationDemoScene, requestsWidgetDemoResult, supportsRecordedWidgetReadiness, useWidgetIframeStore, type ReadyWidgetIframe } from '@/lib/store/widget-iframe';
+ import {
+   useInteractiveIframePool,
+   type IframePoolEntry,
+@@ -255,6 +255,7 @@
+       identity: { classroomId, sceneId, sceneIndex,
+         releaseSha256: checkpointRelease!, contentSha256: checkpointContent! },
+       active: () => visibleRef.current && useStageStore.getState().currentSceneId === sceneId,
++      observationOnly: observationDemoScene(entry.srcDoc) === sceneId,
+       bindSelectedIntro: control => { checkpointIntroRef.current = control; },
+       onRestoring: () => { checkpointReadyRef.current = null; setReadyCheckpoint(null); },
+       onReady: () => { checkpointReadyRef.current = checkpointKey; setReadyCheckpoint(checkpointKey); },
+diff --git a/lib/mira/activity-checkpoint-bridge.ts b/lib/mira/activity-checkpoint-bridge.ts
+--- a/lib/mira/activity-checkpoint-bridge.ts
++++ b/lib/mira/activity-checkpoint-bridge.ts
+@@ -5,6 +5,7 @@
+   frame: HTMLIFrameElement; identity: ActivityIdentity; active: () => boolean;
+   onError: (error: Error) => void; fetcher?: typeof fetch; storage?: Storage | null;
+   onReady?: () => void; onRestoring?: () => void;
++  observationOnly?: boolean;
+   bindSelectedIntro?: (control: ((requested: boolean) => void) | null) => void;
+ }): () => void {
+   let alive = true, channel: MessageChannel | null = null;
+@@ -43,7 +44,8 @@
+           if (!alive || channel !== current) return;
+           current.port1.postMessage({ type: 'mira:checkpoint-restore', state, active: options.active(),
+             sceneId: options.identity.sceneId, contentSha256: options.identity.contentSha256,
+-            classroomId: options.identity.classroomId, releaseSha256: options.identity.releaseSha256 });
++            classroomId: options.identity.classroomId, releaseSha256: options.identity.releaseSha256,
++            observationOnly: options.observationOnly === true });
+         } catch {
+           // Keep the old server snapshot; never replace it with fresh initial state.
+           if (alive && channel === current) current.port1.postMessage({ type: 'mira:checkpoint-unavailable' });
+@@ -222,7 +224,9 @@
+               state = window.prepareMathSubtractZeroCheckpoint(data.sceneId, data.contentSha256, data.state);
+             }
+             if (contract().restore(state) !== true) throw new Error('invalid_checkpoint');
+-            resumedWorld = true;
++            // The host admits this only for the exact observation contract.
++            // It restores saved evidence, with no game world to protect.
++            resumedWorld = data.observationOnly !== true;
+           }
+         }
+         hydrated = true; restoring = false;
+diff --git a/lib/store/widget-iframe.ts b/lib/store/widget-iframe.ts
+--- a/lib/store/widget-iframe.ts
++++ b/lib/store/widget-iframe.ts
+@@ -131,7 +131,7 @@
+   return html.includes(CHECKPOINT_MARKER) || html.includes('miraActivityCheckpoint');
+ }
+ 
+-function observationDemoScene(html: string, depth = 0): string | undefined {
++export function observationDemoScene(html: string, depth = 0): string | undefined {
+   if (depth < 4) {
+     // Large authenticated media is carried by the existing exact Gateway
+     // document.write transport. Inspect its real document, never its loader.
+diff --git a/tests/runtime/activity-checkpoint-transient.test.ts b/tests/runtime/activity-checkpoint-transient.test.ts
+--- a/tests/runtime/activity-checkpoint-transient.test.ts
++++ b/tests/runtime/activity-checkpoint-transient.test.ts
+@@ -2,10 +2,11 @@
+ import { runInNewContext } from 'node:vm';
+ import { ACTIVITY_CHECKPOINT_SHIM } from '@/lib/mira/activity-checkpoint-bridge';
+ 
+-function fixture() {
++function fixture(restore: { state: unknown; observationOnly?: boolean } = { state: null }) {
+   const handlers: Record<string, ((event: any) => void)[]> = {};
+   const sent: any[] = [];
+   let state: unknown = { position: 0 };
++  const received: unknown[] = [];
+   let fails = false;
+   let tick = () => {};
+   const parent = {};
+@@ -13,7 +14,7 @@
+   const window = {
+     parent,
+     addEventListener: (name: string, fn: (event: any) => void) => (handlers[name] ??= []).push(fn),
+-    miraActivityCheckpoint: { version: 1, capture() { if (fails) throw Error('broken'); return state; }, restore: () => true },
++    miraActivityCheckpoint: { version: 1, capture() { if (fails) throw Error('broken'); return state; }, restore(value: unknown) { state = value; return true; } },
+   };
+   const document = { readyState: 'complete', body: { appendChild() {} }, addEventListener() {},
+     createElement: () => ({ setAttribute() {}, style: {} }) };
+@@ -21,11 +22,52 @@
+     window, document, queueMicrotask: (fn: () => void) => fn(), setInterval: (fn: () => void) => { tick = fn; },
+   });
+   handlers.message.forEach(fn => fn({ source: parent, data: { type: 'mira:activity-checkpoint-connect' }, ports: [port], stopImmediatePropagation() {} }));
+-  port.onmessage({ data: { type: 'mira:checkpoint-restore', state: null, active: true } });
++  port.onmessage({ data: { type: 'mira:checkpoint-restore', active: true, ...restore } });
++  const dispatchTeacherState = (data: object, result?: { postMessage(value: unknown): void }) => {
++    let blocked = false;
++    for (const listen of handlers.message) {
++      listen({ source: parent, data: { type: 'SET_WIDGET_STATE', ...data }, ports: result ? [result] : [],
++        stopImmediatePropagation() { blocked = true; } });
++      if (blocked) return;
++    }
++    received.push(data);
++    if (result) result.postMessage({ type: 'mira:widget-demo-result', status: 'frame-rendered', level: 1 });
++  };
+   sent.length = 0;
+-  return { sent, tick: () => tick(), state: (value: unknown) => { state = value; }, fail: () => { fails = true; },
++  return { sent, received, dispatchTeacherState, capture: window.miraActivityCheckpoint.capture, tick: () => tick(), state: (value: unknown) => { state = value; }, fail: () => { fails = true; },
+     acknowledge: () => port.onmessage({ data: { type: 'mira:checkpoint-captured', snapshotId: sent.at(-1).snapshotId, accepted: true } }) };
+ }
++
++describe('teacher demonstration following checkpoint recovery', () => {
++  const observation = { schemaVersion: 'mira.game.observation.v1', kind: 'simulation', sceneId: 'scene-game',
++    levels: Array.from({ length: 3 }, (_, level) => ({ level: level + 1,
++      trials: [{ top: 'top-' + level, side: 'side-' + level }] })) };
++  const opening = { state: { demo: true, level: 1, pause: true } };
++  const waiting = { state: { pause: false }, waitForDemoResult: true };
++
++  it('keeps all six saved views while delivering both teacher commands and the scoped result port', () => {
++    const f = fixture({ state: observation, observationOnly: true });
++    const replies: unknown[] = [];
++    f.dispatchTeacherState(opening);
++    f.dispatchTeacherState(waiting, { postMessage: value => replies.push(value) });
++    expect(f.received).toEqual([opening, waiting]);
++    expect(replies).toEqual([{ type: 'mira:widget-demo-result', status: 'frame-rendered', level: 1 }]);
++    expect(f.capture()).toEqual(observation);
++    f.tick();
++    expect(f.sent).toEqual([]);
++  });
++
++  it('keeps the teacher commands fenced on ordinary restore even if a widget message claims observation-only', () => {
++    const draft = { position: 7 };
++    const f = fixture({ state: draft });
++    f.dispatchTeacherState({ ...opening, observationOnly: true });
++    f.dispatchTeacherState(waiting, { postMessage() { throw Error('result port escaped fence'); } });
++    expect(f.received).toEqual([]);
++    expect(f.capture()).toEqual(draft);
++    f.tick();
++    expect(f.sent).toEqual([]);
++  });
++});
+ 
+ describe('transient authored checkpoint capture', () => {
+   it('retains the last valid state while busy, then captures the settled world once', () => {
+diff --git a/tests/store/widget-observation-checkpoint-demo.test.ts b/tests/store/widget-observation-checkpoint-demo.test.ts
+--- a/tests/store/widget-observation-checkpoint-demo.test.ts
++++ b/tests/store/widget-observation-checkpoint-demo.test.ts
+@@ -1,7 +1,7 @@
+ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+ import { useInteractiveIframePool } from '@/lib/store/interactive-iframe-pool';
+ import {
+-  createWidgetIframePlayback, supportsRecordedWidgetReadiness, supportsWidgetDemoRecording,
++  createWidgetIframePlayback, observationDemoScene, supportsRecordedWidgetReadiness, supportsWidgetDemoRecording,
+   supportsWidgetDemoResult, usesRecordedWidgetPlayback, useWidgetIframeStore,
+ } from '@/lib/store/widget-iframe';
+ import type { Scene } from '@/lib/types/stage';
+@@ -69,6 +69,7 @@
+     for (const document of [html, patched]) {
+       expect(supportsWidgetDemoResult(document), document === html ? 'authored' : 'patched').toBe(true);
+       expect(supportsWidgetDemoRecording(document)).toBe(true);
++      expect(observationDemoScene(document)).toBe('scene-game');
+       expect(supportsRecordedWidgetReadiness(document, true)).toBe(true);
+     }
+     expect(usesRecordedWidgetPlayback(true, stage, scene())).toBe(true);
+@@ -83,6 +84,7 @@
+         `<script>${assignment} = {version:1,capture:()=>({draft:1}),restore:()=>true};</script>`);
+       for (const document of [unknown, patchHtmlForIframe(unknown)]) {
+         expect(supportsWidgetDemoResult(document)).toBe(false);
++        expect(observationDemoScene(document)).toBeUndefined();
+         expect(supportsRecordedWidgetReadiness(document, true)).toBe(false);
+         expect(usesRecordedWidgetPlayback(true, stage, scene(document))).toBe(false);
+       }

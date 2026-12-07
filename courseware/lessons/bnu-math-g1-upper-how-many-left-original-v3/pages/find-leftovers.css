@@ -1,0 +1,87 @@
+#marble-projection { position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+#marble-projection[hidden] { display: none; }
+#marble-projection canvas { position: absolute; inset: 0; }
+#marble-story, #marble-targets, #marble-evidence { position: absolute; }
+#marble-story {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  width: 61px;
+  min-height: 41px;
+  box-sizing: border-box;
+  padding: 3px 5px;
+  border: 1px solid #275945;
+  border-radius: 6px;
+  background: #fff1d7;
+  color: #244837;
+  font: bold 19px system-ui, sans-serif;
+  text-align: center;
+}
+#marble-story img { width: 16px; height: 14px; object-fit: contain; }
+#marble-targets { display: flex; gap: 5px; }
+#marble-targets .target-projection {
+  display: grid;
+  grid-template-columns: repeat(2, 8px);
+  align-content: center;
+  justify-content: center;
+  justify-items: center;
+  gap: 3px;
+  box-sizing: border-box;
+  width: 36px;
+  height: 34px;
+  border: 2px solid #275945;
+  border-radius: 8px;
+  background: #e8f5de;
+}
+#marble-targets .target-projection[data-single=true] { grid-template-columns: 8px; }
+#marble-targets .target-projection[data-help=true] { border: 2px dashed #c3802c; }
+#marble-targets .target-projection[data-hit=true] { background: #ffe2aa; border-color: #a7582a; }
+#marble-targets .target-projection i { width: 8px; height: 8px; border-radius: 50%; background: #244837; }
+#marble-evidence {
+  width: 38px;
+  height: 33px;
+  box-sizing: border-box;
+  border: 2px solid #a7582a;
+  border-radius: 7px;
+  pointer-events: none;
+}
+#marble-evidence[hidden] { display: none; }
+#marble-story .removed { opacity: .64; text-decoration: line-through; }
+#marble-count-demo {
+  position: absolute;
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+}
+#marble-count-demo[hidden] { display: none; }
+#marble-count-demo .count-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 27px;
+  padding: 2px 4px;
+  min-height: 23px;
+  gap: 2px;
+  box-sizing: border-box;
+  border-radius: 5px;
+  border: 1px solid #275945;
+  background: #fff1d7;
+}
+#marble-count-demo .count-step + .count-step { margin-left: 5px; }
+#marble-count-demo .count-token {
+  position: relative;
+  width: 17px;
+  height: 17px;
+}
+#marble-count-demo .count-token img { display: block; width: 100%; height: 100%; }
+#marble-count-demo .count-token[data-crossed=true]::after {
+  position: absolute;
+  content: '';
+  width: 22px;
+  height: 2px;
+  top: 8px;
+  left: -2px;
+  transform: rotate(-48deg);
+  background: #9f402f;
+}

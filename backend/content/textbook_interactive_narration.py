@@ -42,6 +42,11 @@ AUDIO_CODE = _WAITING_AUDIO_CODE.replace(
     "window.addEventListener('message'",
     "window.miraCancelNarration=()=>{waiting=null;waitingAt=0;stop('ready');};\n"
     "window.addEventListener('message'", 1)
+# Courseware's real-time games can repeatedly miss without another player
+# input. Preserve an active identical cue; explicit replay cancels it first.
+COALESCING_AUDIO_CODE = AUDIO_CODE.replace(
+    "if(active&&activeCue!==cueId){pending=cueId;state(cueId,'queued');return true;}",
+    "if(active){if(activeCue===cueId)return true;pending=cueId;state(cueId,'queued');return true;}", 1)
 # Lessons narrated before the waiting line keep the queue helper.
 _QUEUE_AUDIO_CODE = """(()=>{
 const clips=MAP;let active=null;
@@ -86,6 +91,9 @@ clip.onerror=()=>{if(current()){active=null;state(cueId,'error');}};
 try{await clip.play();if(!current()){clip.pause();return false;}state(cueId,'playing');return true;}
 catch(_){if(current()){active=null;state(cueId,'error');}return false;}};
 state(null,'ready');})();"""
+
+_AUDIO_VERSIONS = (COALESCING_AUDIO_CODE, AUDIO_CODE, _WAITING_AUDIO_CODE, _QUEUE_AUDIO_CODE,
+                   _INTERRUPTING_AUDIO_CODE)
 
 
 def _helper(urls, code=AUDIO_CODE):
@@ -158,7 +166,7 @@ def without_audio_helper(html, *, source_media=False):
             urls = json.loads(block[start:end])
         except (ValueError, TypeError) as exc:
             raise ValueError("interactive_audio_helper_changed") from exc
-        if (not isinstance(urls, dict) or block not in {_helper(urls, code) for code in (AUDIO_CODE, _WAITING_AUDIO_CODE, _QUEUE_AUDIO_CODE, _INTERRUPTING_AUDIO_CODE)}
+        if (not isinstance(urls, dict) or block not in {_helper(urls, code) for code in _AUDIO_VERSIONS}
                 or any(IDENTITY.fullmatch(key) is None or not isinstance(url, str)
                        or re.fullmatch(rf"/api/classroom-media/[A-Za-z0-9_-]+/{directory}/[A-Za-z0-9_-]+\.wav", url) is None
                        for key, url in urls.items())):
@@ -166,7 +174,7 @@ def without_audio_helper(html, *, source_media=False):
     return AUDIO_BLOCK.sub("", html)
 
 
-def bind_interactive_audio(html, urls, classroom_id, *, source_media=False):
+def bind_interactive_audio(html, urls, classroom_id, *, source_media=False, coalesce_repeats=False):
     cues = interactive_cues(html)
     if set(urls) != {cue["id"] for cue in cues}:
         raise ValueError("interactive_audio_cue_coverage_incomplete")
@@ -183,16 +191,14 @@ def bind_interactive_audio(html, urls, classroom_id, *, source_media=False):
     if re.search(r"(?:window\s*\.\s*mira(?:Narrate|CancelNarration)\s*=(?!=)|function\s+mira(?:Narrate|CancelNarration)\b)", source):
         raise ValueError("interactive_audio_player_override_forbidden")
     # Rebinding is also used to verify immutable published snapshots. Preserve
-    # their accepted player version; only a newly bound activity gets cancel.
-    code = AUDIO_CODE
+    # their accepted player version. Only a new courseware binding opts in.
+    code = COALESCING_AUDIO_CODE if coalesce_repeats else AUDIO_CODE
     existing = AUDIO_BLOCK.findall(html)
     if existing:
         block = existing[0]
         start = block.index("const clips=") + len("const clips=")
         prior_urls = json.loads(block[start:block.index(";let active=null;", start)])
-        code = next(version for version in (
-            AUDIO_CODE, _WAITING_AUDIO_CODE, _QUEUE_AUDIO_CODE, _INTERRUPTING_AUDIO_CODE
-        ) if block == _helper(prior_urls, version))
+        code = next(version for version in _AUDIO_VERSIONS if block == _helper(prior_urls, version))
     helper = _helper(urls, code)
     opening = re.search(r"<head(?:\s[^>]*)?>", source, re.I)
     if opening:

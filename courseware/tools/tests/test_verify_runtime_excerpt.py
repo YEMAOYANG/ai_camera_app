@@ -387,6 +387,103 @@ class RuntimeExcerptTests(unittest.TestCase):
             with self.subTest(index=index), self.assertRaisesRegex(ValueError, 'audio_source_document_changed'):
                 self.bundle(out=self.root / ('audio-document-' + str(index)))
 
+    def test_portable_recomputes_cross_document_clock_order_and_rejects_ambiguous_or_early_actions(self):
+        receipt = self.f['report']['excerpts'][0]
+        trace = receipt['actionTrace']
+        clip = receipt['playback']['clips'][0]
+        ended = trace[1]['observed']['epochMs']
+        boundary = trace[2]['observed']
+        boundary['epochMs'] = ended - 2
+        clip['sourceDocumentKey'] = 'native-clock'
+        for row in trace[:2]:
+            row['observed']['sourceDocumentKey'] = 'native-clock'
+        sequences = {}
+        for row in trace:
+            observed = row['observed']
+            key = observed.get('sourceDocumentKey', observed['documentKey'])
+            origin, offset = (500, 0) if key == 'native-clock' else (600, 5)
+            ms = observed['epochMs'] - origin
+            sequences[key] = sequences.get(key, 0) + 1
+            observed['orderDocumentKey'] = key
+            observed['orderClock'] = {'originMs': origin, 'monotonicMs': ms,
+                'wallMs': observed['epochMs'] + offset, 'sequence': sequences[key],
+                'anchor': [{'wallMs': origin + offset + n, 'beforeMs': n - 0.05, 'afterMs': n + 0.05}
+                           for n in (1, 2)]}
+        for clip in receipt['playback']['clips']:
+            origin = 500 if clip['sourceDocumentKey'] == 'native-clock' else 600
+            for event in clip['events']:
+                event['ms'] = event['epochMs'] - origin
+        self.bundle(out=self.root / 'calibrated')
+        original = deepcopy(boundary)
+        for delta in (-3, -5):
+            boundary.update(deepcopy(original))
+            boundary['epochMs'] += delta
+            boundary['orderClock']['monotonicMs'] += delta
+            boundary['orderClock']['wallMs'] += delta
+            with self.subTest(delta=delta), self.assertRaisesRegex(ValueError, 'cross_document_order_unresolved'):
+                self.bundle(out=self.root / ('rejected-' + str(delta)))
+        boundary.update(deepcopy(original))
+        boundary['orderClock']['wallMs'] += 5
+        with self.assertRaisesRegex(ValueError, 'wall_clock_changed'):
+            self.bundle(out=self.root / 'wall-clock-jump')
+        boundary.update(deepcopy(original))
+        next_child = trace[3]['observed']['orderClock']
+        for tick in next_child['anchor']:
+            tick['beforeMs'] -= 0.01
+        with self.assertRaisesRegex(ValueError, 'document_order_changed'):
+            self.bundle(out=self.root / 'document-clock-anchor-replaced')
+        for row in trace:
+            clock = row['observed']['orderClock']
+            del clock['anchor']
+            del clock['wallMs']
+        child = boundary['documentKey']
+        samples = [{'id': n, 'childKey': child, 'parentKey': 'native-clock',
+                    'childSentMs': n, 'childReceivedMs': n + 0.2,
+                    'parentReceivedMs': n + 105.1, 'parentSentMs': n + 105.1} for n in range(1, 13)]
+        receipt['frameClock'] = {'basis': 'native-frame-monotonic-roundtrip-v1',
+            'parentKey': 'native-clock', 'childKey': child, 'samples': samples}
+        self.bundle(out=self.root / 'native-frame-clock')
+        boundary['epochMs'] -= 3
+        boundary['orderClock']['monotonicMs'] -= 3
+        with self.assertRaisesRegex(ValueError, 'cross_document_order_unresolved'):
+            self.bundle(out=self.root / 'ambiguous-native-frame-clock')
+        receipt['frameClock']['channelId'] = 'test-observer-channel'
+        end = trace[1]['observed']
+        end['clipId'] = 'recorded-native-clip'
+        end['nativeEndMarker'] = {'channelId': 'test-observer-channel', 'clipId': end['clipId'],
+                                  'nativeDocumentKey': 'native-clock', 'nativeSequence': end['orderClock']['sequence'],
+                                  'nativeMonotonicMs': end['orderClock']['monotonicMs']}
+        for row in trace[2:]:
+            if row['observed']['orderDocumentKey'] == child:
+                row['observed']['orderClock']['sequence'] += 1
+        received = {**end['nativeEndMarker'], 'childDocumentKey': child,
+                    'childSequence': boundary['orderClock']['sequence'] - 1,
+                    'childMonotonicMs': boundary['orderClock']['monotonicMs']}
+        boundary.update(priorNativeEndMarker=received, messageIsTrusted=True, sourceIsParent=True)
+        self.bundle(out=self.root / 'causal-native-frame-clock')
+        for index, wrong in enumerate([
+            {'channelId': 'old-channel'}, {'clipId': 'another-clip'}, {'nativeDocumentKey': 'old-parent'},
+            {'childDocumentKey': 'old-child'}, {'childSequence': boundary['orderClock']['sequence'] + 1},
+            {'childMonotonicMs': boundary['orderClock']['monotonicMs'] + 1},
+            {'childMonotonicMs': boundary['orderClock']['monotonicMs'] - 2},
+        ]):
+            boundary['priorNativeEndMarker'] = {**received, **wrong}
+            with self.subTest(wrong=wrong), self.assertRaisesRegex(ValueError, 'cross_document_order_unresolved'):
+                self.bundle(out=self.root / ('bad-causal-marker-' + str(index)))
+        boundary['priorNativeEndMarker'] = received
+        boundary['messageIsTrusted'] = False
+        with self.assertRaisesRegex(ValueError, 'cross_document_order_unresolved'):
+            self.bundle(out=self.root / 'untrusted-causal-command')
+        boundary['messageIsTrusted'] = True
+        boundary['epochMs'] -= 2
+        boundary['orderClock']['monotonicMs'] -= 2
+        received['childMonotonicMs'] -= 2
+        with self.assertRaisesRegex(ValueError, 'cross_document_order_unresolved'):
+            self.bundle(out=self.root / 'causal-claim-contradicts-physical-clock')
+        samples[2]['parentKey'] = 'different-native-clock'
+        with self.assertRaisesRegex(ValueError, 'frame_clock_changed'):
+            self.bundle(out=self.root / 'crossed-native-frame-clock')
+
     def test_repinning_another_valid_pcm_cannot_redefine_original_filename_hash(self):
         report = self.f['report']
         wave_pin = report['originalRecordings'][0]['wave']
@@ -407,3 +504,124 @@ class RuntimeExcerptTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class ResultVisualAndStepPictureTests(unittest.TestCase):
+    def test_late_visual_replay_refuses_an_early_result_an_overlapping_card_or_an_old_hint(self):
+        state = {'documentKey': 'doc', 'epochMs': 35, 'state': 'between', 'level': 0, 'score': 10,
+                 'failures': 2, 'progress': 1, 'auto': False, 'autoLoop': False, 'paused': False, 'stars': [2]}
+        step = {'before': {**state, 'state': 'play', 'progress': 0}, 'after': {**state, 'epochMs': 30}}
+        capture = {'state': state, 'captureWindow': {'beforeEpochMs': 34, 'afterEpochMs': 42},
+                   'lateVisual': {'phase': 'level-complete', 'step': 1,
+                       'before': {'state': state, 'nextCard': True},
+                       'after': {'state': {**state, 'epochMs': 40}, 'nextCard': True},
+                       'card': {'left': 200, 'top': 175, 'width': 60, 'height': 70},
+                       'checks': [{'pixelRegion': {'left': 201, 'top': 150, 'width': 12, 'height': 14}}]}}
+        recipe = {'captures': [{'phase': 'level-complete', 'afterStep': 1}]}
+        excerpt._late_visual_interaction(capture, recipe, [step], 'doc')
+        early = deepcopy(capture)
+        early['lateVisual']['before']['nextCard'] = False
+        with self.assertRaisesRegex(ValueError, 'next_card_unobserved'):
+            excerpt._late_visual_interaction(early, recipe, [step], 'doc')
+        covered = deepcopy(capture)
+        covered['lateVisual']['checks'][0]['pixelRegion']['top'] = 193
+        with self.assertRaisesRegex(ValueError, 'next_card_obscures_roi'):
+            excerpt._late_visual_interaction(covered, recipe, [step], 'doc')
+        with self.assertRaisesRegex(ValueError, 'input_or_world_changed'):
+            excerpt._late_visual_interaction(capture, recipe, [step], 'other-document')
+
+        error = {**state, 'state': 'play', 'stars': []}
+        hint = {'kind': 'no', 'text': 'Look again', 'levelMisses': 2, 'elapsed': .3, 'duration': 1.5}
+        hint_capture = {**capture, 'state': error, 'lateVisual': {
+            'phase': 'after-two-errors', 'step': 1,
+            'before': {'state': error, 'hint': hint},
+            'after': {'state': {**error, 'epochMs': 40}, 'hint': {**hint, 'elapsed': .4}},
+        }}
+        recipe = {'captures': [{'phase': 'after-two-errors', 'afterStep': 1}]}
+        retry = {'before': {**error, 'failures': 1}, 'after': {**error, 'epochMs': 30}}
+        excerpt._late_visual_interaction(hint_capture, recipe, [retry], 'doc')
+        with self.assertRaisesRegex(ValueError, 'second_hint_unobserved'):
+            excerpt._late_visual_interaction(hint_capture, recipe, [{**retry, 'before': error}], 'doc')
+        hint_capture['lateVisual']['after']['hint']['elapsed'] = 1.45
+        with self.assertRaisesRegex(ValueError, 'second_hint_unobserved'):
+            excerpt._late_visual_interaction(hint_capture, recipe, [retry], 'doc')
+
+    def test_result_roi_replays_exact_glyph_pixels_and_rejects_larger_neighbor(self):
+        from PIL import ImageDraw
+
+        def png(size, glyph, neighbor=None):
+            picture = Image.new('RGB', size, 'white')
+            draw = ImageDraw.Draw(picture)
+            draw.rectangle(glyph, fill=(72, 70, 60))
+            if neighbor is not None:
+                draw.rectangle(neighbor, fill=(72, 70, 60))
+            buffer = BytesIO()
+            picture.save(buffer, format='PNG')
+            return buffer.getvalue()
+
+        baseline = png((20, 20), (1, 1, 6, 15))
+        readable = png((640, 360), (101, 201, 106, 215))
+        too_small = png((640, 360), (101, 201, 102, 204), (120, 207, 165, 241))
+        declaration = {'baseline': {'path': 'baseline.png'}, 'colorCore': {'rgb': [72, 70, 60], 'tolerance': 24},
+                       'minimum': {'width': 5, 'height': 11, 'area': 20}}
+        result = {'baselineSha256': excerpt.digest(baseline),
+                  'pixelRegion': {'left': 100, 'top': 200, 'width': 12, 'height': 20},
+                  'feature': {'width': 6, 'height': 15, 'area': 90},
+                  'baselineFeature': {'width': 6, 'height': 15, 'area': 90}}
+        capture = {'resultVisual': {'checks': [result]}, 'resultVisualDeclarations': [declaration]}
+        report = {'sourceBinding': {'source': '/frozen/source'}}
+        inputs = {'/frozen/source/baseline.png': baseline}
+
+        def replay(raw):
+            capture['screenshot'] = {'sha256': excerpt.digest(raw), 'byteSize': len(raw), 'path': '/original.png'}
+            excerpt._replay_teacher_result_pixels(capture, raw, report, inputs)
+
+        replay(readable)
+        with self.assertRaisesRegex(ValueError, 'teacher_result_visual_pixels_changed'):
+            replay(too_small)
+        result['pixelRegion']['left'] = 120
+        with self.assertRaisesRegex(ValueError, 'teacher_result_visual_pixels_changed'):
+            replay(too_small)
+
+    def test_requested_level_entry_cannot_borrow_another_level_or_progress(self):
+        entries = [{'level': 0, 'cueId': 'one'}, {'level': 1, 'cueId': 'two'}]
+        source = {'entryCaptures': entries}
+        first = {'level': 0, 'source': {'cueId': 'one'}, 'pictureCaptureId': 'one-image'}
+        second = {'level': 1, 'source': {'cueId': 'two'}, 'pictureCaptureId': 'two-image'}
+        receipt = {'levelPlayback': {'source': source, 'entry': first},
+                   'interaction': {'trustedInputs': [{'advance': {'entry': second}}]}}
+        self.assertEqual(excerpt._level_step_links(receipt), {'one-image': first, 'two-image': second})
+        self.assertTrue(excerpt._matches_level_cue_role(source, 1, 'entry', 0, 'two'))
+        self.assertFalse(excerpt._matches_level_cue_role(source, 1, 'entry', 0, 'one'))
+        second['source']['cueId'] = 'one'
+        with self.assertRaisesRegex(ValueError, 'level_entry_pictures_changed'):
+            excerpt._level_step_links(receipt)
+        del second['pictureCaptureId']
+        with self.assertRaisesRegex(ValueError, 'level_entry_pictures_changed'):
+            excerpt._level_step_links(receipt)
+
+    def test_level_step_portable_rejects_other_sound_document_or_after_end(self):
+        snapshot = {'sceneId': 'scene-live', 'documentKey': 'one-world', 'timeOriginMs': 1000,
+                    'level': 0, 'roundIndex': 2, 'progress': 2, 'state': 'play', 'auto': False,
+                    'autoLoop': False, 'paused': False, 'documentVisible': True}
+        cue = {'source': {'cueId': 'go-exit', 'actionId': 'speech-18'}, 'role': 'step', 'level': 0,
+               'signal': {'epochMs': 1100, 'documentKey': 'one-world', 'timeOriginMs': 1000, 'state': snapshot},
+               'playing': {'epochMs': 1090, 'event': {'rate': 1, 'muted': False}}, 'ended': {'epochMs': 1410},
+               'sourceObservation': {'bindingBasis': 'local-response'}}
+        recording = {'actionId': 'speech-18', 'actionSha256': 'a' * 64, 'wave': {'sha256': 'b' * 64}}
+        picture = {'speechActionId': 'speech-18', 'recordingSha256': 'b' * 64,
+                   'captureWindow': {'beforeEpochMs': 1130, 'afterEpochMs': 1132},
+                   'levelStep': {'cueId': 'go-exit', 'level': 0, 'progress': 2, 'signalEpochMs': 1100,
+                                 'documentKey': 'one-world', 'timeOriginMs': 1000,
+                                 'before': {**snapshot, 'epochMs': 1130}, 'after': {**snapshot, 'epochMs': 1132},
+                                 'profile': {'passed': True, 'outerViewport': [640, 360], 'frames':
+                                             [{}, {'childViewport': [640, 300], 'classroomIframe': True}]}}}
+        result = excerpt._level_step_picture(picture, cue, recording, 'one-world')
+        self.assertEqual(result['startedEpochMs'], 1090)
+        for patch_ in [
+            {'speechActionId': 'different'},
+            {'captureWindow': {'beforeEpochMs': 1409, 'afterEpochMs': 1411}},
+            {'levelStep': {**picture['levelStep'], 'documentKey': 'previous-world'}},
+        ]:
+            with self.assertRaisesRegex(ValueError, 'level_step_picture_scope_changed'):
+                excerpt._level_step_picture({**picture, **patch_}, cue, recording, 'one-world')

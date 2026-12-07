@@ -1,0 +1,29 @@
+#activity-evidence {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2;
+}
+#activity-evidence[hidden] { display: none; }
+.linked-picture, .linked-anchor {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  border: 1px solid;
+  box-sizing: border-box;
+}
+.linked-picture {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 27px;
+  background: #fffbeb;
+}
+.linked-picture img { width: 23px; height: 23px; object-fit: contain; }
+.linked-picture[data-used="true"] img { visibility: hidden; }
+.linked-anchor { background: transparent; }
+.linked-guide {
+  position: fixed;
+  height: 1px;
+  opacity: .45;
+  transform-origin: left center;
+  z-index: -1;
+}

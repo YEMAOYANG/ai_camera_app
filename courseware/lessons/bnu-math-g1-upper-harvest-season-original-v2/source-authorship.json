@@ -1,0 +1,122 @@
+{
+  "schemaVersion": "mira.courseware.source-authorship.v1",
+  "stage": "v2-compact-observed-visibility",
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "currentAuthor": {
+    "agent": "/root/snow_painters",
+    "model": "gpt-6.2-sol",
+    "actualTurnContext": {
+      "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+      "turnId": "01a22ccb-95be-7480-a8e6-b6cae2765a02",
+      "timestamp": "2026-11-30T14:11:09.418Z",
+      "rawLineSha256WithLF": "48adce0364e872a3b60bbffd870056cf7fc408400d0ea38a24c3dfe76763fcf2"
+    }
+  },
+  "historicalReuse": {
+    "enabled": false,
+    "why": "目标课程原创讲解和题目；未引用既有课程媒体或文字。"
+  },
+  "sourceInputRefs": [
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v2/official-notes.json",
+      "sha256": "5aff82f2fd1e2fe0fcf9e1b9623f79d42c4ffdf571004592fa1219c7543060ca"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v2/brief.json",
+      "sha256": "49c31bbf5f943d54421f82df24b19adc28cfd1283df157c996b4881302c9b1cb"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v2/lesson.json",
+      "sha256": "9ecbebc68334f81f3527da4b923e4f511feb059325125a0544325dd8168f16ac"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v2/art-source/render_diagrams.py",
+      "sha256": "8af5bee13e4d2e8436db4ead0ab5e96e69f5304ca212cb7f0fd60737ef840aa0"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v2/pages/harvest-hop.css",
+      "sha256": "cd0e831374b55744ab76e12ee562944c7e3029dd7e44299a82da2c6bb43f63e5"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v2/pages/harvest-hop.html",
+      "sha256": "e6767399e8716af69069d4e8b8903ec04bd9f329dafc4f596e8774b3b60ed6d7"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v2/pages/harvest-hop.js",
+      "sha256": "443bfd40f7dfc8507df5999de39057bbd5d3adadff177d707217f3b69c4d36d3"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v2/pages/harvest-samples.css",
+      "sha256": "1e689afa03acf8fddd2be2c0105b08abfde5f9067fef3036d98e42524a2b0322"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v2/pages/harvest-samples.html",
+      "sha256": "ca4ad231bcc8b07003ab274bc058ac1f1dac33e2b69a4c78c9a6d6c8ffb20fe8"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v2/pages/harvest-samples.js",
+      "sha256": "c319cf55e1493867df1b82e44b19508c4413d0907f5845060eac2eb0db59115c"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v2/tests/compare-evidence.test.cjs",
+      "sha256": "6568f339ebdf4889558a07a5de598e74decc6bda6b60028cc22742f253f26264"
+    },
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v2/tests/hop-size-route.test.cjs",
+      "sha256": "a4d5943fcbe7c5548d49cc04345b0830ade1da37ff3084099a79b288fce3f909"
+    }
+  ],
+  "auditAuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22ce0-d910-7cf1-a728-458920b5031a",
+    "timestamp": "2026-11-30T14:34:22.907Z",
+    "rawLineSha256WithLF": "8c42d98f31c22f1f55ab4d81be9e9c147748898af317787648722f1f236732dc",
+    "scope": "核验菜园数学例、首动作与答案泄漏；让跳台选择真实依赖大小。"
+  },
+  "v2AuthorTurnContext": {
+    "session": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-11-01a22b6f-b7c0-7d92-b8a2-f3b6a6f99b53.jsonl",
+    "turnId": "01a22f3e-a93e-7b51-bf24-3fbfe400ff67",
+    "timestamp": "2026-12-01T01:36:05.475Z",
+    "rawLineSha256WithLF": "1bb374981f11949ec4ec480db8c0c495428cabcb2b1d98ca3a67d9a1c7d5b487"
+  },
+  "v1PreservedFiles": [
+    {
+      "path": "courseware/lessons/bnu-math-g1-upper-harvest-season-original-v1/source-authorship.json",
+      "sha256": "b9d674ae6b6cf9386bcbb05cf8fe5c2a96172a5f7d0bbe35ae4fcd5c608eb657"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-prevoice/draft.json",
+      "sha256": "06810acc9f4afa91ce7a3091ff776c44a797b250333dd516c397b30b119bcf65"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-prevoice/quiz-journal-plan.json",
+      "sha256": "56ff3d683d0c1798d9a5a45bd38662445178443ec82bc842bdf10c51887b2dc0"
+    },
+    {
+      "path": "/private/var/folders/lq/3xj2bqbj4vd0xkysnv2vlz780000gn/T/mira-task-harvest-v1-games-640-drthrf67/prevoice-native-demo-actions.json",
+      "sha256": "2879214038952e9f854606a8b7984410f8c739aa6b4e871181ccfdd93dec9ce2"
+    },
+    {
+      "path": "/private/var/folders/lq/3xj2bqbj4vd0xkysnv2vlz780000gn/T/mira-task-harvest-v1-teaching-640-ha9_id9o/prevoice-native-images.json",
+      "sha256": "7ebfd37baf8e48cef9953ee604dbec6c5c3c731d178ebf5e6a3d414da3e272d6"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-prevoice/quiz-journal/01-question_solve-70f84c58d09b.intent.json",
+      "sha256": "ef713b1ad1a75d2c8998a4fc6cedaa6bab7dd96e0fda7f13f7104e4fad26b1a4"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-prevoice/quiz-journal/01-question_solve-70f84c58d09b.response.json",
+      "sha256": "3af310b377367b6d220763a20676897469018b632052bf4c9dc125953cf9e8f9"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-prevoice/quiz-journal/02-question_analysis-009aa1633de4.intent.json",
+      "sha256": "da81b5d5257cb7d462015a1065dd999d9c32589bca9a881c1675c39e6e1275e0"
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-harvest-season/original-v1/candidate-prevoice/quiz-journal/02-question_analysis-009aa1633de4.response.json",
+      "sha256": "dfa8aa6cce658afce94d91bedc162ec92a9beb9f6a4eda5dc9329609ed6879bf"
+    }
+  ]
+}

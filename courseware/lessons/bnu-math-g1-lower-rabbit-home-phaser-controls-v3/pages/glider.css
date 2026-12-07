@@ -1,0 +1,29 @@
+#phaser-anchors{position:absolute;inset:0;pointer-events:none}
+#phaser-goal{position:absolute;left:380px;top:76px;width:520px;height:100px;border-radius:24px}
+#phaser-origin{position:absolute;left:100px;top:210px;width:440px;height:330px;border-radius:24px}
+#phaser-target{position:absolute;left:690px;top:210px;width:530px;height:360px;border-radius:24px}
+/* K owns --k; Native supplies --mira-widget-scale through its existing trusted parent scale bridge. Count both scales. */
+:root{--rabbit-control-side:max(84px,calc(45px / var(--k,1) / var(--mira-widget-scale,1)));--rabbit-control-gap:max(12px,calc(4px / var(--k,1) / var(--mira-widget-scale,1)));--rabbit-control-pad:max(6px,calc(2px / var(--k,1) / var(--mira-widget-scale,1)));--rabbit-control-radius:max(18px,calc(7px / var(--k,1) / var(--mira-widget-scale,1)))}
+.phaser-controls{position:absolute;z-index:7;bottom:-4px;left:26px;display:flex;gap:var(--rabbit-control-gap);align-items:center}
+.phaser-controls button{box-sizing:border-box;min-width:var(--rabbit-control-side);width:var(--rabbit-control-side);min-height:var(--rabbit-control-side);height:var(--rabbit-control-side);padding:var(--rabbit-control-pad);border-radius:var(--rabbit-control-radius);border:3px solid #f5e7c7;background:#244c3d;color:#fff8e9;box-shadow:none;touch-action:none}
+.phaser-controls button svg{width:max(36px,calc(20px / var(--k,1) / var(--mira-widget-scale,1)));height:max(36px,calc(20px / var(--k,1) / var(--mira-widget-scale,1)));stroke:currentColor;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.phaser-controls button:focus-visible{outline:7px solid #df994b;outline-offset:4px}
+.phaser-controls button:active{transform:translateY(3px);box-shadow:none}
+.phaser-action{box-sizing:border-box;position:absolute;right:28px;bottom:-4px;z-index:7;width:var(--rabbit-control-side);min-width:var(--rabbit-control-side);height:var(--rabbit-control-side);min-height:var(--rabbit-control-side);border-radius:var(--rabbit-control-radius);border:3px solid #fff0cc;background:#cf713e;color:#fffaf0;font-size:max(28px,calc(16px / var(--k,1) / var(--mira-widget-scale,1)));line-height:1.1;padding:var(--rabbit-control-pad);touch-action:none}
+.phaser-action svg{width:max(28px,calc(18px / var(--k,1) / var(--mira-widget-scale,1)));height:max(28px,calc(18px / var(--k,1) / var(--mira-widget-scale,1)));stroke:currentColor;stroke-width:4;fill:none;display:block;margin:0 auto max(2px,calc(1px / var(--k,1) / var(--mira-widget-scale,1)));stroke-linecap:round;stroke-linejoin:round}
+.g-replay-cue{box-sizing:border-box;width:var(--rabbit-control-side);height:var(--rabbit-control-side);min-width:var(--rabbit-control-side);min-height:var(--rabbit-control-side);border-radius:var(--rabbit-control-radius);top:18px;right:18px;box-shadow:none}
+.g-replay-cue svg{width:max(36px,calc(20px / var(--k,1) / var(--mira-widget-scale,1)));height:max(36px,calc(20px / var(--k,1) / var(--mira-widget-scale,1)))}
+[data-phaser-mode="arc"] .phaser-controls{top:90px;bottom:auto;left:30px}
+[data-phaser-mode="arc"] .phaser-action{top:18px;right:calc(18px + var(--rabbit-control-side) + var(--rabbit-control-gap));bottom:auto}
+#ready{background:#f8edd4}
+#ready .card{width:1168px;min-height:610px;border:0;box-shadow:none;border-radius:34px;background:#fff8e9;padding:30px 60px;position:relative;text-align:left;overflow:hidden}
+#ready .pic{width:1168px;height:610px;position:absolute;inset:0;object-fit:cover;margin:0;opacity:1;border-radius:0}
+#ready .card:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,248,233,.98),rgba(255,248,233,.92) 45%,rgba(255,248,233,0) 78%);pointer-events:none}
+#ready h1,#ready p,#ready button{position:relative;z-index:1;max-width:650px}
+#ready h1{font-size:74px;line-height:1.2;color:#244c3d;margin:90px 0 22px}
+#ready p{font-size:35px;line-height:1.5;color:#405c46;margin-bottom:28px}
+#ready .btn{min-height:var(--rabbit-control-side);min-width:max(240px,var(--rabbit-control-side));font-size:max(28px,calc(16px / var(--k,1) / var(--mira-widget-scale,1)));background:#244c3d;color:#fff8e9;border:0;border-radius:28px}
+#gcard .card,#finish .card{border-color:#dfc596;border-radius:32px;box-shadow:none;background:#fff8e9}
+#gcard .btn,#finish .btn{min-height:var(--rabbit-control-side);min-width:max(240px,var(--rabbit-control-side));font-size:max(28px,calc(16px / var(--k,1) / var(--mira-widget-scale,1)));background:#244c3d;color:#fff8e9;border:0}
+#gm{z-index:0}#play{background:transparent}
+@media(prefers-reduced-motion:reduce){.phaser-controls button:active{transform:none}}

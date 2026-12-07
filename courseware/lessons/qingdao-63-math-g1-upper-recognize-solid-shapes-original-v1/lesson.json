@@ -1,0 +1,427 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "认识长方体、正方体、圆柱、球",
+  "grade": 1,
+  "description": "通过分类、观察和比较，认识长方体、正方体、圆柱和球，辨认它们的特征和生活物品。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用孩子的语言带大家看一看、比一比，说清每种立体图形的特征。"
+    }
+  },
+  "images": {
+    "classify-shapes": {"file": "assets/classify-shapes.png"},
+    "cuboid-and-cube": {"file": "assets/cuboid-and-cube.png"},
+    "cylinder-and-sphere": {"file": "assets/cylinder-and-sphere.png"},
+    "count-and-compare": {"file": "assets/count-and-compare.png"},
+    "find-in-life": {"file": "assets/find-in-life.png"},
+    "game-depot-bg": {"file": "assets/game-depot-bg.png"},
+    "game-snake-bg": {"file": "assets/game-snake-bg.png"},
+    "game-sticker": {"file": "assets/game-sticker.png"},
+    "rover-idle": {"file": "assets/rover-idle.png"},
+    "rover-push": {"file": "assets/rover-push.png"},
+    "shape-cuboid": {"file": "assets/shape-cuboid.png"},
+    "shape-cube": {"file": "assets/shape-cube.png"},
+    "shape-cylinder": {"file": "assets/shape-cylinder.png"},
+    "shape-sphere": {"file": "assets/shape-sphere.png"},
+    "obj-pencil-box": {"file": "assets/obj-pencil-box.png"},
+    "obj-gift-box": {"file": "assets/obj-gift-box.png"},
+    "obj-rubik": {"file": "assets/obj-rubik.png"},
+    "obj-dice": {"file": "assets/obj-dice.png"},
+    "obj-battery": {"file": "assets/obj-battery.png"},
+    "obj-drum": {"file": "assets/obj-drum.png"},
+    "obj-volleyball": {"file": "assets/obj-volleyball.png"},
+    "obj-marble": {"file": "assets/obj-marble.png"},
+    "snake-head": {"file": "assets/snake-head.png"},
+    "snake-body": {"file": "assets/snake-body.png"},
+    "snake-tail": {"file": "assets/snake-tail.png"},
+    "cuboid-flat": {"file": "assets/cuboid-flat.png"},
+    "cuboid-tall": {"file": "assets/cuboid-tall.png"},
+    "cuboid-thin": {"file": "assets/cuboid-thin.png"},
+    "cylinder-tall": {"file": "assets/cylinder-tall.png"},
+    "cylinder-lying": {"file": "assets/cylinder-lying.png"},
+    "cylinder-wide": {"file": "assets/cylinder-wide.png"},
+    "cube-green": {"file": "assets/cube-green.png"},
+    "cube-amber": {"file": "assets/cube-amber.png"},
+    "cube-blue": {"file": "assets/cube-blue.png"},
+    "sphere-red": {"file": "assets/sphere-red.png"},
+    "sphere-blue": {"file": "assets/sphere-blue.png"},
+    "quiz-q1-prompt": {"file": "assets/quiz-q1-prompt.png"},
+    "quiz-q2-prompt": {"file": "assets/quiz-q2-prompt.png"},
+    "quiz-q3-prompt": {"file": "assets/quiz-q3-prompt.png"},
+    "quiz-q4-prompt": {"file": "assets/quiz-q4-prompt.png"},
+    "quiz-q5-prompt": {"file": "assets/quiz-q5-prompt.png"},
+    "opt-tennis-ball": {"file": "assets/opt-tennis-ball.png"},
+    "opt-toothpaste-box": {"file": "assets/opt-toothpaste-box.png"},
+    "opt-tin-can": {"file": "assets/opt-tin-can.png"},
+    "opt-long-block": {"file": "assets/opt-long-block.png"},
+    "opt-cylinder-block": {"file": "assets/opt-cylinder-block.png"},
+    "opt-cube-block": {"file": "assets/opt-cube-block.png"},
+    "opt-upright-cylinder": {"file": "assets/opt-upright-cylinder.png"},
+    "opt-wooden-cube": {"file": "assets/opt-wooden-cube.png"},
+    "opt-pink-sphere": {"file": "assets/opt-pink-sphere.png"},
+    "num-2": {"file": "assets/num-2.png"},
+    "num-3": {"file": "assets/num-3.png"},
+    "num-4": {"file": "assets/num-4.png"}
+  },
+  "scenes": [
+    {
+      "key": "classify-shapes",
+      "title": "按形状分一分",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "按形状分一分",
+        "picture": "classify-shapes",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [21, 105, 958, 445]
+            }
+          }
+        }
+      },
+      "script": [
+        {"spotlight": "picture"},
+        {"say": "看上面这列创意小火车，它用了好几种积木。"},
+        {"say": "小满问：这些零件形状不同，怎么分清楚呢？"},
+        {"say": "先把方方的和圆圆的分开，再往细里分一分。"},
+        {"say": "看下面第一格，长长方方的这一种叫长方体。"},
+        {"say": "第二格里，方方正正的这一种叫正方体。"},
+        {"say": "第三格里，直直的、像柱子能立起来的是圆柱。"},
+        {"say": "第四格里，圆圆鼓鼓的这一种就叫球。"},
+        {"say": "去掉彩色外衣，我们就认识了这四种立体图形。"}
+      ]
+    },
+    {
+      "key": "cuboid-and-cube",
+      "title": "长方体和正方体",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "长方体和正方体",
+        "picture": "cuboid-and-cube",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [21, 105, 958, 445]
+            }
+          }
+        }
+      },
+      "script": [
+        {"spotlight": "picture"},
+        {"say": "长方体和正方体都是方方的，它们有什么不同？"},
+        {"say": "先看相同点，它们每个面都是平平的。"},
+        {"say": "因为面是平的，放在桌上只能推着走，不易滚动。"},
+        {"say": "看左边长方体，相对的两个面一样大。"},
+        {"say": "把它翻一翻，竖着看起来高，横着看起来矮。"},
+        {"say": "再看右边正方体，六个面大小完全一样。"},
+        {"say": "无论从哪一面看，正方体都是方方正正的。"},
+        {"say": "铅笔盒、砖块是长方体，方糖、骰子是正方体。"}
+      ]
+    },
+    {
+      "key": "cylinder-and-sphere",
+      "title": "圆柱和球",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "圆柱和球",
+        "picture": "cylinder-and-sphere",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [21, 105, 958, 445]
+            }
+          }
+        }
+      },
+      "script": [
+        {"spotlight": "picture"},
+        {"say": "圆柱和球都能滚动，为什么圆柱能稳稳站住？"},
+        {"say": "看左边圆柱，它直直的，上下一样粗。"},
+        {"say": "圆柱上下有两个平平的面，形状都是圆的。"},
+        {"say": "平平的圆面着地就能站稳，放倒后能前后滚动。"},
+        {"say": "再看右边球，它圆圆鼓鼓的，没有平平的面。"},
+        {"say": "所以在平桌上，球轻轻一推就能四面八方滚。"},
+        {"say": "水杯和电池是圆柱，弹珠和排球都是球。"},
+        {"say": "看能不能立稳、怎么滚动，就能分清圆柱和球。"}
+      ]
+    },
+    {
+      "key": "sort-solid-objects",
+      "title": "把物体送回图形家",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "sort-solid-objects",
+      "startImage": "game-depot-bg",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "sort-solid-objects-13",
+        "help": "sort-solid-objects-14",
+        "praise": "sort-solid-objects-15",
+        "goal0": "sort-solid-objects-16",
+        "goal1": "sort-solid-objects-17",
+        "goal2": "sort-solid-objects-18"
+      },
+      "script": [
+        {"say": "我们开小车把生活物品推进相同形状的托盘。"},
+        {"setState": {"demo": true, "pause": true, "level": 1}},
+        {"highlight": "#game-goal"},
+        {"say": "先看右边的托盘，上面画着长方体和球。"},
+        {"highlight": "#game-target"},
+        {"say": "铅笔盒长长方方的，应该送进长方体托盘。"},
+        {"highlight": "#game-player"},
+        {"say": "按方向键开小车，从物品背后往前推。"},
+        {"setState": {"pause": false}, "waitForDemoResult": true},
+        {"say": "小车把铅笔盒推稳了，正好落在长方体托盘里。"},
+        {"setState": {"demo": false, "pause": false, "level": 1}},
+        {"say": "现在清空示范，请你从第一关开始，把物品送回家。"},
+        {"say": "先看清物品的形状，再找画着相同立体图形的托盘。"},
+        {"say": "小车只能推不能拉，推错了可以点回转撤回一步。"},
+        {"say": "这一关送好了，你按形状把物体分得真清楚。"},
+        {"say": "第一关，把铅笔盒和排球推进对应的图形托盘。"},
+        {"say": "第二关，绕开挡板，分清正方体、圆柱和长方体。"},
+        {"say": "第三关，把四种不同形状的物品都送进托盘。"}
+      ]
+    },
+    {
+      "key": "count-and-compare",
+      "title": "数一数，比一比",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "数一数，比一比",
+        "picture": "count-and-compare",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [21, 105, 958, 445]
+            }
+          }
+        }
+      },
+      "script": [
+        {"spotlight": "picture"},
+        {"say": "左边这座积木小桥用了不少零件，怎么数才不漏？"},
+        {"say": "我们可以按图形分类，从左往右逐个数。"},
+        {"say": "先找长方体，两根竖柱子和横着的桥面共三个。"},
+        {"say": "再找正方体，桥面上方方正正的积木有两个。"},
+        {"say": "圆柱站着一个，桥洞下躺着一个，合起来两个。"},
+        {"say": "最上面圆圆滚滚的球只有一个。"},
+        {"say": "算长方体比球多几个，三个比一个多两个。"},
+        {"say": "不管站着还是躺着，特征相同都算同一种图形。"}
+      ]
+    },
+    {
+      "key": "find-same-solid",
+      "title": "百变姿态找同类",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "find-same-solid",
+      "startImage": "game-snake-bg",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "find-same-solid-13",
+        "help": "find-same-solid-14",
+        "praise": "find-same-solid-15",
+        "goal0": "find-same-solid-16",
+        "goal1": "find-same-solid-17",
+        "goal2": "find-same-solid-18"
+      },
+      "script": [
+        {"say": "积木换了方向和颜色，你还能认出同类图形吗？"},
+        {"setState": {"demo": true, "pause": true, "level": 1}},
+        {"highlight": "#game-goal"},
+        {"say": "右边卡片是平放的长方体，我们要找同一种图形。"},
+        {"highlight": "#game-target"},
+        {"say": "场上有竖着的长方体和圆柱，竖着的长方体是同类。"},
+        {"highlight": "#game-player"},
+        {"say": "按方向键让小蛇转弯，去吃下同一种立体图形。"},
+        {"setState": {"pause": false}, "waitForDemoResult": true},
+        {"say": "小蛇吃下了竖着的长方体，换了姿态它还是长方体。"},
+        {"setState": {"demo": false, "pause": false, "level": 1}},
+        {"say": "现在清空示范，请你从第一关开始，带小蛇找同类。"},
+        {"say": "先看右边卡片的图形特征，别被颜色和摆法迷惑。"},
+        {"say": "慢一点转弯，亮起来的卡片就是同一种立体图形。"},
+        {"say": "这一关找对了，换个方向你也能一眼认出它。"},
+        {"say": "第一关，不管平放还是竖着，请找出长方体。"},
+        {"say": "第二关，绕开挡板，找出躺着和变矮的圆柱。"},
+        {"say": "第三关，小心区分正方体和长方体，只吃正方体。"}
+      ]
+    },
+    {
+      "key": "find-in-life",
+      "title": "生活中的立体图形",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "生活中的立体图形",
+        "picture": "find-in-life",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [21, 105, 958, 445]
+            }
+          }
+        }
+      },
+      "script": [
+        {"spotlight": "picture"},
+        {"say": "今天我们一起认识了四种立体图形好朋友。"},
+        {"say": "长方体长长方方、相对面一样大，不易滚动。"},
+        {"say": "正方体方方正正、六个面大小一样，也不易滚动。"},
+        {"say": "圆柱上下是平平的圆面，立着稳，放倒前后滚。"},
+        {"say": "球圆圆鼓鼓的，在平桌上能向四面八方滚动。"},
+        {"say": "课后请和大人一起，在家里找这四种形状的物品。"},
+        {"say": "摸一摸、滚一滚，画下来或拍照片整理给家人看。"}
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "看图想一想",
+      "type": "quiz",
+      "intro": [
+        "听清问题，再看图选答案。"
+      ],
+      "questions": [
+        {
+          "id": "identify-cuboid",
+          "question": "下面哪一件物品的形状是长方体？",
+          "answer": ["B"],
+          "analysis": "牙膏盒长长方方的，每个面平平的、相对的面一样大，形状是长方体。",
+          "skill": "在生活物品中辨认长方体",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-q1-prompt",
+            "alt": "生活物品辨认提示图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {"kind": "asset", "image": "opt-tennis-ball", "alt": "网球"}
+            },
+            "B": {
+              "label": "图2",
+              "visual": {"kind": "asset", "image": "opt-toothpaste-box", "alt": "牙膏盒"}
+            },
+            "C": {
+              "label": "图3",
+              "visual": {"kind": "asset", "image": "opt-tin-can", "alt": "茶叶圆筒"}
+            }
+          }
+        },
+        {
+          "id": "distinguish-cube",
+          "question": "哪块积木六个面都是平平的，而且大小一样？",
+          "answer": ["C"],
+          "analysis": "六个面都是平平的、并且大小完全一样的立体图形是正方体。",
+          "skill": "区分正方体与长方体",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-q2-prompt",
+            "alt": "六个相等平面特征提示图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {"kind": "asset", "image": "opt-long-block", "alt": "长方体积木"}
+            },
+            "B": {
+              "label": "图2",
+              "visual": {"kind": "asset", "image": "opt-cylinder-block", "alt": "圆柱积木"}
+            },
+            "C": {
+              "label": "图3",
+              "visual": {"kind": "asset", "image": "opt-cube-block", "alt": "正方体积木"}
+            }
+          }
+        },
+        {
+          "id": "roll-property-cylinder",
+          "question": "哪件积木立起来很稳，放倒后能前后滚动？",
+          "answer": ["A"],
+          "analysis": "圆柱上下有两个平平的圆面，立起来很稳，放倒后圆圆的侧面能前后滚动。",
+          "skill": "根据圆柱的特征辨认图形",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-q3-prompt",
+            "alt": "立着稳和放倒前后滚动示意图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {"kind": "asset", "image": "opt-upright-cylinder", "alt": "圆柱积木"}
+            },
+            "B": {
+              "label": "图2",
+              "visual": {"kind": "asset", "image": "opt-wooden-cube", "alt": "正方体积木"}
+            },
+            "C": {
+              "label": "图3",
+              "visual": {"kind": "asset", "image": "opt-pink-sphere", "alt": "球"}
+            }
+          }
+        },
+        {
+          "id": "count-cylinders-mixed",
+          "question": "这组积木里，不管站着躺着，一共有几个圆柱？",
+          "answer": ["B"],
+          "analysis": "下面站着的两个和上面躺着的一个都是圆柱，合起来一共有三个圆柱。",
+          "skill": "在不同摆放方向中分类计数圆柱",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-q4-prompt",
+            "alt": "包含三个圆柱的新积木组合图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {"kind": "asset", "image": "num-2", "alt": "数字2"}
+            },
+            "B": {
+              "label": "图2",
+              "visual": {"kind": "asset", "image": "num-3", "alt": "数字3"}
+            },
+            "C": {
+              "label": "图3",
+              "visual": {"kind": "asset", "image": "num-4", "alt": "数字4"}
+            }
+          }
+        },
+        {
+          "id": "compare-counts-new",
+          "question": "数一数图里的长方体和球，长方体比球多几个？",
+          "answer": ["A"],
+          "analysis": "图里有四个长方体和一个球，四比一多三，所以长方体比球多三个。",
+          "skill": "分类计数并比较两种立体图形的数量",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-q5-prompt",
+            "alt": "四个长方体一个球和一个正方体的组合图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {"kind": "asset", "image": "num-3", "alt": "数字3"}
+            },
+            "B": {
+              "label": "图2",
+              "visual": {"kind": "asset", "image": "num-2", "alt": "数字2"}
+            },
+            "C": {
+              "label": "图3",
+              "visual": {"kind": "asset", "image": "num-4", "alt": "数字4"}
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+.flower-evidence-rail { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+.flower-evidence-rail[hidden], .flower-evidence-group[hidden] { display: none; }
+.flower-evidence-group {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  width: 98px;
+  height: 26px;
+  border-radius: 5px;
+  background: #fff4da;
+  box-shadow: inset 0 0 0 1px #8b704d;
+}
+.flower-evidence-group > * {
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border-radius: 4px;
+  object-fit: contain;
+}
+.flower-evidence-group span { background: #fffdf5; border: 2px dashed #715939; }
+#flower-current-bunch { background: #f9e3b7; }

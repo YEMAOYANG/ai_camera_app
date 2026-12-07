@@ -1,0 +1,886 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "四季",
+  "description": "看季节线索，听懂谁在说，再回原书朗读与仿说。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "用看得见的图画引导孩子阅读。"
+    }
+  },
+  "images": {
+    "park": {
+      "file": "assets/park.png"
+    },
+    "spring": {
+      "file": "assets/spring.png"
+    },
+    "summer": {
+      "file": "assets/summer.png"
+    },
+    "autumn": {
+      "file": "assets/autumn.png"
+    },
+    "winter": {
+      "file": "assets/winter.png"
+    },
+    "shoot": {
+      "file": "assets/shoot.png"
+    },
+    "lotus": {
+      "file": "assets/lotus.png"
+    },
+    "grain": {
+      "file": "assets/grain.png"
+    },
+    "snowman": {
+      "file": "assets/snowman.png"
+    },
+    "bird": {
+      "file": "assets/bird.png"
+    },
+    "frog": {
+      "file": "assets/frog.png"
+    },
+    "moon": {
+      "file": "assets/moon.png"
+    },
+    "cart": {
+      "file": "assets/cart.png"
+    },
+    "peach": {
+      "file": "assets/peach.png"
+    },
+    "watermelon": {
+      "file": "assets/watermelon.png"
+    },
+    "persimmon": {
+      "file": "assets/persimmon.png"
+    },
+    "scarf": {
+      "file": "assets/scarf.png"
+    },
+    "shrimp": {
+      "file": "assets/shrimp.png"
+    },
+    "rabbit": {
+      "file": "assets/rabbit.png"
+    },
+    "cat": {
+      "file": "assets/cat.png"
+    },
+    "girl-bow": {
+      "file": "assets/girl-bow.png"
+    },
+    "girl-wave": {
+      "file": "assets/girl-wave.png"
+    },
+    "girl-hop": {
+      "file": "assets/girl-hop.png"
+    },
+    "writing-all": {
+      "file": "assets/writing-all.png"
+    },
+    "characters-a": {
+      "file": "assets/characters-a.png"
+    },
+    "characters-b": {
+      "file": "assets/characters-b.png"
+    },
+    "window-listeners": {
+      "file": "assets/window-listeners.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "四季送来四幅画",
+      "template": "title-picture",
+      "data": {
+        "title": "四季送来四幅画",
+        "picture": "park",
+        "caption": "先找细节"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这四幅画有绿芽、荷叶、谷穗和雪人。你先看哪幅？"
+        },
+        {
+          "say": "绿芽钻出地面，细细的尖端朝上。"
+        },
+        {
+          "say": "再看金色的谷穗，它的头却朝下弯着。"
+        },
+        {
+          "say": "草芽细尖朝上，谷穗沉沉地朝下弯。看外形就能分开。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "我们先找看得见的特点，再猜季节。"
+        },
+        {
+          "say": "雪人那幅画里，积雪铺在地面，雪人挺着肚子。"
+        },
+        {
+          "say": "这四幅图是诗里给我们的线索。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "草芽和荷叶在跟谁说",
+      "template": "two-columns",
+      "data": {
+        "title": "草芽和荷叶在跟谁说",
+        "left": {
+          "heading": "春天",
+          "body": "草芽 → 小鸟"
+        },
+        "left_picture": "spring",
+        "right": {
+          "heading": "夏天",
+          "body": "荷叶 → 青蛙"
+        },
+        "right_picture": "summer"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "谁在说春天？看小鸟旁边那排细细尖尖的草芽。"
+        },
+        {
+          "say": "尖尖说的是草芽细细地收成尖头。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "诗人让草芽开口说话，小鸟在这里听。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "再看荷叶，它的边绕着中心铺成一个大圆。"
+        },
+        {
+          "say": "荷叶圆圆，说的是整张叶子的外形。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "青蛙在荷叶旁边，是这一节的听众。"
+        },
+        {
+          "say": "问谁在说，先找景物。问对谁说，再找听的伙伴。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "谷穗和雪人怎样说",
+      "template": "two-columns",
+      "data": {
+        "title": "谷穗和雪人怎样说",
+        "left": {
+          "heading": "秋天",
+          "body": "鞠个躬"
+        },
+        "left_picture": "autumn",
+        "right": {
+          "heading": "冬天",
+          "body": "挺肚子"
+        },
+        "right_picture": "winter"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "秋天这一节写的是谁在行礼？"
+        },
+        {
+          "say": "金色谷穗从杆顶弯下来，像人把身子向前弯。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "我们弯下身向人问好，这个动作叫鞠躬。"
+        },
+        {
+          "say": "秋天的谷穗像在鞠躬，这就是它说话的样子。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "雪人的肚子圆鼓鼓，它把肚子向前挺了挺。"
+        },
+        {
+          "spotlight": "right-body"
+        },
+        {
+          "say": "一个弯身，一个挺肚子，动作不同。"
+        },
+        {
+          "say": "读秋天，想象在行礼。读冬天，想象雪人有点淘气。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "slide",
+      "title": "把生字放回画和话里",
+      "template": "two-columns",
+      "data": {
+        "title": "把生字放回画和话里",
+        "left": {
+          "heading": "把生字放回话里",
+          "body": "小鸟　春天　青蛙　夏天"
+        },
+        "left_picture": "characters-a",
+        "right": {
+          "heading": "冬",
+          "body": "冬天的冬"
+        },
+        "right_picture": "winter"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看见这么多生字，先从大家熟悉的画找。"
+        },
+        {
+          "say": "小鸟在草芽旁，认一认小鸟的鸟。"
+        },
+        {
+          "say": "草芽说我是春天。认一认春，再认春天的天。"
+        },
+        {
+          "say": "荷叶在夏天这一节。青蛙的青和蛙都读第一声。"
+        },
+        {
+          "spotlight": "left-body"
+        },
+        {
+          "say": "夏天的夏读第四声，试着把两个字连起来读。"
+        },
+        {
+          "say": "我说你听。说话的说，读第一声。"
+        },
+        {
+          "say": "我是春天，是把自己和春天连起来。"
+        },
+        {
+          "say": "雪人说我就是冬天。就把话说得更干脆。"
+        },
+        {
+          "spotlight": "right-heading"
+        },
+        {
+          "say": "看雪人旁边完整的字，冬天的冬，第一声。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "type": "slide",
+      "title": "看看字边的小线索",
+      "template": "title-picture",
+      "data": {
+        "title": "看看字边的小线索",
+        "picture": "characters-b",
+        "caption": "先认偏旁，再听语境"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "地字怎么有两种读法？先听这个字跟谁在一起。"
+        },
+        {
+          "say": "看顽皮地说，第三个是地。读的时候轻轻带过。"
+        },
+        {
+          "say": "土地是脚下的地，换了这个意思，读第四声。"
+        },
+        {
+          "say": "鞠着躬的中间是着。它也轻轻读，动作好像还在做。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "再看顽皮地说，第二个是皮。皮读第二声。"
+        },
+        {
+          "say": "顽皮说雪人有点淘气。说字的左边是言字旁。"
+        },
+        {
+          "say": "地字左边是提土旁，冬字上边的偏旁叫折文。"
+        },
+        {
+          "say": "看偏旁可以帮我们认字，再把字放回句子里听。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "type": "interactive",
+      "title": "四季画片回到展台",
+      "page": "season-docks",
+      "widgetType": "season-docks",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看这张绿芽，芽尖细细的，是诗里春天的线索。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向键带小车绕到画片后面，再朝前推。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这张画要送到有小鸟和草芽的春天展台。"
+        },
+        {
+          "say": "停在画片后面推，从侧面经过只会绕过去。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "画片和展台要找同一季节。春芽就要找春景。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你。找画片上的线索，再找同季节的展台。"
+        },
+        {
+          "say": "推动前看看前面有没有墙。推错了可以重新走。"
+        },
+        {
+          "say": "看画片的样子，把它推到对应的季节展台。"
+        },
+        {
+          "say": "停下来，先比一比画片和展台上的风景。"
+        },
+        {
+          "say": "尖尖的草芽找春天。换了画片，就重新看。"
+        },
+        {
+          "say": "画片和相合的展台放在一起了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "docks-goal": "p06-14",
+        "docks-hint": "p06-15",
+        "docks-help": "p06-16",
+        "docks-praise": "p06-17"
+      },
+      "startImage": "park"
+    },
+    {
+      "key": "p07",
+      "type": "interactive",
+      "title": "图画信送给听众",
+      "page": "season-mail",
+      "widgetType": "season-mail",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "草芽开口时，谁在旁边听？先看信上的景物。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "方向键走到草芽信旁，按方框按钮拿起信。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "小鸟是春天这段的听众，信要送给小鸟。"
+        },
+        {
+          "say": "先等巡车走开。到收信图那里，再按方框按钮。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "取信只是第一步。送信时还要找到这段诗的听众。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你。先听取哪封信，再听送给谁。"
+        },
+        {
+          "say": "别忘了，拿到信和送到站，都要按方框按钮。"
+        },
+        {
+          "say": "取尖尖草芽画片。"
+        },
+        {
+          "say": "取圆圆荷叶画片。"
+        },
+        {
+          "say": "把春天的画片送给小鸟。"
+        },
+        {
+          "say": "把夏天的画片送给青蛙。"
+        },
+        {
+          "say": "先停在岸边，再听一遍现在要取还是要送。"
+        },
+        {
+          "say": "看这一封信的景物，再找诗里这一段的听众。"
+        },
+        {
+          "say": "听众收到跟它说话的景物送来的信啦。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "mail-pick-spring": "p07-14",
+        "mail-pick-summer": "p07-15",
+        "mail-send-bird": "p07-16",
+        "mail-send-frog": "p07-17",
+        "mail-hint": "p07-18",
+        "mail-help": "p07-19",
+        "mail-praise": "p07-20"
+      },
+      "startImage": "spring"
+    },
+    {
+      "key": "p08",
+      "type": "slide",
+      "title": "试着仿说一句",
+      "template": "title-picture",
+      "data": {
+        "title": "试着仿说一句",
+        "picture": "peach",
+        "caption": "先听一小节，再试着读"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "春天的画里换了景物。你先看见了什么？"
+        },
+        {
+          "say": "我找到枝上一朵开了的桃花，粉粉的花瓣张开了。"
+        },
+        {
+          "say": "说桃花粉粉的，别人就知道我看见的颜色。"
+        },
+        {
+          "say": "我试说一句，桃花粉粉的，对蜜蜂说，春天来做客啦。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "我先说花的颜色，再让桃花开口跟蜜蜂打招呼。"
+        },
+        {
+          "say": "换一个自己见过的景物，想一想它是什么样的。"
+        },
+        {
+          "say": "把喜欢的季节加进去，说给家人听，让他们想一想那景物。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "听老师连着读自己写的一小节。每行末尾轻轻停一下。"
+        },
+        {
+          "say": "桃花粉粉。她摇摇枝头，向蜜蜂说。春天来做客啦！"
+        },
+        {
+          "say": "听见了停顿吗？用这个办法读读原书的春天一节。"
+        }
+      ]
+    },
+    {
+      "key": "p09",
+      "type": "slide",
+      "title": "五个字都有落脚处",
+      "template": "title-picture",
+      "data": {
+        "title": "五个字都有落脚处",
+        "picture": "writing-all",
+        "caption": "看范字再落笔"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "练字先找田字格中线。几个字的笔画在哪里呢？"
+        },
+        {
+          "say": "四的框跨在竖中线两边，下边一横在横中线下面。"
+        },
+        {
+          "say": "看小字。中间一笔沿竖中线附近往下，两边的笔画分开。"
+        },
+        {
+          "say": "鸟下边的长横在横中线下方，朝竖中线两边伸开。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "是上部的日，方框的左右两边分在竖中线两边。"
+        },
+        {
+          "say": "天字也从中间看。下面一撇一捺向中线两边伸开。"
+        },
+        {
+          "say": "照原书红字从第一笔看起，边看边在格子里写。"
+        },
+        {
+          "say": "写完请大人帮忙看方向和位置。"
+        }
+      ]
+    },
+    {
+      "key": "p10",
+      "type": "quiz",
+      "title": "小检查：换一组看图线索",
+      "intro": [
+        "先听题，再看图选一张。",
+        "画面换了，也可以看形状、动作和颜色。"
+      ],
+      "questions": [
+        {
+          "id": "seasons-round",
+          "question": "池边小虾想找一把圆圆的绿伞。哪张图的形状最合适？",
+          "skill": "通过叠词辨别形状",
+          "options": {
+            "A": {
+              "label": "细弯月亮",
+              "visual": {
+                "kind": "asset",
+                "image": "moon",
+                "alt": "细弯月亮"
+              }
+            },
+            "B": {
+              "label": "圆圆荷叶",
+              "visual": {
+                "kind": "asset",
+                "image": "lotus",
+                "alt": "圆圆荷叶"
+              }
+            },
+            "C": {
+              "label": "尖尖草芽",
+              "visual": {
+                "kind": "asset",
+                "image": "shoot",
+                "alt": "尖尖草芽"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "荷叶绕着中心铺开，外形像圆。月牙弯弯，草芽尖尖。",
+          "visual": {
+            "kind": "asset",
+            "image": "shrimp",
+            "alt": "池边小虾"
+          }
+        },
+        {
+          "id": "seasons-bow",
+          "question": "哪位小朋友做出了诗里谷穗那样的动作？",
+          "skill": "理解怎样说的动作线索",
+          "options": {
+            "A": {
+              "label": "小孩弯身行礼",
+              "visual": {
+                "kind": "asset",
+                "image": "girl-bow",
+                "alt": "小孩弯身行礼"
+              }
+            },
+            "B": {
+              "label": "小孩屈膝跳起",
+              "visual": {
+                "kind": "asset",
+                "image": "girl-hop",
+                "alt": "小孩屈膝跳起"
+              }
+            },
+            "C": {
+              "label": "小孩挥手问好",
+              "visual": {
+                "kind": "asset",
+                "image": "girl-wave",
+                "alt": "小孩挥手问好"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "弯身问好像在鞠躬。摆手和跳起来都没有弯身行礼。"
+        },
+        {
+          "id": "seasons-winter",
+          "question": "你想给一张冬天的画配句子。哪张图上能看到下雪后的景象？",
+          "skill": "观察季节画面线索",
+          "options": {
+            "A": {
+              "label": "西瓜",
+              "visual": {
+                "kind": "asset",
+                "image": "watermelon",
+                "alt": "西瓜"
+              }
+            },
+            "B": {
+              "label": "枝头橙色柿子",
+              "visual": {
+                "kind": "asset",
+                "image": "persimmon",
+                "alt": "枝头橙色柿子"
+              }
+            },
+            "C": {
+              "label": "积雪旁红围巾",
+              "visual": {
+                "kind": "asset",
+                "image": "scarf",
+                "alt": "积雪旁红围巾"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "围巾旁的树枝和地上有积雪，和冬天一节的雪景相合。"
+        },
+        {
+          "id": "seasons-audience",
+          "question": "看同一扇窗。窗外的小兔在打招呼，谁在窗里听？",
+          "skill": "辨别说话者和听众",
+          "options": {
+            "A": {
+              "label": "小鸟",
+              "visual": {
+                "kind": "asset",
+                "image": "bird",
+                "alt": "小鸟"
+              }
+            },
+            "B": {
+              "label": "窗里面的猫",
+              "visual": {
+                "kind": "asset",
+                "image": "cat",
+                "alt": "窗里面的猫"
+              }
+            },
+            "C": {
+              "label": "外面的小兔",
+              "visual": {
+                "kind": "asset",
+                "image": "rabbit",
+                "alt": "外面的小兔"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "窗外的小兔向窗里打招呼。暖色窗台上坐着小猫，小猫在窗里面。",
+          "visual": {
+            "kind": "asset",
+            "image": "window-listeners",
+            "alt": "小兔在同一扇窗外，小猫坐在窗内的暖色窗台上"
+          }
+        },
+        {
+          "id": "seasons-autumn",
+          "question": "画一张卡片提醒大家读到秋天想起弯弯的样子，哪张卡合适？",
+          "skill": "从轮廓找到秋天的诗中意象",
+          "options": {
+            "A": {
+              "label": "细弯月亮",
+              "visual": {
+                "kind": "asset",
+                "image": "moon",
+                "alt": "细弯月亮"
+              }
+            },
+            "B": {
+              "label": "圆圆荷叶",
+              "visual": {
+                "kind": "asset",
+                "image": "lotus",
+                "alt": "圆圆荷叶"
+              }
+            },
+            "C": {
+              "label": "尖尖草芽",
+              "visual": {
+                "kind": "asset",
+                "image": "shoot",
+                "alt": "尖尖草芽"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "弯月沿着弧线弯过去，能提醒人想起谷穗弯下来的样子。荷叶圆圆，草芽尖尖。"
+        },
+        {
+          "id": "seasons-color",
+          "question": "你听见有人仿说，春天的花瓣粉粉的。哪张图能帮你想出画面？",
+          "skill": "从形象选仿说内容",
+          "options": {
+            "A": {
+              "label": "枝头橙色柿子",
+              "visual": {
+                "kind": "asset",
+                "image": "persimmon",
+                "alt": "枝头橙色柿子"
+              }
+            },
+            "B": {
+              "label": "积雪旁红围巾",
+              "visual": {
+                "kind": "asset",
+                "image": "scarf",
+                "alt": "积雪旁红围巾"
+              }
+            },
+            "C": {
+              "label": "春日粉桃花",
+              "visual": {
+                "kind": "asset",
+                "image": "peach",
+                "alt": "春日粉桃花"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "桃花花瓣是粉红色，和听到的句子相合。柿子和围巾都不是花瓣。"
+        }
+      ]
+    },
+    {
+      "key": "p11",
+      "type": "slide",
+      "title": "带着画面回原书",
+      "template": "title-picture",
+      "data": {
+        "title": "带着画面回原书",
+        "picture": "park",
+        "caption": "朗读，仿说，纸笔练习"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "翻到第六十六、六十七页，照课件图找到书上的四节。"
+        },
+        {
+          "say": "草芽细尖，荷叶圆圆。书上先写春天，再写夏天。"
+        },
+        {
+          "say": "谷穗的穗头朝下弯，雪人圆肚子朝前，想想它们的语气。"
+        },
+        {
+          "say": "春天和夏天有听众，秋冬这两段写的是动作。"
+        },
+        {
+          "spotlight": "caption"
+        },
+        {
+          "say": "从头一节读到下一页最后一节，把整首诗朗读一遍。"
+        },
+        {
+          "say": "读到顽皮地说，把地轻轻带过。再仿说你喜欢的季节。"
+        },
+        {
+          "say": "照书上的红字做纸笔练习，请大人看看你的笔画。"
+        }
+      ]
+    }
+  ]
+}

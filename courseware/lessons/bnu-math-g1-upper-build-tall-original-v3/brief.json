@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "lessonTitle": "怎样搭得高",
+  "officialHours": [
+    "lesson_1.course_resource"
+  ],
+  "allOfficialHoursCombined": true,
+  "goals": [
+    "一组8件积木全部用上，检查站稳再比高。",
+    "从图中看出接触面、对齐和长方体摆向，并试着改一处。",
+    "把同组积木的两次尝试放在同一平面，从最高点比较。"
+  ],
+  "pages": [
+    {
+      "scene": "all-eight",
+      "title": "八件都用上",
+      "purpose": "slide"
+    },
+    {
+      "scene": "base",
+      "title": "哪一块放在最下面",
+      "purpose": "slide"
+    },
+    {
+      "scene": "contact",
+      "title": "对齐再放手",
+      "purpose": "slide"
+    },
+    {
+      "scene": "orientation",
+      "title": "同一块转个方向",
+      "purpose": "slide"
+    },
+    {
+      "scene": "same-floor",
+      "title": "从同一处比高",
+      "purpose": "slide"
+    },
+    {
+      "scene": "tower-choice",
+      "title": "帮小工匠选一张",
+      "purpose": "game"
+    },
+    {
+      "scene": "height-route",
+      "title": "找更高的一座",
+      "purpose": "game"
+    },
+    {
+      "scene": "picture-quiz",
+      "title": "看图试一试",
+      "purpose": "quiz"
+    },
+    {
+      "scene": "try-again",
+      "title": "用同样八件试两次",
+      "purpose": "slide"
+    }
+  ],
+  "gameRules": [
+    {
+      "scene": "tower-choice",
+      "template": "wordBubbles",
+      "knowledgeRule": "listen_match"
+    },
+    {
+      "scene": "height-route",
+      "template": "compareSnake",
+      "knowledgeRule": "comparison"
+    }
+  ],
+  "pictureQuizPlan": [
+    "all_eight_used",
+    "stable_base",
+    "aligned_contact",
+    "same_floor_taller",
+    "orientation_change"
+  ],
+  "criticalVisualChecks": [
+    {
+      "id": "bubble-wide-base",
+      "sceneId": "scene-tower-choice",
+      "phase": "handoff",
+      "targetId": "tall-choice-left",
+      "region": [
+        0.2361111111111111,
+        0.5208333333333334,
+        0.5555555555555556,
+        0.3333333333333333
+      ],
+      "colorCore": {
+        "rgb": [
+          55,
+          121,
+          104
+        ],
+        "tolerance": 18
+      },
+      "minimum": {
+        "width": 17,
+        "height": 3,
+        "area": 55
+      },
+      "baseline": {
+        "path": "visual-baselines/bubble-wide-base.png",
+        "sha256": "df5d64dc4cd3fbf77cab5bf72dc42fb2f33a92eda99dbb5233a116ead6b5bafa",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "height-reference",
+      "sceneId": "scene-height-route",
+      "phase": "handoff",
+      "targetId": "tall-height-rail",
+      "region": [
+        0.11538461538461539,
+        0.46296296296296297,
+        0.15384615384615385,
+        0.2962962962962963
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          121,
+          106
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 21,
+        "height": 10,
+        "area": 230
+      },
+      "baseline": {
+        "path": "visual-baselines/height-reference.png",
+        "sha256": "c500c81ad280351ed2e4c078d93aedac777ffd2ffb75904bfb2d46019a289c39",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "height-short-option",
+      "sceneId": "scene-height-route",
+      "phase": "handoff",
+      "targetId": "tall-height-rail",
+      "region": [
+        0.4326923076923077,
+        0.5370370370370371,
+        0.14903846153846154,
+        0.2222222222222222
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          121,
+          106
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 21,
+        "height": 6,
+        "area": 130
+      },
+      "baseline": {
+        "path": "visual-baselines/height-short-option.png",
+        "sha256": "6f11ec6420790e70952e8ef7ff54dc861a223099ff25bb9f9d84b96ffec6193d",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    },
+    {
+      "id": "height-tall-option",
+      "sceneId": "scene-height-route",
+      "phase": "handoff",
+      "targetId": "tall-height-rail",
+      "region": [
+        0.7259615384615384,
+        0.2777777777777778,
+        0.14903846153846154,
+        0.48148148148148145
+      ],
+      "colorCore": {
+        "rgb": [
+          57,
+          121,
+          106
+        ],
+        "tolerance": 10
+      },
+      "minimum": {
+        "width": 21,
+        "height": 18,
+        "area": 420
+      },
+      "baseline": {
+        "path": "visual-baselines/height-tall-option.png",
+        "sha256": "703b232e78841365e99ddde05cff8bc5efeb99d4f4cd32ca93e433bf68c341af",
+        "approved": true,
+        "reviewedBy": "课件作者 /root/all_versions_inventory"
+      }
+    }
+  ],
+  "afterClassExercises": [
+    "在平桌上用相同8件安全积木搭两次，分别检查都用了且放手能站稳。",
+    "并着比两次的顶端高低，给家人演示底座、对齐或摆向中实际改过的一项。"
+  ],
+  "criticalVisualReviewNotes": [
+    "四类积木以代码画出且每件均可逐一对应，在练习和题目维持同一套物品标识。",
+    "对照图只改待观察的摆法，比较图同地面同缩放，且完整露出最高点。",
+    "共同基线的高度图与蛇的数字比较值固定对应相同长度单位；游戏中实际看见的塔高是目标，积木件数不作为规则。",
+    "球放顶部的示例须有可见凹托，其他示例清楚展示球在平桌上易滚。"
+  ],
+  "criticalVisualRecheck": [
+    "inventory-ball",
+    "rebuild-upright-blue",
+    "base-cup-notch",
+    "try-again-cup-notch"
+  ]
+}

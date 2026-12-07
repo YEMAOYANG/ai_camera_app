@@ -145,8 +145,9 @@ def authoring_warnings(body):
 
 
 def bind_recordings(body):
-    for content, clean, urls in _recordings(body):
-        content['html'] = bind_interactive_audio(clean, urls, body['stage']['id'], source_media=True)
+    for content, _clean, urls in _recordings(body):
+        content['html'] = bind_interactive_audio(content['html'], urls, body['stage']['id'],
+                                                source_media=True, coalesce_repeats=True)
 
 
 def verify_recordings(body, *, before_voice=False):
@@ -155,7 +156,7 @@ def verify_recordings(body, *, before_voice=False):
         if before_voice and not any(urls.values()):
             expected = clean
         else:
-            expected = bind_interactive_audio(clean, urls, body['stage']['id'], source_media=True)
+            expected = bind_interactive_audio(content['html'], urls, body['stage']['id'], source_media=True)
         if content['html'] != expected:
             raise ValueError('game audio does not match its recorded teacher lines')
         if before_voice:

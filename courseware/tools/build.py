@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 import re
 import struct
+import subprocess
 import sys
 import time
 import wave
@@ -20,7 +21,7 @@ import wave
 from PIL import Image
 
 from courseware.kit import contract, game, page, slides
-from courseware.tools import game_audio, glyph_picture, observation_card, quiz_upgrade
+from courseware.tools import asset_provenance, game_audio, glyph_picture, observation_card, quiz_upgrade
 
 
 class BuildError(Exception):
@@ -101,7 +102,7 @@ def _read_audio_assets(source, specs):
     return assets
 
 
-def prepare(lesson_dir, out_dir, *, stage_id, now_ms=None):
+def prepare(lesson_dir, out_dir, *, stage_id, now_ms=None, require_illustration_provenance=False):
     source, out = Path(lesson_dir), Path(out_dir)
     lesson = _read(source / 'lesson.json', 'lesson_invalid', 'lesson.json')
     if not isinstance(lesson, dict) or lesson.get('schemaVersion') != 'mira.courseware.lesson.v1':
@@ -144,6 +145,12 @@ def prepare(lesson_dir, out_dir, *, stage_id, now_ms=None):
     images = lesson.get('images')
     if not isinstance(scenes, list) or not scenes or not isinstance(images, dict):
         _fail('lesson_invalid', 'scenes or images')
+    proof = source / asset_provenance.FILENAME
+    if require_illustration_provenance or proof.exists() or proof.is_symlink():
+        try:
+            asset_provenance.check_registered_illustrations(source, lesson)
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            _fail('illustration_provenance_invalid', exc)
     audio_assets = _read_audio_assets(source, lesson.get('audio', {}))
     used_audio = set()
     media = out / 'media'
@@ -423,11 +430,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     prep = sub.add_parser('prepare'); prep.add_argument('--lesson', required=True); prep.add_argument('--out', required=True); prep.add_argument('--stage-id', required=True); prep.add_argument('--now-ms', type=int)
+    prep.add_argument('--require-illustration-provenance', action='store_true',
+                      help='require original ImageGen evidence for registered game covers and orchard fruit')
     end = sub.add_parser('finish'); end.add_argument('--out', required=True); end.add_argument('--audio', required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == 'prepare':
-            draft = prepare(args.lesson, args.out, stage_id=args.stage_id, now_ms=args.now_ms)
+            draft = prepare(args.lesson, args.out, stage_id=args.stage_id, now_ms=args.now_ms,
+                            require_illustration_provenance=args.require_illustration_provenance)
             for warning in game_audio.authoring_warnings(draft['body']):
                 print('AuthoringWarning: ' + json.dumps(warning, ensure_ascii=False), file=sys.stderr)
         else:

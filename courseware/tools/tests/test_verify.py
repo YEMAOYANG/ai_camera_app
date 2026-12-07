@@ -387,5 +387,56 @@ class VerifyTests(unittest.TestCase):
         run.assert_called_once()
         disk_usage.assert_not_called()
 
+    def test_export_requests_and_external_gemini_pro_verdicts_roundtrip_and_replay(self):
+        from contextlib import redirect_stdout
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            body, notes = root / 'body.json', root / 'notes.json'
+            exported, verdicts_file = root / 'requests.json', root / 'verdicts.json'
+            out, evidence, replayed = root / 'verification.json', root / 'evidence.json', root / 'replayed.json'
+            body.write_text(json.dumps(self.body), encoding='utf-8')
+            notes.write_text(json.dumps(self.notes), encoding='utf-8')
+            export_args = ['verify', '--body', str(body), '--notes', str(notes), '--export-requests', str(exported)]
+            with patch('sys.argv', export_args), redirect_stdout(io.StringIO()):
+                self.assertEqual(verify.main(), 0)
+            plan = json.loads(exported.read_text(encoding='utf-8'))
+            self.assertEqual(plan['schemaVersion'], 'mira.courseware.verification-requests.v1')
+            stored_answers = {q['id']: (q['answer'][0] if isinstance(q['answer'], list) else q['answer'])
+                              for s in self.body.get('scenes', []) if s.get('type') == 'quiz'
+                              for q in s.get('content', {}).get('questions', [])}
+            responses = []
+            for req in plan['requests']:
+                kind = req['kind']
+                if kind == 'speech':
+                    responses.append({'verdicts': [{'id': item['id'], 'ok': True, 'issue': None} for item in req['items']]})
+                elif kind == 'question_solve':
+                    responses.append({'verdicts': [{'id': item['id'], 'solved': stored_answers[item['id']],
+                                                    'skillMatchesObjectives': True,
+                                                    'picturesMatch': True, 'issue': None} for item in req['items']]})
+                elif kind == 'question_analysis':
+                    responses.append({'verdicts': [{'id': item['id'], 'analysisOk': True, 'issue': None}
+                                                   for item in req['items']]})
+                elif kind == 'teaching':
+                    responses.append({'verdicts': [{'id': item['id'], 'verdict': 'taught', 'taughtAt': 's1',
+                                                    'issue': None} for item in req['items']]})
+            verdicts_file.write_text(json.dumps({'inputSha256': plan['inputSha256'], 'responses': responses}),
+                                     encoding='utf-8')
+            run_args = ['verify', '--body', str(body), '--notes', str(notes), '--out', str(out),
+                        '--save-evidence', str(evidence), '--verdicts-file', str(verdicts_file),
+                        '--model', verify.GEMINI_VERIFIER_MODEL, '--effort', 'high']
+            with patch('sys.argv', run_args), redirect_stdout(io.StringIO()):
+                self.assertEqual(verify.main(), 0)
+            receipt = json.loads(out.read_text(encoding='utf-8'))
+            self.assertEqual(receipt['verifier']['model'], 'gemini-pro')
+            self.assertEqual(receipt['disagreements'], [])
+            replay_args = ['verify', '--body', str(body), '--notes', str(notes), '--out', str(replayed),
+                           '--reuse-evidence', str(evidence), '--model', verify.GEMINI_VERIFIER_MODEL,
+                           '--effort', 'high']
+            with patch('sys.argv', replay_args), redirect_stdout(io.StringIO()):
+                self.assertEqual(verify.main(), 0)
+            replayed_receipt = json.loads(replayed.read_text(encoding='utf-8'))
+            self.assertEqual(replayed_receipt['verifier']['model'], 'gemini-pro')
+            self.assertEqual(replayed_receipt['disagreements'], [])
+
 if __name__ == '__main__':
     unittest.main()

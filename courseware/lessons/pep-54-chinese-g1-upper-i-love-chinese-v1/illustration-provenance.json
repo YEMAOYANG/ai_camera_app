@@ -1,0 +1,440 @@
+{
+  "schemaVersion": "mira.courseware.illustration-provenance.v1",
+  "source": "Codex built-in imagegen",
+  "authorModel": "gpt-6.2-sol",
+  "createdAt": "2026-11-30T08:30:13.895932+00:00",
+  "promptFileSha256": "fe2889b28b56206452960cb8306094ebc882acb63ab582d848255a0f6da09e2f",
+  "requests": [
+    {
+      "provider": "codex-built-in-imagegen",
+      "id": "classroom",
+      "promptSha256": "f7380a1a8881e6d1f93dc591635bf328ab402016011966808e1120685bf21dd4",
+      "output": "art-source/classroom.png",
+      "sha256": "0281ebb09b20651be540b60eda68adc009cd8f30d168386fe5c24c8e4609a4cc",
+      "attempt": 1
+    },
+    {
+      "provider": "codex-built-in-imagegen",
+      "id": "assessment",
+      "promptSha256": "bc407d3fca8f2acc396aae81c172491ba653a7c029e1066ee777ade345f46d03",
+      "output": "art-source/assessment.png",
+      "sha256": "c7b596b1d452b44f01c623df0033dcbf0877a6729f7045ed07b17cbb03c807f7",
+      "attempt": 1
+    },
+    {
+      "provider": "codex-built-in-imagegen",
+      "id": "play-art",
+      "promptSha256": "05dc10d8b0fe9aecb97d672b0279f13e475b2bf6f567dc6f9e7dcf5a84cd4f6f",
+      "output": "art-source/play-art.png",
+      "sha256": "4fea57264acfb09d9b9428c916e95f41a822be6d5b9c69a077ca8f7d231518c2",
+      "attempt": 1
+    }
+  ],
+  "assets": [
+    {
+      "key": "literacy-cover",
+      "path": "assets/literacy-cover.png",
+      "sha256": "3a61b6d4c55e9a9d1f2941c261157796424a2d8b7c4511c4102704e9e8a49f14",
+      "sourceBoard": "art-source/classroom.png",
+      "sourceBoardSha256": "0281ebb09b20651be540b60eda68adc009cd8f30d168386fe5c24c8e4609a4cc",
+      "sourceCrop": [
+        8,
+        144,
+        410,
+        370
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "read-picture",
+      "path": "assets/read-picture.png",
+      "sha256": "eda38ae9f706aef5c10196d78ae8086b2f68c96192dbe016fad8f49b68765ab5",
+      "sourceBoard": "art-source/classroom.png",
+      "sourceBoardSha256": "0281ebb09b20651be540b60eda68adc009cd8f30d168386fe5c24c8e4609a4cc",
+      "sourceCrop": [
+        426,
+        8,
+        828,
+        410
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "write-picture",
+      "path": "assets/write-picture.png",
+      "sha256": "eab08d1287050b3b13aca329df7c7f0f4b469ec8a95c3fc426a91a927f1739b8",
+      "sourceBoard": "art-source/classroom.png",
+      "sourceBoardSha256": "0281ebb09b20651be540b60eda68adc009cd8f30d168386fe5c24c8e4609a4cc",
+      "sourceCrop": [
+        844,
+        8,
+        1246,
+        410
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "tell-picture",
+      "path": "assets/tell-picture.png",
+      "sha256": "004ff4f0fdf7b44b377e2cb44799fbe35d40b0098a116efb5e0b920f05cddb15",
+      "sourceBoard": "art-source/classroom.png",
+      "sourceBoardSha256": "0281ebb09b20651be540b60eda68adc009cd8f30d168386fe5c24c8e4609a4cc",
+      "sourceCrop": [
+        8,
+        426,
+        410,
+        828
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "listen-picture",
+      "path": "assets/listen-picture.png",
+      "sha256": "1c6c3a68fc7aeb0f4bdb9ab4870a19b93d36b7a49b0fe50da50e465757b34769",
+      "sourceBoard": "art-source/classroom.png",
+      "sourceBoardSha256": "0281ebb09b20651be540b60eda68adc009cd8f30d168386fe5c24c8e4609a4cc",
+      "sourceCrop": [
+        426,
+        426,
+        828,
+        828
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "story-first",
+      "path": "assets/story-first.png",
+      "sha256": "f340e917288b4c497e74623478296f26caa2d6192ca37216a5e1b61ab1f733c8",
+      "sourceBoard": "art-source/classroom.png",
+      "sourceBoardSha256": "0281ebb09b20651be540b60eda68adc009cd8f30d168386fe5c24c8e4609a4cc",
+      "sourceCrop": [
+        844,
+        426,
+        1246,
+        828
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "story-middle",
+      "path": "assets/story-middle.png",
+      "sha256": "b2e8e0250d0e72b9e6fc95b6597fd73d7603c329b5eb2cf463842b25174c2aa4",
+      "sourceBoard": "art-source/classroom.png",
+      "sourceBoardSha256": "0281ebb09b20651be540b60eda68adc009cd8f30d168386fe5c24c8e4609a4cc",
+      "sourceCrop": [
+        8,
+        844,
+        410,
+        1246
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "story-last",
+      "path": "assets/story-last.png",
+      "sha256": "873aace74b3ad8eb19d8c730f0e37ce853972efceb72f77185d9a4ffde697197",
+      "sourceBoard": "art-source/classroom.png",
+      "sourceBoardSha256": "0281ebb09b20651be540b60eda68adc009cd8f30d168386fe5c24c8e4609a4cc",
+      "sourceCrop": [
+        426,
+        844,
+        828,
+        1246
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "school-reading-bench",
+      "path": "assets/school-reading-bench.png",
+      "sha256": "0468883ae49939cd99640a8d3953b16dea332ada4ad4bf952471e79992736019",
+      "sourceBoard": "art-source/classroom.png",
+      "sourceBoardSha256": "0281ebb09b20651be540b60eda68adc009cd8f30d168386fe5c24c8e4609a4cc",
+      "sourceCrop": [
+        844,
+        844,
+        1246,
+        1246
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "quiz-reading",
+      "path": "assets/quiz-reading.png",
+      "sha256": "6ff9a8713262702de576b3759f6eda3251a28dd32490e4747a10904b19bd89a7",
+      "sourceBoard": "art-source/assessment.png",
+      "sourceBoardSha256": "c7b596b1d452b44f01c623df0033dcbf0877a6729f7045ed07b17cbb03c807f7",
+      "sourceCrop": [
+        8,
+        8,
+        410,
+        410
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "quiz-writing",
+      "path": "assets/quiz-writing.png",
+      "sha256": "3aae18c68e16dd81400589d6d35523f9507a98bfe52963c7bbea65f3173b6926",
+      "sourceBoard": "art-source/assessment.png",
+      "sourceBoardSha256": "c7b596b1d452b44f01c623df0033dcbf0877a6729f7045ed07b17cbb03c807f7",
+      "sourceCrop": [
+        426,
+        8,
+        828,
+        410
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "quiz-gardening",
+      "path": "assets/quiz-gardening.png",
+      "sha256": "c02bce987cacf686e46dbf8b14a7c55d3e603fa0565385fe75b2885749816f7a",
+      "sourceBoard": "art-source/assessment.png",
+      "sourceBoardSha256": "c7b596b1d452b44f01c623df0033dcbf0877a6729f7045ed07b17cbb03c807f7",
+      "sourceCrop": [
+        844,
+        8,
+        1246,
+        410
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "quiz-listening",
+      "path": "assets/quiz-listening.png",
+      "sha256": "46e540007a5cc05f4c4e893ce3a0bf288192257ad624cd818a03f18a57354e65",
+      "sourceBoard": "art-source/assessment.png",
+      "sourceBoardSha256": "c7b596b1d452b44f01c623df0033dcbf0877a6729f7045ed07b17cbb03c807f7",
+      "sourceCrop": [
+        50,
+        430,
+        410,
+        818
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "quiz-speaking",
+      "path": "assets/quiz-speaking.png",
+      "sha256": "bfdbd6a715b0c07961d1d103878027fe826a2af40ab8a3fe9b7588be6f4b9e15",
+      "sourceBoard": "art-source/assessment.png",
+      "sourceBoardSha256": "c7b596b1d452b44f01c623df0033dcbf0877a6729f7045ed07b17cbb03c807f7",
+      "sourceCrop": [
+        426,
+        426,
+        828,
+        828
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "quiz-alone-reading",
+      "path": "assets/quiz-alone-reading.png",
+      "sha256": "716bcf88d02d3fe8db565577a192cb1a19f2c0790e244a1c5c34f3efd7d271e3",
+      "sourceBoard": "art-source/assessment.png",
+      "sourceBoardSha256": "c7b596b1d452b44f01c623df0033dcbf0877a6729f7045ed07b17cbb03c807f7",
+      "sourceCrop": [
+        844,
+        426,
+        1246,
+        828
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "quiz-fill-cup",
+      "path": "assets/quiz-fill-cup.png",
+      "sha256": "b0fa10b93279b58e36cf86cda439f8252fbd976008e145254ddd1b3ac32b22c6",
+      "sourceBoard": "art-source/assessment.png",
+      "sourceBoardSha256": "c7b596b1d452b44f01c623df0033dcbf0877a6729f7045ed07b17cbb03c807f7",
+      "sourceCrop": [
+        8,
+        844,
+        410,
+        1246
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "quiz-take-cup",
+      "path": "assets/quiz-take-cup.png",
+      "sha256": "1859b653c1a33fd7b7f6e84e0fbeb36a3e4de9f4a5dbc0771dff4242a5e3802b",
+      "sourceBoard": "art-source/assessment.png",
+      "sourceBoardSha256": "c7b596b1d452b44f01c623df0033dcbf0877a6729f7045ed07b17cbb03c807f7",
+      "sourceCrop": [
+        426,
+        844,
+        828,
+        1246
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "quiz-cup-on-table",
+      "path": "assets/quiz-cup-on-table.png",
+      "sha256": "02842b5c407110b0d07e15f8c44cd79e591fa66e6ad0ca8b6ebc9b4ec7e4bdf6",
+      "sourceBoard": "art-source/assessment.png",
+      "sourceBoardSha256": "c7b596b1d452b44f01c623df0033dcbf0877a6729f7045ed07b17cbb03c807f7",
+      "sourceCrop": [
+        844,
+        844,
+        1246,
+        1246
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "story-road",
+      "path": "assets/story-road.png",
+      "sha256": "923b7db348708b57e34cd0810c2eec80953b5134df842729fa07442ce92a6202",
+      "sourceBoard": "art-source/play-art.png",
+      "sourceBoardSha256": "4fea57264acfb09d9b9428c916e95f41a822be6d5b9c69a077ca8f7d231518c2",
+      "sourceCrop": [
+        8,
+        8,
+        410,
+        410
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "school-desk-background",
+      "path": "assets/school-desk-background.png",
+      "sha256": "65241300748405b95dc02f45e85f4d2113d0b75357cbd98ce9f30814905c6ca5",
+      "sourceBoard": "art-source/play-art.png",
+      "sourceBoardSha256": "4fea57264acfb09d9b9428c916e95f41a822be6d5b9c69a077ca8f7d231518c2",
+      "sourceCrop": [
+        426,
+        8,
+        828,
+        410
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "letter-rover",
+      "path": "assets/letter-rover.png",
+      "sha256": "135c8e5217424f4dfaeae998ec1b88566f83945e1bc7842e36120b0a49e3d46b",
+      "sourceBoard": "art-source/play-art.png",
+      "sourceBoardSha256": "4fea57264acfb09d9b9428c916e95f41a822be6d5b9c69a077ca8f7d231518c2",
+      "sourceCrop": [
+        844,
+        8,
+        1246,
+        410
+      ],
+      "horizontalMirror": true,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "letter-rover-move",
+      "path": "assets/letter-rover-move.png",
+      "sha256": "6b84a594a244d05b15b197a0d358045fe1648eef1f819beae60ebf2afacb078c",
+      "sourceBoard": "art-source/play-art.png",
+      "sourceBoardSha256": "4fea57264acfb09d9b9428c916e95f41a822be6d5b9c69a077ca8f7d231518c2",
+      "sourceCrop": [
+        8,
+        426,
+        410,
+        828
+      ],
+      "horizontalMirror": true,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "letter-sticker",
+      "path": "assets/letter-sticker.png",
+      "sha256": "0efc488f9ec823047ae39cd512d54411f36e7da2108fad578bfb3acfc43b3688",
+      "sourceBoard": "art-source/play-art.png",
+      "sourceBoardSha256": "4fea57264acfb09d9b9428c916e95f41a822be6d5b9c69a077ca8f7d231518c2",
+      "sourceCrop": [
+        426,
+        426,
+        828,
+        828
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "dock-reading",
+      "path": "assets/dock-reading.png",
+      "sha256": "82c239abf486cba7230df1355cb2c49fa9d73b59490fe9a83cdbc3fa5e13e5ee",
+      "sourceBoard": "art-source/play-art.png",
+      "sourceBoardSha256": "4fea57264acfb09d9b9428c916e95f41a822be6d5b9c69a077ca8f7d231518c2",
+      "sourceCrop": [
+        844,
+        426,
+        1246,
+        828
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "dock-writing",
+      "path": "assets/dock-writing.png",
+      "sha256": "2ca19010fd91991608c35d074e7d2f4665e18e8b0fe06c64d97dbc069cd219d8",
+      "sourceBoard": "art-source/play-art.png",
+      "sourceBoardSha256": "4fea57264acfb09d9b9428c916e95f41a822be6d5b9c69a077ca8f7d231518c2",
+      "sourceCrop": [
+        8,
+        844,
+        410,
+        1246
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "school-write-library",
+      "path": "assets/school-write-library.png",
+      "sha256": "617bc81d17f5f9bc2a61c2ca9d973c851d7ac9c964ee0a82f50dc219da49e503",
+      "sourceBoard": "art-source/play-art.png",
+      "sourceBoardSha256": "4fea57264acfb09d9b9428c916e95f41a822be6d5b9c69a077ca8f7d231518c2",
+      "sourceCrop": [
+        426,
+        844,
+        828,
+        1246
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    },
+    {
+      "key": "school-read-window",
+      "path": "assets/school-read-window.png",
+      "sha256": "37b4cee126823d83865afe8795552c2a2fb5ea5dfb565ae1438b93783c93a110",
+      "sourceBoard": "art-source/play-art.png",
+      "sourceBoardSha256": "4fea57264acfb09d9b9428c916e95f41a822be6d5b9c69a077ca8f7d231518c2",
+      "sourceCrop": [
+        844,
+        844,
+        1246,
+        1246
+      ],
+      "horizontalMirror": false,
+      "review": "以小于等于800px的缩略图核对，图中动作/教材教学用途明确，实际640px运行待验。"
+    }
+  ]
+}

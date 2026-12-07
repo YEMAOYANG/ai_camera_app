@@ -1,0 +1,11 @@
+.lesson-overlay{position:absolute;pointer-events:none;z-index:3}.lesson-overlay[hidden]{display:none!important}.ticket-anchor{left:253px;top:474px;width:774px;height:110px;border-radius:12px}.delivery-direction{left:274px;top:86px;width:730px;height:48px;border-radius:20px;background:#fff8e9}.delivery-direction svg{width:100%;height:100%}.cargo-panel{left:1060px;top:350px;width:200px;height:195px;border:5px solid #d58c27;border-radius:22px;background:#fff6dc;display:grid;place-items:center}.cargo-panel img{width:170px;height:164px;object-fit:contain}.arc-controls{left:10px;right:10px;bottom:0;height:calc(48px / var(--k));gap:calc(5px / var(--k))}.arc-pad{gap:calc(5px / var(--k))}.arc-key{width:calc(48px / var(--k));height:calc(48px / var(--k));min-width:0;border-radius:calc(10px / var(--k));font-size:calc(23px / var(--k));border-width:calc(2px / var(--k));flex-shrink:0}.arc-key[data-arc-input=action]{min-width:calc(48px / var(--k))}.arc-score{left:12px;right:auto;top:16px}.arc-route{right:14px;left:auto;top:18px}#ready .card{padding:24px 44px}#ready .pic{height:240px;width:426px}#ready h1{font-size:48px}#ready p{font-size:28px}
+
+.recipient-anchor{display:none}
+.ticket-anchor.native-ordinal-view,.recipient-anchor.native-ordinal-view{display:flex;z-index:6;padding:7px 1px 1px;gap:2px;background:#fff7e8;border:1px solid #426654;border-radius:5px}
+.station-window{display:none;place-items:center;flex:1;min-width:0;height:100%;overflow:hidden;border:1px solid #ddcfad;border-radius:3px;background:#fffdf5}
+.native-ordinal-view .station-window{display:grid}
+.station-window img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;padding:1px}
+.station-window[data-target=true]{background:#ffcf66;border-color:#b17a13}
+.delivery-direction.native-ordinal-view{z-index:7;background:transparent;border-radius:0}
+.cargo-panel.native-ordinal-view{z-index:6;border-width:2px;border-radius:6px}
+.cargo-panel.native-ordinal-view img{width:100%;height:100%;object-fit:contain;padding:3px}

@@ -75,6 +75,31 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(receipt['viewports'], ['640x360'])
         self.assertTrue(any(issue['code'] == 'audit_receipt_missing_viewport' for issue in check_classroom(BODY, receipt=receipt)))
 
+    def test_chrome_profiles_are_private_per_audit_and_removed_after_timeout(self):
+        good = {'errors': [], 'problems': [], 'missingTargets': []}
+        profiles = []
+        with tempfile.TemporaryDirectory() as directory:
+            workspace = Path(directory).resolve()
+
+            def fake(args, timeout):
+                if '--version' in args:
+                    return 0, 'Chrome', ''
+                profile = Path(next(arg.partition('=')[2] for arg in args if arg.startswith('--user-data-dir=')))
+                self.assertEqual(profile.parent.parent, workspace)
+                self.assertEqual(profile.parent.stat().st_mode & 0o077, 0)
+                profile.mkdir()
+                (profile / 'Preferences').write_text('{}', encoding='utf-8')
+                profiles.append(profile)
+                if len(profiles) == 2:
+                    raise subprocess.TimeoutExpired(args, timeout)
+                return 0, dump(good), ''
+
+            for expected in (True, False):
+                result = audit_body(BODY, directory, viewports=['640x360'], run_chrome=fake, work_dir=workspace)
+                self.assertEqual(result['ok'], expected)
+                self.assertFalse(profiles[-1].parent.exists())
+            self.assertNotEqual(*profiles)
+
     def test_overlay_and_visibility_checks(self):
         tools = Path(__file__).resolve().parents[1]
         script = (tools / 'audit_inject.js').read_text(encoding='utf-8')

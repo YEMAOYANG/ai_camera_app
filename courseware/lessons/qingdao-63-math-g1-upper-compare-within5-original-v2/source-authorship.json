@@ -1,0 +1,396 @@
+{
+  "authorModel": "gpt-6.2-sol",
+  "role": "original_v1_author",
+  "effort": "low",
+  "reasoningEffort": null,
+  "trace": {
+    "path": "/Users/sqcopenclaw/.codex/sessions/2026/11/30/rollout-2026-11-30T15-51-52-01a22b70-58c2-7f62-af7f-dbff26ee02a7.jsonl",
+    "turnId": "01a245d6-a591-7c03-b0a4-98283b7a4e58",
+    "lessonWritingCallId": "call_3e0127aa2dcf4a72a9ac5b2e87a3b8bf"
+  },
+  "draft": {
+    "path": "output/courseware-lessons/qingdao-63-math-g1-upper-compare-within5/original-v1/prevoice-v1-registered/draft.json",
+    "sha256": "be049a2b0b33edd8718199b969505ba8d5bf1bd27439f1284b601257e1e2a959"
+  },
+  "sourceFiles": [
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/art-source/first-round-bound-compositions.json",
+      "sha256": "79cc55448755bf0f2dc7f54931d7d90cb38a5bec444c7af7961da664839142dc"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/art-source/first-round-crops.json",
+      "sha256": "7088a86ee14615d90396a0c6ab387e8888197e533a1760a12d4b08406ea36006"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/art-source/imagegen-v1-first-only-plan.json",
+      "sha256": "f42b2a1207fbc19d3860ca9da3538f66b0353c86712758d5beb2e66850d4381a"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/art-source/observatory-scenes.intent.json",
+      "sha256": "2ac262018881e4ff87aebda98f11cca32396c3dfe752e07c4b64973c591612dd"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/art-source/observatory-scenes.original.png",
+      "sha256": "dfa2785196217506cd6b8ab747b7afa80e978abe338b38b965f1ac5e49c06942"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/art-source/observatory-scenes.result.json",
+      "sha256": "b695501df064b41e81edb7d4cf928159a1945e9b8c78f3e341b943b483d30af9"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/art-source/observe-cutouts.intent.json",
+      "sha256": "9a436604fd9c11409dccfa3acf1dc38d1d74b41b41a7613b9a7801e142b8d12c"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/art-source/observe-cutouts.original.png",
+      "sha256": "526b6bc99b6e1f2d08bc6c90cab7a16f4b189f5c24d08d2540f03167cc62be7c"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/art-source/observe-cutouts.result.json",
+      "sha256": "8f9b126271d7d5b3ebbe570e05c8e4596ce16979314a33a465f6fd734de2cb7f"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/art-source/retained-crop-renderer.py",
+      "sha256": "c1f98bb5b1a73ce738e30f99565a3191808bdcb8ecffb2ec525b7e6da1a2c8c4"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/asset-art-reuse.json",
+      "sha256": "4079f750fb73c3cd6936b038448de83402d991bae6e29e07ce76045dd3144068"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/asset-source/original-cover-provenance/snake/cut_boards.py",
+      "sha256": "194180826eaf351a000d86499e61b185396515248728e00fd2dbbc938f8e790b"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/asset-source/original-cover-provenance/snake/harvest-role-and-extra-sprites.png",
+      "sha256": "196c697b8bc397b3208a7039b2c06be3ffaa0cb464afe7c85b1b1ec7799ba723"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/asset-source/original-cover-provenance/snake/harvest-scenes-and-stages.png",
+      "sha256": "b0748d4fb18df719d67dca4f016e7ea5a0df39844e34bd8d17b0bcfa144b9542"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/asset-source/original-cover-provenance/snake/imagegen-prompts-r2.json",
+      "sha256": "23b037b8ca47f7d104f0e25caeef4024ac7f85acb963fcbe0c16baa393b1605f"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/asset-source/original-cover-provenance/snake/imagegen-receipts.json",
+      "sha256": "ad35e2d65248e2e34c26068ac2c290225f477d0cf7aecd89ea39c0a8d545f195"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/five-against-three.png",
+      "sha256": "ea7f095f1808539d131b65e7573dbfdbb5a3ed839bf216796ffbb9a5703f1a51"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/four-greater-two.png",
+      "sha256": "51b489c3cf9e5e034bfa3db25b633a6b25f8b794ae8d0bb69aaee48db80d9f55"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/garden-snake.png",
+      "sha256": "988cbdfb76d53e0f2b0035471d859e30ff72b2f3edf16a001df4240d98323ac5"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/home-compare.png",
+      "sha256": "69901265488400abab007a5844559aefd955f2fe84fd3eb64bf60bad5842ef60"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/line-up.png",
+      "sha256": "07232beb517560e4fe71438a95a1ec66092f8fe3e17fe6f3d704737092a7ff79"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/marble-background.png",
+      "sha256": "2f285fe9c0f90a3d3c98ba2d379178d7b905f6dba5980481c2eab79bd693dd28"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/marble-cover.png",
+      "sha256": "f5f93fb297d501f26a78f2ce6c0a50992ee559fca62c4a8535777aaf28b0317f"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/marble-sprite.png",
+      "sha256": "9fffb23052add78ec99fbc74fdff54a68b4a7c0740fa16e9fbfca98284eb8d64"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/one-and-two-less-than-three.png",
+      "sha256": "9628e87add533d71f87bc002fc3907571b322022776e559a9f482ae5e27e3bf2"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/pairs-all-filled.png",
+      "sha256": "ff487424794a75f0ab3c8760c8ac8769a6a22ed16c6d59ce326524e5e3b93265"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/quiz-capacity-task.png",
+      "sha256": "0265c43ae365726ede266c72da5c6e4b2af0f88df8c95aa534ea5bcf9a55a6c7"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/quiz-equal-22.png",
+      "sha256": "1f0c77504d0bb27e3fe4f80cb34e7ef4654c43712eb9c3d42e8b0cf729708534"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/quiz-equal-24.png",
+      "sha256": "29009cd888112e46bd92ad6f4847183b6075c3468aa5e91b43953210562deeae"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/quiz-equal-52.png",
+      "sha256": "96d6864728f1c3f781442fce66a7ca2d851efba694ec7391a1ddc52f8365f536"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/quiz-limit-12.png",
+      "sha256": "bff3d64ff6914734c54af05669fad4980650f0101df62a8dd1eba1dc1316416a"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/quiz-limit-15.png",
+      "sha256": "7b5896811437f9aafc15f7ec6e3f24af6ca7e6d4d0d540bd69126bc304d09e35"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/quiz-limit-34.png",
+      "sha256": "d92275e7def7b659c27a725bbb4d0c56e9d6bdc13fe15085e4cd1c031a3037ea"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/quiz-limit.png",
+      "sha256": "8853b19109096567bdef04461967ba56a28fb65d5b7737fedba1cb39706d03c2"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/quiz-pair-task.png",
+      "sha256": "169f6e7a3b43f08a75596848c7187e729eb9a520f1e54147db0b6828213419b0"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/quiz-reverse.png",
+      "sha256": "cd07fa43837e0fe261d1fefc1e47a2b8978f03a9ed34ab2a84942cd25e0655b3"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/quiz-slot-25.png",
+      "sha256": "e7ab0102d39be33da892e40808998a0cce7aa0f817e25e405c2d03be1c4fc90e"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/quiz-slot-33.png",
+      "sha256": "ff70c9bff02028c6f5011cfd018a2673b39f789e52ed79c03731ef6521095e91"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/quiz-slot-53.png",
+      "sha256": "f4c491b622eea76b9792b2756669336c102cbe1159a58d956d13cbc08f1851f9"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/quiz-stamp.png",
+      "sha256": "2928a4c928194252c43d8a298677c3c6563489769aaa48291086f126d4ed7b4f"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/shot-13.png",
+      "sha256": "eed4cc38c939377ca62ab019bcb5355d22b60a76fed4fc62fb69c9302fbb8290"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/shot-21.png",
+      "sha256": "6f0f4a85cac4f2097bf9fbad1635cbd7b896d45f19cf311f262c70bc06ddcc81"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/shot-22.png",
+      "sha256": "5ce4ed4730ac8583cc70e9f46fac88f3c0167a71e6c9ade11b15c4796671d932"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/shot-25.png",
+      "sha256": "a28054bcce8241b5ddf4e9ccc51b6baaa9a277ac2eeff8a2bc0d560a84746d05"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/shot-31.png",
+      "sha256": "4bfda91e25b117a699f00be5f6b7e1e1577616c3b3f5eb6ff17660b72dd7a670"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/shot-44.png",
+      "sha256": "fa1d5636afaa190c9241fc75b3f52a4b206e82db47bce56ad5603b8588ab41e2"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/shot-53.png",
+      "sha256": "eb6b695d0a3d1b416f82aafc67d6d6fb95ce8b226b412b3859bae2be5cf6f9a0"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/sign-equal.png",
+      "sha256": "1f5016e75ad55d03f5ab0259415b74e0e43d9fc569b688315778092adfd6dca3"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/sign-greater.png",
+      "sha256": "b8fba3fe9bd7c87da5a0b68211ebaecfa5779b08cf6e08e6279dba36b6405924"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/sign-less.png",
+      "sha256": "23bfe2026cbaa8486dd8742089b144bdca7758706cc3d1c48591a5ca7e71bf48"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/slot-results.png",
+      "sha256": "aede0ed9b3e67b240d3aed41855d25a59c4930964bc7f1a64288bad75e6be84d"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/slots-alone.png",
+      "sha256": "7a1fb781a9315a838235c265664b834f306fb4f3625f6dc2ca94e1d102b0f61e"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/snake-stage.png",
+      "sha256": "7dd04a3b6a92c4858e1ba1efdef6e07528299043dc100263433ed43e5a08ee7e"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/spread-same-counts.png",
+      "sha256": "ebd90efe44cba0a9a402054093026cf37713360e45b1e3eb0e72ad7b6b38f61e"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/three-against-three.png",
+      "sha256": "25ea3e2ee28d34f5770222c8a79d4f85e1fba3ead32750e6c3d09b4657b6e569"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/two-less-four.png",
+      "sha256": "8ef36119a48d3c8d39a91f225f8ea4f09e462ef1f9cab7e261fb39a38c208774"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/two-less-than-three.png",
+      "sha256": "0a560f58cae3a19e337987b9a99307cace651d050b9717c2c36188422669d797"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/write-equal.png",
+      "sha256": "8d7ff51e1392aff039e5aafb242c6aefc0e97c5fd110f38f8770fca3d8cdd7d5"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/write-greater.png",
+      "sha256": "1ddacbaa38ecf76dec4e494523cea8df83a34aefa3e527b0c535d94c6fac939f"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/assets/write-less.png",
+      "sha256": "360a6b0648e484b62f41c7015abb63158c92ca13e78a4de283203ae33cba8303"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/brief.json",
+      "sha256": "9bbac738bda38ac0acf954406095a611b5a805bde90501f68f725ca488429ebc"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/comparison_diagrams.py",
+      "sha256": "f92ebd0bc6b31386b97a33ea5f585490470c03a5c20b261d1cfbee20e5d34f1c"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/lesson.json",
+      "sha256": "f7876a1badb0a7eac58e7baa4103a2854ea1cc8c1ae438cf7a1f15d1d05a26a4"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/official-notes.json",
+      "sha256": "1452254b55e33cc5d6560c6ff4a74547524b1312edecda20c90c701a89f0ec83"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/pages/shoot-relation.html",
+      "sha256": "ccb063e5f09098310f52f41c1ca04c75878cc990ee1ff7aa43bb9347b475ce7a"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/pages/shoot-relation.js",
+      "sha256": "038b090d79e410d2382e5068d02504cda8163d093319ab94cb06f38eb57526cb"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/pages/snake-compare.html",
+      "sha256": "ccb063e5f09098310f52f41c1ca04c75878cc990ee1ff7aa43bb9347b475ce7a"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/pages/snake-compare.js",
+      "sha256": "c29e5bdcde93df07ce6b1333db423cb1c99d207cb5bdf6b5b522242682e63be1"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/strict-illustration-sources.json",
+      "sha256": "0a001e158af31e6f1a32fc434565bad5b331fbc3a63312824a6e67ab7bfdda17"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/marble-card-dot-1.png",
+      "sha256": "c88abf893ac03f392cbb64b47ab2d184693a81659fdcab54aec353f9a9f61cd1"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/marble-card-dot-2.png",
+      "sha256": "08466824adfbf732d8adf2e774bc0693506e4d40f17ab3d8fa6510a5a144a126"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/marble-card-dot-3.png",
+      "sha256": "51496a32e4e94aca93341348fe4e2a454e0257ebabfbc9ff7b0aecb62e63c9db"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/marble-card-dot-4.png",
+      "sha256": "80f576a7241e671f7c5093e965a325790f4e7ab95e5f59c97d58134117675a6c"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/marble-equal-bottom.png",
+      "sha256": "9c899810fbd2a59d9bb8f2a79b8bd28ffcad3adf92e32edf9827bf4fe16298fa"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/marble-equal-top.png",
+      "sha256": "97d5838c4e658ecebb9d5b9c7701f0d8b5fa4c6a0695a70e5a2ce0c14381000a"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/marble-matched-card-dot-1.png",
+      "sha256": "f37da642b8bf795734bb783933f1d665d38abc3f18e47d667f36db3d94acff98"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/marble-matched-card-dot-2.png",
+      "sha256": "e2b9c8145c19fa30bb1d7ad35921646dec2f3d7e8ff3bc7ded4f37864a48321b"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/marble-matched-card-dot-3.png",
+      "sha256": "40080e9473f1888b92ff4d240606aa6128ebb6595d2d4695f4d9aeffce3c7c6e"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/marble-matched-card-dot-4.png",
+      "sha256": "59158a028b5813e2b9d16370f2eac94b08024256112abbbaf246bb29fac5066d"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/marble-matched-less.png",
+      "sha256": "fce075652a04678db6d11079f62a142cf388efdb6437dd76ad48a0f294310031"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/marble-symbol-greater.png",
+      "sha256": "ab05db1da5c54179f59133c489d51520400798d060ed110be1061646ae2299b8"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/marble-symbol-less.png",
+      "sha256": "fce075652a04678db6d11079f62a142cf388efdb6437dd76ad48a0f294310031"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/sign-equal-lower-stroke.png",
+      "sha256": "c8ff5142ab8a3aa6f28d1cc5812cd35e86ad11aadfa824f071ba5228491a3247"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/sign-equal-upper-stroke.png",
+      "sha256": "81b52b89d39c4b1bf408e2e9bf409b08621646b7755257cbe12e2a135463fbce"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/sign-greater-left-half.png",
+      "sha256": "ea250ab2d93401327e8c6ddf6d621de77fbe2c631792fc4ab028b000dc3083cd"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/sign-less-left-half.png",
+      "sha256": "8f1d0313875694be65e2baf7f8f2bda4dee6c28befac9e9dafd7c431f4e94b9d"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/snake-candidate-four.png",
+      "sha256": "fa5df05f26831ba7b149e79eb6b92cc0294412d0094dd6d9c8bc8dcdb7b6aa22"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/snake-reference-two.png",
+      "sha256": "0182b2a0fb3b3fbe68d70f41be9fc1b2a5b202db44393b508376e28d40ed406f"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/snake-relation-greater.png",
+      "sha256": "e1f472ce5dedd4d3fbc2414bd6675064869c8489a646be2c9dfd07ca3e96aa72"
+    },
+    {
+      "path": "courseware/lessons/qingdao-63-math-g1-upper-compare-within5-original-v1/visual-baselines/snake-result-new-reference.png",
+      "sha256": "7eee6c19a6d5690e76f029ad0efe799f0f770790298a23fc9982683a13ab47e9"
+    }
+  ],
+  "priorPreflightCandidateAuthorship": {
+    "path": "output/courseware-lessons/qingdao-63-math-g1-upper-compare-within5/original-v1/prevoice-current/source-authorship-original-no-send-candidate.json",
+    "sha256": "85aa9225a98a1ed337f3d7559db75ab4d46f022b42f36cc9fce41c2f5c9305ca"
+  },
+  "pixelRegistration": {
+    "priorAuthorship": {
+      "path": "output/courseware-lessons/qingdao-63-math-g1-upper-compare-within5/original-v1/prevoice-review-ready/source-authorship-before-pixel-registration.json",
+      "sha256": "9f08cf6f1b2878743a448e69db713e3f0a744dff9087f491e893bbaeee510bff"
+    },
+    "priorBrief": {
+      "path": "output/courseware-lessons/qingdao-63-math-g1-upper-compare-within5/original-v1/prevoice-review-ready/brief-before-pixel-registration.json",
+      "sha256": "d74a526e8114c3b31a578775037d0c30e718e1893eaac839b1a83955ef7e0388"
+    },
+    "publishedSourceDraftBytesUnchanged": true,
+    "baselineMeasurements": {
+      "path": "output/courseware-lessons/qingdao-63-math-g1-upper-compare-within5/original-v1/visual-baseline-candidate/proposed-metadata.json",
+      "sha256": "788c7ef4f6fa9f3c6addf05df0bf3889b999ea02d2419e5a821d291cbee8fe70"
+    }
+  }
+}

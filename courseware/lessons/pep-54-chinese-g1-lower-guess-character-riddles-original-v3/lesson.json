@@ -1,0 +1,1507 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "猜字谜",
+  "description": "从方位、部件和字义交叉验证字谜。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8C",
+      "persona": "领孩子用图、位序和词义核对部件，在纸上练字。"
+    }
+  },
+  "images": {
+    "autumn-clue-board": {
+      "file": "assets/autumn-clue-board.png"
+    },
+    "he-fire-autumn": {
+      "file": "assets/he-fire-autumn.png"
+    },
+    "qing-family-board": {
+      "file": "assets/qing-family-board.png"
+    },
+    "four-new-uses": {
+      "file": "assets/four-new-uses.png"
+    },
+    "depot-start": {
+      "file": "assets/depot-start.png"
+    },
+    "marbles-start": {
+      "file": "assets/marbles-start.png"
+    },
+    "recognize-four-a": {
+      "file": "assets/recognize-four-a.png"
+    },
+    "recognize-four-b": {
+      "file": "assets/recognize-four-b.png"
+    },
+    "recognize-four-c": {
+      "file": "assets/recognize-four-c.png"
+    },
+    "write-zi-hong-dong-board": {
+      "file": "assets/write-zi-hong-dong-board.png"
+    },
+    "write-wan-wu-ming-board": {
+      "file": "assets/write-wan-wu-ming-board.png"
+    },
+    "q1-a": {
+      "file": "assets/q1-a.png"
+    },
+    "q1-b": {
+      "file": "assets/q1-b.png"
+    },
+    "q1-c": {
+      "file": "assets/q1-c.png"
+    },
+    "q2-a": {
+      "file": "assets/q2-a.png"
+    },
+    "q2-b": {
+      "file": "assets/q2-b.png"
+    },
+    "q2-c": {
+      "file": "assets/q2-c.png"
+    },
+    "q3-a": {
+      "file": "assets/q3-a.png"
+    },
+    "q3-b": {
+      "file": "assets/q3-b.png"
+    },
+    "q3-c": {
+      "file": "assets/q3-c.png"
+    },
+    "q4-a": {
+      "file": "assets/q4-a.png"
+    },
+    "q4-b": {
+      "file": "assets/q4-b.png"
+    },
+    "q4-c": {
+      "file": "assets/q4-c.png"
+    },
+    "make-riddle-board": {
+      "file": "assets/make-riddle-board.png"
+    },
+    "marbles-backdrop": {
+      "file": "assets/marbles-backdrop.png"
+    },
+    "stage-sticker": {
+      "file": "assets/stage-sticker.png"
+    },
+    "marble-request": {
+      "file": "assets/marble-request.png"
+    },
+    "marble-feeling": {
+      "file": "assets/marble-feeling.png"
+    },
+    "marble-sun": {
+      "file": "assets/marble-sun.png"
+    },
+    "marble-water": {
+      "file": "assets/marble-water.png"
+    },
+    "qing-diagram": {
+      "file": "assets/qing-diagram.png"
+    },
+    "wood-diagram": {
+      "file": "assets/wood-diagram.png"
+    },
+    "ke-diagram": {
+      "file": "assets/ke-diagram.png"
+    },
+    "moon-diagram": {
+      "file": "assets/moon-diagram.png"
+    },
+    "depot-backdrop": {
+      "file": "assets/depot-backdrop.png"
+    },
+    "riddle-cart": {
+      "file": "assets/riddle-cart.png"
+    },
+    "rain-seedling": {
+      "file": "assets/rain-seedling.png"
+    },
+    "quenched-fire": {
+      "file": "assets/quenched-fire.png"
+    },
+    "rest-person": {
+      "file": "assets/rest-person.png"
+    },
+    "rest-tree": {
+      "file": "assets/rest-tree.png"
+    },
+    "sun-diagram": {
+      "file": "assets/sun-diagram.png"
+    },
+    "context-request-photo": {
+      "file": "assets/context-request-photo.png"
+    },
+    "context-feeling-photo": {
+      "file": "assets/context-feeling-photo.png"
+    },
+    "context-sun-photo": {
+      "file": "assets/context-sun-photo.png"
+    },
+    "context-water-photo": {
+      "file": "assets/context-water-photo.png"
+    },
+    "quiz-sun-context": {
+      "file": "assets/quiz-sun-context.png"
+    },
+    "quiz-cool-context": {
+      "file": "assets/quiz-cool-context.png"
+    },
+    "make-riddle-demo": {
+      "file": "assets/make-riddle-demo.png"
+    },
+    "he-fire-autumn-season": {
+      "file": "assets/he-fire-autumn-season.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "find-the-two-clues",
+      "title": "先找位置，再找线索",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "先找位置，再找线索",
+        "picture": "autumn-clue-board",
+        "points": [
+          "左",
+          "右",
+          "禾",
+          "火"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                18,
+                100,
+                566,
+                446
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                610,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-2": {
+              "box": [
+                791,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-3": {
+              "box": [
+                610,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-4": {
+              "box": [
+                791,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "picture"
+        },
+        {
+          "say": "工作台上有两张线索画。一边是雨中的禾苗，一边是被水浇小的火。"
+        },
+        {
+          "say": "草也是绿的，别只凭颜色猜。还有一条线索，想到的是凉风。"
+        },
+        {
+          "laser": "point-1"
+        },
+        {
+          "say": "先找方位。雨中的禾苗在左边，站在左格的部件得合这个线索。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "say": "再看右边。火碰到水会变小，右格就该留给火。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "say": "左边放禾。看禾的这一撇和这一捺，和右边的火长得不一样。"
+        },
+        {
+          "laser": "point-4"
+        },
+        {
+          "say": "右边放火。两边都说得通，才把它们并在一起猜。"
+        }
+      ]
+    },
+    {
+      "key": "check-the-autumn-answer",
+      "title": "禾和火放到哪边",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "禾和火放到哪边",
+        "picture": "he-fire-autumn-season",
+        "points": [
+          "禾",
+          "火",
+          "秋",
+          "秋天"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                18,
+                100,
+                566,
+                446
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                610,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-2": {
+              "box": [
+                791,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-3": {
+              "box": [
+                610,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-4": {
+              "box": [
+                791,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "picture"
+        },
+        {
+          "say": "同一张组字图，左格是禾，右格是火。先用手在空中指两个位置。"
+        },
+        {
+          "say": "如果把火放左边、把禾放右边，两块虽然没少，位置就不对了。"
+        },
+        {
+          "laser": "point-1"
+        },
+        {
+          "say": "禾合雨里长的线索，认准它在合成字的左半边。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "say": "火合遇水会弱的线索，认准它在右半边。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "say": "禾在左，火在右，合起来是秋。再从秋字里找回这两部分。"
+        },
+        {
+          "laser": "point-4"
+        },
+        {
+          "say": "秋天的风常带来凉意。合成秋，季节这条线索也对上了。"
+        }
+      ]
+    },
+    {
+      "key": "find-qing-in-four",
+      "title": "哪一块在四个字里都在",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "哪一块在四个字里都在",
+        "picture": "qing-family-board",
+        "points": [
+          "请",
+          "情",
+          "晴",
+          "清"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                18,
+                100,
+                566,
+                446
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                610,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-2": {
+              "box": [
+                791,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-3": {
+              "box": [
+                610,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-4": {
+              "box": [
+                791,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "picture"
+        },
+        {
+          "say": "四格画的是同学开口请人、心里有感受、太阳露面、水能看清。"
+        },
+        {
+          "say": "先听四个意思，再看四个字有没有一块相同。相同的部分不一定在左边。"
+        },
+        {
+          "laser": "point-1"
+        },
+        {
+          "say": "开口请人帮忙，用到话。请的左边是言字旁，右边留着青。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "say": "心里感动，有了心情。情的左边是竖心旁，右边也是青。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "say": "太阳出来，天气放晴。晴的左边是日，右边还是青。"
+        },
+        {
+          "laser": "point-4"
+        },
+        {
+          "say": "水很清，眼睛能看进去。清的左边是三点水。四个字的右边都是青，谜就能猜出来。"
+        }
+      ]
+    },
+    {
+      "key": "use-the-meaning",
+      "title": "换一块，意思也会变",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "换一块，意思也会变",
+        "picture": "four-new-uses",
+        "points": [
+          "讠",
+          "忄",
+          "日",
+          "氵"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                18,
+                100,
+                566,
+                446
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                610,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-2": {
+              "box": [
+                791,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-3": {
+              "box": [
+                610,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-4": {
+              "box": [
+                791,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "picture"
+        },
+        {
+          "say": "四张新画还没放字。右边的青固定住，选哪块放左边，要看这件事在说什么。"
+        },
+        {
+          "say": "左边的孩子开口问，右边的孩子拿着书。先听开口问的意思。"
+        },
+        {
+          "laser": "point-1"
+        },
+        {
+          "say": "说话的线索选言字旁，放在青左边，就得到请。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "say": "朋友不开心，我们想起他的心情。要从心里找线索，选竖心旁。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "say": "写天气日记，看见外面有太阳。青旁边放日，得到晴。"
+        },
+        {
+          "laser": "point-4"
+        },
+        {
+          "say": "透过水看见石子，线索在水。换成三点水，青没有挪，字变成清。"
+        }
+      ]
+    },
+    {
+      "type": "interactive",
+      "key": "riddle-depot",
+      "title": "按线索送部件",
+      "page": "riddle-depot",
+      "widgetType": "game",
+      "startImage": "depot-start",
+      "script": [
+        {
+          "say": "先听哪一边要哪块，再推动部件卡。别把两边对调。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#depot-left-slot"
+        },
+        {
+          "say": "左格旁的雨苗说明左边要禾。右格还有另一条线索。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "禾牌要送到左格。别把火往这个格里推。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "车顶住部件卡才能推。看我只把禾送进左格。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "禾已经放进左格，右格还没放。等车和卡回到起点，你用两条线索把这一个字放完整。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "轮到你了。先看部件卡，再看空格的线索。两块都放好才看合出来的字。"
+        },
+        {
+          "say": "雨苗找禾，遇水变弱找火。要留意左右。"
+        },
+        {
+          "say": "靠在树旁歇一歇。人的部件和木，按左右分别入位。"
+        },
+        {
+          "say": "找两个字形位置。日送左格，月送右格，再看合出来的字。"
+        },
+        {
+          "say": "先停一下。看看手里这块合不合这个空格的图。"
+        },
+        {
+          "say": "先把车绕到部件卡另一侧，再向合适的格推。"
+        },
+        {
+          "say": "这一关的部件都放好了。看看它们各在什么位置。"
+        }
+      ],
+      "gameAudio": {
+        "goal-1": "riddle-depot-13",
+        "goal-2": "riddle-depot-14",
+        "goal-3": "riddle-depot-15",
+        "hint": "riddle-depot-16",
+        "help": "riddle-depot-17",
+        "praise": "riddle-depot-18"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "type": "interactive",
+      "key": "qing-marbles",
+      "title": "让偏旁碰到正确的部件",
+      "page": "qing-marbles",
+      "widgetType": "game",
+      "startImage": "marbles-start",
+      "script": [
+        {
+          "say": "听完这一步的意思，先对准能合出这个字的字块，再发射。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "这一幕是开口请同学帮个忙。弹珠带的是言字旁，准备合成请。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "找开口请人帮忙的那张牌。青接在言字旁右边，就能组成请。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "先用左右按钮把弹珠口对准，再按发射。我只合这一个字。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才碰到了青。结果卡里言字旁在左、青在右，合起来是请。等弹珠回到开头，再换你。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先照着老师练第一颗。下一颗换了线索，再自己选。"
+        },
+        {
+          "say": "听好这一次的意思，看弹珠上带了哪块。"
+        },
+        {
+          "say": "先看左边是哪块，再挑合起来符合画中意思的右块。"
+        },
+        {
+          "say": "把图的线索和字的左右两半都核一下，再发射。"
+        },
+        {
+          "say": "没有合成这次要找的字。先重听，想想这个图说什么。"
+        },
+        {
+          "say": "想好要找的右半，再看弹珠口是不是对着它。"
+        },
+        {
+          "say": "这一关的组字卡完成了。挑一张说说为什么选这两块。"
+        },
+        {
+          "say": "先跟老师做过的路线试一颗：找开口问伙伴的图。"
+        },
+        {
+          "say": "这回是心里很感动，找有人安慰朋友的右部。"
+        },
+        {
+          "say": "这回云散了，太阳出来。找太阳露出来的右部。"
+        },
+        {
+          "say": "看进水里还能认出底下的石头。找水清的画。"
+        },
+        {
+          "say": "一个人靠在树旁歇一歇。找跟这个情形合得上的右半。"
+        },
+        {
+          "say": "这回说的是河流。找水边配上去能成河的右部。"
+        },
+        {
+          "say": "白天和夜晚都有光亮。找跟左边合起来能表示明亮的右半。"
+        }
+      ],
+      "gameAudio": {
+        "goal-1": "qing-marbles-13",
+        "goal-2": "qing-marbles-14",
+        "goal-3": "qing-marbles-15",
+        "hint": "qing-marbles-16",
+        "help": "qing-marbles-17",
+        "praise": "qing-marbles-18",
+        "request": "qing-marbles-19",
+        "feeling": "qing-marbles-20",
+        "sun": "qing-marbles-21",
+        "water": "qing-marbles-22",
+        "rest": "qing-marbles-23",
+        "river": "qing-marbles-24",
+        "bright": "qing-marbles-25"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "recognize-location-words",
+      "title": "把常用字带进一句话",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "把常用字带进一句话",
+        "picture": "recognize-four-a",
+        "points": [
+          "猜",
+          "边",
+          "凉",
+          "喜欢"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                18,
+                100,
+                566,
+                446
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                610,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-2": {
+              "box": [
+                791,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-3": {
+              "box": [
+                610,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-4": {
+              "box": [
+                791,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "picture"
+        },
+        {
+          "say": "先看孩子拿着没翻开的卡。他还看不见谜底，只能先猜一猜。"
+        },
+        {
+          "say": "把图跟读音对起来。读一遍，再看同一张图说一个完整意思。"
+        },
+        {
+          "laser": "point-1"
+        },
+        {
+          "say": "这叫猜。可以说我猜盒子里有木块，猜完还要打开看。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "say": "杯子在桌边。说边，先用手指一指靠外面的那一段。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "say": "站在门边的孩子缩起脖子，说有点凉。凉左边是两点水。"
+        },
+        {
+          "laser": "point-4"
+        },
+        {
+          "say": "孩子喜欢这张画。欢里能找到又。喜和欢一起读，就说出了爱不爱。"
+        }
+      ]
+    },
+    {
+      "key": "recognize-action-words",
+      "title": "听出时间和动作",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "听出时间和动作",
+        "picture": "recognize-four-b",
+        "points": [
+          "时",
+          "怕",
+          "攻",
+          "令"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                18,
+                100,
+                566,
+                446
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                610,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-2": {
+              "box": [
+                791,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-3": {
+              "box": [
+                610,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-4": {
+              "box": [
+                791,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "picture"
+        },
+        {
+          "say": "四幅小画，先找上课时和怕响声的那两幅。"
+        },
+        {
+          "say": "再找队员进攻、听口令的画。想想怎样用一个字说清。"
+        },
+        {
+          "say": "说的时候先把意思说完整，再短短读一次字。"
+        },
+        {
+          "laser": "point-1"
+        },
+        {
+          "say": "上课时，他们先把卡摆好。时在说什么时候，不在说东西放哪里。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "say": "孩子怕突然的响声。把怕读清，再想想她为什么捂耳朵。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "say": "队员朝前进攻。攻右边是反文旁，看最右侧的几笔。"
+        },
+        {
+          "laser": "point-4"
+        },
+        {
+          "say": "图里老师在说、孩子们在听。口令是发给大家听的指令。"
+        }
+      ]
+    },
+    {
+      "key": "recognize-reaction-words",
+      "title": "说感动，也说动",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "说感动，也说动",
+        "picture": "recognize-four-c",
+        "points": [
+          "感",
+          "动",
+          "万",
+          "无"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                18,
+                100,
+                566,
+                446
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                610,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-2": {
+              "box": [
+                791,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-3": {
+              "box": [
+                610,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-4": {
+              "box": [
+                791,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "picture"
+        },
+        {
+          "say": "看左上格。同学伸手扶住朋友，朋友心里会有什么感觉？"
+        },
+        {
+          "say": "再看另两格，一边有很多东西，一边是一块空地。"
+        },
+        {
+          "laser": "point-1"
+        },
+        {
+          "say": "同学扶他起来，他很感动。感和动一起说，可以说出心里的反应。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "say": "单说动，也能说卡片动了。动字右边有力字旁。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "say": "好多盏灯连成一片，像万盏灯。图里没有要你挨个数到一万。"
+        },
+        {
+          "laser": "point-4"
+        },
+        {
+          "say": "空地上没有一个人，可以说无人。读一读万和无，把两个不同的意思讲给旁边的人。"
+        }
+      ]
+    },
+    {
+      "key": "write-zi-hong-dong",
+      "title": "田字格里看字的两半",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "田字格里看字的两半",
+        "picture": "write-zi-hong-dong-board",
+        "points": [
+          "字",
+          "红",
+          "动"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                18,
+                100,
+                566,
+                446
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                610,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-2": {
+              "box": [
+                791,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-3": {
+              "box": [
+                610,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "picture"
+        },
+        {
+          "say": "三张卡上各有一个田字格范字。先看放哪里，不急着隔屏描。"
+        },
+        {
+          "say": "等会儿在纸上照样写。写完记得和格里摆的位置做比较。"
+        },
+        {
+          "laser": "point-1"
+        },
+        {
+          "say": "字是上下摆。在纸上留出上面和下面两块，别让上面挤到下面去。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "say": "红是左右摆。看左边细、右边稍宽的样子，把中间留出一点空隙。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "say": "动也是左右摆，右边的力别丢了。先看清，再请家人看看纸上的两块有没有跑位。"
+        },
+        {
+          "say": "屏幕看不见你拿笔。写得怎么样，要请身边的人帮你比较。"
+        }
+      ]
+    },
+    {
+      "key": "write-wan-wu-ming",
+      "title": "照着范字写万、无、明",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "照着范字写万、无、明",
+        "picture": "write-wan-wu-ming-board",
+        "points": [
+          "万",
+          "无",
+          "明"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                18,
+                100,
+                566,
+                446
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                610,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-2": {
+              "box": [
+                791,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-3": {
+              "box": [
+                610,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 58
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "picture"
+        },
+        {
+          "say": "把三张田字格范字看清。两个看起来有点像的独体字，另一个字有清楚的左半和右半。"
+        },
+        {
+          "say": "请把纸摆好，跟着图找占的位置。写的时候别把相近的字混起来。"
+        },
+        {
+          "laser": "point-1"
+        },
+        {
+          "say": "先看万。把这个范字照样写，再看你的字有没有把四周挤满。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "say": "再看无。它和万的样子不同。看看下半部的方向，照范字写一个。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "say": "明的左边是日、右边是月。请家人看看你在纸上有没有把两边放反。"
+        },
+        {
+          "say": "下次写之前，可以先用一小句说出你最想留意的地方。"
+        }
+      ]
+    },
+    {
+      "key": "picture-quiz",
+      "title": "听线索，找合适的画",
+      "type": "quiz",
+      "intro": [
+        "先听整句。看过三张图，再点一张。"
+      ],
+      "questions": [
+        {
+          "id": "rest-clue",
+          "question": "做一张叶子的字谜卡。谜卡说嘴的部件在左，数到十的部件在右。哪张摆对了？",
+          "skill": "left-right",
+          "answer": [
+            "B"
+          ],
+          "analysis": "左边放口，右边放十，合起来是叶。这是用方位检查位置的线索。",
+          "options": {
+            "A": {
+              "label": "十在左，口在右",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-a",
+                "alt": "十在左，口在右"
+              }
+            },
+            "B": {
+              "label": "口在左，十在右",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-b",
+                "alt": "口在左，十在右"
+              }
+            },
+            "C": {
+              "label": "两个口并排",
+              "visual": {
+                "kind": "asset",
+                "image": "q1-c",
+                "alt": "两个口并排"
+              }
+            }
+          }
+        },
+        {
+          "id": "sun-collage",
+          "question": "窗外的太阳从云边露出来了。哪组零件合起来最贴切？",
+          "skill": "qing-family",
+          "answer": [
+            "C"
+          ],
+          "analysis": "太阳的线索指日。日加在青左边，得到晴。",
+          "options": {
+            "A": {
+              "label": "青左边是三点水",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-a",
+                "alt": "青左边是三点水"
+              }
+            },
+            "B": {
+              "label": "青左边是竖心旁",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-b",
+                "alt": "青左边是竖心旁"
+              }
+            },
+            "C": {
+              "label": "青左边是日",
+              "visual": {
+                "kind": "asset",
+                "image": "q2-c",
+                "alt": "青左边是日"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-sun-context",
+            "alt": "透过窗口能看到云边露出太阳"
+          }
+        },
+        {
+          "id": "icy-side",
+          "question": "女孩站在风口缩起脖子。要找凉字左边的部件，该选哪张卡？",
+          "skill": "radical",
+          "answer": [
+            "A"
+          ],
+          "analysis": "凉的左边是两点水。看两点在哪里，不要选有三点的那张。",
+          "options": {
+            "A": {
+              "label": "两点水字形卡",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-a",
+                "alt": "两点水字形卡"
+              }
+            },
+            "B": {
+              "label": "三点水字形卡",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-b",
+                "alt": "三点水字形卡"
+              }
+            },
+            "C": {
+              "label": "竖心旁字形卡",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-c",
+                "alt": "竖心旁字形卡"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-cool-context",
+            "alt": "女孩在有风的门口缩起脖子"
+          }
+        },
+        {
+          "id": "clue-fit",
+          "question": "小组给另一个左右字做谜卡。卡底两边都是木，哪张卡的两条图线索都合适？",
+          "skill": "compatible-clues",
+          "answer": [
+            "B"
+          ],
+          "analysis": "左右各一棵树，两条线索都指向木。两个木左右放在一起，合成林。",
+          "options": {
+            "A": {
+              "label": "左树右水的画",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-a",
+                "alt": "左树右水的画"
+              }
+            },
+            "B": {
+              "label": "左右各一棵不同形态的树",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-b",
+                "alt": "左右各一棵不同形态的树"
+              }
+            },
+            "C": {
+              "label": "左人右树的画",
+              "visual": {
+                "kind": "asset",
+                "image": "q4-c",
+                "alt": "左人右树的画"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "make-another-riddle",
+      "title": "换一个字，给别人留线索",
+      "type": "slide",
+      "template": "picture-points",
+      "data": {
+        "title": "换一个字，给别人留线索",
+        "picture": "make-riddle-demo",
+        "points": [
+          "选字",
+          "想线索",
+          "请人猜"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                18,
+                100,
+                566,
+                446
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                610,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 58
+            },
+            "point-2": {
+              "box": [
+                791,
+                111,
+                176,
+                158
+              ],
+              "fontSize": 36
+            },
+            "point-3": {
+              "box": [
+                610,
+                284,
+                176,
+                158
+              ],
+              "fontSize": 36
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "laser": "picture"
+        },
+        {
+          "say": "猜别人出的谜，要把两边线索合起来看。我先给大家编一个。"
+        },
+        {
+          "laser": "point-1"
+        },
+        {
+          "say": "我先选明，把它拆成左边的日和右边的月。"
+        },
+        {
+          "say": "现在轮到我想提示，先把这两个名字留在心里。"
+        },
+        {
+          "laser": "point-2"
+        },
+        {
+          "say": "左边放白天能把大地照亮的来客。"
+        },
+        {
+          "say": "右边放有时夜里能看见的发亮来客。"
+        },
+        {
+          "say": "只说这两条和它们的方位，请伙伴猜。"
+        },
+        {
+          "laser": "point-3"
+        },
+        {
+          "say": "如果伙伴猜是明，请他指出日和月各在什么位置。"
+        },
+        {
+          "say": "两边和两条线索都对，就核对成功。"
+        },
+        {
+          "say": "换你选一个熟字，说给家人听。请家人留意你有没有讲清两条线索。"
+        }
+      ]
+    }
+  ]
+}

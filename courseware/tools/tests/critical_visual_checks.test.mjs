@@ -6,7 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { chromium } from '../../../student-web/node_modules/playwright/index.mjs';
 import { colorCoreComponent, loadCriticalVisualChecks, observeCriticalVisualChecks,
-  validateCriticalVisualChecks } from '../critical_visual_checks.mjs';
+  readBoundResultPixels, resultVisualSource, validateCriticalVisualChecks } from '../critical_visual_checks.mjs';
 import { observeGame } from '../prepublish_gateway_preview.mjs';
 import { measureStudentMinimum } from '../student_viewport_measurement.mjs';
 
@@ -131,4 +131,47 @@ test('Chrome critical visual checks participate in the full nested game observat
       await assert.rejects(loadCriticalVisualChecks(path.join(directory, 'package')), /baseline_outside_package/);
     });
   } finally { await browser.close(); await rm(directory, { recursive: true, force: true }); }
+});
+
+test('teacher-result checks bind the exact original waiting action and next speech', () => {
+  const declared = { ...definition, phase: 'teacher-result', actionId: 'demo-run', speechActionId: 'result-words' };
+  validateCriticalVisualChecks([declared]);
+  const scene = { id: 'example', type: 'interactive', actions: [
+    { id: 'demo-run', type: 'widget_setState', waitForDemoResult: true },
+    { id: 'result-words', type: 'speech' },
+  ] };
+  assert.equal(resultVisualSource(scene, declared), true);
+  assert.equal(resultVisualSource({ ...scene, id: 'neighbor' }, declared), false);
+  assert.equal(resultVisualSource({ ...scene, actions: [{ ...scene.actions[0], waitForDemoResult: false }, scene.actions[1]] },
+    declared), false);
+  assert.equal(resultVisualSource(scene, { ...declared, speechActionId: 'handoff-words' }), false);
+  assert.throws(() => validateCriticalVisualChecks([{ ...declared, phase: 'handoff' }]), /result_actions_invalid/);
+});
+
+test('bound result PNG only checks exact local target pixels and rejects switched geometry', async () => {
+  const raw = Buffer.alloc(24);
+  Buffer.from([137,80,78,71,13,10,26,10]).copy(raw);
+  raw.writeUInt32BE(640, 16); raw.writeUInt32BE(360, 20);
+  const baseline = Buffer.from('baseline PNG surrogate for this pixel-geometry unit test');
+  const check = { ...definition, phase: 'teacher-result', actionId: 'demo-run', speechActionId: 'result-words',
+    baseline: { ...definition.baseline, sha256: createHash('sha256').update(baseline).digest('hex') },
+    baselineDataUrl: 'data:image/png;base64,' + baseline.toString('base64') };
+  const box = { left: 260, top: 148, width: 49, height: 32 };
+  const row = { id: check.id, targetId: check.targetId, targetType: 'game-canvas',
+    geometry: { bounds: box, visible: box, samplePointsHit: true }, pixelRegion: box };
+  const frame = (good) => ({
+    async evaluate(_, options) {
+      if (options.region) assert.deepEqual(options.region, box);
+      const width = options.region && !good ? 8 : 38, height = options.region && !good ? 8 : 24;
+      const pixels = new Uint8Array(width * height * 4);
+      for (let i = 0; i < width * height; ++i) pixels.set([...rgb, 255], i * 4);
+      return { width, height, pixels };
+    },
+  });
+  assert.equal((await readBoundResultPixels(frame(true), [check], raw, [row], [row])).passed, true);
+  assert.equal((await readBoundResultPixels(frame(false), [check], raw, [row], [row])).passed, false);
+  await assert.rejects(readBoundResultPixels(frame(true), [check], raw, [row], [{ ...row, targetId: 'top-option' }]),
+    /capture_geometry_changed/);
+  await assert.rejects(readBoundResultPixels(frame(true), [check], Buffer.alloc(24), [row], [row]),
+    /requires_original_640_png/);
 });

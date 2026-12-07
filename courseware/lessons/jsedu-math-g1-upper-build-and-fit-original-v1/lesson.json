@@ -1,0 +1,1009 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "搭搭拼拼",
+  "description": "按形状选、搭、拼、数，再把自己的作品讲给别人。",
+  "grade": 1,
+  "images": {
+    "block-cube-blue": {
+      "file": "assets/block-cube-blue.png"
+    },
+    "block-cube-gold": {
+      "file": "assets/block-cube-gold.png"
+    },
+    "roller-blue": {
+      "file": "assets/roller-blue.png"
+    },
+    "roller-gold": {
+      "file": "assets/roller-gold.png"
+    },
+    "block-rect-green": {
+      "file": "assets/block-rect-green.png"
+    },
+    "block-rect-red": {
+      "file": "assets/block-rect-red.png"
+    },
+    "car-exploded": {
+      "file": "assets/car-exploded.png"
+    },
+    "describe": {
+      "file": "assets/describe.png"
+    },
+    "paper-kite": {
+      "file": "assets/paper-kite.png"
+    },
+    "quiz-all-0": {
+      "file": "assets/quiz-all-0.png"
+    },
+    "quiz-all-1": {
+      "file": "assets/quiz-all-1.png"
+    },
+    "quiz-all-2": {
+      "file": "assets/quiz-all-2.png"
+    },
+    "quiz-edge-0": {
+      "file": "assets/quiz-edge-0.png"
+    },
+    "quiz-edge-1": {
+      "file": "assets/quiz-edge-1.png"
+    },
+    "quiz-edge-2": {
+      "file": "assets/quiz-edge-2.png"
+    },
+    "quiz-paper-0": {
+      "file": "assets/quiz-paper-0.png"
+    },
+    "quiz-paper-1": {
+      "file": "assets/quiz-paper-1.png"
+    },
+    "quiz-paper-2": {
+      "file": "assets/quiz-paper-2.png"
+    },
+    "quiz-rollers-0": {
+      "file": "assets/quiz-rollers-0.png"
+    },
+    "quiz-rollers-1": {
+      "file": "assets/quiz-rollers-1.png"
+    },
+    "quiz-rollers-2": {
+      "file": "assets/quiz-rollers-2.png"
+    },
+    "quiz-turned-0": {
+      "file": "assets/quiz-turned-0.png"
+    },
+    "quiz-turned-1": {
+      "file": "assets/quiz-turned-1.png"
+    },
+    "quiz-turned-2": {
+      "file": "assets/quiz-turned-2.png"
+    },
+    "rotate-paper": {
+      "file": "assets/rotate-paper.png"
+    },
+    "sort-parts": {
+      "file": "assets/sort-parts.png"
+    },
+    "ways": {
+      "file": "assets/ways.png"
+    },
+    "sort-cart": {
+      "file": "assets/sort-cart.png"
+    },
+    "sort-cover": {
+      "file": "assets/sort-cover.png"
+    },
+    "fit-cover": {
+      "file": "assets/fit-cover.png"
+    },
+    "sort-backdrop": {
+      "file": "assets/sort-backdrop.png"
+    },
+    "fit-backdrop": {
+      "file": "assets/fit-backdrop.png"
+    }
+  },
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "带孩子用摆放和逐件点数讲清形状。"
+    }
+  },
+  "scenes": [
+    {
+      "key": "blocks-flat",
+      "type": "slide",
+      "title": "积木和彩纸哪里不一样",
+      "template": "picture-points",
+      "data": {
+        "title": "积木和彩纸哪里不一样",
+        "picture": "ways",
+        "points": [
+          "先看左边",
+          "再看右边",
+          "先想再选"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                32,
+                98,
+                936,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                40,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-2": {
+              "box": [
+                352,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-3": {
+              "box": [
+                664,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左边一块积木，右边一张纸片。我们用眼睛先看清它们。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边像小盒子。它有厚度，还能看到侧面。"
+        },
+        {
+          "say": "搭积木时，一块能放到另一块上面。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右边是蓝纸片，平平地放在桌上。"
+        },
+        {
+          "say": "用它拼图时，可以把纸片转一下，再贴在别的纸片旁边。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "想搭高一点，看积木能怎么放。想拼纸图，看纸片的边。"
+        },
+        {
+          "say": "先想自己要做什么，再拿要用的材料。"
+        }
+      ]
+    },
+    {
+      "key": "car-build",
+      "type": "slide",
+      "title": "从车找各块",
+      "template": "picture-points",
+      "data": {
+        "title": "从车找各块",
+        "picture": "car-exploded",
+        "points": [
+          "先看车身",
+          "再找上面一块",
+          "展开核对两根轮子"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                32,
+                98,
+                936,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                40,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-2": {
+              "box": [
+                352,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-3": {
+              "box": [
+                664,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左边是一辆积木车，右边把它的四块积木分开摆。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先看绿色的长盒子，它撑住上面的黄色块。"
+        },
+        {
+          "say": "要找车身，先挑一块绿色长盒子放在中间。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再把黄色方块放在车身上。看左图，它没有盖住整块绿色。"
+        },
+        {
+          "say": "单看成品，积木挨得近。有些边会被另一块遮住。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "到右边核对，把橙和蓝两个圆柱找出来。"
+        },
+        {
+          "say": "颜色不一样，两个都有圆圆的端面，都是圆柱。"
+        }
+      ]
+    },
+    {
+      "key": "group-count",
+      "type": "slide",
+      "title": "按形状分开点数",
+      "template": "picture-points",
+      "data": {
+        "title": "按形状分开点数",
+        "picture": "sort-parts",
+        "points": [
+          "先分样子",
+          "逐件点右组",
+          "说清每种多少"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                32,
+                98,
+                936,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                40,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-2": {
+              "box": [
+                352,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-3": {
+              "box": [
+                664,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先分开再点数。看图里，左边、中间、右边是三小组。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边长盒样的是一块。中间方块样的，也只有一块。"
+        },
+        {
+          "say": "右边两根积木虽然颜色不同，圆圆的端面一样。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "请从右组上面开始。点橙的一根，说一。"
+        },
+        {
+          "say": "接着点蓝的一根，说二。最后说到二，这组就是两块。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "可以这样介绍：长方体一块，正方体一块，圆柱两块。"
+        },
+        {
+          "say": "自己搭好以后也这样指，每块只指一次，别漏掉遮住的。"
+        }
+      ]
+    },
+    {
+      "key": "block-sorting",
+      "type": "interactive",
+      "title": "把积木送回同形盒",
+      "page": "block-sorting",
+      "widgetType": "courseware",
+      "startImage": "sort-cover",
+      "script": [
+        {
+          "say": "开小车推积木，让积木走到画着同形积木的盒子里。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小车要站在积木后面，朝它推。它一次只推一格。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "近处这块是绿色长盒子。卡片的颜色会换，形状才管用。"
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "找右侧画长盒子的格子，让小车把绿盒推过去。"
+        },
+        {
+          "say": "我们从积木后面向右推，直到贴到同形格才正好。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "绿色的长盒子归进了长盒样的格子。"
+        },
+        {
+          "say": "轮到你开车。先看积木的形状，再想从哪里绕过去。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "把每块积木推到画着同形积木的格子。"
+        },
+        {
+          "say": "看积木的外形，再看看盒子里的样图。"
+        },
+        {
+          "say": "先绕到积木后边，再朝同形样图推。"
+        },
+        {
+          "say": "这关的积木都送到了同形格。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "sort-goal": "block-sorting-14",
+        "sort-hint": "block-sorting-15",
+        "sort-help": "block-sorting-16",
+        "sort-praise": "block-sorting-17"
+      }
+    },
+    {
+      "key": "paper-sample",
+      "type": "slide",
+      "title": "看样图选纸片",
+      "template": "picture-points",
+      "data": {
+        "title": "看样图选纸片",
+        "picture": "paper-kite",
+        "points": [
+          "先看中间方身",
+          "找三角和圆",
+          "照样试拼"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                32,
+                98,
+                936,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                40,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-2": {
+              "box": [
+                352,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-3": {
+              "box": [
+                664,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "左边是拼好的纸片图。右边把用过的纸片分开了。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先看蓝色方身，再在右边找一张方方的蓝纸片。"
+        },
+        {
+          "say": "方身上方还有一片大三角。选好两块，再看看其他地方。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "左右各有一片小三角。加上顶上那个，共有三片三角纸。"
+        },
+        {
+          "say": "下方那个小圆，和右下边的小圆片能对上。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "试用自己的彩纸：先把方形放好，再在上面试放大三角。"
+        },
+        {
+          "say": "拼完回头点数。如换成自己想到的图，也说用了几张。"
+        }
+      ]
+    },
+    {
+      "key": "fit-paper",
+      "type": "interactive",
+      "title": "转拼块来对边",
+      "page": "fit-paper",
+      "widgetType": "courseware",
+      "startImage": "fit-cover",
+      "script": [
+        {
+          "say": "带格的拼块往下落。你要先转对方向，再让它进合适的空位。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "下面有几块空位。看空位的长边朝哪里，才能选对方向。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "左上条画的是正在落下的拼块。它的长边朝上、下。"
+        },
+        {
+          "say": "这一次把拼块转一回，让长边横过来。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "空位也有一个是横的。把横过来的拼块移到它的上方。"
+        },
+        {
+          "say": "边对齐，再按放下键。偏到旁边就不能填实空位。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "一个空位填上了。转对方向、移到位置，才能合上。"
+        },
+        {
+          "say": "请你从第一块试起。先看方向，再移动、放下。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "看空位的长边，转好拼块，对边再放下。"
+        },
+        {
+          "say": "看看空位是不是还空着。试试先转拼块。"
+        },
+        {
+          "say": "拼块和空位长边朝同一方向，再移到它上方。"
+        },
+        {
+          "say": "这一关的空位都填好了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "fit-goal": "fit-paper-15",
+        "fit-hint": "fit-paper-16",
+        "fit-help": "fit-paper-17",
+        "fit-praise": "fit-paper-18"
+      }
+    },
+    {
+      "key": "tell-and-place",
+      "type": "slide",
+      "title": "你说我摆",
+      "template": "picture-points",
+      "data": {
+        "title": "你说我摆",
+        "picture": "describe",
+        "points": [
+          "先给一个起点",
+          "说清旁边和上面",
+          "摆完回头核对"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                32,
+                98,
+                936,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                40,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-2": {
+              "box": [
+                352,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-3": {
+              "box": [
+                664,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "请家人帮忙。你说给他摆，等会儿交换任务。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先说一块蓝色的长方形，横着放在桌上。"
+        },
+        {
+          "say": "蓝纸片先放好，它就是接下来比位置的起点。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再说绿色三角形放到蓝纸片上方，尖朝上。"
+        },
+        {
+          "say": "把橙圆摆在蓝纸片右边。说方向时，指的是蓝纸片。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "摆完再对照图，一块块看位置和方向。"
+        },
+        {
+          "say": "告诉对方哪一块需要移。这里是动手和说话的练习。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "type": "quiz",
+      "title": "看新图试一试",
+      "intro": [
+        "听老师问什么，再看三个图片。"
+      ],
+      "questions": [
+        {
+          "id": "block_shape_count",
+          "skill": "block_shape_count",
+          "question": "哪张图里，长块下面单独摆了两个圆柱？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二张下面两件有圆端面，按从左到右点数，正好两个。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-rollers-0",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-rollers-1",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-rollers-2",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "paper_shape_count",
+          "skill": "paper_shape_count",
+          "question": "哪张纸片图上，三角形正好有三张？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二张有三个尖顶三角纸，方形和圆形不能算进去。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-paper-0",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-paper-1",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-paper-2",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "same_shape_rotated",
+          "skill": "same_shape_rotated",
+          "question": "桌上有张横着放的长方形。转个方向，哪张仍是长方形？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "第一张长边竖着，但两条长边与两条短边仍在。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-turned-0",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-turned-1",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-turned-2",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "fit_shape_by_edges",
+          "skill": "fit_shape_by_edges",
+          "question": "不转纸片，只平着挪。哪张图中右边纸片能刚好盖住左边？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "第三张两张长方形的长边、短边分别一样长，方向也一致。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-edge-0",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-edge-1",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-edge-2",
+                "alt": "3号图"
+              }
+            }
+          }
+        },
+        {
+          "id": "count_once_hidden_piece",
+          "skill": "count_once_hidden_piece",
+          "question": "拆开积木以后，哪张图里的小正方体正好有三个？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二张下面从左到右有两块，最下还有一块，合起来是三块。",
+          "options": {
+            "A": {
+              "label": "1号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-all-0",
+                "alt": "1号图"
+              }
+            },
+            "B": {
+              "label": "2号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-all-1",
+                "alt": "2号图"
+              }
+            },
+            "C": {
+              "label": "3号图片",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-all-2",
+                "alt": "3号图"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "family-make",
+      "type": "slide",
+      "title": "再拼一件自己的作品",
+      "template": "picture-points",
+      "data": {
+        "title": "再拼一件自己的作品",
+        "picture": "paper-kite",
+        "points": [
+          "动手搭一件",
+          "动手拼一幅",
+          "介绍给家人"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                32,
+                98,
+                936,
+                380
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                40,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-2": {
+              "box": [
+                352,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            },
+            "point-3": {
+              "box": [
+                664,
+                486,
+                296,
+                72
+              ],
+              "fontSize": 26
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "今天看了积木车，也看了纸片图。现在请你真动手做。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "从家里选一组积木，想搭什么，再找要用的形状。"
+        },
+        {
+          "say": "搭好先把各块指一指，可以请家人帮看被遮住的那块。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再挑几张彩纸创作一个新图。先想位置，转一转再拼。"
+        },
+        {
+          "say": "一张张点数，说清每种用了几张。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "请给家人看作品，讲讲你先摆了哪块，接着摆了什么。"
+        },
+        {
+          "say": "也可以交换角色，或用刚做好的作品一起编一个故事。"
+        }
+      ]
+    }
+  ]
+}

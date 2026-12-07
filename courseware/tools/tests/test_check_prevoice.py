@@ -1,6 +1,10 @@
+from hashlib import sha256
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
-from courseware.tools.check import check_classroom, check_prevoice
+from courseware.tools.check import check_classroom, check_prevoice, prevoice_reused_stem_image_warnings
 
 
 def notes():
@@ -51,6 +55,57 @@ def classic_draft(states, *, html=None):
 
 
 class PrevoiceCheckTest(unittest.TestCase):
+    def test_anchored_whole_image_overlap_reports_exact_scope_without_judging_components(self):
+        with TemporaryDirectory(dir=os.environ['MIRA_TASK_TMPDIR']) as temporary:
+            media = Path(temporary)
+            candidate = draft()
+            body = candidate['body']
+            question = body['scenes'][0]['content']['questions'][0]
+            question['id'] = 'count-q5'
+            lesson_id = 'scene-write-four'
+            element_id = 'image_left-picture'
+
+            def store(label, raw):
+                name = f'{label}-{sha256(raw).hexdigest()}.png'
+                (media / name).write_bytes(raw)
+                return '/api/classroom-media/candidate/media/' + name
+
+            raw = b'In the original Q5 the full first stroke and the teaching figure use identical bytes.'
+            example = store('first-stroke', raw)
+            same_bytes_new_name = store('renamed-stem', raw)
+            new_context = store('different-composition', b'New independent composite')
+            teacher = {'id': lesson_id, 'type': 'slide',
+                       'content': {'canvas': {'elements': [{'id': element_id, 'type': 'image', 'src': example}]}},
+                       'actions': [{'id': 'first-stroke', 'type': 'spotlight', 'elementId': element_id}]}
+            body['scenes'].insert(0, teacher)
+            question['visual'] = {'kind': 'image', 'src': same_bytes_new_name}
+            warnings = prevoice_reused_stem_image_warnings(body, media)
+            self.assertEqual(len(warnings), 1)
+            self.assertEqual(warnings[0]['severity'], 'warn')
+            for detail in (lesson_id, element_id, 'count-q5', example, same_bytes_new_name, sha256(raw).hexdigest()):
+                self.assertIn(detail, warnings[0]['detail'])
+            self.assertIn(warnings[0], check_prevoice(candidate, notes(), media))
+            self.assertNotIn('quiz_stem_matches_teaching_image',
+                             {row['code'] for row in check_classroom(body, media, teaching=True)})
+
+            question['optionVisuals']['A'] = {'kind': 'image', 'src': example}
+            question['visual']['src'] = new_context
+            self.assertEqual(prevoice_reused_stem_image_warnings(body, media), [])
+            question['visual']['src'] = same_bytes_new_name
+            teacher['actions'][0]['elementId'] = 'some-other-element'
+            self.assertEqual(prevoice_reused_stem_image_warnings(body, media), [])
+            teacher.update(type='interactive', content={'html': f'<img id="example" src="{example}">'},
+                           actions=[{'type': 'widget_highlight', 'target': '#example'}])
+            self.assertEqual(len(prevoice_reused_stem_image_warnings(body, media)), 1)
+
+            stem_file = media / same_bytes_new_name.rsplit('/', 1)[1]
+            stem_file.write_bytes(b'Not the pinned image')
+            self.assertEqual(prevoice_reused_stem_image_warnings(body, media), [])
+            self.assertIn('media_hash_mismatch', {row['code'] for row in check_prevoice(candidate, notes(), media)})
+            stem_file.unlink()
+            self.assertEqual(prevoice_reused_stem_image_warnings(body, media), [])
+            self.assertIn('media_missing', {row['code'] for row in check_prevoice(candidate, notes(), media)})
+
     def demo_issues(self, lesson):
         return [issue for issue in check_prevoice(lesson, notes(), None)
                 if issue['code'] == 'prevoice_demo_contract_missing']

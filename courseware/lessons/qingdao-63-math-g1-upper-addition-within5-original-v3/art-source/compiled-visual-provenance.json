@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "plan": {
+    "path": "art-source/imagegen-v1b-first-only-plan.json",
+    "sha256": "92bfe91d3e8d45a7fc0f04560883c60cfb47083cdd0681f21d1e5306243934b4"
+  },
+  "render": {
+    "path": "render_diagrams.py",
+    "sha256": "242e1d3e03ad19663edd1223bd3b692183b599f15838ae3fe47cea27671f879c"
+  },
+  "masters": {
+    "addition-component-sheet": {
+      "image": {
+        "path": "art-source/addition-component-sheet.original.png",
+        "sha256": "08188b01316c7d27e54078049195a0773f7c409e82abc33e547768f3b6deee6f"
+      },
+      "receipt": {
+        "path": "art-source/addition-component-sheet.result.json",
+        "sha256": "f4e94a0cb465454c50a49654df60189c96d2c1477a6a9ebb163c246354fe802a"
+      }
+    },
+    "addition-workshop-backdrop": {
+      "image": {
+        "path": "art-source/addition-workshop-backdrop.original.png",
+        "sha256": "14a0c5a938ff3169004be3e3eb82de80146567fd7c8af7a85bd718ec417539f5"
+      },
+      "receipt": {
+        "path": "art-source/addition-workshop-backdrop.result.json",
+        "sha256": "0e53765e7b3e40c77f0c986fc0296a93d971bd3aa49eeb3694afdf82e6ecd644"
+      }
+    }
+  },
+  "uses": {
+    "two-trays": {
+      "output": {
+        "path": "assets/two-trays.png",
+        "sha256": "5962310872175bacbb66d7bf01b1565b0c877f4cf96d5b04ef56b41132fc9d86"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "before-bun-match": {
+      "output": {
+        "path": "assets/before-bun-match.png",
+        "sha256": "47538774c5aeb9b1225c4dc6e0ad8cf69154e53b88cab14903fa3e7838ad569e"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "before-bun-slots": {
+      "output": {
+        "path": "assets/before-bun-slots.png",
+        "sha256": "52e111280bd4467e0bd5c291784d5ac504a1d2298b7b7c016c459e7e2ced2d5f"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "after-bun-match": {
+      "output": {
+        "path": "assets/after-bun-match.png",
+        "sha256": "d459a7b17453608a97b21a15d13bbbb64005a822c24bfd272374d0de6d04088e"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "match-one-three-four": {
+      "output": {
+        "path": "assets/match-one-three-four.png",
+        "sha256": "4e9dd1317b4ecbc6f329eb3a45b5f1a7cb3d0fb409ca35c584b34265b84bbb9b"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "story-rings": {
+      "output": {
+        "path": "assets/story-rings.png",
+        "sha256": "48ba00941e601bd878f58a439a053fc9532af65e9530cde39614c64667ebdc6d"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "story-arrivals": {
+      "output": {
+        "path": "assets/story-arrivals.png",
+        "sha256": "907e94d89e85303452ed24f5ac9d7691dd4d983f5386bbce58ce0317b31ca6be"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "quiz-2-stem": {
+      "output": {
+        "path": "assets/quiz-2-stem.png",
+        "sha256": "e6cc74024601d3a66782e495cea7e9b17800d0b19d8ea57069e34228c20f03d1"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "quiz-2-a": {
+      "output": {
+        "path": "assets/quiz-2-a.png",
+        "sha256": "acecee63b5d77367235e1e3185de4aa02fd0a5d720d0c396bcac918fed810a0e"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "quiz-2-b": {
+      "output": {
+        "path": "assets/quiz-2-b.png",
+        "sha256": "a65bf5b33b2fe20b922f7edafba5b9969e54e67524f844436e3d696028eec652"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "quiz-2-c": {
+      "output": {
+        "path": "assets/quiz-2-c.png",
+        "sha256": "3d94fce9b6b69be2c1579ea7f080ae2f3d008ce5050fe37582eb3dcf2da8a2d4"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "quiz-4-stem": {
+      "output": {
+        "path": "assets/quiz-4-stem.png",
+        "sha256": "eb90dc99afda3fea965b97f73d9f38432c896b3135bcc745ecb10c47c2fb44f7"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "quiz-4-a": {
+      "output": {
+        "path": "assets/quiz-4-a.png",
+        "sha256": "52de51720aa0453b31360b90d9b7c8a67e2bd57564b4724646dfd66d450d5751"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "quiz-4-b": {
+      "output": {
+        "path": "assets/quiz-4-b.png",
+        "sha256": "14a9f174ffa0dcee7871377005a8e03b3fc5d686a5f02e938ef2e3d12c8dac4b"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "quiz-4-c": {
+      "output": {
+        "path": "assets/quiz-4-c.png",
+        "sha256": "a428b8c4700b705bf37636c7f8efc3f89882438f85aaa351f9d248da64448b37"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "pair-game-sticker": {
+      "output": {
+        "path": "assets/pair-game-sticker.png",
+        "sha256": "575963d3c09697d8fc58c36143805c10947281f04d0d1d6b5ad11a0852a80c43"
+      },
+      "source": "addition-component-sheet",
+      "operation": "透明单件按代码裁切和精确位置数量排列"
+    },
+    "workshop-game-backdrop": {
+      "output": {
+        "path": "assets/workshop-game-backdrop.png",
+        "sha256": "5905d73c17d6a22c7cf4b2d02e7e719ec08fd0452127d78b797852728a11b21d"
+      },
+      "source": "addition-workshop-backdrop",
+      "operation": "内置ImageGen原景缩放1280×720"
+    }
+  },
+  "exactPureMath": [
+    {
+      "path": "assets/count-counters.png",
+      "sha256": "8b1a081e2a61f34eec5b11dcef78dc0efe615e90887496d33034135c011412fa"
+    },
+    {
+      "path": "assets/count-token-1.png",
+      "sha256": "8187821bf0e7a44f66594d322dfcd70676a0b52e389e10079b1152869a007162"
+    },
+    {
+      "path": "assets/count-token-2.png",
+      "sha256": "cf6519cb717d66824166baf6f74c690e47b8c0313b7637b2253a9d55b8075673"
+    },
+    {
+      "path": "assets/count-token-3.png",
+      "sha256": "dcfc2d8f99ee7714067106c4673789ad9fcc4df768df787139bc009998e51c3b"
+    },
+    {
+      "path": "assets/count-token-4.png",
+      "sha256": "3a5256b235bcedeb13ef62133538cdb497d8818f3d771a01525073eb106a6160"
+    },
+    {
+      "path": "assets/equation-two-two.png",
+      "sha256": "dd7936624e5b1068152a4585fcd01b58a006e5122cbdedc8a23f5f01040aef68"
+    },
+    {
+      "path": "assets/marbles-game-cover.png",
+      "sha256": "9bdf2e4c13be9f665c013db95e8f04a6a9bb1fb6ca31f6eb9f194327936ca54b"
+    },
+    {
+      "path": "assets/order-one-three.png",
+      "sha256": "b0460fc7bf5319e130290710b9f1a7a2385a5f962acb14bc56ca0ccd33eed16e"
+    },
+    {
+      "path": "assets/order-three-one.png",
+      "sha256": "d8ea835561396fe761702e4cc7e9e39607c2d38c676860e2afc3edecd1a7bba0"
+    },
+    {
+      "path": "assets/part-whole-two-two.png",
+      "sha256": "ed19b44aaa020fb36612e9305cbaffcb93b1f7b7f22ca6a81ffe7fe4ee35e2c8"
+    },
+    {
+      "path": "assets/quiz-1-a.png",
+      "sha256": "8fe1ef287c9d40a3c20dd37755a9c5394a7710b98381d246e2a5124e081dc054"
+    },
+    {
+      "path": "assets/quiz-1-b.png",
+      "sha256": "bd57efde7b960296ed2e0313293ea49bf7a2aefe3e3a9db20a49139a05de544d"
+    },
+    {
+      "path": "assets/quiz-1-c.png",
+      "sha256": "3198a85b050822134634894336fcc84fb89a9d5e8170d50d5be9a67c194573e2"
+    },
+    {
+      "path": "assets/quiz-1-stem.png",
+      "sha256": "7ffd2524281f978a1eb77307d9d802600b31bd459023ced58f128130c5a0ebcf"
+    },
+    {
+      "path": "assets/quiz-3-a.png",
+      "sha256": "a27a9c491253a45875764aa41fcc2611528b08ffc89340bc7580a0126a6c4149"
+    },
+    {
+      "path": "assets/quiz-3-b.png",
+      "sha256": "190d212a4e3c391e8085574067facf4717fd9cb3b3812f7f6c7036138b13becf"
+    },
+    {
+      "path": "assets/quiz-3-c.png",
+      "sha256": "c764a6a90b85569bab5aaf659a43660cbd73b5792efc5f63e083cd7a3cf708b1"
+    },
+    {
+      "path": "assets/quiz-3-stem.png",
+      "sha256": "7ffe3bb099a0c1628897900bfc98d32567d7bf88c0343871ce9f10f99fe2c6e5"
+    },
+    {
+      "path": "assets/tiles-game-cover.png",
+      "sha256": "35d472585c5be12062af732c4248e7500c836c2179be6e19e178aa3eb1806401"
+    },
+    {
+      "path": "assets/two-trays-dots.png",
+      "sha256": "62c2c3cfe29e2091cc072c84c50af7c8fc92c5c09c16307ebb1f6dd3ecb93bb7"
+    }
+  ]
+}

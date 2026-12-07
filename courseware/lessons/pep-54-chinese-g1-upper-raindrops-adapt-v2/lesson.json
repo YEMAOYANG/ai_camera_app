@@ -1,0 +1,1156 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "雨点儿",
+  "description": "先看图听懂雨点的问答，再跟着老师辨字、比较雨前雨后，到纸书里换角色读。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "用清楚自然的普通话引导一年级孩子看图、识字和朗读。"
+    }
+  },
+  "images": {
+    "cloud-radio": {
+      "file": "assets/cloud-radio.png"
+    },
+    "count-lanterns": {
+      "file": "assets/count-lanterns.png"
+    },
+    "grow-leaf": {
+      "file": "assets/grow-leaf.png"
+    },
+    "ask-scene": {
+      "file": "assets/ask-scene.png"
+    },
+    "answer-scene": {
+      "file": "assets/answer-scene.png"
+    },
+    "bubble-start": {
+      "file": "assets/bubble-start.png"
+    },
+    "drop-big": {
+      "file": "assets/drop-big.png"
+    },
+    "drop-small": {
+      "file": "assets/drop-small.png"
+    },
+    "rain-boat": {
+      "file": "assets/rain-boat.png"
+    },
+    "rain-boat-pop": {
+      "file": "assets/rain-boat-pop.png"
+    },
+    "rain-truck": {
+      "file": "assets/rain-truck.png"
+    },
+    "rain-truck-glow": {
+      "file": "assets/rain-truck-glow.png"
+    },
+    "patrol-truck": {
+      "file": "assets/patrol-truck.png"
+    },
+    "rain-mic": {
+      "file": "assets/rain-mic.png"
+    },
+    "empty-station": {
+      "file": "assets/empty-station.png"
+    },
+    "green-station": {
+      "file": "assets/green-station.png"
+    },
+    "words-above": {
+      "file": "assets/words-above.png"
+    },
+    "pause-example": {
+      "file": "assets/pause-example.png"
+    },
+    "writing-one": {
+      "file": "assets/writing-one.png"
+    },
+    "writing-two": {
+      "file": "assets/writing-two.png"
+    },
+    "rain-dialogue": {
+      "file": "assets/rain-dialogue.png"
+    },
+    "delivery-start": {
+      "file": "assets/delivery-start.png"
+    },
+    "two-endings": {
+      "file": "assets/two-endings.png"
+    },
+    "role-rehearsal": {
+      "file": "assets/role-rehearsal.png"
+    },
+    "grow-choice-a": {
+      "file": "assets/grow-choice-a.png"
+    },
+    "place-choice-a": {
+      "file": "assets/v5-place-choice-a.png"
+    },
+    "place-choice-b": {
+      "file": "assets/v5-place-choice-b.png"
+    },
+    "place-choice-c": {
+      "file": "assets/v5-place-choice-c.png"
+    },
+    "change-choice-a": {
+      "file": "assets/v5-change-choice-a.png"
+    },
+    "change-choice-b": {
+      "file": "assets/v5-change-choice-b.png"
+    },
+    "change-choice-c": {
+      "file": "assets/v5-change-choice-c.png"
+    },
+    "talk-choice-a": {
+      "file": "assets/talk-choice-a.png"
+    },
+    "talk-choice-b": {
+      "file": "assets/talk-choice-b.png"
+    },
+    "talk-choice-c": {
+      "file": "assets/talk-choice-c.png"
+    },
+    "pause-choice-a": {
+      "file": "assets/pause-choice-a.png"
+    },
+    "pause-choice-b": {
+      "file": "assets/pause-choice-b.png"
+    },
+    "pause-choice-c": {
+      "file": "assets/pause-choice-c.png"
+    },
+    "ribbons-same": {
+      "file": "assets/ribbons-same.png"
+    },
+    "ribbons-orange-longer": {
+      "file": "assets/ribbons-orange-longer.png"
+    },
+    "ribbons-green-longer": {
+      "file": "assets/ribbons-green-longer.png"
+    },
+    "bed-grass-same": {
+      "file": "assets/bed-grass-same.png"
+    },
+    "bed-another-grass": {
+      "file": "assets/bed-another-grass.png"
+    },
+    "bed-flower-appears": {
+      "file": "assets/bed-flower-appears.png"
+    },
+    "bed-grass-greener": {
+      "file": "assets/bed-grass-greener.png"
+    },
+    "words-in-talk-v8": {
+      "file": "assets/words-in-talk-v8.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "cloud-radio",
+      "type": "slide",
+      "title": "云间来了两位客人",
+      "template": "picture-points",
+      "data": {
+        "title": "云间来了两位客人",
+        "picture": "cloud-radio",
+        "points": [
+          "雨点儿 · 儿化",
+          "两位客人",
+          "各找落脚处"
+        ]
+      },
+      "script": [
+        {
+          "say": "这片云上有两位小客人。你找到它们了吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "今天的故事叫《雨点儿》。听我说一遍，雨点儿。"
+        },
+        {
+          "say": "读到“点”，顺势把“儿”的尾音带上，嘴巴别停。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看它们身上戴的东西。围橙围巾的是大雨点，戴绿叶帽的是小雨点。"
+        },
+        {
+          "say": "以后听不清谁在说，就回来看围巾和叶帽。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "看，云旁有一条条雨滴。故事从天上的云彩讲起。"
+        },
+        {
+          "say": "落到哪儿呢？先跟我认几个字，我们再去听它们说。"
+        }
+      ]
+    },
+    {
+      "key": "words-above",
+      "type": "slide",
+      "title": "跟着雨点认上半页字",
+      "template": "picture-points",
+      "data": {
+        "title": "跟着雨点认上半页字",
+        "picture": "words-above",
+        "points": [
+          "点 · 四点底",
+          "数 · 第三声或第四声",
+          "云彩 · 半空",
+          "地方 · 去哪里"
+        ]
+      },
+      "script": [
+        {
+          "say": "看左上角。你能认出云上那两位雨点儿吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "从云里落下的水，我们叫它雨点。来，指一指图里的雨点。"
+        },
+        {
+          "say": "看“点”的底下，排着四个小点。这个偏旁叫四点底。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看右上角。孩子用手挨个在点什么？顺着手指找一找。"
+        },
+        {
+          "say": "一盏，再一盏。他在数灯笼。“数灯笼”的“数”是第三声。"
+        },
+        {
+          "say": "书上说“数不清的雨点儿”，雨点太多，一滴一滴数也数不完。"
+        },
+        {
+          "say": "纸上写的数字，“数”读第四声。两种声音，放进词里听。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "开头那一页，两位雨点儿在一朵大云上。那朵大云就是云彩。"
+        },
+        {
+          "say": "左下角画了天空和草地。想一想，雨点还没落地时，就在半空。"
+        },
+        {
+          "say": "“彩”右边有三撇。读“半空”时，“空”是第一声。"
+        },
+        {
+          "say": "“空”字上头像个小屋顶，叫穴字头。用眼睛找找它。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "右下角是一块地。你想指给别人看，可以说“这个地方”。"
+        },
+        {
+          "say": "“方”上面有一点。听我读“云彩”“地方”，末尾读得又轻又短。"
+        }
+      ]
+    },
+    {
+      "key": "words-in-talk",
+      "type": "slide",
+      "title": "听一听问答里的字",
+      "template": "picture-points",
+      "data": {
+        "title": "听一听问答里的字",
+        "picture": "words-in-talk-v8",
+        "points": [
+          "问 · 回 · 答",
+          "等了很久",
+          "更 · 比原先还……",
+          "长 · 两种读音"
+        ]
+      },
+      "script": [
+        {
+          "say": "看看两幅灯笼图。第一个孩子摊开手，他可能想知道什么？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "听他开口问，“灯笼在哪儿？”戴围巾的孩子想找灯笼。"
+        },
+        {
+          "say": "另一个孩子听完，指着灯笼说，“在我这边呀。”"
+        },
+        {
+          "say": "问的是灯笼在哪儿，他就把地方说清楚，这就是回答。"
+        },
+        {
+          "say": "一起读一遍，“问”和“回答”。想一想，哪位先开口？"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "等人时，觉得时间过得好慢，可以说，“我等了很久。”"
+        },
+        {
+          "say": "你等过谁呢？把“很久”放进一句自己的话里。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "要是灯笼比刚才又亮了一点，我们就说，“灯笼更亮了。”"
+        },
+        {
+          "say": "听见“更”，心里找一找，它在跟刚才的什么样子比？"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "看下面两幅图。小芽冒出来，叫“长出来”。这个“长”读第三声。"
+        },
+        {
+          "say": "再看右下角，一条丝带在手里，一条在桌上。哪条伸得更远？"
+        },
+        {
+          "say": "伸得更远的那条就更长。说长短的“长”是第二声。"
+        },
+        {
+          "say": "跟我读，“长出新叶”，再读“一条长丝带”。"
+        }
+      ]
+    },
+    {
+      "key": "listen-to-pauses",
+      "type": "slide",
+      "title": "给声音留个小空隙",
+      "template": "picture-points",
+      "data": {
+        "title": "给声音留个小空隙",
+        "picture": "pause-example",
+        "points": [
+          "不多 · 第四声",
+          "不去 · 第二声",
+          "意思一组，读在一起"
+        ]
+      },
+      "script": [
+        {
+          "say": "先听两句话，“水不多”，“我不去”。前面的“不”听起来一样吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "我先慢一点说，“不多”。“多”是第一声，“不”读第四声。"
+        },
+        {
+          "say": "桌上的水少一点，可以说，“水不多”。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再听，“不去”。“去”是第四声，它前面的“不”就读第二声。"
+        },
+        {
+          "say": "“不多”，“不去”。每次把两个字连起来读，听听前面的变化。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "现在看小车这句。小车先经过哪里？先把前半句读完整。"
+        },
+        {
+          "say": "我这样读。小车过了石桥，慢慢开进树林。"
+        },
+        {
+          "say": "在石桥后面的红线处轻轻停一下。“石桥”两个字挨着读。"
+        },
+        {
+          "say": "你也试试。读到过了哪儿，再说车开进哪儿。"
+        }
+      ]
+    },
+    {
+      "key": "listen-for-a-scene",
+      "type": "interactive",
+      "title": "泡泡艇听词找图",
+      "page": "listen-for-a-scene",
+      "widgetType": "game",
+      "startImage": "bubble-start",
+      "script": [
+        {
+          "say": "泡泡船出发前，先听一句话。找图的时候，留意画里的人在做什么。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#rain-listen-symbol"
+        },
+        {
+          "say": "看上面的话筒。先听清要找什么，再动船。"
+        },
+        {
+          "highlight": "#rain-first-count"
+        },
+        {
+          "say": "我说“数灯笼”。看，他指着一排灯笼，另一只手伸着几根手指。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "看下面的小船。往左右开，船头对准图，再按右边的圆按钮。"
+        },
+        {
+          "say": "我给你看头一次怎么吹。看我对准数灯笼那张图。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "等图和船对齐再吹，比一听见声音就按更容易打中。"
+        },
+        {
+          "say": "现在从第一轮交给你。下一句说了什么，听完再开船。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "要找数灯笼那张图。看哪个孩子用手指着一排灯笼。"
+        },
+        {
+          "say": "看哪张图，土上长出了一小片绿叶。"
+        },
+        {
+          "say": "找找戴围巾的孩子。他摊开两只手，在提问呢。"
+        },
+        {
+          "say": "找找哪个孩子正指着灯笼，回答朋友刚才的话。"
+        },
+        {
+          "say": "再想想刚才听到的那句话。哪张图能配上？"
+        },
+        {
+          "say": "要是有一张图亮起来，先看那儿。船头对准再吹。"
+        },
+        {
+          "say": "这关的泡泡都打中了。每一次都得先听清说的是哪幅画。"
+        }
+      ],
+      "gameAudio": {
+        "listen-count": "listen-for-a-scene-14",
+        "listen-grow": "listen-for-a-scene-15",
+        "listen-ask": "listen-for-a-scene-16",
+        "listen-answer": "listen-for-a-scene-17",
+        "bubble-hint": "listen-for-a-scene-18",
+        "bubble-hint-again": "listen-for-a-scene-19",
+        "bubble-praise": "listen-for-a-scene-20"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "first-writing",
+      "type": "slide",
+      "title": "来和半怎样站稳",
+      "template": "picture-points",
+      "data": {
+        "title": "来和半怎样站稳",
+        "picture": "writing-one",
+        "points": [
+          "来 · 七笔",
+          "半 · 五笔",
+          "在纸上试一格"
+        ]
+      },
+      "script": [
+        {
+          "say": "今天写“雨点来了”的“来”和“半空”的“半”。"
+        },
+        {
+          "say": "先看看，“来”和“半”中间都有哪一笔？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "先看“来”。横、点、撇、横、竖、撇、捺。"
+        },
+        {
+          "say": "中间一竖站在竖中线上，末尾的撇和捺像往两边伸手。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "再看“半”。点、撇、横、横、竖。下面那条横写长一点。"
+        },
+        {
+          "say": "留到最后的竖穿过两横。用手指从上往下走一遍。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "有田字格就各写一个。写完把两个字中间的竖和竖中线对一对。"
+        },
+        {
+          "say": "离开屏幕后也能写。家人在旁边时，可以请他帮你看。"
+        }
+      ]
+    },
+    {
+      "key": "two-rain-voices",
+      "type": "slide",
+      "title": "先听谁说，再看去哪里",
+      "template": "picture-points",
+      "data": {
+        "title": "先听谁说，再看去哪里",
+        "picture": "rain-dialogue",
+        "points": [
+          "大雨点先问",
+          "小雨点答，也问",
+          "大雨点说自己的去处",
+          "两处落脚图"
+        ]
+      },
+      "script": [
+        {
+          "say": "现在来听两个雨点说话。谁面前先有话筒？沿着上排看。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "围橙围巾的大雨点先开口。他问：“你想落在哪儿？”"
+        },
+        {
+          "say": "最后一个字稍稍抬起来。仔细听，他在等对方告诉他。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "轮到小雨点儿回答。他说：“我想落在长着花草的地方。”"
+        },
+        {
+          "say": "接着他也问：“那你打算落在哪儿？”你猜他在问谁？"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "原来他也想知道大雨点去哪里。现在话筒该回到大雨点手里。"
+        },
+        {
+          "say": "大雨点去的那块地，当时连一朵花、一丛草都没有。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "看图的下排。一边露着土和石头，一边已经长着花草。"
+        },
+        {
+          "say": "想当小雨点儿，就用自己的话说一说：你想落在怎样的地方？"
+        }
+      ]
+    },
+    {
+      "key": "deliver-a-role",
+      "type": "interactive",
+      "title": "给两位雨点送角色卡",
+      "page": "deliver-a-role",
+      "widgetType": "game",
+      "startImage": "delivery-start",
+      "script": [
+        {
+          "say": "这回我们开车去送雨点。先接一位上车，再听它要去哪里。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#rain-first-pickup"
+        },
+        {
+          "say": "我先接戴围巾的大雨点。看底下那张围巾角色卡，就接它。"
+        },
+        {
+          "highlight": "#rain-two-sites"
+        },
+        {
+          "say": "上面两处都能停车。一处有花草，一处露着土。等会儿听清才去。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "看小车停在哪儿。先开到角色那一格，再按右边的方按钮。"
+        },
+        {
+          "say": "我只给你演示一次接人。小车开到围巾角色卡那里再停。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "接人和送人要分两步。只听见要接谁，就先办眼前这一步。"
+        },
+        {
+          "say": "该你从头来啦。等听到下一句话，再让小车动一动。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先接大雨点儿。找那位围橙围巾的雨点儿。"
+        },
+        {
+          "say": "把大雨点儿送到没有花草的地方。认一认只有土和石头的那张图。"
+        },
+        {
+          "say": "这一趟接小雨点儿。找那位戴绿叶帽的雨点儿。"
+        },
+        {
+          "say": "把小雨点儿送到有花有草的地方。看看哪处两样都找得到。"
+        },
+        {
+          "say": "先停在路边等一等。想想这一步是接人还是送到地方。"
+        },
+        {
+          "say": "先听这一句是要接谁，还是要去哪儿。有车过来就等一等。"
+        },
+        {
+          "say": "记住这个办法。先听要接谁，接到了，再听要去哪儿。"
+        }
+      ],
+      "gameAudio": {
+        "pick-big": "deliver-a-role-14",
+        "send-empty": "deliver-a-role-15",
+        "pick-small": "deliver-a-role-16",
+        "send-plants": "deliver-a-role-17",
+        "delivery-hint": "deliver-a-role-18",
+        "delivery-hint-again": "deliver-a-role-19",
+        "delivery-praise": "deliver-a-role-20"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "two-endings",
+      "type": "slide",
+      "title": "两处地方，变化不一样",
+      "template": "picture-points",
+      "data": {
+        "title": "两处地方，变化不一样",
+        "picture": "two-endings",
+        "points": [
+          "先认两处",
+          "原先有花草",
+          "原先没有花草",
+          "用前后说一遍"
+        ]
+      },
+      "script": [
+        {
+          "say": "雨停了，图里的两块地有什么变化？先别急着说，找找原来的石头。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "上面两张图都能找到水边的大灰石，下面两张图都有两块浅色石头。"
+        },
+        {
+          "say": "有了这两样记号，我们就能认出哪两张画的是同一块地。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "先看上排左边。雨还没来，这里已经有花，也有草。"
+        },
+        {
+          "say": "再往右看，原来的花和草还在。花更红了，草更绿了。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "换到下排左边。浅色石头旁边，开始只有土。右边添了什么？"
+        },
+        {
+          "say": "再看右边，同样的石头旁，长出了花，也长出了草。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "上面说“更红、更绿”，指早就有的花草变了颜色。"
+        },
+        {
+          "say": "下面是从只有土，变成有花也有草。你能说给别人听吗？"
+        }
+      ]
+    },
+    {
+      "key": "second-writing",
+      "type": "slide",
+      "title": "写你和有，留出地方",
+      "template": "picture-points",
+      "data": {
+        "title": "写你和有，留出地方",
+        "picture": "writing-two",
+        "points": [
+          "你 · 横钩",
+          "有 · 横在前",
+          "让大人看一看"
+        ]
+      },
+      "script": [
+        {
+          "say": "“你”要去哪儿？去“有”花有草的地方。"
+        },
+        {
+          "say": "找找屏幕上的“你”和“有”。先看“你”。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "“你”左边是单人旁，撇、竖。它瘦一点，给右边腾位置。"
+        },
+        {
+          "say": "右边是撇、横钩、竖钩、撇、点。看横钩，先平着走，再轻轻一勾。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "“有”先写横，再写撇。撇往左下伸，下边还要留地方。"
+        },
+        {
+          "say": "接着写竖、横折钩、横、横。中间的两横稳稳地放进去。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "在纸上各写一个吧。可以先用手指走一遍新学的横钩。"
+        },
+        {
+          "say": "写完读一句“你看，这里有雨点。”再请家人看两个字。"
+        }
+      ]
+    },
+    {
+      "key": "role-rehearsal",
+      "type": "slide",
+      "title": "问的人和答的人换一换",
+      "template": "picture-points",
+      "data": {
+        "title": "问的人和答的人换一换",
+        "picture": "role-rehearsal",
+        "points": [
+          "先问",
+          "听完再答",
+          "轮到另一位",
+          "回纸书读"
+        ]
+      },
+      "script": [
+        {
+          "say": "来听一段新对话。图里谁先拿到话筒？先找有叶帽的那位。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左边先轮到小雨点。听我问，“围巾朋友，你听见什么啦？”"
+        },
+        {
+          "say": "我把最后一个音轻轻抬起来，给朋友留一点时间。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "看右边，围巾雨点接过话筒。“我听见水滴哒哒响。”"
+        },
+        {
+          "say": "问的是听见了什么，答的就是听到的声音。两句话能接上。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "自己试时，可以指着左边读问话，再指着右边读回答。"
+        },
+        {
+          "say": "也可以请家人读一角。等对方问完，再轮到你开口。"
+        },
+        {
+          "spotlight": "point-4"
+        },
+        {
+          "say": "回到纸书，先找大雨点问的第一句。两个人可以互换角色再读。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "听老师读，选一张图",
+      "intro": [
+        "我说一句，你先把几张图看一遍，再点你选的那张。"
+      ],
+      "questions": [
+        {
+          "id": "rain-q1",
+          "question": "橙色这条比绿色这条长。哪张图配得上这句话？",
+          "skill": "words-and-sounds",
+          "answer": [
+            "B"
+          ],
+          "analysis": "两条丝带从同一条线开始。橙色伸得更远，所以橙色这条长。这个“长”说的是长短。",
+          "options": {
+            "A": {
+              "label": "一样长",
+              "visual": {
+                "kind": "asset",
+                "image": "ribbons-same",
+                "alt": "橙色和绿色丝带从同一起点出发，末端一样远"
+              }
+            },
+            "B": {
+              "label": "橙色长",
+              "visual": {
+                "kind": "asset",
+                "image": "ribbons-orange-longer",
+                "alt": "两条丝带起点相同，橙色末端在绿色右边"
+              }
+            },
+            "C": {
+              "label": "绿色长",
+              "visual": {
+                "kind": "asset",
+                "image": "ribbons-green-longer",
+                "alt": "两条丝带起点相同，绿色末端在橙色右边"
+              }
+            }
+          }
+        },
+        {
+          "id": "rain-q2",
+          "question": "听：草旁长出一朵花。哪组图和这句话一样？",
+          "skill": "words-and-sounds",
+          "answer": [
+            "C"
+          ],
+          "analysis": "从左往右看，原来的那丛草还在，它旁边新出现的是一朵花。",
+          "options": {
+            "A": {
+              "label": "一直只有一丛草",
+              "visual": {
+                "kind": "asset",
+                "image": "bed-grass-same",
+                "alt": "同一花坛左右各有一丛相同的草"
+              }
+            },
+            "B": {
+              "label": "多了一丛草",
+              "visual": {
+                "kind": "asset",
+                "image": "bed-another-grass",
+                "alt": "左图有一丛草，右图旁边新长一丛草"
+              }
+            },
+            "C": {
+              "label": "多了一朵花",
+              "visual": {
+                "kind": "asset",
+                "image": "bed-flower-appears",
+                "alt": "左图有一丛草，右图的草旁出现一朵花"
+              }
+            }
+          }
+        },
+        {
+          "id": "rain-q3",
+          "question": "小雨点要去的地方，雨前已经有什么？",
+          "skill": "who-goes-where",
+          "answer": [
+            "C"
+          ],
+          "analysis": "小雨点选择原来就有花和草的地方。红花旁还有独立的一丛草，两样在下雨前都已经有。",
+          "options": {
+            "A": {
+              "label": "只有泥土",
+              "visual": {
+                "kind": "asset",
+                "image": "place-choice-a",
+                "alt": "相同砖边花坛里只有泥土"
+              }
+            },
+            "B": {
+              "label": "一丛绿草",
+              "visual": {
+                "kind": "asset",
+                "image": "place-choice-b",
+                "alt": "相同砖边花坛里一丛绿草"
+              }
+            },
+            "C": {
+              "label": "红花和绿草",
+              "visual": {
+                "kind": "asset",
+                "image": "place-choice-c",
+                "alt": "相同砖边花坛里红花和绿草"
+              }
+            }
+          }
+        },
+        {
+          "id": "rain-q4",
+          "question": "哪一组图画了大雨点那块地方的雨前和雨后？",
+          "skill": "before-and-after",
+          "answer": [
+            "A"
+          ],
+          "analysis": "大雨点去的地方原先没有花草。它落下以后，那里长出了花，也长出了草。左边是原来的土，右边两样都有。",
+          "options": {
+            "A": {
+              "label": "泥土变成有花有草",
+              "visual": {
+                "kind": "asset",
+                "image": "change-choice-a",
+                "alt": "同一砖边花坛按箭头从左到右：泥土变成有花有草"
+              }
+            },
+            "B": {
+              "label": "前后都有花和草",
+              "visual": {
+                "kind": "asset",
+                "image": "change-choice-b",
+                "alt": "同一砖边花坛按箭头从左到右：前后都有花和草"
+              }
+            },
+            "C": {
+              "label": "泥土变成只有一朵花",
+              "visual": {
+                "kind": "asset",
+                "image": "change-choice-c",
+                "alt": "同一砖边花坛按箭头从左到右：泥土变成只有一朵花"
+              }
+            }
+          }
+        },
+        {
+          "id": "rain-q5",
+          "question": "听：草更绿了。哪组图能配上这句话？",
+          "skill": "before-and-after",
+          "answer": [
+            "B"
+          ],
+          "analysis": "左图里已经有草，右图还是这一丛草。它的颜色比左边绿。",
+          "options": {
+            "A": {
+              "label": "后来才有草",
+              "visual": {
+                "kind": "asset",
+                "image": "grow-choice-a",
+                "alt": "同一花坛左边只有土，右边出现一丛草"
+              }
+            },
+            "B": {
+              "label": "同一丛草更绿",
+              "visual": {
+                "kind": "asset",
+                "image": "bed-grass-greener",
+                "alt": "草的位置和形状相同，左边浅灰绿，右边鲜绿"
+              }
+            },
+            "C": {
+              "label": "草没有变色",
+              "visual": {
+                "kind": "asset",
+                "image": "bed-grass-same",
+                "alt": "左右两张图的草，位置、形状和绿色都相同"
+              }
+            }
+          }
+        },
+        {
+          "id": "rain-q6",
+          "question": "听问答。戴叶帽的朋友，你找到伞了吗？找到了！选话筒传递的顺序。",
+          "skill": "read-in-roles",
+          "answer": [
+            "A"
+          ],
+          "analysis": "问题是说给戴叶帽的朋友听的，所以先问的是另一位，也就是围巾雨点。叶帽雨点听完才用找到伞这句话作答。",
+          "options": {
+            "A": {
+              "label": "围巾先说，叶帽后说",
+              "visual": {
+                "kind": "asset",
+                "image": "talk-choice-a",
+                "alt": "麦克风先在围巾雨点面前，后来移到叶帽雨点面前"
+              }
+            },
+            "B": {
+              "label": "叶帽连说两次",
+              "visual": {
+                "kind": "asset",
+                "image": "talk-choice-b",
+                "alt": "两格麦克风都在叶帽雨点面前"
+              }
+            },
+            "C": {
+              "label": "叶帽先说，围巾后说",
+              "visual": {
+                "kind": "asset",
+                "image": "talk-choice-c",
+                "alt": "麦克风先在叶帽雨点面前，后来移到围巾雨点面前"
+              }
+            }
+          }
+        },
+        {
+          "id": "rain-q7",
+          "question": "雨棚下的灯笼轻轻摇起来。在哪儿停一下合适？",
+          "skill": "pause-in-reading",
+          "answer": [
+            "A"
+          ],
+          "analysis": "雨棚下的灯笼是完整的一组，轻轻摇起来是另一组。可以在灯笼之后轻轻停一下；不能把灯笼或摇起来拆开。",
+          "options": {
+            "A": {
+              "label": "读法一",
+              "visual": {
+                "kind": "asset",
+                "image": "pause-choice-a",
+                "alt": "同一句话在灯笼后标短竖线，灯笼和摇起来两个词都完整"
+              }
+            },
+            "B": {
+              "label": "读法二",
+              "visual": {
+                "kind": "asset",
+                "image": "pause-choice-b",
+                "alt": "同一句话在灯与笼之间标短竖线，拆开灯笼这个词"
+              }
+            },
+            "C": {
+              "label": "读法三",
+              "visual": {
+                "kind": "asset",
+                "image": "pause-choice-c",
+                "alt": "同一句话在摇与起来之间标短竖线，拆开摇起来"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "closing",
+      "type": "slide",
+      "title": "带着声音回纸书",
+      "template": "summary",
+      "data": {
+        "title": "带着声音回纸书",
+        "items": [
+          "字放回词里读",
+          "听清角色的去处",
+          "同一处看前后",
+          "问答和停顿",
+          "请家人听看"
+        ]
+      },
+      "script": [
+        {
+          "say": "收起广播站的话筒以前，我想给你留几件回家能试的小事。"
+        },
+        {
+          "spotlight": "item-1"
+        },
+        {
+          "say": "可以找个小物件，边点边“数”。再把“数”放到“数字”里听一遍。"
+        },
+        {
+          "spotlight": "item-2"
+        },
+        {
+          "say": "打开纸书，找找大雨点问的第一句。读一读两位要分别去哪儿。"
+        },
+        {
+          "spotlight": "item-3"
+        },
+        {
+          "say": "先说原来怎样，再用更说现在。找样东西，自己试着比一比。"
+        },
+        {
+          "spotlight": "item-4"
+        },
+        {
+          "say": "跟家人一问一答。先等对方把话说完。"
+        },
+        {
+          "say": "读到长句，看看能在哪儿按意思停一下。"
+        },
+        {
+          "spotlight": "item-5"
+        },
+        {
+          "say": "手边有纸的话，写一写“来、半、你、有”。"
+        },
+        {
+          "say": "想找谁一起读，就请他来当另一位雨点。"
+        }
+      ]
+    }
+  ]
+}

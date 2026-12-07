@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "binding": {
+    "editionId": "pep-54-chinese-g1-upper-2022-standard",
+    "revisionId": "directory-75c88883ddde9a0e5b2f4a3f",
+    "nodeId": "252c00af-1466-4bd1-aff2-c7ce8ade9f92",
+    "lessonTitle": "2 金木水火土",
+    "subject": "chinese",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "five_four",
+    "unitTitle": "第一单元·识字",
+    "classHours": [
+      "lesson_1",
+      "lesson_2"
+    ],
+    "teachingRevision": "1"
+  },
+  "lessonTitle": "2 金木水火土",
+  "goals": [
+    "听读课文和看图对应一、二、三、四、五，认识七个目标字一、二、三、四、五、上、下。",
+    "联系生活例子听懂金木水火土五个词以及天、地、日、月、今、古在儿歌中的意思。",
+    "先找同一参照物，再用图片或动作判断上和下；比较角色交换参照后的不同说法。",
+    "辨认田字格的横中线、竖中线和四格；观察横、竖和一、二、三、上的笔顺、位置与长短，纸笔由家长观察。",
+    "按句和停顿朗读整篇儿歌，借四幅图尝试背诵，口语表现交家长或老师观察。"
+  ],
+  "afterClass": [
+    "朗读、借图背给成人听，记录未观察的口语为待观察。",
+    "从身边找一种五类事物并说用途。",
+    "观察纸笔上的一、二、三、上怎么落格，成人确认笔顺。"
+  ],
+  "pageSequence": [
+    {
+      "key": "p01",
+      "title": "把小院画成一张图",
+      "type": "slide"
+    },
+    {
+      "key": "p02",
+      "title": "一个挨一个，数到最后",
+      "type": "slide"
+    },
+    {
+      "key": "p03",
+      "title": "认出四和五",
+      "type": "slide"
+    },
+    {
+      "key": "p04",
+      "title": "金木水火土在小院里",
+      "type": "slide"
+    },
+    {
+      "key": "p05",
+      "title": "先找和谁比",
+      "type": "slide"
+    },
+    {
+      "key": "p06",
+      "title": "日、月和很久以前",
+      "type": "slide"
+    },
+    {
+      "key": "p07",
+      "title": "看田字格和一二",
+      "type": "slide"
+    },
+    {
+      "key": "p08",
+      "title": "看三和上的写法",
+      "type": "slide"
+    },
+    {
+      "key": "p09",
+      "title": "果子数量弹珠",
+      "type": "interactive"
+    },
+    {
+      "key": "p10",
+      "title": "纸雀送信看上下",
+      "type": "interactive"
+    },
+    {
+      "key": "p11",
+      "title": "小检查：去另一个地方找线索",
+      "type": "quiz"
+    },
+    {
+      "key": "p12",
+      "title": "看四幅图，读完整首儿歌",
+      "type": "slide"
+    }
+  ],
+  "authorModels": [
+    "gpt-6.2-sol"
+  ],
+  "authoringStage": "v2-first-review-media-and-reading-coverage",
+  "games": [
+    {
+      "scene": "scene-p09",
+      "template": "magnetMarbles",
+      "version": 1,
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRules": [
+        "pair_match"
+      ],
+      "levels": 3,
+      "rationale": "孩子先认出所见数量，再实时瞄准并击中相应汉字；错误数量不能通关。",
+      "progression": "先一二，随后三四，末关五与混合，移动稍快。",
+      "teacherDemo": "首关示范数两只并发射一次；清空示范进度再交给孩子。"
+    },
+    {
+      "scene": "scene-p10",
+      "template": "windCourier",
+      "version": 1,
+      "ownerApprovedOn": "2026-11-09",
+      "knowledgeRules": [
+        "relative_position"
+      ],
+      "levels": 3,
+      "rationale": "相同纸雀需要跟随不同的红旗参照选择高度并实时控升降；选错目标层不能接信。",
+      "progression": "中间旗先上后下，再换上下两端的旗，末关节奏加快。",
+      "teacherDemo": "先找红旗，再按住上键并松开，展示纸雀第一次送信，然后清零交接。"
+    }
+  ],
+  "pictureQuiz": {
+    "targetSkills": [
+      "数词与数量",
+      "相对位置",
+      "词义对应图像",
+      "书写图示"
+    ],
+    "evidenceBoundary": "屏幕选择与触控只证明作答，朗读与书写为待观察。"
+  },
+  "artBoardPlan": [
+    {
+      "id": "courtyard-story",
+      "uses": [
+        "garden-overview",
+        "game-garden",
+        "material-board",
+        "time-board"
+      ],
+      "prompt": "Original Chinese early-grade picture-book, pale warm cream, matte gouache, fine paper grain, dark pine green, apricot and persimmon accents. Wide quiet Chinese neighbourhood courtyard with clear horizontal space and no words or numbers, metal gate ring, wooden bench, shallow water channel, shielded warm flame, small sprout in uncovered soil. Four discrete views with broad neutral gutters: overview of courtyard; empty key visual backdrop with open space; readable five distinct material examples; a clear paired same-place today and long ago with sky/sun and moon. Draw intentional illustration, no garish detail, original, no labels, numbers, glyphs or page layout."
+    },
+    {
+      "id": "relative-position-story",
+      "uses": [
+        "above-fence",
+        "below-branch",
+        "game-stations",
+        "quiz-boat-above",
+        "quiz-boat-aligned",
+        "quiz-boat-below"
+      ],
+      "prompt": "Original gouache and cut-paper illustration board with separate roomy panels and neutral gutters. Same warm cream and pine green courtyard material style. Draw one simple bird, one wooden fence, one horizontal tree branch, one simple stone footbridge with unmistakable deck, and one little boat as separate clean cutouts. Wide quiet available-space sky and pale garden game background. No counted groups, dimensions are drawn by code after cropping; no written language or arrows."
+    },
+    {
+      "id": "subject-cutouts",
+      "uses": [
+        "fruit",
+        "button",
+        "paper-bird",
+        "sticker",
+        "quiz-soil",
+        "quiz-water",
+        "quiz-fire",
+        "reference-flag"
+      ],
+      "prompt": "Transparent background contact sheet of eight isolated, whole figure cutouts, placed in strict two-row grid with generous transparent space: one ripe orange-red fruit, one blue sewing button, one paper sparrow glider, one embossed leaf sticker, one cutout of bare soil with a tiny sprout, one clear water tumbler, one safe candle flame in a glass holder, one red fabric marker flag. Original fine-grained flat matte gouache, soft cream edges and deep pine accents. No text, no outlines too thin to see small, no numbers, no grouped objects, no drop shadows spanning panels."
+    }
+  ],
+  "exactOfficialNotesSha256": "b71fc398178008e4bd1aba67f110c7d7a2ee10c95e36b2223497e33ff17f1202",
+  "v2ReviewResponse": "给静态演示和图片用可直接指认的语句；用四图呈现整篇四行的范读及背诵线索；修正扣子、桥面和土的题图表述；无任何旧版本课件内容或读题复用。"
+}

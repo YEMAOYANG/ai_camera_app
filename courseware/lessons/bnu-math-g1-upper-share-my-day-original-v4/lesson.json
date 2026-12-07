@@ -1,0 +1,743 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "分享我的一天",
+  "grade": 1,
+  "description": "辨读整时和半时，核对事情与时段，向家人分享并修正自己的记录。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "teacher-math",
+      "color": "#E8A22F",
+      "persona": "先让孩子指清楚画面和针的位置，再用自己的话说理由。"
+    }
+  },
+  "images": {
+    "clock-3-0": {
+      "file": "assets/clock-3-0.png"
+    },
+    "clock-4-30": {
+      "file": "assets/clock-4-30.png"
+    },
+    "clock-8-30": {
+      "file": "assets/clock-8-30.png"
+    },
+    "clock-9-30": {
+      "file": "assets/clock-9-30.png"
+    },
+    "clock-10-0": {
+      "file": "assets/clock-10-0.png"
+    },
+    "clock-11-30": {
+      "file": "assets/clock-11-30.png"
+    },
+    "early-seven": {
+      "file": "assets/early-seven.png"
+    },
+    "day-twelve": {
+      "file": "assets/day-twelve.png"
+    },
+    "night-seven": {
+      "file": "assets/night-seven.png"
+    },
+    "early-eight": {
+      "file": "assets/early-eight.png"
+    },
+    "day-eleven": {
+      "file": "assets/day-eleven.png"
+    },
+    "night-eight": {
+      "file": "assets/night-eight.png"
+    },
+    "early-six": {
+      "file": "assets/early-six.png"
+    },
+    "day-four": {
+      "file": "assets/day-four.png"
+    },
+    "night-nine": {
+      "file": "assets/night-nine.png"
+    },
+    "bad-nine-half": {
+      "file": "assets/bad-nine-half.png"
+    },
+    "bad-eight-half": {
+      "file": "assets/bad-eight-half.png"
+    },
+    "bad-four-half": {
+      "file": "assets/bad-four-half.png"
+    },
+    "half-hour-overview": {
+      "file": "assets/half-hour-overview.png"
+    },
+    "route-start": {
+      "file": "assets/route-start.png"
+    },
+    "keep-dock": {
+      "file": "assets/keep-dock.png"
+    },
+    "fix-dock": {
+      "file": "assets/fix-dock.png"
+    },
+    "day-activity-composite": {
+      "file": "assets/day-activity-composite.png"
+    },
+    "day-record-before": {
+      "file": "assets/day-record-before.png"
+    },
+    "day-record-after": {
+      "file": "assets/day-record-after.png"
+    },
+    "same-note-edited-clock": {
+      "file": "assets/same-note-edited-clock.png"
+    },
+    "one-paper-three-cells": {
+      "file": "assets/one-paper-three-cells.png"
+    },
+    "earliest-night-notebook": {
+      "file": "assets/earliest-night-notebook.png"
+    },
+    "earliest-morning-notebook": {
+      "file": "assets/earliest-morning-notebook.png"
+    },
+    "earliest-midday-notebook": {
+      "file": "assets/earliest-midday-notebook.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "把一天讲给别人听",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "把一天讲给别人听",
+        "picture": "day-activity-composite",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                435
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "手指从左到右，一格一格跟我看。"
+        },
+        {
+          "say": "早晨七时，天刚亮。我起床洗脸。"
+        },
+        {
+          "say": "中午十二时，我吃午饭。请指给我看。"
+        },
+        {
+          "say": "晚上七时，我回到书桌边收文具。"
+        },
+        {
+          "say": "第一格和最后一格的钟都指七时，时段不同。"
+        },
+        {
+          "say": "请先说早晨再说晚上，家人听你说的是哪一格。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "半时，两根针都要看",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "半时，两根针都要看",
+        "picture": "half-hour-overview",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                435
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "第一张钟是九时。长针指十二，短针指九。"
+        },
+        {
+          "say": "长针走到六，就过了半个小时。"
+        },
+        {
+          "say": "看中间那张，短针还停在九，落的位置不对。"
+        },
+        {
+          "say": "正确的短针也要走，停在九和十之间。"
+        },
+        {
+          "say": "最右边才是九时半。不能因为短针靠近十就读十时半。"
+        },
+        {
+          "say": "你在纸上画两根针。家人看短针是否落在两数之间。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "把读过的记录送到对应篮",
+      "type": "interactive",
+      "page": "p03",
+      "widgetType": "game",
+      "startImage": "route-start",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "画对送对勾篮，画错送铅笔篮。请看两根针。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "示范八时半。长针指六，短针在八和九之间。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小车从钟卡后面推。这张送进对勾篮。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "画对的卡送进对勾篮，进度多了一格。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "你先跟着做一张，再独自检查另一张应该送哪个篮。"
+        },
+        {
+          "say": "半时要检查长针，也要检查短针的位置。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "title": "给对方一个有理由的建议",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "给对方一个有理由的建议",
+        "picture": "day-record-before",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                435
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这还是刚才的那一天。现在补上收完文具的时刻。"
+        },
+        {
+          "say": "我先讲完三件事。早晨七时，我洗脸。"
+        },
+        {
+          "say": "中午十二时，我吃午饭。"
+        },
+        {
+          "say": "晚上七时，我开始收文具。七时半，我收好了。"
+        },
+        {
+          "say": "现在你听家人怎么说。她先复述一件刚听到的事。"
+        },
+        {
+          "say": "我听到你说，晚上七时半收好文具。"
+        },
+        {
+          "say": "前两格是整时。最后一格说的是半时，长针指六。"
+        },
+        {
+          "say": "但短针仍指七。要画在七和八之间才对。"
+        },
+        {
+          "say": "收文具在午饭以后。这里是晚上，可不是早晨。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "title": "到钟卡所在地收集记录",
+      "type": "interactive",
+      "page": "p05",
+      "widgetType": "game",
+      "startImage": "route-start",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "level": 1,
+            "pause": true
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "小车去收三张记录。先找天空刚亮的那格。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "看钟旁的天色。先接早晨，往后按一天的先后收。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按箭头把小车开到那张图所在格。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "进度加了一格，第一张收到了。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "level": 1,
+            "pause": false
+          }
+        },
+        {
+          "say": "先跟着做第一个动作。后两张结合天色自己决定。"
+        },
+        {
+          "say": "读数一样时要看太阳或月亮，不能只比数字。"
+        }
+      ]
+    },
+    {
+      "key": "p06-demo-fix",
+      "title": "听了建议，就改这处",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "听了建议，就改这处",
+        "picture": "same-note-edited-clock",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                435
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "请看原记录右边那格放大后的样子。左图是改之前。"
+        },
+        {
+          "say": "听别人讲完，先复述事实：你晚上七时半收好文具。"
+        },
+        {
+          "say": "再给建议：长针留在六，短针挪到七和八之间。"
+        },
+        {
+          "say": "看看右图。我只改短针，因为长针原本就指着六。"
+        },
+        {
+          "say": "两格里的活动没有换。改后的钟面才符合我说的时刻。"
+        },
+        {
+          "say": "我们也没把它挪到早晨。它仍排在中午吃饭以后。"
+        },
+        {
+          "say": "先复述，再给一个建议。接着让记录的人自己改。"
+        }
+      ]
+    },
+    {
+      "key": "p06-demo-recheck",
+      "title": "按先后核对改好的记录",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "按先后核对改好的记录",
+        "picture": "day-record-after",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                435
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这是改好之后的一份记录，按一天实际的先后看。"
+        },
+        {
+          "say": "早晨洗脸在第一格，钟面是七时，长针指十二。"
+        },
+        {
+          "say": "第二格中午吃饭，两根针一起指着十二。"
+        },
+        {
+          "say": "最后一格晚上收好文具，长针六，短针在七和八中间。"
+        },
+        {
+          "say": "同样靠近七，早上那块是整时，晚上这块是半时。"
+        },
+        {
+          "say": "看图上画的事和它排的位置，才能说清那是哪个时段。"
+        },
+        {
+          "say": "轮到你时，请用自己真实的一天来练习。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "title": "轮到你说，轮到家人听",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "轮到你说，轮到家人听",
+        "picture": "one-paper-three-cells",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                30,
+                105,
+                940,
+                435
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "准备一张纸，像图一样把纸划成左中右三格。"
+        },
+        {
+          "say": "想早晨、中午、晚上各一件真的做过的事。"
+        },
+        {
+          "say": "每格先画事情，再画钟面。请检查长针和短针。"
+        },
+        {
+          "say": "先由你讲每件事的时刻、先后和内容，家人只听。"
+        },
+        {
+          "say": "讲完请家人复述一件事，再给一个具体建议。"
+        },
+        {
+          "say": "现在交换。请家人讲，你听完说出听到的一件事。"
+        },
+        {
+          "say": "选一个建议，在纸上改一处，再说你为什么这样改。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "title": "听题，看钟和天色",
+      "type": "quiz",
+      "intro": [
+        "先听清楚要找什么，再看两根针和天色。"
+      ],
+      "questions": [
+        {
+          "id": "read-half",
+          "question": "哪张钟面画的是四时半？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "clock-3-0",
+                "alt": "钟面图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "clock-4-30",
+                "alt": "钟面图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "bad-four-half",
+                "alt": "钟面图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "长针指六，短针在四和五之间。",
+          "skill": "准确读整时和半时并按生活时段检查一日记录"
+        },
+        {
+          "id": "whole-hour",
+          "question": "哪张钟面画的是十时？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "clock-10-0",
+                "alt": "钟面图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "clock-9-30",
+                "alt": "钟面图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "clock-11-30",
+                "alt": "钟面图"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "十时的长针在十二，短针在十。",
+          "skill": "准确读整时和半时并按生活时段检查一日记录"
+        },
+        {
+          "id": "clock-mismatch",
+          "question": "哪张把长针画在六，却把短针错画在整点数上？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "clock-9-30",
+                "alt": "钟面图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "clock-8-30",
+                "alt": "钟面图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "bad-nine-half",
+                "alt": "钟面图"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "analysis": "第三张把短针画在九上；九时半的短针在九和十之间。",
+          "skill": "准确读整时和半时并按生活时段检查一日记录"
+        },
+        {
+          "id": "earlier",
+          "question": "同一天的这三张记录，哪张应该排在最前面？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "earliest-night-notebook",
+                "alt": "一件事情和相应钟面"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "earliest-morning-notebook",
+                "alt": "一件事情和相应钟面"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "earliest-midday-notebook",
+                "alt": "一件事情和相应钟面"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二张是天亮后的洗脸记录。白天吃饭在后，夜里收文具更晚。",
+          "skill": "准确读整时和半时并按生活时段检查一日记录"
+        },
+        {
+          "id": "later",
+          "question": "哪张钟面也指七时，图上却是晚上？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "day-twelve",
+                "alt": "钟面图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "night-seven",
+                "alt": "钟面图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "night-nine",
+                "alt": "钟面图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "analysis": "第二张显示月亮，而且长针十二、短针七。",
+          "skill": "准确读整时和半时并按生活时段检查一日记录",
+          "visual": {
+            "kind": "asset",
+            "image": "early-seven",
+            "alt": "起始钟面"
+          }
+        },
+        {
+          "id": "midday",
+          "question": "参照图是清晨，哪张要放在中午时段？",
+          "options": {
+            "A": {
+              "label": "1号图",
+              "visual": {
+                "kind": "asset",
+                "image": "day-twelve",
+                "alt": "钟面图"
+              }
+            },
+            "B": {
+              "label": "2号图",
+              "visual": {
+                "kind": "asset",
+                "image": "night-nine",
+                "alt": "钟面图"
+              }
+            },
+            "C": {
+              "label": "3号图",
+              "visual": {
+                "kind": "asset",
+                "image": "early-six",
+                "alt": "钟面图"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "analysis": "高挂太阳的十二时钟面是图中的中午。",
+          "skill": "准确读整时和半时并按生活时段检查一日记录",
+          "visual": {
+            "kind": "asset",
+            "image": "early-seven",
+            "alt": "起始钟面"
+          }
+        }
+      ]
+    }
+  ]
+}

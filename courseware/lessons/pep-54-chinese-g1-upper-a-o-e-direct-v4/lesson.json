@@ -1,0 +1,1003 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "a o e",
+  "description": "用口形和声音路线认三个单韵母，再回到四线三格练写。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小语老师",
+      "role": "teacher",
+      "gender": "female",
+      "voice": "Serena",
+      "avatar": "/avatars/teacher-2.png",
+      "color": "#D65A8A",
+      "persona": "听音、观察口形和练习写字。"
+    }
+  },
+  "images": {
+    "ao-strokes": {
+      "file": "assets/ao-strokes.png"
+    },
+    "balloon-station": {
+      "file": "assets/balloon-station.png"
+    },
+    "boat-backdrop": {
+      "file": "assets/boat-backdrop.png"
+    },
+    "boat-frame": {
+      "file": "assets/boat-frame.png"
+    },
+    "boat-pop": {
+      "file": "assets/boat-pop.png"
+    },
+    "boat-reward": {
+      "file": "assets/boat-reward.png"
+    },
+    "cloud-station": {
+      "file": "assets/cloud-station.png"
+    },
+    "deliver-tone-start": {
+      "file": "assets/deliver-tone-start.png"
+    },
+    "e-closed": {
+      "file": "assets/e-closed.png"
+    },
+    "e-continue": {
+      "file": "assets/e-continue.png"
+    },
+    "e-restart": {
+      "file": "assets/e-restart.png"
+    },
+    "e-strokes": {
+      "file": "assets/e-strokes.png"
+    },
+    "four-contours": {
+      "file": "assets/four-contours.png"
+    },
+    "four-e": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "ē"
+              }
+            ]
+          },
+          {
+            "cells": [
+              {
+                "glyph": "é"
+              }
+            ]
+          },
+          {
+            "cells": [
+              {
+                "glyph": "ě"
+              }
+            ]
+          },
+          {
+            "cells": [
+              {
+                "glyph": "è"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "four-o": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "ō"
+              }
+            ]
+          },
+          {
+            "cells": [
+              {
+                "glyph": "ó"
+              }
+            ]
+          },
+          {
+            "cells": [
+              {
+                "glyph": "ǒ"
+              }
+            ]
+          },
+          {
+            "cells": [
+              {
+                "glyph": "ò"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "glyph-a": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "ɑ"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "glyph-e": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "e"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "glyph-o": {
+      "glyph": {
+        "groups": [
+          {
+            "cells": [
+              {
+                "glyph": "o"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "grid-bottom": {
+      "file": "assets/grid-bottom.png"
+    },
+    "grid-middle": {
+      "file": "assets/grid-middle.png"
+    },
+    "grid-top": {
+      "file": "assets/grid-top.png"
+    },
+    "hear-vowel-start": {
+      "file": "assets/hear-vowel-start.png"
+    },
+    "kite-station": {
+      "file": "assets/kite-station.png"
+    },
+    "mouth-a": {
+      "file": "assets/mouth-a.png"
+    },
+    "mouth-e": {
+      "file": "assets/mouth-e.png"
+    },
+    "mouth-o": {
+      "file": "assets/mouth-o.png"
+    },
+    "quiz-e": {
+      "file": "assets/quiz-e.png"
+    },
+    "quiz-grid": {
+      "file": "assets/quiz-grid.png"
+    },
+    "quiz-mouth-open": {
+      "file": "assets/quiz-mouth-open.png"
+    },
+    "quiz-mouth-round": {
+      "file": "assets/quiz-mouth-round.png"
+    },
+    "quiz-rise": {
+      "file": "assets/quiz-rise.png"
+    },
+    "quiz-turn": {
+      "file": "assets/quiz-turn.png"
+    },
+    "recap-cards": {
+      "file": "assets/recap-cards.png"
+    },
+    "tone-dip": {
+      "file": "assets/tone-dip.png"
+    },
+    "tone-fall": {
+      "file": "assets/tone-fall.png"
+    },
+    "tone-flat": {
+      "file": "assets/tone-flat.png"
+    },
+    "tone-rise": {
+      "file": "assets/tone-rise.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "mouth-a",
+      "type": "slide",
+      "template": "picture-points",
+      "title": "照一照张开的嘴",
+      "data": {
+        "title": "照一照张开的嘴",
+        "picture": "mouth-a",
+        "points": [
+          "张开嘴",
+          "听一声再跟读",
+          "保持口形"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先一起看镜子里的嘴巴。嘴巴自然张开，舌头放松。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "我先发一个声音。听完整个声音，再轮到你。"
+        },
+        {
+          "say": "ɑ"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "轮到你了，张开嘴，试着保持口形。"
+        },
+        {
+          "say": "摸着下巴感受一下。开口以后，嘴巴不用再往里收。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "记住这个大开口的声音。下一幅图里，嘴巴会收圆。"
+        },
+        {
+          "say": "试着发完整一声，停住以后再合嘴。"
+        }
+      ]
+    },
+    {
+      "key": "mouth-o-e",
+      "type": "slide",
+      "template": "two-columns",
+      "title": "圆嘴和不圆嘴",
+      "data": {
+        "title": "圆嘴和不圆嘴",
+        "left": {
+          "heading": "o",
+          "body": "嘴唇收圆"
+        },
+        "right": {
+          "heading": "e",
+          "body": "嘴唇放松"
+        },
+        "left_picture": "mouth-o",
+        "right_picture": "mouth-e"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "看左边，嘴唇拢成圆圈。我先给你听这一声。"
+        },
+        {
+          "say": "o"
+        },
+        {
+          "say": "轮到你了，圆唇稳住，让声音出来。"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "转到右边。嘴仍然微微打开，嘴唇放松，不围成圆圈。"
+        },
+        {
+          "say": "e"
+        },
+        {
+          "say": "换你发这一声。可以用镜子看嘴唇是不是还圆着。"
+        },
+        {
+          "say": "把左边的声音和右边的声音连着听。只比较耳朵和口形。"
+        },
+        {
+          "say": "左边收圆，右边放松。再试一次，听我先发。"
+        }
+      ]
+    },
+    {
+      "key": "hear-vowel",
+      "type": "interactive",
+      "title": "泡泡艇听口形",
+      "page": "hear-vowel",
+      "widgetType": "hear-vowel",
+      "startImage": "hear-vowel-start",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "听我的声音，然后找发这个声音时的嘴巴。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "我示范第一个。嘴巴张大，找自然张开的一张。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "让小艇对着口形图，按泡泡键发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "泡泡碰对了，图卡就收好了。"
+        },
+        {
+          "say": "换你听。听到声音以后再动手。"
+        },
+        {
+          "say": "不明白先重听，然后用嘴巴比一比。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "重听一遍，想想嘴唇是张开、收圆还是放松。"
+        },
+        {
+          "say": "先用小艇对准你听到的口形图，再发泡泡。"
+        },
+        {
+          "say": "对了，你听了声音才找到嘴巴。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "a-natural": "mouth-a-5",
+        "o-natural": "mouth-o-e-3",
+        "e-natural": "mouth-o-e-7",
+        "vowel-hint": "hear-vowel-13",
+        "vowel-help": "hear-vowel-14",
+        "vowel-praise": "hear-vowel-15"
+      }
+    },
+    {
+      "key": "four-tones",
+      "type": "slide",
+      "template": "picture-points",
+      "title": "声音怎样走",
+      "data": {
+        "title": "声音怎样走",
+        "picture": "four-contours",
+        "points": [
+          "声音平",
+          "向上和低处转弯",
+          "从高处落下来"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "刚才我们比较嘴巴。现在嘴形保持，听声音走高还是走低。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "第一条线走得平，发音保持同一个高度。"
+        },
+        {
+          "say": "ā"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "第二条线往上走。声音从低一点的地方扬上去。"
+        },
+        {
+          "say": "á"
+        },
+        {
+          "say": "第三条先往下，到了低处再抬一点。先下再上，中间有个转弯。"
+        },
+        {
+          "say": "ǎ"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "最后一条从高处落下来。听它从高到低。"
+        },
+        {
+          "say": "à"
+        },
+        {
+          "say": "用手从左往右画四条线。听一声，画一条，再跟出来。"
+        },
+        {
+          "say": "听到转弯时，手先往低处走。"
+        }
+      ]
+    },
+    {
+      "key": "hear-o-e-tones",
+      "type": "slide",
+      "template": "two-columns",
+      "title": "换一种口形听四声",
+      "data": {
+        "title": "换一种口形听四声",
+        "left": {
+          "heading": "o",
+          "body": "嘴唇先收圆"
+        },
+        "right": {
+          "heading": "e",
+          "body": "嘴唇保持放松"
+        },
+        "left_picture": "four-o",
+        "right_picture": "four-e"
+      },
+      "script": [
+        {
+          "spotlight": "left-picture"
+        },
+        {
+          "say": "字母换了，四种声音走法还在。先把嘴唇围圆。"
+        },
+        {
+          "say": "听这一组。每小段听完，就用同样的口形跟读一遍。"
+        },
+        {
+          "say": "ō"
+        },
+        {
+          "say": "ó"
+        },
+        {
+          "say": "ǒ"
+        },
+        {
+          "say": "ò"
+        },
+        {
+          "spotlight": "right-picture"
+        },
+        {
+          "say": "换到另一行。嘴唇放松不围圆。先听，再跟读这四声。"
+        },
+        {
+          "say": "ē"
+        },
+        {
+          "say": "é"
+        },
+        {
+          "say": "ě"
+        },
+        {
+          "say": "è"
+        },
+        {
+          "say": "要是分不清第二声和第三声，就留意开头。"
+        },
+        {
+          "say": "第二声直接上去；第三声先向低处去，再往上。"
+        },
+        {
+          "say": "下一次听见这两种走法，手跟着声音走。"
+        }
+      ]
+    },
+    {
+      "key": "deliver-tone",
+      "type": "interactive",
+      "title": "给气球站送路线牌",
+      "page": "deliver-tone",
+      "widgetType": "deliver-tone",
+      "startImage": "deliver-tone-start",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "邮车先听声音，再挑一张和它走法一样的牌。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "看第一个示范。这一声先往低处走，再回升。找有低转弯的牌。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "对准牌子按包裹键，拿起来以后再过去。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "过路时等车过去，再开到气球站。"
+        },
+        {
+          "say": "你来听下一声。先想走法，再决定拿哪张牌。"
+        },
+        {
+          "say": "找不准就重听，听完可以用手比一比。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "拿到以后，去对岸的气球图标交付。"
+        },
+        {
+          "say": "先重听，注意声音从哪儿走。"
+        },
+        {
+          "say": "看路线低处有没有拐弯，选好再按包裹。"
+        },
+        {
+          "say": "路线牌送到了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "e-tone-3": "hear-o-e-tones-12",
+        "a-tone-2": "four-tones-8",
+        "a-tone-4": "four-tones-13",
+        "o-tone-1": "hear-o-e-tones-4",
+        "tone-deliver": "deliver-tone-13",
+        "tone-hint": "deliver-tone-14",
+        "tone-help": "deliver-tone-15",
+        "tone-praise": "deliver-tone-16"
+      }
+    },
+    {
+      "key": "write-a-o",
+      "type": "slide",
+      "template": "picture-points",
+      "title": "在中格写前两个字母",
+      "data": {
+        "title": "在中格写前两个字母",
+        "picture": "ao-strokes",
+        "points": [
+          "找中格",
+          "先半圆，再写右边",
+          "对照圆圈的起笔和收笔"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先数四条线中间的三个格子。看正中间的那一格。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "现在练字母，笔画都待在中格里。先看第一个字母。"
+        },
+        {
+          "say": "从右上起笔，向左弯下去，再向右绕，写成左半圆。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "抬笔回到上边，从右边向下，到了底部带一个小弯。"
+        },
+        {
+          "say": "下一个字母也在中格。从右上起笔，往左绕一圈，回到出发处。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "用手指在空中描一遍。再拿笔写，先看自己的字有没有出格。"
+        }
+      ]
+    },
+    {
+      "key": "write-e",
+      "type": "slide",
+      "template": "picture-points",
+      "title": "一笔写好最后一个字母",
+      "data": {
+        "title": "一笔写好最后一个字母",
+        "picture": "e-strokes",
+        "points": [
+          "找到中间的起点",
+          "向右横再转弯",
+          "留小开口"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "最后一个字母也住在中格。先看起点，不从最上面开始。"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "笔从中间向右横出去，接着向上转。"
+        },
+        {
+          "say": "不用抬笔，沿左边往下绕，再往右带一下。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "弯到右下就停住，留着小开口。整笔是连着写的。"
+        },
+        {
+          "say": "对比前两张。圆圈要合拢，这个字要有一小段横和一个开口。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "先用手指照着路线走，再回纸格写一遍。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "type": "quiz",
+      "title": "换张图找一找",
+      "intro": [
+        "我来念题。先看画面，然后选一张图卡。",
+        "选图以后还要自己练发音。"
+      ],
+      "questions": [
+        {
+          "id": "aoe-mouth-open",
+          "question": "看新图，找和这张嘴巴图相配的字母卡。",
+          "skill": "看口形认韵母",
+          "answer": [
+            "B"
+          ],
+          "analysis": "选择图片里嘴巴自然张开的那种单韵母。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-mouth-open",
+            "alt": "题目的口形或路线图"
+          },
+          "options": {
+            "A": {
+              "label": "e",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-e",
+                "alt": "e"
+              }
+            },
+            "B": {
+              "label": "ɑ",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-a",
+                "alt": "ɑ"
+              }
+            },
+            "C": {
+              "label": "o",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-o",
+                "alt": "o"
+              }
+            }
+          }
+        },
+        {
+          "id": "aoe-mouth-round",
+          "question": "找和这张圆嘴巴图相配的字母卡。",
+          "skill": "看口形认韵母",
+          "answer": [
+            "A"
+          ],
+          "analysis": "这张图嘴唇围成圆圈。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-mouth-round",
+            "alt": "题目的口形或路线图"
+          },
+          "options": {
+            "A": {
+              "label": "o",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-o",
+                "alt": "o"
+              }
+            },
+            "B": {
+              "label": "ɑ",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-a",
+                "alt": "ɑ"
+              }
+            },
+            "C": {
+              "label": "e",
+              "visual": {
+                "kind": "asset",
+                "image": "glyph-e",
+                "alt": "e"
+              }
+            }
+          }
+        },
+        {
+          "id": "aoe-tone-rise",
+          "question": "小圆点沿这条线走。哪张调号卡和走法一样？",
+          "skill": "看路线认声调符号",
+          "answer": [
+            "C"
+          ],
+          "analysis": "线从低处直接升上去。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-rise",
+            "alt": "题目的口形或路线图"
+          },
+          "options": {
+            "A": {
+              "label": "ˋ",
+              "visual": {
+                "kind": "asset",
+                "image": "tone-fall",
+                "alt": "ˋ"
+              }
+            },
+            "B": {
+              "label": "ˇ",
+              "visual": {
+                "kind": "asset",
+                "image": "tone-dip",
+                "alt": "ˇ"
+              }
+            },
+            "C": {
+              "label": "ˊ",
+              "visual": {
+                "kind": "asset",
+                "image": "tone-rise",
+                "alt": "ˊ"
+              }
+            }
+          }
+        },
+        {
+          "id": "aoe-tone-turn",
+          "question": "小圆点沿这条线走。哪张调号卡和走法一样？",
+          "skill": "看路线认声调符号",
+          "answer": [
+            "A"
+          ],
+          "analysis": "线先往下，过低点再往上。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-turn",
+            "alt": "题目的口形或路线图"
+          },
+          "options": {
+            "A": {
+              "label": "ˇ",
+              "visual": {
+                "kind": "asset",
+                "image": "tone-dip",
+                "alt": "ˇ"
+              }
+            },
+            "B": {
+              "label": "ˊ",
+              "visual": {
+                "kind": "asset",
+                "image": "tone-rise",
+                "alt": "ˊ"
+              }
+            },
+            "C": {
+              "label": "ˉ",
+              "visual": {
+                "kind": "asset",
+                "image": "tone-flat",
+                "alt": "ˉ"
+              }
+            }
+          }
+        },
+        {
+          "id": "aoe-grid-slot",
+          "question": "找一张写在正确位置的字母卡。",
+          "skill": "辨认拼音中格",
+          "answer": [
+            "C"
+          ],
+          "analysis": "三个字母都写在中格。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-grid",
+            "alt": "题目的口形或路线图"
+          },
+          "options": {
+            "A": {
+              "label": "上格",
+              "visual": {
+                "kind": "asset",
+                "image": "grid-top",
+                "alt": "上格"
+              }
+            },
+            "B": {
+              "label": "下格",
+              "visual": {
+                "kind": "asset",
+                "image": "grid-bottom",
+                "alt": "下格"
+              }
+            },
+            "C": {
+              "label": "中格",
+              "visual": {
+                "kind": "asset",
+                "image": "grid-middle",
+                "alt": "中格"
+              }
+            }
+          }
+        },
+        {
+          "id": "aoe-e-trace",
+          "question": "看已经写好的第一小段。接下来该走哪条路线？",
+          "skill": "辨认一笔连续转向",
+          "answer": [
+            "B"
+          ],
+          "analysis": "横画以后连续向上转，再向左绕，直到右下留下开口。",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-e",
+            "alt": "题目的口形或路线图"
+          },
+          "options": {
+            "A": {
+              "label": "闭圆路线",
+              "visual": {
+                "kind": "asset",
+                "image": "e-closed",
+                "alt": "闭圆路线"
+              }
+            },
+            "B": {
+              "label": "向上转再向左绕",
+              "visual": {
+                "kind": "asset",
+                "image": "e-continue",
+                "alt": "向上转再向左绕"
+              }
+            },
+            "C": {
+              "label": "另起一条竖",
+              "visual": {
+                "kind": "asset",
+                "image": "e-restart",
+                "alt": "另起一条竖"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "recap",
+      "type": "slide",
+      "template": "picture-points",
+      "title": "听一声再发一声",
+      "data": {
+        "title": "听一声再发一声",
+        "picture": "recap-cards",
+        "points": [
+          "看口形",
+          "分辨声音走法",
+          "回纸格练写"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "回想一下。你能用嘴巴做出三种不同的样子吗？"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "从开口到圆唇，再到不围圆。每种口形发一声。"
+        },
+        {
+          "say": "再选一个字母。四种声音走法，用手画给身边的人看。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "如果总把升上去和低处转弯听混，就分开听这两声。"
+        },
+        {
+          "say": "最后找一张四线三格纸。每个字母先描一遍，再自己写。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "请家里人只看方向和位置，读音还要听过再自己发。"
+        }
+      ]
+    }
+  ]
+}

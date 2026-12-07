@@ -5,7 +5,8 @@ confirmation, media (source filename -> bytes), and gateIssues from the shared
 checker. Identity names every author in authorModels and requires integer
 estimatedMinutes (5-120). The verification receipt's verifier.model must differ
 from every author model, case-insensitively. Evidence hashes are over canonical
-JSON records. No model, database, network or filesystem operations run here.
+JSON records. The only external input used for alias validation is the shipped
+reviewed directory-period registry.
 """
 from copy import deepcopy
 from datetime import datetime
@@ -13,8 +14,11 @@ import hashlib
 from pathlib import PurePosixPath
 import re
 
-from content.textbook_catalog import canonical, digest, identifier, lesson_by_id, lesson_release_aliases
+from content.textbook_catalog import (
+    PERIOD_GROUP_PIN, canonical, digest, identifier, lesson_by_id, publication_directory_aliases,
+)
 from content.courseware_observation import scene_card
+from content.courseware_official_notes import official_note_resources
 from content import g7_owner_decisions, student_activity_controls
 from content.courseware_vendor_assets import without_registered_vendor_bodies
 from content.textbook_release import INPUT_SCHEMA, RELEASE_SCHEMA, MEDIA, check_questions, validate_release
@@ -30,6 +34,8 @@ NAMESPACE = re.compile(r'https?://www\.w3\.org/(?:2000/svg|1999/xlink|1999/xhtml
 GATES = tuple('G%d' % i for i in range(8))
 AUDIO_METHOD = ('every speech action has an audio file whose bytes match the sha256 in its file name; '
                 'no speech recognition and no listening review')
+MARKED_AUDIO_METHOD = ('every speech WAV is tied to its exact provider request and original PCM; '
+                       'a human reviewed every line with marked phonics, and game and quiz audio use the same bound recordings')
 
 
 def require(condition, code):
@@ -97,7 +103,7 @@ def _confirmation(value):
 def _evidence(inputs, speech, questions, confirmation):
     notes, verification, receipt, play_receipt = (inputs.get(key) for key in ('notes', 'verification', 'receipt', 'playReceipt'))
     require(isinstance(notes, dict), 'notes_invalid')
-    resources = notes.get('resources', {})
+    resources = official_note_resources(notes)
     require(isinstance(resources, dict), 'notes_invalid')
     for name in ('teachingDesign', 'courseware', 'learningTaskSheet', 'afterClassExercise'):
         item = resources.get(name, {})
@@ -215,7 +221,7 @@ def _review(evidence, confirmation, author_models, verification_status):
                 evidence['playReceiptSha256'], evidence['briefSha256']))}
 
 
-def build_release(inputs):
+def build_release(inputs, *, published_replay=None):
     identity, manifest, body = (inputs[key] for key in ('identity', 'manifest', 'body'))
     require(all(_text(identity.get(k)) for k in ('title', 'objective', 'teacherCode'))
             and identifier(identity.get('teachingRevision')), 'identity_invalid')
@@ -227,7 +233,7 @@ def build_release(inputs):
         _, node = lesson_by_id(manifest, identity.get('nodeId'))
     except ApiError:
         raise ValueError('node_missing') from None
-    aliases = lesson_release_aliases(manifest, identity['nodeId'], identity)
+    aliases, period_group_pin = publication_directory_aliases(manifest, identity['nodeId'], identity)
     source_id = body.get('stage', {}).get('id')
     require(isinstance(source_id, str) and re.fullmatch(r'[A-Za-z0-9_-]+', source_id)
             and body.get('id', source_id) == source_id and bool(body.get('scenes'))
@@ -292,6 +298,14 @@ def build_release(inputs):
         'partIndex': 1, 'teachingRevision': identity['teachingRevision']}
     gates = {gate: {'passed': True, 'warnings': sorted({issue['code'] for issue in inputs['gateIssues']
         if issue.get('gate') == gate and issue.get('severity') == 'warn'})} for gate in GATES}
+    marked_voice = inputs.get('markedVoice')
+    if marked_voice is not None:
+        require(identity.get('markedClassroomVoice') == digest(marked_voice)
+                and marked_voice.get('bodySha256') == digest(body)
+                and marked_voice.get('actionCount') == len(speech), 'marked_voice_evidence_identity_mismatch')
+        gates['G5']['markedClassroomVoice'] = deepcopy(marked_voice)
+    else:
+        require('markedClassroomVoice' not in identity, 'marked_voice_evidence_missing')
     light_schema = LIGHT_SCHEMA
     if verification_status['status'] == 'waived':
         light_schema = WAIVER_LIGHT_SCHEMA
@@ -323,10 +337,16 @@ def build_release(inputs):
         frozen['verificationAdjudication'] = bundle
     if aliases:
         frozen['identity']['directoryAliasNodeIds'] = list(aliases)
+    if period_group_pin:
+        frozen['identity'][PERIOD_GROUP_PIN] = period_group_pin
     control_field = student_activity_controls.FIELD
     if control_field in identity:
+        control_options = ({'source_root': inputs['restoredSourceRoot']} if 'restoredSourceRoot' in inputs else {})
         frozen[control_field] = student_activity_controls.compile_evidence(
-            identity[control_field], inputs['brief'], body, raw_media, binding)
+            identity[control_field], inputs['brief'], body, raw_media, binding,
+            published_replay=published_replay, **control_options)
+    else:
+        require(published_replay is None, 'legacy_replay_requires_controls')
     key = digest(frozen)
     frozen['contentKey'] = key
     classroom_id = 'tbpub_' + key[:24]
@@ -354,6 +374,9 @@ def build_release(inputs):
     release = {'schemaVersion': RELEASE_SCHEMA, 'contentKey': key, 'classroomId': classroom_id,
         'classroom': classroom, 'classroomSha256': digest(classroom), 'media': inventory,
         'audioAudit': {'passed': True, 'segments': len(speech), 'method': AUDIO_METHOD}}
+    if marked_voice is not None:
+        release['audioAudit']['markedClassroomVoice'] = deepcopy(marked_voice)
+        release['audioAudit']['method'] = MARKED_AUDIO_METHOD
     if control_field in frozen:
         release[control_field] = student_activity_controls.descriptors(frozen[control_field], classroom)
     release['sha256'] = digest(release)
@@ -422,6 +445,7 @@ def validate_light_release(prepared, manifest):
     try:
         frozen, course = prepared['frozen'], prepared['course']
         light = frozen['coursewareLight']
+        released = prepared['release']
         confirmation = _confirmation({**light['confirmation'], 'authorAttestation': frozen['authorAttestation']})
         schema = light['schemaVersion']
         additional_evidence = {WAIVER_LIGHT_SCHEMA: {'waiverSha256'}, ADJUDICATED_LIGHT_SCHEMA: OWNER_DECISION_EVIDENCE_KEYS}
@@ -439,6 +463,23 @@ def validate_light_release(prepared, manifest):
             and set(light['gates']) == set(GATES),
             'release_invalid')
         require(schema == ADJUDICATED_LIGHT_SCHEMA or 'verificationAdjudication' not in frozen, 'release_invalid')
+        marked_voice = light['gates']['G5'].get('markedClassroomVoice')
+        require(released['audioAudit'].get('markedClassroomVoice') == marked_voice, 'marked_voice_release_mismatch')
+        if marked_voice is not None:
+            agents = released['classroom']['stage'].get('generatedAgentConfigs', [])
+            teacher = [agent for agent in agents if agent.get('id') == marked_voice.get('teacherAgentId')
+                       and agent.get('role') == 'teacher']
+            require(marked_voice.get('schemaVersion') == 'mira.courseware.marked-recorded-voice.v1'
+                    and released['audioAudit'].get('method') == MARKED_AUDIO_METHOD
+                    and marked_voice.get('bodySha256') == frozen['sourceSha256']
+                    and marked_voice.get('actionCount') == released['audioAudit'].get('segments')
+                    and type(marked_voice.get('markedActionCount')) is int
+                    and 0 < marked_voice['markedActionCount'] <= marked_voice['actionCount']
+                    and all(isinstance(marked_voice.get(field), str) and re.fullmatch(r'[a-f0-9]{64}', marked_voice[field])
+                        for field in ('planSha256', 'listeningSha256'))
+                    and len(teacher) == 1
+                    and marked_voice.get('dynamicVoiceConfiguration') == teacher[0].get('voiceConfig'),
+                    'marked_voice_release_mismatch')
         if schema == LIGHT_SCHEMA:
             require('verificationWaiver' not in frozen, 'release_invalid')
             verifier_model = _independent_verifier(frozen['identity'].get('authorModels'), frozen.get('verifier'))

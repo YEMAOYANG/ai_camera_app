@@ -1,0 +1,837 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "连加连减",
+  "lessonTitle": "2.8　连加",
+  "binding": {
+    "editionId": "smartedu-math-six-year-g1-upper-b26657ba",
+    "revisionId": "directory-00cf347683932b7178a95d16",
+    "nodeId": "383f473c-be8a-4dc1-9fe2-da3d61e94222",
+    "unitId": "c49e414d-fc4c-46c0-9d9e-0cc4727bcb2b",
+    "unitTitle": "第2章  6~10数的认识和加减法",
+    "lessonTitle": "2.8　连加",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1",
+      "lesson_2"
+    ],
+    "coveredNodeId": "0d12e61f-3482-495e-b643-d4ada6764fdf",
+    "slug": "qingdao-63-math-g1-upper-consecutive-add-subtract-original-v3",
+    "teachingRevision": "3",
+    "officialChapterId": "383f473c-be8a-4dc1-9fe2-da3d61e94222",
+    "officialMaterialId": "5473cf22-1b37-4f30-8618-edbc7c2510c7",
+    "printedPages": [
+      50,
+      51,
+      52,
+      53
+    ],
+    "publisher": "青岛出版社"
+  },
+  "source": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-consecutive-add-subtract-original-v3/official-notes.json",
+    "sha256": "74fec34814848775435a6b8cc1b76e9a742d848277552c951134fe3ee6de6800"
+  },
+  "narrative": "从同一事物分次添、分次去，走到记住中间结果，再用数轴核对起点、方向、距离。",
+  "lessonsCombined": [
+    "lesson_1",
+    "lesson_2"
+  ],
+  "goals": [
+    "结合连续到来或连续离开的画面，口述原有量、两次改变、所问总量或剩量，并列出10以内连加或连减算式。",
+    "用同一组物品或小棒解释先算前两个数，保留中间结果，再用中间结果加或减第三个数，正确得到结果。",
+    "结合从0向右连续跳和从给定数向左连续跳的数轴图，把方向、格数、中间落点对应到算式。",
+    "从生活中找一个真正经历两次变化的例子，画或摆出先后数量、写算式，并向家人讲清中间结果；线下实际完成待观察。"
+  ],
+  "objectives": [
+    "结合连续到来或连续离开的画面，口述原有量、两次改变、所问总量或剩量，并列出10以内连加或连减算式。",
+    "用同一组物品或小棒解释先算前两个数，保留中间结果，再用中间结果加或减第三个数，正确得到结果。",
+    "结合从0向右连续跳和从给定数向左连续跳的数轴图，把方向、格数、中间落点对应到算式。",
+    "从生活中找一个真正经历两次变化的例子，画或摆出先后数量、写算式，并向家人讲清中间结果；线下实际完成待观察。"
+  ],
+  "goalMap": [
+    {
+      "goal": 1,
+      "teaching": [
+        "three-arrivals",
+        "two-departures"
+      ],
+      "assessment": [
+        "beads-total",
+        "tickets-first",
+        "ribbons-expression"
+      ],
+      "official": [
+        "印50",
+        "印51题1–3"
+      ]
+    },
+    {
+      "goal": 2,
+      "teaching": [
+        "add-first",
+        "subtract-first",
+        "zero-change"
+      ],
+      "assessment": [
+        "gather-three",
+        "two-step-target",
+        "stamp-second"
+      ],
+      "official": [
+        "印50",
+        "印51题4"
+      ]
+    },
+    {
+      "goal": 3,
+      "teaching": [
+        "jump-right",
+        "jump-left"
+      ],
+      "assessment": [
+        "steps-end"
+      ],
+      "official": [
+        "印52题7"
+      ]
+    },
+    {
+      "goal": 4,
+      "teaching": [
+        "at-home"
+      ],
+      "assessment": [
+        "线下待观察"
+      ],
+      "official": [
+        "两课时原课后练习",
+        "印53题10"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "three-arrivals",
+      "action": "花片怎样越来越多"
+    },
+    {
+      "id": "add-first",
+      "action": "先合成一小组"
+    },
+    {
+      "id": "two-departures",
+      "action": "站台上的小车少了"
+    },
+    {
+      "id": "subtract-first",
+      "action": "从第一次剩下的继续减"
+    },
+    {
+      "id": "jump-right",
+      "action": "沿数轴向右跳"
+    },
+    {
+      "id": "jump-left",
+      "action": "沿数轴向左跳"
+    },
+    {
+      "id": "zero-change",
+      "action": "遇到零也按顺序"
+    },
+    {
+      "id": "gather-three",
+      "action": "三串果子分次接"
+    },
+    {
+      "id": "two-step-target",
+      "action": "先找中间数"
+    },
+    {
+      "id": "at-home",
+      "action": "画出两次变化"
+    },
+    {
+      "id": "picture-check",
+      "action": "看图想一想"
+    }
+  ],
+  "games": [
+    {
+      "page": "gather-three",
+      "template": "orchardCatch",
+      "knowledgeRule": "exact_quantity",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.orchardCatch",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "two-step-target",
+      "template": "magnetMarbles",
+      "knowledgeRule": "listen_match",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "pictureQuiz": [
+    {
+      "id": "beads-total",
+      "scope": "看新三组图求连加总数"
+    },
+    {
+      "id": "tickets-first",
+      "scope": "区分第一次剩下与最终剩下"
+    },
+    {
+      "id": "steps-end",
+      "scope": "按新数轴初始、方向和步长推终点"
+    },
+    {
+      "id": "ribbons-expression",
+      "scope": "在空箱新例中认识加零的意义"
+    },
+    {
+      "id": "stamp-second",
+      "scope": "从中间量做第二次扣除"
+    }
+  ],
+  "afterClassExercise": {
+    "prompt": "画或摆一个在生活中连续添两次或拿走两次的故事，按时间说中间数和最后结果。",
+    "observation": "待观察"
+  },
+  "criticalVisualChecks": [
+    {
+      "id": "arrival-final-green",
+      "sceneId": "scene-three-arrivals",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.8916666666666667,
+        0.6816037735849056,
+        0.05520833333333333,
+        0.1320754716981132
+      ],
+      "colorCore": {
+        "rgb": [
+          40,
+          116,
+          90
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 8,
+        "area": 35
+      },
+      "baseline": {
+        "path": "visual-baselines/arrival-final-green.png",
+        "sha256": "6f64d83aaf390e4c96d21c03270bb3fa1cb8f6a5d8040c5a1e66557f14da0b1b",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "arrival-second-orange",
+      "sceneId": "scene-three-arrivals",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.38125,
+        0.4858490566037736,
+        0.07604166666666666,
+        0.1580188679245283
+      ],
+      "colorCore": {
+        "rgb": [
+          180,
+          91,
+          20
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 8,
+        "area": 35
+      },
+      "baseline": {
+        "path": "visual-baselines/arrival-second-orange.png",
+        "sha256": "ad78882e079fb64a172adf4db32f651f63415cebc6b667d88e4dc886b60bd592",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "add-first-intermediate",
+      "sceneId": "scene-add-first",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.3229166666666667,
+        0.6674528301886793,
+        0.0625,
+        0.16981132075471697
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          63,
+          58
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 30
+      },
+      "baseline": {
+        "path": "visual-baselines/add-first-intermediate.png",
+        "sha256": "68fc3af8f968b6f61442a7776b5165bd5ce00f3351457c7d681b8034a08175d4",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "add-second-total",
+      "sceneId": "scene-add-first",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.8364583333333333,
+        0.6627358490566038,
+        0.06458333333333334,
+        0.18396226415094338
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          63,
+          58
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 30
+      },
+      "baseline": {
+        "path": "visual-baselines/add-second-total.png",
+        "sha256": "f68cf7ff4e01e43fa489774e26638fbba8d407206b08c8aea846acbe6905b2ae",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "subtract-first-departure",
+      "sceneId": "scene-two-departures",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.46145833333333336,
+        0.3113207547169811,
+        0.07291666666666667,
+        0.14150943396226415
+      ],
+      "colorCore": {
+        "rgb": [
+          161,
+          62,
+          40
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 8,
+        "area": 24
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-first-departure.png",
+        "sha256": "e4a7c2e59bdcbbf5695ece4aaa984300718d20264bc2239c91e7e2a75e8547cd",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "subtract-second-departure",
+      "sceneId": "scene-two-departures",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.734375,
+        0.49292452830188677,
+        0.06458333333333334,
+        0.1509433962264151
+      ],
+      "colorCore": {
+        "rgb": [
+          180,
+          91,
+          20
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 8,
+        "area": 24
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-second-departure.png",
+        "sha256": "74c1b3eebecdd0fe60b4fafbd3053828f3b0ffe104cb87cded10cadd0b14d271",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "subtract-first-remainder",
+      "sceneId": "scene-subtract-first",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.33958333333333335,
+        0.6674528301886793,
+        0.06875,
+        0.17688679245283018
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          63,
+          58
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 30
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-first-remainder.png",
+        "sha256": "4fdfc0fffbede04ad5d63e8b1d2f155f95d7cbdf8975a6281a397cdb1c96c84a",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "subtract-final-remainder",
+      "sceneId": "scene-subtract-first",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.8354166666666667,
+        0.6721698113207547,
+        0.06666666666666667,
+        0.1721698113207547
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          63,
+          58
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 30
+      },
+      "baseline": {
+        "path": "visual-baselines/subtract-final-remainder.png",
+        "sha256": "4beab0845958835aa2b6f58bc3c0f1066fa8c0332c54c9f7acca0f0e93ad19bc",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "number-line-right-final",
+      "sceneId": "scene-jump-right",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.6479166666666667,
+        0.5117924528301887,
+        0.040625,
+        0.12735849056603774
+      ],
+      "colorCore": {
+        "rgb": [
+          161,
+          62,
+          40
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 8,
+        "area": 15
+      },
+      "baseline": {
+        "path": "visual-baselines/number-line-right-final.png",
+        "sha256": "cab0e5ebbc4e514f3f2938eab0f44e2603e057f17efb1d4c3cc46be3829c2711",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "number-line-left-final",
+      "sceneId": "scene-jump-left",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.30833333333333335,
+        0.5117924528301887,
+        0.04479166666666667,
+        0.12735849056603774
+      ],
+      "colorCore": {
+        "rgb": [
+          40,
+          116,
+          90
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 8,
+        "area": 15
+      },
+      "baseline": {
+        "path": "visual-baselines/number-line-left-final.png",
+        "sha256": "73c8ef23fc9bb4762db3b24ae6a772b5f41b429efa8249087942089019d66985",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "zero-empty-frame",
+      "sceneId": "scene-zero-change",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.40208333333333335,
+        0.05188679245283019,
+        0.196875,
+        0.419811320754717
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          63,
+          58
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 25,
+        "height": 2,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/zero-empty-frame.png",
+        "sha256": "9637af2facc647331a49b3b4903a80ccd43f88ccc9a45ce47f776c5d7e376587",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "home-middle-orange-ticket",
+      "sceneId": "scene-at-home",
+      "phase": "slide-initial",
+      "targetId": "image_picture",
+      "region": [
+        0.38333333333333336,
+        0.4834905660377358,
+        0.06770833333333333,
+        0.16037735849056603
+      ],
+      "colorCore": {
+        "rgb": [
+          180,
+          91,
+          20
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 8,
+        "height": 7,
+        "area": 35
+      },
+      "baseline": {
+        "path": "visual-baselines/home-middle-orange-ticket.png",
+        "sha256": "a4f6f656a36d863251c8ff13f779f71e74344340ae45c09c1b11f1cbb4948ee8",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "gather-teacher-accepted-left",
+      "sceneId": "scene-gather-three",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.0625,
+        0.15555555555555556,
+        0.0375,
+        0.06666666666666667
+      ],
+      "colorCore": {
+        "rgb": [
+          161,
+          62,
+          40
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 20
+      },
+      "baseline": {
+        "path": "visual-baselines/gather-teacher-accepted-left.png",
+        "sha256": "01b6515effcc7e2a38dc5b5c5f58762f7929d8b5cb42109490a6e0bbeda292ea",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      },
+      "actionId": "gather-three-9",
+      "speechActionId": "gather-three-10"
+    },
+    {
+      "id": "gather-teacher-total-three",
+      "sceneId": "scene-gather-three",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.5421875,
+        0.016666666666666666,
+        0.0734375,
+        0.11666666666666667
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          63,
+          58
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 27
+      },
+      "baseline": {
+        "path": "visual-baselines/gather-teacher-total-three.png",
+        "sha256": "590103c93630ea86f57df72bee146cfbdbd3c7360d48deb6c26191bda8d22df6",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      },
+      "actionId": "gather-three-9",
+      "speechActionId": "gather-three-10"
+    },
+    {
+      "id": "gather-handoff-total-zero",
+      "sceneId": "scene-gather-three",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.52734375,
+        0.018055555555555554,
+        0.10703125,
+        0.11805555555555555
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          63,
+          58
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 6,
+        "height": 11,
+        "area": 26
+      },
+      "baseline": {
+        "path": "visual-baselines/gather-handoff-total-zero.png",
+        "sha256": "d414425bd7b83dfb8c44d185797d95a5bce2068baf23c94c2d175e15debd2432",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "gather-handoff-current-three",
+      "sceneId": "scene-gather-three",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.4375,
+        0.2902777777777778,
+        0.13203125,
+        0.25833333333333336
+      ],
+      "colorCore": {
+        "rgb": [
+          161,
+          62,
+          40
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 5,
+        "height": 5,
+        "area": 18
+      },
+      "baseline": {
+        "path": "visual-baselines/gather-handoff-current-three.png",
+        "sha256": "a26fea926ae3844d21a93e024825dca08428ad61c61bd6c0c4ab92e8ddac8fa6",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "marbles-teacher-answer-five",
+      "sceneId": "scene-two-step-target",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.66640625,
+        0.46111111111111114,
+        0.08046875,
+        0.15138888888888888
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/marbles-teacher-answer-five.png",
+        "sha256": "09e74d469498ce0ddc3af600a3a6ace31bb9c60fb52d02cc490b9c8849165cf1",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      },
+      "actionId": "two-step-target-9",
+      "speechActionId": "two-step-target-10"
+    },
+    {
+      "id": "marbles-teacher-addend-four",
+      "sceneId": "scene-two-step-target",
+      "phase": "teacher-result",
+      "targetId": "gm",
+      "region": [
+        0.41015625,
+        0.05277777777777778,
+        0.08046875,
+        0.1486111111111111
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 6,
+        "height": 10,
+        "area": 22
+      },
+      "baseline": {
+        "path": "visual-baselines/marbles-teacher-addend-four.png",
+        "sha256": "db733737b4499ed0884a86a522312d19f1ff5b799c65ec813fc2547810b517bb",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      },
+      "actionId": "two-step-target-9",
+      "speechActionId": "two-step-target-10"
+    },
+    {
+      "id": "marbles-handoff-goal-four",
+      "sceneId": "scene-two-step-target",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.41015625,
+        0.05277777777777778,
+        0.08046875,
+        0.1486111111111111
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 6,
+        "height": 10,
+        "area": 22
+      },
+      "baseline": {
+        "path": "visual-baselines/marbles-handoff-goal-four.png",
+        "sha256": "db733737b4499ed0884a86a522312d19f1ff5b799c65ec813fc2547810b517bb",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    },
+    {
+      "id": "marbles-handoff-target-five",
+      "sceneId": "scene-two-step-target",
+      "phase": "handoff",
+      "targetId": "gm",
+      "region": [
+        0.45546875,
+        0.2513888888888889,
+        0.090625,
+        0.1388888888888889
+      ],
+      "colorCore": {
+        "rgb": [
+          23,
+          60,
+          55
+        ],
+        "tolerance": 24
+      },
+      "minimum": {
+        "width": 7,
+        "height": 11,
+        "area": 25
+      },
+      "baseline": {
+        "path": "visual-baselines/marbles-handoff-target-five.png",
+        "sha256": "0e119e369dbcb635300b28381687609029db3f034f8e535ea4e8ae2759032af0",
+        "approved": true,
+        "reviewedBy": "Codex four_seasons, actual 640x360 frame review"
+      }
+    }
+  ]
+}

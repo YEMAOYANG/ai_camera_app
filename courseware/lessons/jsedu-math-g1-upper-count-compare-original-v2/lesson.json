@@ -1,0 +1,1022 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "数数比比",
+  "description": "按数取画、重排数量、对应比较与每份两个。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/instructor.png",
+      "color": "#386c56",
+      "persona": "用孩子看得见的数量证据教数学。"
+    }
+  },
+  "images": {
+    "compare-example": {
+      "file": "assets/compare-example.png"
+    },
+    "count-example": {
+      "file": "assets/count-example.png"
+    },
+    "count-sticker": {
+      "file": "assets/count-sticker.png"
+    },
+    "dots-1": {
+      "file": "assets/dots-1.png"
+    },
+    "dots-10": {
+      "file": "assets/dots-10.png"
+    },
+    "dots-2": {
+      "file": "assets/dots-2.png"
+    },
+    "dots-3": {
+      "file": "assets/dots-3.png"
+    },
+    "dots-4": {
+      "file": "assets/dots-4.png"
+    },
+    "dots-5": {
+      "file": "assets/dots-5.png"
+    },
+    "dots-6": {
+      "file": "assets/dots-6.png"
+    },
+    "dots-7": {
+      "file": "assets/dots-7.png"
+    },
+    "dots-8": {
+      "file": "assets/dots-8.png"
+    },
+    "dots-9": {
+      "file": "assets/dots-9.png"
+    },
+    "marble-background": {
+      "file": "assets/marble-background.png"
+    },
+    "marble-cover": {
+      "file": "assets/marble-cover.png"
+    },
+    "marble-sprite": {
+      "file": "assets/marble-sprite.png"
+    },
+    "neutral-dots-card": {
+      "file": "assets/neutral-dots-card.png"
+    },
+    "snake-background": {
+      "file": "assets/snake-background.png"
+    },
+    "snake-cover": {
+      "file": "assets/snake-cover.png"
+    },
+    "snake-sprite": {
+      "file": "assets/snake-sprite.png"
+    },
+    "ten-example": {
+      "file": "assets/ten-example.png"
+    },
+    "trays-example": {
+      "file": "assets/trays-example.png"
+    },
+    "trays-extra": {
+      "file": "assets/trays-extra.png"
+    },
+    "trays-odd": {
+      "file": "assets/trays-odd.png"
+    },
+    "trays-ready": {
+      "file": "assets/trays-ready.png"
+    },
+    "marks-3": {
+      "file": "assets/marks-3.png"
+    },
+    "quiz-trays-ok": {
+      "file": "assets/quiz-trays-ok.png"
+    },
+    "move-six": {
+      "file": "assets/move-six.png"
+    },
+    "marks-5": {
+      "file": "assets/marks-5.png"
+    },
+    "marks-6": {
+      "file": "assets/marks-6.png"
+    },
+    "move-five": {
+      "file": "assets/move-five.png"
+    },
+    "move-seven": {
+      "file": "assets/move-seven.png"
+    },
+    "quiz-trays-gap": {
+      "file": "assets/quiz-trays-gap.png"
+    },
+    "quiz-trays-surplus": {
+      "file": "assets/quiz-trays-surplus.png"
+    },
+    "q3-seven": {
+      "file": "assets/q3-seven.png"
+    },
+    "q3-five": {
+      "file": "assets/q3-five.png"
+    },
+    "q3-six": {
+      "file": "assets/q3-six.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "count-one-by-one",
+      "type": "slide",
+      "title": "报数以后逐个拿",
+      "template": "picture-points",
+      "data": {
+        "title": "报数以后逐个拿",
+        "picture": "count-example",
+        "points": [
+          "先听目标",
+          "一件一个数",
+          "用图来记"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                16,
+                105,
+                783,
+                443
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                810,
+                110,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                810,
+                249,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                810,
+                388,
+                169,
+                119
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "朵朵听见“五”。她要拿几片彩玻璃？"
+        },
+        {
+          "say": "左边是还没拿的玻璃，右边是放好的格子。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "每移一片，就说一个数。先放第一片。"
+        },
+        {
+          "say": "已经放好的那片，别回头再数一次。"
+        },
+        {
+          "say": "看最后一片。正好数到五，就停。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "再听到“四”，现在改用笔来记录。"
+        },
+        {
+          "say": "一个小圈算一件。画满四个，再逐个点一遍。"
+        },
+        {
+          "say": "颜色和样子换了，四个小圈还是四个。"
+        }
+      ]
+    },
+    {
+      "key": "listen-count",
+      "type": "interactive",
+      "title": "听数打中展台",
+      "widgetType": "listen-count",
+      "page": "listen-count",
+      "startImage": "marble-cover",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "count-2": "listen-count-12",
+        "count-4": "listen-count-13",
+        "count-6": "listen-count-14",
+        "count-7": "listen-count-15",
+        "count-8": "listen-count-16",
+        "count-9": "listen-count-17",
+        "count-10": "listen-count-18",
+        "count-replay": "listen-count-19",
+        "count-check-again": "listen-count-20",
+        "count-done": "listen-count-21"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "这次听见四。只打到四个圆点的展台才得分。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "找那一块点图。从一端数，每个点只数一次。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按方向瞄准，线对到那块，再按发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "拿不准时就先别发射。可以再听一次。"
+        },
+        {
+          "say": "换你。先听新的目标。数好，再把弹珠送出去。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "请找二个圆点。"
+        },
+        {
+          "say": "请找四个圆点。"
+        },
+        {
+          "say": "请找六个圆点。"
+        },
+        {
+          "say": "请找七个圆点。"
+        },
+        {
+          "say": "请找八个圆点。"
+        },
+        {
+          "say": "请找九个圆点。"
+        },
+        {
+          "say": "请找十个圆点。"
+        },
+        {
+          "say": "先听清目标，数完一块再看下一块。"
+        },
+        {
+          "say": "从上排左边开始。上排数完接着数下排。"
+        },
+        {
+          "say": "这一块的点数和你听到的一样。"
+        }
+      ]
+    },
+    {
+      "key": "rearrange-ten",
+      "type": "slide",
+      "title": "十枚贝壳换个摆法",
+      "template": "picture-points",
+      "data": {
+        "title": "十枚贝壳换个摆法",
+        "picture": "ten-example",
+        "points": [
+          "数原来的一组",
+          "一件一件移",
+          "再数一遍"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                16,
+                105,
+                783,
+                443
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                810,
+                110,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                810,
+                249,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                810,
+                388,
+                169,
+                119
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "这十枚贝壳排成两行。等会想排一条弯路。"
+        },
+        {
+          "say": "先从左边上排开始数，再接下排。数到十。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "先移上排第一枚，给它换个新位置。"
+        },
+        {
+          "say": "移一枚就少一个旧位置，多一个新位置。"
+        },
+        {
+          "say": "没加进新贝壳，也没有把任何一枚拿走。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "换好后沿弯路从头数，一件只点一次。"
+        },
+        {
+          "say": "数到十。换的是位置，还是同一批贝壳。"
+        }
+      ]
+    },
+    {
+      "key": "compare-paired",
+      "type": "slide",
+      "title": "一对一就能比多少",
+      "template": "picture-points",
+      "data": {
+        "title": "一对一就能比多少",
+        "picture": "compare-example",
+        "points": [
+          "先看两组",
+          "逐件配对",
+          "用余项判断"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                16,
+                105,
+                783,
+                443
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                810,
+                110,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                810,
+                249,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                810,
+                388,
+                169,
+                119
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "两组扣子排得长短不同，哪组真的多？"
+        },
+        {
+          "say": "先给上面第一枚找下面第一枚，摆成一对。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "第二枚也找一枚，配好的不再去找伙伴。"
+        },
+        {
+          "say": "下面的四枚都找到伙伴了。"
+        },
+        {
+          "say": "上面还有两枚没配到，所以上面这一组多。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "换参照来试。下面有三枚，画出比三枚多的一组。"
+        },
+        {
+          "say": "画四枚可以。画五枚也可以，因为都给三枚配完后有剩余。"
+        }
+      ]
+    },
+    {
+      "key": "compare-count",
+      "type": "interactive",
+      "title": "给小蛇找合适的数量",
+      "widgetType": "compare-count",
+      "page": "compare-count",
+      "startImage": "snake-cover",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "more": "compare-count-12",
+        "less": "compare-count-13",
+        "same": "compare-count-14",
+        "compare-pairs": "compare-count-15",
+        "compare-recheck": "compare-count-16",
+        "compare-done": "compare-count-17"
+      },
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "这次找比参照多的一块。先数参照有几个点。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "把候选的点和参照想成一对一排。还剩就更多。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向键带小蛇去。拐弯前先看路上有没有墙。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "吃对后换了参照。下一口要和新的点图比。"
+        },
+        {
+          "say": "换你。听清想找哪一种，再朝你的目标走。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "找比参照更多的一块。"
+        },
+        {
+          "say": "找比参照更少的一块。"
+        },
+        {
+          "say": "找和参照一样多的一块。"
+        },
+        {
+          "say": "把两边的点想成一个对一个，再检查。"
+        },
+        {
+          "say": "先看参照，注意这一口是多、少还是一样。"
+        },
+        {
+          "say": "这一口吃对了。下一口看新的参照。"
+        }
+      ]
+    },
+    {
+      "key": "two-each",
+      "type": "slide",
+      "title": "每份都放两个",
+      "template": "picture-points",
+      "data": {
+        "title": "每份都放两个",
+        "picture": "trays-example",
+        "points": [
+          "一份两个",
+          "看还空几个",
+          "检查每一份"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                16,
+                105,
+                783,
+                443
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                810,
+                110,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                810,
+                249,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                810,
+                388,
+                169,
+                119
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "这回每个托盘要放两枚徽章。看托盘里的两个位置。"
+        },
+        {
+          "say": "第一个盘放满两个。它不用再加。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "第二个盘只有一枚，剩一个空位，缺一枚。"
+        },
+        {
+          "say": "最右边空着，两个位置都要补上。"
+        },
+        {
+          "say": "先把第二盘补好，再补最右边两个空位。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "每盘都能看到两枚，才叫每份两个。"
+        },
+        {
+          "say": "刚才比较时一边各拿一个配对。这里每一盘要找两枚。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "type": "quiz",
+      "title": "按数取和比",
+      "intro": [
+        "先听题，再数图上的物品。",
+        "每题选一张图。"
+      ],
+      "questions": [
+        {
+          "id": "count-q1",
+          "question": "听到三。要拿哪一组？",
+          "visual": {
+            "kind": "asset",
+            "image": "neutral-dots-card",
+            "alt": "数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-2",
+                "alt": "数量图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-3",
+                "alt": "数量图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "数量图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "按数取量",
+          "analysis": "中间刚好三个，另外两组一个少一个、一个多一个。"
+        },
+        {
+          "id": "count-q2",
+          "question": "要记下五件东西。哪张纸画得刚好？",
+          "visual": {
+            "kind": "asset",
+            "image": "neutral-dots-card",
+            "alt": "数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "marks-5",
+                "alt": "数量图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "marks-3",
+                "alt": "数量图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "marks-6",
+                "alt": "数量图"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "按数做记号",
+          "analysis": "一个圈记一件，左图刚刚五个圈。"
+        },
+        {
+          "id": "count-q3",
+          "question": "上面有六个圆点。哪张图重新摆后还是六个？",
+          "visual": {
+            "kind": "asset",
+            "image": "dots-6",
+            "alt": "数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-seven",
+                "alt": "数量图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-five",
+                "alt": "数量图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "q3-six",
+                "alt": "数量图"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "重排个数不变",
+          "analysis": "三个图分别有七个、五个和六个。只有右边个数还是六个。"
+        },
+        {
+          "id": "count-q4",
+          "question": "选一组和图中一样多的。",
+          "visual": {
+            "kind": "asset",
+            "image": "move-seven",
+            "alt": "数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-8",
+                "alt": "数量图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-7",
+                "alt": "数量图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-6",
+                "alt": "数量图"
+              }
+            }
+          },
+          "answer": [
+            "B"
+          ],
+          "skill": "逐件对应判断同量",
+          "analysis": "一边一个配对，只有中间没有剩下。"
+        },
+        {
+          "id": "count-q5",
+          "question": "选一组比图中更多的。",
+          "visual": {
+            "kind": "asset",
+            "image": "move-five",
+            "alt": "数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-8",
+                "alt": "数量图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-4",
+                "alt": "数量图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "dots-5",
+                "alt": "数量图"
+              }
+            }
+          },
+          "answer": [
+            "A"
+          ],
+          "skill": "相对于参照比较数量",
+          "analysis": "左组数到八。给参照每件配一个，还有剩余。"
+        },
+        {
+          "id": "count-q6",
+          "question": "哪张图每盘都正好有两个？",
+          "visual": {
+            "kind": "asset",
+            "image": "neutral-dots-card",
+            "alt": "数量图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-trays-gap",
+                "alt": "数量图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-trays-surplus",
+                "alt": "数量图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "quiz-trays-ok",
+                "alt": "数量图"
+              }
+            }
+          },
+          "answer": [
+            "C"
+          ],
+          "skill": "逐份配两个",
+          "analysis": "右图两盘都满两个，没有空的位置，也没有盘外多出。"
+        }
+      ]
+    },
+    {
+      "key": "home-recall",
+      "type": "slide",
+      "title": "下课继续数一数",
+      "template": "picture-points",
+      "data": {
+        "title": "下课继续数一数",
+        "picture": "compare-example",
+        "points": [
+          "按数取画",
+          "重排和比较",
+          "和家人核对"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                16,
+                105,
+                783,
+                443
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                810,
+                110,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-2": {
+              "box": [
+                810,
+                249,
+                169,
+                119
+              ],
+              "fontSize": 25
+            },
+            "point-3": {
+              "box": [
+                810,
+                388,
+                169,
+                119
+              ],
+              "fontSize": 25
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "报几就拿几个。每取一件说一个数。"
+        },
+        {
+          "say": "检查时从一端数，已数过的不再数。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "只挪位置，没有添拿，数量不改变。"
+        },
+        {
+          "say": "比两组时一个对一个，看看哪边有剩下。"
+        },
+        {
+          "say": "每份两个时，看每个盘自己的两个位置。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "课后找家人报一个数，你拿相同个数的小物。"
+        },
+        {
+          "say": "再画同样多的记号，请家人和你逐个对一对。"
+        },
+        {
+          "say": "另找三个小盘，和家人看看每盘放两个需要几枚。"
+        }
+      ]
+    }
+  ]
+}

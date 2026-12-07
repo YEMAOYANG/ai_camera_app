@@ -164,6 +164,15 @@ class ImageAtlasTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, '1–12'):
             contact_sheet([self.source] * 13)
 
+    def test_antigravity_source_is_allowed_and_unknown_source_is_rejected(self):
+        from courseware.tools.image_atlas import ANTIGRAVITY_SOURCE
+        self.make_sheet()
+        receipt_path = split_atlas(self.plan, self.lesson, self.source, self.sent, source_generator=ANTIGRAVITY_SOURCE)
+        receipt = json.loads(receipt_path.read_text())
+        self.assertTrue(all(asset['source'] == ANTIGRAVITY_SOURCE for asset in receipt['assets']))
+        with self.assertRaisesRegex(ValueError, 'unsupported image generator source'):
+            split_atlas(self.plan, self.lesson, self.source, self.sent, source_generator='unknown-tool')
+
 
 if __name__ == '__main__':
     unittest.main()

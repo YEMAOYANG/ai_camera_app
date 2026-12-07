@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "mira.courseware.imagegen-selection.v1",
+  "mode": "built-in",
+  "promptSet": {
+    "path": "image-prompts.json",
+    "sha256": "3dfe5df144e8785af0f02e84dd6417760e8d9d1c039528b93de078705cd0a26b"
+  },
+  "round": 1,
+  "sourceBoards": [
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-subtraction-table/original-v1/art-originals/subtraction-scenes.png",
+      "sha256": "4cffc17117f9c2e398d7b928b198ee2bc1cbd4ec53e88d98f31a4246faaa7ca4",
+      "origin": "/Users/sqcopenclaw/.codex/generated_images/01a22b70-6921-7140-a70c-484e43226f46/exec-6df73eeb-645f-4abd-a620-4e81f995ae1e.png",
+      "builtIn": true
+    },
+    {
+      "path": "output/courseware-lessons/bnu-math-g1-upper-subtraction-table/original-v1/art-originals/subtraction-sprites.png",
+      "sha256": "699f6f7757cee8986974c9b5c45fd78af1c06df60882a498b14cc3e00748a504",
+      "origin": "/Users/sqcopenclaw/.codex/generated_images/01a22b70-6921-7140-a70c-484e43226f46/exec-74e6f4c0-b44e-41aa-92a3-25f61b4d965a.png",
+      "builtIn": true
+    }
+  ],
+  "compositor": {
+    "path": "assets/code/compose_subtraction_art.py",
+    "sha256": "d8c1bdabc8554a6480a95b5c901e0ded402e8507dbc5894ec95cf558d65ce1f8"
+  },
+  "reviewedMaxDimension": 800,
+  "selected": {
+    "math-workshop-cards": {
+      "path": "assets/math-workshop-cards.png",
+      "sha256": "635c8eaf2374cb1312700d67e1239c9b0640737b545620d8592d79ceeb5d66cd"
+    },
+    "depot-court": {
+      "path": "assets/depot-court.png",
+      "sha256": "e04b483b9d10245def4f8d0451b5c13cc98978716c26ab8908522a3d2d18d865"
+    },
+    "maze-yard": {
+      "path": "assets/maze-yard.png",
+      "sha256": "29382dda726d2dd6f0b1ace4eb32fde111a9d4713bd5b7cc4b09261d6ceb8608"
+    },
+    "depot-cart": {
+      "path": "assets/depot-cart.png",
+      "sha256": "5eb931882e802a0cbc9ffb8b2e879b4e915fe747f5d8420d6164d6a7af005c1e"
+    },
+    "depot-cart-active": {
+      "path": "assets/depot-cart-active.png",
+      "sha256": "7c2aa8dd28e85366099a786b625ca08091ed590653d1968d30982c9c225ff878"
+    },
+    "maze-satchel": {
+      "path": "assets/maze-satchel.png",
+      "sha256": "031c0a238bc04a79861489a1b3c7c4a115a4c9da736732718ae0ec19a721d321"
+    },
+    "recess-award": {
+      "path": "assets/recess-award.png",
+      "sha256": "6d0dd44629e8b69e4be7040028638dda55f9aa39a4e9ef555011bd0fc6273bcc"
+    }
+  },
+  "uses": {
+    "sort-the-desk": [
+      "math-workshop-cards"
+    ],
+    "sort-depot": [
+      "depot-court",
+      "depot-cart",
+      "depot-cart-active",
+      "recess-award"
+    ],
+    "order-maze": [
+      "maze-yard",
+      "maze-satchel",
+      "recess-award"
+    ]
+  }
+}

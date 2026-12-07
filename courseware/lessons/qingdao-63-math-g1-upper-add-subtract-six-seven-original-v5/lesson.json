@@ -1,0 +1,1159 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "6、7的加减法",
+  "description": "分与合，从同一幅图理解6、7的加减法。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "先指图，再数清两部分和总数，带孩子说算式和理由。"
+    }
+  },
+  "images": {
+    "apple-story": {
+      "file": "assets/apple-story.png"
+    },
+    "compare-results": {
+      "file": "assets/compare-results.png"
+    },
+    "equal-six": {
+      "file": "assets/equal-six.png"
+    },
+    "equal": {
+      "file": "assets/equal.png"
+    },
+    "game-background": {
+      "file": "assets/game-background.png"
+    },
+    "greater": {
+      "file": "assets/greater.png"
+    },
+    "hidden-part": {
+      "file": "assets/hidden-part.png"
+    },
+    "less": {
+      "file": "assets/less.png"
+    },
+    "line-add": {
+      "file": "assets/line-add.png"
+    },
+    "line-subtract": {
+      "file": "assets/line-subtract.png"
+    },
+    "number-1": {
+      "file": "assets/number-1.png"
+    },
+    "number-2": {
+      "file": "assets/number-2.png"
+    },
+    "number-3": {
+      "file": "assets/number-3.png"
+    },
+    "number-4": {
+      "file": "assets/number-4.png"
+    },
+    "number-5": {
+      "file": "assets/number-5.png"
+    },
+    "number-6": {
+      "file": "assets/number-6.png"
+    },
+    "number-7": {
+      "file": "assets/number-7.png"
+    },
+    "orchard-fruit": {
+      "file": "assets/orchard-fruit.png"
+    },
+    "quiz-compare": {
+      "file": "assets/quiz-compare.png"
+    },
+    "quiz-cross": {
+      "file": "assets/quiz-cross.png"
+    },
+    "quiz-matching": {
+      "file": "assets/quiz-matching.png"
+    },
+    "quiz-one-hidden": {
+      "file": "assets/quiz-one-hidden.png"
+    },
+    "quiz-stagger": {
+      "file": "assets/quiz-stagger.png"
+    },
+    "same-seven-remove": {
+      "file": "assets/same-seven-remove.png"
+    },
+    "split-6": {
+      "file": "assets/split-6.png"
+    },
+    "split-7": {
+      "file": "assets/split-7.png"
+    },
+    "two-partitions": {
+      "file": "assets/two-partitions.png"
+    },
+    "two-stories": {
+      "file": "assets/two-stories.png"
+    },
+    "number-0": {
+      "file": "assets/number-0.png"
+    },
+    "home-seven": {
+      "file": "assets/home-seven.png"
+    },
+    "six-fact-family": {
+      "file": "assets/six-fact-family.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "split-six",
+      "title": "给六块方片分组",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "给六块方片分组",
+        "picture": "split-6",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "六块方片分成两堆，每堆都得有。"
+        },
+        {
+          "say": "上排左边一块，右边就是五块。"
+        },
+        {
+          "say": "中间一排，左边比上排添一块，右边就少一块。"
+        },
+        {
+          "say": "二和四合起来仍是六。"
+        },
+        {
+          "say": "最后一排，三块和三块，一样多。"
+        },
+        {
+          "say": "要是再把四块放左边、两块放右边，只是掉换了位置。"
+        },
+        {
+          "say": "只记两堆各有几块，这三种就把六块的分法找全了。"
+        }
+      ]
+    },
+    {
+      "key": "six-fact-family",
+      "title": "从一和五想到六",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "从一和五想到六",
+        "picture": "six-fact-family",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "六块分成一和五。方片下边的括线管着全部。"
+        },
+        {
+          "say": "看方片，左边一块，右边五块。"
+        },
+        {
+          "say": "按左、右的顺序加，一加五等于六。"
+        },
+        {
+          "say": "换过来先说五，五加一也等于六。"
+        },
+        {
+          "say": "从六去掉蓝色的一块，还剩五块。"
+        },
+        {
+          "say": "从六去掉红色的五块，还剩一块。"
+        },
+        {
+          "say": "知道一和五合成六，就能想出下面这两道减法。"
+        }
+      ]
+    },
+    {
+      "key": "split-seven",
+      "title": "给七块方片分组",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "给七块方片分组",
+        "picture": "split-7",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "六再添一，就得到七。看，图上每排都是七块。"
+        },
+        {
+          "say": "再看七块。我们还是从左边一块开始。"
+        },
+        {
+          "say": "第一排是一和六，第二排是二和五。"
+        },
+        {
+          "say": "第三排是三和四，三加四还是七。"
+        },
+        {
+          "say": "想让左边有四块，右边就剩三块。"
+        },
+        {
+          "say": "把第三排的三和四对调，还是这两堆。"
+        },
+        {
+          "say": "按顺序摆，两堆怎么分就不容易漏。"
+        }
+      ]
+    },
+    {
+      "key": "apple-story",
+      "title": "把两组苹果合起来",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "把两组苹果合起来",
+        "picture": "apple-story",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看两个框，左框有两颗苹果，右框有五颗。"
+        },
+        {
+          "say": "一颗苹果对下面一块方片。左边两块，右边五块。"
+        },
+        {
+          "say": "下边的括线把两部分合在一处，表示所有苹果。"
+        },
+        {
+          "say": "要找总数，就把这两部分合起来数。"
+        },
+        {
+          "say": "从左边说，二加五等于七。"
+        },
+        {
+          "say": "从右边说，五加二也等于七。"
+        },
+        {
+          "say": "只是说的顺序换了，仍然数这七颗苹果。"
+        }
+      ]
+    },
+    {
+      "key": "remove-a-part",
+      "title": "原来有七个，去掉一部分",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "原来有七个，去掉一部分",
+        "picture": "same-seven-remove",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这两排都用方片表示刚才那七颗苹果。"
+        },
+        {
+          "say": "上排两个蓝方片画了斜线。"
+        },
+        {
+          "say": "它们表示从七颗里去掉左框的两颗。"
+        },
+        {
+          "say": "右边的五块没划掉，所以七减二等于五。"
+        },
+        {
+          "say": "再看下排，去掉的是右边五块，没划掉左边的两块。"
+        },
+        {
+          "say": "这次是七减五等于二。"
+        },
+        {
+          "say": "减号前的七是原来的总数，减号后写去掉几个。"
+        },
+        {
+          "say": "同样的七，可以减去其中一部分，留下另一部分。"
+        }
+      ]
+    },
+    {
+      "key": "equal-parts",
+      "title": "两部分一样多",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "两部分一样多",
+        "picture": "equal-six",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "现在是左边三块、右边三块。"
+        },
+        {
+          "say": "从左边说，是三加三等于六。"
+        },
+        {
+          "say": "从右边说，还是三加三等于六。"
+        },
+        {
+          "say": "用六减掉左边三块，剩三块。"
+        },
+        {
+          "say": "用六减掉右边三块，也剩三块。"
+        },
+        {
+          "say": "两边数相同，只写一个加法和一个减法就够了。"
+        },
+        {
+          "say": "虽然可以去掉不同的一堆，去掉的数量都一样。"
+        }
+      ]
+    },
+    {
+      "key": "unknown-part",
+      "title": "找藏起来的那一部分",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "找藏起来的那一部分",
+        "picture": "hidden-part",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "下方的括线把两部分连起来，总数是七。"
+        },
+        {
+          "say": "左边已经看见两块，右框盖住的有几块？"
+        },
+        {
+          "say": "这里不知道的是一部分。我们从七里去掉已知的两块。"
+        },
+        {
+          "say": "七减二等于五，框里是五块。"
+        },
+        {
+          "say": "如果问题换成两组一共有几块，就把两组加起来。"
+        },
+        {
+          "say": "先弄清要找总数还是找一部分，再定怎么列式。"
+        }
+      ]
+    },
+    {
+      "key": "line-add",
+      "title": "在数线上往右走",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "在数线上往右走",
+        "picture": "line-add",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "还是两颗加五颗的例子。看，数线每格一样长。"
+        },
+        {
+          "say": "蓝箭头从零出发，两小格正好到二。"
+        },
+        {
+          "say": "先有的两颗数到了，再从二出发往右走。"
+        },
+        {
+          "say": "棕箭头还要走五格。起点二这一次不计步。"
+        },
+        {
+          "say": "先落到三，再到四、五、六、七。"
+        },
+        {
+          "say": "走满五格停在七，所以二加五等于七。"
+        },
+        {
+          "say": "每跨一小格就多一个，就像再数进来一颗苹果。"
+        }
+      ]
+    },
+    {
+      "key": "line-subtract",
+      "title": "在数线上往左退",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "在数线上往左退",
+        "picture": "line-subtract",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "还是七颗苹果。取走两颗，在数线上就从七向左退两格。"
+        },
+        {
+          "say": "蓝点七是出发处。七先不数。"
+        },
+        {
+          "say": "退一格到六，再退一格到五。"
+        },
+        {
+          "say": "落在五，所以七减二等于五。"
+        },
+        {
+          "say": "要从算式画图，也可以先画七个，再把其中两个划掉。"
+        },
+        {
+          "say": "如果你在纸上画图，每一道斜线表示去掉一个。"
+        }
+      ]
+    },
+    {
+      "key": "choose-a-group",
+      "title": "同一张图有两种分法",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "同一张图有两种分法",
+        "picture": "two-partitions",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这里六个圆片在同一张图上，位置没有动。"
+        },
+        {
+          "say": "按颜色分，两个蓝的和四个红的，就是二加四。"
+        },
+        {
+          "say": "再从上往下看。上排三个，下排也有三个。"
+        },
+        {
+          "say": "按两排分，就用三加三。"
+        },
+        {
+          "say": "分组的办法换了，数的还是同一批圆片。"
+        },
+        {
+          "say": "两个加法都等于六。"
+        },
+        {
+          "say": "先说按什么分，再说每份的数量。"
+        }
+      ]
+    },
+    {
+      "key": "tell-two-stories",
+      "title": "同一道算式讲两件事",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "同一道算式讲两件事",
+        "picture": "two-stories",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看同一个算式，六减一等于五。"
+        },
+        {
+          "say": "把上排圆片当作六个棋子。"
+        },
+        {
+          "say": "拿走一个，就用斜线划掉一片，还剩五个。"
+        },
+        {
+          "say": "下排方块可以当作六张票。用掉一张，也还剩五张。"
+        },
+        {
+          "say": "两件事里，物品和动作可以换。"
+        },
+        {
+          "say": "开始都是六，去掉的都是一，剩下都是五，算式才一样。"
+        }
+      ]
+    },
+    {
+      "key": "calculate-then-compare",
+      "title": "算出结果，再比大小",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "算出结果，再比大小",
+        "picture": "compare-results",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先看上面的两道算式。左边七减三等于四。"
+        },
+        {
+          "say": "再算右边，二加三等于五。"
+        },
+        {
+          "say": "现在比的是四和五，四比五小。"
+        },
+        {
+          "say": "小于号尖的一端朝四，开口的一端朝五。"
+        },
+        {
+          "say": "比算式时，先算清两边的得数，再写符号。"
+        },
+        {
+          "say": "要是右边的得数换成四，就该用等号了。"
+        },
+        {
+          "say": "再看横线下面的两排记号。每排都划掉了一些。"
+        },
+        {
+          "say": "请先自己猜一猜，两排剩下的一样多吗？"
+        },
+        {
+          "say": "可以先暂停，自己数完，再接着听。"
+        },
+        {
+          "say": "下面的上排六个，划掉两个，剩四个。"
+        },
+        {
+          "say": "最下排七个，划掉三个，也剩四个。"
+        },
+        {
+          "say": "不管剩下的记号摆在哪儿，四个对四个都能配齐。"
+        },
+        {
+          "say": "所以两排剩下一样多。你也可以用算式说明。"
+        }
+      ]
+    },
+    {
+      "key": "find-remainder",
+      "title": "听减法，找剩下的数",
+      "type": "interactive",
+      "page": "find-remainder",
+      "widgetType": "courseware",
+      "gameAudioVersion": 2,
+      "startImage": "game-background",
+      "gameAudio": {
+        "hint": "find-remainder-14",
+        "help": "find-remainder-15",
+        "praise": "find-remainder-16",
+        "rem-0": "find-remainder-17",
+        "rem-1": "find-remainder-18",
+        "rem-2": "find-remainder-19",
+        "rem-3": "find-remainder-20",
+        "rem-4": "find-remainder-21",
+        "rem-5": "find-remainder-22"
+      },
+      "script": [
+        {
+          "say": "听原来几个、拿走几个，找表示剩下几个的数卡。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先来听示范。原来六个，拿走四个。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "四和二合成六。拿走四，就找写着二的数卡。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用方向键对准数卡，再按动作键发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才对准的数卡退下了，示范找的是剩两个。"
+        },
+        {
+          "say": "每次都先听清原来的个数和拿走的个数。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先照刚才这一关练。下一关再用新数自己找。"
+        },
+        {
+          "say": "先听清原来几个、拿走几个，想想还剩几个。"
+        },
+        {
+          "say": "把原有数分两份。一份是拿走的数，再找另一份。"
+        },
+        {
+          "say": "先想原有几个，再想去掉几个。"
+        },
+        {
+          "say": "原来有六个，拿走四个。请找剩下几个。"
+        },
+        {
+          "say": "原来有七个，拿走两个。请找剩下几个。"
+        },
+        {
+          "say": "原来有六个，拿走一个。请找剩下几个。"
+        },
+        {
+          "say": "原来有七个，拿走四个。请找剩下几个。"
+        },
+        {
+          "say": "原来有七个，拿走六个。请找剩下几个。"
+        },
+        {
+          "say": "原来有六个，拿走三个。请找剩下几个。"
+        }
+      ]
+    },
+    {
+      "key": "fill-baskets",
+      "title": "两篮的果子合起来",
+      "type": "interactive",
+      "page": "fill-baskets",
+      "widgetType": "courseware",
+      "gameAudioVersion": 2,
+      "startImage": "game-background",
+      "gameAudio": {
+        "hint": "fill-baskets-14",
+        "help": "fill-baskets-15",
+        "praise": "fill-baskets-16",
+        "next": "fill-baskets-17",
+        "fill-0": "fill-baskets-18",
+        "fill-1": "fill-baskets-19",
+        "fill-2": "fill-baskets-20"
+      },
+      "script": [
+        {
+          "say": "听两篮各要装几颗，找还有空位的篮。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "左篮两个空格，右篮四个空格。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这串两颗，左篮正好装得下。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "方向键移小车，动作键切换接果的篮。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看左篮，两个空格填好了。右篮还空着。"
+        },
+        {
+          "say": "接下来要接足右篮的四个空格，两篮合起来是六颗。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先用刚才的两篮练一遍，下一关再看新的格子。"
+        },
+        {
+          "say": "先数还空几格，再数这一串有几颗。"
+        },
+        {
+          "say": "数数这一串有几颗。选空格够放的篮，再移车去接。"
+        },
+        {
+          "say": "把两篮各能装的个数加起来，就是装满时的总数。"
+        },
+        {
+          "say": "来了新果串，先看看两个篮各还空几格。"
+        },
+        {
+          "say": "左篮要装两颗，右篮要装四颗。两篮都要接满。"
+        },
+        {
+          "say": "左篮要装三颗，右篮要装四颗。两篮都要接满。"
+        },
+        {
+          "say": "左篮要装两颗，右篮要装五颗。两篮都要接满。"
+        }
+      ]
+    },
+    {
+      "key": "practice-at-home",
+      "title": "自己摆一摆，说一说",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "自己摆一摆，说一说",
+        "picture": "home-seven",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "照图找七件安全小物，给它们准备两个空盘。"
+        },
+        {
+          "say": "分成两堆，每堆都要有，两堆还要不一样多。"
+        },
+        {
+          "say": "图上的两个框还空着。往空盘里怎么分，由你定。"
+        },
+        {
+          "say": "先说两部分各是几，再说合起来有几。"
+        },
+        {
+          "say": "请家人遮住一堆，告诉你还看得见几个。"
+        },
+        {
+          "say": "先说减法算式，算遮住几个，再打开数一数。"
+        },
+        {
+          "say": "最后讲一件家里的小事，也用上你刚说的减法。"
+        },
+        {
+          "say": "请家人听听你有没有说清原有几个、去掉几个和剩几个。"
+        },
+        {
+          "say": "把这两部分画下来，每件小物用一个记号。"
+        },
+        {
+          "say": "再轮流口算六或七的加减，说说是怎么想的。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "看图，算一算",
+      "type": "quiz",
+      "intro": [
+        "听完问题，指着图找根据。"
+      ],
+      "questions": [
+        {
+          "id": "parts-to-whole",
+          "question": "两排记号一共用了几个？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "上面四个，下面两个，四加二等于六。",
+          "skill": "从两组变式数出总数",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-stagger",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-6",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-5",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-7",
+                "alt": "选项图"
+              }
+            }
+          }
+        },
+        {
+          "id": "remaining-shapes",
+          "question": "只数还没有划掉的记号，有几个？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "先数出七个记号，三个画了斜线，剩下四个。",
+          "skill": "从划线图求剩余",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-cross",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-3",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-4",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-7",
+                "alt": "选项图"
+              }
+            }
+          }
+        },
+        {
+          "id": "hidden-middle",
+          "question": "一共有七块。问号框里的那一部分有几块？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "框外有一块，总数是七。七减一等于六。",
+          "skill": "已知整体与一部分求另一部分",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-one-hidden",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-4",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-5",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-6",
+                "alt": "选项图"
+              }
+            }
+          }
+        },
+        {
+          "id": "compare-differences",
+          "question": "先算两边，再选中间该放的符号。",
+          "answer": [
+            "A"
+          ],
+          "analysis": "六减四得二，七减四得三，二小于三。",
+          "skill": "分别求差后比较",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-compare",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "less",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "equal",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "greater",
+                "alt": "选项图"
+              }
+            }
+          }
+        },
+        {
+          "id": "transfer-missing",
+          "question": "上下两组记号合起来，比六个多几个？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "三加四等于七。七比六多一，所以选一。",
+          "skill": "在新图中求总数后再比较多几个",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-matching",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "number-0",
+                "alt": "选项图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "number-1",
+                "alt": "选项图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "number-2",
+                "alt": "选项图"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

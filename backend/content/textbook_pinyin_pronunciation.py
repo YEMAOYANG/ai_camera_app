@@ -85,6 +85,12 @@ _AOE_LESSON_BINDING = ('pep-chinese-g1-upper-2022-standard', '20260924-directory
                        'u2-l1', 'primary_1', 'chinese')
 _IUU_LESSON_BINDING = ('pep-chinese-g1-upper-2022-standard', '20260924-directory-3',
                        'u2-l2', 'primary_1', 'chinese')
+_FIVE_FOUR_AOE_LESSON_BINDING = ('pep-54-chinese-g1-upper-2022-standard',
+                                'directory-75c88883ddde9a0e5b2f4a3f',
+                                '26e9d94a-f581-42e6-8e9a-aed28dc83660', 'primary_1', 'chinese')
+_FIVE_FOUR_IUU_LESSON_BINDING = ('pep-54-chinese-g1-upper-2022-standard',
+                                'directory-75c88883ddde9a0e5b2f4a3f',
+                                '292d5845-afaa-4408-9539-3b9bc2f4989b', 'primary_1', 'chinese')
 _BPMF_LESSON_BINDING = ('pep-chinese-g1-upper-2022-standard', '20260924-directory-3',
                        'u2-l3', 'primary_1', 'chinese')
 _DTNL_LESSON_BINDING = ('pep-chinese-g1-upper-2022-standard', '20260924-directory-3',
@@ -117,6 +123,8 @@ _GARDEN4_LESSON_BINDING = ('pep-chinese-g1-upper-2022-standard', '20260924-direc
                          'u4-l6', 'primary_1', 'chinese')
 _LESSON_POLICIES = MappingProxyType({_AOE_LESSON_BINDING: AOE_POLICY_VERSION,
                                    _IUU_LESSON_BINDING: IUU_POLICY_VERSION,
+                                   _FIVE_FOUR_AOE_LESSON_BINDING: AOE_POLICY_VERSION,
+                                   _FIVE_FOUR_IUU_LESSON_BINDING: IUU_POLICY_VERSION,
                                    _BPMF_LESSON_BINDING: BPMF_POLICY_VERSION,
                                    _DTNL_LESSON_BINDING: DTNL_POLICY_VERSION,
                                    _GARDEN2_LESSON_BINDING: GARDEN2_POLICY_VERSION,
@@ -137,6 +145,8 @@ _LESSON_POLICIES = MappingProxyType({_AOE_LESSON_BINDING: AOE_POLICY_VERSION,
 _ALLOWED_LESSON_POLICIES = MappingProxyType({
     _AOE_LESSON_BINDING: frozenset({AOE_POLICY_VERSION}),
     _IUU_LESSON_BINDING: frozenset({IUU_POLICY_VERSION}),
+    _FIVE_FOUR_AOE_LESSON_BINDING: frozenset({AOE_POLICY_VERSION}),
+    _FIVE_FOUR_IUU_LESSON_BINDING: frozenset({IUU_POLICY_VERSION}),
     _BPMF_LESSON_BINDING: frozenset({BPMF_POLICY_VERSION}),
     _DTNL_LESSON_BINDING: frozenset({DTNL_POLICY_VERSION}),
     _GARDEN2_LESSON_BINDING: frozenset({GARDEN2_POLICY_VERSION}),

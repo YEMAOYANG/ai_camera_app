@@ -1,0 +1,1041 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "我在教室里的位置",
+  "description": "固定朝向表达前后左右，按位置关系和数向找人。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用同向座位图和指路动作讲前后左右与序数。"
+    }
+  },
+  "images": {
+    "classroom-opening": {
+      "file": "assets/classroom-opening.png"
+    },
+    "corridor": {
+      "file": "assets/corridor.png"
+    },
+    "direction-left": {
+      "file": "assets/direction-left.png"
+    },
+    "direction-middle": {
+      "file": "assets/direction-middle.png"
+    },
+    "direction-right": {
+      "file": "assets/direction-right.png"
+    },
+    "drums": {
+      "file": "assets/drums.png"
+    },
+    "flag-variant-1": {
+      "file": "assets/flag-variant-1.png"
+    },
+    "flag-variant-2": {
+      "file": "assets/flag-variant-2.png"
+    },
+    "flag-variant-3": {
+      "file": "assets/flag-variant-3.png"
+    },
+    "forward": {
+      "file": "assets/forward.png"
+    },
+    "icon-bag": {
+      "file": "assets/icon-bag.png"
+    },
+    "icon-bird": {
+      "file": "assets/icon-bird.png"
+    },
+    "icon-boat": {
+      "file": "assets/icon-boat.png"
+    },
+    "icon-cup": {
+      "file": "assets/icon-cup.png"
+    },
+    "icon-moon": {
+      "file": "assets/icon-moon.png"
+    },
+    "icon-rabbit": {
+      "file": "assets/icon-rabbit.png"
+    },
+    "icon-tree": {
+      "file": "assets/icon-tree.png"
+    },
+    "left-to-right": {
+      "file": "assets/left-to-right.png"
+    },
+    "ordinal-1": {
+      "file": "assets/ordinal-1.png"
+    },
+    "ordinal-2": {
+      "file": "assets/ordinal-2.png"
+    },
+    "ordinal-3": {
+      "file": "assets/ordinal-3.png"
+    },
+    "ordinal-quiz": {
+      "file": "assets/ordinal-quiz.png"
+    },
+    "picnic": {
+      "file": "assets/picnic.png"
+    },
+    "queue": {
+      "file": "assets/queue.png"
+    },
+    "queue-after": {
+      "file": "assets/queue-after.png"
+    },
+    "rearward": {
+      "file": "assets/rearward.png"
+    },
+    "reciprocal-boat": {
+      "file": "assets/reciprocal-boat.png"
+    },
+    "reciprocal-tree": {
+      "file": "assets/reciprocal-tree.png"
+    },
+    "reference": {
+      "file": "assets/reference.png"
+    },
+    "right-to-left": {
+      "file": "assets/right-to-left.png"
+    },
+    "robot": {
+      "file": "assets/robot.png"
+    },
+    "robot-action": {
+      "file": "assets/robot-action.png"
+    },
+    "rover": {
+      "file": "assets/rover.png"
+    },
+    "rover-action": {
+      "file": "assets/rover-action.png"
+    },
+    "search": {
+      "file": "assets/search.png"
+    },
+    "seat": {
+      "file": "assets/seat.png"
+    },
+    "stop": {
+      "file": "assets/stop.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "先跟他朝一边",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先跟他朝一边",
+        "picture": "classroom-opening",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "要说同桌坐哪边，先弄清我们朝哪儿。"
+        },
+        {
+          "say": "这间教室里，大家都朝着前面的黑板。"
+        },
+        {
+          "say": "想成你也在这儿坐着，脸朝黑板。"
+        },
+        {
+          "say": "黑板那一边是前，背后那一边是后。"
+        },
+        {
+          "say": "把左手放到身体左侧，左手这边就是左。"
+        },
+        {
+          "say": "另一边是右手这边，就是右。"
+        },
+        {
+          "say": "等一会儿找同桌，大家一直跟这个方向。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "先找参照人，再找邻座",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先找参照人，再找邻座",
+        "picture": "reference",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "小树的左、右、前、后分别是谁？"
+        },
+        {
+          "say": "先找到桌上有小树标记的同学。我们就看他。"
+        },
+        {
+          "say": "朝着黑板，从小树位置向左，邻座是小船。"
+        },
+        {
+          "say": "再从小树向右看，旁边是戴月牙的同学。"
+        },
+        {
+          "say": "跟小树同一列向黑板看，前一位是水杯。"
+        },
+        {
+          "say": "往远离黑板方向找，后面一位是书包。"
+        },
+        {
+          "say": "每次都要回到小树，再指那个方向。"
+        },
+        {
+          "say": "自己说一遍时，先说小树，再说谁在哪边。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "换参照，位置不动",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "换参照，位置不动",
+        "picture": "reciprocal-tree",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "小船和小树都没挪座。换谁当参照会怎样？"
+        },
+        {
+          "say": "看第一张图，方框圈住的是小树。"
+        },
+        {
+          "say": "从小树向左看，小船就在他的左边。"
+        },
+        {
+          "say": "这就能说小船坐在小树的左边。"
+        },
+        {
+          "say": "两人都朝黑板，左边是同一个方向。"
+        },
+        {
+          "say": "等会儿我们换个人开始说，座位都不动。"
+        },
+        {
+          "say": "先想想，从小船那边找小树，要往哪边？"
+        }
+      ]
+    },
+    {
+      "key": "p03b",
+      "title": "改从小船的位置说",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "改从小船的位置说",
+        "picture": "reciprocal-boat",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "第二张图里，方框改圈小船了。"
+        },
+        {
+          "say": "图上的两个座位还和刚才一样。"
+        },
+        {
+          "say": "如果你正坐在小船这里，脸也朝黑板。"
+        },
+        {
+          "say": "从小船往右数一格，就看到了小树。"
+        },
+        {
+          "say": "这回要说，小树在小船的右边。"
+        },
+        {
+          "say": "从谁说起换了，同两个位置就会换说法。"
+        },
+        {
+          "say": "先说你把谁当参照，别人就知道从哪儿找。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "title": "线索里先找谁",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "线索里先找谁",
+        "picture": "search",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "有两张名牌掉了。听线索，先找谁的桌？"
+        },
+        {
+          "say": "两条线索都讲小树。先找到小树的标记。"
+        },
+        {
+          "say": "第一个座位在小树左边，指着小树往左找。"
+        },
+        {
+          "say": "第二个座位在小树右边，再回小树往右看。"
+        },
+        {
+          "say": "即使刚才指到了左边，也从小树重新找。"
+        },
+        {
+          "say": "两张空桌在同一行，分别在小树的两边。"
+        },
+        {
+          "say": "换一个参照人时，也要先找到他再按方向走。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "title": "从前往后数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "从前往后数",
+        "picture": "forward",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "不说同桌名字，能介绍小草的位置吗？"
+        },
+        {
+          "say": "先找小草桌所在的一列。看桌边的箭头。"
+        },
+        {
+          "say": "黑板这一边是前，从最前一桌开始。"
+        },
+        {
+          "say": "起头那桌数一，再向后数二、三、四。"
+        },
+        {
+          "say": "第四桌正是小草，于是就停在这里。"
+        },
+        {
+          "say": "要说清是从前往后数，数到第四个。"
+        },
+        {
+          "say": "只说第四个，别人还不知道从哪边开始。"
+        }
+      ]
+    },
+    {
+      "key": "p05b",
+      "title": "从后往前数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "从后往前数",
+        "picture": "rearward",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "小草没有换座。现在从后面起数。"
+        },
+        {
+          "say": "最靠后的那张桌，要数作第一个。"
+        },
+        {
+          "say": "跟着箭头往黑板方向数，第二、第三。"
+        },
+        {
+          "say": "数到第三张桌，正好又找到小草。"
+        },
+        {
+          "say": "从前数第四，从后数第三，都是同一个座。"
+        },
+        {
+          "say": "因为起边换了，数的方向也换了。"
+        },
+        {
+          "say": "介绍时说清从后往前，别人才能找到你。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "title": "从左往右数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "从左往右数",
+        "picture": "left-to-right",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "仍看小草。这回改数他坐的那一排。"
+        },
+        {
+          "say": "黑板还在前面。先找这排的最左一头。"
+        },
+        {
+          "say": "最左座位先数一，再顺箭头向右。"
+        },
+        {
+          "say": "第二个座位就是小草坐的，数到这儿停。"
+        },
+        {
+          "say": "要说从左往右数，小草在第二个。"
+        },
+        {
+          "say": "前面看一列，现在沿一排，方向不一样。"
+        },
+        {
+          "say": "说清从左往右，别人也能找到他。"
+        }
+      ]
+    },
+    {
+      "key": "p06b",
+      "title": "从右往左数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "从右往左数",
+        "picture": "right-to-left",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "同一排能不能从另一边数到小草？"
+        },
+        {
+          "say": "最右边先数一，跟箭头向左才是二。"
+        },
+        {
+          "say": "接着数第三、第四、第五，停在小草那里。"
+        },
+        {
+          "say": "再往左的第六个，就不是他的座位。"
+        },
+        {
+          "say": "从左数第二、从右数第五，都指这个座位。"
+        },
+        {
+          "say": "人没动，变化的是起边和数的方向。"
+        },
+        {
+          "say": "你也可以把自己坐哪儿这样说给同桌听。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "title": "帮座位送图卡",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "desk-delivery",
+      "startImage": "corridor",
+      "script": [
+        {
+          "say": "我们给座位送卡。下边取，上边送。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "下排有三张标记桌，找中间那张小树桌。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "听到小树左边，先找到它，再往左看一格。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用左箭头走一格，到了再按方框取卡。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看右侧货格，里面是从左邻座取的小船卡。"
+        },
+        {
+          "say": "右边货格有卡，只表示已经取到。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先试刚才这单。下一关听清新方向，再找邻座。"
+        },
+        {
+          "say": "停一下，先在这排找到参照桌。"
+        },
+        {
+          "say": "再听一次方向，回到参照桌重新看。"
+        },
+        {
+          "say": "这轮取送都完成了。"
+        },
+        {
+          "say": "下排以小树桌为参照，去它左边取卡。"
+        },
+        {
+          "say": "上排先找小树桌，把卡送到它左边。"
+        },
+        {
+          "say": "下排以小树桌为参照，去它右边取卡。"
+        },
+        {
+          "say": "上排先找小树桌，把卡送到它右边。"
+        }
+      ],
+      "gameAudio": {
+        "hint": "p07-14",
+        "help": "p07-15",
+        "praise": "p07-16",
+        "pick-1": "p07-17",
+        "send-1": "p07-18",
+        "pick-2": "p07-19",
+        "send-2": "p07-20",
+        "pick-3": "p07-17",
+        "send-3": "p07-20"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p08",
+      "title": "按数向走过座位",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "count-maze",
+      "startImage": "corridor",
+      "script": [
+        {
+          "say": "泡泡车要经过一排座位。先听从哪边数。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看座位上边的箭头，它从这一排的左端出发。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "贴起边的第一个数一，再往右数就是二。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "这一次先找左起第二个。用箭头键走过去。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "看车经过的这个座位，按刚才的方向数是第二。"
+        },
+        {
+          "say": "每次都要从指定的那一端重新数。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先试刚才这一步。接下来每次先听起边和第几个，再走。"
+        },
+        {
+          "say": "停在通道，先指箭尾那一头。"
+        },
+        {
+          "say": "贴箭尾的第一格数一，再数到口令的座位。"
+        },
+        {
+          "say": "这关的路线走完了。"
+        },
+        {
+          "say": "座位找齐了，从通道去小旗出口。"
+        },
+        {
+          "say": "从左边数，找第二个座位。"
+        },
+        {
+          "say": "从左边数，找第一个座位。"
+        },
+        {
+          "say": "从左边数，找第三个座位。"
+        },
+        {
+          "say": "从左边数，找第四个座位。"
+        },
+        {
+          "say": "从右边数，找第二个座位。"
+        },
+        {
+          "say": "从右边数，找第一个座位。"
+        },
+        {
+          "say": "从右边数，找第三个座位。"
+        },
+        {
+          "say": "从右边数，找第四个座位。"
+        }
+      ],
+      "gameAudio": {
+        "hint": "p08-14",
+        "help": "p08-15",
+        "praise": "p08-16",
+        "exit": "p08-17",
+        "route-1-1": "p08-18",
+        "route-1-2": "p08-19",
+        "route-1-3": "p08-20",
+        "route-1-4": "p08-21",
+        "route-2-1": "p08-22",
+        "route-2-2": "p08-23",
+        "route-2-3": "p08-24",
+        "route-2-4": "p08-25",
+        "route-3-1": "p08-20",
+        "route-3-2": "p08-19",
+        "route-3-3": "p08-21",
+        "route-3-4": "p08-18"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "quiz",
+      "title": "换个地方找位置",
+      "type": "quiz",
+      "intro": [
+        "听完再看图，试一试。"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "看野餐垫，动物都朝着树。谁在兔的后面？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "大家朝同一方向，鸟和兔同一列，鸟在兔正后方。",
+          "skill": "同朝向的相对位置",
+          "visual": {
+            "kind": "asset",
+            "image": "picnic",
+            "alt": "位置图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "icon-rabbit",
+                "alt": "位置图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "icon-bird",
+                "alt": "位置图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "icon-bag",
+                "alt": "位置图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question": "以小鼓为参照，大鼓在它的哪一边？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "圆环指小鼓。从小鼓沿同排向右就是大鼓。",
+          "skill": "交换参照和相反方向",
+          "visual": {
+            "kind": "asset",
+            "image": "drums",
+            "alt": "位置图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "direction-left",
+                "alt": "位置图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "direction-middle",
+                "alt": "位置图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "direction-right",
+                "alt": "位置图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question": "看车站。小旗在杯子左边。哪张摆对了？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "先找中间的杯子，再找它同排的左邻位置。",
+          "skill": "听线索找座位",
+          "visual": {
+            "kind": "asset",
+            "image": "stop",
+            "alt": "位置图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "flag-variant-1",
+                "alt": "位置图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "flag-variant-2",
+                "alt": "位置图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "flag-variant-3",
+                "alt": "位置图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q4",
+          "question": "顺着箭头从右往左数第三个，圈对的是哪幅？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "最右座先数一，往左数到三，圈中的就是目标。",
+          "skill": "从指定边数第几",
+          "visual": {
+            "kind": "asset",
+            "image": "ordinal-quiz",
+            "alt": "位置图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "ordinal-1",
+                "alt": "位置图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "ordinal-2",
+                "alt": "位置图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "ordinal-3",
+                "alt": "位置图"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p09",
+      "title": "在队伍里说位置",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "在队伍里说位置",
+        "picture": "queue",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "排队时，大家朝一边。先找队头在哪里。"
+        },
+        {
+          "say": "小鸟标记的人站在小树标记的人前面。"
+        },
+        {
+          "say": "换成从小鸟说，小树站在他的后面。"
+        },
+        {
+          "say": "从队头数，小鸟排第一个，小树第二个。"
+        },
+        {
+          "say": "如果从队尾起数，他们还站在原来的地方。"
+        },
+        {
+          "say": "只是换了从哪儿数，不代表真的换位置。"
+        },
+        {
+          "say": "想想要是小鸟走动，关系会怎么变。"
+        }
+      ]
+    },
+    {
+      "key": "p09b",
+      "title": "人真移动，就重新找",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "人真移动，就重新找",
+        "picture": "queue-after",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "小鸟走到小树后边。请重新找队头。"
+        },
+        {
+          "say": "现在最前面的是小树标记的人。"
+        },
+        {
+          "say": "小鸟排在后面，这回他们真换了位置。"
+        },
+        {
+          "say": "和大人排小队，先说谁在你的前后。"
+        },
+        {
+          "say": "再从一头数，说从哪边起、你是第几个。"
+        },
+        {
+          "say": "让家人听完指一指，看能不能找到你。"
+        },
+        {
+          "say": "要是有人走动，就看新队伍再说一遍。"
+        }
+      ]
+    }
+  ]
+}

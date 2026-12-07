@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "十加几和相应的减法",
+  "lessonTitle": "十加几和相应的减法",
+  "binding": {
+    "editionId": "smartedu-math-six-year-g1-upper-b26657ba",
+    "revisionId": "directory-00cf347683932b7178a95d16",
+    "nodeId": "5b4fb14e-62ab-4899-b5c4-25953c296777",
+    "unitId": "63c6b6a8-e07a-4e4f-b894-0fca247741da",
+    "unitTitle": "第4章 11~20各数的认识",
+    "lessonTitle": "4.3　十加几（不进位）",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1"
+    ],
+    "slug": "qingdao-63-math-g1-upper-ten-plus-with-related-subtraction-original-v2",
+    "teachingRevision": "2",
+    "officialChapterId": "5b4fb14e-62ab-4899-b5c4-25953c296777",
+    "officialMaterialId": "5473cf22-1b37-4f30-8618-edbc7c2510c7",
+    "printedPages": [
+      79,
+      80
+    ],
+    "publisher": "青岛出版社"
+  },
+  "source": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-ten-plus-with-related-subtraction-original-v2/official-notes.json",
+    "sha256": "64d8d9194f5909dcb8b3a89a8b0776e9b70096fbda8fc15ba77767ac894b78e0"
+  },
+  "goals": [
+    "结合生活图说出整十和几个一，借助从十接数与一捆十的组合理解十加几。",
+    "在交换加数位置的两个式子里辨认加数和和，并用同一图解释总量没变。",
+    "依据整体与两部分关系，表示十几减十与减去全部个位散根，能由同一个加法写出两道相应减法并解释剩下哪一组。",
+    "用数图或口述解释一个新生活例，并向家人分享。"
+  ],
+  "narrative": "用十枚一组和散件表示同一总数，再换位和分出不同的一组。",
+  "pages": [
+    {
+      "id": "join-ten",
+      "action": "整十和散件合起来"
+    },
+    {
+      "id": "count-on",
+      "action": "接着数与按十计数"
+    },
+    {
+      "id": "swap-parts",
+      "action": "两个加数换位置"
+    },
+    {
+      "id": "take-ten",
+      "action": "取走一组十"
+    },
+    {
+      "id": "take-ones",
+      "action": "取走所有散件"
+    },
+    {
+      "id": "join-result",
+      "action": "配出合起来的数"
+    },
+    {
+      "id": "leave-result",
+      "action": "配出拿走后的数"
+    },
+    {
+      "id": "share-a-model",
+      "action": "把整十和散件讲给家人"
+    },
+    {
+      "id": "picture-check",
+      "action": "看图想一想"
+    }
+  ],
+  "games": [
+    {
+      "page": "join-result",
+      "template": "magnetMarbles",
+      "knowledgeRule": "pair_match",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "ownerApprovedOn": "2026-11-09"
+    },
+    {
+      "page": "leave-result",
+      "template": "fallingTiles",
+      "knowledgeRule": "pair_match",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.fallingTiles",
+      "ownerApprovedOn": "2026-11-09"
+    }
+  ],
+  "goalMap": [
+    {
+      "goal": 1,
+      "teaching": [
+        "join-ten",
+        "count-on",
+        "join-result"
+      ],
+      "assessment": [
+        "tray-total"
+      ],
+      "official": [
+        "印79",
+        "教案2"
+      ]
+    },
+    {
+      "goal": 2,
+      "teaching": [
+        "swap-parts"
+      ],
+      "assessment": [
+        "name-sum",
+        "swap-total"
+      ],
+      "official": [
+        "印79",
+        "教案2"
+      ]
+    },
+    {
+      "goal": 3,
+      "teaching": [
+        "take-ten",
+        "take-ones",
+        "leave-result"
+      ],
+      "assessment": [
+        "take-packet",
+        "inverse-expression"
+      ],
+      "official": [
+        "印79",
+        "印80题1–2",
+        "教案2"
+      ]
+    },
+    {
+      "goal": 4,
+      "teaching": [
+        "share-a-model"
+      ],
+      "assessment": [
+        "线下待观察"
+      ],
+      "official": [
+        "作业练习第1页"
+      ]
+    }
+  ],
+  "pictureQuiz": [
+    {
+      "id": "tray-total",
+      "scope": "给新分组求总量"
+    },
+    {
+      "id": "take-packet",
+      "scope": "去掉整十求余量"
+    },
+    {
+      "id": "name-sum",
+      "scope": "辨认和在加法算式中的位置"
+    },
+    {
+      "id": "inverse-expression",
+      "scope": "用同一整体与部分关系选择逆减式"
+    },
+    {
+      "id": "swap-total",
+      "scope": "在新情境中辨认两个加数互换"
+    }
+  ],
+  "afterClassExercise": {
+    "prompt": "从生活中找整十和几个一，讲出合起来多少，以及各取走一组时还剩多少。把收获讲给家人，实际完成待观察。",
+    "observation": "待观察"
+  },
+  "objectives": [
+    "结合生活图说出整十和几个一，借助从十接数与一捆十的组合理解十加几。",
+    "在交换加数位置的两个式子里辨认加数和和，并用同一图解释总量没变。",
+    "依据整体与两部分关系，表示十几减十与减去全部个位散根，能由同一个加法写出两道相应减法并解释剩下哪一组。",
+    "用数图或口述解释一个新生活例，并向家人分享。"
+  ],
+  "lessonsCombined": [
+    "lesson_1"
+  ]
+}

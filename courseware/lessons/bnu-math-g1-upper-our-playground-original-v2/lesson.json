@@ -1,0 +1,817 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "我们的操场",
+  "description": "认识比较用的起点和单位，从操场活动学比高矮、长短和远近。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用操场图示教一年级孩子看清比较的基准。"
+    }
+  },
+  "images": {
+    "bubbles-boat": {
+      "file": "assets/bubbles-boat.png"
+    },
+    "depot-background": {
+      "file": "assets/depot-background.png"
+    },
+    "dots-shifted": {
+      "file": "assets/dots-shifted.png"
+    },
+    "fair-demo": {
+      "file": "assets/fair-demo.png"
+    },
+    "family": {
+      "file": "assets/family.png"
+    },
+    "feet-aligned": {
+      "file": "assets/feet-aligned.png"
+    },
+    "feet-shifted": {
+      "file": "assets/feet-shifted.png"
+    },
+    "green-long": {
+      "file": "assets/green-long.png"
+    },
+    "height-demo": {
+      "file": "assets/height-demo.png"
+    },
+    "height-fair": {
+      "file": "assets/height-fair.png"
+    },
+    "height-pair-short": {
+      "file": "assets/height-pair-short.png"
+    },
+    "height-pair-tall": {
+      "file": "assets/height-pair-tall.png"
+    },
+    "height-step": {
+      "file": "assets/height-step.png"
+    },
+    "height-tip": {
+      "file": "assets/height-tip.png"
+    },
+    "jump-aligned": {
+      "file": "assets/jump-aligned.png"
+    },
+    "jump-demo": {
+      "file": "assets/jump-demo.png"
+    },
+    "jump-fair": {
+      "file": "assets/jump-fair.png"
+    },
+    "jump-no-line": {
+      "file": "assets/jump-no-line.png"
+    },
+    "jump-offset": {
+      "file": "assets/jump-offset.png"
+    },
+    "jump-pair-far": {
+      "file": "assets/jump-pair-far.png"
+    },
+    "jump-pair-near": {
+      "file": "assets/jump-pair-near.png"
+    },
+    "jump-shifted": {
+      "file": "assets/jump-shifted.png"
+    },
+    "orange-short": {
+      "file": "assets/orange-short.png"
+    },
+    "play-sticker": {
+      "file": "assets/play-sticker.png"
+    },
+    "playground": {
+      "file": "assets/playground.png"
+    },
+    "pond-background": {
+      "file": "assets/pond-background.png"
+    },
+    "rope-bend": {
+      "file": "assets/rope-bend.png"
+    },
+    "rope-demo": {
+      "file": "assets/rope-demo.png"
+    },
+    "rope-fair": {
+      "file": "assets/rope-fair.png"
+    },
+    "rope-offset": {
+      "file": "assets/rope-offset.png"
+    },
+    "rope-pair-long": {
+      "file": "assets/rope-pair-long.png"
+    },
+    "rope-pair-same": {
+      "file": "assets/rope-pair-same.png"
+    },
+    "rope-pair-short": {
+      "file": "assets/rope-pair-short.png"
+    },
+    "rope-same-result": {
+      "file": "assets/rope-same-result.png"
+    },
+    "ropes-aligned": {
+      "file": "assets/ropes-aligned.png"
+    },
+    "ropes-shifted": {
+      "file": "assets/ropes-shifted.png"
+    },
+    "shadow-demo": {
+      "file": "assets/shadow-demo.png"
+    },
+    "shadow-gaps": {
+      "file": "assets/shadow-gaps.png"
+    },
+    "shadow-overlap": {
+      "file": "assets/shadow-overlap.png"
+    },
+    "shadow-touch": {
+      "file": "assets/shadow-touch.png"
+    },
+    "sort-cart": {
+      "file": "assets/sort-cart.png"
+    },
+    "trail-gap": {
+      "file": "assets/trail-gap.png"
+    },
+    "trail-good": {
+      "file": "assets/trail-good.png"
+    },
+    "tug-equal": {
+      "file": "assets/tug-equal.png"
+    },
+    "tug-less": {
+      "file": "assets/tug-less.png"
+    },
+    "tug-more": {
+      "file": "assets/tug-more.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "操场上有什么",
+      "template": "picture-points",
+      "data": {
+        "title": "操场上有什么",
+        "picture": "playground",
+        "points": [
+          "先找对象",
+          "再比人数",
+          "想一想为什么"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "在操场找一找。谁在跑道上？谁正在拔河？"
+        },
+        {
+          "say": "先说你要数什么。我们只数拉绳的孩子。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "从绳中间的标记分开，左边三人，右边三人。"
+        },
+        {
+          "say": "发令老师没有拉绳，不算进任何一队。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "两边人数一样多。你还能在操场上发现什么？"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "比高矮先看脚下",
+      "template": "picture-points",
+      "data": {
+        "title": "比高矮先看脚下",
+        "picture": "height-demo",
+        "points": [
+          "看脚下",
+          "找同一条线",
+          "再比头顶"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "左图有人踩在台阶上。只看头顶会看错。"
+        },
+        {
+          "say": "要比两个人本来谁高，先让脚踩在同一平面。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右图两双鞋踩在同一条线上，谁也没踮脚。"
+        },
+        {
+          "say": "现在从脚下同一条线，分别看两个头顶。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "蓝衣孩子的头顶更高，所以他更高。"
+        },
+        {
+          "say": "换成小树和同学也一样，先对齐底端。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "比绳长要拉直",
+      "template": "picture-points",
+      "data": {
+        "title": "比绳长要拉直",
+        "picture": "rope-demo",
+        "points": [
+          "先拉直",
+          "再对齐一端",
+          "最后比另一端"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "上面橙绳弯着，看起来短，还不能下结论。"
+        },
+        {
+          "say": "先把两根绳都拉直，再拿来比。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "下面两根都直了，左头碰齐同一条线。"
+        },
+        {
+          "say": "站在对齐的这头，眼睛沿着绳看到另一头。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "绿色伸得更远，所以绿色长，橙色短。"
+        },
+        {
+          "say": "找两支笔，也能用一端对齐的方法。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "interactive",
+      "title": "开船找合适的比较图",
+      "page": "rope-bubbles",
+      "widgetType": "courseware",
+      "startImage": "rope-demo",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "rope-long": "p04-12",
+        "rope-short": "p04-13",
+        "rope-same": "p04-14",
+        "jump-far": "p04-15",
+        "jump-near": "p04-16",
+        "height-tall": "p04-17",
+        "height-short": "p04-18",
+        "hint": "p04-19",
+        "help": "p04-20",
+        "praise": "p04-21"
+      },
+      "script": [
+        {
+          "say": "听清要找哪一种比较图，再开小船。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "两张卡的橙绳一样长。每张卡两根绳的左端对齐。"
+        },
+        {
+          "say": "用橙绳作参照。我找绿绳比橙绳长的那张。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "左右箭头移小船，对齐图卡，再按圆圈吹泡泡。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "接到的卡上，绿绳的末端比橙绳伸得远。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你。先看清比较用的线，再自己动手。"
+        },
+        {
+          "say": "找绿绳比橙绳长的那张。"
+        },
+        {
+          "say": "找绿绳比橙绳短的那张。"
+        },
+        {
+          "say": "找绿绳和橙绳一样长的那张。"
+        },
+        {
+          "say": "共用起跳线，找绿色落点比橙色更远的那张。"
+        },
+        {
+          "say": "共用起跳线，找绿色落点比橙色更近的那张。"
+        },
+        {
+          "say": "脚踩同一条线，找蓝衣孩子比橙衣更高的那张。"
+        },
+        {
+          "say": "脚踩同一条线，找蓝衣孩子比橙衣更矮的那张。"
+        },
+        {
+          "say": "先找共同的起点，再看另一端。"
+        },
+        {
+          "say": "从对齐的线开始，慢慢比到末端。"
+        },
+        {
+          "say": "你按同一个基准作出了比较。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "type": "slide",
+      "title": "沿影子的方向量",
+      "template": "picture-points",
+      "data": {
+        "title": "沿影子的方向量",
+        "picture": "shadow-demo",
+        "points": [
+          "先找影子的两端",
+          "等长单位一个接一个",
+          "说出用什么量"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "从树脚量到这条影子的尖端。先看影子朝哪边伸。"
+        },
+        {
+          "say": "我用一样长的纸脚印来摆。第一块从树脚开始。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "第二块紧挨第一块，沿影子的方向排直。"
+        },
+        {
+          "say": "接着摆第三、第四、第五块。没有空，也不重叠。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "五块刚好盖到影尖。这条图里的影子有五块脚印长。"
+        },
+        {
+          "say": "也能换成等长的绳段。换一种单位，要说清用的什么。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "title": "从同一起跳线比远近",
+      "template": "picture-points",
+      "data": {
+        "title": "从同一起跳线比远近",
+        "picture": "jump-demo",
+        "points": [
+          "站在同一条线",
+          "看落点",
+          "再说谁更远"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "上图两人出发的线不一样。只看落得靠哪边会误判。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "来一次公平的。下图两人都从同一条线起跳。"
+        },
+        {
+          "say": "从共同起点到落点，绿色去得比橙色远。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "要说谁跳得远，先说起点相同，再比这段距离。"
+        },
+        {
+          "say": "真实跳远请大人选安全场地，一起试。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "type": "interactive",
+      "title": "推车整理比较卡",
+      "page": "fair-depot",
+      "widgetType": "courseware",
+      "startImage": "fair-demo",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "sort-first": "p07-12",
+        "sort-second": "p07-13",
+        "sort-third": "p07-14",
+        "sort-hint": "p07-15",
+        "sort-help": "p07-16",
+        "sort-praise": "p07-17"
+      },
+      "script": [
+        {
+          "say": "推小车，把比较卡送到相应的准备区。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "同一条地面线是一个准备区。错开的起点是另一个。"
+        },
+        {
+          "say": "车前这张脚底对齐，两个孩子能在同一基准比高矮。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "站到卡后面，按箭头把卡往前推。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "这一张已经送进对齐区。判断时先找比较用的线。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你。先看清比较用的线，再自己动手。"
+        },
+        {
+          "say": "看脚下的起点。可以公平比的卡送进对齐区。"
+        },
+        {
+          "say": "看绳拉直了没有，起点有没有对齐。"
+        },
+        {
+          "say": "看看跑道和影子，区分已能比较和还要准备。"
+        },
+        {
+          "say": "先找比较用的起点，再看另一端。"
+        },
+        {
+          "say": "卡还没进托盘时，按回转键能撤回一步。"
+        },
+        {
+          "say": "你分清了哪些画面已经用同一基准。"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "key": "p08",
+      "title": "看图找比较的办法",
+      "intro": [
+        "听完题，看看每张图从哪里开始。"
+      ],
+      "questions": [
+        {
+          "id": "height-fair",
+          "question": "哪幅图能公平比较两名同学的高矮？",
+          "skill": "同一地面比较高度",
+          "answer": [
+            "B"
+          ],
+          "analysis": "两个人的脚放在同一水平面，不踮脚，才从同一高度比头顶。",
+          "options": {
+            "A": {
+              "label": "一人踩台阶",
+              "visual": {
+                "kind": "asset",
+                "image": "height-step",
+                "alt": "一人踩台阶"
+              }
+            },
+            "B": {
+              "label": "脚在同一水平面",
+              "visual": {
+                "kind": "asset",
+                "image": "height-fair",
+                "alt": "脚在同一水平面"
+              }
+            },
+            "C": {
+              "label": "一人踮脚",
+              "visual": {
+                "kind": "asset",
+                "image": "height-tip",
+                "alt": "一人踮脚"
+              }
+            }
+          }
+        },
+        {
+          "id": "rope-ready",
+          "question": "哪幅图里的两根绳已经可以直接比长短？",
+          "skill": "绳拉直且同端对齐",
+          "answer": [
+            "C"
+          ],
+          "analysis": "两根绳先拉直，一端对齐，才比另一端。",
+          "options": {
+            "A": {
+              "label": "两根弯绳",
+              "visual": {
+                "kind": "asset",
+                "image": "rope-bend",
+                "alt": "两根弯绳"
+              }
+            },
+            "B": {
+              "label": "拉直但端点错开",
+              "visual": {
+                "kind": "asset",
+                "image": "rope-offset",
+                "alt": "拉直但端点错开"
+              }
+            },
+            "C": {
+              "label": "拉直并对齐左端",
+              "visual": {
+                "kind": "asset",
+                "image": "rope-fair",
+                "alt": "拉直并对齐左端"
+              }
+            }
+          }
+        },
+        {
+          "id": "rope-result",
+          "question": "两根绳都拉直后，哪根绳长？",
+          "skill": "对齐图中看较远端",
+          "answer": [
+            "A"
+          ],
+          "analysis": "两根绳左头一样齐，绿色的另一头伸得更远。",
+          "options": {
+            "A": {
+              "label": "绿绳",
+              "visual": {
+                "kind": "asset",
+                "image": "green-long",
+                "alt": "绿绳"
+              }
+            },
+            "B": {
+              "label": "橙绳",
+              "visual": {
+                "kind": "asset",
+                "image": "orange-short",
+                "alt": "橙绳"
+              }
+            },
+            "C": {
+              "label": "两根一样长",
+              "visual": {
+                "kind": "asset",
+                "image": "rope-same-result",
+                "alt": "两根一样长"
+              }
+            }
+          },
+          "visual": {
+            "kind": "asset",
+            "image": "rope-fair",
+            "alt": "绿色和橙色绳从同一条左线向右伸"
+          }
+        },
+        {
+          "id": "shadow-units",
+          "question": "哪幅图摆脚印量影子没有空隙，也没有压住前一块？",
+          "skill": "用相同单位连续测影",
+          "answer": [
+            "B"
+          ],
+          "analysis": "从树脚开始，用同样长的脚印沿一条线紧挨着摆。",
+          "options": {
+            "A": {
+              "label": "脚印中间留缝",
+              "visual": {
+                "kind": "asset",
+                "image": "shadow-gaps",
+                "alt": "脚印中间留缝"
+              }
+            },
+            "B": {
+              "label": "同长单位连续摆",
+              "visual": {
+                "kind": "asset",
+                "image": "shadow-touch",
+                "alt": "同长单位连续摆"
+              }
+            },
+            "C": {
+              "label": "脚印相互重叠",
+              "visual": {
+                "kind": "asset",
+                "image": "shadow-overlap",
+                "alt": "脚印相互重叠"
+              }
+            }
+          }
+        },
+        {
+          "id": "jump-start",
+          "question": "要比谁跳得远，哪一组能直接比？",
+          "skill": "跳远先对齐出发线",
+          "answer": [
+            "C"
+          ],
+          "analysis": "从同一起跳线起跳，落点离这条线更远的跳得更远。",
+          "options": {
+            "A": {
+              "label": "起跳线错开",
+              "visual": {
+                "kind": "asset",
+                "image": "jump-offset",
+                "alt": "起跳线错开"
+              }
+            },
+            "B": {
+              "label": "只画了落点",
+              "visual": {
+                "kind": "asset",
+                "image": "jump-no-line",
+                "alt": "只画了落点"
+              }
+            },
+            "C": {
+              "label": "共用起跳线",
+              "visual": {
+                "kind": "asset",
+                "image": "jump-fair",
+                "alt": "共用起跳线"
+              }
+            }
+          }
+        },
+        {
+          "id": "tug-pair",
+          "question": "哪幅画里，绳子左右的拉绳人一样多？",
+          "skill": "按参照分组比较人数",
+          "answer": [
+            "A"
+          ],
+          "analysis": "只数拉绳的人。这张图两边各三人，人数一样多。",
+          "options": {
+            "A": {
+              "label": "左右各三人",
+              "visual": {
+                "kind": "asset",
+                "image": "tug-equal",
+                "alt": "左右各三人"
+              }
+            },
+            "B": {
+              "label": "左右两人和三人",
+              "visual": {
+                "kind": "asset",
+                "image": "tug-less",
+                "alt": "左右两人和三人"
+              }
+            },
+            "C": {
+              "label": "左右三人和两人",
+              "visual": {
+                "kind": "asset",
+                "image": "tug-more",
+                "alt": "左右三人和两人"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p09",
+      "type": "slide",
+      "title": "在家也能公平比",
+      "template": "picture-points",
+      "data": {
+        "title": "在家也能公平比",
+        "picture": "family",
+        "points": [
+          "比高矮",
+          "比长短",
+          "说出你怎么比"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "回家和大人并排站，脚踩同一块平地，再看头顶。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "找两根跳绳。把它们拉直，对齐同一端。"
+        },
+        {
+          "say": "有安全场地，就从同一条线试跳一次。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "让大人听你说：我们从哪条线开始比，结果是什么。"
+        },
+        {
+          "say": "如果两根物体没有同一起点，先想办法让它们对齐。"
+        }
+      ]
+    }
+  ]
+}

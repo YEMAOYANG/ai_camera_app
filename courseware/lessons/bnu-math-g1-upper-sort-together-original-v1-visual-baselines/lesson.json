@@ -1,0 +1,823 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "一起来分类",
+  "description": "找共同特点，按清楚的标准分放，并用另一标准重分。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用操场图示教一年级孩子看清比较的基准。"
+    }
+  },
+  "images": {
+    "blue-eraser": {
+      "file": "assets/blue-eraser.png"
+    },
+    "blue-plain": {
+      "file": "assets/blue-plain.png"
+    },
+    "books-mixed": {
+      "file": "assets/books-mixed.png"
+    },
+    "books-subject": {
+      "file": "assets/books-subject.png"
+    },
+    "books-use": {
+      "file": "assets/books-use.png"
+    },
+    "green-book": {
+      "file": "assets/green-book.png"
+    },
+    "green-pad": {
+      "file": "assets/green-pad.png"
+    },
+    "market-right": {
+      "file": "assets/market-right.png"
+    },
+    "pens-color": {
+      "file": "assets/pens-color.png"
+    },
+    "pens-tips": {
+      "file": "assets/pens-tips.png"
+    },
+    "pens-wrong": {
+      "file": "assets/pens-wrong.png"
+    },
+    "red-book": {
+      "file": "assets/red-book.png"
+    },
+    "red-eraser": {
+      "file": "assets/red-eraser.png"
+    },
+    "red-pad": {
+      "file": "assets/red-pad.png"
+    },
+    "red-plain": {
+      "file": "assets/red-plain.png"
+    },
+    "shapes-colors": {
+      "file": "assets/shapes-colors.png"
+    },
+    "shapes-shapes": {
+      "file": "assets/shapes-shapes.png"
+    },
+    "shapes-twogroups": {
+      "file": "assets/shapes-twogroups.png"
+    },
+    "two-colors": {
+      "file": "assets/two-colors.png"
+    },
+    "two-mixed": {
+      "file": "assets/two-mixed.png"
+    },
+    "two-shapes": {
+      "file": "assets/two-shapes.png"
+    },
+    "utility-missed": {
+      "file": "assets/utility-missed.png"
+    },
+    "utility-mixed": {
+      "file": "assets/utility-mixed.png"
+    },
+    "utility-right": {
+      "file": "assets/utility-right.png"
+    },
+    "sorting-opening": {
+      "file": "assets/sorting-opening.png"
+    },
+    "sorting-room": {
+      "file": "assets/sorting-room.png"
+    },
+    "shape-water": {
+      "file": "assets/shape-water.png"
+    },
+    "sorting-cart": {
+      "file": "assets/sorting-cart.png"
+    },
+    "sorting-boat": {
+      "file": "assets/sorting-boat.png"
+    },
+    "sort-badge": {
+      "file": "assets/sort-badge.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "type": "slide",
+      "title": "先看看，再定怎么分",
+      "template": "title-picture",
+      "data": {
+        "title": "先看看，再定怎么分",
+        "picture": "sorting-opening"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "桌面上有书和笔。想一想怎样理整齐。"
+        },
+        {
+          "say": "理东西之前，先看看它们有什么共同点。"
+        },
+        {
+          "say": "给它们找家时，要先说好按什么来分。"
+        },
+        {
+          "say": "这一轮决定按用途，就一直按用途看。"
+        },
+        {
+          "say": "把具有同一种特点的东西放到一起。"
+        },
+        {
+          "say": "最后回头看，有没有没放进去的东西。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "type": "slide",
+      "title": "同一叠书，先按科目",
+      "template": "title-picture",
+      "data": {
+        "title": "同一叠书，先按科目",
+        "picture": "books-subject"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看封面，红色代表语文，绿色代表数学。"
+        },
+        {
+          "say": "无论哪本是课本，哪本是练习本，先看科目。"
+        },
+        {
+          "say": "红色的两本放同一格，都是语文。"
+        },
+        {
+          "say": "绿色的也放一格，两本都是数学。"
+        },
+        {
+          "say": "从左格到右格数一遍，每本只放一个地方。"
+        },
+        {
+          "say": "这样分，是因为我们这轮说好按科目。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "type": "slide",
+      "title": "换成按用途，同一叠书重分",
+      "template": "title-picture",
+      "data": {
+        "title": "换成按用途，同一叠书重分",
+        "picture": "books-use"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "刚才是同一批四本书。现在把标准改了。"
+        },
+        {
+          "say": "只看用途，带封面图的是课本。"
+        },
+        {
+          "say": "带横线的是练习本。这是图画里的标记。"
+        },
+        {
+          "say": "红绿色的课本在一起，这轮不看颜色。"
+        },
+        {
+          "say": "两本练习本也都放到同一格。"
+        },
+        {
+          "say": "书没有变。科目改成用途，分组结果就变了。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "type": "interactive",
+      "title": "推车整理书和笔",
+      "widgetType": "courseware",
+      "page": "shelf-depot",
+      "startImage": "sort-badge",
+      "script": [
+        {
+          "say": "听清规则，把卡片推到同类的地方。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "这轮先看科目。红色代表语文，绿色是数学。"
+        },
+        {
+          "say": "前面红色的语文课本要去红色语文格。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按方向键走到卡后面，再往前把卡推过去。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "这本到了语文格。我们这轮只按科目分。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你了，先听这一关按什么分。"
+        },
+        {
+          "say": "按科目分：红色语文，绿色数学。"
+        },
+        {
+          "say": "按用途分：课本一类，练习本一类。"
+        },
+        {
+          "say": "这回看笔的尾巴。找有橡皮和没有橡皮的。"
+        },
+        {
+          "say": "先看看这一关定的标准，再选准备区。"
+        },
+        {
+          "say": "看小车在卡片哪边，再往目标格推。"
+        },
+        {
+          "say": "这一轮分完了。你一直用了同一个办法。"
+        }
+      ],
+      "gameAudio": {
+        "depot-subject": "p04-12",
+        "depot-use": "p04-13",
+        "depot-eraser": "p04-14",
+        "depot-hint": "p04-15",
+        "depot-help": "p04-16",
+        "depot-done": "p04-17"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p05",
+      "type": "slide",
+      "title": "看笔尾，不同时看颜色",
+      "template": "title-picture",
+      "data": {
+        "title": "看笔尾，不同时看颜色",
+        "picture": "pens-tips"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看笔的尾端。左格两支有粉色橡皮头。"
+        },
+        {
+          "say": "右格两支没有橡皮头，放在另一格。"
+        },
+        {
+          "say": "每格里都有红笔和蓝笔，这没有关系。"
+        },
+        {
+          "say": "这次的标准是有没有橡皮，不是支笔的颜色。"
+        },
+        {
+          "say": "再检查笔尾，两边共有四支笔，一支也没漏。"
+        },
+        {
+          "say": "就算笔身颜色不同，有橡皮的还是分一组。"
+        }
+      ]
+    },
+    {
+      "key": "p05b",
+      "title": "换颜色，笔尾先不管",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "换颜色，笔尾先不管",
+        "picture": "pens-color"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "把刚才的四支笔拿回来，一支也不换。"
+        },
+        {
+          "say": "这次改成看笔身。左格红，右格蓝。"
+        },
+        {
+          "say": "看看左格，两支都是红笔，笔尾却不一样。"
+        },
+        {
+          "say": "右格的蓝笔也放一起。有橡皮和没有都可以。"
+        },
+        {
+          "say": "这就是换标准。同一批笔会分出新结果。"
+        },
+        {
+          "say": "如果按颜色分时又看橡皮头，就混了两种规则。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "type": "slide",
+      "title": "同一组图，先按颜色分",
+      "template": "title-picture",
+      "data": {
+        "title": "同一组图，先按颜色分",
+        "picture": "shapes-colors"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看这三格图。每格里的颜色一样。"
+        },
+        {
+          "say": "第一格红色，第二格绿色，第三格蓝色。"
+        },
+        {
+          "say": "同格有圆、有方，也有三角。"
+        },
+        {
+          "say": "这一轮只看颜色，所以形状不同也能在同一格。"
+        },
+        {
+          "say": "从左到右检查。三个格子各有一种颜色。"
+        },
+        {
+          "say": "一张也没漏。这是按颜色分成三类。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "type": "slide",
+      "title": "还是这些卡，按形状重分",
+      "template": "title-picture",
+      "data": {
+        "title": "还是这些卡，按形状重分",
+        "picture": "shapes-shapes"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "我们还是用刚才那些卡。换成只看形状。"
+        },
+        {
+          "say": "第一格是圆，第二格是方，第三格是三角。"
+        },
+        {
+          "say": "每格有红、绿、蓝，颜色不影响这次分放。"
+        },
+        {
+          "say": "先从第一格到第三格，每张图形都查一遍。"
+        },
+        {
+          "say": "圆、方、三角各一组，三类都找齐了。"
+        },
+        {
+          "say": "接下来还是这批卡，我们试试只分成两类。"
+        }
+      ]
+    },
+    {
+      "key": "p07b",
+      "title": "只问是不是圆，分成两类",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "只问是不是圆，分成两类",
+        "picture": "shapes-twogroups"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "还用刚才那些卡。只看它是不是圆。"
+        },
+        {
+          "say": "左格每张都是圆，即使颜色不同。"
+        },
+        {
+          "say": "右格都是不圆的。里面可以有方和三角。"
+        },
+        {
+          "say": "再从左到右找一次。一张卡只能进一格。"
+        },
+        {
+          "say": "先说标准，再说你分成几组。"
+        },
+        {
+          "say": "按三种形状分是三类，只问是不是圆就是两类。"
+        }
+      ]
+    },
+    {
+      "key": "p08",
+      "type": "interactive",
+      "title": "开艇找到合规则的分类图",
+      "widgetType": "courseware",
+      "page": "shape-bubbles",
+      "startImage": "sort-badge",
+      "script": [
+        {
+          "say": "两张图用了同一批卡。听清规则再开船。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先找按颜色分的。看每张画里的两格。"
+        },
+        {
+          "say": "这一张每格一种颜色，即使里面有不同形状。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "左右箭头对准图卡，再按圆圈吹泡泡。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "捕到的图只看颜色。另一张用的是形状。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "轮到你，先听清这次要找的是哪种分法。"
+        },
+        {
+          "say": "找按颜色分的图。"
+        },
+        {
+          "say": "找按形状分的图。"
+        },
+        {
+          "say": "按三种形状分，找全了的三组。"
+        },
+        {
+          "say": "一格一格看，同一格满足什么共同点？"
+        },
+        {
+          "say": "先盯住要找的画，再移到它的下方。"
+        },
+        {
+          "say": "你检查了同类是否放在一起。"
+        }
+      ],
+      "gameAudio": {
+        "boat-color": "p08-12",
+        "boat-shape": "p08-13",
+        "boat-all-three": "p08-14",
+        "boat-hint": "p08-15",
+        "boat-help": "p08-16",
+        "boat-done": "p08-17"
+      },
+      "gameAudioVersion": 2
+    },
+    {
+      "key": "p09",
+      "type": "slide",
+      "title": "检查每个物品，按同一标准",
+      "template": "title-picture",
+      "data": {
+        "title": "检查每个物品，按同一标准",
+        "picture": "market-right"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看看店里的三组货物，先观察每组有什么。"
+        },
+        {
+          "say": "苹果和梨都是水果，所以这一组一起摆。"
+        },
+        {
+          "say": "胡萝卜和绿叶菜是一组。饮料另排一组。"
+        },
+        {
+          "say": "如果把梨摆到饮料格，刚才的标准就被破坏。"
+        },
+        {
+          "say": "检查时每一格都要看，也要看看有没有漏放。"
+        },
+        {
+          "say": "这样一来，我们想找的东西就更容易找到了。"
+        }
+      ]
+    },
+    {
+      "type": "quiz",
+      "key": "p10",
+      "title": "分类小检查",
+      "intro": [
+        "先听要求，再看每幅图是按什么分的。"
+      ],
+      "questions": [
+        {
+          "id": "subject",
+          "question": "红色本子是语文，绿色本子是数学。哪张按科目分？",
+          "skill": "按给定标准分类并检查",
+          "answer": [
+            "B"
+          ],
+          "analysis": "同一格里都是同一科。红色两本在一起，绿色两本在一起。",
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "books-mixed",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "books-subject",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "books-use",
+                "alt": "选项图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "use",
+          "question": "哪张把带图的课本放一组、带横线的练习本放一组？",
+          "skill": "按给定标准分类并检查",
+          "answer": [
+            "C"
+          ],
+          "analysis": "看封面样式。两本有图的在一起，两本有横线的在一起。",
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "books-subject",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "books-mixed",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "books-use",
+                "alt": "选项图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "eraser",
+          "question": "哪张按有橡皮头和没有橡皮头给笔分组？",
+          "skill": "按给定标准分类并检查",
+          "answer": [
+            "A"
+          ],
+          "analysis": "左格的两支都有粉色橡皮头，右格的两支都没有。",
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "pens-tips",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "pens-color",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "pens-wrong",
+                "alt": "选项图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "shape",
+          "question": "按圆、方、三角分成三组。哪张图分对了？",
+          "skill": "按给定标准分类并检查",
+          "answer": [
+            "B"
+          ],
+          "analysis": "三个格子各按一个形状分，颜色不同也能分在同一形状里。",
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "shapes-colors",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "shapes-shapes",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "shapes-twogroups",
+                "alt": "选项图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "two-colors",
+          "question": "这四张圆形和方形纸片，哪张按颜色分成两组？",
+          "skill": "按给定标准分类并检查",
+          "answer": [
+            "C"
+          ],
+          "analysis": "左格两张都是红色，右格两张都是绿色，只按颜色来分。",
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "two-mixed",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "two-shapes",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "two-colors",
+                "alt": "选项图3"
+              }
+            }
+          }
+        },
+        {
+          "id": "use-complete",
+          "question": "水果和餐具分两组。哪张图四件都分对？",
+          "skill": "按给定标准分类并检查",
+          "answer": [
+            "A"
+          ],
+          "analysis": "苹果和梨在水果格；杯和碗在餐具格，一件也没有漏。",
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "utility-right",
+                "alt": "选项图1"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "utility-mixed",
+                "alt": "选项图2"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "utility-missed",
+                "alt": "选项图3"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "p11",
+      "type": "slide",
+      "title": "回家试两种分法",
+      "template": "title-picture",
+      "data": {
+        "title": "回家试两种分法",
+        "picture": "sorting-opening"
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "和大人找四到六件熟悉的文具。"
+        },
+        {
+          "say": "先说这一轮的标准，比如用途。"
+        },
+        {
+          "say": "按同一种标准分放。每件东西只去一组。"
+        },
+        {
+          "say": "请大人看看有没有分错，或者忘记分的。"
+        },
+        {
+          "say": "再选一个不同的标准试一遍，比较分法。"
+        },
+        {
+          "say": "用一句话说清你按什么分，每一组有什么。"
+        }
+      ]
+    }
+  ]
+}

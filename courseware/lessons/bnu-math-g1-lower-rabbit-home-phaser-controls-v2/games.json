@@ -1,0 +1,134 @@
+{
+  "ferry": {
+    "mode": "ferry",
+    "title": "凑十摆渡站",
+    "introduction": "先看老师做一次，再轮到你。",
+    "demonstration": {
+      "left": 7,
+      "right": 5,
+      "speed": 380,
+      "obstacles": 0
+    },
+    "levels": [
+      {
+        "left": 7,
+        "right": 6,
+        "speed": 380,
+        "obstacles": 0
+      },
+      {
+        "left": 8,
+        "right": 5,
+        "speed": 380,
+        "obstacles": 1
+      },
+      {
+        "left": 6,
+        "right": 7,
+        "speed": 380,
+        "obstacles": 2
+      }
+    ],
+    "assets": {
+      "background": "background",
+      "rabbit": "rabbit",
+      "boat": "boat",
+      "glider": "glider",
+      "buoy": "buoy",
+      "sticker": "star"
+    },
+    "narration": [
+      {
+        "goal": "ferry-goal-1",
+        "hint": "ferry-hint",
+        "hint2": "ferry-help",
+        "praise": "ferry-praise"
+      },
+      {
+        "goal": "ferry-goal-2",
+        "hint": "ferry-hint",
+        "hint2": "ferry-help",
+        "praise": "ferry-praise"
+      },
+      {
+        "goal": "ferry-goal-3",
+        "hint": "ferry-hint",
+        "hint2": "ferry-help",
+        "praise": "ferry-praise"
+      }
+    ],
+    "dockLabel": "凑成十",
+    "doneTitle": "小兔子顺利到家",
+    "doneText": "两种办法，都把小兔算清楚了。",
+    "firstMiss": "再看看空格或落点，想好再试。",
+    "secondMiss": "先凑成十，再处理剩下的。",
+    "firstPhase": "先找到十的落点",
+    "secondPhase": "再走剩下的格数"
+  },
+  "glider": {
+    "mode": "arc",
+    "title": "数轴送信员",
+    "introduction": "先看老师做一次，再轮到你。",
+    "demonstration": {
+      "left": 7,
+      "right": 5,
+      "speed": 380,
+      "obstacles": 0
+    },
+    "levels": [
+      {
+        "left": 7,
+        "right": 6,
+        "speed": 380,
+        "obstacles": 0
+      },
+      {
+        "left": 8,
+        "right": 5,
+        "speed": 380,
+        "obstacles": 1
+      },
+      {
+        "left": 6,
+        "right": 7,
+        "speed": 380,
+        "obstacles": 2
+      }
+    ],
+    "assets": {
+      "background": "background",
+      "rabbit": "rabbit",
+      "boat": "boat",
+      "glider": "glider",
+      "buoy": "buoy",
+      "sticker": "star"
+    },
+    "narration": [
+      {
+        "goal": "glider-goal-1",
+        "hint": "glider-hint",
+        "hint2": "glider-help",
+        "praise": "glider-praise"
+      },
+      {
+        "goal": "glider-goal-2",
+        "hint": "glider-hint",
+        "hint2": "glider-help",
+        "praise": "glider-praise"
+      },
+      {
+        "goal": "glider-goal-3",
+        "hint": "glider-hint",
+        "hint2": "glider-help",
+        "praise": "glider-praise"
+      }
+    ],
+    "dockLabel": "凑成十",
+    "doneTitle": "小兔子顺利到家",
+    "doneText": "两种办法，都把小兔算清楚了。",
+    "firstMiss": "再看看空格或落点，想好再试。",
+    "secondMiss": "先凑成十，再处理剩下的。",
+    "firstPhase": "先找到十的落点",
+    "secondPhase": "再走剩下的格数"
+  }
+}

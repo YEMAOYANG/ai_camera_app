@@ -1,0 +1,885 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "连加连减",
+  "description": "看连续两次变化，先算前两个数，再用中间结果接着加或减。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "让孩子先看每次真实变化，再用中间数讲清楚第二步。"
+    }
+  },
+  "images": {
+    "add-first": {
+      "file": "assets/add-first.png"
+    },
+    "answer-3": {
+      "file": "assets/answer-3.png"
+    },
+    "answer-4": {
+      "file": "assets/answer-4.png"
+    },
+    "answer-5": {
+      "file": "assets/answer-5.png"
+    },
+    "answer-6": {
+      "file": "assets/answer-6.png"
+    },
+    "answer-7": {
+      "file": "assets/answer-7.png"
+    },
+    "answer-8": {
+      "file": "assets/answer-8.png"
+    },
+    "answer-9": {
+      "file": "assets/answer-9.png"
+    },
+    "at-home": {
+      "file": "assets/at-home.png"
+    },
+    "formula-501-sub": {
+      "file": "assets/formula-501-sub.png"
+    },
+    "formula-510": {
+      "file": "assets/formula-510.png"
+    },
+    "formula-531": {
+      "file": "assets/formula-531.png"
+    },
+    "formula-71": {
+      "file": "assets/formula-71.png"
+    },
+    "formula-81": {
+      "file": "assets/formula-81.png"
+    },
+    "formula-91": {
+      "file": "assets/formula-91.png"
+    },
+    "game-background": {
+      "file": "assets/game-background.png"
+    },
+    "jump-left": {
+      "file": "assets/jump-left.png"
+    },
+    "jump-right": {
+      "file": "assets/jump-right.png"
+    },
+    "orchard-fruit": {
+      "file": "assets/orchard-fruit.png"
+    },
+    "quiz-beads-total": {
+      "file": "assets/quiz-beads-total.png"
+    },
+    "quiz-ribbons-expression": {
+      "file": "assets/quiz-ribbons-expression.png"
+    },
+    "quiz-stamp-second": {
+      "file": "assets/quiz-stamp-second.png"
+    },
+    "quiz-steps-end": {
+      "file": "assets/quiz-steps-end.png"
+    },
+    "quiz-tickets-first": {
+      "file": "assets/quiz-tickets-first.png"
+    },
+    "subtract-first": {
+      "file": "assets/subtract-first.png"
+    },
+    "three-arrivals": {
+      "file": "assets/three-arrivals.png"
+    },
+    "two-departures": {
+      "file": "assets/two-departures.png"
+    },
+    "zero-change": {
+      "file": "assets/zero-change.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "three-arrivals",
+      "title": "花片怎样越来越多",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "花片怎样越来越多",
+        "picture": "three-arrivals",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看第一格，小桌上摆着三块花形片。"
+        },
+        {
+          "say": "看第二格，蓝色的三块还在，又摆来两块橙色花片。"
+        },
+        {
+          "say": "看第三格，蓝片和橙片还在，又摆来四块绿色花片。"
+        },
+        {
+          "say": "三次画的是同一张桌，原来的花片没有拿走。"
+        },
+        {
+          "say": "原来有三块，先添两块，又添四块。一共有几块？"
+        },
+        {
+          "say": "把原有和两次添来的合起来。算式读作三加二加四。"
+        }
+      ]
+    },
+    {
+      "key": "add-first",
+      "title": "先合成一小组",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先合成一小组",
+        "picture": "add-first",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左边大框，三块蓝片和两块橙片在同一个框里。"
+        },
+        {
+          "say": "先算三加二等于五，这五块先留下来。"
+        },
+        {
+          "say": "看右边，还是那五块，旁边再加四块绿色花片。"
+        },
+        {
+          "say": "再算五加四等于九，所以最后有九块花片。"
+        },
+        {
+          "say": "像三加二加四这样，接连把三组或更多组合起来，叫连加。"
+        },
+        {
+          "say": "照着图说一次：先算三加二得五，再算五加四得九。"
+        }
+      ]
+    },
+    {
+      "key": "two-departures",
+      "title": "站台上的小车少了",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "站台上的小车少了",
+        "picture": "two-departures",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看第一格，站台上原来有八个圆片，每个代表一辆小车。"
+        },
+        {
+          "say": "第二格的三个红叉表示第一次开走的三辆。"
+        },
+        {
+          "say": "第一次开走后，还剩五辆。下一格保留了这三处红叉。"
+        },
+        {
+          "say": "第三格又有两处橙叉。只数没有打叉的圆片，还剩三辆。"
+        },
+        {
+          "say": "原来八辆，先走三辆，又走两辆，问还剩多少。"
+        },
+        {
+          "say": "要按事情的先后减，算式读作八减三减二。"
+        }
+      ]
+    },
+    {
+      "key": "subtract-first",
+      "title": "从第一次剩下的继续减",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "从第一次剩下的继续减",
+        "picture": "subtract-first",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看左边，八个圆片去掉三个，没画叉的有五个。"
+        },
+        {
+          "say": "先算八减三等于五，把第一次剩下的五记住。"
+        },
+        {
+          "say": "右边框里是这五个。现在从这五个里再去掉两个。"
+        },
+        {
+          "say": "再算五减二等于三，最后还剩三辆小车。"
+        },
+        {
+          "say": "像八减三减二这样，从一个数里接连减去两个或更多数，叫连减。"
+        },
+        {
+          "say": "第二次从五里减两辆。那五辆是第一次开走后剩下的。"
+        }
+      ]
+    },
+    {
+      "key": "jump-right",
+      "title": "沿数轴向右跳",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "沿数轴向右跳",
+        "picture": "jump-right",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看数轴，最左边是零。第一跳从零到二，走了两格。"
+        },
+        {
+          "say": "第二跳从二出发，再向右走四格，落在六。"
+        },
+        {
+          "say": "前两跳走了二加四等于六格。"
+        },
+        {
+          "say": "第三跳接着从六往右走一格，落在七。"
+        },
+        {
+          "say": "六再加一等于七，三跳一共走七格。"
+        },
+        {
+          "say": "到二、到六、再到七，每次都接着上一次的落点跳。"
+        }
+      ]
+    },
+    {
+      "key": "jump-left",
+      "title": "沿数轴向左跳",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "沿数轴向左跳",
+        "picture": "jump-left",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看数轴，棋子原来在九。第一跳向左走两格，到了七。"
+        },
+        {
+          "say": "先算九减二等于七，把七当下一跳的起点。"
+        },
+        {
+          "say": "再从七向左走四格，到了三。"
+        },
+        {
+          "say": "七减四等于三。所以九减二减四等于三。"
+        },
+        {
+          "say": "每次数跨过的格子，出发的点不算一格。"
+        },
+        {
+          "say": "这两步都向左，因为每一步都在减去几个格子。"
+        }
+      ]
+    },
+    {
+      "key": "zero-change",
+      "title": "遇到零也按顺序",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "遇到零也按顺序",
+        "picture": "zero-change",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看上面一行，先把四个和三个合成七个。"
+        },
+        {
+          "say": "最后一个小框是空的，表示一个也没添。七加零还是七。"
+        },
+        {
+          "say": "看下面一行，第一步的动作框是空的，表示没拿走。"
+        },
+        {
+          "say": "六减零还是六，再拿走三个，六减三剩三个。"
+        },
+        {
+          "say": "连加和连减都先算左边两个数，得到的数接着用。"
+        },
+        {
+          "say": "两行的空框都是零，空框的位置说明零出现在哪一步。"
+        }
+      ]
+    },
+    {
+      "key": "gather-three",
+      "title": "三串果子分次接",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "gather-three",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "gather-three-13",
+        "help": "gather-three-14",
+        "praise": "gather-three-15",
+        "goal0": "gather-three-16",
+        "step0": "gather-three-17",
+        "last0": "gather-three-18",
+        "goal1": "gather-three-19",
+        "step1": "gather-three-20",
+        "last1": "gather-three-21",
+        "goal2": "gather-three-22",
+        "step2": "gather-three-23",
+        "last2": "gather-three-24"
+      },
+      "script": [
+        {
+          "say": "每接住一整串，篮里的果子就多一些。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "左篮能放六颗，右篮能放两颗，先用左篮。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先落下的是三颗一串，三颗放得进左边。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "方向键移小车接果串。换篮键让下一串进另一个篮。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "第一串已经装进左篮。中间大卡记着两篮一共三颗。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "现在回到第一关练一遍，自己接齐三串，后面再试新关。"
+        },
+        {
+          "say": "看清果串要落在哪一路，把小车移到那一路。"
+        },
+        {
+          "say": "先看选中的是哪个篮，再看看整串能不能放进去。"
+        },
+        {
+          "say": "三串都接齐了。分次记住篮里一共有多少。"
+        },
+        {
+          "say": "第一串三颗，接进有六格的左篮。"
+        },
+        {
+          "say": "左篮已有三颗。再接三颗，三加三等于六。"
+        },
+        {
+          "say": "左篮六格已满。换右篮再接两颗，六加二等于八。"
+        },
+        {
+          "say": "第一串四颗，先放进有七格的左篮。"
+        },
+        {
+          "say": "左篮已有四颗。再接三颗，四加三等于七。"
+        },
+        {
+          "say": "换右篮再接两颗。用七加二，算出一共九颗。"
+        },
+        {
+          "say": "先接三颗进左篮，左篮有七格。"
+        },
+        {
+          "say": "后面一串四颗，仍放左篮。三加四等于七。"
+        },
+        {
+          "say": "左篮满了。换右篮接一颗，七加一等于八。"
+        }
+      ]
+    },
+    {
+      "key": "two-step-target",
+      "title": "先找中间数",
+      "type": "interactive",
+      "widgetType": "courseware",
+      "page": "two-step-target",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "two-step-target-13",
+        "help": "two-step-target-14",
+        "praise": "two-step-target-15",
+        "goal0": "two-step-target-16",
+        "step0": "two-step-target-17",
+        "goal1": "two-step-target-18",
+        "step1": "two-step-target-19",
+        "goal2": "two-step-target-20",
+        "step2": "two-step-target-21"
+      },
+      "script": [
+        {
+          "say": "一题发射两次。先找中间数，再找最后得数。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "看上面亮框，第一步只算一加四。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "先算一加四等于五，瞄准中间的五。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "方向键转动发射口。瞄准后，按动作键发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "右边记下刚找到的五。五是第一步的得数。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "回到第一题练一遍，之后还有两道新的题。"
+        },
+        {
+          "say": "先看上方亮框，只算亮框里的这一步。"
+        },
+        {
+          "say": "想清现在是加还是减，算好后再看哪张卡是这个数。"
+        },
+        {
+          "say": "两个步骤都配上了。下一次也先找中间数。"
+        },
+        {
+          "say": "先算一加四，找第一步得到的数。"
+        },
+        {
+          "say": "第一步得五，第二框用五加三，再找最后的数。"
+        },
+        {
+          "say": "这关是连减。先算七减二，找第一次剩下的数。"
+        },
+        {
+          "say": "第一步剩五。现在用五减四，再选最后剩下的数。"
+        },
+        {
+          "say": "这关先算十减四，把第一步的数选出来。"
+        },
+        {
+          "say": "第一步剩六。接着用六减四，再选最后剩下的数。"
+        }
+      ]
+    },
+    {
+      "key": "at-home",
+      "title": "画出两次变化",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "画出两次变化",
+        "picture": "at-home",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看图里的车票，桌上最初是两张。"
+        },
+        {
+          "say": "先拿来三张。把原来的两张和新来的三张留在同一格。"
+        },
+        {
+          "say": "这格里一共五张，下方记着二加三等于五。"
+        },
+        {
+          "say": "再拿来两张。最后一格把五张和新来的两张都画进去。"
+        },
+        {
+          "say": "用上一格的五接着加二，最后一格下方记着七张。"
+        },
+        {
+          "say": "回家找一次先添后添，或者先拿走再拿走的小事。"
+        },
+        {
+          "say": "准备纸和笔。画三格，按顺序画原有、第一次后、第二次后。"
+        },
+        {
+          "say": "和家人指着画讲，先记下中间数，再写完整算式。"
+        }
+      ]
+    },
+    {
+      "key": "picture-check",
+      "title": "看图想一想",
+      "type": "quiz",
+      "intro": [
+        "先听问题，再看图选答案。"
+      ],
+      "questions": [
+        {
+          "id": "beads-total",
+          "question": "先放两枚珠，再放四枚，又放三枚。最后有多少枚？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "先算二加四得六，再算六加三得九。",
+          "skill": "看新三组图求连加总数",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-beads-total",
+            "alt": "题目情境图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-8",
+                "alt": "图示选项"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-9",
+                "alt": "图示选项"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-7",
+                "alt": "图示选项"
+              }
+            }
+          }
+        },
+        {
+          "id": "tickets-first",
+          "question": "有七张票，先划去一张，又划去三张。第一次划去后，还剩多少张？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "先用七减一得到六。三张是第二次才划去的。",
+          "skill": "区分第一次剩下与最终剩下",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-tickets-first",
+            "alt": "题目情境图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-3",
+                "alt": "图示选项"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-4",
+                "alt": "图示选项"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-6",
+                "alt": "图示选项"
+              }
+            }
+          }
+        },
+        {
+          "id": "steps-end",
+          "question": "从蓝点出发，先向左一格，再向左两格。最后到几？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "先从八退到七，再从七退两格到五。",
+          "skill": "按新数轴初始、方向和步长推终点",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-steps-end",
+            "alt": "题目情境图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-5",
+                "alt": "图示选项"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-6",
+                "alt": "图示选项"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "answer-4",
+                "alt": "图示选项"
+              }
+            }
+          }
+        },
+        {
+          "id": "ribbons-expression",
+          "question": "台上有五条彩带，又送来一条，下一箱是空的。哪道算式表示这件事？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "原有五条，添一条，再添零条，因此选五加一加零。",
+          "skill": "在空箱新例中认识加零的意义",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-ribbons-expression",
+            "alt": "题目情境图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "formula-531",
+                "alt": "图示选项"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "formula-510",
+                "alt": "图示选项"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "formula-501-sub",
+                "alt": "图示选项"
+              }
+            }
+          }
+        },
+        {
+          "id": "stamp-second",
+          "question": "有九枚印章，先收走两枚，再收走一枚。第二步应该怎么算？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "第一次收走两枚后剩七枚。第二次从七枚里收走一枚。",
+          "skill": "从中间量做第二次扣除",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-stamp-second",
+            "alt": "题目情境图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "formula-91",
+                "alt": "图示选项"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "formula-81",
+                "alt": "图示选项"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "formula-71",
+                "alt": "图示选项"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

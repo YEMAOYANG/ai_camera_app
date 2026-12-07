@@ -1,0 +1,7 @@
+.solid-reading-rail {position:fixed;inset:0;z-index:4;pointer-events:none}
+.solid-reading-rail[hidden] {display:none}
+.solid-reading-rail canvas {position:absolute;inset:0}
+.solid-reading-rail img {
+  position:absolute;width:58px;height:34px;box-sizing:border-box;object-fit:contain;
+  padding:2px;background:#fff8e7;border:1px solid #7e755b;border-radius:6px;
+}

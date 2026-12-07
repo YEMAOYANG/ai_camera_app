@@ -19,6 +19,25 @@ cleanup() {
 }
 trap cleanup EXIT
 
+if [[ "${1:-}" == "--public-static" ]]; then
+  [[ $# -eq 3 && "$2" =~ ^http://127\.0\.0\.1:[0-9]+$ && -d "$3" ]] ||
+    fail "usage: $0 --public-static http://127.0.0.1:PORT OPENMAIC_PUBLIC_DIR"
+
+  # HEAD can succeed while the Native GET fails to stream the file.
+  for asset in avatars/teacher.png teachers/ashu-math-v1.png; do
+    [[ -s "$3/${asset}" ]] || fail "public static fixture missing or empty: ${asset}"
+    if ! status="$(curl --silent --show-error --noproxy '*' --max-time 10 \
+      --output "${TMP_ROOT}/native-static-body" --write-out '%{http_code}' "$2/${asset}")"; then
+      fail "public static GET failed: ${asset}"
+    fi
+    [[ "${status}" == "200" ]] || fail "public static GET ${asset} returned HTTP ${status}"
+    cmp -s "$3/${asset}" "${TMP_ROOT}/native-static-body" ||
+      fail "public static GET returned different bytes: ${asset}"
+  done
+  echo "native public avatar and formal teacher portrait passed exact GET byte checks"
+  exit 0
+fi
+
 cat > "${TMP_ROOT}/backend.env" <<'EOF'
 APP_AI_PROVIDER=kimi
 APP_AI_MODEL=kimi-k2.6

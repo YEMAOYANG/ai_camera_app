@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "mira.courseware.brief.v1",
+  "title": "简单的重叠问题",
+  "lessonTitle": "简单的重叠问题",
+  "binding": {
+    "editionId": "smartedu-math-six-year-g1-upper-b26657ba",
+    "revisionId": "directory-00cf347683932b7178a95d16",
+    "nodeId": "ff75df62-b8ef-4e1e-a0be-b14c3ed3a719",
+    "unitId": "7b9c89a9-182c-4891-a84f-4f4d99cefc1a",
+    "unitTitle": "智慧广场",
+    "lessonTitle": "简单的重叠问题",
+    "subject": "math",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "six_year",
+    "classHours": [
+      "lesson_1"
+    ],
+    "slug": "qingdao-63-math-g1-upper-simple-overlap-original-v1",
+    "teachingRevision": "1",
+    "officialChapterId": "ff75df62-b8ef-4e1e-a0be-b14c3ed3a719",
+    "officialMaterialId": "5473cf22-1b37-4f30-8618-edbc7c2510c7",
+    "printedPages": [
+      72,
+      73
+    ],
+    "publisher": "青岛出版社"
+  },
+  "source": {
+    "path": "courseware/lessons/qingdao-63-math-g1-upper-simple-overlap-original-v1/official-notes.json",
+    "sha256": "54788d12163d25771b1b1ecfb596efd087cd7b9626b326563fd97c963baab2d2"
+  },
+  "goals": [
+    "在双向报出同一对象排第几的队列情境中，发现该对象被重复数了两次，理解为什么不能直接相加，需要减去重叠的1次或只保留1个标记。",
+    "掌握读题、画图、核对信息、数出总数四个步骤，能用不同图形画直观图解决简单的重叠问题并双向核对。",
+    "通过认真读题区分‘排第几’与‘前面有几/后面有几’‘后面还有几’的含义差异，判断是否存在重叠并正确求出队列总数。",
+    "联系排队、楼栋等生活情境发现简单的重叠问题，能画图向家人讲清一个生活例子（线下完成情况待观察）。"
+  ],
+  "objectives": [
+    "在双向报出同一对象排第几的队列情境中，发现该对象被重复数了两次，理解为什么不能直接相加，需要减去重叠的1次或只保留1个标记。",
+    "掌握读题、画图、核对信息、数出总数四个步骤，能用不同图形画直观图解决简单的重叠问题并双向核对。",
+    "通过认真读题区分‘排第几’与‘前面有几/后面有几’‘后面还有几’的含义差异，判断是否存在重叠并正确求出队列总数。",
+    "联系排队、楼栋等生活情境发现简单的重叠问题，能画图向家人讲清一个生活例子（线下完成情况待观察）。"
+  ],
+  "narrative": "以彩灯、小火车、纸船和领票队列四个全新生活情境，循序揭示重叠原因、画图四步法，以及排第几与前后有几的辨析，再用两款实时小游戏和五道全新情境图题巩固检测。",
+  "pages": [
+    {
+      "id": "overlap-problem",
+      "action": "发现重叠：小彩灯排成行"
+    },
+    {
+      "id": "draw-and-check",
+      "action": "画图四步法：小火车车厢"
+    },
+    {
+      "id": "compare-rank-and-count",
+      "action": "分清排第几和有几只"
+    },
+    {
+      "id": "mixed-rank-behind",
+      "action": "排第几，后面还有几人"
+    },
+    {
+      "id": "overlap-marbles",
+      "action": "弹珠算队列"
+    },
+    {
+      "id": "queue-tiles",
+      "action": "落块辨重叠"
+    },
+    {
+      "id": "life-overlap",
+      "action": "生活中的重叠与回顾"
+    },
+    {
+      "id": "picture-check",
+      "action": "看图想一想"
+    }
+  ],
+  "games": [
+    {
+      "page": "overlap-marbles",
+      "template": "magnetMarbles",
+      "knowledgeRule": "pair_match",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.magnetMarbles",
+      "ownerApprovedOn": "2026-11-09",
+      "rationale": "每关播报并展示队列条件，孩子先判断双向排第几是否重叠、算出总数，再实时瞄准发射弹珠击中正确总数卡；第1关纯重叠慢速入门，第2关对称重叠，第3关混入不重叠挑战。"
+    },
+    {
+      "page": "queue-tiles",
+      "template": "fallingTiles",
+      "knowledgeRule": "pair_match",
+      "levels": 3,
+      "version": 1,
+      "entryPoint": "K.gameTemplates.fallingTiles",
+      "ownerApprovedOn": "2026-11-09",
+      "rationale": "落块展示‘前有/后有’‘前第/后有’‘前第/后第’等不同队列条件，孩子在落块下落时间内快速辨析有无重叠并将落块横移到正确总数旁；三关逐级加速并混合三类题型。"
+    }
+  ],
+  "goalMap": [
+    {
+      "goal": 1,
+      "teaching": [
+        "overlap-problem",
+        "overlap-marbles"
+      ],
+      "assessment": [
+        "bookshelf-overlap",
+        "stairs-overlap"
+      ],
+      "official": [
+        "印72",
+        "教案1–2",
+        "课件1–6"
+      ]
+    },
+    {
+      "goal": 2,
+      "teaching": [
+        "draw-and-check",
+        "overlap-marbles"
+      ],
+      "assessment": [
+        "draw-verify"
+      ],
+      "official": [
+        "印72",
+        "教案2–3",
+        "课件7–11"
+      ]
+    },
+    {
+      "goal": 3,
+      "teaching": [
+        "compare-rank-and-count",
+        "mixed-rank-behind",
+        "queue-tiles"
+      ],
+      "assessment": [
+        "beads-front-back",
+        "cups-rank-behind"
+      ],
+      "official": [
+        "印73题2–4",
+        "教案4–5",
+        "课件12–23"
+      ]
+    },
+    {
+      "goal": 4,
+      "teaching": [
+        "life-overlap"
+      ],
+      "assessment": [
+        "线下待观察"
+      ],
+      "official": [
+        "印73题1",
+        "课后练习观测图第1页",
+        "课件25"
+      ]
+    }
+  ],
+  "pictureQuiz": [
+    {
+      "id": "bookshelf-overlap",
+      "scope": "借助画图解决双向排第几的重叠问题"
+    },
+    {
+      "id": "draw-verify",
+      "scope": "用画图法表示简单重叠并核对双向条件"
+    },
+    {
+      "id": "beads-front-back",
+      "scope": "区分前后有几与排第几，解决不重叠问题"
+    },
+    {
+      "id": "cups-rank-behind",
+      "scope": "理解排第几与后面还有几个的组合，求总数"
+    },
+    {
+      "id": "stairs-overlap",
+      "scope": "在生活新情境中应用重叠规律求总数"
+    }
+  ],
+  "afterClassExercise": {
+    "prompt": "用数学的眼光观察生活，在排队、数楼栋或整理物品时发现一个简单重叠问题，画图并讲给家人听。实际完成情况待观察。",
+    "observation": "待观察"
+  },
+  "lessonsCombined": [
+    "lesson_1"
+  ]
+}

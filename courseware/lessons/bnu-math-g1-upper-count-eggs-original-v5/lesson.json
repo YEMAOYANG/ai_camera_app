@@ -1,0 +1,815 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "数鸡蛋",
+  "description": "一一对应数九添一、表示十、顺倒数和认读十。",
+  "grade": 1,
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用图和物品把每一步数学理由讲清。"
+    }
+  },
+  "images": {
+    "digit-10": {
+      "file": "assets/digit-10.png"
+    },
+    "digit-7": {
+      "file": "assets/digit-7.png"
+    },
+    "digit-8": {
+      "file": "assets/digit-8.png"
+    },
+    "digit-9": {
+      "file": "assets/digit-9.png"
+    },
+    "egg-token": {
+      "file": "assets/egg-token-imagegen.png"
+    },
+    "q-down": {
+      "file": "assets/q-down.png"
+    },
+    "q-eight-eighth": {
+      "file": "assets/q-eight-eighth.png"
+    },
+    "q-eight-first": {
+      "file": "assets/q-eight-first.png"
+    },
+    "q-eight-fourth": {
+      "file": "assets/q-eight-fourth.png"
+    },
+    "q-nearly": {
+      "file": "assets/q-nearly.png"
+    },
+    "q-skip": {
+      "file": "assets/q-skip.png"
+    },
+    "q-small": {
+      "file": "assets/q-small.png"
+    },
+    "q-ten": {
+      "file": "assets/q-ten.png"
+    },
+    "q-up": {
+      "file": "assets/q-up.png"
+    },
+    "same-ten": {
+      "file": "assets/same-ten.png"
+    },
+    "write-ten": {
+      "file": "assets/write-ten.png"
+    },
+    "egg-catch-cart": {
+      "file": "assets/egg-catch-cart.png"
+    },
+    "egg-game-star": {
+      "file": "assets/egg-game-star.png"
+    },
+    "egg-garden-backdrop": {
+      "file": "assets/egg-garden-backdrop.png"
+    },
+    "egg-home-teaching": {
+      "file": "assets/egg-home-teaching.png"
+    },
+    "egg-path-backdrop": {
+      "file": "assets/egg-path-backdrop.png"
+    },
+    "egg-path-car-flare": {
+      "file": "assets/egg-path-car-flare.png"
+    },
+    "egg-path-car": {
+      "file": "assets/egg-path-car.png"
+    },
+    "egg-tray-close": {
+      "file": "assets/egg-tray-close.png"
+    },
+    "draw-ten-mapped": {
+      "file": "assets/draw-ten-mapped.png"
+    },
+    "read-the-number-route": {
+      "file": "assets/read-the-number-route.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "count-nine",
+      "type": "slide",
+      "title": "一格放一个",
+      "template": "picture-points",
+      "data": {
+        "title": "一格放一个",
+        "picture": "egg-tray-close",
+        "points": [
+          "找个数",
+          "接着点",
+          "检查空位"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                35,
+                100,
+                930,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 36
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 36
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 36
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "桌面摆了一个蛋托。这些鸡蛋要怎么数才不漏？"
+        },
+        {
+          "say": "我们从上排开始。每指到一个，就数一个数。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "先数完上排五个，再接着数下排。"
+        },
+        {
+          "say": "下面往后数，六、七、八、九，一个也不重复。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "数到九，说明蛋托里已经有九个蛋。"
+        },
+        {
+          "say": "还有一个格子没有蛋。下一页看看新到的这枚。"
+        }
+      ]
+    },
+    {
+      "key": "make-ten",
+      "type": "slide",
+      "title": "九个添一个",
+      "template": "picture-points",
+      "data": {
+        "title": "九个添一个",
+        "picture": "draw-ten-mapped",
+        "points": [
+          "九添一",
+          "画一个数一个",
+          "最后是十"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                34,
+                98,
+                932,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 36
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 36
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 36
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "原来有九枚，再添上右边颜色深的那一枚。"
+        },
+        {
+          "say": "九后面再数一个，是十，蛋的总数变成了十。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "每根向下的箭头连一枚蛋和下面的一个圈。"
+        },
+        {
+          "say": "从左往右，画一个圈，就只数一个数。"
+        },
+        {
+          "say": "画前五个，数一、二、三、四、五。"
+        },
+        {
+          "say": "接着画五个，数六、七、八、九、十。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "最后数到十，所以画出的十个圈正好表示十枚蛋。"
+        },
+        {
+          "say": "想查有没有漏画，就沿箭头一对一查一遍。"
+        }
+      ]
+    },
+    {
+      "key": "ten-or-tenth",
+      "type": "slide",
+      "title": "十个和第十个",
+      "template": "picture-points",
+      "data": {
+        "title": "十个和第十个",
+        "picture": "same-ten",
+        "points": [
+          "十个",
+          "第十个",
+          "两种意思"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "这张图里是十块小木片。十说的是这一整组。"
+        },
+        {
+          "say": "换成十颗珠子，一个对一个，数量也还是十。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "从左上角开始，先数上排，再数下排。"
+        },
+        {
+          "say": "排到最后那一块，叫第十块。它自己只有一块。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "说有十块，是问一共多少。说第十块，是问哪一块。"
+        },
+        {
+          "say": "换到排队的时候，排在第十的人也只是其中一个人。"
+        }
+      ]
+    },
+    {
+      "key": "catch-ten",
+      "page": "catch-ten",
+      "widgetType": "game",
+      "type": "interactive",
+      "title": "接进两个篮，合起来是十",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先看两个篮子上的空位。这一关每边各有五格。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这一束有四枚蛋，先看看左边能不能装下整束。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "用左右键把小车移到落点。想换篮就按换篮键。"
+        },
+        {
+          "say": "一束不能分开。接到以后，还要数篮子里空了几格。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "示范只接这一束。左边收进四枚，还空一格。"
+        },
+        {
+          "say": "现在换你。先听口令，两边都填到刚刚好。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "两个篮子一起要装十个。"
+        },
+        {
+          "say": "留意落点，接完再数两个篮子。"
+        },
+        {
+          "say": "一束不能拆，数数哪边空位能装下整束。"
+        },
+        {
+          "say": "两个篮子都刚好装满了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "goal": "catch-ten-13",
+        "hint": "catch-ten-14",
+        "help": "catch-ten-15",
+        "praise": "catch-ten-16"
+      }
+    },
+    {
+      "key": "forward-and-back",
+      "type": "slide",
+      "title": "从一到十，再倒回来",
+      "template": "picture-points",
+      "data": {
+        "title": "从一到十，再倒回来",
+        "picture": "read-the-number-route",
+        "points": [
+          "从左往右",
+          "从右往左",
+          "找相邻数"
+        ],
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                34,
+                98,
+                932,
+                350
+              ]
+            }
+          },
+          "text": {
+            "point-1": {
+              "box": [
+                35,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 36
+            },
+            "point-2": {
+              "box": [
+                350,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 36
+            },
+            "point-3": {
+              "box": [
+                665,
+                459,
+                300,
+                78
+              ],
+              "fontSize": 36
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看上排，沿箭头从左端开始。往右一格，多一。"
+        },
+        {
+          "say": "一、二、三、四、五、六、七、八、九、十。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "看下排的反向箭头，从右端的十开始。"
+        },
+        {
+          "say": "往左一格就少一。十、九、八、七、六。"
+        },
+        {
+          "say": "继续往左，五、四、三、二、一。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "如果九右边的格子盖住了，往右多一，应该是十。"
+        },
+        {
+          "say": "倒过来走一步，从十到左边，就回到九。"
+        }
+      ]
+    },
+    {
+      "key": "write-ten",
+      "type": "slide",
+      "title": "格里写十",
+      "template": "picture-points",
+      "data": {
+        "title": "格里写十",
+        "picture": "write-ten",
+        "points": [
+          "左半格",
+          "右半格",
+          "纸上试写"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "这个数读十。看格子中间的线，把它分成两半。"
+        },
+        {
+          "say": "左半格写一。不要把一写到右半格里。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "右半格写零。留一点空，让两个数字都看得见。"
+        },
+        {
+          "say": "左边一、右边零，放在一起就表示我们的十。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "你可以先照着图，在纸上自己试写一次。"
+        },
+        {
+          "say": "请家人看一看左右位置。点课件不能检查纸上的字。"
+        }
+      ]
+    },
+    {
+      "key": "follow-the-number-path",
+      "page": "follow-the-number-path",
+      "widgetType": "game",
+      "type": "interactive",
+      "title": "走数路，顺数再倒数",
+      "script": [
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "这些图卡是路上的数字。先听清这轮朝哪边数。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "第一关顺着数，从八出发。接着每一步多一。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按方向键开车。只有按要求接到的数才算这一步。"
+        },
+        {
+          "say": "接齐以后，再按路走到小旗。这一轮先看我示范。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "第一步结束，车停下来了。你从起点重新开始。"
+        },
+        {
+          "say": "走前听一听：这一轮要顺着数，还是倒着数？"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "这回往大数走，从八开始。"
+        },
+        {
+          "say": "八后面是九，去找九。"
+        },
+        {
+          "say": "九后面是十，去找十。"
+        },
+        {
+          "say": "这回往小数走，从十开始。"
+        },
+        {
+          "say": "十的前面是九，去找九。"
+        },
+        {
+          "say": "九的前面是八，去找八。"
+        },
+        {
+          "say": "八的前面是七，去找七。"
+        },
+        {
+          "say": "数字接好了。开到小旗处。"
+        },
+        {
+          "say": "没听清，可以再听一遍。想一想多一还是少一。"
+        },
+        {
+          "say": "先数出要找的数，再在棋盘上找图卡。"
+        },
+        {
+          "say": "你把这段数按口令接好了。"
+        }
+      ],
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "up8": "follow-the-number-path-13",
+        "up9": "follow-the-number-path-14",
+        "up10": "follow-the-number-path-15",
+        "down10": "follow-the-number-path-16",
+        "down9": "follow-the-number-path-17",
+        "down8": "follow-the-number-path-18",
+        "down7": "follow-the-number-path-19",
+        "go-exit": "follow-the-number-path-20",
+        "hint": "follow-the-number-path-21",
+        "help": "follow-the-number-path-22",
+        "praise": "follow-the-number-path-23"
+      }
+    },
+    {
+      "key": "quick-math-check",
+      "type": "quiz",
+      "title": "听题看图找答案",
+      "intro": [
+        "听清题里说的数，再看三张图。"
+      ],
+      "questions": [
+        {
+          "id": "match-ten",
+          "question": "想拿十枚圆棋子，哪一张刚刚好？",
+          "skill": "在新图中一一计数验证十",
+          "analysis": "一个点一次，数过九再添一个，数到十。",
+          "answer": [
+            "B"
+          ],
+          "options": {
+            "A": {
+              "label": "八枚",
+              "visual": {
+                "kind": "asset",
+                "image": "q-small",
+                "alt": "八枚"
+              }
+            },
+            "B": {
+              "label": "十枚",
+              "visual": {
+                "kind": "asset",
+                "image": "q-ten",
+                "alt": "十枚"
+              }
+            },
+            "C": {
+              "label": "九枚",
+              "visual": {
+                "kind": "asset",
+                "image": "q-nearly",
+                "alt": "九枚"
+              }
+            }
+          }
+        },
+        {
+          "id": "eighth-place",
+          "question": "从左边开始数。哪张图只把第八个球标了颜色？",
+          "skill": "按给定起点区分序号与总量",
+          "analysis": "从左第一个开始，逐个数。数到八，才是最右边这个球。",
+          "answer": [
+            "C"
+          ],
+          "options": {
+            "A": {
+              "label": "第一个",
+              "visual": {
+                "kind": "asset",
+                "image": "q-eight-first",
+                "alt": "第一个"
+              }
+            },
+            "B": {
+              "label": "第四个",
+              "visual": {
+                "kind": "asset",
+                "image": "q-eight-fourth",
+                "alt": "第四个"
+              }
+            },
+            "C": {
+              "label": "第八个",
+              "visual": {
+                "kind": "asset",
+                "image": "q-eight-eighth",
+                "alt": "第八个"
+              }
+            }
+          }
+        },
+        {
+          "id": "count-back-more",
+          "question": "从七开始，每次少一。哪组图是倒着数的？",
+          "skill": "迁移相邻少一到新数段",
+          "analysis": "七少一是六，六再少一是五。",
+          "answer": [
+            "A"
+          ],
+          "options": {
+            "A": {
+              "label": "七六五",
+              "visual": {
+                "kind": "asset",
+                "image": "q-down",
+                "alt": "七六五"
+              }
+            },
+            "B": {
+              "label": "五六七",
+              "visual": {
+                "kind": "asset",
+                "image": "q-up",
+                "alt": "五六七"
+              }
+            },
+            "C": {
+              "label": "七五六",
+              "visual": {
+                "kind": "asset",
+                "image": "q-skip",
+                "alt": "七五六"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "key": "number-at-home",
+      "type": "slide",
+      "title": "回家找一组十",
+      "template": "picture-points",
+      "data": {
+        "title": "回家找一组十",
+        "picture": "egg-home-teaching",
+        "points": [
+          "先点数",
+          "换种摆法",
+          "再试一次"
+        ]
+      },
+      "script": [
+        {
+          "spotlight": "point-1"
+        },
+        {
+          "say": "从身边找一组小物品。挪过一个，就只数一个数。"
+        },
+        {
+          "say": "数到九再添一个，就凑成了十。请成人看你怎么数。"
+        },
+        {
+          "spotlight": "point-2"
+        },
+        {
+          "say": "把刚才的物品挪个位置，再数一遍。"
+        },
+        {
+          "say": "只换了位置，每个都还在，所以数量还是十。"
+        },
+        {
+          "spotlight": "point-3"
+        },
+        {
+          "say": "从一顺着数到十，再从十倒着数回一。"
+        },
+        {
+          "say": "如果想写十，给家人看一看左边的一和右边的零。"
+        }
+      ]
+    }
+  ]
+}

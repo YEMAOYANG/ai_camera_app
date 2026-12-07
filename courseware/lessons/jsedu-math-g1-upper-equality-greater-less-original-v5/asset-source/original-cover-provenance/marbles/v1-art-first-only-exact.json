@@ -1,0 +1,42 @@
+{
+  "status": "locked_first_only_not_yet_dispatched",
+  "sourceSha256": "10afc3965adc0bfee716a8e6c932cbc4b2be44113715ae859cc820963ad70351",
+  "promptSourceSha256": "67579117415cee80c9a29046288a18478589276a34a87fe5ff29358fd1d748cc",
+  "rows": [
+    {
+      "id": "environments",
+      "outputs": [
+        "marble-workshop",
+        "rabbit-bank"
+      ],
+      "promptSha256": "695fab9ac28786dd846cee0656888e3c44d0a3a282d97edf1bd3baa0fb9290f7",
+      "bodySha256": "6750d3ae87f568ae246908d04738f647c08c62074d4157f1fc650c5f99b97e9b",
+      "body": {
+        "prompt": "Use the approved Mira classic school-game direction of the aired 北师大《文具》number-hop scene: readable warm editorial picture book, matte gouache, friendly compact rabbit with expressive eyes and strong clear silhouette, muted teal, deep warm green, ochre and ivory. Adapt to distinct original school workshop and open park scenes, with no textbook character copying.\n\nSingle landscape reference board with two independent wide 16:9 gouache backgrounds stacked vertically on equal halves and separated by a straight blank divider. First rooftop school craft workshop, soft green walls and pale work surface, character-free. Second a calm green park bank under pale blue sky, character-free. Keep the central and lower gameplay area visually open and even; decorative foliage and classroom shelves only at the far edge, low contrast. No marks, text, devices, rulers, numbers, trails, targets, platforms, signboards, icons, or objects with a meaningful count. No guides overlaying crops. Each half must crop into a standalone full-bleed landscape.",
+        "transparent_background": false
+      }
+    },
+    {
+      "id": "characters-and-feedback",
+      "outputs": [
+        "marble-frame",
+        "reward-leaf",
+        "rabbit-ready",
+        "rabbit-run",
+        "rabbit-jump"
+      ],
+      "promptSha256": "8af8f7f99b687afb6e6f5cf577f98fb98c627768fb6a63c7a7fed6575ecea13e",
+      "bodySha256": "869f0d838f63c848dd7b289323b8ca86b6891a58475b72884793b87291c79a9a",
+      "body": {
+        "prompt": "Use the approved Mira classic school-game direction of the aired 北师大《文具》number-hop scene: readable warm editorial picture book, matte gouache, friendly compact rabbit with expressive eyes and strong clear silhouette, muted teal, deep warm green, ochre and ivory. Adapt to distinct original school workshop and open park scenes, with no textbook character copying.\n\nTransparent cutout board in approved Mira matte gouache rabbit game style, no text, on equal rectangular cells with generous clear margins. Put a small round pale amber marble with soft translucent rim, a stylized warm green leaf stamp, and the same small cream rabbit with teal neckerchief in three fully separate poses: calmly standing facing right, running right, and jumping facing right. Five sprite cells arranged as a simple top row of two and lower row of three, recognizable complete silhouettes no floor shadows, no text no numerals no game markers. Rabbit ear and fur identity matches across poses, positions inside each cell well clear of borders. Scene code supplies counts, paths and geometry.",
+        "transparent_background": true
+      }
+    }
+  ],
+  "checkedAt": "2026-12-02T09:37:25.013721+00:00",
+  "styleReuse": {
+    "source": "courseware/lessons/bnu-math-g1-upper-school-supplies-original-v4/pages/number-hop.js",
+    "hairpin": "Prior hop has only one pose and one sticker on its own classroom background, no matched ready/run/jump. It is a visual-style reference without transmitting attachments. Neither composition instructs a measured layout or supplies test answer art."
+  },
+  "quizStatus": "All quiz PNGs fixed by source hashes; full exact body required by stock canonical plan, remains unbound until seven reviewed art files exist."
+}

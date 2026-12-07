@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "mira.courseware.imagegen-board-plan.v1",
+  "tool": "Codex built-in imagegen",
+  "status": "frozen-plan-not-dispatched",
+  "binding": {
+    "editionId": "pep-54-chinese-g1-upper-2022-standard",
+    "revisionId": "directory-75c88883ddde9a0e5b2f4a3f",
+    "nodeId": "7c486065-6df3-4139-b679-825c4283f4bc",
+    "unitId": "b53db584-6813-49d8-9faf-3276edcf3c77",
+    "lessonTitle": "语文园地八",
+    "subject": "chinese",
+    "gradeCode": "primary_1",
+    "volume": "upper",
+    "schoolSystem": "five_four",
+    "classHours": [],
+    "teachingRevision": "1"
+  },
+  "inputs": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/official-notes.json",
+      "sha256": "381a1168cb20e0fc49dff02beb4b9da6350f53f9bc2b90a5e18bf07a2036d1e5"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/brief.json",
+      "sha256": "892a7b205307ca5cc35d11d76b1771f60c285db542a9fe4391a6133335da7948"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/lesson.json",
+      "sha256": "2a7e1aaa7b11a976a7454d154b6727f3a73650a4edf2c1f56ffa18726a58232b"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/source-authorship.json",
+      "sha256": "dc06eecaa01f1b026e7d1c817108834bf5f2c3bfc616c7688821200a0ba32abf"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/art-source/render_diagrams.py",
+      "sha256": "78cbd22aee5802f846bcb7d45003a6b809bc8b1c9fe860905165160cf20e1a74"
+    },
+    {
+      "path": "output/courseware-lessons/pep-54-chinese-g1-upper-language-garden-eight/target-original-v1/official/fetch.json",
+      "sha256": "84ecce0977590617a67543152de76cf4243e11f039dba1fef436404fab4e169d"
+    }
+  ],
+  "boards": [
+    {
+      "id": "eight-teaching-scenes-and-game-stage",
+      "transparent_background": false,
+      "grid": [
+        3,
+        2
+      ],
+      "cells": [
+        "wish-card",
+        "wind-scenes",
+        "pumpkin-path",
+        "new-year-scenes",
+        "garden-eight-structure-stage",
+        "garden-eight-post-stage"
+      ],
+      "prompt": "Original Chinese first grade literacy illustration, soft matte gouache and deep pine, warm cream paper with fine restrained grain; apricot and persimmon accents; clean shallow paper-cut shapes, uncluttered silhouettes readable at a child 640 by 360 viewport. No letters, digits, words, UI, logos, symbols, or crop marks. Keep every image wholly inside its cell across wide flat gutters. No official textbook art or layout. One landscape grid of six wholly separated horizontal compositions, three columns and two rows. Top left: kitchen desk with opened blank greeting card center, at far left separate peeled orange and bark close-up, at far right quiet family smiling; preserve big open blank card area. Top center: airy four panels WITHIN the single cell, distinct clear shapes of autumn leaves lifted by wind, early spring branch with blossom bending gently, choppy river, tall bamboo bending together toward one side; keep all four legible and no dividers. Top right: a round orange pumpkin with firm stem beside a distant small garden home, front has a wide flat path and a clearly distinct grassy gently inclined path, with cute rabbit and stable four-wheeled pushcart; no implied final release or unsafe carrying. Bottom left: original family New Year series within same cell, three uncluttered pictures side by side: sweeping floor with straw broom, preparing and kneading a bowl of dough, family in warm clothes coming to visit grandparents on a winter morning; no flames, firecrackers, dates or writing. Bottom middle: pale quiet cream-and-green workshop wall, empty central area for grid to be painted later in code, no objects, characters, tile graphics, signs or rails. Bottom right: pale overhead neighborhood garden, flat warm centered empty gameplay space, no paths or stations because runtime draws them."
+    },
+    {
+      "id": "eight-quiz-and-wish-cutouts",
+      "transparent_background": true,
+      "grid": [
+        3,
+        3
+      ],
+      "cells": [
+        "bamboo-lean",
+        "bamboo-straight",
+        "bamboo-cut",
+        "pumpkin-carry",
+        "pumpkin-cart",
+        "pumpkin-roll",
+        "wish-walk",
+        "wish-reading",
+        "wish-drawing"
+      ],
+      "prompt": "Original Chinese first grade literacy illustration, soft matte gouache and deep pine, warm cream paper with fine restrained grain; apricot and persimmon accents; clean shallow paper-cut shapes, uncluttered silhouettes readable at a child 640 by 360 viewport. No letters, digits, words, UI, logos, symbols, or crop marks. Keep every image wholly inside its cell across wide flat gutters. No official textbook art or layout. Single 3 by 3 transparent contact sheet of nine isolated focused cutouts, broad clear alpha gutters. Top row: several living bamboo stalks all visibly slant to the right and leaves trail right; the same living bamboo stalks seen upright; several visibly cut bamboo stalk segments lying on the ground with visible clean cut ends. Middle row: childlike rabbit struggling to lift one large pumpkin with one paw alone; two small rabbits keeping the same-size pumpkin stable in a low four-wheel handcart, one pushing slowly, one steadying; rabbit with raised empty paws and pumpkin about to roll away freely along slope with visible motion trails and no touching. Bottom row: three circular gesture-free New Year card face illustrations, one with walking shoes and a clearly winding small path, one with a large stack of books, one with watercolor pencils and painting paper. Same border treatment and size, plenty of empty space, no written words."
+    },
+    {
+      "id": "eight-game-cast-and-vehicles",
+      "transparent_background": true,
+      "grid": [
+        4,
+        2
+      ],
+      "cells": [
+        "word-cart",
+        "post-car",
+        "post-car-loaded",
+        "road-car",
+        "grandpa",
+        "friend",
+        "sister",
+        "reward-sticker"
+      ],
+      "prompt": "Original Chinese first grade literacy illustration, soft matte gouache and deep pine, warm cream paper with fine restrained grain; apricot and persimmon accents; clean shallow paper-cut shapes, uncluttered silhouettes readable at a child 640 by 360 viewport. No letters, digits, words, UI, logos, symbols, or crop marks. Keep every image wholly inside its cell across wide flat gutters. No official textbook art or layout. One 4 column by 2 row transparent sprite sheet with eight separate objects and true alpha gutters. Top row left to right: cheerful low manual workshop trolley seen from above-front facing north, with a broad empty tray; compact orange postal van facing north from above-front, cargo tray clearly empty; same identical postal van and angle, with card packet clearly loaded; lower-profile pine green traffic car facing east, separate crop. Bottom row: warm friendly grandpa with brown brimmed hat and cream scarf; school friend wearing green backpack and mint collar with a clear front view; older sister with orange hair ribbon and teal apron; one layered persimmon blossom reward sticker. Keep the three people equally sized and easily distinguishable at tiny scale. Do not draw shadow between assets."
+    }
+  ],
+  "composites": {
+    "garden-eight-review": "Assemble separate large cutouts from rendered structure diagram, walking wishes, bamboo wind clue and safe pumpkin pushcart. Leave teaching glyphs as drawn in code; no additional image call."
+  },
+  "diagramAssets": [
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/assets/strokes.png",
+      "sha256": "3dbe6a42a93f9c2ba30c978b92228a98ae104f841757afb951dc8e5da06d4a20"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/assets/structure.png",
+      "sha256": "83b0c8221c16b4f9f87cec1dc97e68e3ac78d133d89fabae30245ab6a6e13efe"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/assets/word-flower.png",
+      "sha256": "32fdf19fe433b01d3e94086f54f1a7cd6433da9ec471b9e6e664b83dd50728c2"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/assets/word-leaf.png",
+      "sha256": "22bcc4895a507b2bf1103759cdd177ef60caf171a7989cb872187df140363441"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/assets/word-moon.png",
+      "sha256": "ce20461c27be41ebe68a48b96bf39dae6941d68fb8fe0edd620d8fc162d2bd7d"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/assets/word-mouth.png",
+      "sha256": "a222d7d02d606bdcd2a0cfdc45858a7f8d5213861d78184205c60742766d5b1a"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/assets/word-niu.png",
+      "sha256": "5337bba8d697bd04226d7757b7d86747511f3041f089d6ceb38ea091ad6f4509"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/assets/word-pin.png",
+      "sha256": "854ab6e31b7ac8b7871525e3d07ae97484aaee15a091a4031619a40b0e843e30"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/assets/word-small.png",
+      "sha256": "031b51441d48954397ecabe56cbae7aa7ba58b85b80bc01c31bedd371d4ca6b5"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/assets/word-wind.png",
+      "sha256": "28701f9e13920d8a0e81f8ff181ca38a20a98cb4dd289622337bc35978181268"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/assets/word-work.png",
+      "sha256": "400fb5185a4a2c8aee8751f044b7e5677370d46c2c39cbe8ad526684de3dbfd3"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/assets/word-yang.png",
+      "sha256": "0aa9e3c20db65e9b40f8669756fd1730380b4cd9e44dbfd58ead0b06a8748e3e"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/assets/word-yin.png",
+      "sha256": "b941aa9fdebdff14b44c533f8f3b4d09fda2b9dd36ce86983eff1f9ec2dbca0c"
+    },
+    {
+      "path": "courseware/lessons/pep-54-chinese-g1-upper-language-garden-eight-original-v1/assets/word-yuan.png",
+      "sha256": "96332ba334a2c59221eeda6a556b57d1a58fda7119e56a7ed18c6ec1adc54a1c"
+    }
+  ],
+  "inspection": [
+    "Confirm both people and picto-wishes are instantly distinct with non-target text covered.",
+    "Do not substitute safety pictures with matching but irrelevant images. Preserve all four wind outcomes and compare three bamboo silhouettes.",
+    "Verify the visual meaning, active demo anchor, first post-demo frame and true 640 controls before release."
+  ]
+}

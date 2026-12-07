@@ -1,0 +1,716 @@
+diff --git a/app/api/generate/tts/route.ts b/app/api/generate/tts/route.ts
+index 3644a66..2833f47 100644
+--- a/app/api/generate/tts/route.ts
++++ b/app/api/generate/tts/route.ts
+@@ -13,7 +13,12 @@ import { withPaidBudgetRequest } from '@/lib/server/mira-paid-budget';
+  */
+ 
+ import { NextRequest } from 'next/server';
+-import { generateTTS, QwenTTSError, TTSRateLimitError } from '@/lib/audio/tts-providers';
++import {
++  generateTTS,
++  QwenTTSError,
++  TTSRateLimitError,
++  TTSRequestTimeoutError,
++} from '@/lib/audio/tts-providers';
+ import { TTS_PROVIDERS } from '@/lib/audio/constants';
+ import { recordGenerationUsage } from '@/lib/server/usage-storage';
+ import {
+@@ -179,6 +184,23 @@ async function postWithBudget(req: NextRequest) {
+       format,
+     });
+   } catch (error) {
++    if (
++      (error instanceof QwenTTSError || error instanceof TTSRequestTimeoutError) &&
++      error.ttsTransport
++    ) {
++      const { ttsTransport } = error;
++      log.error('Qwen TTS transport failed', ttsTransport);
++      const isQwenError = error instanceof QwenTTSError;
++      return Response.json(
++        {
++          success: false,
++          errorCode: isQwenError ? error.code : 'GENERATION_FAILED',
++          error: error.message,
++          ttsTransport,
++        },
++        { status: isQwenError ? error.httpStatus : 500 },
++      );
++    }
+     log.error(
+       `TTS generation failed [provider=${ttsProviderId ?? 'unknown'}, voice=${ttsVoice ?? 'unknown'}, audioId=${audioId ?? 'unknown'}]:`,
+       error,
+diff --git a/lib/audio/qwen-voice-clone.ts b/lib/audio/qwen-voice-clone.ts
+index ef88d99..0544b63 100644
+--- a/lib/audio/qwen-voice-clone.ts
++++ b/lib/audio/qwen-voice-clone.ts
+@@ -33,6 +33,7 @@ export class QwenVoiceCloneError extends Error {
+     readonly code: QwenVoiceCloneErrorCode,
+     readonly httpStatus?: number,
+     readonly vendorCode?: string,
++    readonly retryableRead = false,
+   ) {
+     super(code);
+     this.name = 'QwenVoiceCloneError';
+@@ -333,11 +334,10 @@ export function audioFormat(contentType: string | null, vendorFormat: unknown, u
+   return url.pathname.match(/\.([a-z0-9]{2,5})$/iu)?.[1]?.toLowerCase() || 'wav';
+ }
+ 
+-export async function downloadAudio(
++export function validateQwenAudioUrl(
+   rawUrl: string,
+-  signal?: AbortSignal,
+   effectiveBaseUrl?: string | URL,
+-): Promise<{ bytes: Uint8Array; contentType: string | null; url: URL }> {
++): { url: URL; trustedHost: boolean } {
+   let url: URL;
+   try {
+     url = new URL(rawUrl);
+@@ -369,6 +369,15 @@ export async function downloadAudio(
+     throw new QwenVoiceCloneError('QWEN_VC_AUDIO_URL_INVALID', 502);
+   }
+   if (trustedHost && url.protocol === 'http:') url.protocol = 'https:';
++  return { url, trustedHost };
++}
++
++export async function downloadAudio(
++  rawUrl: string,
++  signal?: AbortSignal,
++  effectiveBaseUrl?: string | URL,
++): Promise<{ bytes: Uint8Array; contentType: string | null; url: URL }> {
++  const { url } = validateQwenAudioUrl(rawUrl, effectiveBaseUrl);
+ 
+   const timeout = timeoutSignal(signal, AUDIO_DOWNLOAD_TIMEOUT_MS);
+   try {
+@@ -383,7 +392,13 @@ export async function downloadAudio(
+       );
+     }
+     if (!response.ok) {
+-      throw new QwenVoiceCloneError('QWEN_VC_AUDIO_DOWNLOAD_FAILED', response.status);
++      const transient = [408, 500, 502, 503, 504].includes(response.status);
++      throw new QwenVoiceCloneError(
++        'QWEN_VC_AUDIO_DOWNLOAD_FAILED',
++        response.status,
++        undefined,
++        transient,
++      );
+     }
+     const declaredLength = Number(response.headers.get('content-length'));
+     if (Number.isFinite(declaredLength) && declaredLength > MAX_AUDIO_RESPONSE_BYTES) {
+@@ -395,7 +410,12 @@ export async function downloadAudio(
+     const chunks: Uint8Array[] = [];
+     let totalBytes = 0;
+     while (true) {
+-      const { done, value } = await reader.read();
++      const { done, value } = await reader.read().catch((error: unknown) => {
++        if (!signal?.aborted && timeout.timedOut()) {
++          throw new QwenVoiceCloneError('QWEN_VC_TIMEOUT', 504);
++        }
++        throw error;
++      });
+       if (done) break;
+       if (!value) continue;
+       totalBytes += value.byteLength;
+diff --git a/lib/audio/tts-providers.ts b/lib/audio/tts-providers.ts
+index 92fd1c1..0f2f862 100644
+--- a/lib/audio/tts-providers.ts
++++ b/lib/audio/tts-providers.ts
+@@ -93,10 +93,17 @@ import { hasPaidBudget, meteredOperation } from '@/lib/mira-paid-budget-bridge';
+  * - URL-based: For providers returning audio URL (download in second step)
+  */
+ 
++import { createHash } from 'node:crypto';
++import { createLogger } from '@/lib/logger';
+ import type { TTSModelConfig } from './types';
+ import { isCustomTTSProvider } from './types';
+ import { isQwenCloneVoice, resolveTTSModelForVoice, TTS_PROVIDERS } from './constants';
+-import { downloadAudio, QwenVoiceCloneError, synthesizeQwenVoiceClone } from './qwen-voice-clone';
++import {
++  downloadAudio,
++  QwenVoiceCloneError,
++  synthesizeQwenVoiceClone,
++  validateQwenAudioUrl,
++} from './qwen-voice-clone';
+ import { evictQwenVoiceRegistrationMemo } from './qwen-voice-clone-registration';
+ import { splitConcatenatedJsonObjects } from './json-stream';
+ import {
+@@ -131,12 +138,28 @@ export class TTSRateLimitError extends Error {
+   }
+ }
+ 
++type QwenTTSTransport = {
++  phase: 'synthesis_post' | 'response_parse' | 'audio_get';
++  synthesisConfirmed: boolean;
++  providerRequestId?: string;
++  audioUrlSha256?: string;
++  audioHost?: string;
++  audioGetAttempts?: number;
++};
++
++const qwenTtsLog = createLogger('Qwen TTS');
++const MAX_QWEN_SYNTHESIS_MS = 110_000; // Plus at most two 30s reads; client deadline is 180s.
++
+ /** Neutral identity for ordinary Qwen TTS failures (never VC-branded). */
+ export class QwenTTSError extends Error {
+   readonly code = 'QWEN_TTS_ERROR';
+   readonly httpStatus: number;
+ 
+-  constructor(message: string, httpStatus = 502) {
++  constructor(
++    message: string,
++    httpStatus = 502,
++    public readonly ttsTransport?: QwenTTSTransport,
++  ) {
+     super(message);
+     this.name = 'QwenTTSError';
+     this.httpStatus = httpStatus;
+@@ -167,6 +190,7 @@ export class TTSRequestTimeoutError extends Error {
+   constructor(
+     public readonly provider: string,
+     message: string,
++    public readonly ttsTransport?: QwenTTSTransport,
+   ) {
+     super(message);
+     this.name = 'TTSRequestTimeoutError';
+@@ -174,8 +198,11 @@ export class TTSRequestTimeoutError extends Error {
+ }
+ 
+ /** Combine the caller's cancel signal with the per-request timeout. */
+-function ttsRequestSignal(callerSignal?: AbortSignal): AbortSignal {
+-  const timeout = AbortSignal.timeout(ttsRequestTimeoutMs());
++function ttsRequestSignal(
++  callerSignal?: AbortSignal,
++  timeoutMs = ttsRequestTimeoutMs(),
++): AbortSignal {
++  const timeout = AbortSignal.timeout(timeoutMs);
+   return callerSignal ? AbortSignal.any([callerSignal, timeout]) : timeout;
+ }
+ 
+@@ -223,7 +250,11 @@ async function generateTTSUnmetered(
+     throw new Error(`API key required for TTS provider: ${config.providerId}`);
+   }
+ 
+-  const signal = ttsRequestSignal(config.signal);
++  const ordinaryQwen = config.providerId === 'qwen-tts' && !isQwenCloneVoice(config.voice);
++  const timeoutMs = ordinaryQwen
++    ? Math.min(ttsRequestTimeoutMs(), MAX_QWEN_SYNTHESIS_MS)
++    : ttsRequestTimeoutMs();
++  const signal = ttsRequestSignal(config.signal, timeoutMs);
+   try {
+     switch (config.providerId) {
+       case 'openai-tts':
+@@ -266,7 +297,7 @@ async function generateTTSUnmetered(
+     // A caller cancel must propagate as-is so the enclosing run treats it as an
+     // interruption, not a provider failure.
+     if (config.signal?.aborted) throw error;
+-    if (isTimeoutSignal(signal)) {
++    if (!ordinaryQwen && isTimeoutSignal(signal)) {
+       throw new TTSRequestTimeoutError(
+         config.providerId,
+         `TTS request timed out after ${ttsRequestTimeoutMs()}ms (provider ${config.providerId}) — the provider did not respond. Retry the tool call.`,
+@@ -778,60 +809,100 @@ async function generateQwenTTS(
+   const rate = Math.round(((config.speed || 1.0) - 1.0) * 500);
+ 
+   const modelId = resolveTTSModelForVoice('qwen-tts', config.voice, config.modelId);
+-  const response = await fetch(`${baseUrl}/services/aigc/multimodal-generation/generation`, {
+-    method: 'POST',
+-    headers: {
+-      Authorization: `Bearer ${config.apiKey}`,
+-      'Content-Type': 'application/json; charset=utf-8',
+-    },
+-    body: JSON.stringify({
+-      model: modelId || 'qwen3-tts-flash',
+-      input: {
+-        text,
+-        voice: config.voice,
+-        language_type: 'Chinese', // Default to Chinese, can be made configurable
+-      },
+-      parameters: {
+-        rate, // Speech rate from -500 to 500
++  let response: Response;
++  try {
++    response = await fetch(`${baseUrl}/services/aigc/multimodal-generation/generation`, {
++      method: 'POST',
++      redirect: 'error',
++      headers: {
++        Authorization: `Bearer ${config.apiKey}`,
++        'Content-Type': 'application/json; charset=utf-8',
+       },
+-    }),
+-    signal,
+-  });
++      body: JSON.stringify({
++        model: modelId || 'qwen3-tts-flash',
++        input: {
++          text,
++          voice: config.voice,
++          language_type: 'Chinese', // Default to Chinese, can be made configurable
++        },
++        parameters: {
++          rate, // Speech rate from -500 to 500
++        },
++      }),
++      signal,
++    });
++  } catch (error) {
++    if (config.signal?.aborted) throw error;
++    throw qwenSynthesisFailure('synthesis_post', signal);
++  }
+ 
+   if (!response.ok) {
+     throwIfTtsRateLimited('Qwen', response.status);
+-    const errorText = await response.text().catch(() => response.statusText);
+-    throw new QwenTTSError(`Qwen TTS request failed: ${errorText}`, response.status);
++    throw new QwenTTSError(`Qwen TTS request failed (HTTP ${response.status}).`, response.status, {
++      phase: 'synthesis_post',
++      synthesisConfirmed: false,
++    });
+   }
+ 
+-  const data = await response.json();
++  let data;
++  try {
++    data = await response.json();
++    signal.throwIfAborted();
++  } catch (error) {
++    if (config.signal?.aborted) throw error;
++    throw qwenSynthesisFailure('response_parse', signal);
++  }
++  const providerRequestId =
++    typeof data?.request_id === 'string' &&
++    /^(?:[a-f0-9]{32}|[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12})$/iu.test(data.request_id)
++      ? data.request_id
++      : undefined;
++  const unconfirmed = {
++    phase: 'response_parse' as const,
++    synthesisConfirmed: false,
++    providerRequestId,
++  };
++  if (data?.code !== undefined && data.code !== null && data.code !== 0 && data.code !== '') {
++    throw new QwenTTSError('Qwen TTS did not confirm synthesis.', 502, unconfirmed);
++  }
++  const rawAudioUrl = data?.output?.audio?.url;
++  if (typeof rawAudioUrl !== 'string' || !rawAudioUrl) {
++    throw new QwenTTSError('Qwen TTS returned no audio URL.', 502, unconfirmed);
++  }
+ 
+-  // Check for audio URL in response
+-  if (!data.output?.audio?.url) {
+-    throw new QwenTTSError('Qwen TTS returned no audio URL.');
++  let result;
++  try {
++    result = validateQwenAudioUrl(rawAudioUrl, baseUrl);
++    if (result.url.username || result.url.password) throw new Error();
++  } catch {
++    throw new QwenTTSError('The generated Qwen audio URL is not allowed.', 502, unconfirmed);
+   }
+ 
+-  // Download audio from URL
++  const downloadEvidence = {
++    phase: 'audio_get' as const,
++    synthesisConfirmed: true,
++    providerRequestId,
++    audioUrlSha256: createHash('sha256').update(rawAudioUrl).digest('hex'),
++    ...(result.trustedHost ? { audioHost: result.url.hostname } : {}),
++  };
++  qwenTtsLog.info('Qwen synthesis confirmed', downloadEvidence);
++
+   let downloaded;
+   try {
+-    downloaded = await downloadAudio(data.output.audio.url, signal, baseUrl);
+-  } catch (error) {
+-    if (error instanceof QwenVoiceCloneError) {
+-      const host = (() => {
+-        try {
+-          return new URL(String(data.output.audio.url)).hostname || 'unknown';
+-        } catch {
+-          return 'invalid';
+-        }
+-      })();
+-      throw new QwenTTSError(
+-        error.code === 'QWEN_VC_AUDIO_URL_INVALID'
+-          ? `The generated Qwen audio URL host "${host}" is not allowed.`
+-          : 'The generated Qwen audio could not be downloaded.',
+-        error.httpStatus,
+-      );
++    downloaded = await downloadAudio(rawAudioUrl, config.signal, baseUrl);
++  } catch (firstError) {
++    if (
++      !result.trustedHost ||
++      config.signal?.aborted ||
++      !transientQwenAudioFailure(firstError)
++    ) {
++      throw qwenAudioGetFailure(firstError, { ...downloadEvidence, audioGetAttempts: 1 });
++    }
++    try {
++      downloaded = await downloadAudio(rawAudioUrl, config.signal, baseUrl);
++    } catch (secondError) {
++      throw qwenAudioGetFailure(secondError, { ...downloadEvidence, audioGetAttempts: 2 });
+     }
+-    throw error;
+   }
+ 
+   return {
+@@ -840,6 +911,35 @@ async function generateQwenTTS(
+   };
+ }
+ 
++function qwenSynthesisFailure(
++  phase: 'synthesis_post' | 'response_parse',
++  signal: AbortSignal,
++): TTSRequestTimeoutError | QwenTTSError {
++  const transport = { phase, synthesisConfirmed: false };
++  if (isTimeoutSignal(signal)) {
++    return new TTSRequestTimeoutError('qwen-tts', 'Qwen TTS synthesis timed out.', transport);
++  }
++  return new QwenTTSError('Qwen TTS synthesis result could not be verified.', 500, transport);
++}
++
++function transientQwenAudioFailure(error: unknown): boolean {
++  return (
++    error instanceof QwenVoiceCloneError &&
++    (error.code === 'QWEN_VC_TIMEOUT' ||
++      (error.code === 'QWEN_VC_AUDIO_DOWNLOAD_FAILED' && error.retryableRead))
++  );
++}
++
++function qwenAudioGetFailure(error: unknown, transport: QwenTTSTransport): QwenTTSError {
++  const status = error instanceof QwenVoiceCloneError ? error.httpStatus : undefined;
++  // A result-download quota is not a synthesis rate-limit and must not permit a new POST.
++  return new QwenTTSError(
++    'The generated Qwen audio could not be downloaded.',
++    status === 429 ? 502 : (status ?? 502),
++    transport,
++  );
++}
++
+ /**
+  * MiniMax TTS implementation (synchronous HTTP API)
+  */
+diff --git a/tests/audio/qwen-voice-clone.test.ts b/tests/audio/qwen-voice-clone.test.ts
+index 5270e42..530ddec 100644
+--- a/tests/audio/qwen-voice-clone.test.ts
++++ b/tests/audio/qwen-voice-clone.test.ts
+@@ -540,7 +540,8 @@ describe('Qwen voice cloning', () => {
+       ),
+     ).rejects.toMatchObject({
+       code: 'QWEN_TTS_ERROR',
+-      message: 'The generated Qwen audio URL host "untrusted.example.com" is not allowed.',
++      message: 'The generated Qwen audio URL is not allowed.',
++      ttsTransport: { phase: 'response_parse', synthesisConfirmed: false },
+     });
+   });
+ 
+diff --git a/tests/server/qwen-tts-transport.test.ts b/tests/server/qwen-tts-transport.test.ts
+new file mode 100644
+index 0000000..d907111
+--- /dev/null
++++ b/tests/server/qwen-tts-transport.test.ts
+@@ -0,0 +1,307 @@
++import { createHash } from 'node:crypto';
++import { once } from 'node:events';
++import { createServer } from 'node:http';
++import { NextRequest } from 'next/server';
++import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
++import { POST } from '@/app/api/generate/tts/route';
++import { generateTTS } from '@/lib/audio/tts-providers';
++
++const logs = vi.hoisted(() => ({ info: vi.fn(), error: vi.fn() }));
++vi.mock('@/lib/logger', () => ({ createLogger: () => logs }));
++vi.mock('@/lib/server/usage-storage', () => ({ recordGenerationUsage: vi.fn() }));
++
++const requestId = '31333715-d820-488c-a1ab-d93c05476449';
++const audioHost = 'dashscope-result-sh.oss-cn-shanghai.aliyuncs.com';
++const rawUrl = `https://${audioHost}/private-audio.wav?signature=never-log-this`;
++const pcm = Uint8Array.from([82, 73, 70, 70, 12, 0, 0, 0, 87, 65, 86, 69]);
++
++function request() {
++  return new NextRequest('http://localhost/api/generate/tts', {
++    method: 'POST',
++    headers: { 'content-type': 'application/json' },
++    body: JSON.stringify({
++      text: '示例旁白',
++      audioId: 'line-1',
++      ttsProviderId: 'qwen-tts',
++      ttsVoice: 'Cherry',
++      ttsApiKey: 'never-log-key',
++    }),
++  });
++}
++function synth(url = rawUrl, id = requestId) {
++  return Response.json({ request_id: id, output: { audio: { url } } });
++}
++function offlineFetch() {
++  const mock = vi.fn().mockRejectedValue(new Error('Unexpected network request'));
++  vi.stubGlobal('fetch', mock);
++  return mock;
++}
++
++describe('catalog Qwen TTS transport receipt', () => {
++  beforeEach(() => {
++    vi.clearAllMocks();
++    vi.stubEnv('TTS_REQUEST_TIMEOUT_MS', '999999');
++  });
++  afterEach(() => {
++    vi.restoreAllMocks();
++    vi.unstubAllGlobals();
++    vi.unstubAllEnvs();
++  });
++
++  it.each(['synthesis_post', 'response_parse'] as const)(
++    'leaves timeout during %s unknown with no additional network request',
++    async (phase) => {
++      const controller = new AbortController();
++      const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(controller.signal);
++      const abort = () => {
++        const error = new DOMException('never-log-this', 'TimeoutError');
++        controller.abort(error);
++        throw error;
++      };
++      const fetch = offlineFetch().mockImplementationOnce(async () => {
++        if (phase === 'synthesis_post') return abort();
++        return { ok: true, json: async () => abort() };
++      });
++
++      const response = await POST(request());
++      expect(response.status).toBe(500);
++      expect(await response.json()).toEqual({
++        success: false,
++        errorCode: 'GENERATION_FAILED',
++        error: 'Qwen TTS synthesis timed out.',
++        ttsTransport: { phase, synthesisConfirmed: false },
++      });
++      expect(timeout).toHaveBeenCalledWith(110_000);
++      expect(fetch).toHaveBeenCalledExactlyOnceWith(
++        expect.any(String),
++        expect.objectContaining({
++          method: 'POST',
++          signal: controller.signal,
++        }),
++      );
++      expect(JSON.stringify(logs.error.mock.calls)).not.toContain('never-log-this');
++    },
++  );
++
++  it.each([307, 308])('never follows a real HTTP %d synthesis redirect', async (status) => {
++    const requests: Array<[string | undefined, string | undefined]> = [];
++    const server = createServer((incoming, response) => {
++      requests.push([incoming.method, incoming.url]);
++      incoming.resume();
++      if (incoming.url === '/repeat?token=never-log-this') {
++        response.writeHead(400).end();
++        return;
++      }
++      response.writeHead(status, { Location: '/repeat?token=never-log-this' }).end();
++    });
++    server.listen(0, '127.0.0.1');
++    await once(server, 'listening');
++    try {
++      const address = server.address();
++      if (!address || typeof address === 'string') throw new Error('Missing loopback listener');
++      await expect(
++        generateTTS(
++          {
++            providerId: 'qwen-tts',
++            apiKey: 'never-log-key',
++            voice: 'Cherry',
++            baseUrl: `http://127.0.0.1:${address.port}`,
++          },
++          '示例旁白',
++        ),
++      ).rejects.toMatchObject({
++        message: 'Qwen TTS synthesis result could not be verified.',
++        httpStatus: 500,
++        ttsTransport: { phase: 'synthesis_post', synthesisConfirmed: false },
++      });
++      expect(requests).toEqual([['POST', '/services/aigc/multimodal-generation/generation']]);
++      expect(JSON.stringify([logs.info.mock.calls, logs.error.mock.calls])).not.toMatch(
++        /never-log|\/repeat/,
++      );
++    } finally {
++      await new Promise<void>((resolve, reject) =>
++        server.close((error) => (error ? reject(error) : resolve())),
++      );
++    }
++  });
++
++  it('does not GET when buffered JSON resolves after the synthesis budget aborts', async () => {
++    const controller = new AbortController();
++    vi.spyOn(AbortSignal, 'timeout').mockReturnValue(controller.signal);
++    const fetch = offlineFetch().mockResolvedValueOnce({
++      ok: true,
++      json: async () => {
++        controller.abort(new DOMException('never-log-this', 'TimeoutError'));
++        return { request_id: requestId, output: { audio: { url: rawUrl } } };
++      },
++    });
++    const response = await POST(request());
++    expect(response.status).toBe(500);
++    expect(await response.json()).toMatchObject({
++      ttsTransport: { phase: 'response_parse', synthesisConfirmed: false },
++    });
++    expect(fetch).toHaveBeenCalledTimes(1);
++    expect(logs.info).not.toHaveBeenCalledWith('Qwen synthesis confirmed', expect.anything());
++  });
++
++  it('repeats only the same trusted audio GET after a transient failure and preserves success', async () => {
++    const fetch = offlineFetch()
++      .mockResolvedValueOnce(synth())
++      .mockResolvedValueOnce(new Response('never-log-this', { status: 503 }))
++      .mockResolvedValueOnce(new Response(pcm));
++    const response = await POST(request());
++
++    expect(response.status).toBe(200);
++    expect(await response.json()).toEqual({
++      success: true,
++      audioId: 'line-1',
++      base64: Buffer.from(pcm).toString('base64'),
++      format: 'wav',
++    });
++    expect(
++      fetch.mock.calls.map(([url, options]) => [String(url), options.method ?? 'GET']),
++    ).toEqual([
++      [expect.stringContaining('/generation'), 'POST'],
++      [rawUrl, 'GET'],
++      [rawUrl, 'GET'],
++    ]);
++    expect(logs.info).toHaveBeenCalledWith(
++      'Qwen synthesis confirmed',
++      expect.objectContaining({
++        providerRequestId: requestId,
++        synthesisConfirmed: true,
++      }),
++    );
++  });
++
++  it('gives each GET its own 30s budget after the POST confirms synthesis', async () => {
++    vi.useFakeTimers();
++    try {
++      const fetch = offlineFetch()
++        .mockResolvedValueOnce(synth())
++        .mockImplementation(
++          (_url, options: RequestInit) =>
++            new Promise((_resolve, reject) => {
++              const signal = options.signal!;
++              signal.addEventListener('abort', () => reject(signal.reason), { once: true });
++            }),
++        );
++      const pending = POST(request());
++      await vi.advanceTimersByTimeAsync(29_999);
++      expect(fetch).toHaveBeenCalledTimes(2);
++      await vi.advanceTimersByTimeAsync(30_000);
++      expect(fetch).toHaveBeenCalledTimes(3);
++      await vi.advanceTimersByTimeAsync(1);
++
++      const response = await pending;
++      expect(response.status).toBe(504);
++      expect(await response.json()).toMatchObject({
++        ttsTransport: { phase: 'audio_get', synthesisConfirmed: true, audioGetAttempts: 2 },
++      });
++      expect(fetch.mock.calls[1][1].signal).not.toBe(fetch.mock.calls[2][1].signal);
++    } finally {
++      vi.useRealTimers();
++    }
++  });
++
++  it('retains the verified safe receipt after both GETs fail without exposing provider data', async () => {
++    const fetch = offlineFetch()
++      .mockResolvedValueOnce(synth())
++      .mockResolvedValueOnce(new Response('never-log-this', { status: 503 }))
++      .mockRejectedValueOnce(new Error(`secret detail ${rawUrl} never-log-key`));
++
++    const response = await POST(request());
++    expect(response.status).toBe(502);
++    const body = await response.json();
++    expect(body).toEqual({
++      success: false,
++      errorCode: 'QWEN_TTS_ERROR',
++      error: 'The generated Qwen audio could not be downloaded.',
++      ttsTransport: {
++        phase: 'audio_get',
++        synthesisConfirmed: true,
++        providerRequestId: requestId,
++        audioUrlSha256: createHash('sha256').update(rawUrl).digest('hex'),
++        audioHost,
++        audioGetAttempts: 2,
++      },
++    });
++    expect(fetch).toHaveBeenCalledTimes(3);
++    expect(JSON.stringify([body, logs.info.mock.calls, logs.error.mock.calls])).not.toMatch(
++      /never-log|private-audio/,
++    );
++  });
++
++  it.each([403, 429])(
++    'does not repeat a permanent HTTP %d GET or pass its rate limit as a POST rejection',
++    async (status) => {
++      const fetch = offlineFetch()
++        .mockResolvedValueOnce(synth())
++        .mockResolvedValueOnce(new Response(null, { status }));
++      const response = await POST(request());
++      expect(response.status).toBe(status === 429 ? 502 : status);
++      expect(await response.json()).toMatchObject({
++        ttsTransport: { phase: 'audio_get', synthesisConfirmed: true, audioGetAttempts: 1 },
++      });
++      expect(fetch).toHaveBeenCalledTimes(2);
++    },
++  );
++
++  it('retries only the confirmed audio GET when the synthesis has no request ID', async () => {
++    const fetch = offlineFetch()
++      .mockResolvedValueOnce(synth(rawUrl, ''))
++      .mockResolvedValueOnce(new Response(null, { status: 500 }))
++      .mockResolvedValueOnce(new Response(pcm));
++    const response = await POST(request());
++    expect(response.status).toBe(200);
++    expect(await response.json()).toEqual({
++      success: true,
++      audioId: 'line-1',
++      base64: Buffer.from(pcm).toString('base64'),
++      format: 'wav',
++    });
++    expect(
++      fetch.mock.calls.map(([url, options]) => [String(url), options.method ?? 'GET']),
++    ).toEqual([
++      [expect.stringContaining('/generation'), 'POST'],
++      [rawUrl, 'GET'],
++      [rawUrl, 'GET'],
++    ]);
++    expect(logs.info).toHaveBeenCalledWith(
++      'Qwen synthesis confirmed',
++      expect.objectContaining({ synthesisConfirmed: true, providerRequestId: undefined }),
++    );
++  });
++
++  it('does not fetch audio from a provider JSON error even if it supplies an allowed URL', async () => {
++    const fetch = offlineFetch().mockResolvedValueOnce(
++      Response.json({
++        code: 'UpstreamFailure',
++        request_id: requestId,
++        output: { audio: { url: rawUrl } },
++      }),
++    );
++    const response = await POST(request());
++    expect(response.status).toBe(502);
++    expect(await response.json()).toMatchObject({
++      ttsTransport: { phase: 'response_parse', synthesisConfirmed: false },
++    });
++    expect(fetch).toHaveBeenCalledTimes(1);
++  });
++
++  it('rejects an untrusted result and drops a nonconforming request id without starting any GET', async () => {
++    const fetch = offlineFetch().mockResolvedValueOnce(
++      synth(
++        'https://untrusted.invalid/private.wav?secret=never-log-this',
++        'https://untrusted.invalid/never-log-this',
++      ),
++    );
++    const response = await POST(request());
++    expect(response.status).toBe(502);
++    expect(await response.json()).toMatchObject({
++      ttsTransport: { phase: 'response_parse', synthesisConfirmed: false },
++    });
++    expect(fetch).toHaveBeenCalledTimes(1);
++    expect(JSON.stringify(logs.error.mock.calls)).not.toMatch(/never-log|untrusted\.invalid/);
++  });
++});

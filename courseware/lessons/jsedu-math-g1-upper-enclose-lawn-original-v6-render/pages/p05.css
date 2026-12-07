@@ -1,0 +1,7 @@
+#lawn-visual-rail { position: fixed; inset: 0; z-index: 8; pointer-events: none; }
+#lawn-visual-rail[hidden] { display: none; }
+#lawn-visual-rail canvas { position: absolute; inset: 0; }
+.lawn-card { position: absolute; border-radius: 4px; object-fit: contain; background: #fff3d7; width: 54px; height: 48px; }
+.lawn-card.reference { outline: 2px solid #355c4e; }
+.lawn-card.dock { width: 37px; height: 31px; }
+.lawn-card.candidate { width: 66px; height: 42px; }

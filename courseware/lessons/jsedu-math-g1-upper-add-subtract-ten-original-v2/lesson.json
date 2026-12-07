@@ -1,0 +1,1143 @@
+{
+  "schemaVersion": "mira.courseware.lesson.v1",
+  "title": "得数是10的加法及相应的减法",
+  "grade": 1,
+  "description": "在同一图中讲清十的合分、等距线两向和两件一组。",
+  "roster": {
+    "teacher": {
+      "name": "小数老师",
+      "role": "teacher",
+      "gender": "male",
+      "voice": "Ethan",
+      "avatar": "/avatars/teacher-1.png",
+      "color": "#286956",
+      "persona": "用同一幅图说明两部分和总数。让孩子先看目标、试一个新条件，再一起核对。"
+    }
+  },
+  "images": {
+    "after-class": {
+      "file": "assets/after-class.png"
+    },
+    "craft-pieces": {
+      "file": "assets/craft-pieces.png"
+    },
+    "game-background": {
+      "file": "assets/game-background.png"
+    },
+    "group-pairs-check": {
+      "file": "assets/group-pairs-check.png"
+    },
+    "group-pairs": {
+      "file": "assets/group-pairs.png"
+    },
+    "line-add": {
+      "file": "assets/line-add.png"
+    },
+    "line-subtract": {
+      "file": "assets/line-subtract.png"
+    },
+    "num-10": {
+      "file": "assets/num-10.png"
+    },
+    "num-2": {
+      "file": "assets/num-2.png"
+    },
+    "num-3": {
+      "file": "assets/num-3.png"
+    },
+    "num-4": {
+      "file": "assets/num-4.png"
+    },
+    "num-5": {
+      "file": "assets/num-5.png"
+    },
+    "num-6": {
+      "file": "assets/num-6.png"
+    },
+    "num-7": {
+      "file": "assets/num-7.png"
+    },
+    "num-8": {
+      "file": "assets/num-8.png"
+    },
+    "num-9": {
+      "file": "assets/num-9.png"
+    },
+    "oral-mix-check": {
+      "file": "assets/oral-mix-check.png"
+    },
+    "oral-mix": {
+      "file": "assets/oral-mix.png"
+    },
+    "orchard-fruit": {
+      "file": "assets/orchard-fruit.png"
+    },
+    "ordered-complements": {
+      "file": "assets/ordered-complements.png"
+    },
+    "quiz-discs": {
+      "file": "assets/quiz-discs.png"
+    },
+    "quiz-groups": {
+      "file": "assets/quiz-groups.png"
+    },
+    "quiz-line": {
+      "file": "assets/quiz-line.png"
+    },
+    "quiz-minus": {
+      "file": "assets/quiz-minus.png"
+    },
+    "quiz-whole": {
+      "file": "assets/quiz-whole.png"
+    },
+    "same-stock-take-seven": {
+      "file": "assets/same-stock-take-seven.png"
+    },
+    "same-stock-take-three": {
+      "file": "assets/same-stock-take-three.png"
+    },
+    "two-face-options": {
+      "file": "assets/two-face-options.png"
+    },
+    "num-1": {
+      "file": "assets/num-1.png"
+    }
+  },
+  "scenes": [
+    {
+      "key": "p01",
+      "title": "两盘合起来",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "两盘合起来",
+        "picture": "craft-pieces",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "手工桌上，两只浅盘放着两批纽扣。"
+        },
+        {
+          "say": "先看左边这一批。从左端一个一个指，数到七。"
+        },
+        {
+          "say": "右边这批，指到最后一个，数到三。"
+        },
+        {
+          "say": "两只盘里的纽扣合起来有几枚？先想一想。"
+        },
+        {
+          "say": "下面每个小方块对着上面一枚纽扣。"
+        },
+        {
+          "say": "两种方块的排列跟上面两批一致。"
+        },
+        {
+          "say": "七块和三块放在一个大框里，整个框共有十块。"
+        },
+        {
+          "say": "七加三等于十。"
+        },
+        {
+          "say": "交换两个加数，三加七仍是十。"
+        }
+      ]
+    },
+    {
+      "key": "p02",
+      "title": "先看整个框",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先看整个框",
+        "picture": "same-stock-take-seven",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这里还是那桌上的十枚纽扣，谁也没有离开。"
+        },
+        {
+          "say": "蓝灰色片遮住了原来左盘对应的七格。"
+        },
+        {
+          "say": "从十里面去掉这一部分，求的是右盘有几枚。"
+        },
+        {
+          "say": "先用整框的十，写十减七。"
+        },
+        {
+          "say": "右端有三块露在外面，十减七等于三。"
+        },
+        {
+          "say": "十指全部，七指左盘那一批，三指另一批。"
+        },
+        {
+          "say": "把右边三格作为要去掉的一批，求的就换成左盘。"
+        },
+        {
+          "say": "等会儿用同一框看清第二种问法。"
+        }
+      ]
+    },
+    {
+      "key": "p03",
+      "title": "换一个问题",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "换一个问题",
+        "picture": "same-stock-take-three",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "这一页的浅蓝片遮的是右端三格。"
+        },
+        {
+          "say": "格子里原来的十没有变，问题换成左盘有几枚。"
+        },
+        {
+          "say": "从十开始，去掉右盘对应的三格。"
+        },
+        {
+          "say": "露出的左边七格，就是左盘的七枚。"
+        },
+        {
+          "say": "因此十减三等于七。"
+        },
+        {
+          "say": "把七和三合起来是十，从十去掉任意一批，留下另一批。"
+        },
+        {
+          "say": "用同一个十，可以问合计多少。"
+        },
+        {
+          "say": "知道全部和左盘，就问右盘；反过来也行。"
+        }
+      ]
+    },
+    {
+      "key": "p04",
+      "title": "从七向右走三格",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "从七向右走三格",
+        "picture": "line-add",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "在线上，短线之间的空当一样大。"
+        },
+        {
+          "say": "小圆环圈住了七。我们从七出发。"
+        },
+        {
+          "say": "加三，方向朝数字变大的右边。"
+        },
+        {
+          "say": "七是站的位置，第一步落在八上。"
+        },
+        {
+          "say": "下一步落到九，再下一步落到十。"
+        },
+        {
+          "say": "沿着三个分开的弧数，一、二、三。"
+        },
+        {
+          "say": "十就是这条路线的终点。"
+        },
+        {
+          "say": "这一条线和开头合起来的纽扣都算得十。"
+        }
+      ]
+    },
+    {
+      "key": "p05",
+      "title": "从十往左数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "从十往左数",
+        "picture": "line-subtract",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "两张线上，最右端的小圆环都圈着十。"
+        },
+        {
+          "say": "上图减三，顺着上图的弧从十往左。"
+        },
+        {
+          "say": "走一格到九，走两格到八，第三格落到七。"
+        },
+        {
+          "say": "下图改成减七，同样从十朝左。"
+        },
+        {
+          "say": "沿着下图七个弧，最后落在三。"
+        },
+        {
+          "say": "两条线的起点都表示总数十，弧数分别表示要去掉几。"
+        },
+        {
+          "say": "也可以不走线。"
+        },
+        {
+          "say": "七和三合起来是十，十减三留下七。"
+        },
+        {
+          "say": "同一对数，十减七就留下三。"
+        }
+      ]
+    },
+    {
+      "key": "p06",
+      "title": "十片，两种可能",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "十片，两种可能",
+        "picture": "two-face-options",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图上用空心圈记带环的一面，用实心点记另一面。"
+        },
+        {
+          "say": "看上面这排。这是抛十枚双面片后可能出现的一种结果。"
+        },
+        {
+          "say": "两枚有圈朝上，另八枚是实色面。"
+        },
+        {
+          "say": "只算朝上的一面，每枚只记一次，两批合起来还是十。"
+        },
+        {
+          "say": "可以列二加八等于十、十减二等于八、十减八等于二。"
+        },
+        {
+          "say": "下图是另一种可能，五枚有圈，五枚实色。"
+        },
+        {
+          "say": "五加五等于十。十减五等于五。"
+        },
+        {
+          "say": "两次问法可以不同，写出的那条减法却一样。"
+        },
+        {
+          "say": "家里真抛的时候，先数满十枚，再按当时翻上来的面说。"
+        }
+      ]
+    },
+    {
+      "key": "p07",
+      "title": "一边多一个",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "一边多一个",
+        "picture": "ordered-complements",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "每条同样长的小格道上，都有十个方位。"
+        },
+        {
+          "say": "最上面一条，没有绿色格，是零。"
+        },
+        {
+          "say": "下面依次有一、二、三、四、五个绿色格。"
+        },
+        {
+          "say": "再往下接着排六、七、八、九、十。"
+        },
+        {
+          "say": "看相邻两条，第一种格子多一个，第二种格子就少一个。"
+        },
+        {
+          "say": "因为每条还是十格，两边加起来总是十。"
+        },
+        {
+          "say": "零和十也能配成十。"
+        },
+        {
+          "say": "减去零个，一个也没去掉，仍是十。"
+        },
+        {
+          "say": "这也解释为什么零和十能配成十，为什么十减零还等于十。"
+        },
+        {
+          "say": "只背得出一对时，可以顺着这一条规律找到邻近的一对。"
+        }
+      ]
+    },
+    {
+      "key": "p08",
+      "title": "先判断符号",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "先判断符号",
+        "picture": "oral-mix",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "现在先自己试三道打乱的口算，纸上写或把得数说出来。"
+        },
+        {
+          "say": "第一道是四加六，第二道是十减八，第三道是五加五。"
+        },
+        {
+          "say": "先看是哪种符号，再按是求全部还是找另一部分来想。"
+        },
+        {
+          "say": "给自己一点时间。三道先不公布。"
+        },
+        {
+          "say": "式子末尾是问号，只表示要把答案填出来。"
+        },
+        {
+          "say": "先从左边读式子，别漏掉十前后的符号。"
+        },
+        {
+          "say": "可以用熟悉的一对来想减法。"
+        },
+        {
+          "say": "三道都试过后，再往下核对。"
+        }
+      ]
+    },
+    {
+      "key": "p08b",
+      "title": "核对口算",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "核对口算",
+        "picture": "oral-mix-check",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "上面四和六合起来是十，第一道得十。"
+        },
+        {
+          "say": "中间十减八，想八和二合起来是十，所以差是二。"
+        },
+        {
+          "say": "两批各五个合成十，下面一道五加五得十。"
+        },
+        {
+          "say": "上面和下面都求总和；中间从十里去掉一部分。"
+        },
+        {
+          "say": "纸上若有不同的数，先找自己是不是把符号看反。"
+        },
+        {
+          "say": "再把图里的三个式子逐一对照。"
+        },
+        {
+          "say": "能解释两种方法，比只报出最后的数更好。"
+        },
+        {
+          "say": "真正口述核对，请让身边人听你把意思讲完。"
+        }
+      ]
+    },
+    {
+      "key": "p09",
+      "title": "每两枚给一袋",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "每两枚给一袋",
+        "picture": "group-pairs",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "图中的十枚纽扣准备用来装手工材料袋。"
+        },
+        {
+          "say": "每袋放两枚，十枚够装满几袋？"
+        },
+        {
+          "say": "上图只把最左两枚圈到一起。这一圈代表第一袋。"
+        },
+        {
+          "say": "先用手指继续两枚、两枚找，已经数过的就不再算。"
+        },
+        {
+          "say": "每一袋的两枚要靠在一起，这样找的时候不会重算。"
+        },
+        {
+          "say": "还没找过的扣子就在这一圈右边。"
+        },
+        {
+          "say": "试着一直找到右端，记下有几组。"
+        },
+        {
+          "say": "然后看下一页，核对圈出的组数。"
+        }
+      ]
+    },
+    {
+      "key": "p09b",
+      "title": "数的是袋数",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "数的是袋数",
+        "picture": "group-pairs-check",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "现在这张图已经把每两枚圈好。"
+        },
+        {
+          "say": "从左到右，第一圈是两枚，第二圈也是两枚。"
+        },
+        {
+          "say": "继续指每一圈，一、二、三、四、五。"
+        },
+        {
+          "say": "一共五个没有重叠的圈，右边也没有散扣。"
+        },
+        {
+          "say": "一圈给一袋，装满的是五个袋子。"
+        },
+        {
+          "say": "一袋里头是两枚扣子，这个两是每袋数。"
+        },
+        {
+          "say": "十是所有扣子，五是两枚一组数出的袋数。"
+        },
+        {
+          "say": "如果桌上重新放十枚，仍可以用两枚并一组的方法数。"
+        }
+      ]
+    },
+    {
+      "key": "p10",
+      "title": "听数，找相应的差",
+      "type": "interactive",
+      "page": "ten-minus-marbles",
+      "widgetType": "courseware",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "p10-14",
+        "help": "p10-15",
+        "praise": "p10-16",
+        "take-six": "p10-17",
+        "take-two": "p10-18",
+        "take-three": "p10-19",
+        "take-five": "p10-20",
+        "take-four": "p10-21",
+        "take-eight": "p10-22",
+        "take-zero": "p10-23"
+      },
+      "script": [
+        {
+          "say": "耳朵听从十去掉几，让弹珠撞向相应得数卡。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "这一道是十减六。六和四合起来是十，所以还剩四。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "看中间这张四。在老师的示范里，弹珠要朝它发射。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "按左右箭头调整方向，按上箭头发射。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "刚才弹珠碰中了四。原来的四号卡已经不在了。"
+        },
+        {
+          "say": "下一张口令里要去掉的数会变。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先照着这一轮练，再听后面换过的口令。"
+        },
+        {
+          "say": "从十里去掉听到的数，找还剩多少。"
+        },
+        {
+          "say": "先想它和几合起来是十，再对准算出的得数卡。"
+        },
+        {
+          "say": "这一关结束了。记住，合十的一对数也能帮你想减法。"
+        },
+        {
+          "say": "十减六，得几？听好再瞄。"
+        },
+        {
+          "say": "十减二，得几？听好再瞄。"
+        },
+        {
+          "say": "十减三，得几？听好再瞄。"
+        },
+        {
+          "say": "十减五，得几？听好再瞄。"
+        },
+        {
+          "say": "十减四，得几？听好再瞄。"
+        },
+        {
+          "say": "十减八，得几？听好再瞄。"
+        },
+        {
+          "say": "十减零，得几？听好再瞄。"
+        }
+      ]
+    },
+    {
+      "key": "p11",
+      "title": "双篮凑足十",
+      "type": "interactive",
+      "page": "ten-pairs-orchard",
+      "widgetType": "courseware",
+      "startImage": "game-background",
+      "gameAudioVersion": 2,
+      "gameAudio": {
+        "hint": "p11-14",
+        "help": "p11-15",
+        "praise": "p11-16",
+        "next": "p11-17",
+        "group-0": "p11-18",
+        "group-1": "p11-19",
+        "group-2": "p11-20",
+        "group-3": "p11-21"
+      },
+      "script": [
+        {
+          "say": "两篮的空格合起来是十格。整串果子用一只篮接。"
+        },
+        {
+          "setState": {
+            "demo": true,
+            "pause": true,
+            "level": 1
+          }
+        },
+        {
+          "highlight": "#game-goal"
+        },
+        {
+          "say": "先看左篮的两空格。右边八格，要保持给后面的果串。"
+        },
+        {
+          "highlight": "#game-target"
+        },
+        {
+          "say": "这串是两颗，可以整串落到左篮。"
+        },
+        {
+          "highlight": "#game-player"
+        },
+        {
+          "say": "小车现在在中间。自己玩时，用左右箭头移车。"
+        },
+        {
+          "setState": {
+            "pause": false
+          },
+          "waitForDemoResult": true
+        },
+        {
+          "say": "左篮的两个格子已填上，右篮的八格还空着。"
+        },
+        {
+          "say": "按双箭头选择另一只篮。左右箭头另管小车的位置。"
+        },
+        {
+          "setState": {
+            "demo": false,
+            "pause": false,
+            "level": 1
+          }
+        },
+        {
+          "say": "先试这一轮，再到两边格数不同的新一轮。"
+        },
+        {
+          "say": "看每篮还有几格。整串得放进同一只篮。"
+        },
+        {
+          "say": "先数剩下的空格，另一篮有足够空格，才换篮接。"
+        },
+        {
+          "say": "两只篮都填满了。数一数，两篮合起来是十颗。"
+        },
+        {
+          "say": "新的果串来了，先数果，再看车和篮。"
+        },
+        {
+          "say": "左篮装两颗，右篮装八颗。请都接满。"
+        },
+        {
+          "say": "左篮装三颗，右篮装七颗。请都接满。"
+        },
+        {
+          "say": "左篮装四颗，右篮装六颗。请都接满。"
+        },
+        {
+          "say": "左篮装五颗，右篮装五颗。请都接满。"
+        }
+      ]
+    },
+    {
+      "key": "p12",
+      "title": "换一例，讲给人听",
+      "type": "slide",
+      "template": "title-picture",
+      "data": {
+        "title": "换一例，讲给人听",
+        "picture": "after-class",
+        "presentation": {
+          "pictures": {
+            "picture": {
+              "box": [
+                21,
+                105,
+                958,
+                445
+              ]
+            }
+          }
+        }
+      },
+      "script": [
+        {
+          "spotlight": "picture"
+        },
+        {
+          "say": "拿十枚同样大的双面片，把它们轻抛到桌上，做两次。"
+        },
+        {
+          "say": "每次先数十枚，再看两种面各有多少。"
+        },
+        {
+          "say": "挑一次真实结果，说一条合起的式和从两边去掉的式。"
+        },
+        {
+          "say": "两边同样多时，不用把相同的减式当两条不同式。"
+        },
+        {
+          "say": "比谁能说出更多不同的合十数对，再逐一说相关减法。"
+        },
+        {
+          "say": "听别人说完，接着说出相应的减法，并请人核对。"
+        },
+        {
+          "say": "把每次抛出的两面数量说出来，请身边的人核对。"
+        },
+        {
+          "say": "有人听你把两部分和总数说清，才知道你讲明白了。"
+        }
+      ]
+    },
+    {
+      "key": "quiz",
+      "title": "换个图，自己找根据",
+      "type": "quiz",
+      "intro": [
+        "先听题，再用眼睛找图中的根据。"
+      ],
+      "questions": [
+        {
+          "id": "q1",
+          "question": "两只浅盘里的蜡笔，一共有几支？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "左盘八支，右盘两支，全部合起来是十支。",
+          "skill": "从同一图数两部分，得到合计",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-whole",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "num-8",
+                "alt": "题图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "num-10",
+                "alt": "题图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "num-9",
+                "alt": "题图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q2",
+          "question": "原有十格。去掉画了斜线的，剩下几格？",
+          "answer": [
+            "C"
+          ],
+          "analysis": "只有最右一格有斜线，十减一等于九，左边还剩九格。",
+          "skill": "在陌生图中辨一件被去掉后求余",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-minus",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "num-8",
+                "alt": "题图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "num-10",
+                "alt": "题图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "num-9",
+                "alt": "题图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q3",
+          "question": "从橙圈的十开始，沿蓝弧走到五，一共走了几格？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "每段弧跨一格，依次落到九、八、七、六、五，一共五格。",
+          "skill": "由两个位置和实际路径反推数线步数",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-line",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "num-5",
+                "alt": "题图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "num-4",
+                "alt": "题图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "num-6",
+                "alt": "题图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q4",
+          "question": "十枚圆片，只留下实心圆片。能留下几枚？",
+          "answer": [
+            "B"
+          ],
+          "analysis": "带圈九枚，十减九只留一枚实心圆片。",
+          "skill": "由整组十与另一面的实数量判断剩余",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-discs",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "num-2",
+                "alt": "题图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "num-1",
+                "alt": "题图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "num-9",
+                "alt": "题图"
+              }
+            }
+          }
+        },
+        {
+          "id": "q5",
+          "question": "每框两颗，左边已框好。右边没框的还能分几组？",
+          "answer": [
+            "A"
+          ],
+          "analysis": "未框的有六颗，两个一组可再分三组。原来已框的两组不重复数。",
+          "skill": "排除已分组后，按每两件得到新增组数",
+          "visual": {
+            "kind": "asset",
+            "image": "quiz-groups",
+            "alt": "题图"
+          },
+          "options": {
+            "A": {
+              "label": "图1",
+              "visual": {
+                "kind": "asset",
+                "image": "num-3",
+                "alt": "题图"
+              }
+            },
+            "B": {
+              "label": "图2",
+              "visual": {
+                "kind": "asset",
+                "image": "num-2",
+                "alt": "题图"
+              }
+            },
+            "C": {
+              "label": "图3",
+              "visual": {
+                "kind": "asset",
+                "image": "num-5",
+                "alt": "题图"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
