@@ -20,6 +20,11 @@ vi.mock('@/lib/server/provider-config', () => ({
   resolveVideoApiKey: () => config.key,
   resolveVideoBaseUrl: () => config.base,
 }));
+vi.mock('@/lib/persistence/server-provider', () => ({
+  getServerPersistenceProvider: async () => ({
+    pool: { query: async () => ({ rows: [] }) },
+  }),
+}));
 
 import {
   assertMiraFormalVideoProviderReady,
@@ -39,6 +44,7 @@ import {
   MIRA_VIDEO_PROFESSIONAL_CREATION_POLICY,
   MIRA_MULTISTATE_PROFESSIONAL_CREATION_POLICY,
   MIRA_PLAYFUL_PROFESSIONAL_CREATION_POLICY,
+  MIRA_QWEN3_PLAYFUL_PROFESSIONAL_CREATION_POLICY,
   getMiraFormalGenerationRuntimePolicy,
   MIRA_FORMAL_RUNTIME_CLASSROOM_CONTRACT,
   MIRA_COURSEWARE_AUTHORITY,
@@ -256,9 +262,12 @@ describe('formal video bounded request and final assets', () => {
       }),
     ).toBe(false);
     expect(MIRA_FORMAL_GENERATION_POLICY.professionalCreation).toEqual(
-      MIRA_PLAYFUL_PROFESSIONAL_CREATION_POLICY,
+      MIRA_QWEN3_PLAYFUL_PROFESSIONAL_CREATION_POLICY,
     );
-    expect(getMiraFormalGenerationRuntimePolicy().professionalCreation).toEqual(MIRA_PLAYFUL_PROFESSIONAL_CREATION_POLICY);
+    expect(getMiraFormalGenerationRuntimePolicy().professionalCreation).toEqual(
+      MIRA_QWEN3_PLAYFUL_PROFESSIONAL_CREATION_POLICY,
+    );
+    expect(isExactMiraProfessionalCreationPolicy(MIRA_PLAYFUL_PROFESSIONAL_CREATION_POLICY)).toBe(true);
     expect(isExactMiraProfessionalCreationPolicy(MIRA_MULTISTATE_PROFESSIONAL_CREATION_POLICY)).toBe(true);
     expect(MIRA_VIDEO_PROFESSIONAL_CREATION_POLICY).not.toHaveProperty('interactionDesignPolicy');
     expect(digest(JSON.stringify(MIRA_PROFESSIONAL_CREATION_POLICY))).not.toBe(

@@ -16,6 +16,11 @@ vi.mock('@/lib/server/classroom-storage', () => ({
   isValidClassroomId: (value: string) => /^[A-Za-z0-9_-]+$/.test(value),
 }));
 vi.mock('@/lib/logger', () => ({ createLogger: () => ({ error: vi.fn() }) }));
+vi.mock('@/lib/persistence/server-provider', () => ({
+  getServerPersistenceProvider: async () => ({
+    pool: { query: async () => ({ rows: [] }) },
+  }),
+}));
 vi.mock('@aws-sdk/client-s3', async () => ({
   ...(await vi.importActual('@aws-sdk/client-s3')),
   S3Client: class {
@@ -462,7 +467,7 @@ it('lets the installed AWS SDK encode Chinese and reserved characters as literal
     credentials: { accessKeyId: 'fixture', secretAccessKey: 'fixture' },
     forcePathStyle: true,
     requestHandler: {
-      handle: async (request) => {
+      handle: async (request: { path: string }) => {
         paths.push(request.path);
         return {
           response: {

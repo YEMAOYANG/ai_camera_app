@@ -162,6 +162,7 @@ describe('required learner identity reaches the real Pi execution wiring', () =>
                 expect(result).not.toMatchObject({ isError: true });
               },
               waitForIdle: async () => {},
+              state: { messages: [] },
             };
           }
 
@@ -197,8 +198,6 @@ describe('required learner identity reaches the real Pi execution wiring', () =>
           thinkingConfig: { mode: 'disabled', enabled: false },
           abortSignal: signal,
           signal,
-          maxAgentTurns: 2,
-          maxActionsPerAgent: 0,
           enableWhiteboardTools: false,
           childRuntimeMode: mode,
           requiredVisibleTeaching: required,

@@ -9,7 +9,7 @@ import { validateScene } from '@openmaic/dsl';
 import { PgDocumentStore, type Queryable } from '@openmaic/storage/document/pg';
 import { validateAppStage } from '@/lib/document-store/validators';
 import { createOwnerBoundDocumentStore, type TransactionSource } from '@/lib/persistence/owner-bound-document-store';
-import { resolveRequestOwnerId } from './agent-runtime/owner';
+import { resolveRequestOwner } from './identity/resolve';
 import type { Scene } from '@/lib/types/stage';
 import type { CourseDocument, CourseStore } from './agent-runtime/course-tools';
 import { assertTextbookContract, createTextbookAuthoringGuard, textbookCanonical, textbookDigest, textbookContractSnapshotFromFrozenFile, textbookContractFromPrompt, type MissingLockedQuizAssets } from './mira-textbook-scene-contract';
@@ -560,9 +560,11 @@ async function inputs(input: RejectedRepairInput, env: RepairEnvironment, mode: 
   const cookies = (await privateRead(path.join(job, 'owner.cookies'))).toString();
   const owners = cookies.split(/\r?\n/).map(line => line.replace(/^#HttpOnly_/, '')).filter(line => line && !line.startsWith('#')).map(line => line.split('\t')).filter(parts => parts.length === 7 && parts[5] === 'anonymous_id').map(parts => parts[6]);
   check(owners.length === 1 && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(owners[0]), 'OWNER_COOKIE');
-  const headers = new Headers();
-  const ownerId = resolveRequestOwnerId({ headers: new Headers({ cookie: `anonymous_id=${owners[0]}` }) }, headers);
-  check(!headers.has('set-cookie'), 'OWNER_COOKIE');
+  const ownerOutcome = await resolveRequestOwner({ headers: new Headers({ cookie: `anonymous_id=${owners[0]}` }) });
+  if (!ownerOutcome.ok || ownerOutcome.principal.assurance === 'minted') {
+    throw new Error('TEXTBOOK_REPAIR_OWNER_COOKIE');
+  }
+  const ownerId = ownerOutcome.principal.ownerId;
   const ownerFingerprint = digestBytes(owners[0]);
   const jobState = JSON.parse((await privateRead(path.join(job, 'state.json'))).toString());
   check(jobState.sessionId === archive.sessionId, 'JOB_SESSION');
@@ -924,7 +926,7 @@ function staticSourceContent(note: Json) {
   });
   // Fixed collapsed note: the adult-only reading panel opens upward within the slide.
   // URLs are visible text, never links; callers cannot supply markup, CSS or events.
-  return `<details style="pointer-events:auto;position:relative;color:#333;"><summary style="pointer-events:auto;box-sizing:border-box;min-height:140px;padding:40px 16px;font-size:40px;line-height:54px;cursor:pointer;">${staticEscape(note.summary)}</summary><div tabindex="0" style="pointer-events:auto;position:absolute;bottom:140px;left:0;width:100%;height:360px;overflow:auto;box-sizing:border-box;background:#fff;border:2px solid #c9b990;padding:20px;font-size:40px;line-height:1.35;overflow-wrap:anywhere;word-break:break-all;z-index:10;">${note.paragraphs.map((v: string) => `<p>${staticEscape(v)}</p>`).join('')}${sources.join('')}</div></details>`;
+  return `<details style="pointer-events:auto;position:relative;color:#333"><summary style="pointer-events:auto;box-sizing:border-box;min-height:140px;padding:40px 16px;font-size:40px;line-height:54px;cursor:pointer">${staticEscape(note.summary)}</summary><div tabindex="0" style="pointer-events:auto;position:absolute;bottom:140px;left:0;width:100%;height:360px;overflow:auto;box-sizing:border-box;background-color:#fff;border:2px solid #c9b990;padding:20px;font-size:40px;line-height:1.35;overflow-wrap:anywhere;word-break:break-all;z-index:10">${note.paragraphs.map((v: string) => `<p>${staticEscape(v)}</p>`).join('')}${sources.join('')}</div></details>`;
 }
 async function revisedSavedSlideStatic(scene: Json, input: SavedSlideStaticRepairInput, dataDir: string) {
   check(scene.type === 'slide' && scene.content?.type === 'slide' && jsonObject(scene.content.canvas) && Array.isArray(scene.content.canvas.elements), 'SAVED_SLIDE_ONLY');
@@ -1026,9 +1028,11 @@ async function savedInputs(input: SavedRepairInput, env: RepairEnvironment, mode
   const cookies = (await privateRead(path.join(job, 'owner.cookies'))).toString();
   const owners = cookies.split(/\r?\n/).map(line => line.replace(/^#HttpOnly_/, '')).filter(line => line && !line.startsWith('#')).map(line => line.split('\t')).filter(parts => parts.length === 7 && parts[5] === 'anonymous_id').map(parts => parts[6]);
   check(owners.length === 1 && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(owners[0]), 'OWNER_COOKIE');
-  const headers = new Headers();
-  const ownerId = resolveRequestOwnerId({ headers: new Headers({ cookie: `anonymous_id=${owners[0]}` }) }, headers);
-  check(!headers.has('set-cookie'), 'OWNER_COOKIE');
+  const ownerOutcome = await resolveRequestOwner({ headers: new Headers({ cookie: `anonymous_id=${owners[0]}` }) });
+  if (!ownerOutcome.ok || ownerOutcome.principal.assurance === 'minted') {
+    throw new Error('TEXTBOOK_REPAIR_OWNER_COOKIE');
+  }
+  const ownerId = ownerOutcome.principal.ownerId;
   const ownerFingerprint = digestBytes(owners[0]);
   const jobState = JSON.parse((await privateRead(path.join(job, 'state.json'))).toString());
   check(typeof jobState.sessionId === 'string' && jobState.sessionId.length > 0, 'JOB_SESSION');
@@ -1172,8 +1176,11 @@ async function missingQuizInputs(input: MissingLockedQuizInput, env: RepairEnvir
   const cookies = (await privateRead(path.join(job, 'owner.cookies'))).toString();
   const owners = cookies.split(/\r?\n/).map(line => line.replace(/^#HttpOnly_/, '')).filter(line => line && !line.startsWith('#')).map(line => line.split('\t')).filter(p => p.length === 7 && p[5] === 'anonymous_id').map(p => p[6]);
   check(owners.length === 1 && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(owners[0]), 'OWNER_COOKIE');
-  const headers = new Headers(), ownerId = resolveRequestOwnerId({ headers: new Headers({ cookie: `anonymous_id=${owners[0]}` }) }, headers);
-  check(!headers.has('set-cookie'), 'OWNER_COOKIE');
+  const ownerOutcome = await resolveRequestOwner({ headers: new Headers({ cookie: `anonymous_id=${owners[0]}` }) });
+  if (!ownerOutcome.ok || ownerOutcome.principal.assurance === 'minted') {
+    throw new Error('TEXTBOOK_REPAIR_OWNER_COOKIE');
+  }
+  const ownerId = ownerOutcome.principal.ownerId;
   const ownerFingerprint = digestBytes(owners[0]);
   const state = JSON.parse((await privateRead(path.join(job, 'state.json'))).toString());
   const dispatch = JSON.parse((await privateRead(path.join(job, 'dispatch.json'))).toString());

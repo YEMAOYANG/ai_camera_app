@@ -19,7 +19,7 @@ function mount(classroomId = room, sceneId = scene, srcDoc = '<script>/* game */
   const target = { postMessage } as unknown as Window;
   const frame = { isConnected: true, contentWindow: target } as HTMLIFrameElement;
   const lease: ReadyWidgetIframe = {
-    classroomId, sceneId, documentGeneration: pool().entries[sceneId].documentGeneration, frame, target,
+    classroomId, sceneId, documentGeneration: pool().entries[sceneId].documentGeneration!, frame, target,
   };
   return { lease, postMessage };
 }

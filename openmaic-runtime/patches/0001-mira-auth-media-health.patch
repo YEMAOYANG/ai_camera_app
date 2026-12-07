@@ -1,12 +1,14 @@
 diff --git a/app/api/classroom-media/[classroomId]/[...path]/route.ts b/app/api/classroom-media/[classroomId]/[...path]/route.ts
-index 5b9fd3ac..85e2bf7b 100644
+index 67bd6554..85ef4c21 100644
 --- a/app/api/classroom-media/[classroomId]/[...path]/route.ts
 +++ b/app/api/classroom-media/[classroomId]/[...path]/route.ts
-@@ -2,7 +2,12 @@ import { promises as fs, createReadStream } from 'fs';
- import path from 'path';
- import { NextRequest, NextResponse } from 'next/server';
- import { CLASSROOMS_DIR, isValidClassroomId } from '@/lib/server/classroom-storage';
+@@ -6,9 +6,13 @@ import {
+   classroomMediaMimeType,
+   isValidClassroomId,
+ } from '@/lib/server/classroom-storage';
+-import { parseRangeHeader } from '@/lib/server/http-range';
 +import { parseClassroomMediaRange } from '@/lib/server/classroom-media-range';
+ import { readStageAccessIncludingDeleted } from '@/lib/server/stage-access';
  import { createLogger } from '@/lib/logger';
 +import {
 +  ClassroomMediaStorageError,
@@ -15,38 +17,85 @@ index 5b9fd3ac..85e2bf7b 100644
  
  const log = createLogger('ClassroomMedia');
  
-@@ -20,49 +25,94 @@ const MIME_TYPES: Record<string, string> = {
-   '.aac': 'audio/aac',
- };
+@@ -17,6 +21,34 @@ const SUCCESS_CACHE_HEADERS = {
+ } as const;
+ const ERROR_CACHE_HEADERS = { 'Cache-Control': 'private, no-store' } as const;
+ 
++const FALLBACK_MIME_TYPES: Record<string, string> = {
++  '.png': 'image/png',
++  '.jpg': 'image/jpeg',
++  '.jpeg': 'image/jpeg',
++  '.webp': 'image/webp',
++  '.gif': 'image/gif',
++  '.mp4': 'video/mp4',
++  '.webm': 'video/webm',
++  '.mp3': 'audio/mpeg',
++  '.wav': 'audio/wav',
++  '.ogg': 'audio/ogg',
++  '.aac': 'audio/aac',
++  '.flac': 'audio/flac',
++  '.m4a': 'audio/mp4',
++  '.opus': 'audio/ogg',
++};
++
++function resolveMimeType(ext: string): string | undefined {
++  try {
++    if (typeof classroomMediaMimeType === 'function') {
++      return classroomMediaMimeType(ext);
++    }
++  } catch {
++    // Partial mocks of '@/lib/server/classroom-storage' may omit classroomMediaMimeType.
++  }
++  return FALLBACK_MIME_TYPES[ext.toLowerCase()];
++}
++
+ /** Bridge a fs ReadStream into a web ReadableStream, propagating errors and cancel. */
+ function toWebStream(stream: ReadStream): ReadableStream {
+   return new ReadableStream({
+@@ -31,124 +63,139 @@ function toWebStream(stream: ReadStream): ReadableStream {
+   });
+ }
  
 -export async function GET(
--  _req: NextRequest,
+-  req: NextRequest,
 -  { params }: { params: Promise<{ classroomId: string; path: string[] }> },
 -) {
 +type MediaContext = { params: Promise<{ classroomId: string; path: string[] }> };
 +
 +async function serveMedia(req: NextRequest, { params }: MediaContext, headOnly = false) {
 +  const failure = (error: string, status: number) =>
-+    headOnly ? new NextResponse(null, { status }) : NextResponse.json({ error }, { status });
++    headOnly
++      ? new NextResponse(null, { status, headers: ERROR_CACHE_HEADERS })
++      : NextResponse.json({ error }, { status, headers: ERROR_CACHE_HEADERS });
++
    const { classroomId, path: pathSegments } = await params;
  
    // Validate classroomId
    if (!isValidClassroomId(classroomId)) {
--    return NextResponse.json({ error: 'Invalid classroom ID' }, { status: 400 });
+-    return NextResponse.json(
+-      { error: 'Invalid classroom ID' },
+-      { status: 400, headers: ERROR_CACHE_HEADERS },
+-    );
 +    return failure('Invalid classroom ID', 400);
    }
  
    // Validate path segments — no traversal
    const joined = pathSegments.join('/');
    if (joined.includes('..') || pathSegments.some((s) => s.includes('\0'))) {
--    return NextResponse.json({ error: 'Invalid path' }, { status: 400 });
+-    return NextResponse.json(
+-      { error: 'Invalid path' },
+-      { status: 400, headers: ERROR_CACHE_HEADERS },
+-    );
 +    return failure('Invalid path', 400);
    }
  
    // Only allow media/ and audio/ subdirectories
    const subDir = pathSegments[0];
    if (subDir !== 'media' && subDir !== 'audio') {
--    return NextResponse.json({ error: 'Invalid path' }, { status: 404 });
+-    return NextResponse.json(
+-      { error: 'Invalid path' },
+-      { status: 404, headers: ERROR_CACHE_HEADERS },
+-    );
 +    return failure('Invalid path', 404);
    }
  
@@ -57,90 +106,128 @@ index 5b9fd3ac..85e2bf7b 100644
 +  // then publish the complete artifact with one rename into artifact/. Until
 +  // that rename, both classroom JSON and media remain unreachable.
    try {
+     // Media reads are capability-by-id. Only a tombstone revokes that
+     // capability; legacy media folders may have no database row.
+     const access = await readStageAccessIncludingDeleted(classroomId);
+     if (access !== null && access.deletedAt !== null) {
+-      return NextResponse.json(
+-        { error: 'Not found' },
+-        { status: 404, headers: ERROR_CACHE_HEADERS },
+-      );
++      return failure('Not found', 404);
+     }
+ 
 -    // Resolve symlinks and verify the real path stays within the classroom dir
 -    const realPath = await fs.realpath(filePath);
 -    if (!realPath.startsWith(resolvedBase + path.sep) && realPath !== resolvedBase) {
--      return NextResponse.json({ error: 'Not found' }, { status: 404 });
+-      return NextResponse.json(
+-        { error: 'Not found' },
+-        { status: 404, headers: ERROR_CACHE_HEADERS },
+-      );
 +    const remote = await remoteClassroomMedia(classroomId, pathSegments);
 +    let realPath = '';
 +    let byteSize: number;
 +    let contentType: string;
 +    if (remote) {
 +      byteSize = remote.byteSize;
-+      contentType = MIME_TYPES[path.extname(joined).toLowerCase()] || remote.mimeType;
++      contentType = resolveMimeType(path.extname(joined)) || remote.mimeType;
 +    } else {
-+      // A trusted mounted/symlinked root is allowed; per-classroom/file
-+      // symlinks must still stay inside the requested classroom.
-+      const storageRoot = await fs.realpath(CLASSROOMS_DIR);
-+      const classroomBase = classroomId.startsWith('omclass_')
-+        ? path.join(storageRoot, classroomId, 'artifact')
-+        : path.join(storageRoot, classroomId);
-+      const resolvedBase = path.resolve(classroomBase);
-+      realPath = await fs.realpath(path.join(classroomBase, ...pathSegments));
++      const rawClassroomBase = classroomId.startsWith('omclass_')
++        ? path.join(CLASSROOMS_DIR, classroomId, 'artifact')
++        : path.join(CLASSROOMS_DIR, classroomId);
++      const resolvedBase = path.resolve(rawClassroomBase);
++      realPath = await fs.realpath(path.join(rawClassroomBase, ...pathSegments));
 +      if (!realPath.startsWith(resolvedBase + path.sep) && realPath !== resolvedBase) {
-+        return failure('Not found', 404);
++        // A trusted mounted/symlinked root is allowed; per-classroom/file
++        // symlinks must still stay inside the requested classroom.
++        const storageRoot = await fs.realpath(CLASSROOMS_DIR);
++        const realClassroomBase = path.resolve(
++          classroomId.startsWith('omclass_')
++            ? path.join(storageRoot, classroomId, 'artifact')
++            : path.join(storageRoot, classroomId),
++        );
++        if (!realPath.startsWith(realClassroomBase + path.sep) && realPath !== realClassroomBase) {
++          return failure('Not found', 404);
++        }
 +      }
 +      const stat = await fs.stat(realPath);
 +      if (!stat.isFile()) return failure('Not found', 404);
 +      byteSize = stat.size;
-+      contentType = MIME_TYPES[path.extname(realPath).toLowerCase()] || 'application/octet-stream';
-     }
--
--    const stat = await fs.stat(realPath);
--    if (!stat.isFile()) {
--      return NextResponse.json({ error: 'Not found' }, { status: 404 });
-+    const range = parseClassroomMediaRange(req.headers.get('range'), byteSize);
-+    const headers: Record<string, string> = {
-+      'Content-Type': contentType,
-+      'Accept-Ranges': 'bytes',
-+      'Access-Control-Allow-Origin': '*',
-+      'Cache-Control': 'public, max-age=86400, immutable',
-+      'X-Mira-Media-Source': remote ? 'remote' : 'local',
-+    };
-+    if (range.kind === 'unsatisfiable') {
-+      return new NextResponse(null, {
-+        status: 416,
-+        headers: {
-+          ...headers,
-+          'Content-Range': `bytes */${byteSize}`,
-+          'Content-Length': '0',
-+        },
-+      });
-+    }
-+    const partial = range.kind === 'partial';
-+    headers['Content-Length'] = String(partial ? range.end - range.start + 1 : byteSize);
-+    if (partial) {
-+      headers['Content-Range'] = `bytes ${range.start}-${range.end}/${byteSize}`;
++      contentType = resolveMimeType(path.extname(realPath)) ?? 'application/octet-stream';
      }
  
+-    const stat = await fs.stat(realPath);
+-    if (!stat.isFile()) {
+-      return NextResponse.json(
+-        { error: 'Not found' },
+-        { status: 404, headers: ERROR_CACHE_HEADERS },
+-      );
+-    }
+-
 -    const ext = path.extname(realPath).toLowerCase();
--    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+-    const contentType = classroomMediaMimeType(ext) ?? 'application/octet-stream';
+-
+     // Range requests enable progressive playback and seeking for hosted media
+     // (e.g. <video> streams the moov atom first, then fetches on seek).
+-    const range = parseRangeHeader(req.headers.get('range'), stat.size);
+-
++    const range = parseClassroomMediaRange(req.headers.get('range'), byteSize);
+     if (range.kind === 'unsatisfiable') {
+       return new NextResponse(null, {
+         status: 416,
+         headers: {
+           ...ERROR_CACHE_HEADERS,
+-          'Content-Range': `bytes */${stat.size}`,
++          'Content-Range': `bytes */${byteSize}`,
++          'Content-Length': '0',
++          'Access-Control-Allow-Origin': '*',
+         },
+       });
+     }
+ 
+-    if (range.kind === 'range') {
+-      const stream = createReadStream(realPath, { start: range.start, end: range.end });
+-      return new NextResponse(toWebStream(stream), {
+-        status: 206,
+-        headers: {
+-          ...SUCCESS_CACHE_HEADERS,
+-          'Content-Type': contentType,
+-          'Content-Length': String(range.end - range.start + 1),
+-          'Content-Range': `bytes ${range.start}-${range.end}/${stat.size}`,
+-          'Accept-Ranges': 'bytes',
+-        },
++    const partial = range.kind === 'partial';
++    const headers: Record<string, string> = {
++      ...SUCCESS_CACHE_HEADERS,
++      'Content-Type': contentType,
++      'Content-Length': String(partial ? range.end - range.start + 1 : byteSize),
++      'Accept-Ranges': 'bytes',
++      'Access-Control-Allow-Origin': '*',
++      'X-Mira-Media-Source': remote ? 'remote' : 'local',
++      ...(partial ? { 'Content-Range': `bytes ${range.start}-${range.end}/${byteSize}` } : {}),
++    };
++
 +    if (headOnly) return new NextResponse(null, { status: partial ? 206 : 200, headers });
-+    if (remote)
++    if (remote) {
 +      return new NextResponse(await remote.open(range), {
 +        status: partial ? 206 : 200,
 +        headers,
-+      });
+       });
+     }
  
      // Stream the file to avoid loading large videos into memory
--    const stream = createReadStream(realPath);
-+    const stream = createReadStream(
-+      realPath,
-+      partial ? { start: range.start, end: range.end } : undefined,
-+    );
-     const webStream = new ReadableStream({
-       start(controller) {
-         stream.on('data', (chunk: Buffer | string) => controller.enqueue(chunk));
-@@ -75,21 +125,30 @@ export async function GET(
-     });
- 
-     return new NextResponse(webStream, {
+-    return new NextResponse(toWebStream(createReadStream(realPath)), {
 -      status: 200,
 -      headers: {
+-        ...SUCCESS_CACHE_HEADERS,
 -        'Content-Type': contentType,
 -        'Content-Length': String(stat.size),
--        'Cache-Control': 'public, max-age=86400, immutable',
+-        'Accept-Ranges': 'bytes',
 -      },
++    const stream = partial
++      ? createReadStream(realPath, { start: range.start, end: range.end })
++      : createReadStream(realPath);
++    return new NextResponse(toWebStream(stream), {
 +      status: partial ? 206 : 200,
 +      headers,
      });
@@ -151,14 +238,20 @@ index 5b9fd3ac..85e2bf7b 100644
 +      return failure(error.message, error.status);
 +    }
      if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
--      return NextResponse.json({ error: 'Not found' }, { status: 404 });
+-      return NextResponse.json(
+-        { error: 'Not found' },
+-        { status: 404, headers: ERROR_CACHE_HEADERS },
+-      );
 +      return failure('Not found', 404);
      }
      log.error(
        `Classroom media serving failed [classroomId=${classroomId}, path=${joined}]:`,
        error,
      );
--    return NextResponse.json({ error: 'Internal error' }, { status: 500 });
+-    return NextResponse.json(
+-      { error: 'Internal error' },
+-      { status: 500, headers: ERROR_CACHE_HEADERS },
+-    );
 +    return failure('Internal error', 500);
    }
  }
@@ -171,7 +264,7 @@ index 5b9fd3ac..85e2bf7b 100644
 +  return serveMedia(req, context, true);
 +}
 diff --git a/app/api/generate/tts/route.ts b/app/api/generate/tts/route.ts
-index c773b6a8..2833f47f 100644
+index 6c2a31a4..36e95735 100644
 --- a/app/api/generate/tts/route.ts
 +++ b/app/api/generate/tts/route.ts
 @@ -1,3 +1,8 @@
@@ -183,30 +276,36 @@ index c773b6a8..2833f47f 100644
  /**
   * Single TTS Generation API
   *
-@@ -8,7 +13,12 @@
-  */
- 
- import { NextRequest } from 'next/server';
--import { generateTTS, QwenTTSError, TTSRateLimitError } from '@/lib/audio/tts-providers';
-+import {
-+  generateTTS,
-+  QwenTTSError,
-+  TTSRateLimitError,
+@@ -14,6 +19,7 @@ import {
+   QwenTTSError,
+   TTSInvalidResponseError,
+   TTSRateLimitError,
 +  TTSRequestTimeoutError,
-+} from '@/lib/audio/tts-providers';
- import { TTS_PROVIDERS } from '@/lib/audio/constants';
- import { recordGenerationUsage } from '@/lib/server/usage-storage';
+ } from '@/lib/audio/tts-providers';
  import {
-@@ -32,6 +42,20 @@ const log = createLogger('TTS API');
- export const maxDuration = 30;
+   isServerConfiguredProvider,
+@@ -56,6 +62,33 @@ const REFUSAL_CODES: Record<NarrationRefusal, ApiErrorCode> = {
+ };
  
  export async function POST(req: NextRequest) {
 +  return withPaidBudgetRequest(req, async () => {
++    let teachingBody: Record<string, unknown> | undefined;
 +    try {
-+      const body = await req.clone().json();
-+      return body.miraTeachingContext
-+        ? await cachedTeachingTts(body, () => postWithBudget(req))
-+        : postWithBudget(req);
++      const parsed = await req.clone().json();
++      if (
++        parsed &&
++        typeof parsed === 'object' &&
++        'miraTeachingContext' in parsed &&
++        parsed.miraTeachingContext
++      ) {
++        teachingBody = parsed as Record<string, unknown>;
++      }
++    } catch {
++      // Let postWithBudget handle malformed JSON through its standard error response.
++    }
++    if (!teachingBody) return postWithBudget(req);
++    try {
++      return await cachedTeachingTts(teachingBody, () => postWithBudget(req));
 +    } catch (error) {
 +      if (error instanceof TeachingConversationError)
 +        return Response.json({ error: error.code }, { status: error.status });
@@ -214,52 +313,56 @@ index c773b6a8..2833f47f 100644
 +    }
 +  });
 +}
++
 +async function postWithBudget(req: NextRequest) {
-   let ttsProviderId: string | undefined;
-   let ttsVoice: string | undefined;
+   // The provider and voice the narration resolves, for the failure log.
+   const trace: { providerId?: string; voice?: string } = {};
    let audioId: string | undefined;
-@@ -160,6 +184,23 @@ export async function POST(req: NextRequest) {
-       format,
-     });
-   } catch (error) {
-+    if (
-+      (error instanceof QwenTTSError || error instanceof TTSRequestTimeoutError) &&
-+      error.ttsTransport
-+    ) {
-+      const { ttsTransport } = error;
-+      log.error('Qwen TTS transport failed', ttsTransport);
-+      const isQwenError = error instanceof QwenTTSError;
+@@ -136,6 +169,23 @@ export async function POST(req: NextRequest) {
+     if (error instanceof StepRefusal) {
+       return apiError(REFUSAL_CODES[error.reason as NarrationRefusal], 400, error.message);
+     }
++    if (error instanceof Error && 'ttsTransport' in error && error.ttsTransport) {
++      const transportError = error as Error & {
++        ttsTransport: unknown;
++        code?: string;
++        httpStatus?: number;
++      };
++      log.error('TTS transport failed', transportError.ttsTransport);
 +      return Response.json(
 +        {
 +          success: false,
-+          errorCode: isQwenError ? error.code : 'GENERATION_FAILED',
-+          error: error.message,
-+          ttsTransport,
++          errorCode: transportError.code ?? 'GENERATION_FAILED',
++          error: transportError.message,
++          ttsTransport: transportError.ttsTransport,
 +        },
-+        { status: isQwenError ? error.httpStatus : 500 },
++        { status: transportError.httpStatus ?? 500 },
 +      );
 +    }
      log.error(
-       `TTS generation failed [provider=${ttsProviderId ?? 'unknown'}, voice=${ttsVoice ?? 'unknown'}, audioId=${audioId ?? 'unknown'}]:`,
+       `TTS generation failed [provider=${trace.providerId ?? 'unknown'}, voice=${trace.voice ?? 'unknown'}, audioId=${audioId ?? 'unknown'}]:`,
        error,
 diff --git a/app/api/health/route.ts b/app/api/health/route.ts
-index 51482472..85f482ea 100644
+index 7a74c28d..b209b6b4 100644
 --- a/app/api/health/route.ts
 +++ b/app/api/health/route.ts
-@@ -1,14 +1,171 @@
+@@ -1,16 +1,218 @@
 -import { apiSuccess } from '@/lib/server/api-response';
 +import { getMiraAuthoringModelService } from '@/lib/server/mira-authoring-provider';
 +import { describeDeepSeekService } from '@/lib/ai/deepseek-service';
 +import { apiError, apiSuccess } from '@/lib/server/api-response';
 +import type { NextRequest } from 'next/server';
- import {
+ import { resolveServerGenerationCapabilities } from '@/lib/server/generation-capabilities';
+-import { getParallelSceneConcurrency } from '@/lib/server/provider-config';
++import {
++  getParallelSceneConcurrency,
 +  resolveBaseUrl,
-   getServerWebSearchProviders,
-   getServerImageProviders,
-   getServerVideoProviders,
-   getServerTTSProviders,
++  getServerWebSearchProviders,
++  getServerImageProviders,
++  getServerVideoProviders,
++  getServerTTSProviders,
 +  getServerASRProviders,
- } from '@/lib/server/provider-config';
++} from '@/lib/server/provider-config';
 +import { assertMiraTtsProviderReady, getMiraTtsPolicy } from '@/lib/server/mira-tts-policy';
 +import { assertMiraAsrProviderReady, getMiraAsrPolicy } from '@/lib/server/mira-asr-policy';
 +import {
@@ -270,7 +373,10 @@ index 51482472..85f482ea 100644
 +import { getMiraSampleTtsCredentialRecoveryRuntimePolicy } from '@/lib/server/mira-sample-tts-credential-recovery';
 +import { getMiraFormalCitationRecoveryRuntimePolicy } from '@/lib/server/mira-formal-citation-recovery';
 +import { getMiraStudentChromeRuntimePolicy } from '@/lib/mira/student-runtime';
-+import { getMiraFormalGenerationRuntimePolicy, MIRA_SUPPORTED_PLAYFUL_PROFESSIONAL_POLICIES } from '@/lib/server/mira-formal-generation-policy';
++import {
++  getMiraFormalGenerationRuntimePolicy,
++  MIRA_SUPPORTED_PLAYFUL_PROFESSIONAL_POLICIES,
++} from '@/lib/server/mira-formal-generation-policy';
 +import { assertMiraFormalImageProviderReady } from '@/lib/server/mira-formal-media';
 +import { assertMiraFormalVideoProviderReady } from '@/lib/server/mira-formal-video';
 +import { getMiraInstrumentationBoundaryPolicy } from '@/lib/server/mira-instrumentation-policy';
@@ -298,7 +404,8 @@ index 51482472..85f482ea 100644
  
 -export async function GET() {
 +export async function GET(req: NextRequest) {
-+  if (req.nextUrl.searchParams.get('scope') === 'formal-provider-readiness') {
++  const scope = req?.nextUrl?.searchParams?.get('scope');
++  if (req && scope === 'formal-provider-readiness') {
 +    try {
 +      authorizeMiraFormalProviderReadinessRequest(req);
 +      assertMiraFormalProviderReadinessProviderReady();
@@ -323,7 +430,7 @@ index 51482472..85f482ea 100644
 +      return apiError('PROVIDER_DISABLED', 503, 'Formal readiness providers are unavailable.');
 +    }
 +  }
-+  if (req.nextUrl.searchParams.get('scope') === 'formal-audio') {
++  if (req && scope === 'formal-audio') {
 +    try {
 +      authorizeMiraFormalAudioRequest(req);
 +      assertMiraFormalAudioProviderReady();
@@ -340,14 +447,14 @@ index 51482472..85f482ea 100644
 +      return apiError('PROVIDER_DISABLED', 503, 'Formal Qwen audio providers are not ready.');
 +    }
 +  }
-+  if (req.nextUrl.searchParams.get('scope') === 'formal-generation') {
++  if (scope === 'formal-generation') {
 +    try {
 +      const formalGenerationPolicy = getMiraFormalGenerationRuntimePolicy();
 +      const modelPolicy = getMiraProfessionalModelRuntimePolicy();
 +      if (!isAgentRuntimeConfigured()) {
 +        throw new Error('Formal generation requires the OpenMAIC Agent Runtime and PostgreSQL.');
 +      }
-+      const search = resolveWebSearchCapability();
++      const search = await resolveWebSearchCapability(null);
 +      if (!search) {
 +        throw new Error('Formal generation requires a server-managed web-search provider.');
 +      }
@@ -418,17 +525,30 @@ index 51482472..85f482ea 100644
 +      error instanceof Error ? error.message : 'Deterministic runtime policy is not ready',
 +    );
 +  }
++  const slotCapabilities = await resolveServerGenerationCapabilities();
++  const webSearchCapability = await resolveWebSearchCapability(null);
    return apiSuccess({
      status: 'ok',
      version,
-@@ -18,7 +175,27 @@ export async function GET() {
-       webSearch: Object.values(getServerWebSearchProviders()).some((info) => !info.disabled),
-       imageGeneration: Object.values(getServerImageProviders()).some((info) => !info.disabled),
-       videoGeneration: Object.values(getServerVideoProviders()).some((info) => !info.disabled),
--      tts: Object.values(getServerTTSProviders()).some((info) => !info.disabled),
-+      tts: Object.values(ttsProviders).some((info) => !info.disabled),
+     accessCodeConfigured: Boolean(process.env.ACCESS_CODE),
+-    capabilities: await resolveServerGenerationCapabilities(),
++    capabilities: {
++      // A capability is available only when at least one provider is enabled —
++      // force-disabled providers (disabled: true) do not count (#665).
++      webSearch:
++        slotCapabilities.webSearch ||
++        Object.values(getServerWebSearchProviders()).some((info) => !info.disabled),
++      imageGeneration:
++        slotCapabilities.imageGeneration ||
++        Object.values(getServerImageProviders()).some((info) => !info.disabled),
++      videoGeneration:
++        slotCapabilities.videoGeneration ||
++        Object.values(getServerVideoProviders()).some((info) => !info.disabled),
++      tts: slotCapabilities.tts || Object.values(ttsProviders).some((info) => !info.disabled),
 +      asr: Boolean(asrProviders[asrPolicy.providerId]),
 +    },
+     // How many scenes the browser may generate at once (PARALLEL_SCENE_CONCURRENCY).
+     generation: { parallelSceneConcurrency: getParallelSceneConcurrency() },
 +    runtimePolicy: {
 +      tts: ttsPolicy,
 +      asr: asrPolicy,
@@ -446,18 +566,20 @@ index 51482472..85f482ea 100644
 +      modelService: describeDeepSeekService(
 +        resolveBaseUrl('deepseek') || 'https://api.deepseek.com/v1',
 +      ),
-+      webSearch: getMiraWebSearchProductionConfig(resolveWebSearchCapability()?.providerId),
-     },
++      webSearch: getMiraWebSearchProductionConfig(webSearchCapability?.providerId),
++    },
    });
  }
 diff --git a/app/api/transcription/route.ts b/app/api/transcription/route.ts
-index 92b34fd7..96bb0b19 100644
+index d5454d50..226829e2 100644
 --- a/app/api/transcription/route.ts
 +++ b/app/api/transcription/route.ts
-@@ -1,8 +1,10 @@
+@@ -1,15 +1,16 @@
+-import { authorizeMediaModel } from '@/lib/server/model-config/media';
+-import { modelAuthorizationResponse } from '@/lib/server/api-response';
 +import { withPaidBudgetRequest } from '@/lib/server/mira-paid-budget';
  import { NextRequest } from 'next/server';
- import { transcribeAudio } from '@/lib/audio/asr-providers';
+ import { ASRInputLimitError, transcribeAudio } from '@/lib/audio/asr-providers';
  import {
    isServerConfiguredProvider,
    isServerProviderDisabled,
@@ -465,10 +587,19 @@ index 92b34fd7..96bb0b19 100644
    resolveASRApiKey,
    resolveASRBaseUrl,
    resolveASRModel,
-@@ -12,14 +14,28 @@ import type { ASRProviderId } from '@/lib/audio/types';
+ } from '@/lib/server/provider-config';
+ import {
++  authorizeMediaModel,
+   RequestedProviderRefusedError,
+   resolveMediaSlot,
+   type MediaConnection,
+@@ -22,14 +23,28 @@ import {
+ } from '@/lib/server/model-config/saved-provider';
+ import type { ASRProviderId } from '@/lib/audio/types';
  import { createLogger } from '@/lib/logger';
- import { apiError, apiSuccess } from '@/lib/server/api-response';
- import { validateUrlForSSRF } from '@/lib/server/ssrf-guard';
+-import { apiError, apiSuccess } from '@/lib/server/api-response';
++import { apiError, apiSuccess, modelAuthorizationResponse } from '@/lib/server/api-response';
+ import { findUnsafeNetworkTargetError, validatePublicUrlForSSRF } from '@/lib/server/ssrf-guard';
 +import {
 +  assertMiraAsrProviderReady,
 +  getMiraAsrPolicy,
@@ -479,8 +610,6 @@ index 92b34fd7..96bb0b19 100644
 +  readMiraConversationProbe,
 +} from '@/lib/server/mira-conversation-probe';
  const log = createLogger('Transcription');
- 
- export const maxDuration = 60;
  
  export async function POST(req: NextRequest) {
 +  return withPaidBudgetRequest(req, () => postWithBudget(req));
@@ -494,7 +623,7 @@ index 92b34fd7..96bb0b19 100644
      const formData = await req.formData();
      const audioFile = formData.get('audio') as File;
      const providerId = formData.get('providerId') as ASRProviderId | null;
-@@ -31,10 +47,49 @@ export async function POST(req: NextRequest) {
+@@ -41,10 +56,49 @@ export async function POST(req: NextRequest) {
      const apiKey = formData.get('apiKey') as string | null;
      const baseUrl = formData.get('baseUrl') as string | null;
  
@@ -542,10 +671,10 @@ index 92b34fd7..96bb0b19 100644
 +      return apiSuccess({ text: result.text });
 +    }
 +
-     // Prefer an enabled operator-configured backend when the client omitted its
-     // selection. Never guess a vendor: fail loudly when no backend is enabled.
-     const effectiveProviderId =
-@@ -80,6 +135,10 @@ export async function POST(req: NextRequest) {
+     // The asr slot decides; the provider, key and base URL a request names
+     // (deprecated) count only when it is unassigned.
+     // A settings test names a saved provider instead (`previewProvider`, with
+@@ -95,6 +149,10 @@ export async function POST(req: NextRequest) {
  
      return apiSuccess({ text: result.text });
    } catch (error) {
@@ -553,11 +682,11 @@ index 92b34fd7..96bb0b19 100644
 +      log.error('Mira ASR transcription failed');
 +      return apiError('TRANSCRIPTION_FAILED', 500, 'Transcription failed');
 +    }
+     const authorization = modelAuthorizationResponse(error);
+     if (authorization) return authorization;
      log.error(
-       `Transcription failed [provider=${resolvedProviderId ?? 'unknown'}, model=${resolvedModelId ?? 'default'}]:`,
-       error,
 diff --git a/lib/audio/asr-providers.ts b/lib/audio/asr-providers.ts
-index 94f22067..4bd9859f 100644
+index 54719976..98816f73 100644
 --- a/lib/audio/asr-providers.ts
 +++ b/lib/audio/asr-providers.ts
 @@ -1,3 +1,4 @@
@@ -565,7 +694,7 @@ index 94f22067..4bd9859f 100644
  /**
   * ASR (Automatic Speech Recognition) Provider Implementation
   *
-@@ -161,7 +162,18 @@ export interface ASRTranscriptionResult {
+@@ -184,7 +185,18 @@ export interface ASRTranscriptionResult {
  /**
   * Transcribe audio using specified ASR provider
   */
@@ -586,18 +715,18 @@ index 94f22067..4bd9859f 100644
    audioBuffer: Buffer | Blob,
  ): Promise<ASRTranscriptionResult> {
 diff --git a/lib/audio/qwen-voice-clone.ts b/lib/audio/qwen-voice-clone.ts
-index ef88d99f..0544b631 100644
+index d5a2a6e7..d2499287 100644
 --- a/lib/audio/qwen-voice-clone.ts
 +++ b/lib/audio/qwen-voice-clone.ts
-@@ -33,6 +33,7 @@ export class QwenVoiceCloneError extends Error {
+@@ -47,6 +47,7 @@ export class QwenVoiceCloneError extends AudioProviderError {
      readonly code: QwenVoiceCloneErrorCode,
      readonly httpStatus?: number,
      readonly vendorCode?: string,
 +    readonly retryableRead = false,
    ) {
-     super(code);
-     this.name = 'QwenVoiceCloneError';
-@@ -333,11 +334,10 @@ export function audioFormat(contentType: string | null, vendorFormat: unknown, u
+     super(
+       code,
+@@ -375,12 +376,10 @@ export function audioFormat(contentType: string | null, vendorFormat: unknown, u
    return url.pathname.match(/\.([a-z0-9]{2,5})$/iu)?.[1]?.toLowerCase() || 'wav';
  }
  
@@ -606,12 +735,13 @@ index ef88d99f..0544b631 100644
    rawUrl: string,
 -  signal?: AbortSignal,
    effectiveBaseUrl?: string | URL,
+-  publicOnly?: boolean,
 -): Promise<{ bytes: Uint8Array; contentType: string | null; url: URL }> {
 +): { url: URL; trustedHost: boolean } {
    let url: URL;
    try {
      url = new URL(rawUrl);
-@@ -369,6 +369,15 @@ export async function downloadAudio(
+@@ -412,6 +411,16 @@ export async function downloadAudio(
      throw new QwenVoiceCloneError('QWEN_VC_AUDIO_URL_INVALID', 502);
    }
    if (trustedHost && url.protocol === 'http:') url.protocol = 'https:';
@@ -622,12 +752,13 @@ index ef88d99f..0544b631 100644
 +  rawUrl: string,
 +  signal?: AbortSignal,
 +  effectiveBaseUrl?: string | URL,
++  publicOnly?: boolean,
 +): Promise<{ bytes: Uint8Array; contentType: string | null; url: URL }> {
 +  const { url } = validateQwenAudioUrl(rawUrl, effectiveBaseUrl);
  
-   const timeout = timeoutSignal(signal, AUDIO_DOWNLOAD_TIMEOUT_MS);
-   try {
-@@ -383,7 +392,13 @@ export async function downloadAudio(
+   // Same server-side decision as the synthesis request for this config: a client
+   // BYOK endpoint (`publicOnly`) is held to the strict public policy even when
+@@ -447,7 +456,13 @@ export async function downloadAudio(
        );
      }
      if (!response.ok) {
@@ -642,7 +773,7 @@ index ef88d99f..0544b631 100644
      }
      const declaredLength = Number(response.headers.get('content-length'));
      if (Number.isFinite(declaredLength) && declaredLength > MAX_AUDIO_RESPONSE_BYTES) {
-@@ -395,7 +410,12 @@ export async function downloadAudio(
+@@ -459,7 +474,12 @@ export async function downloadAudio(
      const chunks: Uint8Array[] = [];
      let totalBytes = 0;
      while (true) {
@@ -657,7 +788,7 @@ index ef88d99f..0544b631 100644
        if (!value) continue;
        totalBytes += value.byteLength;
 diff --git a/lib/audio/tts-providers.ts b/lib/audio/tts-providers.ts
-index e8fe2304..0f2f8626 100644
+index 7aae0a21..1f84e4ef 100644
 --- a/lib/audio/tts-providers.ts
 +++ b/lib/audio/tts-providers.ts
 @@ -1,3 +1,4 @@
@@ -665,15 +796,19 @@ index e8fe2304..0f2f8626 100644
  /**
   * TTS (Text-to-Speech) Provider Implementation
   *
-@@ -92,10 +93,17 @@
+@@ -94,6 +95,8 @@
   * - URL-based: For providers returning audio URL (download in second step)
   */
  
 +import { createHash } from 'node:crypto';
 +import { createLogger } from '@/lib/logger';
  import type { TTSModelConfig } from './types';
+ import { TTSVoiceUnavailableError } from './provider-error';
  import { isCustomTTSProvider } from './types';
- import { isQwenCloneVoice, resolveTTSModelForVoice, TTS_PROVIDERS } from './constants';
+@@ -103,7 +106,12 @@ import {
+   TTS_PROVIDERS,
+   DEFAULT_TTS_VOICES,
+ } from './constants';
 -import { downloadAudio, QwenVoiceCloneError, synthesizeQwenVoiceClone } from './qwen-voice-clone';
 +import {
 +  downloadAudio,
@@ -684,7 +819,21 @@ index e8fe2304..0f2f8626 100644
  import { evictQwenVoiceRegistrationMemo } from './qwen-voice-clone-registration';
  import { splitConcatenatedJsonObjects } from './json-stream';
  import {
-@@ -130,12 +138,28 @@ export class TTSRateLimitError extends Error {
+@@ -113,12 +121,12 @@ import {
+   voxCPMPromptProviderOptions,
+   type VoxCPMProviderOptions,
+ } from './voxcpm';
+-import { createLogger } from '@/lib/logger';
+ import {
+   audioEndpointPolicy,
+   audioProviderFetch,
+   type AudioEndpointTarget,
+ } from '@/lib/server/audio-provider-fetch';
++import { findUnsafeNetworkTargetError } from '@/lib/server/ssrf-guard';
+ import { ProviderQuotaExhaustedError } from '@/lib/server/provider-quota';
+ import { appAttributionHeaders } from '@/lib/config/app-attribution';
+ import { pcmS16leMonoToWav } from './pcm-wav';
+@@ -184,12 +192,28 @@ export class TTSRateLimitError extends Error {
    }
  }
  
@@ -714,7 +863,7 @@ index e8fe2304..0f2f8626 100644
      super(message);
      this.name = 'QwenTTSError';
      this.httpStatus = httpStatus;
-@@ -166,6 +190,7 @@ export class TTSRequestTimeoutError extends Error {
+@@ -240,6 +264,7 @@ export class TTSRequestTimeoutError extends Error {
    constructor(
      public readonly provider: string,
      message: string,
@@ -722,7 +871,7 @@ index e8fe2304..0f2f8626 100644
    ) {
      super(message);
      this.name = 'TTSRequestTimeoutError';
-@@ -173,8 +198,11 @@ export class TTSRequestTimeoutError extends Error {
+@@ -247,8 +272,11 @@ export class TTSRequestTimeoutError extends Error {
  }
  
  /** Combine the caller's cancel signal with the per-request timeout. */
@@ -736,7 +885,7 @@ index e8fe2304..0f2f8626 100644
    return callerSignal ? AbortSignal.any([callerSignal, timeout]) : timeout;
  }
  
-@@ -204,7 +232,14 @@ export function throwIfTtsRateLimited(provider: string, status: number): void {
+@@ -306,7 +334,14 @@ export function throwIfTtsRateLimited(
   * cancel aborts the in-flight fetch within seconds and a hung provider fails
   * with {@link TTSRequestTimeoutError} instead of hanging forever.
   */
@@ -752,7 +901,7 @@ index e8fe2304..0f2f8626 100644
    config: TTSModelConfig,
    text: string,
  ): Promise<TTSGenerationResult> {
-@@ -215,7 +250,11 @@ export async function generateTTS(
+@@ -317,7 +352,11 @@ export async function generateTTS(
      throw new Error(`API key required for TTS provider: ${config.providerId}`);
    }
  
@@ -765,7 +914,7 @@ index e8fe2304..0f2f8626 100644
    try {
      switch (config.providerId) {
        case 'openai-tts':
-@@ -258,7 +297,7 @@ export async function generateTTS(
+@@ -367,7 +406,7 @@ export async function generateTTS(
      // A caller cancel must propagate as-is so the enclosing run treats it as an
      // interruption, not a provider failure.
      if (config.signal?.aborted) throw error;
@@ -773,58 +922,66 @@ index e8fe2304..0f2f8626 100644
 +    if (!ordinaryQwen && isTimeoutSignal(signal)) {
        throw new TTSRequestTimeoutError(
          config.providerId,
-         `TTS request timed out after ${ttsRequestTimeoutMs()}ms (provider ${config.providerId}) — the provider did not respond. Retry the tool call.`,
-@@ -770,60 +809,100 @@ async function generateQwenTTS(
+         `TTS request timed out after ${ttsRequestTimeoutMs()}ms (provider ${config.providerId}) — the provider did not respond. Do not retry with the same input without splitting long narration text or increasing TTS_REQUEST_TIMEOUT_MS.`,
+@@ -1013,64 +1052,106 @@ async function generateQwenTTS(
    const rate = Math.round(((config.speed || 1.0) - 1.0) * 500);
  
-   const modelId = resolveTTSModelForVoice('qwen-tts', config.voice, config.modelId);
--  const response = await fetch(`${baseUrl}/services/aigc/multimodal-generation/generation`, {
--    method: 'POST',
--    headers: {
--      Authorization: `Bearer ${config.apiKey}`,
--      'Content-Type': 'application/json; charset=utf-8',
--    },
--    body: JSON.stringify({
--      model: modelId || 'qwen3-tts-flash',
--      input: {
--        text,
--        voice: config.voice,
--        language_type: 'Chinese', // Default to Chinese, can be made configurable
+   const modelId = resolveTTSModelForVoice('qwen-tts', config.voice, config.modelId, config.voices);
+-  const response = await ttsFetch(
+-    config,
+-    `${baseUrl}/services/aigc/multimodal-generation/generation`,
+-    {
+-      method: 'POST',
+-      headers: {
+-        Authorization: `Bearer ${config.apiKey}`,
+-        'Content-Type': 'application/json; charset=utf-8',
 -      },
--      parameters: {
--        rate, // Speech rate from -500 to 500
+-      body: JSON.stringify({
+-        model: modelId || 'qwen3-tts-flash',
+-        input: {
+-          text,
+-          voice: config.voice,
+-          language_type: 'Chinese', // Default to Chinese, can be made configurable
+-        },
+-        parameters: {
+-          rate, // Speech rate from -500 to 500
 +  let response: Response;
 +  try {
-+    response = await fetch(`${baseUrl}/services/aigc/multimodal-generation/generation`, {
-+      method: 'POST',
-+      redirect: 'error',
-+      headers: {
-+        Authorization: `Bearer ${config.apiKey}`,
-+        'Content-Type': 'application/json; charset=utf-8',
-       },
--    }),
--    signal,
--  });
-+      body: JSON.stringify({
-+        model: modelId || 'qwen3-tts-flash',
-+        input: {
-+          text,
-+          voice: config.voice,
-+          language_type: 'Chinese', // Default to Chinese, can be made configurable
-+        },
-+        parameters: {
-+          rate, // Speech rate from -500 to 500
-+        },
-+      }),
-+      signal,
-+    });
++    response = await audioProviderFetch(
++      `${baseUrl}/services/aigc/multimodal-generation/generation`,
++      {
++        method: 'POST',
++        redirect: 'error',
++        headers: {
++          Authorization: `Bearer ${config.apiKey}`,
++          'Content-Type': 'application/json; charset=utf-8',
+         },
+-      }),
+-      signal,
+-    },
+-  );
++        body: JSON.stringify({
++          model: modelId || 'qwen3-tts-flash',
++          input: {
++            text,
++            voice: config.voice,
++            language_type: 'Chinese', // Default to Chinese, can be made configurable
++          },
++          parameters: {
++            rate, // Speech rate from -500 to 500
++          },
++        }),
++        signal,
++      },
++      { ...audioEndpointPolicy(config), rejectRedirects: true },
++    );
 +  } catch (error) {
-+    if (config.signal?.aborted) throw error;
++    if (config.signal?.aborted || findUnsafeNetworkTargetError(error)) throw error;
 +    throw qwenSynthesisFailure('synthesis_post', signal);
 +  }
  
    if (!response.ok) {
-     throwIfTtsRateLimited('Qwen', response.status);
+     throwIfTtsRateLimited('Qwen', response.status, response.headers?.get('retry-after'));
 -    const errorText = await response.text().catch(() => response.statusText);
 -    throw new QwenTTSError(`Qwen TTS request failed: ${errorText}`, response.status);
 +    throw new QwenTTSError(`Qwen TTS request failed (HTTP ${response.status}).`, response.status, {
@@ -883,7 +1040,7 @@ index e8fe2304..0f2f8626 100644
 +
    let downloaded;
    try {
--    downloaded = await downloadAudio(data.output.audio.url, signal, baseUrl);
+-    downloaded = await downloadAudio(data.output.audio.url, signal, baseUrl, config.publicOnly);
 -  } catch (error) {
 -    if (error instanceof QwenVoiceCloneError) {
 -      const host = (() => {
@@ -899,8 +1056,9 @@ index e8fe2304..0f2f8626 100644
 -          : 'The generated Qwen audio could not be downloaded.',
 -        error.httpStatus,
 -      );
-+    downloaded = await downloadAudio(rawAudioUrl, config.signal, baseUrl);
++    downloaded = await downloadAudio(rawAudioUrl, config.signal, baseUrl, config.publicOnly);
 +  } catch (firstError) {
++    if (findUnsafeNetworkTargetError(firstError)) throw firstError;
 +    if (
 +      !result.trustedHost ||
 +      config.signal?.aborted ||
@@ -909,15 +1067,16 @@ index e8fe2304..0f2f8626 100644
 +      throw qwenAudioGetFailure(firstError, { ...downloadEvidence, audioGetAttempts: 1 });
 +    }
 +    try {
-+      downloaded = await downloadAudio(rawAudioUrl, config.signal, baseUrl);
++      downloaded = await downloadAudio(rawAudioUrl, config.signal, baseUrl, config.publicOnly);
 +    } catch (secondError) {
++      if (findUnsafeNetworkTargetError(secondError)) throw secondError;
 +      throw qwenAudioGetFailure(secondError, { ...downloadEvidence, audioGetAttempts: 2 });
      }
 -    throw error;
    }
  
    return {
-@@ -832,6 +911,35 @@ async function generateQwenTTS(
+@@ -1079,6 +1160,35 @@ async function generateQwenTTS(
    };
  }
  
@@ -951,13 +1110,13 @@ index e8fe2304..0f2f8626 100644
 +}
 +
  /**
-  * MiniMax TTS implementation (synchronous HTTP API)
-  */
+  * MiniMax rate / concurrency business codes. These arrive as HTTP 200 with
+  * `base_resp.status_code` set, including when `data.audio` is also present.
 diff --git a/lib/audio/voice-resolver.ts b/lib/audio/voice-resolver.ts
-index 17e7c85c..5ae8a1c1 100644
+index d475aaa5..40daf3a6 100644
 --- a/lib/audio/voice-resolver.ts
 +++ b/lib/audio/voice-resolver.ts
-@@ -67,6 +67,29 @@ export function resolveNarratorVoiceBinding(
+@@ -90,6 +90,29 @@ export function resolveNarratorVoiceBinding(
    };
  }
  
@@ -988,59 +1147,51 @@ index 17e7c85c..5ae8a1c1 100644
   * Resolve the TTS provider + voice for an agent, choosing only among ENABLED
   * providers (`enabledProviders` is the output of getEnabledProvidersWithVoices,
 diff --git a/lib/hooks/use-asr-available.ts b/lib/hooks/use-asr-available.ts
-index 6d76c882..26ad1d0d 100644
+index 8c34b1a9..28809099 100644
 --- a/lib/hooks/use-asr-available.ts
 +++ b/lib/hooks/use-asr-available.ts
-@@ -4,6 +4,8 @@ import { useSyncExternalStore } from 'react';
- import { useSettingsStore } from '@/lib/store/settings';
- import { ASR_PROVIDERS } from '@/lib/audio/constants';
- import type { BuiltInASRProviderId } from '@/lib/audio/types';
+@@ -1,7 +1,7 @@
+ 'use client';
+ 
+ import { useSyncExternalStore } from 'react';
+-
 +import { useMiraStudentRuntime } from '@/lib/contexts/mira-student-runtime-context';
-+import { getMiraEffectiveAsrEnabled } from '@/lib/mira/student-runtime';
+ import { useModelCapabilities } from '@/lib/model-settings/use-model-settings';
  
  // Web Speech API support is constant per environment, so subscribing is a no-op.
- const subscribe = () => () => {};
-@@ -23,7 +25,8 @@ const getBrowserSpeechSupported = () =>
+@@ -21,6 +21,7 @@ const getBrowserSpeechSupported = () =>
   * each one having to remember to wire the toggle through a `disabled` prop.
   */
  export function useASRAvailable(): boolean {
--  const asrEnabled = useSettingsStore((s) => s.asrEnabled);
-+  const operatorAsrEnabled = useSettingsStore((s) => s.asrEnabled);
 +  const studentMode = useMiraStudentRuntime();
-   const asrProviderId = useSettingsStore((s) => s.asrProviderId);
-   const providerConfig = useSettingsStore((s) => s.asrProvidersConfig[s.asrProviderId]);
+   const { asr } = useModelCapabilities();
  
-@@ -47,5 +50,11 @@ export function useASRAvailable(): boolean {
-   const modelOk = !!builtIn || (providerConfig?.customModels?.length ?? 0) > 0;
-   const browserOk = asrProviderId !== 'browser-native' || browserSpeechSupported;
+   // SSR-safe Web Speech support check: the server snapshot assumes supported so
+@@ -31,6 +32,7 @@ export function useASRAvailable(): boolean {
+     () => true,
+   );
  
--  return asrEnabled && keyOk && modelOk && browserOk;
-+  return (
-+    studentMode ||
-+    (getMiraEffectiveAsrEnabled({ studentMode, operatorAsrEnabled }) &&
-+      keyOk &&
-+      modelOk &&
-+      browserOk)
-+  );
++  if (studentMode) return true;
+   if (!asr) return false;
+   return asr.registryId !== 'browser-native' || browserSpeechSupported;
  }
 diff --git a/lib/hooks/use-audio-recorder.ts b/lib/hooks/use-audio-recorder.ts
-index b7421232..7dae43a8 100644
+index 48cdc780..d71424aa 100644
 --- a/lib/hooks/use-audio-recorder.ts
 +++ b/lib/hooks/use-audio-recorder.ts
-@@ -3,11 +3,61 @@ import { ASR_PROVIDERS } from '@/lib/audio/constants';
- import { getASRServerDisabledError } from '@/lib/audio/asr-enablement';
+@@ -3,9 +3,58 @@ import type { ASRProviderId } from '@/lib/audio/types';
  import { normalizeASRUploadAudio } from '@/lib/audio/wav-utils';
+ import { loadModelCapabilities } from '@/lib/model-settings/capabilities';
  import { createLogger } from '@/lib/logger';
 +import { useMiraStudentRuntimeEvents } from '@/lib/contexts/mira-student-runtime-context';
 +import { isMiraStudentRuntimeSearch } from '@/lib/mira/student-runtime';
 +import type { MiraStudentRuntimeEventClient } from '@/lib/mira/student-runtime-events';
 +import { useStageStore } from '@/lib/store/stage';
+ import { useI18n } from '@/lib/hooks/use-i18n';
  
  const log = createLogger('AudioRecorder');
 +const MIRA_QWEN_ASR_PROVIDER_ID = 'qwen-asr' as const;
- 
--// Window.SpeechRecognition / webkitSpeechRecognition have minimal constructor
--// declarations in types/web-speech.d.ts; this hook casts the richer instance.
++
 +export const isMiraRuntimeSearch = isMiraStudentRuntimeSearch;
 +
 +export function resolveClientAsrProvider(search: string, configuredProviderId: string): string {
@@ -1084,90 +1235,93 @@ index b7421232..7dae43a8 100644
 +  });
 +  args.onTranscription?.(args.transcript);
 +}
-+
-+// Window.SpeechRecognition / webkitSpeechRecognition are declared globally by
-+// @assistant-ui/core's speech adapter; re-augmenting them here as `any` conflicts
-+// with that typing, so we rely on the global declaration and cast the instance.
  
- export interface UseAudioRecorderOptions {
-   onTranscription?: (text: string) => void;
-@@ -18,6 +68,7 @@ export interface UseAudioRecorderOptions {
+ /** Shown when the workspace's asr slot resolves to nothing. */
+ export const ASR_NOT_CONFIGURED_MESSAGE = 'Speech recognition is not set up';
+@@ -44,6 +93,7 @@ export interface UseAudioRecorderOptions {
  
  export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
    const { onTranscription, onError, continuous = false } = options;
 +  const runtimeEvents = useMiraStudentRuntimeEvents();
- 
-   const [isRecording, setIsRecording] = useState(false);
-   const [isProcessing, setIsProcessing] = useState(false);
-@@ -30,6 +81,7 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
+   const { locale } = useI18n();
+   const localeRef = useRef(locale);
+   useEffect(() => {
+@@ -62,6 +112,7 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
    const speechRecognitionRef = useRef<any>(null);
    // Synchronous lock to prevent rapid re-entry (React state updates are async)
    const busyRef = useRef(false);
 +  const miraAsrTurnRef = useRef<MiraAsrTurn | null>(null);
+   const mountedRef = useRef(false);
+   const sessionRef = useRef(0);
+   const streamRef = useRef<MediaStream | null>(null);
+@@ -82,6 +133,7 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
+   // Resource-only cleanup: safe during unmount, without uploading or updating state.
+   const releaseResources = useCallback(() => {
+     clearRecordingTimer();
++    miraAsrTurnRef.current = null;
+     transcriptionAbortRef.current?.abort();
+     transcriptionAbortRef.current = null;
+     const recognition = speechRecognitionRef.current;
+@@ -135,20 +187,40 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
+       try {
+         const formData = new FormData();
  
-   // Send audio to server for transcription
-   const transcribeAudio = useCallback(
-@@ -44,27 +96,34 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
-         if (typeof window !== 'undefined') {
-           const { useSettingsStore } = await import('@/lib/store/settings');
-           const { asrProviderId, asrLanguage, asrProvidersConfig } = useSettingsStore.getState();
--          const uploadAudio = await normalizeASRUploadAudio(asrProviderId, audioBlob);
--          formData.append('audio', uploadAudio.blob, uploadAudio.fileName);
--
--          formData.append('providerId', asrProviderId);
--          formData.append(
--            'modelId',
--            asrProvidersConfig?.[asrProviderId]?.modelId ||
--              ASR_PROVIDERS[asrProviderId as keyof typeof ASR_PROVIDERS]?.defaultModelId ||
--              '',
-+          const miraRuntime = isMiraRuntimeSearch(window.location.search);
+-        // The asr slot names the provider and model on the server; the
+-        // upload format and the language follow the provider it resolves to.
+-        // onstop 持有开始录音时的回调；转录时读取最新语言，避免录音期间切换界面后仍用旧值。
+-        const setup = typeof window !== 'undefined' ? await asrSetup(localeRef.current) : null;
+-        if (setup) {
+-          const uploadAudio = await normalizeASRUploadAudio(
+-            setup.providerId,
+-            audioBlob,
+-            setup.modelId,
+-          );
++        const miraRuntime =
++          typeof window !== 'undefined' && isMiraRuntimeSearch(window.location.search);
++        if (miraRuntime) {
++          const { useSettingsStore, resolveASRLanguage } = await import('@/lib/store/settings');
 +          const effectiveProviderId = resolveClientAsrProvider(
 +            window.location.search,
-+            asrProviderId,
-           );
++            MIRA_QWEN_ASR_PROVIDER_ID,
++          ) as ASRProviderId;
 +          const uploadAudio = await normalizeASRUploadAudio(effectiveProviderId, audioBlob);
-+          formData.append('audio', uploadAudio.blob, uploadAudio.fileName);
-           formData.append('language', asrLanguage);
- 
--          // Append API key and base URL if configured
--          const providerConfig = asrProvidersConfig?.[asrProviderId];
--          if (providerConfig?.apiKey?.trim()) {
--            formData.append('apiKey', providerConfig.apiKey);
--          }
--          const effectiveBaseUrl =
--            providerConfig?.baseUrl?.trim() || providerConfig?.customDefaultBaseUrl || '';
--          if (effectiveBaseUrl) {
--            formData.append('baseUrl', effectiveBaseUrl);
-+          if (!miraRuntime) {
-+            formData.append('providerId', asrProviderId);
-+            formData.append(
-+              'modelId',
-+              asrProvidersConfig?.[asrProviderId]?.modelId ||
-+                ASR_PROVIDERS[asrProviderId as keyof typeof ASR_PROVIDERS]?.defaultModelId ||
-+                '',
-+            );
-+
-+            // Non-Mira operator sessions retain the upstream configurable provider flow.
-+            const providerConfig = asrProvidersConfig?.[asrProviderId];
-+            if (providerConfig?.apiKey?.trim()) {
-+              formData.append('apiKey', providerConfig.apiKey);
-+            }
-+            const effectiveBaseUrl =
-+              providerConfig?.baseUrl?.trim() || providerConfig?.customDefaultBaseUrl || '';
-+            if (effectiveBaseUrl) {
-+              formData.append('baseUrl', effectiveBaseUrl);
-+            }
-           }
+           formData.append('audio', uploadAudio.blob, uploadAudio.fileName);
+-          formData.append('language', setup.language);
++          formData.append(
++            'language',
++            resolveASRLanguage(
++              effectiveProviderId,
++              useSettingsStore.getState().asrLanguage,
++              localeRef.current,
++            ),
++          );
          } else {
-           formData.append('audio', audioBlob, 'recording.webm');
-@@ -81,16 +140,33 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
+-          formData.append('audio', audioBlob, 'recording.webm');
++          // The asr slot names the provider and model on the server; the
++          // upload format and the language follow the provider it resolves to.
++          // onstop 持有开始录音时的回调；转录时读取最新语言，避免录音期间切换界面后仍用旧值。
++          const setup = typeof window !== 'undefined' ? await asrSetup(localeRef.current) : null;
++          if (setup) {
++            const uploadAudio = await normalizeASRUploadAudio(
++              setup.providerId,
++              audioBlob,
++              setup.modelId,
++            );
++            formData.append('audio', uploadAudio.blob, uploadAudio.fileName);
++            formData.append('language', setup.language);
++          } else {
++            formData.append('audio', audioBlob, 'recording.webm');
++          }
+         }
+ 
+         if (!isCurrentSession(session)) return;
+@@ -164,12 +236,30 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
          }
  
          const result = await response.json();
--        onTranscription?.(result.text);
+-        if (isCurrentSession(session)) onTranscription?.(result.text);
++        if (!isCurrentSession(session)) return;
 +        const transcript = typeof result.text === 'string' ? result.text.trim() : '';
-+        const miraRuntime =
-+          typeof window !== 'undefined' && isMiraRuntimeSearch(window.location.search);
 +        if (miraRuntime && transcript) {
 +          const turn = miraAsrTurnRef.current;
 +          if (!runtimeEvents || !turn) {
@@ -1177,38 +1331,53 @@ index b7421232..7dae43a8 100644
 +            runtimeEvents,
 +            turn,
 +            transcript,
-+            onTranscription,
++            onTranscription: (text) => {
++              if (isCurrentSession(session)) onTranscription?.(text);
++            },
 +          });
 +        } else {
-+          onTranscription?.(transcript);
++          onTranscription?.(miraRuntime ? transcript : result.text);
 +        }
        } catch (error) {
+         if (!isCurrentSession(session) || controller.signal.aborted) return;
          log.error('Transcription error:', error);
          onError?.(error instanceof Error ? error.message : '语音识别失败，请重试');
        } finally {
 +        miraAsrTurnRef.current = null;
-         setIsProcessing(false);
-         setRecordingTime(0);
+         if (isCurrentSession(session)) {
+           transcriptionAbortRef.current = null;
+           busyRef.current = false;
+@@ -178,7 +268,7 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
+         }
        }
      },
--    [onTranscription, onError],
-+    [onTranscription, onError, runtimeEvents],
+-    [onTranscription, onError, isCurrentSession],
++    [onTranscription, onError, runtimeEvents, isCurrentSession],
    );
  
    // Start recording
-@@ -112,8 +188,9 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
-           return;
+@@ -190,7 +280,7 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
+     setIsStarting(true);
+     try {
+       // Get current ASR configuration
+-      if (typeof window !== 'undefined') {
++      if (typeof window !== 'undefined' && !isMiraRuntimeSearch(window.location.search)) {
+         // Nothing to record with when the asr slot is off or unassigned.
+         const setup = await asrSetup(locale);
+         if (!isCurrentSession(session)) return;
+@@ -203,8 +293,9 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
          }
+         const asrLanguage = setup.language;
  
 -        // Use browser native ASR if configured
--        if (asrProviderId === 'browser-native') {
+-        if (setup.providerId === 'browser-native') {
 +        // Mira runtime always records audio and sends it to server-owned Qwen ASR.
 +        // Browser-native ASR remains available only to non-Mira operator sessions.
-+        if (shouldUseBrowserNativeAsr(window.location.search, asrProviderId)) {
++        if (shouldUseBrowserNativeAsr(window.location.search, setup.providerId)) {
            // Check if Speech Recognition is supported
            if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
-             onError?.('您的浏览器不支持语音识别功能');
-@@ -227,6 +304,20 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
+             busyRef.current = false;
+@@ -335,6 +426,20 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
          mimeType: 'audio/webm',
        });
  
@@ -1229,34 +1398,35 @@ index b7421232..7dae43a8 100644
        mediaRecorderRef.current = mediaRecorder;
        audioChunksRef.current = [];
  
-@@ -264,7 +355,7 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
-       log.error('Failed to start recording:', error);
-       onError?.('无法访问麦克风，请检查权限设置');
-     }
--  }, [onTranscription, onError, transcribeAudio, continuous]);
-+  }, [onTranscription, onError, transcribeAudio, continuous, runtimeEvents]);
- 
-   // Stop recording
-   const stopRecording = useCallback(() => {
+@@ -387,6 +492,7 @@ export function useAudioRecorder(options: UseAudioRecorderOptions = {}) {
+     transcribeAudio,
+     continuous,
+     locale,
++    runtimeEvents,
+     isCurrentSession,
+     releaseResources,
+     clearRecordingTimer,
 diff --git a/lib/hooks/use-discussion-tts.ts b/lib/hooks/use-discussion-tts.ts
-index 87b133fa..bde70a8e 100644
+index dbf649b5..f802ce09 100644
 --- a/lib/hooks/use-discussion-tts.ts
 +++ b/lib/hooks/use-discussion-tts.ts
-@@ -1,11 +1,13 @@
+@@ -1,5 +1,6 @@
  'use client';
  
 +import { teachingConversationForMessage } from '@/lib/chat/mira-teaching-context';
- import { useCallback, useEffect, useRef, useState } from 'react';
+ import { useCallback, useEffect, useMemo, useRef } from 'react';
  import { useSettingsStore } from '@/lib/store/settings';
- import { useBrowserTTS } from '@/lib/hooks/use-browser-tts';
+ import { useTTSSelection } from '@/lib/audio/use-tts-selection';
+@@ -9,7 +10,7 @@ import { useBrowserTTS } from '@/lib/hooks/use-browser-tts';
+ import { useBrowserVoices } from '@/lib/audio/use-browser-voices';
  import {
    resolveAgentVoice,
-   resolveNarratorVoiceBinding,
+-  resolveNarratorVoiceBinding,
 +  resolveTeacherDiscussionVoice,
+   narratorVoiceAfterMissingClone,
    getSelectableProvidersWithVoices,
    type ResolvedVoice,
- } from '@/lib/audio/voice-resolver';
-@@ -28,6 +30,9 @@ import {
+@@ -38,6 +39,9 @@ import {
  interface DiscussionTTSOptions {
    enabled: boolean;
    agents: AgentConfig[];
@@ -1266,8 +1436,8 @@ index 87b133fa..bde70a8e 100644
    onAudioStateChange?: (agentId: string | null, state: AudioIndicatorState) => void;
  }
  
-@@ -42,12 +47,20 @@ interface QueueItem {
-   fallbackVoice?: ResolvedVoice;
+@@ -62,7 +66,13 @@ interface PreparedSegment {
+   result: Promise<{ audioUrl: string } | { error: unknown }>;
  }
  
 -export function useDiscussionTTS({ enabled, agents, onAudioStateChange }: DiscussionTTSOptions) {
@@ -1279,7 +1449,11 @@ index 87b133fa..bde70a8e 100644
 +  onAudioStateChange,
 +}: DiscussionTTSOptions) {
    const { locale, t } = useI18n();
-   const ttsProvidersConfig = useSettingsStore((s) => s.ttsProvidersConfig);
+   // The tts slot's provider (the only one the server synthesizes with) and
+   // the user's voice for it.
+@@ -74,8 +84,10 @@ export function useDiscussionTTS({ enabled, agents, onAudioStateChange }: Discus
+     [ttsSelectionValue],
+   );
    const ttsSpeed = useSettingsStore((s) => s.ttsSpeed);
 -  const ttsMuted = useSettingsStore((s) => s.ttsMuted);
 -  const ttsVolume = useSettingsStore((s) => s.ttsVolume);
@@ -1288,17 +1462,9 @@ index 87b133fa..bde70a8e 100644
 +  const ttsMuted = muted ?? storedTtsMuted;
 +  const ttsVolume = volume ?? storedTtsVolume;
    const playbackSpeed = useSettingsStore((s) => s.playbackSpeed);
-   // Global lecture voice — used as fallback for teacher agent
-   const globalTtsProviderId = useSettingsStore((s) => s.ttsProviderId);
-@@ -75,6 +88,7 @@ export function useDiscussionTTS({ enabled, agents, onAudioStateChange }: Discus
-     cancel: browserCancel,
-   } = useBrowserTTS({
-     rate: ttsSpeed,
-+    volume: ttsMuted ? 0 : ttsVolume,
-     onEnd: () => {
-       isPlayingRef.current = false;
-       segmentDoneCounterRef.current++;
-@@ -151,8 +165,8 @@ export function useDiscussionTTS({ enabled, agents, onAudioStateChange }: Discus
+   const playbackSettings = { playbackSpeed, ttsMuted, ttsVolume, ttsSpeed, locale, accountScope };
+   const playbackSettingsRef = useRef(playbackSettings);
+@@ -194,8 +206,8 @@ export function useDiscussionTTS({ enabled, agents, onAudioStateChange }: Discus
        // could swap the user's chosen voice. Only if the global provider is itself
        // disabled does the teacher fall back to an enabled provider.
        if (agent.role === 'teacher') {
@@ -1309,23 +1475,18 @@ index 87b133fa..bde70a8e 100644
            {
              providerId: globalTtsProviderId,
              voiceId: globalTtsVoice,
-@@ -160,13 +174,7 @@ export function useDiscussionTTS({ enabled, agents, onAudioStateChange }: Discus
+@@ -203,7 +215,8 @@ export function useDiscussionTTS({ enabled, agents, onAudioStateChange }: Discus
            },
            ttsProvidersConfig,
          );
--        const preferred = isTTSProviderEnabled(
--          resolved.providerId,
--          ttsProvidersConfig[resolved.providerId],
--        )
--          ? resolved
--          : firstVoice();
--        return applyUnavailableBindingFallback(agent.id, preferred, globalVoice, firstVoice);
-+        return applyUnavailableBindingFallback(agent.id, resolved, globalVoice, firstVoice);
+-        return isTTSProviderEnabled(resolved.providerId, ttsProvidersConfig[resolved.providerId])
++        return resolved &&
++          isTTSProviderEnabled(resolved.providerId, ttsProvidersConfig[resolved.providerId])
+           ? resolved
+           : firstVoice();
        }
- 
-       const index = agentIndexMap.current.get(agentId!) ?? 0;
-@@ -243,6 +251,13 @@ export function useDiscussionTTS({ enabled, agents, onAudioStateChange }: Discus
-         headers: { 'Content-Type': 'application/json' },
+@@ -274,6 +287,13 @@ export function useDiscussionTTS({ enabled, agents, onAudioStateChange }: Discus
+         // The tts slot names the provider and model on the server.
          body: JSON.stringify({
            text: item.text,
 +          ...(teachingConversationForMessage(item.messageId)
@@ -1336,10 +1497,10 @@ index 87b133fa..bde70a8e 100644
 +              }
 +            : {}),
            audioId: item.partId,
-           ttsProviderId: item.providerId,
-           ttsModelId: item.modelId || providerConfig?.modelId,
+           ttsVoice: item.voiceId,
+           ttsSpeed: ttsSpeed,
 diff --git a/lib/utils/audio-player.ts b/lib/utils/audio-player.ts
-index c491d95e..ad15b721 100644
+index b480bc4d..7a1a2bb9 100644
 --- a/lib/utils/audio-player.ts
 +++ b/lib/utils/audio-player.ts
 @@ -8,8 +8,14 @@
@@ -1357,7 +1518,7 @@ index c491d95e..ad15b721 100644
  
  /** How long a legacy narration URL fetch may take before the media element
   * fallback takes over. Bounded like the converter's URL probes: one stalled
-@@ -37,6 +43,13 @@ export class AudioPlayer {
+@@ -53,6 +59,13 @@ export class AudioPlayer {
    private volume: number = 1;
    private playbackRate: number = 1;
    private requestToken: number = 0;
@@ -1368,10 +1529,10 @@ index c491d95e..ad15b721 100644
 +    active: boolean;
 +  } | null = null;
 +  private cancelDemoRecording: (() => void) | undefined;
+   // Unlike requestToken, source ownership survives pause until the line is released.
+   private audioRequestToken: number | null = null;
    /** The object URL backing the current audio element, if any. */
-   private blobUrl: string | null = null;
-   /**
-@@ -66,7 +79,139 @@ export class AudioPlayer {
+@@ -84,6 +97,137 @@ export class AudioPlayer {
      if (this.blobUrl === blobUrl) this.blobUrl = null;
    }
  
@@ -1506,12 +1667,22 @@ index c491d95e..ad15b721 100644
 +    });
 +  }
 +
+   /**
+    * The narration element, created on first use and reused by every line.
+    * Deliberately not dropped by stopAudioElement(): discarding it is what made
+@@ -96,9 +240,10 @@ export class AudioPlayer {
+     }
+     return this.element;
+   }
+-
    private stopAudioElement(): void {
 +    this.audioCompletion = null;
      if (this.audio) {
++      this.audio.onended = null;
        this.audio.pause();
-       this.audio.currentTime = 0;
-@@ -75,6 +220,37 @@ export class AudioPlayer {
+       try {
+         this.audio.currentTime = 0;
+@@ -122,6 +267,40 @@ export class AudioPlayer {
      // Stop or replacement before natural end must not leak the fetched
      // narration: the element is dropped here, so its URL is released with it.
      this.releaseBlobUrl(this.blobUrl);
@@ -1525,7 +1696,10 @@ index c491d95e..ad15b721 100644
 +  ): void {
 +    const owner = { audio, requestToken, active: true };
 +    this.audioCompletion = owner;
-+    audio.addEventListener('ended', () => {
++    // Assignment rather than addEventListener: the element is reused, so a
++    // listener would otherwise accumulate once per segment and fire the
++    // callback several times for one line.
++    audio.onended = () => {
 +      cleanup?.();
 +      if (
 +        this.audio === audio &&
@@ -1536,7 +1710,7 @@ index c491d95e..ad15b721 100644
 +        owner.active = false;
 +        this.onEndedCallback?.();
 +      }
-+    });
++    };
 +  }
 +
 +  /**
@@ -1549,7 +1723,7 @@ index c491d95e..ad15b721 100644
    }
  
    /**
-@@ -94,13 +270,41 @@ export class AudioPlayer {
+@@ -141,13 +320,42 @@ export class AudioPlayer {
     *
     * @param audioId Audio asset reference (allocated asset id, or a legacy TTS-derived id)
     * @param legacyUrl The legacy `audioUrl` of an unconverted pair, if present
@@ -1571,6 +1745,7 @@ index c491d95e..ad15b721 100644
 +        this.stopAudioElement();
 +        if (requestToken !== this.requestToken) return false;
 +        this.audio = new Audio();
++        this.audioRequestToken = requestToken;
 +        this.audio.src = legacyUrl;
 +        this.audio.muted = false;
 +        if (this.muted) this.audio.volume = 0;
@@ -1592,21 +1767,25 @@ index c491d95e..ad15b721 100644
        let blob = await resolveBytes(audioId);
        if (requestToken !== this.requestToken) return false;
  
-@@ -155,11 +359,8 @@ export class AudioPlayer {
+@@ -205,14 +413,9 @@ export class AudioPlayer {
        this.audio.defaultPlaybackRate = this.playbackRate;
        this.audio.playbackRate = this.playbackRate;
  
 -      // Set ended callback
--      this.audio.addEventListener('ended', () => {
+-      // Assignment rather than addEventListener: the element is reused, so a
+-      // listener would otherwise accumulate once per segment and fire the
+-      // callback several times for one line.
+-      this.audio.onended = () => {
 -        this.releaseBlobUrl(blobUrl);
 -        this.onEndedCallback?.();
--      });
+-      };
++      // Set ended callback via single assigned handler + completion ownership guard.
 +      const audio = this.audio;
 +      this.bindAudioCompletion(audio, requestToken, () => this.releaseBlobUrl(blobUrl));
  
-       // Play. If play() rejects (autoplay policy, decode error, interrupted
-       // load) the 'ended' listener never fires, so revoke the blob URL here to
-@@ -183,11 +384,75 @@ export class AudioPlayer {
+       await this.audio.play();
+       if (requestToken !== this.requestToken) {
+@@ -240,11 +443,75 @@ export class AudioPlayer {
      }
    }
  
@@ -1682,7 +1861,7 @@ index c491d95e..ad15b721 100644
      if (this.audio && !this.audio.paused) {
        this.audio.pause();
      }
-@@ -197,25 +462,47 @@ export class AudioPlayer {
+@@ -254,25 +521,47 @@ export class AudioPlayer {
     * Stop playback
     */
    public stop(): void {
@@ -1739,7 +1918,7 @@ index c491d95e..ad15b721 100644
      }
    }
  
-@@ -260,7 +547,11 @@ export class AudioPlayer {
+@@ -317,7 +606,11 @@ export class AudioPlayer {
     */
    public setMuted(muted: boolean): void {
      this.muted = muted;
@@ -1752,7 +1931,7 @@ index c491d95e..ad15b721 100644
        this.audio.volume = muted ? 0 : this.volume;
      }
    }
-@@ -270,7 +561,11 @@ export class AudioPlayer {
+@@ -327,7 +620,11 @@ export class AudioPlayer {
     */
    public setVolume(volume: number): void {
      this.volume = Math.max(0, Math.min(1, volume));
@@ -1765,7 +1944,7 @@ index c491d95e..ad15b721 100644
        this.audio.volume = this.volume;
      }
    }
-@@ -291,6 +586,25 @@ export class AudioPlayer {
+@@ -348,6 +645,25 @@ export class AudioPlayer {
    public destroy(): void {
      this.stop();
      this.onEndedCallback = null;
@@ -1792,21 +1971,52 @@ index c491d95e..ad15b721 100644
  }
  
 diff --git a/middleware.ts b/middleware.ts
-index 1cf3340a..d6b91437 100644
+index 6db6f7b3..9698c873 100644
 --- a/middleware.ts
 +++ b/middleware.ts
-@@ -1,6 +1,10 @@
+@@ -1,11 +1,14 @@
  import { NextRequest, NextResponse } from 'next/server';
  
- import { isAgentRuntimeConfigured, isProWorkbenchEnabled } from '@/lib/config/feature-flags';
++import { isAgentRuntimeConfigured, isWorkbenchEnabled } from '@/lib/config/feature-flags';
+ import {
+   DEPRECATED_PROVIDER_HEADERS,
+   PROVIDER_MIGRATION_URL,
+ } from '@/lib/config/provider-migration';
+-
+-import { isAgentRuntimeConfigured, isWorkbenchEnabled } from '@/lib/config/feature-flags';
 +import {
 +  MIRA_DOCUMENT_SCOPE_HEADER,
 +  miraDocumentRequestScope,
 +} from '@/lib/persistence/mira-document-scope';
+ import { verifyAccessTokenEdge } from '@/lib/server/access-token-edge';
+ import {
+   anonymousOwnerForNavigation,
+@@ -13,14 +16,17 @@ import {
+ } from '@/lib/server/identity/navigation';
  
- /** Convert string to Uint8Array */
- function encode(str: string): Uint8Array {
-@@ -45,6 +49,16 @@ async function verifyToken(token: string, accessCode: string): Promise<boolean>
+ /**
+- * Let the request through, carrying the anonymous owner a page request
+- * establishes: the cookie is set on the page response, and the forwarded
+- * request carries it too, so the page and every request it sends resolve one
+- * owner (see `lib/server/identity/navigation.ts`).
++ * Let the request through, carrying the Mira document scope header and the
++ * anonymous owner a page request establishes: the cookie is set on the page
++ * response, and the forwarded request carries it too, so the page and every
++ * request it sends resolve one owner (see `lib/server/identity/navigation.ts`).
+  */
+-function next(request: NextRequest, identity: NavigationIdentity | undefined): NextResponse {
+-  if (!identity) return NextResponse.next();
+-  const headers = new Headers(request.headers);
++function next(
++  requestHeaders: Headers,
++  identity: NavigationIdentity | undefined,
++): NextResponse {
++  if (!identity) return NextResponse.next({ request: { headers: requestHeaders } });
++  const headers = new Headers(requestHeaders);
+   headers.set('cookie', identity.requestCookie);
+   const response = NextResponse.next({ request: { headers } });
+   response.headers.append('set-cookie', identity.setCookie);
+@@ -29,6 +35,15 @@ function next(request: NextRequest, identity: NavigationIdentity | undefined): N
  
  export async function middleware(request: NextRequest) {
    const { pathname } = request.nextUrl;
@@ -1819,38 +2029,24 @@ index 1cf3340a..d6b91437 100644
 +      runtimeSession: request.headers.get('x-mira-runtime-session'),
 +    }),
 +  );
-+  const next = () => NextResponse.next({ request: { headers: requestHeaders } });
  
-   // Return an actual server-side 404 when either half of the workbench is off.
-   // Edge middleware cannot reliably inspect server-only deployment variables,
-@@ -59,18 +73,18 @@ export async function middleware(request: NextRequest) {
+   // This machine-only route verifies its own signed gateway request in Node.
+   if (pathname === '/api/sandbox/preview/resolve') return NextResponse.next();
+@@ -67,7 +82,7 @@ export async function middleware(request: NextRequest) {
+         );
+       }
+     }
+-    return next(request, identity);
++    return next(requestHeaders, identity);
+   };
  
    const accessCode = process.env.ACCESS_CODE;
-   if (!accessCode) {
--    return NextResponse.next();
-+    return next();
-   }
- 
-   // Whitelist: access-code endpoints, health check
-   if (pathname.startsWith('/api/access-code/') || pathname === '/api/health') {
--    return NextResponse.next();
-+    return next();
-   }
- 
-   // Check cookie — validate HMAC signature, not just existence
-   const cookie = request.cookies.get('openmaic_access');
-   if (cookie?.value && (await verifyToken(cookie.value, accessCode))) {
--    return NextResponse.next();
-+    return next();
-   }
- 
-   // API requests without valid cookie → 401
-@@ -82,7 +96,7 @@ export async function middleware(request: NextRequest) {
+@@ -95,7 +110,7 @@ export async function middleware(request: NextRequest) {
    }
  
    // Page requests → let through, frontend shows modal
--  return NextResponse.next();
-+  return next();
+-  return next(request, identity);
++  return next(requestHeaders, identity);
  }
  
  export const config = {

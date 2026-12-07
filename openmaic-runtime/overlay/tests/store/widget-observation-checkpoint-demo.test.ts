@@ -241,7 +241,7 @@ describe('admitted observation widget keeps the current-document result port', (
     const postMessage = vi.fn(), target = { postMessage } as unknown as Window;
     const frame = { isConnected: true, inert: false, contentWindow: target } as HTMLIFrameElement;
     const lease = { classroomId: stage.id, sceneId: game.id,
-      documentGeneration: useInteractiveIframePool.getState().entries[game.id].documentGeneration, frame, target };
+      documentGeneration: useInteractiveIframePool.getState().entries[game.id].documentGeneration!, frame, target };
     const gate = createWidgetIframePlayback({ classroomId: stage.id, sceneId: game.id,
       isCurrent: () => true, onWaiting: vi.fn(), onUnavailable: vi.fn() });
     gates.push(gate);

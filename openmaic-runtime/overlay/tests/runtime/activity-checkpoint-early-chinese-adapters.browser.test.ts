@@ -172,7 +172,7 @@ describe.skipIf(process.env.FORMAL_INSPECTION_BROWSER !== '1' || !process.env.MI
           });
         });
         const iframe = await frame.frameElement(), box = (await iframe.boundingBox())!;
-        const border = await iframe.evaluate(node => ({ x: node.clientLeft, y: node.clientTop }));
+        const border = await iframe.evaluate(node => ({ x: (node as HTMLElement).clientLeft, y: (node as HTMLElement).clientTop }));
         const screen = points.map(point => ({ x: point.x + box.x + border.x, y: point.y + box.y + border.y }));
         await page.mouse.move(screen[0].x, screen[0].y); await page.mouse.down();
         for (const point of screen.slice(1)) await page.mouse.move(point.x, point.y);

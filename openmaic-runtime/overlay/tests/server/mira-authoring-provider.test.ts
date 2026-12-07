@@ -1,17 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { generateText } from 'ai';
-import { readFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, readFileSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { NextRequest } from 'next/server';
 import { resolveModel, resolveModelFromRequest } from '@/lib/server/resolve-model';
+import { setDeploymentConfigForTests } from '@/lib/server/model-config/runtime';
 import { getMiraAuthoringModelService } from '@/lib/server/mira-authoring-provider';
 import { getModelTransportIdentity, copyModelTransportIdentity } from '@/lib/ai/model-transport-identity';
 import { recordUsage, readUsageRecords } from '@/lib/server/usage-storage';
 import { adaptDeepSeekRequest, isAutoRouterDeepSeekEndpoint } from '@/lib/ai/deepseek-service';
 
-vi.mock('@/lib/server/provider-config', () => ({
+vi.mock('@/lib/server/provider-config', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/server/provider-config')>()),
   isServerConfiguredProvider: () => true,
   resolveApiKey: () => 'official-test-only',
   resolveBaseUrl: () => 'https://api.deepseek.com/v1',
@@ -23,8 +25,30 @@ beforeEach(() => {
   vi.stubEnv('MIRA_OPENMAIC_AUTHORING_DEEPSEEK_SERVICE', 'autorouter');
   vi.stubEnv('AUTOROUTER_DEEPSEEK_API_KEY', 'autorouter-test-only');
   vi.stubEnv('AUTOROUTER_DEEPSEEK_BASE_URL', 'https://api.autorouter.top/v1');
+  vi.stubEnv('DEFAULT_MODEL', 'deepseek:deepseek-v4-pro');
+  setDeploymentConfigForTests({
+    layer: {
+      source: 'deployment',
+      config: {
+        providers: {
+          deepseek: {
+            preset: 'deepseek',
+            apiKey: 'official-test-only',
+            baseUrl: 'https://api.deepseek.com/v1',
+          },
+        },
+        slots: { chat: 'deepseek:deepseek-v4-pro' },
+      },
+    },
+    legacy: false,
+    notices: [],
+  });
 });
-afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+afterEach(() => {
+  setDeploymentConfigForTests();
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
 
 describe('server-only authoring supply', () => {
   it('changes only an explicit internal scope, including when the stage name is identical', async () => {
@@ -42,7 +66,11 @@ describe('server-only authoring supply', () => {
         'x-model': 'deepseek:deepseek-v4-pro', 'x-mira-scope': 'courseware-authoring',
         'x-base-url': 'https://api.autorouter.top/v1', 'x-api-key': 'attacker',
       } });
-      const model = await resolveModelFromRequest(request, { scope: 'courseware-authoring' }, stage);
+      const model = await resolveModelFromRequest(
+        request,
+        { scope: 'courseware-authoring' },
+        stage as Parameters<typeof resolveModelFromRequest>[2],
+      );
       expect(model).toMatchObject({ apiKey: 'official-test-only', baseUrl: 'https://api.deepseek.com/v1' });
       expect(getModelTransportIdentity(model.model)?.providerHost).toBe('api.deepseek.com');
     });
@@ -169,10 +197,12 @@ describe('AutoRouter DeepSeek wire boundary', () => {
     });
 });
 
-describe('managed launcher authoring configuration', () => {
-  const source = readFileSync(resolve('../../scripts/native-runtime.sh'), 'utf8');
-  const loader = source.match(/load_openmaic_authoring_model_env\(\) \{[\s\S]*?\n\}/)![0];
-  const expectedService = source.match(/expected_openmaic_authoring_service\(\) \{[\s\S]*?\n\}/)![0];
+const launcherPath =
+  process.env.MIRA_NATIVE_RUNTIME_SCRIPT || resolve('../../scripts/native-runtime.sh');
+describe.skipIf(!existsSync(launcherPath))('managed launcher authoring configuration', () => {
+  const source = existsSync(launcherPath) ? readFileSync(launcherPath, 'utf8') : '';
+  const loader = source.match(/load_openmaic_authoring_model_env\(\) \{[\s\S]*?\n\}/)?.[0] ?? '';
+  const expectedService = source.match(/expected_openmaic_authoring_service\(\) \{[\s\S]*?\n\}/)?.[0] ?? '';
   function launch(overrides: Record<string, string | undefined> = {}) {
     const script = `model_provider_env_file() { printf fixture; }
 read_env_value() { case "$1" in

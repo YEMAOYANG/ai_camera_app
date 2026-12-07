@@ -122,7 +122,7 @@ function planCompactControls(slot: ClientBox, visible: ClientBox): StudentActivi
     return {
       canvas: fitGenUiViewport({
         left: utilityRail, top: 0, width: width - utilityRail - directionRail, height,
-      }).box,
+      }, 'fixed').box,
       buttons: BUTTONS.map(({ side, column, row, narrowColumn, narrowRow }, index) => side === 'left'
         ? { left, top: utilityTop + index * PITCH }
         : { left: right + (folded ? narrowColumn : column) * PITCH,
@@ -140,7 +140,7 @@ function planCompactControls(slot: ClientBox, visible: ClientBox): StudentActivi
     const utilityLeft = (width - railWidth(singleRow ? allColumns : 4)) / 2;
     const gameLeft = singleRow ? utilityLeft + 4 * PITCH : (width - railWidth(directionColumns)) / 2;
     return {
-      canvas: fitGenUiViewport({ left: 0, top: 0, width, height: top - GAP }).box,
+      canvas: fitGenUiViewport({ left: 0, top: 0, width, height: top - GAP }, 'fixed').box,
       buttons: BUTTONS.map((_, index) => index < 2
         ? { left: utilityLeft + index * PITCH, top }
         : { left: gameLeft + (index - 2) * PITCH, top: top + (singleRow ? 0 : PITCH) }),
@@ -245,6 +245,7 @@ const shimStyle = `<style data-mira-student-activity-controls>
 export function injectStudentActivityControls(html: string, key: string): string {
   const template = templateForControlsKey(key);
   if (!template) return html;
+  if (html.includes('<script data-mira-student-activity-controls>')) return html;
   const inputs = CLASSIC_V1_INPUTS[template];
   const slots = BUTTONS.flatMap(({ role }, slot) => {
     if (role === 'music' || role === 'replay') {

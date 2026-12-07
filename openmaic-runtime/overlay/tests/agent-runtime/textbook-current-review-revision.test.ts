@@ -5,6 +5,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { PGlite } from '@electric-sql/pglite';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { ensureAssetSchema } from '@openmaic/storage/asset/pg';
 import { ensureDocumentSchema, type Queryable } from '@openmaic/storage/document/pg';
 import { ensureAgentSessionSchema } from '@openmaic/storage/agent-session/pg';
 import { ensureStageMetaSchema } from '@/lib/persistence/stage-meta';
@@ -189,7 +190,7 @@ describe('complete-scene path through prepare, apply, candidate ledger, and immu
     root = await fs.realpath(await fs.mkdtemp(path.join(tmpdir(), 'complete-scene-review-')));
     db = new PGlite(); await db.waitReady; pool = new Pool();
     const query: Queryable = { query: <R extends Record<string, unknown>>(sql: string, args?: unknown[]) => db.query<R>(sql, args) };
-    await ensureDocumentSchema(query); await ensureAgentSessionSchema(query); await ensureStageMetaSchema(query);
+    await ensureDocumentSchema(query); await ensureAssetSchema(query); await ensureAgentSessionSchema(query); await ensureStageMetaSchema(query);
     frozen = structuredClone(frozenFixture);
     frozen.contract.pagePlan = [{ page: 1, title: '连续校园', type: 'slide', move: '看图听校园故事' }];
     frozen.contract.lockedAssessments = [];
@@ -245,7 +246,7 @@ describe('complete-scene path through prepare, apply, candidate ledger, and immu
     expect(ledger.assetBindings.slice(0, -1)).toEqual(JSON.parse(beforeCandidate.toString()).assetBindings);
     expect(ledger.assetBindings.at(-1)).toMatchObject({ assetKey: 'continuous-world', src: newSrc, sha256: sha(newBytes), bindingVersion: 1, status: 'author_candidate' });
     expect(await fs.readFile(mediaPath())).toEqual(newBytes);
-    const dir = revisionDir(plan), token = sha(oldScene.id);
+    const dir = revisionDir(plan as { sha256: string }), token = sha(oldScene.id);
     expect(await fs.readFile(path.join(dir, `declared-original-scene-${token}.json`))).toEqual(originalBytes);
     expect(await fs.readFile(path.join(dir, `replacement-scene-${token}.json`))).toEqual(replacementBytes);
     expect(await fs.readFile(path.join(dir, `source-image-${sha(newBytes)}.png`))).toEqual(newBytes);

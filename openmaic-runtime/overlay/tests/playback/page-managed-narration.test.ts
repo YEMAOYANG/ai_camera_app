@@ -6,14 +6,36 @@ import type { SpeechAction } from '@/lib/types/action';
 import type { ActionEngine } from '@/lib/action/engine';
 import type { AudioPlayer } from '@/lib/utils/audio-player';
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
 import { connectInteractiveAudioControls } from '@/lib/mira/interactive-audio-controls';
 import { getPageNarration, releasePageNarrationPause, togglePageNarration } from '@/lib/mira/page-narration';
 
 // Exercise the actual sandbox-delivery transformation, not a parallel mock of it.
-const { bindTextbookPageNarration, embedTextbookSceneMedia } = createRequire(import.meta.url)(
-  '../../../../gateway/src/server.mjs',
-);
+const gatewayServerPath = [
+  fileURLToPath(new URL('../../../../gateway/src/server.mjs', import.meta.url)),
+  process.env.MIRA_GATEWAY_SERVER_PATH,
+].find((candidate): candidate is string => Boolean(candidate && existsSync(candidate)));
+
+const gateway = gatewayServerPath
+  ? (createRequire(import.meta.url)(gatewayServerPath) as {
+      bindTextbookPageNarration: (
+        scene: Scene,
+        runtime: {
+          purpose: string;
+          classroomId: string;
+          media: Array<{ path: string; mimeType: string; byteSize: number; sha256: string }>;
+        },
+        verifiedMediaPaths?: Set<string>,
+      ) => void;
+      embedTextbookSceneMedia: (
+        html: string,
+        assets: Array<{ path: string; mimeType: string; base64: string }>,
+      ) => string;
+    })
+  : null;
+const itWithGateway = it.skipIf(!gateway);
 
 const cues = [
   { id: 'start', text: '先听老师，再找一张图。' },
@@ -66,8 +88,9 @@ function deliveredActivity(large = false, separateOpening = false): Scene {
   }
   if (separateOpening) scene.actions!.unshift({id:'opening',type:'speech',text:'我们来做一个小游戏。',audioId:'opening',
     audioUrl:`/api/classroom-media/${classroomId}/audio/opening.mp3`});
-  bindTextbookPageNarration(scene,{purpose:'fixed_textbook',classroomId,media},new Set(assets.map(asset=>asset.path)));
-  scene.content.html=embedTextbookSceneMedia(scene.content.html,assets);
+  if (!gateway) throw new Error('gateway/src/server.mjs is unavailable');
+  gateway.bindTextbookPageNarration(scene,{purpose:'fixed_textbook',classroomId,media},new Set(assets.map(asset=>asset.path)));
+  scene.content.html=gateway.embedTextbookSceneMedia(scene.content.html,assets);
   return scene;
 }
 
@@ -93,8 +116,9 @@ function deliveredAliasActivity(large = false): Scene {
     scene.content.html += `<img src="${path}">`.repeat(3);
     assets.push({path, mimeType:'image/png', base64:Buffer.alloc(1024*1024).toString('base64')});
   }
-  bindTextbookPageNarration(scene, {purpose:'fixed_textbook', classroomId, media}, new Set([audioPath]));
-  if (scene.content.type === 'interactive') scene.content.html = embedTextbookSceneMedia(scene.content.html, assets);
+  if (!gateway) throw new Error('gateway/src/server.mjs is unavailable');
+  gateway.bindTextbookPageNarration(scene, {purpose:'fixed_textbook', classroomId, media}, new Set([audioPath]));
+  if (scene.content.type === 'interactive') scene.content.html = gateway.embedTextbookSceneMedia(scene.content.html!, assets);
   return scene;
 }
 afterEach(() => vi.restoreAllMocks());
@@ -120,7 +144,7 @@ describe('fixed interactive recorded cue ownership', () => {
     const effects = { ...scene, actions: [...scene.actions!, { id: 'focus', type: 'spotlight', elementId: 'target' }] } as Scene;
     expect(lectureModeOwnsAudio('playing', effects, managed)).toBe(true);
   });
-  it.each([false, true])('keeps feedback out of the real engine after gateway embedding (blob=%s)', async large => {
+  itWithGateway.each([false, true])('keeps feedback out of the real engine after gateway embedding (blob=%s)', async large => {
     const scene=deliveredActivity(large);
     if(scene.content.type!=='interactive') throw new Error();
     expect(scene.content.html!.includes('document.write(page)')).toBe(large);
@@ -131,18 +155,18 @@ describe('fixed interactive recorded cue ownership', () => {
     expect(p.audio.play).not.toHaveBeenCalled();expect(p.transcript).not.toHaveBeenCalled();
     expect(p.complete).toHaveBeenCalledOnce();p.engine.stop();
   });
-  it('preserves a non-cue opening after authenticated sandbox delivery', async () => {
+  itWithGateway('preserves a non-cue opening after authenticated sandbox delivery', async () => {
     const scene=deliveredActivity(false,true),p=playback(scene);p.engine.start();await flush();
     expect(p.audio.play).toHaveBeenCalledTimes(1);p.ended();await flush();
     expect(p.audio.play).toHaveBeenCalledTimes(1);
     expect(p.transcript.mock.calls).toEqual([['我们来做一个小游戏。']]);p.engine.stop();
   });
-  it('does not use gateway metadata outside fixed interactive scenes', () => {
+  itWithGateway('does not use gateway metadata outside fixed interactive scenes', () => {
     const scene=deliveredActivity();expect(fixedPageManagedSpeechIds(scene,false).size).toBe(0);
     scene.type='quiz';scene.content={type:'quiz',questions:[{id:'q',question:cues[0].text}]} as Scene['content'];
     expect([...fixedPageManagedSpeechIds(scene,true)]).toEqual(cues.map(c=>`speech-${c.id}`));
   });
-  it.each(['classroom','scene','speech','cue','text','audio','duplicate','duplicate-cue','extra-key','empty','changed-action','duplicate-action','null-action','non-array-actions'])
+  itWithGateway.each(['classroom','scene','speech','cue','text','audio','duplicate','duplicate-cue','extra-key','empty','changed-action','duplicate-action','null-action','non-array-actions'])
     ('rejects an invalid delivery binding without trusting rewritten HTML: %s', mode => {
       const scene=deliveredActivity(),value=scene.miraPageNarration!;
       if(mode==='classroom')value.classroomId='tbpub_'+'b'.repeat(24);
@@ -214,7 +238,7 @@ describe('fixed interactive recorded cue ownership', () => {
 
 
 describe('current interactive teacher captions', () => {
-  it.each([false, true])('keeps every same-speech alias and its conditional caption (blob=%s)', async large => {
+  itWithGateway.each([false, true])('keeps every same-speech alias and its conditional caption (blob=%s)', async large => {
     const scene = deliveredAliasActivity(large), before = JSON.stringify(scene);
     expect(scene.miraPageNarration!.bindings.map(binding => binding.cueId)).toEqual(stepAliases);
     expect([...fixedPageManagedSpeechIds(scene, true)]).toEqual(['shared-step']);
@@ -227,7 +251,7 @@ describe('current interactive teacher captions', () => {
     expect(p.complete).toHaveBeenCalledOnce(); p.engine.stop();
     expect(JSON.stringify(scene)).toBe(before);
   });
-  it('accepts each bound alias through the real conditional audio controller without playing on mount', () => {
+  itWithGateway('accepts each bound alias through the real conditional audio controller without playing on mount', () => {
     const scene = deliveredAliasActivity(), handlers = new Map<string, (event: any) => void>();
     vi.stubGlobal('window', {addEventListener:(name:string, handler:(event:any)=>void) => handlers.set(name,handler),
       removeEventListener:(name:string) => handlers.delete(name)});
@@ -254,7 +278,7 @@ describe('current interactive teacher captions', () => {
       send(stepAliases[0], 'playing'); expect(getPageNarration().phase).toBe('ended');
     } finally { dispose(); releasePageNarrationPause(); vi.unstubAllGlobals(); }
   });
-  it.each(['text', 'audio', 'cue'])('rejects a conflicting alias binding: %s', kind => {
+  itWithGateway.each(['text', 'audio', 'cue'])('rejects a conflicting alias binding: %s', kind => {
     const scene = deliveredAliasActivity(), binding = scene.miraPageNarration!.bindings[1];
     if (kind === 'text') binding.text = '冲突的句子。';
     if (kind === 'audio') binding.audioPath = binding.audioPath.replace('shared-step','other');
@@ -262,7 +286,7 @@ describe('current interactive teacher captions', () => {
     expect(fixedPageManagedSpeechIds(scene,true).size).toBe(0);
     for (const cueId of stepAliases) expect(fixedInteractiveNarrationText(scene,true,scene.id,cueId)).toBeNull();
   });
-  it.each([activity, () => deliveredActivity(false), () => deliveredActivity(true)])
+  it.each(gateway ? [activity, () => deliveredActivity(false), () => deliveredActivity(true)] : [activity])
     ('resolves each bound cue after real delivery transforms and never accepts arbitrary text', factory => {
       const scene = factory();
       for (const cue of cues) expect(fixedInteractiveNarrationText(scene, true, scene.id, cue.id)).toBe(cue.text);

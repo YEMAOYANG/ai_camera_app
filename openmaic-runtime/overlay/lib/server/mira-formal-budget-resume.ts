@@ -231,9 +231,14 @@ export async function resumeFormalBudgetFailure(input: {
         BUDGET_RESUME_SESSION,
       ])
     ).rows;
+    const hasStageMeta =
+      (await conn.query(`SELECT to_regclass('stage_meta') IS NOT NULL AS present`)).rows[0]
+        ?.present === true;
     const stages = (
       await conn.query(
-        'SELECT COUNT(*)::int AS count FROM document_stages WHERE owner_id=$1 OR id=$2',
+        hasStageMeta
+          ? 'SELECT COUNT(*)::int AS count FROM document_stages s LEFT JOIN stage_meta m ON m.stage_id=s.id WHERE m.owner_id=$1 OR s.id=$2'
+          : 'SELECT COUNT(*)::int AS count FROM document_stages WHERE owner_id=$1 OR id=$2',
         [session?.owner_id, session?.stage_id],
       )
     ).rows[0].count;

@@ -8,6 +8,11 @@ vi.mock('@/lib/server/classroom-storage', () => ({
   get CLASSROOMS_DIR() { return storage.root; },
   isValidClassroomId: (value: string) => /^[A-Za-z0-9_-]+$/.test(value),
 }));
+vi.mock('@/lib/persistence/server-provider', () => ({
+  getServerPersistenceProvider: async () => ({
+    pool: { query: async () => ({ rows: [] }) },
+  }),
+}));
 import { GET } from '@/app/api/classroom-media/[classroomId]/[...path]/route';
 let folder = '';
 afterEach(async () => { if (folder) await fs.rm(folder, { recursive: true, force: true }); folder = ''; });

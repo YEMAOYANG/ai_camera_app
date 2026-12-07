@@ -1,6 +1,26 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { generateTTS } from '@/lib/audio/tts-providers';
 
+const transport = vi.hoisted(() => ({
+  fetch: vi.fn(),
+}));
+
+vi.mock('@/lib/server/audio-provider-fetch', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/server/audio-provider-fetch')>();
+  return {
+    ...actual,
+    audioProviderFetch: (url: string | URL, init?: RequestInit) => transport.fetch(url, init),
+  };
+});
+
+vi.mock('@/lib/server/ssrf-guard', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/server/ssrf-guard')>();
+  return {
+    ...actual,
+    validateUrlForSSRFWithPolicy: async () => null,
+  };
+});
+
 const config = {
   providerId: 'qwen-tts' as const,
   modelId: 'qwen3-tts-flash',
@@ -31,10 +51,10 @@ describe('Qwen TTS bounded network contract', () => {
     const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(synthesisSignal);
     const downloadTimeout = vi.spyOn(globalThis, 'setTimeout');
     const audio = Uint8Array.from([82, 73, 70, 70]);
-    const fetchMock = vi.fn()
+    const fetchMock = transport.fetch
+      .mockReset()
       .mockResolvedValueOnce(synthesisResponse())
       .mockResolvedValueOnce(new Response(audio, { headers: { 'content-type': 'audio/wav' } }));
-    vi.stubGlobal('fetch', fetchMock);
 
     const result = await generateTTS(config, '我们来认识二十以内的数。');
 
@@ -52,8 +72,7 @@ describe('Qwen TTS bounded network contract', () => {
     const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(controller.signal);
     const timeoutError = new DOMException('offline timeout', 'TimeoutError');
     controller.abort(timeoutError);
-    const fetchMock = vi.fn().mockRejectedValueOnce(timeoutError);
-    vi.stubGlobal('fetch', fetchMock);
+    const fetchMock = transport.fetch.mockReset().mockRejectedValueOnce(timeoutError);
 
     await expect(generateTTS(config, '第一段语音')).rejects.toMatchObject({
       name: 'TTSRequestTimeoutError', provider: 'qwen-tts',
@@ -65,12 +84,12 @@ describe('Qwen TTS bounded network contract', () => {
   it('propagates the audio download deadline after exactly one synthesis and one download', async () => {
     vi.useFakeTimers();
     const timeout = vi.spyOn(AbortSignal, 'timeout').mockReturnValue(new AbortController().signal);
-    const fetchMock = vi.fn()
+    const fetchMock = transport.fetch
+      .mockReset()
       .mockResolvedValueOnce(synthesisResponse())
       .mockImplementationOnce((_url, options: RequestInit) => new Promise((_resolve, reject) => {
         options.signal!.addEventListener('abort', () => reject(options.signal!.reason), { once: true });
       }));
-    vi.stubGlobal('fetch', fetchMock);
 
     const pending = expect(generateTTS(config, '第四段语音')).rejects.toMatchObject({
       name: 'QwenTTSError', httpStatus: 504,

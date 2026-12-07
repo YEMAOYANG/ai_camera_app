@@ -9,6 +9,7 @@ import { useInteractiveIframePool } from '@/lib/store/interactive-iframe-pool';
 import { patchHtmlForIframe } from '@/lib/utils/iframe';
 
 vi.mock('@/lib/contexts/mira-student-runtime-context', () => ({
+  useMiraStudentRuntime: () => false,
   useMiraStudentRuntimeEvents: () => null,
 }));
 vi.mock('@/lib/mira/student-interaction-bridge', () => ({
@@ -104,7 +105,14 @@ describe('responsive host CSS viewport', () => {
     expect(iframe.style.height).toBe('300px');
     expect(iframe.style.transform).toBe('none');
     expect(iframe.parentElement!.style.width).toBe(`${width}px`);
-    expect(fitGenUiViewport(rect, 'responsive')).toEqual({ scale: 1, box: rect });
+    expect(fitGenUiViewport(rect, 'responsive')).toEqual({
+      scale: 1,
+      baseScale: 1,
+      atFloor: false,
+      width: rect.width,
+      height: rect.height,
+      box: rect,
+    });
     expect(iframe.getAttribute('sandbox')).toBe('allow-scripts allow-forms allow-popups');
   });
 

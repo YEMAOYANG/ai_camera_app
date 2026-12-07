@@ -211,10 +211,10 @@ test('legacy file events default off, are private and idempotent, and require no
       stage: { id: 'stage-legacy', name: '课件' },
       scenes: [{ id: 'scene' }],
     };
-    const env = { COURSE_STORAGE_MANIFEST_PATH: path.join(root, 'active-manifest.json') };
-    expect(archiveEventsEnabled({})).toBe(false);
+    const env = { COURSE_STORAGE_MANIFEST_PATH: path.join(root, 'active-manifest.json') } as unknown as NodeJS.ProcessEnv;
+    expect(archiveEventsEnabled({} as unknown as NodeJS.ProcessEnv)).toBe(false);
     expect(await enqueueLegacyClassroomArchive(snapshot, env)).toBeUndefined();
-    const enabled = { ...env, COURSE_STORAGE_ARCHIVE_ENABLED: 'true' };
+    const enabled = { ...env, COURSE_STORAGE_ARCHIVE_ENABLED: 'true' } as unknown as NodeJS.ProcessEnv;
     const filename = await enqueueLegacyClassroomArchive(snapshot, enabled);
     expect(filename).toBeDefined();
     const contents = await fs.readFile(filename!, 'utf8');

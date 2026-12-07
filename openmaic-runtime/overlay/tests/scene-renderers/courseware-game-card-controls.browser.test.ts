@@ -59,7 +59,7 @@ describe.skipIf(process.env.FORMAL_INSPECTION_BROWSER !== '1')('courseware game 
       await frame.locator('html[style*="--mira-widget-scale"]').waitFor({ state: 'attached' });
       const iframe = page.locator('iframe');
       const bounds = await iframe.evaluate(element => ({
-        box: element.getBoundingClientRect().toJSON() as DOMRect, scale: element.getBoundingClientRect().width / element.offsetWidth,
+        box: element.getBoundingClientRect().toJSON() as DOMRect, scale: element.getBoundingClientRect().width / (element as HTMLElement).offsetWidth,
       }));
       for (const target of [next, retry]) {
         const inside = await target.evaluate(element => element.getBoundingClientRect().toJSON() as DOMRect);

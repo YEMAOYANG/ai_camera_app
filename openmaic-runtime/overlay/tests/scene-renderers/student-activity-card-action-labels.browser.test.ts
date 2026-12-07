@@ -78,7 +78,7 @@ async function hitParentChain(page: Page, frame: Frame, button: Locator) {
   while (current !== page.mainFrame()) {
     const viewport = await current.evaluate(() => [innerWidth, innerHeight]);
     const owner = await current.frameElement();
-    const box = await owner.evaluate(node => node.getBoundingClientRect().toJSON());
+    const box = await owner.evaluate(node => (node as Element).getBoundingClientRect().toJSON());
     projected = projected.map(p => ({x:box.left+p.x*box.width/viewport[0],y:box.top+p.y*box.height/viewport[1]}));
     expect(await owner.evaluate((node, points) => points.every(p => document.elementFromPoint(p.x,p.y) === node), projected)).toBe(true);
     await owner.dispose(); current = current.parentFrame()!;

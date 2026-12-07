@@ -5,6 +5,7 @@ import { MIRA_MULTISTATE_INTERACTION_POLICY } from '@/lib/server/mira-formal-int
 const healthRequest = () => new NextRequest('http://runtime.test/api/health');
 
 vi.mock('@/lib/server/provider-config', () => ({
+  getParallelSceneConcurrency: () => 0,
   getServerProviders: () =>
     process.env.DEEPSEEK_API_KEY
       ? { deepseek: { models: ['deepseek-v4-pro', 'deepseek-v4-flash'] } }

@@ -5,6 +5,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { PGlite } from '@electric-sql/pglite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ensureAssetSchema } from '@openmaic/storage/asset/pg';
 import { ensureDocumentSchema, type Queryable } from '@openmaic/storage/document/pg';
 import { ensureAgentSessionSchema } from '@openmaic/storage/agent-session/pg';
 import { ensureStageMetaSchema } from '@/lib/persistence/stage-meta';
@@ -126,7 +127,7 @@ describe('offline locked quiz CLI mode preserves real SQL/store/guard fences', (
     root = await fs.realpath(await fs.mkdtemp(path.join(tmpdir(), 'quiz-locked-review-')));
     db = new PGlite(); await db.waitReady; pool = new Pool(db); env = { pool, dataDir: root }; f = fixture();
     const q: Queryable = { query: <R extends Record<string, unknown>>(text: string, args?: unknown[]) => db.query<R>(text, args) };
-    await ensureDocumentSchema(q); await ensureStageMetaSchema(q); await ensureAgentSessionSchema(q);
+    await ensureDocumentSchema(q); await ensureAssetSchema(q); await ensureStageMetaSchema(q); await ensureAgentSessionSchema(q);
     await db.query('INSERT INTO agent_sessions(id,owner_id,prompt,stage_id,status) VALUES($1,$2,$3,$4,$5)', [sessionId, owner, prompt(), stageId, 'succeeded']);
     store = createOwnerBoundDocumentStore({ pool, ownerId: owner, validateScene: validateAppScene, validateStage: validateAppStage });
     await store.saveDocument({ stage: { id: stageId, name: 'Fixture', createdAt: 1, updatedAt: 1 }, scenes: [], outline: { producerRef: sessionId, outlines: [] } } as never);

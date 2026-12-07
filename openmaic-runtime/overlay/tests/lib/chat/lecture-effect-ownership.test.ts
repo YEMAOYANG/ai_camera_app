@@ -5,7 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useChatSessions } from '@/components/chat/use-chat-sessions';
 import { ActionEngine } from '@/lib/action/engine';
 import { PlaybackEngine } from '@/lib/playback/engine';
-import { runAgentLoop } from '@/lib/chat/agent-loop';
 import { useCanvasStore } from '@/lib/store/canvas';
 import { useStageStore } from '@/lib/store/stage';
 import type { AudioPlayer } from '@/lib/utils/audio-player';
@@ -15,12 +14,12 @@ import type { SessionType } from '@/lib/types/chat';
 
 const translation = vi.hoisted(() => ({ t: (key: string) => key }));
 vi.mock('@/lib/hooks/use-i18n', () => ({ useI18n: () => translation }));
-vi.mock('@/lib/utils/model-config', () => ({ getCurrentModelConfig: () => ({
-  modelId: 'fixture', modelString: 'fixture', apiKey: '', requiresApiKey: false,
-}) }));
-// Only the model/network boundary is simulated. The actual hook, session
+vi.mock('@/lib/model-settings/capabilities', () => ({
+  loadModelCapabilities: async () => ({}),
+  classroomChatUsable: () => true,
+}));
+// Only the /api/chat/pi SSE boundary is simulated. The actual hook, session
 // callbacks, StreamBuffer queue and ActionEngine remain in this regression.
-vi.mock('@/lib/chat/agent-loop', () => ({ runAgentLoop: vi.fn() }));
 
 let root: Root;
 let chat: ReturnType<typeof useChatSessions>;
@@ -34,7 +33,6 @@ const speech = (id: string): Action => ({ id, type: 'speech', text: id, audioId:
 
 beforeEach(async () => {
   vi.useFakeTimers();
-  vi.stubEnv('NEXT_PUBLIC_PI_CHAT_ENABLED', 'false');
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   vi.stubGlobal('fetch', vi.fn(() => { throw new Error('No network in lecture ownership regression'); }));
   store = useStageStore.getState();
@@ -101,13 +99,25 @@ describe('lecture chat mirrors own no stage effects', () => {
       await act(async () => { chat.addLectureMessage(lectureId,effect('spotlight','lecture'),0); });
       await advance(90);
       const execute = vi.spyOn(ActionEngine.prototype, 'execute');
-      vi.mocked(runAgentLoop).mockImplementationOnce(async (_request, consumer) => {
-        consumer.onEvent({ type:'agent_start',data:{ messageId:'live-message',agentId:'default-1',agentName:'Teacher' } });
-        consumer.onEvent({ type:'action',data:{ messageId:'live-message',agentId:'default-1',
-          actionId:'live-focus',actionName:'spotlight',params:{elementId:'live'} } });
-        consumer.onEvent({ type:'done',data:{totalActions:1,totalAgents:1,cueUserReceived:true} });
-        await consumer.onIterationEnd();
-        return {reason:'cue_user',turnCount:1};
+      const ssePayload = [
+        { type: 'agent_start', data: { messageId: 'live-message', agentId: 'default-1', agentName: 'Teacher' } },
+        { type: 'action', data: { messageId: 'live-message', agentId: 'default-1',
+          actionId: 'live-focus', actionName: 'spotlight', params: { elementId: 'live' } } },
+        { type: 'done', data: { totalActions: 1, totalAgents: 1, cueUserReceived: true } },
+      ].map((event) => `data: ${JSON.stringify(event)}\n\n`).join('');
+      vi.mocked(fetch).mockImplementationOnce(async (input) => {
+        if (String(input) !== '/api/chat/pi') throw new Error('Unexpected fetch: ' + String(input));
+        const encoder = new TextEncoder();
+        const stream = new ReadableStream<Uint8Array>({
+          start(controller) {
+            controller.enqueue(encoder.encode(ssePayload));
+            controller.close();
+          },
+        });
+        return new Response(stream, {
+          status: 200,
+          headers: { 'Content-Type': 'text/event-stream' },
+        });
       });
       let liveId = '';
       await act(async () => { liveId = await chat.createSession(type,'Live'); });

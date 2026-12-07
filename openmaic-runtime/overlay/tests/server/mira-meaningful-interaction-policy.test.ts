@@ -135,6 +135,6 @@ describe('meaningful textbook interaction source and context', () => {
         sceneType: 'interactive',
         phase: 'content',
       }).contextSha256,
-    ).toBe('5a52f21c5903949753cb67b1959a6f9d627faca40bf11bd087be3d2492741f12');
+    ).toBe('ce511ff36462925733f62e66cd6f20ecdf6fd02f953f3694d671d9e4b166768a');
   });
 });

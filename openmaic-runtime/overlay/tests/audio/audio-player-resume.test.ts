@@ -22,6 +22,7 @@ class TestAudio extends EventTarget {
   volume = 1;
   defaultPlaybackRate = 1;
   playbackRate = 1;
+  onended: ((event: Event) => void) | null = null;
   constructor() {
     super();
     media.push(this);
@@ -41,7 +42,9 @@ class TestAudio extends EventTarget {
     this.paused = true;
     this.ended = true;
     this.currentTime = this.duration;
-    this.dispatchEvent(new Event("ended"));
+    const event = new Event("ended");
+    this.onended?.(event);
+    this.dispatchEvent(event);
   }
 }
 function player() {
@@ -140,7 +143,8 @@ describe("AudioPlayer resumed narration completion ownership", () => {
       "first",
       "next",
     ]);
-    await vi.waitFor(() => expect(media).toHaveLength(2));
+    await vi.waitFor(() => expect(media[0].play).toHaveBeenCalledTimes(3));
+    expect(media).toHaveLength(1);
   });
 
   it("keeps repeated pauses on the same owned element resumable", async () => {
@@ -161,7 +165,9 @@ describe("AudioPlayer resumed narration completion ownership", () => {
     const instance = player();
     const ended = vi.fn();
     instance.onEnded(ended);
-    await instance.play("first");
+    const runtime =
+      "/mira/runtime-audio/formal_audio_asset_" + "a".repeat(48);
+    await instance.play("first", runtime);
     instance.pause();
     await instance.resume();
     const old = media[0];

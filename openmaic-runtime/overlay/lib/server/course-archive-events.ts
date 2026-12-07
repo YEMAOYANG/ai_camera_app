@@ -23,7 +23,9 @@ export async function parkCourseArchiveSettlement(
   return true;
 }
 
-export function archiveEventsEnabled(env: NodeJS.ProcessEnv = process.env): boolean {
+export function archiveEventsEnabled(
+  env: Record<string, string | undefined> = process.env,
+): boolean {
   return ['1', 'true'].includes(env.COURSE_STORAGE_ARCHIVE_ENABLED?.trim().toLowerCase() ?? '');
 }
 
@@ -91,6 +93,14 @@ export async function enqueueSucceededStageArchives(
   // create_stage receipts, plus the persisted producerRef when the UI receipt
   // was interrupted. Existing-course editing may use its owned stage target.
   // One SELECT snapshots rows/revisions under one PostgreSQL statement view.
+  const hasStageMeta =
+    (
+      await transaction.query<{ present: boolean }>(
+        `SELECT to_regclass('stage_meta') IS NOT NULL AS present`,
+      )
+    ).rows[0]?.present === true;
+  const ownerJoin = hasStageMeta ? 'JOIN stage_meta meta ON meta.stage_id=stage.id' : '';
+  const ownerFilter = hasStageMeta ? 'meta.owner_id=$2' : 'stage.owner_id=$2';
   const result = await transaction.query<SnapshotRow>(
     `WITH candidates AS (
     SELECT data->>'stageId' AS id FROM agent_session_events
@@ -103,9 +113,10 @@ export async function enqueueSucceededStageArchives(
         FROM document_scenes scene WHERE scene.stage_id=stage.id),'[]'::jsonb) AS scenes
     FROM document_stages stage
     JOIN candidates ON candidates.id=stage.id
+    ${ownerJoin}
     JOIN document_stage_revision revision ON revision.stage_id=stage.id
     LEFT JOIN document_outlines outline ON outline.stage_id=stage.id
-    WHERE stage.owner_id=$2 AND stage.data->>'id'=stage.id ORDER BY stage.id`,
+    WHERE ${ownerFilter} AND stage.data->>'id'=stage.id ORDER BY stage.id`,
     [session.id, session.ownerId],
   );
   for (const row of result.rows) {
@@ -144,7 +155,7 @@ export async function enqueueSucceededStageArchives(
 
 export async function enqueueLegacyClassroomArchive(
   snapshot: { id: string; stage: unknown; scenes: unknown[] },
-  env: NodeJS.ProcessEnv = process.env,
+  env: Record<string, string | undefined> = process.env,
 ): Promise<string | undefined> {
   if (!archiveEventsEnabled(env)) return undefined;
   const manifest = env.COURSE_STORAGE_MANIFEST_PATH?.trim();

@@ -92,12 +92,14 @@ describe('formal server-selected Skills v2', () => {
 
   it('accounts for the complete installed builtin catalog and its actual preconditions', async () => {
     const installed = await listSkills();
+    // Upstream v1.6.1 added two built-in skills outside the frozen v1-23 cross-language registry.
+    const V161_UNREGISTERED_BUILTINS = ['fact-check', 'zone-of-proximal-development'] as const;
     expect(
       installed
         .filter((skill) => skill.source === 'builtin')
         .map((skill) => skill.id)
         .sort(),
-    ).toEqual([...MIRA_FORMAL_BUILTIN_SKILL_IDS].sort());
+    ).toEqual([...MIRA_FORMAL_BUILTIN_SKILL_IDS, ...V161_UNREGISTERED_BUILTINS].sort());
     const plan = selectMiraFormalSkills(input());
     expect(plan.primaryMethod).toBe('feynman-learning');
     expect(plan.decisions.find((entry) => entry.skillId === 'workshop-style')?.reasonCode).toBe(
@@ -309,7 +311,7 @@ describe('formal server-selected Skills v2', () => {
     expect(
       composeMiraFormalSceneSkillContext(v1, { sceneType: 'interactive', phase: 'content' })
         .contextSha256,
-    ).toBe('6d428dfbdef4bb7e4f229952d932bae48fba5bf487aa4f133c5527a0a60c68d6');
+    ).toBe('ce511ff36462925733f62e66cd6f20ecdf6fd02f953f3694d671d9e4b166768a');
     expect(isMiraAdaptiveSkillCreationPolicy(MIRA_PROFESSIONAL_CREATION_POLICY)).toBe(true);
     expect(MIRA_PROFESSIONAL_CREATION_POLICY.skillOrchestration).toEqual(
       MIRA_ADAPTIVE_SKILL_ORCHESTRATION_POLICY,

@@ -11,6 +11,7 @@ import {
 } from "@/lib/mira/page-narration";
 
 vi.mock("@/lib/contexts/mira-student-runtime-context", () => ({
+  useMiraStudentRuntime: () => false,
   useMiraStudentRuntimeEvents: () => null,
 }));
 vi.mock("@/lib/mira/student-interaction-bridge", () => ({

@@ -11,6 +11,11 @@ vi.mock('@/lib/server/mira-sample-deterministic-classroom', async (importOrigina
   ...(await importOriginal<typeof import('@/lib/server/mira-sample-deterministic-classroom')>()),
   generateMiraSampleDeterministicClassroom: generateChildArtifact,
 }));
+vi.mock('@/lib/persistence/server-provider', () => ({
+  getServerPersistenceProvider: async () => ({
+    pool: { query: async () => ({ rows: [] }) },
+  }),
+}));
 
 const ORIGINAL_CWD = process.cwd();
 const SOURCE_JOB_ID = 'uKQl3vMr4d';

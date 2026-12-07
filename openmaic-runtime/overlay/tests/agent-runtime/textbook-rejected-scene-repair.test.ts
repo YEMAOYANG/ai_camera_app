@@ -5,6 +5,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { PGlite } from '@electric-sql/pglite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { ensureAssetSchema } from '@openmaic/storage/asset/pg';
 import { ensureDocumentSchema, type Queryable } from '@openmaic/storage/document/pg';
 import { ensureAgentSessionSchema } from '@openmaic/storage/agent-session/pg';
 import { ensureStageMetaSchema } from '@/lib/persistence/stage-meta';
@@ -14,6 +15,7 @@ import { archiveRejectedTextbookScene } from '@/lib/server/mira-textbook-rejecte
 import { createTextbookAuthoringGuard, textbookCanonical, textbookDigest, type FrozenTextbookContract } from '@/lib/server/mira-textbook-scene-contract';
 import { prepareMissingLockedQuiz, runMissingLockedQuiz, type MissingLockedQuizInput, prepareRejectedCurrentHtmlPreserveSpeechRepair, runRejectedCurrentHtmlPreserveSpeechRepair, type CurrentHtmlPreserveSpeechRepairInput, prepareRejectedCurrentSlideRepair, runRejectedCurrentSlideRepair, type CurrentSlideRepairInput, prepareRejectedSceneRepair, runRejectedSceneRepair, prepareSavedSceneRepair, runSavedSceneRepair, prepareRejectedQuizRepair, runRejectedQuizRepair, prepareRejectedSlideRepair, runRejectedSlideRepair, prepareSavedSlideSpotlightRepair, runSavedSlideSpotlightRepair, prepareSavedSlideStaticRepair, runSavedSlideStaticRepair, type SavedSlideStaticRepairInput, type SavedSlideSpotlightRepairInput, type SlideRepairInput, type QuizRepairInput, type RepairInput, type SavedSceneRepairInput, prepareRejectedQuizPicturesRepair, runRejectedQuizPicturesRepair, type QuizPicturesRepairInput } from '@/lib/server/mira-textbook-rejected-scene-repair';
 import type { CourseStore } from '@/lib/server/agent-runtime/course-tools';
+import type { Scene } from '@/lib/types/stage';
 import frozenFixture from '../fixtures/textbook-scene-contract.v1.json';
 
 
@@ -300,7 +302,7 @@ beforeEach(async () => {
   root = await fs.realpath(await fs.mkdtemp(path.join(tmpdir(), 'rejected-repair-')));
   db = new PGlite(); await db.waitReady; pool = new Pool(db); env = { pool, dataDir: root };
   const schemaQuery: Queryable = { query: <R extends Record<string, unknown>>(text: string, args?: unknown[]) => db.query<R>(text, args) };
-  await ensureDocumentSchema(schemaQuery); await ensureStageMetaSchema(schemaQuery); await ensureAgentSessionSchema(schemaQuery);
+  await ensureDocumentSchema(schemaQuery); await ensureAssetSchema(schemaQuery); await ensureStageMetaSchema(schemaQuery); await ensureAgentSessionSchema(schemaQuery);
   frozen = structuredClone(frozenFixture) as FrozenTextbookContract;
   frozen.contract.pagePlan = [{ page: 1, title: '观察', type: 'interactive', widgetType: 'simulation', move: '看图并点选', cueSpeech: [{ cueId: 'intro', text: '看图，听老师说。' }] }];
   frozen.contract.lockedAssessments = []; frozen.sha256 = textbookDigest(frozen.contract);
@@ -909,7 +911,7 @@ describe('saved slide static text/geometry/source repair', () => {
     prior = { ...scene, content: { ...scene.content, html: await fs.readFile(input.revisedHtmlPath, 'utf8') } }; await guarded.putScene(stageId, prior);
     await guard.context({ stageId, order: 2, type: 'slide', title: '慢慢听', media: [{ src, assetKey: 'picture' }] });
     const text = (id: string, top: number, content: string) => ({ id, type: 'text', left: 60, top, width: 880, height: 49, rotate: 0, content, defaultColor: '#333333', defaultFontName: 'Microsoft YaHei' });
-    savedSlide = { id: 'scene-static', stageId, order: 2, title: '慢慢听', type: 'slide', createdAt: 12, updatedAt: 19, content: { type: 'slide', canvas: { id: 'canvas-static', viewportSize: 1000, viewportRatio: 0.5625, theme: { backgroundColor: '#ffffff', themeColors: ['#153f50'], fontColor: '#153f50', fontName: 'sans-serif' }, elements: [text('subtitle', 50, '<p style="font-size:18px;text-align:center">实现说明</p>'), { id: 'picture', type: 'image', left: 60, top: 170, width: 300, height: 300, rotate: 0, fixedRatio: true, src }, text('source', 510, '<p><details style="pointer-events:auto"><summary>来源</summary>原教材</details></p>')] } }, actions: [{ id: 'speech-start', type: 'speech', text: '我们先慢慢听，不比速度。' }, ...['四','十','十四','四十'].map((text, i) => ({ id: 'speech-' + ['four','ten','fourteen','forty'][i], type: 'speech', text: '先听这个词，老师读' + text + '。' }))] };
+    savedSlide = { id: 'scene-static', stageId, order: 2, title: '慢慢听', type: 'slide', createdAt: 12, updatedAt: 19, content: { type: 'slide', canvas: { id: 'canvas-static', viewportSize: 1000, viewportRatio: 0.5625, theme: { backgroundColor: '#ffffff', themeColors: ['#153f50'], fontColor: '#153f50', fontName: 'sans-serif' }, elements: [text('subtitle', 50, '<p style="font-size:18px;text-align:center">实现说明</p>'), { id: 'picture', type: 'image', left: 60, top: 170, width: 300, height: 300, rotate: 0, fixedRatio: true, src }, text('source', 510, '<details style="pointer-events:auto"><summary>来源</summary>原教材</details>')] } }, actions: [{ id: 'speech-start', type: 'speech', text: '我们先慢慢听，不比速度。' }, ...['四','十','十四','四十'].map((text, i) => ({ id: 'speech-' + ['four','ten','fourteen','forty'][i], type: 'speech', text: '先听这个词，老师读' + text + '。' }))] };
     await guarded.putScene(stageId, savedSlide); await fs.rm(path.join(root, 'textbook-rejected-scenes'), { recursive: true });
     staticInput = { jobDir: input.jobDir, stageId, sceneId: savedSlide.id, originalScenePath: path.join(root, 'saved-static.json'), originalSceneFileSha256: '', originalSceneSha256: '', staticEditsPath: path.join(root, 'static-edits.json'), staticEditsSha256: '' };
     await writeOriginal(savedSlide); await writeEdits(edits()); ledger = await readLedger();
@@ -1705,7 +1707,7 @@ describe('current rejected HTML repair preserving exact speech and cues', () => 
     await expect(fs.stat(repairDir(plan))).rejects.toMatchObject({ code: 'ENOENT' });
     const receipt = await runRejectedCurrentHtmlPreserveSpeechRepair(plan, plan.sha256, env), after = (await document())!;
     expect(after.scenes[0]).toEqual({ ...rejected, content: { ...rejected.content, html: goodHtml } });
-    expect(after.scenes[0].actions).toEqual(rejected.actions); expect(after.scenes[1]).toEqual(later);
+    expect((after.scenes[0] as Scene).actions).toEqual(rejected.actions); expect(after.scenes[1]).toEqual(later);
     expect(after.stage).toEqual(before.stage); expect(after.outline).toEqual(before.outline);
     expect((await readLedger()).scenes[1]).toEqual(JSON.parse(ledgerBytes.toString()).scenes[0]);
     expect(receipt.schemaVersion).toBe('mira.textbook.rejected-current-html-preserve-speech-repair-receipt.v1');
@@ -1961,8 +1963,8 @@ describe('missing frozen quiz with first local deterministic PNG bindings', () =
     await expect(fs.stat(directory(plan))).rejects.toMatchObject({ code: 'ENOENT' });
     const result = await runMissingLockedQuiz(plan, plan.sha256, env), after = (await document())!;
     expect(after.scenes[0]).toEqual(before.scenes[0]); expect(after.stage).toEqual(before.stage); expect(after.outline).toEqual(before.outline);
-    expect(after.scenes[1].order).toBe(2); expect(after.scenes[1].actions).toMatchObject([{ type: 'speech', text: frozen.contract.lockedAssessments[0].question }]);
-    expect((after.scenes[1].content as { questions: unknown[] }).questions[0]).toMatchObject({ id: 'q-one', answer: ['B'], points: 10, question: frozen.contract.lockedAssessments[0].question });
+    expect(after.scenes[1].order).toBe(2); expect((after.scenes[1] as Scene).actions).toMatchObject([{ type: 'speech', text: frozen.contract.lockedAssessments[0].question }]);
+    expect(((after.scenes[1] as Scene).content as { questions: unknown[] }).questions[0]).toMatchObject({ id: 'q-one', answer: ['B'], points: 10, question: frozen.contract.lockedAssessments[0].question });
     const ledger = await readLedger();
     expect(ledger.bindingHistory).toEqual(beforeLedger.bindingHistory);
     expect(ledger.assetBindings.slice(1)).toMatchObject(request.assets.map(a => ({ ...a, bindingVersion: 1 })));

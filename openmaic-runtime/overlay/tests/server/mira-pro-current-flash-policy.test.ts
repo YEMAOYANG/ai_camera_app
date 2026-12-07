@@ -2,7 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { getMiraProfessionalModelRuntimePolicy, getMiraVerifierModelId, getStageRoute,
   MIRA_PRO_CURRENT_FLASH_MODEL_POLICY_ID as ID } from '@/lib/server/model-routes';
 import { getMiraFormalGenerationRuntimePolicy, MIRA_FORMAL_GENERATION_POLICY,
-  MIRA_PRO_CURRENT_FLASH_PROFESSIONAL_CREATION_POLICY, MIRA_PRO_CURRENT_FLASH_3D_PROFESSIONAL_CREATION_POLICY,
+  MIRA_QWEN3_PRO_CURRENT_FLASH_PROFESSIONAL_CREATION_POLICY,
+  MIRA_QWEN3_PRO_CURRENT_FLASH_3D_PROFESSIONAL_CREATION_POLICY,
+  MIRA_PRO_CURRENT_FLASH_3D_PROFESSIONAL_CREATION_POLICY,
   isExactMiraProfessionalCreationPolicy } from '@/lib/server/mira-formal-generation-policy';
 import { getMiraFormalProviderReadinessPolicy, MIRA_FORMAL_PROVIDER_READINESS_POLICY } from '@/lib/server/mira-formal-provider-readiness';
 import { formalQualityVerifierModel } from '@/lib/server/mira-formal-teaching-quality';
@@ -26,11 +28,12 @@ describe('Pro creation with current Flash verification frozen policy', () => {
   it('only adds a model identity to existing creation semantics and keeps default frozen', () => {
     vi.stubEnv('MIRA_OPENMAIC_STRUCTURED_SCENE_POLICY', ID);
     const generation=getMiraFormalGenerationRuntimePolicy();
-    expect(generation.professionalCreation).toEqual(MIRA_PRO_CURRENT_FLASH_PROFESSIONAL_CREATION_POLICY);
-    const {modelPolicyId,...unchanged}=MIRA_PRO_CURRENT_FLASH_PROFESSIONAL_CREATION_POLICY;
+    expect(generation.professionalCreation).toEqual(MIRA_QWEN3_PRO_CURRENT_FLASH_PROFESSIONAL_CREATION_POLICY);
+    const {modelPolicyId,...unchanged}=MIRA_QWEN3_PRO_CURRENT_FLASH_PROFESSIONAL_CREATION_POLICY;
     expect(modelPolicyId).toBe(ID);expect(unchanged).toEqual(MIRA_FORMAL_GENERATION_POLICY.professionalCreation);
     expect(generation.professionalCreation).not.toHaveProperty('sceneLearningPolicy');
     expect(isExactMiraProfessionalCreationPolicy(MIRA_PRO_CURRENT_FLASH_3D_PROFESSIONAL_CREATION_POLICY)).toBe(true);
+    expect(isExactMiraProfessionalCreationPolicy(MIRA_QWEN3_PRO_CURRENT_FLASH_3D_PROFESSIONAL_CREATION_POLICY)).toBe(true);
     expect(isExactMiraProfessionalCreationPolicy({...generation.professionalCreation,sceneLearningPolicy:{enforced:true}})).toBe(false);
     delete process.env.MIRA_OPENMAIC_STRUCTURED_SCENE_POLICY;
     expect(getMiraFormalGenerationRuntimePolicy()).toBe(MIRA_FORMAL_GENERATION_POLICY);

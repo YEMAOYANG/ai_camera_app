@@ -8,7 +8,7 @@ import { validateScene } from '@openmaic/dsl';
 import { PgDocumentStore, type Queryable } from '@openmaic/storage/document/pg';
 import { validateAppStage } from '@/lib/document-store/validators';
 import { createOwnerBoundDocumentStore, type TransactionSource } from '@/lib/persistence/owner-bound-document-store';
-import { resolveRequestOwnerId } from './agent-runtime/owner';
+import { resolveRequestOwner } from './identity/resolve';
 import type { CourseDocument, CourseStore } from './agent-runtime/course-tools';
 import { assertTextbookScene, textbookCanonical, textbookDigest, textbookContractFromFrozenFile, textbookContractFromPrompt } from './mira-textbook-scene-contract';
 
@@ -94,8 +94,11 @@ async function inputs(input: AssetRevisionInput, env: AssetRevisionEnvironment) 
   const cookies = (await read(path.join(job, 'owner.cookies'))).toString();
   const owners = cookies.split(/\r?\n/).map(l => l.replace(/^#HttpOnly_/, '')).filter(l => l && !l.startsWith('#')).map(l => l.split('\t')).filter(p => p.length === 7 && p[5] === 'anonymous_id').map(p => p[6]);
   check(owners.length === 1 && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(owners[0]), 'OWNER_COOKIE');
-  const headers = new Headers(), ownerId = resolveRequestOwnerId({ headers: new Headers({ cookie: `anonymous_id=${owners[0]}` }) }, headers);
-  check(!headers.has('set-cookie'), 'OWNER_COOKIE');
+  const ownerOutcome = await resolveRequestOwner({ headers: new Headers({ cookie: `anonymous_id=${owners[0]}` }) });
+  if (!ownerOutcome.ok || ownerOutcome.principal.assurance === 'minted') {
+    throw new Error('TEXTBOOK_ASSET_REVISION_OWNER_COOKIE');
+  }
+  const ownerId = ownerOutcome.principal.ownerId;
   const ownerFingerprint = hash(owners[0]);
   const state = JSON.parse((await read(path.join(job, 'state.json'))).toString());
   const dispatch = JSON.parse((await read(path.join(job, 'dispatch.json'))).toString());

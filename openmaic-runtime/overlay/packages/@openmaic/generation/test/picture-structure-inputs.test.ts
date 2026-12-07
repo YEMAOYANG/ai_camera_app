@@ -15,6 +15,7 @@ describe('explicit picture-led diagram routing', () => {
       title: outline.title, diagramType: 'flowchart', description: outline.description,
       keyPoints: outline.keyPoints.join('\n'), nodeCount: 0, prescribedNodes: [],
       hasNodeCount: false, hasPrescribedNodes: false, languageDirective: '',
+      additionalRequirements: '- Concept: shape',
     }));
   });
   it('uses both dedicated templates without unresolved placeholders or mandatory workflow nodes', async () => {

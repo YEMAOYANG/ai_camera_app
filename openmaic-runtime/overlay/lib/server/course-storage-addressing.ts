@@ -1,7 +1,7 @@
 /** Storage addressing stays in the private server environment. */
 export function courseStorageForcePathStyle(
   storage: { endpoint: string; bucket: string; region: string },
-  environment: NodeJS.ProcessEnv = process.env,
+  environment: Record<string, string | undefined> = process.env,
 ): boolean {
   const provider = environment.COURSE_STORAGE_PROVIDER?.trim() || 's3-compatible';
   const style = environment.COURSE_STORAGE_ADDRESSING_STYLE?.trim() ||

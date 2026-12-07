@@ -52,7 +52,7 @@ function lesson(
   const pool = useInteractiveIframePool.getState();
   pool.configureClassroom(classroomId, []);
   pool.mount(sceneId, { srcDoc: '<script>/* fixture */</script>' });
-  const documentGeneration = useInteractiveIframePool.getState().entries[sceneId].documentGeneration;
+  const documentGeneration = useInteractiveIframePool.getState().entries[sceneId].documentGeneration!;
   const lease = { classroomId, sceneId, documentGeneration, frame, target };
   useWidgetIframeStore.getState().registerReadyIframe(lease, true);
 

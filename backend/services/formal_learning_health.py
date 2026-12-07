@@ -20,13 +20,13 @@ FORMAL_EVENT_SCHEMA = "mira.openmaic.student-runtime-event.v1"
 FORMAL_EVENT_RECEIPT_SCHEMA = (
     "mira.openmaic.student-runtime-event-receipt.v1"
 )
-RUNTIME_UPSTREAM_VERSION = "1.0.0"
-RUNTIME_UPSTREAM_COMMIT = "aa2bfb3c1d406c47100c6744d90e788abdf1f6d5"
+RUNTIME_UPSTREAM_VERSION = "1.6.1"
+RUNTIME_UPSTREAM_COMMIT = "0ec55e460d43a5d01d46735962ba140c31c108e2"
 # Deployment pins must match openmaic-runtime/upstream.lock.json.
 RUNTIME_PATCH_COUNT = 6
 RUNTIME_LATEST_PATCH = "0006-mira-upstream-test-adjustments.patch"
 RUNTIME_LATEST_PATCH_SHA256 = (
-    "cb3dc009d5a6f31cc0bea2ebf8ccdbfa9c380295441b53a3f3a9abf90d26c40d"
+    "d765ce1a820b430ead7d7ad66f8c5dbcf9d351551c98011fe3d7bcaf326cc2db"
 )
 
 

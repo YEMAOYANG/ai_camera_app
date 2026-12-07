@@ -32,8 +32,10 @@ export {
 export { newAssetId, toAssetId, type AssetId } from './asset/id.js';
 export {
   ASSET_DESCRIPTOR_MEDIA_TYPE,
+  AssetImmutableError,
   AssetNotFoundError,
   AssetQuotaExceededError,
+  AssetRootedError,
   DEFAULT_RENDERABLE_TYPES,
   EXCLUDED_RENDERABLE_TYPES,
   type AssetBytes,
@@ -63,10 +65,13 @@ export type {
   StageFreshnessManifest,
   StageFreshnessManifestStore,
 } from './document/types.js';
+export { StorageBusyError, isStorageBusyError } from './store-errors.js';
 export {
   DocumentFolderLimitError,
   DocumentNotFoundError,
   DocumentVersionError,
+  DocumentWriteRefusedError,
+  isDocumentWriteRefusedError,
 } from './document/types.js';
 export { BrowserDocumentStore, type BrowserDocumentStoreOptions } from './document/browser.js';
 export {
@@ -75,6 +80,7 @@ export {
   type HttpDocumentHeadersContext,
   type HttpDocumentHeadersHook,
   type HttpDocumentStoreOptions,
+  type HttpDocumentWriteOptions,
 } from './document/http.js';
 
 export type {
@@ -84,7 +90,11 @@ export type {
   RuntimeAppendOptions,
   RuntimeTailOptions,
 } from './runtime/types.js';
-export { RuntimeAppendConflictError } from './runtime/types.js';
+export {
+  RuntimeAppendConflictError,
+  RuntimeSessionExistsError,
+  RuntimeStageNotFoundError,
+} from './runtime/types.js';
 export { BrowserRuntimeStore, type BrowserRuntimeStoreOptions } from './runtime/browser.js';
 
 export type { AssetRef, AssetMeta, BinaryBlob, StorageProvider } from '@openmaic/dsl';

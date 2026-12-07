@@ -13,6 +13,11 @@ vi.mock('@/lib/server/classroom-storage', () => ({
   isValidClassroomId: (id: string) => /^[a-zA-Z0-9_-]+$/.test(id),
 }));
 vi.mock('@/lib/logger', () => ({ createLogger: () => ({ error: vi.fn() }) }));
+vi.mock('@/lib/persistence/server-provider', () => ({
+  getServerPersistenceProvider: async () => ({
+    pool: { query: async () => ({ rows: [] }) },
+  }),
+}));
 import { GET } from '@/app/api/classroom-media/[classroomId]/[...path]/route';
 
 describe('single classroom media byte range', () => {
@@ -68,7 +73,7 @@ describe('single classroom media byte range', () => {
     expect(response.headers.get('Accept-Ranges')).toBe('bytes');
     expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
     expect(response.headers.get('Content-Type')).toBe('video/mp4');
-    expect(response.headers.get('Cache-Control')).toBe('public, max-age=86400, immutable');
+    expect(response.headers.get('Cache-Control')).toBe('private, max-age=300, must-revalidate');
     expect(Buffer.from(await response.arrayBuffer())).toEqual(
       bytes.subarray(Number(start), Number(end) + 1),
     );

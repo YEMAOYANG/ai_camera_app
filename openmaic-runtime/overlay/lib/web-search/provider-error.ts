@@ -11,9 +11,10 @@ export class WebSearchProviderError extends Error {
     readonly bodySummary: 'html_omitted' | 'json_omitted' | 'body_omitted' | 'cooldown',
     readonly provider: 'brave' | 'baidu' = 'brave',
     readonly providerCode?: string,
+    hint?: string,
   ) {
     super(
-      `${code} provider=${provider} status=${status} retry_after_ms=${Math.ceil(retryAfterMs)} body=${bodySummary}${providerCode && /^[A-Za-z0-9_.-]{1,48}$/.test(providerCode) ? ` api_code=${providerCode}` : ''}`,
+      `${code} provider=${provider} status=${status} retry_after_ms=${Math.ceil(retryAfterMs)} body=${bodySummary}${providerCode && /^[A-Za-z0-9_.-]{1,48}$/.test(providerCode) ? ` api_code=${providerCode}` : ''}${hint ? ` (${hint})` : ''}`,
     );
     this.name = 'WebSearchProviderError';
   }
@@ -22,14 +23,22 @@ export class WebSearchProviderError extends Error {
 export async function braveResponseError(
   response: Response,
   retryAfterMs: number,
+  mode: 'api' | 'scrape' = 'scrape',
 ): Promise<WebSearchProviderError> {
-  return webSearchResponseError(response, retryAfterMs, 'brave');
+  const hint =
+    response.status === 429
+      ? mode === 'api'
+        ? 'Brave API rate-limited by plan limit'
+        : 'Brave Search rate-limited; configure a Brave Search API key'
+      : undefined;
+  return webSearchResponseError(response, retryAfterMs, 'brave', hint);
 }
 
 export async function webSearchResponseError(
   response: Response,
   retryAfterMs: number,
   provider: 'brave' | 'baidu',
+  hint?: string,
 ): Promise<WebSearchProviderError> {
   const type = response.headers.get('content-type') ?? '';
   const summary = /html/i.test(type)
@@ -46,6 +55,8 @@ export async function webSearchResponseError(
     retryAfterMs,
     summary,
     provider,
+    undefined,
+    hint,
   );
 }
 

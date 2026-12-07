@@ -87,7 +87,13 @@ describe('ordinary embedded student game layout', () => {
 
   it('enables compact chrome only for a certified student game outside presentation', () => {
     expect(chrome).toMatch(
-      /data-mira-compact-student-game=\{\s*!isPresenting && studentActivityControlsKey\(studentMode, stage, currentScene\) \? '' : undefined\s*\}/,
+      /const certifiedStudentGame = Boolean\(studentActivityControlsKey\(studentMode, stage, currentScene\)\);/,
+    );
+    expect(chrome).toMatch(
+      /const compactStudentActivity = certifiedStudentGame \|\| guidedStudentActivity;/,
+    );
+    expect(chrome).toMatch(
+      /data-mira-compact-student-game=\{\s*!isPresenting && compactStudentActivity \? '' : undefined\s*\}/,
     );
     expect(studentActivityControlsKey(true, stage, gameFor('shutterScout'))).toBeDefined();
     expect(studentActivityControlsKey(false, stage, game)).toBeUndefined();
@@ -589,6 +595,8 @@ describe('real renderer and host use the same delivered scene', () => {
 
   async function setup(scene: Scene) {
     vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+    vi.stubGlobal('requestAnimationFrame', () => 0);
+    vi.stubGlobal('cancelAnimationFrame', () => {});
     vi.stubGlobal('innerWidth', 640);
     vi.stubGlobal('innerHeight', 360);
     let compact = true;

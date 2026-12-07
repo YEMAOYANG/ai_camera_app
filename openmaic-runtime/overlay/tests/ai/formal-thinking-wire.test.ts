@@ -7,7 +7,8 @@ const endpoint = vi.hoisted(() => ({ value: 'https://thinking-wire.invalid/v1' }
 // Keep routing, model construction, generation callbacks and the AI SDK real.
 // Only credentials and the final HTTP transport are replaced; no local config
 // file or real Provider endpoint is read/called by these regressions.
-vi.mock('@/lib/server/provider-config', () => ({
+vi.mock('@/lib/server/provider-config', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/server/provider-config')>()),
   isServerConfiguredProvider: () => true,
   resolveApiKey: () => 'offline-fixture-key',
   resolveBaseUrl: () => endpoint.value,
@@ -163,7 +164,9 @@ describe('formal thinking policy at the actual SDK HTTP boundary', () => {
     );
     const results = await Promise.all([
       ...stages.map((stage, index) =>
-        (index % 2 ? first : second).createGenerationAiCallFactory()(stage)('system', stage),
+        (index % 2 ? first : second).createGenerationAiCallFactory()(
+          stage as Parameters<ReturnType<typeof first.createGenerationAiCallFactory>>[0],
+        )('system', stage),
       ),
       stream.text,
     ]);
@@ -196,8 +199,12 @@ describe('formal thinking policy at the actual SDK HTTP boundary', () => {
     await instance.createGenerationAiCallFactory()('scene-content:slide')('system', 'formal');
     const plain = await instance.resolveModel({ stage: 'chat-adapter' });
     await instance.callLLM({ model: plain.model, prompt: 'plain', maxRetries: 0 }, 'plain');
+    expect(instance.thinkingContext.getStore()).toBeUndefined();
     expect(bodies[0].thinking).toEqual({ type: 'disabled' });
-    expect(bodies[1]).not.toHaveProperty('thinking');
+    // Preserved-reasoning providers explicitly emit their catalog default (`enabled`)
+    // when no per-request thinking policy is active, confirming the earlier `disabled`
+    // policy did not leak into the subsequent call.
+    expect(bodies[1].thinking).toEqual({ type: 'enabled' });
   });
   it('uses Bailian dated models and thinking flags at every real formal SDK boundary', async () => {
     endpoint.value = 'https://dashscope.aliyuncs.com/compatible-mode/v1';
@@ -217,7 +224,11 @@ describe('formal thinking policy at the actual SDK HTTP boundary', () => {
       'mira-courseware-verifier',
       'web-search-query-rewrite',
     ] as const) {
-      expect(await llm.createGenerationAiCallFactory()(stage)('system', stage)).toBe('ok');
+      expect(
+        await llm.createGenerationAiCallFactory()(
+          stage as Parameters<ReturnType<typeof llm.createGenerationAiCallFactory>>[0],
+        )('system', stage),
+      ).toBe('ok');
     }
     const driver = await llm.resolveModel({ stage: 'maic-agent-driver' });
     expect(

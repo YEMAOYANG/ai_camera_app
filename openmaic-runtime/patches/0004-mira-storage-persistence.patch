@@ -1,11 +1,14 @@
 diff --git a/app/api/persistence/[...path]/route.ts b/app/api/persistence/[...path]/route.ts
-index 730451e8..cf8c026c 100644
+index d9b9f468..cf8c026c 100644
 --- a/app/api/persistence/[...path]/route.ts
 +++ b/app/api/persistence/[...path]/route.ts
-@@ -1,327 +1,7 @@
+@@ -1,591 +1,7 @@
+-import { randomUUID } from 'node:crypto';
 -import type { IncomingMessage, RequestListener, ServerResponse } from 'node:http';
 -import { Readable } from 'node:stream';
 -
+-import { DocumentWriteRefusedError, type RuntimeStore } from '@openmaic/storage';
+-import type { Queryable } from '@openmaic/storage/document/pg';
 -import {
 -  createStorageHttpHandler,
 -  DEFAULT_SIGNED_URL_TTL_SECONDS,
@@ -13,6 +16,8 @@ index 730451e8..cf8c026c 100644
 -} from '@openmaic/storage/server';
 -
 -import { validateAppScene, validateAppStage } from '@/lib/document-store/validators';
+-import { createLogger } from '@/lib/logger';
+-import { configuredAssetByteEgress } from '@/lib/persistence/asset-byte-egress';
 -import { resolveAssetCollectionGraceMs } from '@/lib/persistence/asset-collection-grace';
 -import {
 -  decideDocumentAccess,
@@ -20,38 +25,62 @@ index 730451e8..cf8c026c 100644
 -  type DocumentAccess,
 -} from '@/lib/persistence/document-access';
 -import { createOwnerBoundDocumentStore } from '@/lib/persistence/owner-bound-document-store';
--import { authenticatePersistenceRequest } from '@/lib/persistence/server-auth';
+-import { assetPrincipalForOwner, createOwnerAssetStore } from '@/lib/persistence/owner-assets';
+-import {
+-  claimRefusalResponse,
+-  isSameOriginJsonRequest,
+-  runPendingClaim,
+-} from '@/lib/persistence/owner-claim-http';
+-import {
+-  isOwnerRetired,
+-  OWNER_RETIRED,
+-  OwnerBusyError,
+-  ownerRetiredResponse,
+-  retiredCredentialCookies,
+-} from '@/lib/persistence/owner-merges';
+-import { guardedServerRuntimeStore } from '@/lib/persistence/runtime-tombstone-guard';
 -import {
 -  getServerPersistenceProvider,
 -  type PersistencePoolFactory,
 -} from '@/lib/persistence/server-provider';
 -import { readStageMeta } from '@/lib/persistence/stage-meta';
 -import { APP_RUNTIME_PAYLOAD_VALIDATORS } from '@/lib/runtime/payload-validators';
--import { withRequestOwnerId } from '@/lib/server/agent-runtime/with-owner';
+-import type { OwnerPrincipal } from '@/lib/server/identity/types';
+-import { withRequestOwner } from '@/lib/server/identity/with-owner';
+-import { getPersistenceHooks } from '@/lib/server/persistence-hooks/registry';
 +import { handlePersistenceRequest } from '@/lib/persistence/route-handler';
  
  export const runtime = 'nodejs';
  
 -const ROUTE_PREFIX = '/api/persistence';
+-const REQUEST_ID_PATTERN = /^[A-Za-z0-9._:-]{1,128}$/;
+-const log = createLogger('Persistence');
 -
 -function jsonError(status: number, code: string, message: string): Response {
 -  return Response.json({ error: { code, message } }, { status });
 -}
 -
+-function withHeaders(response: Response, headers: Headers): Response {
+-  for (const [name, value] of headers.entries()) response.headers.append(name, value);
+-  return response;
+-}
+-
 -/**
-- * ASSET_BYTE_EGRESS: set to `redirect` to answer asset byte GETs with a 302 to
-- * a short-lived signed URL, when the byte layer can sign (S3 can; the
-- * PostgreSQL byte column cannot, and falls back to direct bytes). Anything
-- * else, including unset and `direct`, keeps the default byte-for-byte
-- * behavior. The tradeoff this opts into -- the redirect target names the
-- * content hash -- is specified in the storage package's asset HTTP contract.
+- * `GET /api/persistence/learner-key`: the runtime learner key the server
+- * derives for this request's owner, so the browser can address its own runtime
+- * sessions (the runtime contract names the learner key in paths and bodies).
+- * The key is the owner id, which owner-scoped responses already carry
+- * (folders report it as `userKey`), so this discloses nothing new; it is
+- * uncacheable because it is per owner.
 - */
--function configuredAssetByteEgress(value: string | undefined): 'redirect' | undefined {
--  const raw = value?.trim().toLowerCase();
--  if (raw === 'redirect') return 'redirect';
--  if (raw === undefined || raw === '' || raw === 'direct') return undefined;
--  console.warn(`ASSET_BYTE_EGRESS=${value} is not recognized; using direct byte egress`);
--  return undefined;
+-const LEARNER_KEY_PATH = '/learner-key';
+-
+-function learnerKeyResponse(ownerId: string, responseHeaders: Headers): Response {
+-  const response = Response.json(
+-    { learnerKey: ownerId },
+-    { status: 200, headers: { 'cache-control': 'private, no-store' } },
+-  );
+-  return withHeaders(response, responseHeaders);
 -}
 -
 -/**
@@ -82,47 +111,223 @@ index 730451e8..cf8c026c 100644
 -  return { mode: 'redirect', collectionGraceMs };
 -}
 -
+-/**
+- * The asset id of `PUT /assets/{id}/content`, decoded the way the storage
+- * handler decodes the path it routes (a leading slash dropped, each segment
+- * percent-decoded). The handler has already matched and decoded this path
+- * before admission runs, so a failure here cannot happen in practice.
+- */
+-function routedAssetId(url: string | undefined): string | undefined {
+-  const parts = (url ?? '/').split('#', 1)[0]!.split('/');
+-  if (parts[0] === '') parts.shift();
+-  try {
+-    return parts[1] === undefined ? undefined : decodeURIComponent(parts[1]);
+-  } catch {
+-    return undefined;
+-  }
+-}
+-
+-/**
+- * Where the upload-admission hook leaves the answer it wants sent. The package
+- * handler can only answer its own `403` when admission is refused, so the
+- * route substitutes the host's `Response` for it (see `handlePersistenceRequestInner`).
+- */
+-interface AssetAdmission {
+-  refusal?: Response;
+-}
+-
+-/** The runtime contract's learner merge route, as this route sees it. */
+-const LEARNER_MERGE_PATH = '/runtime/learners/merge';
+-
+-/**
+- * Whether `principal` may merge runtime learner `from` into `to`: only its own
+- * pending claim into itself, from a non-anonymous principal, on a same-origin
+- * JSON request (the merge acts on cookies; see `isSameOriginJsonRequest`).
+- */
+-function mayMergeLearner(
+-  principal: OwnerPrincipal,
+-  request: Request,
+-  fromLearnerKey: string,
+-  toLearnerKey: string,
+-): boolean {
+-  return (
+-    principal.kind !== 'anonymous' &&
+-    principal.pendingClaim?.fromOwnerId === fromLearnerKey &&
+-    toLearnerKey === principal.ownerId &&
+-    isSameOriginJsonRequest(request)
+-  );
+-}
+-
+-/**
+- * The runtime store the handler gets, with its learner merge replaced by a
+- * claim: a runtime-only re-key would move an owner's sessions and leave its
+- * courses, folders and media behind under an id nothing retires. Reached only
+- * after `authorizeMerge` allowed it; the canonical spelling of the route is
+- * answered before the handler (`handleLearnerMerge`) so refusals get their own
+- * status codes, and this covers any other spelling the handler routes.
+- */
+-function mergeThroughClaim(store: RuntimeStore, principal: OwnerPrincipal): RuntimeStore {
+-  return {
+-    ...store,
+-    mergeLearner: async () => {
+-      const outcome = await runPendingClaim(principal);
+-      if (!outcome.ok) {
+-        // Typed, so the handler answers them as the claim endpoint does
+-        // (`503` for a busy claim, `403` with the refusal's code otherwise)
+-        // rather than as an internal error.
+-        if (outcome.refusal === 'OWNER_BUSY') throw new OwnerBusyError();
+-        throw new DocumentWriteRefusedError('', outcome.refusal, outcome.message);
+-      }
+-      return outcome.result.status === 'claimed' ? (outcome.result.moved.runtime ?? 0) : 0;
+-    },
+-  };
+-}
+-
+-/**
+- * `POST /runtime/learners/merge` for this app: the runtime contract's shape
+- * (`{ fromLearnerKey, toLearnerKey }` in, `{ moved }` out), performed as a
+- * claim, with the claim endpoint's refusals and cookie handling.
+- */
+-async function handleLearnerMerge(
+-  request: Request,
+-  principal: OwnerPrincipal,
+-  responseHeaders: Headers,
+-): Promise<Response> {
+-  let body: { fromLearnerKey?: unknown; toLearnerKey?: unknown };
+-  try {
+-    body = (await request.json()) as typeof body;
+-  } catch {
+-    return withHeaders(
+-      jsonError(400, 'VALIDATION_FAILED', 'request body must be JSON'),
+-      responseHeaders,
+-    );
+-  }
+-  if (
+-    typeof body !== 'object' ||
+-    body === null ||
+-    typeof body.fromLearnerKey !== 'string' ||
+-    typeof body.toLearnerKey !== 'string' ||
+-    !mayMergeLearner(principal, request, body.fromLearnerKey, body.toLearnerKey)
+-  ) {
+-    return withHeaders(
+-      jsonError(403, 'FORBIDDEN_LEARNER', 'only your own pending claim can be merged'),
+-      responseHeaders,
+-    );
+-  }
+-  const outcome = await runPendingClaim(principal);
+-  for (const cookie of outcome.setCookies) responseHeaders.append('Set-Cookie', cookie);
+-  if (!outcome.ok) return claimRefusalResponse(outcome, responseHeaders);
+-  const moved = outcome.result.status === 'claimed' ? (outcome.result.moved.runtime ?? 0) : 0;
+-  return withHeaders(Response.json({ moved }, { status: 200 }), responseHeaders);
+-}
+-
+-/** Methods that only read; every other method may write under the owner. */
+-const READ_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+-
 -async function createPersistenceHandler(
 -  connectionString: string,
--  ownerId: string,
+-  principal: OwnerPrincipal,
 -  access: DocumentAccess,
+-  request: Request,
+-  admission: AssetAdmission,
 -  poolFactory?: PersistencePoolFactory,
 -): Promise<RequestListener> {
--  const { pool, runtimeStore, assetStore } = await getServerPersistenceProvider(
--    connectionString,
--    poolFactory,
--  );
+-  const { ownerId } = principal;
+-  const { pool, runtimeStore, assetStore, withTransaction, assetStoreIn } =
+-    await getServerPersistenceProvider(connectionString, poolFactory);
+-  const hooks = getPersistenceHooks();
 -  const documentStore = createOwnerBoundDocumentStore({
 -    pool,
 -    ownerId,
+-    principal,
 -    validateScene: validateAppScene,
 -    validateStage: validateAppStage,
 -  });
--  // Runtime and asset requests retain the development authenticator, which
--  // takes their partition key from a client-supplied header. Document requests
--  // use the server-resolved anonymous owner below. Before runtime or asset
--  // routes carry production data, their authenticator must also be replaced
--  // with real session verification.
+-  const beforeAssetAllocate = hooks.beforeAssetAllocate;
+-  // One identity for all three contracts, resolved server-side by the owner
+-  // identity seam (lib/server/identity/) for this request:
+-  //
+-  // - Documents act as the owner.
+-  // - Runtime sessions are partitioned by learner key, and the learner key IS
+-  //   the owner id. Nothing the client sends chooses it: a request that names
+-  //   another learner's partition in its path or body answers 403
+-  //   FORBIDDEN_LEARNER from the handler, and a session another learner holds
+-  //   answers 404. The browser learns its key from GET /api/persistence/learner-key.
+-  // - Assets are partitioned per owner (lib/persistence/owner-assets.ts), so
+-  //   quota is per owner and replace/delete reach only the owner's own entries
+-  //   (plus legacy shared entries only their courses reference). Reads stay
+-  //   capability-by-id for committed media a live course references, so
+-  //   viewers of a course keep loading its media.
+-  //
 -  // Reclamation is not scheduled from here, and must not be: a route module
 -  // has no once-per-process guarantee and no shutdown hook. AssetCollector
 -  // runs from instrumentation.ts instead, over the byte store this same
 -  // lib/persistence/asset-byte-store selection produces, so the collector
--  // always deletes through the layer the request path wrote through.
+-  // always deletes through the layer the request path wrote through. The
+-  // document store this handler mounts is the other half of that mechanism:
+-  // createOwnerBoundDocumentStore builds it with reference tracking on, which
+-  // is what gives the entry pass something to read.
+-  const assetPrincipal = assetPrincipalForOwner(ownerId);
 -  const byteEgress = indirectEgressWithinGrace(
 -    configuredAssetByteEgress(process.env.ASSET_BYTE_EGRESS),
 -  );
--  return createStorageHttpHandler(runtimeStore, documentStore, {
--    authenticate: async (request) =>
--      request.url?.startsWith('/documents')
--        ? { learnerKey: ownerId }
--        : authenticatePersistenceRequest(request),
--    authorizeMerge: async () => false,
+-  const guardedRuntimeStore = mergeThroughClaim(
+-    guardedServerRuntimeStore(runtimeStore, pool),
+-    principal,
+-  );
+-  return createStorageHttpHandler(guardedRuntimeStore, documentStore, {
+-    authenticate: async (request) => {
+-      if (request.url?.startsWith('/assets')) return assetPrincipal;
+-      return { learnerKey: ownerId };
+-    },
+-    // Upload admission. The package calls this after it has matched the asset
+-    // route and method and before it reads the body. POST is accepted only on
+-    // the collection route and PUT only on the content route, so the method
+-    // alone says which byte-storing operation this is -- by the package's own
+-    // routing, whatever spelling the path used -- and nothing has been stored
+-    // or counted against the quota yet.
+-    ...(beforeAssetAllocate === undefined
+-      ? {}
+-      : {
+-          authorizeAssets: async (_assetPrincipal: unknown, req: IncomingMessage) => {
+-            const operation =
+-              req.method === 'POST' ? 'create' : req.method === 'PUT' ? 'replace' : undefined;
+-            if (operation === undefined) return true;
+-            const assetId = operation === 'replace' ? routedAssetId(req.url) : undefined;
+-            const refusal: unknown = await beforeAssetAllocate(principal, {
+-              operation,
+-              ...(assetId === undefined ? {} : { assetId }),
+-              method: request.method,
+-              url: request.url,
+-              headers: request.headers,
+-            });
+-            if (refusal === undefined) return true;
+-            if (!(refusal instanceof Response)) {
+-              throw new Error(
+-                `Persistence hooks ${hooks.name}: beforeAssetAllocate must resolve undefined or a Response`,
+-              );
+-            }
+-            admission.refusal = refusal;
+-            return false;
+-          },
+-        }),
+-    // The runtime contract's learner merge is a claim: it is allowed only
+-    // from the anonymous owner this request presents beside a non-anonymous
+-    // one (its pendingClaim) into that owner, and it moves everything the
+-    // anonymous owner holds, not only runtime sessions (see
+-    // `mergeThroughClaim` below and lib/persistence/owner-claims.ts).
+-    authorizeMerge: async (_runtimePrincipal, fromLearnerKey, toLearnerKey) =>
+-      mayMergeLearner(principal, request, fromLearnerKey, toLearnerKey),
 -    authorizeAdmin: async () => false,
 -    authorizeDocuments: async () => access === 'allow',
 -    validateScene: validateAppScene,
 -    validateStage: validateAppStage,
 -    payloadValidators: APP_RUNTIME_PAYLOAD_VALIDATORS,
--    assetStore,
+-    assetStore: createOwnerAssetStore(assetStore, {
+-      ownerId,
+-      queryable: pool,
+-      transactions: { withTransaction, storeIn: assetStoreIn },
+-    }),
 -    ...(byteEgress === undefined ? {} : { byteEgress }),
 -  });
 -}
@@ -270,25 +475,73 @@ index 730451e8..cf8c026c 100644
 -  poolFactory?: PersistencePoolFactory;
 -}
 -
+-function persistenceRequestId(request: Request): string {
+-  const upstream = request.headers.get('x-request-id')?.trim();
+-  return upstream && REQUEST_ID_PATTERN.test(upstream) ? upstream : randomUUID();
+-}
+-
+-async function responseErrorCode(response: Response): Promise<string> {
+-  if (!response.headers.get('content-type')?.includes('application/json')) return '-';
+-  const payload = (await response
+-    .clone()
+-    .json()
+-    .catch(() => undefined)) as { error?: { code?: unknown } } | undefined;
+-  return typeof payload?.error?.code === 'string' ? payload.error.code : '-';
+-}
+-
 -export async function handlePersistenceRequest(
 -  request: Request,
 -  deps: PersistenceRequestDeps = {},
+-): Promise<Response> {
+-  const requestId = persistenceRequestId(request);
+-  const response = await handlePersistenceRequestInner(request, deps);
+-  if (response.status >= 500) {
+-    const path = new URL(request.url).pathname;
+-    const code = await responseErrorCode(response);
+-    log.error(`${request.method} ${path} -> ${response.status} ${code} (requestId=${requestId})`);
+-  }
+-  response.headers.set('x-request-id', requestId);
+-  return response;
+-}
+-
+-async function handlePersistenceRequestInner(
+-  request: Request,
+-  deps: PersistenceRequestDeps,
 -): Promise<Response> {
 -  const connectionString = process.env.DATABASE_URL;
 -  if (!connectionString) {
 -    return jsonError(404, 'PERSISTENCE_NOT_CONFIGURED', 'server persistence not configured');
 -  }
--  if (!process.env.PERSISTENCE_DEV_TOKEN) {
--    return jsonError(
--      503,
--      'PERSISTENCE_DEV_TOKEN_MISSING',
--      'server persistence requires PERSISTENCE_DEV_TOKEN (development auth only)',
--    );
--  }
 -
--  return withRequestOwnerId(request, async (ownerId, responseHeaders) => {
+-  return withRequestOwner(request, async (principal, responseHeaders) => {
+-    const { ownerId } = principal;
 -    try {
 -      const path = routeRelativePath(request);
+-      if (path === LEARNER_KEY_PATH) {
+-        return request.method === 'GET'
+-          ? learnerKeyResponse(ownerId, responseHeaders)
+-          : withHeaders(
+-              jsonError(405, 'METHOD_NOT_ALLOWED', 'learner-key accepts GET only'),
+-              responseHeaders,
+-            );
+-      }
+-      if (path === LEARNER_MERGE_PATH && request.method === 'POST') {
+-        return await handleLearnerMerge(request, principal, responseHeaders);
+-      }
+-      // A request that still presents an identity a claim retired writes
+-      // nothing: its work lives in the account now. What makes that exact is
+-      // the fence inside every create transaction (documents, folders, asset
+-      // allocations, runtime sessions), which answers `403 OWNER_RETIRED`
+-      // itself. This check only answers the common case up front with the
+-      // same status for every write, including writes by id to rows that
+-      // moved (which would otherwise read as not found). It costs nothing for
+-      // an owner that cannot be retired (see `isOwnerRetired`).
+-      if (!READ_METHODS.has(request.method)) {
+-        const { pool } = await getServerPersistenceProvider(connectionString, deps.poolFactory);
+-        if (await isOwnerRetired(pool as unknown as Queryable, ownerId)) {
+-          return withHeaders(ownerRetiredResponse(), responseHeaders);
+-        }
+-      }
 -      const action = parseDocumentAction(request.method, path);
 -      let access: DocumentAccess = 'allow';
 -      if (path === '/documents' || path.startsWith('/documents/')) {
@@ -306,24 +559,35 @@ index 730451e8..cf8c026c 100644
 -        );
 -      }
 -
--      const response =
+-      const admission: AssetAdmission = {};
+-      const handled =
 -        access === 'not-found'
 -          ? jsonError(404, 'DOCUMENT_NOT_FOUND', '@openmaic/storage: document not found')
 -          : await runNodeHandler(
--              await createPersistenceHandler(connectionString, ownerId, access, deps.poolFactory),
+-              await createPersistenceHandler(
+-                connectionString,
+-                principal,
+-                access,
+-                request,
+-                admission,
+-                deps.poolFactory,
+-              ),
 -              request,
 -            );
--      for (const [name, value] of responseHeaders.entries()) response.headers.append(name, value);
--      return response;
+-      const answered = admission.refusal ?? handled;
+-      // A write the fence refused inside its transaction: drop the retired
+-      // credential, as the up-front answer above does.
+-      if (answered.status === 403 && (await responseErrorCode(answered)) === OWNER_RETIRED) {
+-        for (const cookie of retiredCredentialCookies())
+-          responseHeaders.append('Set-Cookie', cookie);
+-      }
+-      return withHeaders(answered, responseHeaders);
 -    } catch (error) {
 -      console.error('Embedded persistence route initialization failed', error);
--      const response = jsonError(
--        500,
--        'PERSISTENCE_INIT_FAILED',
--        'server persistence initialization failed',
+-      return withHeaders(
+-        jsonError(500, 'PERSISTENCE_INIT_FAILED', 'server persistence initialization failed'),
+-        responseHeaders,
 -      );
--      for (const [name, value] of responseHeaders.entries()) response.headers.append(name, value);
--      return response;
 -    }
 -  });
 -}
@@ -332,99 +596,94 @@ index 730451e8..cf8c026c 100644
  export const POST = (request: Request) => handlePersistenceRequest(request);
  export const PUT = (request: Request) => handlePersistenceRequest(request);
 diff --git a/lib/persistence/bootstrap.ts b/lib/persistence/bootstrap.ts
-index 4e31c545..6931e64b 100644
+index ec0bfea4..45812dd1 100644
 --- a/lib/persistence/bootstrap.ts
 +++ b/lib/persistence/bootstrap.ts
-@@ -16,6 +16,20 @@ export function isBrowserPersistenceEnabled(): boolean {
-   return typeof window !== 'undefined' && process.env.NEXT_PUBLIC_PERSISTENCE === '1';
- }
- 
-+// The server-rendered root selects the document backend before any store is
-+// resolved. Missing markup (including SSR) defaults to browser storage. This
-+// private authoring path never enables the learner RuntimeStore or exports a
-+// persistence token; document routes already resolve the workbench owner cookie.
-+const miraWorkbenchDocuments =
-+  typeof window !== 'undefined' &&
-+  typeof document !== 'undefined' &&
-+  process.env.NEXT_PUBLIC_MIRA_WORKBENCH_DOCUMENTS_ENABLED === 'true' &&
-+  document.documentElement.getAttribute('data-mira-document-storage') === 'server';
-+
-+export function isBrowserDocumentPersistenceEnabled(): boolean {
-+  return isBrowserPersistenceEnabled() || miraWorkbenchDocuments;
-+}
-+
- export function getPersistenceLearnerKey(): Promise<string> {
-   if (!isBrowserPersistenceEnabled()) {
-     return Promise.reject(new Error('Browser persistence is not enabled'));
-@@ -72,4 +86,11 @@ if (isBrowserPersistenceEnabled()) {
+@@ -101,7 +101,6 @@ if (typeof window !== 'undefined') {
        error,
      );
    }
-+} else if (miraWorkbenchDocuments) {
-+  // Only the document seam changes. Mira students keep their existing local
-+  // playback/quiz/whiteboard state and trusted gateway event transport.
-+  configureDocumentStorage({
-+    store: ({ validateScene, validateStage }) =>
-+      new HttpDocumentStore({ baseUrl: '/api/persistence', validateScene, validateStage }),
-+  });
- }
-diff --git a/lib/persistence/owner-materials.ts b/lib/persistence/owner-materials.ts
-index 46e2b276..455b6410 100644
---- a/lib/persistence/owner-materials.ts
-+++ b/lib/persistence/owner-materials.ts
-@@ -22,6 +22,7 @@
-  * the pointer to the bytes.
-  */
- import { splitSqlStatements, type Queryable } from '@openmaic/storage/document/pg';
-+import { encodeJson } from '@openmaic/storage/pg-json';
- import {
-   nodePostgresTransaction,
-   type ConnectableQueryable,
-@@ -332,7 +333,7 @@ export async function registerOwnerMaterial(
-         input.bytes,
-         input.originalName ?? null,
-         input.ossKey,
--        input.extraction ? JSON.stringify(input.extraction) : null,
-+        input.extraction ? encodeJson(input.extraction, 'owner material extraction') : null,
-         Date.now(),
-       ],
-     );
+-
+   // One-way import of what earlier builds stored in this browser. Temporary;
+   // loaded on demand after the page is idle. See lib/legacy-browser-import.
+   void import('@/lib/legacy-browser-import')
 diff --git a/lib/server/classroom-storage.ts b/lib/server/classroom-storage.ts
-index 41e3e8c9..1310b8b5 100644
+index d98f34f4..5c0e16a2 100644
 --- a/lib/server/classroom-storage.ts
 +++ b/lib/server/classroom-storage.ts
-@@ -2,6 +2,10 @@ import { promises as fs } from 'fs';
+@@ -1,5 +1,17 @@
++import { promises as fs } from 'fs';
  import path from 'path';
  import type { NextRequest } from 'next/server';
- import type { Scene, Stage } from '@/lib/types/stage';
++import type { Scene, Stage } from '@/lib/types/stage';
 +import { enqueueLegacyClassroomArchive } from './course-archive-events';
-+import { registeredCourseStorageFile, readCourseStorageAsset,
-+  bindCourseStorageVersion, readCourseStorageJson, writeCourseStorageJsonIfRegistered,
-+  inheritCourseStorageVersion, type CourseStorageVersion } from './course-storage-registry';
++import {
++  registeredCourseStorageFile,
++  readCourseStorageAsset,
++  bindCourseStorageVersion,
++  readCourseStorageJson,
++  writeCourseStorageJsonIfRegistered,
++  inheritCourseStorageVersion,
++  type CourseStorageVersion,
++} from './course-storage-registry';
  
- export const CLASSROOMS_DIR = path.join(process.cwd(), 'data', 'classrooms');
- export const CLASSROOM_JOBS_DIR = path.join(process.cwd(), 'data', 'classroom-jobs');
-@@ -18,7 +22,8 @@ export async function ensureClassroomJobsDir() {
-   await ensureDir(CLASSROOM_JOBS_DIR);
- }
- 
--export async function writeJsonFileAtomic(filePath: string, data: unknown) {
-+export async function writeJsonFileAtomic(filePath: string, data: unknown, version?: CourseStorageVersion) {
+ /**
+  * The file-backed classroom directory of earlier versions: `<id>.json` course
+@@ -17,6 +29,34 @@ import type { NextRequest } from 'next/server';
+ export const CLASSROOMS_DIR = process.env.OPENMAIC_CLASSROOMS_DIR
+   ? path.resolve(process.env.OPENMAIC_CLASSROOMS_DIR)
+   : path.join(process.cwd(), 'data', 'classrooms');
++export const CLASSROOM_JOBS_DIR = path.join(process.cwd(), 'data', 'classroom-jobs');
++
++async function ensureDir(dir: string) {
++  await fs.mkdir(dir, { recursive: true });
++}
++
++export async function ensureClassroomsDir() {
++  await ensureDir(CLASSROOMS_DIR);
++}
++
++export async function ensureClassroomJobsDir() {
++  await ensureDir(CLASSROOM_JOBS_DIR);
++}
++
++export async function writeJsonFileAtomic(
++  filePath: string,
++  data: unknown,
++  version?: CourseStorageVersion,
++) {
 +  if (await writeCourseStorageJsonIfRegistered(filePath, data, version)) return;
-   const dir = path.dirname(filePath);
-   await ensureDir(dir);
++  const dir = path.dirname(filePath);
++  await ensureDir(dir);
++
++  const tempFilePath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
++  const content = JSON.stringify(data, null, 2);
++  await fs.writeFile(tempFilePath, content, 'utf-8');
++  await fs.rename(tempFilePath, filePath);
++}
  
-@@ -46,16 +51,23 @@ export function isValidClassroomId(id: string): boolean {
+ export function buildRequestOrigin(req: NextRequest): string {
+   return req.headers.get('x-forwarded-host')
+@@ -24,6 +64,13 @@ export function buildRequestOrigin(req: NextRequest): string {
+     : req.nextUrl.origin;
  }
  
- export async function readClassroom(id: string): Promise<PersistedClassroomData | null> {
--  const filePath = path.join(CLASSROOMS_DIR, `${id}.json`);
--  try {
--    const content = await fs.readFile(filePath, 'utf-8');
--    return JSON.parse(content) as PersistedClassroomData;
--  } catch (error) {
--    if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
--      return null;
++export interface PersistedClassroomData {
++  id: string;
++  stage: Stage;
++  scenes: Scene[];
++  createdAt: string;
++}
++
+ export function isValidClassroomId(id: string): boolean {
+   return /^[a-zA-Z0-9_-]+$/.test(id);
+ }
+@@ -50,3 +97,79 @@ const CLASSROOM_MEDIA_MIME_TYPES: Record<string, string> = {
+ export function classroomMediaMimeType(extension: string): string | undefined {
+   return CLASSROOM_MEDIA_MIME_TYPES[extension.toLowerCase()];
+ }
++
++export async function readClassroom(id: string): Promise<PersistedClassroomData | null> {
 +  if (!isValidClassroomId(id)) return null;
 +  const candidates = id.startsWith('omclass_')
 +    ? [path.join(CLASSROOMS_DIR, id, 'artifact', 'classroom.json')]
@@ -432,38 +691,44 @@ index 41e3e8c9..1310b8b5 100644
 +  // Check every known spelling before considering an unregistered local draft.
 +  for (const filePath of candidates) {
 +    const asset = await registeredCourseStorageFile(filePath);
-+    if (asset) return bindCourseStorageVersion(JSON.parse((await readCourseStorageAsset(asset)).toString('utf8')) as PersistedClassroomData, asset);
++    if (asset)
++      return bindCourseStorageVersion(
++        JSON.parse((await readCourseStorageAsset(asset)).toString('utf8')) as PersistedClassroomData,
++        asset,
++      );
 +  }
 +  for (const filePath of candidates) {
 +    try {
 +      return await readCourseStorageJson<PersistedClassroomData>(filePath);
 +    } catch (error) {
 +      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error;
-     }
--    throw error;
-   }
++    }
++  }
 +  return null;
- }
- 
- export async function persistClassroom(
-@@ -65,6 +77,7 @@ export async function persistClassroom(
-     scenes: Scene[];
-   },
-   baseUrl: string,
++}
++
++export async function persistClassroom(
++  data: {
++    id: string;
++    stage: Stage;
++    scenes: Scene[];
++  },
++  baseUrl: string,
 +  expectedSha256?: string,
- ): Promise<PersistedClassroomData & { url: string }> {
-   const classroomData: PersistedClassroomData = {
-     id: data.id,
-@@ -73,12 +86,32 @@ export async function persistClassroom(
-     createdAt: new Date().toISOString(),
-   };
- 
--  await ensureClassroomsDir();
--  const filePath = path.join(CLASSROOMS_DIR, `${data.id}.json`);
--  await writeJsonFileAtomic(filePath, classroomData);
++): Promise<PersistedClassroomData & { url: string }> {
++  const classroomData: PersistedClassroomData = {
++    id: data.id,
++    stage: data.stage,
++    scenes: data.scenes,
++    createdAt: new Date().toISOString(),
++  };
++
 +  const candidates = data.id.startsWith('omclass_')
 +    ? [path.join(CLASSROOMS_DIR, data.id, 'artifact', 'classroom.json')]
-+    : [path.join(CLASSROOMS_DIR, `${data.id}.json`), path.join(CLASSROOMS_DIR, data.id, 'classroom.json')];
++    : [
++        path.join(CLASSROOMS_DIR, `${data.id}.json`),
++        path.join(CLASSROOMS_DIR, data.id, 'classroom.json'),
++      ];
 +  let filePath = path.join(CLASSROOMS_DIR, `${data.id}.json`);
 +  let version: CourseStorageVersion | undefined;
 +  for (const candidate of candidates) {
@@ -484,23 +749,25 @@ index 41e3e8c9..1310b8b5 100644
 +      '[course-archive] legacy enqueue failed; saved source retained for reconciliation',
 +    );
 +  }
- 
--  return {
-+  return inheritCourseStorageVersion({
-     ...classroomData,
-     url: `${baseUrl}/classroom/${data.id}`,
--  };
-+  }, classroomData);
- }
++
++  return inheritCourseStorageVersion(
++    {
++      ...classroomData,
++      url: `${baseUrl}/classroom/${data.id}`,
++    },
++    classroomData,
++  );
++}
 diff --git a/lib/server/materials/bytes.ts b/lib/server/materials/bytes.ts
-index 14d37595..78612c19 100644
+index 7109771e..471407b6 100644
 --- a/lib/server/materials/bytes.ts
 +++ b/lib/server/materials/bytes.ts
-@@ -1,9 +1,15 @@
+@@ -1,10 +1,15 @@
+-import { randomUUID } from 'node:crypto';
++import { createHash, randomUUID } from 'node:crypto';
  import { createWriteStream } from 'node:fs';
-+import { createHash } from 'node:crypto';
- import { mkdir, readFile, rm } from 'node:fs/promises';
- import { dirname, resolve, sep } from 'node:path';
+ import { mkdir, readdir, readFile, rename, rm, stat } from 'node:fs/promises';
+ import { dirname, join, resolve, sep } from 'node:path';
  import { Readable } from 'node:stream';
  import { pipeline } from 'node:stream/promises';
  
@@ -512,7 +779,7 @@ index 14d37595..78612c19 100644
  export type MaterialByteInput = Buffer | Uint8Array | Readable | ReadableStream<Uint8Array>;
  
  export interface MaterialByteStore {
-@@ -54,10 +60,61 @@ export class LocalMaterialByteStore implements MaterialByteStore {
+@@ -85,10 +90,93 @@ export class LocalMaterialByteStore implements MaterialByteStore {
    }
  }
  
@@ -565,6 +832,38 @@ index 14d37595..78612c19 100644
 +    if (await registeredCourseStorageFile(filePath)) return;
 +    return this.local.delete(key);
 +  }
++
++  async list(prefix: string): Promise<Array<{ key: string; modifiedAt: number }>> {
++    return this.local.list(prefix);
++  }
++
++  async deletePrefix(prefix: string): Promise<void> {
++    if (!prefix.endsWith('/')) throw new Error(`invalid material object prefix: ${prefix}`);
++    safeLocalPath(this.root, prefix.slice(0, -1));
++    if (prefix.endsWith('.extraction/')) {
++      const baseKey = prefix.slice(0, -'.extraction/'.length);
++      if (baseKey && (await registeredCourseStorageFile(safeLocalPath(this.root, baseKey)))) {
++        return;
++      }
++    }
++    const entries = await this.local.list(prefix);
++    let hasRegistered = false;
++    for (const entry of entries) {
++      if (await registeredCourseStorageFile(safeLocalPath(this.root, entry.key))) {
++        hasRegistered = true;
++        break;
++      }
++    }
++    if (hasRegistered) {
++      for (const entry of entries) {
++        if (!(await registeredCourseStorageFile(safeLocalPath(this.root, entry.key)))) {
++          await this.local.delete(entry.key);
++        }
++      }
++      return;
++    }
++    return this.local.deletePrefix(prefix);
++  }
 +}
 +
  let sharedStore: MaterialByteStore | null = null;
@@ -575,103 +874,11 @@ index 14d37595..78612c19 100644
    return sharedStore;
  }
  
-diff --git a/lib/utils/stage-storage.ts b/lib/utils/stage-storage.ts
-index 0d3bb428..b3796a22 100644
---- a/lib/utils/stage-storage.ts
-+++ b/lib/utils/stage-storage.ts
-@@ -41,7 +41,7 @@ import {
-   withRuntimeStorageSharedLock,
- } from './chat-storage-lock';
- import { DocumentVersionError, type DocumentSummary } from '@openmaic/storage';
--import { isBrowserPersistenceEnabled } from '@/lib/persistence/bootstrap';
-+import { isBrowserDocumentPersistenceEnabled } from '@/lib/persistence/bootstrap';
- import { preparePBLScenesForDocumentPersistence } from '@/lib/pbl/v2/runtime/document-persistence';
- import {
-   MISSING_ASSET_LEASE,
-@@ -768,7 +768,7 @@ async function listOwnerStagesFromServer(): Promise<StageListItem[]> {
-  */
- export async function listStages(): Promise<StageListItem[]> {
-   try {
--    if (isBrowserPersistenceEnabled()) {
-+    if (isBrowserDocumentPersistenceEnabled()) {
-       // Server persistence is on: the generic document listing answers 403 by
-       // design, so the home/workspace library lists through the owner-scoped
-       // workbench surface instead.
-@@ -1170,7 +1170,7 @@ async function listOwnerFoldersFromServer(): Promise<FolderRecord[]> {
-  * List all folders, ordered by their `order` field (ascending).
-  */
- export async function listFolders(): Promise<FolderRecord[]> {
--  if (isBrowserPersistenceEnabled()) {
-+  if (isBrowserDocumentPersistenceEnabled()) {
-     return await listOwnerFoldersFromServer();
-   }
-   const folders = await db.folders.toArray();
-@@ -1222,7 +1222,7 @@ async function createOwnerFolderFromServer(name: string): Promise<FolderRecord>
-  * the same store the workspace rail and this module's `listFolders` read.
-  */
- export async function createFolder(name: string): Promise<FolderRecord> {
--  if (isBrowserPersistenceEnabled()) {
-+  if (isBrowserDocumentPersistenceEnabled()) {
-     return await createOwnerFolderFromServer(name);
-   }
-   const now = Date.now();
-@@ -1265,7 +1265,7 @@ async function renameOwnerFolderFromServer(id: string, name: string): Promise<vo
-  * With server persistence on, the rename goes through `PATCH /api/folders/:id`.
-  */
- export async function renameFolder(id: string, name: string): Promise<void> {
--  if (isBrowserPersistenceEnabled()) {
-+  if (isBrowserDocumentPersistenceEnabled()) {
-     await renameOwnerFolderFromServer(id, name);
-     return;
-   }
-@@ -1314,7 +1314,7 @@ async function deleteOwnerFolderFromServer(id: string, mode: DeleteFolderMode):
-  * and the `remove` cascade deletes the returned member ids.
-  */
- export async function deleteFolder(id: string, mode: DeleteFolderMode = 'ungroup'): Promise<void> {
--  if (isBrowserPersistenceEnabled()) {
-+  if (isBrowserDocumentPersistenceEnabled()) {
-     await deleteOwnerFolderFromServer(id, mode);
-     return;
-   }
-@@ -1363,7 +1363,7 @@ export async function setStageFolder(stageId: string, folderId: string | undefin
-   // (folderId undefined) always succeeds — it just removes the membership.
-   if (folderId !== undefined) {
-     await db.transaction('rw', [db.folders, db.stageFolders], async () => {
--      if (!isBrowserPersistenceEnabled()) {
-+      if (!isBrowserDocumentPersistenceEnabled()) {
-         const folder = await db.folders.get(folderId);
-         if (!folder) throw new Error(`Folder not found: ${folderId}`);
-       }
 diff --git a/packages/@openmaic/storage/src/agent-session/pg.ts b/packages/@openmaic/storage/src/agent-session/pg.ts
-index 9b5e3f00..560bed1d 100644
+index 5fd80111..3eec68a7 100644
 --- a/packages/@openmaic/storage/src/agent-session/pg.ts
 +++ b/packages/@openmaic/storage/src/agent-session/pg.ts
-@@ -8,6 +8,7 @@
-  */
- import { randomUUID } from 'node:crypto';
- 
-+import { encodeJson } from '../pg-json.js';
- import type { Queryable, WithTransaction } from '../runtime/pg.js';
- import {
-   AGENT_SESSION_LIFECYCLE,
-@@ -314,16 +315,6 @@ function sessionMeta(row: SessionRow): AgentSessionMeta {
-   };
- }
- 
--function encodeJson(value: unknown, label: string): string {
--  try {
--    const encoded = JSON.stringify(value === undefined ? null : value);
--    if (encoded === undefined) throw new TypeError('value is not JSON-serializable');
--    return encoded;
--  } catch (error) {
--    throw new Error(`@openmaic/storage: ${label} is not JSON-serializable`, { cause: error });
--  }
--}
--
- function decodedObject(value: unknown): Record<string, unknown> {
-   const decoded = typeof value === 'string' ? (JSON.parse(value) as unknown) : value;
-   return decoded && typeof decoded === 'object' ? (decoded as Record<string, unknown>) : {};
-@@ -350,6 +341,7 @@ export class PgAgentSessionStore
+@@ -572,6 +572,7 @@ export class PgAgentSessionStore
    private readonly messageHook?: AgentSessionHooks['onUserMessagePosted'];
    private readonly sessionEventHook?: AgentSessionHooks['onSessionEventAppended'];
    private readonly ownerEventHook?: AgentSessionHooks['onOwnerEventAppended'];
@@ -679,7 +886,7 @@ index 9b5e3f00..560bed1d 100644
    private readonly cancelHook?: AgentSessionHooks['onCancelRequested'];
  
    constructor(queryable: Queryable, options: PgAgentSessionStoreOptions) {
-@@ -374,6 +366,7 @@ export class PgAgentSessionStore
+@@ -596,6 +597,7 @@ export class PgAgentSessionStore
      this.messageHook = options.onUserMessagePosted;
      this.sessionEventHook = options.onSessionEventAppended;
      this.ownerEventHook = options.onOwnerEventAppended;
@@ -687,7 +894,7 @@ index 9b5e3f00..560bed1d 100644
      this.cancelHook = options.onCancelRequested;
    }
  
-@@ -664,7 +657,7 @@ export class PgAgentSessionStore
+@@ -986,7 +988,7 @@ export class PgAgentSessionStore
    ): Promise<boolean> {
      const release = patch.releaseLease !== false;
      return this.transaction(async (tx) => {
@@ -696,7 +903,7 @@ index 9b5e3f00..560bed1d 100644
          `UPDATE ${this.table('sessions')}
           SET status = $3, error = CASE WHEN $4::boolean THEN $5 ELSE error END,
               lease_worker_id = CASE WHEN $6::boolean THEN NULL ELSE lease_worker_id END,
-@@ -679,7 +672,7 @@ export class PgAgentSessionStore
+@@ -1001,7 +1003,7 @@ export class PgAgentSessionStore
           WHERE id = $1 AND lease_worker_id = $2 AND deleted_at IS NULL
             AND ($8::bigint IS NULL OR cancel_requested_at = $8)
             AND ($9::integer IS NULL OR attempt = $9)
@@ -705,7 +912,7 @@ index 9b5e3f00..560bed1d 100644
          [
            sessionId,
            workerId,
-@@ -694,6 +687,7 @@ export class PgAgentSessionStore
+@@ -1016,6 +1018,7 @@ export class PgAgentSessionStore
        );
        const row = result.rows[0];
        if (!row) return false;
@@ -713,7 +920,7 @@ index 9b5e3f00..560bed1d 100644
        await this.appendProjection(
          {
            type: 'session_status',
-@@ -931,7 +925,13 @@ export class PgAgentSessionStore
+@@ -1342,7 +1345,13 @@ export class PgAgentSessionStore
      sessionId: string,
      afterSeq: number,
      limit = 500,
@@ -727,7 +934,7 @@ index 9b5e3f00..560bed1d 100644
      const result = await this.queryable.query<{
        seq: number;
        ts: number | string;
-@@ -943,8 +943,10 @@ export class PgAgentSessionStore
+@@ -1354,8 +1363,10 @@ export class PgAgentSessionStore
         FROM ${this.table('events')} e
         INNER JOIN ${this.table('sessions')} s ON s.id = e.session_id
         WHERE e.session_id = $1 AND e.seq > $2 AND s.deleted_at IS NULL
@@ -740,10 +947,10 @@ index 9b5e3f00..560bed1d 100644
      return result.rows.map((row) => ({
        id: Number(row.seq),
 diff --git a/packages/@openmaic/storage/src/agent-session/types.ts b/packages/@openmaic/storage/src/agent-session/types.ts
-index 9b8b830a..d77c02db 100644
+index c9b004e4..7e519219 100644
 --- a/packages/@openmaic/storage/src/agent-session/types.ts
 +++ b/packages/@openmaic/storage/src/agent-session/types.ts
-@@ -390,6 +390,7 @@ export interface AgentSessionEventLog {
+@@ -448,6 +448,7 @@ export interface AgentSessionEventLog {
      sessionId: string,
      afterSeq: number,
      limit?: number,
@@ -751,7 +958,7 @@ index 9b8b830a..d77c02db 100644
    ): Promise<PersistedAgentSessionEvent[]>;
    /** Returns raw rows scanned separately from the compacted replay frames. */
    readEventsAfterForReplay(
-@@ -540,6 +541,16 @@ export interface AgentSessionHooks {
+@@ -606,6 +607,16 @@ export interface AgentSessionHooks {
      transaction: AgentSessionTransaction,
      event: PersistedOwnerSessionEvent,
    ) => Promise<void> | void;
@@ -768,109 +975,3 @@ index 9b8b830a..d77c02db 100644
    /**
     * Runs inside the cancel transaction after the session row update and its
     * owner projection, before COMMIT. The reference sends the same
-diff --git a/packages/@openmaic/storage/src/asset/pg.ts b/packages/@openmaic/storage/src/asset/pg.ts
-index 72832bf3..be96fde2 100644
---- a/packages/@openmaic/storage/src/asset/pg.ts
-+++ b/packages/@openmaic/storage/src/asset/pg.ts
-@@ -36,6 +36,7 @@ import {
-   type AssetStore,
- } from './types.js';
- import { assertJsonValue, isLosslessJsonString } from '../runtime/json-value.js';
-+import { encodeJson } from '../pg-json.js';
- import type { Queryable, WithTransaction } from '../runtime/pg.js';
- 
- export type { QueryResult, Queryable, WithTransaction } from '../runtime/pg.js';
-@@ -156,13 +157,7 @@ class RegistryAssetQuotaExceeded extends Error {}
- 
- function encodeMeta(meta: AssetMeta): string {
-   assertJsonValue(meta, 'asset metadata');
--  try {
--    const encoded = JSON.stringify(meta);
--    if (encoded === undefined) throw new TypeError('not serializable');
--    return encoded;
--  } catch {
--    throw new Error('@openmaic/storage: asset metadata is not JSON-serializable');
--  }
-+  return encodeJson(meta, 'asset metadata');
- }
- 
- function byteView(buffer: ArrayBuffer): Uint8Array {
-diff --git a/packages/@openmaic/storage/src/document/pg.ts b/packages/@openmaic/storage/src/document/pg.ts
-index 5fc4f32a..98411a94 100644
---- a/packages/@openmaic/storage/src/document/pg.ts
-+++ b/packages/@openmaic/storage/src/document/pg.ts
-@@ -36,6 +36,7 @@ import type {
- } from './types.js';
- import { DocumentFolderLimitError, DocumentNotFoundError, DocumentVersionError } from './types.js';
- import { assertJsonValue, isLosslessJsonString } from '../runtime/json-value.js';
-+import { encodeJson } from '../pg-json.js';
- import type { Queryable, WithTransaction } from '../runtime/pg.js';
- 
- export type { QueryResult, Queryable, WithTransaction } from '../runtime/pg.js';
-@@ -411,16 +412,6 @@ function isPlainObject(value: unknown): boolean {
-   return prototype === Object.prototype || prototype === null;
- }
- 
--function encodeJson(value: unknown, label: string): string {
--  try {
--    const encoded = JSON.stringify(value);
--    if (encoded === undefined) throw new TypeError('value is not JSON-serializable');
--    return encoded;
--  } catch (error) {
--    throw new Error(`@openmaic/storage: ${label} is not JSON-serializable`, { cause: error });
--  }
--}
--
- function isFutureVersioned(versioned: unknown): boolean {
-   if (typeof versioned !== 'object' || versioned === null) return false;
-   return !needsMigration(versioned) && dslVersionOf(versioned) !== DSL_VERSION;
-diff --git a/packages/@openmaic/storage/src/material/pg.ts b/packages/@openmaic/storage/src/material/pg.ts
-index 4d8196e1..b056cc3f 100644
---- a/packages/@openmaic/storage/src/material/pg.ts
-+++ b/packages/@openmaic/storage/src/material/pg.ts
-@@ -15,6 +15,7 @@
-  * dependency the URL trust-gate table has inside the agent-session schema.
-  */
- import type { Queryable } from '../runtime/pg.js';
-+import { encodeJson } from '../pg-json.js';
- import {
-   AGENT_SESSION_MATERIAL_KINDS,
-   AgentSessionMaterialError,
-@@ -428,7 +429,7 @@ export class PgAgentSessionMaterialStore implements AgentSessionMaterialStore {
-       [
-         input.sourceId,
-         input.workerId,
--        JSON.stringify(input.stats),
-+        encodeJson(input.stats, 'material extraction stats'),
-         input.extractorVersion,
-         derived.map((item) => item.id),
-         derived.map((item) => item.kind),
-diff --git a/packages/@openmaic/storage/src/runtime/pg.ts b/packages/@openmaic/storage/src/runtime/pg.ts
-index 3c76aa38..6d1d3d85 100644
---- a/packages/@openmaic/storage/src/runtime/pg.ts
-+++ b/packages/@openmaic/storage/src/runtime/pg.ts
-@@ -37,6 +37,7 @@ import type {
- } from './types.js';
- import { RuntimeAppendConflictError } from './types.js';
- import { assertJsonValue, isLosslessJsonString } from './json-value.js';
-+import { encodeJson } from '../pg-json.js';
- 
- export interface QueryResult<TRow extends Record<string, unknown> = Record<string, unknown>> {
-   rows: TRow[];
-@@ -165,16 +166,6 @@ function isPlainObject(value: unknown): boolean {
-   return prototype === Object.prototype || prototype === null;
- }
- 
--function encodeJson(value: unknown, label: string): string {
--  try {
--    const encoded = JSON.stringify(value);
--    if (encoded === undefined) throw new TypeError('value is not JSON-serializable');
--    return encoded;
--  } catch (error) {
--    throw new Error(`@openmaic/storage: ${label} is not JSON-serializable`, { cause: error });
--  }
--}
--
- function isFutureRuntimeVersioned(row: unknown): boolean {
-   if (typeof row !== 'object' || row === null) return false;
-   return !needsRuntimeMigration(row) && runtimeDslVersionOf(row) !== RUNTIME_DSL_VERSION;

@@ -110,7 +110,7 @@ window.mountResultQuiz=(restoreWrong=false)=>{window.posts=[];window.fetch=async
             mkdirSync(process.env.MIRA_FORMAL_QA_EXPORT_DIR, { recursive: true });
             await page.screenshot({ path: join(process.env.MIRA_FORMAL_QA_EXPORT_DIR, `fixed-result-${width}-${answer}.png`) });
           }
-          await mask.evaluate(element => element.remove());
+          await mask.evaluate(element => (element as Element).remove());
           expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         }
         await page.evaluate(() => (window as unknown as FixtureWindow).mountResultQuiz(true));

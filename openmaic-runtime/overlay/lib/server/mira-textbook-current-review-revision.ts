@@ -18,7 +18,7 @@ import { validateScene } from '@openmaic/dsl';
 import { PgDocumentStore, type Queryable } from '@openmaic/storage/document/pg';
 import { validateAppScene, validateAppStage } from '@/lib/document-store/validators';
 import { createOwnerBoundDocumentStore, type TransactionSource } from '@/lib/persistence/owner-bound-document-store';
-import { resolveRequestOwnerId } from './agent-runtime/owner';
+import { resolveRequestOwner } from './identity/resolve';
 import type { CourseDocument, CourseStore } from './agent-runtime/course-tools';
 import { assertTextbookScene, textbookCanonical, textbookDigest, textbookContractFromFrozenFile, textbookContractFromPrompt } from './mira-textbook-scene-contract';
 
@@ -390,9 +390,11 @@ async function inputs(input: CurrentReviewRevisionInput, env: CurrentReviewRevis
   const cookies = (await read(path.join(jobDir, 'owner.cookies'))).toString();
   const owners = cookies.split(/\r?\n/).map(line => line.replace(/^#HttpOnly_/, '')).filter(line => line && !line.startsWith('#')).map(line => line.split('\t')).filter(parts => parts.length === 7 && parts[5] === 'anonymous_id').map(parts => parts[6]);
   check(owners.length === 1 && /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(owners[0]), 'OWNER_COOKIE');
-  const headers = new Headers();
-  const ownerId = resolveRequestOwnerId({ headers: new Headers({ cookie: `anonymous_id=${owners[0]}` }) }, headers);
-  check(!headers.has('set-cookie'), 'OWNER_COOKIE');
+  const ownerOutcome = await resolveRequestOwner({ headers: new Headers({ cookie: `anonymous_id=${owners[0]}` }) });
+  if (!ownerOutcome.ok || ownerOutcome.principal.assurance === 'minted') {
+    throw new Error('TEXTBOOK_CURRENT_REVIEW_REVISION_OWNER_COOKIE');
+  }
+  const ownerId = ownerOutcome.principal.ownerId;
   const ownerFingerprint = hash(owners[0]);
   const state = JSON.parse((await read(path.join(jobDir, 'state.json'))).toString());
   const dispatch = JSON.parse((await read(path.join(jobDir, 'dispatch.json'))).toString());

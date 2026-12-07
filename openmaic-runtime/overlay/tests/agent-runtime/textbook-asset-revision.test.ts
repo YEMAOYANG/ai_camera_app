@@ -5,6 +5,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { PGlite } from '@electric-sql/pglite';
 import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest';
+import { ensureAssetSchema } from '@openmaic/storage/asset/pg';
 import { ensureDocumentSchema, type Queryable } from '@openmaic/storage/document/pg';
 import { ensureAgentSessionSchema } from '@openmaic/storage/agent-session/pg';
 import { ensureStageMetaSchema } from '@/lib/persistence/stage-meta';
@@ -62,7 +63,7 @@ beforeEach(async () => {
   root = await fs.realpath(await fs.mkdtemp(path.join(tmpdir(), 'asset-revision-')));
   db = new PGlite(); await db.waitReady; pool = new Pool(); env = { pool, dataDir: root };
   const query: Queryable = { query: <R extends Record<string, unknown>>(sql: string, args?: unknown[]) => db.query<R>(sql, args) };
-  await ensureDocumentSchema(query); await ensureAgentSessionSchema(query); await ensureStageMetaSchema(query);
+  await ensureDocumentSchema(query); await ensureAssetSchema(query); await ensureAgentSessionSchema(query); await ensureStageMetaSchema(query);
   frozen = structuredClone(fixture);
   frozen.contract.pagePlan = [{ page: 1, title: '观察方法', type: 'slide', move: '看图观察' }, { page: 2, title: '选择方法', type: 'quiz', questionIds: ['method'], move: '辨认观察方法' }, { page: 3, title: '安全观察', type: 'quiz', questionIds: ['safety'], move: '选择安全观察方法' }];
   frozen.contract.lockedAssessments = [
@@ -243,9 +244,9 @@ describe('explicit local asset revision', () => {
     ]));
     const receipt = await runTextbookAssetRevision(plan, plan.sha256, env), after = (await doc())!, afterLedger = await ledger();
     const oldSrc = src('smell'), newSrc = plan.changes[0].to.src;
-    expect((after.scenes[0].content as any).canvas.elements[0].src).toBe(oldSrc);
-    expect((after.scenes[1].content as any).questions[0].optionVisuals.B.src).toBe(newSrc);
-    expect((after.scenes[2].content as any).questions[0].visual.src).toBe(src('cactus'));
+    expect(((after.scenes[0] as Scene).content as any).canvas.elements[0].src).toBe(oldSrc);
+    expect(((after.scenes[1] as Scene).content as any).questions[0].optionVisuals.B.src).toBe(newSrc);
+    expect(((after.scenes[2] as Scene).content as any).questions[0].visual.src).toBe(src('cactus'));
     expect(after.scenes.map((scene: any) => scene.id)).toEqual(original.scenes.map((scene: any) => scene.id));
     expect(afterLedger.assetBindings.find((binding: any) => binding.assetKey === 'smell').src).toBe(newSrc);
     expect(afterLedger.assetBindings.find((binding: any) => binding.assetKey === 'image-smell-alias').src).toBe(oldSrc);

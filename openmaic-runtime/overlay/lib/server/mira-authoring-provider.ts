@@ -1,5 +1,12 @@
 /** Server-owned courseware connection override; never selected by request headers. */
-import { isAutoRouterDeepSeekEndpoint, AUTOROUTER_DEEPSEEK_MODELS } from '@/lib/ai/deepseek-service';
+import {
+  AUTOROUTER_DEEPSEEK_MODELS,
+  describeDeepSeekService,
+  isAutoRouterDeepSeekEndpoint,
+} from '@/lib/ai/deepseek-service';
+import { setModelTransportIdentity } from '@/lib/ai/model-transport-identity';
+import { getProvider } from '@/lib/ai/providers';
+import type { ProviderId } from '@/lib/types/provider';
 
 export function resolveMiraAuthoringConnection(providerId: string, modelId: string) {
   if (providerId !== 'deepseek') return undefined;
@@ -14,6 +21,26 @@ export function resolveMiraAuthoringConnection(providerId: string, modelId: stri
   if (!Object.prototype.hasOwnProperty.call(AUTOROUTER_DEEPSEEK_MODELS, modelId))
     throw new Error('MIRA_AUTHORING_MODEL_UNSUPPORTED');
   return { apiKey, baseUrl };
+}
+
+export function attachModelTransportIdentity(
+  model: unknown,
+  providerId: string,
+  modelId: string,
+  baseUrl?: string,
+): void {
+  if (!model || typeof model !== 'object') return;
+  if (providerId !== 'deepseek') return;
+  const endpoint =
+    baseUrl ||
+    getProvider(providerId as ProviderId)?.defaultBaseUrl ||
+    'https://api.deepseek.com/v1';
+  const service = describeDeepSeekService(endpoint);
+  setModelTransportIdentity(model, {
+    providerService: service.service,
+    providerHost: new URL(endpoint).hostname,
+    wireModelId: service.wireModels[modelId] || modelId,
+  });
 }
 
 export function getMiraAuthoringModelService() {

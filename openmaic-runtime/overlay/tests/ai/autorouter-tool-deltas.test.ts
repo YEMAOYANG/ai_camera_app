@@ -88,7 +88,12 @@ describe('AutoRouter streaming empty tool-call header compatibility', () => {
     const result = await model.doStream({ prompt: [{ role: 'user', content: [{ type: 'text', text: 'Read the known skill.' }] }],
       tools: [{ type: 'function', name: 'read_skill', inputSchema: { type: 'object', properties: { path: { type: 'string' } } } }] });
     const parts = [];
-    for await (const part of result.stream) parts.push(part);
+    const reader = result.stream.getReader();
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value);
+    }
     expect(fetchMock).toHaveBeenCalledTimes(1);
     return parts;
   }

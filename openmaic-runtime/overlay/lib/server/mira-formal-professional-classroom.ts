@@ -601,7 +601,7 @@ async function createOrReuseProfessionalSession(
   if (!isAgentRuntimeConfigured()) {
     throw new Error('FORMAL_PROFESSIONAL_AGENT_RUNTIME_NOT_CONFIGURED');
   }
-  if (!resolveWebSearchCapability()) {
+  if (!(await resolveWebSearchCapability(null))) {
     throw new Error('FORMAL_PROFESSIONAL_WEB_SEARCH_NOT_CONFIGURED');
   }
   if (isMiraImageCreationPolicy(input.professionalCreationPolicy)) {

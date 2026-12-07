@@ -7,8 +7,35 @@ import { POST } from '@/app/api/generate/tts/route';
 import { generateTTS } from '@/lib/audio/tts-providers';
 
 const logs = vi.hoisted(() => ({ info: vi.fn(), error: vi.fn() }));
+const transport = vi.hoisted(() => ({
+  mockFetch: null as ((url: string | URL, init?: RequestInit) => unknown) | null,
+}));
 vi.mock('@/lib/logger', () => ({ createLogger: () => logs }));
 vi.mock('@/lib/server/usage-storage', () => ({ recordGenerationUsage: vi.fn() }));
+vi.mock('@/lib/server/audio-provider-fetch', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/server/audio-provider-fetch')>();
+  return {
+    ...actual,
+    audioProviderFetch: (
+      url: string | URL,
+      init?: RequestInit,
+      policy?: Parameters<typeof actual.audioProviderFetch>[2],
+    ) =>
+      transport.mockFetch
+        ? transport.mockFetch(url, init)
+        : actual.audioProviderFetch(url, init, policy),
+  };
+});
+vi.mock('@/lib/server/ssrf-guard', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/server/ssrf-guard')>();
+  return {
+    ...actual,
+    validateUrlForSSRFWithPolicy: async (
+      url: string,
+      policy: Parameters<typeof actual.validateUrlForSSRFWithPolicy>[1],
+    ) => (transport.mockFetch ? null : actual.validateUrlForSSRFWithPolicy(url, policy)),
+  };
+});
 
 const requestId = '31333715-d820-488c-a1ab-d93c05476449';
 const audioHost = 'dashscope-result-sh.oss-cn-shanghai.aliyuncs.com';
@@ -33,16 +60,18 @@ function synth(url = rawUrl, id = requestId) {
 }
 function offlineFetch() {
   const mock = vi.fn().mockRejectedValue(new Error('Unexpected network request'));
-  vi.stubGlobal('fetch', mock);
+  transport.mockFetch = mock;
   return mock;
 }
 
 describe('catalog Qwen TTS transport receipt', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    transport.mockFetch = null;
     vi.stubEnv('TTS_REQUEST_TIMEOUT_MS', '999999');
   });
   afterEach(() => {
+    transport.mockFetch = null;
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     vi.unstubAllEnvs();
@@ -84,6 +113,7 @@ describe('catalog Qwen TTS transport receipt', () => {
   );
 
   it.each([307, 308])('never follows a real HTTP %d synthesis redirect', async (status) => {
+    vi.stubEnv('ALLOW_LOCAL_NETWORKS', 'true');
     const requests: Array<[string | undefined, string | undefined]> = [];
     const server = createServer((incoming, response) => {
       requests.push([incoming.method, incoming.url]);

@@ -24,16 +24,24 @@ const mocks = vi.hoisted(() => ({ connect: vi.fn(), disconnect: vi.fn(),
 vi.mock('@/lib/contexts/mira-student-runtime-context', () => ({
   useMiraStudentRuntimeEvents: () => mocks.runtime, useMiraStudentRuntime: () => true,
 }));
-vi.mock('@/lib/mira/activity-checkpoint-bridge', () => ({
-  connectActivityCheckpointFrame: (options: BridgeOptions) => { mocks.connect(options); return mocks.disconnect; },
-}));
+vi.mock('@/lib/mira/activity-checkpoint-bridge', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/mira/activity-checkpoint-bridge')>();
+  return {
+    ...actual,
+    connectActivityCheckpointFrame: (options: BridgeOptions) => { mocks.connect(options); return mocks.disconnect; },
+  };
+});
 vi.mock('@/lib/mira/student-interaction-bridge', () => ({
   studentInteractionObjectives: () => mocks.objectives,
   connectStudentInteractionFrame: (options: InteractionOptions) => { mocks.assessConnect(options); return mocks.assessDisconnect; },
 }));
-vi.mock('@/lib/mira/course-operation-bridge', () => ({
-  connectCourseOperationFrame: (options: CourseOptions) => { mocks.courseConnect(options); return mocks.courseDisconnect; },
-}));
+vi.mock('@/lib/mira/course-operation-bridge', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@/lib/mira/course-operation-bridge')>();
+  return {
+    ...actual,
+    connectCourseOperationFrame: (options: CourseOptions) => { mocks.courseConnect(options); return mocks.courseDisconnect; },
+  };
+});
 vi.mock('@/lib/hooks/use-i18n', () => ({ useI18n: () => ({ t: (key: string) => key }) }));
 
 let root: Root | undefined;
