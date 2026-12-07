@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 
 class AppListRow extends StatelessWidget {
@@ -23,12 +24,13 @@ class AppListRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final color = switch (tone) {
-      AppListRowTone.blue => AppColors.brand,
-      AppListRowTone.green => AppColors.success,
-      AppListRowTone.amber => AppColors.warning,
-      AppListRowTone.red => AppColors.danger,
-      AppListRowTone.neutral => AppColors.ink,
+      AppListRowTone.blue => p.isDusk ? p.gold : p.anchor,
+      AppListRowTone.green => p.sage,
+      AppListRowTone.amber => p.warningText,
+      AppListRowTone.red => p.danger,
+      AppListRowTone.neutral => p.ink,
     };
 
     final child = Padding(
@@ -36,9 +38,15 @@ class AppListRow extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          SizedBox.square(
-            dimension: 32,
-            child: Icon(icon, color: color, size: 21),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: color.withValues(alpha: p.isDusk ? 0.16 : 0.08),
+              borderRadius: BorderRadius.circular(11),
+            ),
+            child: SizedBox.square(
+              dimension: 34,
+              child: Icon(icon, color: color, size: 19),
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -49,8 +57,8 @@ class AppListRow extends StatelessWidget {
                   title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppColors.ink,
+                  style: TextStyle(
+                    color: p.ink,
                     fontFamily: AppTypography.systemFont,
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -63,8 +71,8 @@ class AppListRow extends StatelessWidget {
                   subtitle,
                   maxLines: subtitleMaxLines,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: AppColors.mutedStrong,
+                  style: TextStyle(
+                    color: p.mutedStrong,
                     fontFamily: AppTypography.systemFont,
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
@@ -78,7 +86,7 @@ class AppListRow extends StatelessWidget {
           if (trailing != null) ...[const SizedBox(width: 10), trailing!],
           if (onTap != null && trailing == null) ...[
             const SizedBox(width: 8),
-            const Icon(Icons.chevron_right, color: AppColors.muted, size: 18),
+            Icon(Icons.chevron_right, color: p.muted, size: 18),
           ],
         ],
       ),

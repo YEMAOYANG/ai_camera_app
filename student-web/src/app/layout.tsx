@@ -15,6 +15,7 @@ import "../styles/learning-homework.css";
 import "../styles/student-ui.css";
 import "../styles/storybook.css";
 import "../styles/buttons.css";
+import "../styles/luminous-studio.css";
 
 export const metadata: Metadata = {
   title: {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 
 enum StatusTone { neutral, success, warning, danger }
@@ -22,11 +23,11 @@ class StatusChip extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: colors.background,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(999),
         border: Border.all(color: colors.border),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         child: Text(
           label,
           style: TextStyle(
@@ -40,28 +41,28 @@ class StatusChip extends StatelessWidget {
   }
 
   _ChipColors _colors(BuildContext context, StatusTone tone) {
-    final scheme = Theme.of(context).colorScheme;
+    final p = context.palette;
 
     return switch (tone) {
       StatusTone.success => _ChipColors(
-        background: AppColors.successWash,
-        foreground: AppColors.success,
-        border: AppColors.success.withValues(alpha: 0.10),
+        background: p.sageWash,
+        foreground: p.sage,
+        border: p.sage.withValues(alpha: 0.14),
       ),
       StatusTone.warning => _ChipColors(
-        background: AppColors.warningWash,
-        foreground: AppColors.warning,
-        border: AppColors.warning.withValues(alpha: 0.12),
+        background: p.goldWash,
+        foreground: p.warningText,
+        border: p.gold.withValues(alpha: 0.22),
       ),
       StatusTone.danger => _ChipColors(
-        background: AppColors.dangerWash,
-        foreground: AppColors.danger,
-        border: AppColors.danger.withValues(alpha: 0.10),
+        background: p.dangerWash,
+        foreground: p.danger,
+        border: p.danger.withValues(alpha: 0.16),
       ),
       StatusTone.neutral => _ChipColors(
-        background: AppColors.surfaceSoft,
-        foreground: scheme.onSurfaceVariant,
-        border: AppColors.borderSoft,
+        background: p.surfaceSoft,
+        foreground: p.mutedStrong,
+        border: p.borderSoft,
       ),
     };
   }

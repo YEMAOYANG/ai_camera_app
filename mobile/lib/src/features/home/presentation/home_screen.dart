@@ -9,6 +9,7 @@ import 'package:warm_sight/src/app/realtime/app_realtime_helpers.dart';
 import 'package:warm_sight/src/app/router/app_route.dart';
 import 'package:warm_sight/src/core/state/async_value_ui.dart';
 import 'package:warm_sight/src/core/state/refresh_guard.dart';
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/core/theme/app_system_ui.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 import 'package:warm_sight/src/features/care/application/care_repository.dart';
@@ -260,64 +261,114 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       });
     }
 
+    final p = context.palette;
+    final themePref = ref.watch(circadianThemePreferenceProvider);
     final safeBottom = MediaQuery.paddingOf(context).bottom;
     final bottomPadding = AppViewport.verticalBarEdgeOf(context) == null
         ? AppChrome.tabBarBottomGap(safeBottom) +
               AppChrome.tabBarHeight +
               AppChrome.tabBarContentGap +
-              18
+              26
         : safeBottom + 18;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: AppSystemUi.light(),
+      value: p.isDusk ? AppSystemUi.dark() : AppSystemUi.light(),
       child: Scaffold(
-        backgroundColor: AppColors.shellPaper,
-        body: RefreshIndicator(
-          color: AppColors.navActiveFg,
-          onRefresh: _refreshHome,
-          child: CustomScrollView(
-            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-            physics: const BouncingScrollPhysics(
-              parent: AlwaysScrollableScrollPhysics(),
+        backgroundColor: p.canvas,
+        body: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                input.now.hour >= 18 || p.isDusk
+                    ? p.eveningWash
+                    : p.morningWash,
+                p.canvas,
+              ],
+              stops: const [0, 0.34],
             ),
-            slivers: [
-              SliverToBoxAdapter(
-                child: SafeArea(
-                  bottom: false,
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.pageHorizontalExpanded,
-                      5,
-                      AppSpacing.pageHorizontalExpanded,
-                      2,
-                    ),
-                    child: Row(
-                      children: [
-                        Image.asset(
-                          'assets/brand/nuantong-logo-mark.png',
-                          width: 27,
-                          height: 27,
-                          excludeFromSemantics: true,
-                        ),
-                        const SizedBox(width: 8),
-                        const Expanded(
-                          child: Text(
-                            '暖瞳',
-                            style: TextStyle(
-                              color: AppColors.ink,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w800,
+          ),
+          child: RefreshIndicator(
+            color: p.isDusk ? p.gold : p.sage,
+            onRefresh: _refreshHome,
+            child: CustomScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              physics: const BouncingScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics(),
+              ),
+              slivers: [
+                SliverToBoxAdapter(
+                  child: SafeArea(
+                    bottom: false,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.pageHorizontalExpanded,
+                        6,
+                        AppSpacing.pageHorizontalExpanded,
+                        2,
+                      ),
+                      child: Row(
+                        children: [
+                          Image.asset(
+                            'assets/brand/nuantong-logo-mark.png',
+                            width: 28,
+                            height: 28,
+                            excludeFromSemantics: true,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              '暖瞳',
+                              style: TextStyle(
+                                color: p.ink,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w800,
+                              ),
                             ),
                           ),
-                        ),
-                        HomeStudentQrButton(
-                          onTap: () => _openStudentQrScanner(profileSummary),
-                        ),
-                      ],
+                          Tooltip(
+                            message: p.isDusk ? '切换日间模式' : '切换睡前微光模式',
+                            child: IconButton(
+                              onPressed: () {
+                                unawaited(HapticFeedback.selectionClick());
+                                unawaited(
+                                  ref
+                                      .read(
+                                        circadianThemePreferenceProvider
+                                            .notifier,
+                                      )
+                                      .toggleDusk(),
+                                );
+                              },
+                              style: IconButton.styleFrom(
+                                fixedSize: const Size.square(40),
+                                backgroundColor: p.surface.withValues(
+                                  alpha: p.isDusk ? 0.72 : 0.84,
+                                ),
+                                foregroundColor: p.isDusk ? p.gold : p.ink,
+                                side: BorderSide(color: p.borderSoft),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(13),
+                                ),
+                              ),
+                              icon: Icon(
+                                themePref == CircadianThemePreference.dusk
+                                    ? Icons.wb_sunny_outlined
+                                    : Icons.dark_mode_outlined,
+                                size: 19,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          HomeStudentQrButton(
+                            onTap: () => _openStudentQrScanner(profileSummary),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
               SliverToBoxAdapter(
                 child: HomeHabitHero(
                   focus: summary.habitFocus,
@@ -338,8 +389,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 ),
               SliverToBoxAdapter(
                 child: DecoratedBox(
-                  decoration: const BoxDecoration(
-                    border: Border(top: BorderSide(color: AppColors.shellRule)),
+                  decoration: BoxDecoration(
+                    border: Border(top: BorderSide(color: p.borderSoft)),
                   ),
                   child: Padding(
                     padding: EdgeInsets.fromLTRB(
@@ -439,6 +490,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             ],
           ),
         ),
+        ),
       ),
     );
   }
@@ -489,11 +541,11 @@ class _HomeReportSummaryCard extends StatelessWidget {
                           data.title,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.ink,
+                          style: TextStyle(
+                            color: context.palette.ink,
                             fontFamily: AppTypography.systemFont,
                             fontSize: 15,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w800,
                             height: 1.18,
                           ),
                         ),
@@ -502,8 +554,8 @@ class _HomeReportSummaryCard extends StatelessWidget {
                           data.detail,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.muted,
+                          style: TextStyle(
+                            color: context.palette.muted,
                             fontFamily: AppTypography.systemFont,
                             fontSize: 12.5,
                             fontWeight: FontWeight.w600,
@@ -547,18 +599,19 @@ class _HomeReportMetric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: AppColors.surfaceElevated.withValues(alpha: 0.72),
+        color: p.surface.withValues(alpha: p.isDusk ? 0.85 : 0.8),
         borderRadius: BorderRadius.circular(AppRadii.full),
-        border: Border.all(color: AppColors.borderSoft),
+        border: Border.all(color: p.borderSoft),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
         child: Text(
           label,
-          style: const TextStyle(
-            color: AppColors.ink,
+          style: TextStyle(
+            color: p.ink,
             fontFamily: AppTypography.systemFont,
             fontSize: 11,
             fontWeight: FontWeight.w800,

@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { ArrowDown, ArrowLeft, ArrowRight, BookOpen, ChevronDown, Hand, LoaderCircle, Pointer, HelpCircle, MessageCircle, Pause, RefreshCw, Send, UserRound, Volume2, ZoomIn } from "lucide-react";
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
+import { runBeadStagger } from "@/lib/motion/gsap-studio";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { homeworkTutorAudioPath, homeworkTutorResponseSchema, type HomeworkTutorResponse, type HomeworkTutorStep } from "@/lib/contracts/homework-tutor";
@@ -49,19 +50,52 @@ function teacherTextReady(turn: TutorTurn | undefined, item: HomeworkItem) {
 }
 
 function ShapePicture({ shape, count, color = "amber" }: { shape: "circle" | "triangle" | "square" | "rectangle"; count: number; color?: "amber" | "green" | "blue" | "red" }) {
-  const palette = { amber: "var(--mira-brand)", green: "var(--mira-success)", blue: "var(--mira-picture-blue)", red: "var(--mira-danger)" }, fill = palette[color];
-  return <svg viewBox="0 0 260 130" role="img" aria-label={`${count} 个${{ circle: "圆形", triangle: "三角形", square: "正方形", rectangle: "长方形" }[shape]}`}>
-    {Array.from({ length: count }, (_, i) => { const x = 12 + (i % 5) * 50, y = 6 + Math.floor(i / 5) * 30; return shape === "circle" ? <circle key={i} cx={x + 12} cy={y + 12} r="10" fill={fill} stroke="var(--mira-ink)" /> : shape === "triangle" ? <path key={i} d={`M${x + 12} ${y + 1}l12 23h-24z`} fill={fill} stroke="var(--mira-ink)" /> : <rect key={i} x={x} y={y + 2} width={shape === "rectangle" ? 34 : 22} height="22" rx="2" fill={fill} stroke="var(--mira-ink)" />; })}
+  const palette = { amber: "#DF9E28", green: "#3B7157", blue: "#3479A6", red: "#CE5E48" }, fill = palette[color];
+  return <svg className="homework-montessori-shapes" viewBox="0 0 260 130" role="img" aria-label={`${count} 个${{ circle: "圆形", triangle: "三角形", square: "正方形", rectangle: "长方形" }[shape]}`}>
+    {Array.from({ length: count }, (_, i) => { const x = 12 + (i % 5) * 50, y = 8 + Math.floor(i / 5) * 32; return shape === "circle" ? <circle key={i} cx={x + 12} cy={y + 12} r="10.5" fill={fill} stroke="#1B2B26" strokeWidth="1.5" /> : shape === "triangle" ? <path key={i} d={`M${x + 12} ${y + 1}l12 22h-24z`} fill={fill} stroke="#1B2B26" strokeWidth="1.5" strokeLinejoin="round" /> : <rect key={i} x={x} y={y + 2} width={shape === "rectangle" ? 34 : 22} height="22" rx="4" fill={fill} stroke="#1B2B26" strokeWidth="1.5" />; })}
   </svg>;
 }
-function TutorQuantity({ count }: { count: number }) {
-  const rows = Math.max(1, Math.ceil(count / 10));
-  return <svg viewBox={`0 0 320 ${rows * 32 + 16}`} role="img" aria-label={`${count} 个圆片`}><rect width="320" height={rows * 32 + 16} rx="10" fill="var(--mira-brand-wash)" />{Array.from({ length: count }, (_, i) => <circle key={i} cx={16 + (i % 10) * 32} cy={24 + Math.floor(i / 10) * 32} r="11" fill="var(--mira-brand)" stroke="var(--mira-warning)" />)}{!count && <ellipse cx="160" cy="24" rx="50" ry="16" fill="none" stroke="var(--mira-muted)" strokeDasharray="4 5" />}</svg>;
+function TutorQuantity({ count, tone = "cobalt" }: { count: number; tone?: "cobalt" | "amber" }) {
+  const svgRef = useRef<SVGSVGElement>(null);
+  useEffect(() => runBeadStagger(svgRef.current), [count, tone]);
+  const frames = Math.max(1, Math.ceil(Math.max(1, count) / 10));
+  const cell = 30;
+  const frameW = cell * 5;
+  const frameH = cell * 2;
+  const gap = 14;
+  const cols = Math.min(2, frames);
+  const frameRows = Math.ceil(frames / cols);
+  const width = cols * frameW + (cols - 1) * gap + 16;
+  const height = frameRows * frameH + (frameRows - 1) * gap + 16;
+  const fill = tone === "amber" ? "#DF9E28" : "#3479A6";
+  const rim = tone === "amber" ? "#9A6B12" : "#215375";
+  return <svg ref={svgRef} className="homework-ten-frame" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${count} 个圆片`}>
+    {Array.from({ length: frames }, (_, f) => {
+      const fx = 8 + (f % cols) * (frameW + gap);
+      const fy = 8 + Math.floor(f / cols) * (frameH + gap);
+      const inFrame = Math.max(0, Math.min(10, count - f * 10));
+      return <g key={f} transform={`translate(${fx}, ${fy})`}>
+        <rect x="0" y="0" width={frameW} height={frameH} rx="7" fill="#FFFDF9" stroke="#2D3E38" strokeWidth="1.8" />
+        {[1, 2, 3, 4].map(c => <line key={c} x1={c * cell} y1="0" x2={c * cell} y2={frameH} stroke="rgba(45,62,56,0.28)" strokeWidth="1.2" />)}
+        <line x1="0" y1={cell} x2={frameW} y2={cell} stroke="rgba(45,62,56,0.28)" strokeWidth="1.2" />
+        {Array.from({ length: inFrame }, (_, b) => {
+          const cx = (b % 5) * cell + cell / 2;
+          const cy = Math.floor(b / 5) * cell + cell / 2;
+          return <g key={b} data-bead>
+            <circle cx={cx} cy={cy + 1.5} r="10.2" fill="rgba(27,43,38,0.14)" />
+            <circle cx={cx} cy={cy} r="10.2" fill={fill} stroke={rim} strokeWidth="1.2" />
+            <circle cx={cx - 3} cy={cy - 3} r="2.6" fill="rgba(255,255,255,0.45)" />
+          </g>;
+        })}
+        {!count && f === 0 && <ellipse cx={frameW / 2} cy={frameH / 2} rx="38" ry="14" fill="none" stroke="var(--mira-muted)" strokeDasharray="4 5" />}
+      </g>;
+    })}
+  </svg>;
 }
 function TutorVisual({ step, stepIndex, submission, item, disabled, onAnswer }: { step: HomeworkTutorStep; stepIndex: number; submission: HomeworkSubmission; item: HomeworkItem; disabled?: boolean; onAnswer: (value: string) => void }) {
   const page = submission.pages.find(p => p.id === item.reviewContext?.pageId), visual = step.visual;
   if (visual.kind === "quantity" && visual.count !== undefined && visual.count <= 100) return <div className="homework-tutor-quantity"><TutorQuantity count={visual.count} /></div>;
-  if (visual.kind === "groups" && visual.groups?.length) return <div className="homework-tutor-groups" aria-label="老师把数量分成了几组">{visual.groups.map((count, i) => <div key={i}><TutorQuantity count={count} /></div>)}</div>;
+  if (visual.kind === "groups" && visual.groups?.length) return <div className="homework-tutor-groups" aria-label="老师把数量分成了几组">{visual.groups.map((count, i) => <div key={i}><TutorQuantity count={count} tone={i % 2 === 1 ? "amber" : "cobalt"} /></div>)}</div>;
   if (visual.kind === "shapes" && visual.shapes?.length) return <div className="homework-tutor-groups">{visual.shapes.map((group, i) => <ShapePicture key={i} {...group} />)}</div>;
   if (visual.kind === "choices" && page && visual.choices?.length && visual.choices.every(choice => !!choice.region || choice.count !== undefined)) return <div className="homework-tutor-picture-choices" role="group" aria-label="点原题图片，说出我的选择">{visual.choices.map((choice, index) => <button key={choice.id} className="homework-tutor-picture-choice" type="button" disabled={disabled} aria-label={`选择第 ${index + 1} 张原题图片`} onClick={() => onAnswer(`在第 ${stepIndex + 1} 步（${step.id}），我选择第 ${index + 1} 张图，选项 ${choice.label ?? choice.id}。`)}>{choice.region ? <HomeworkPaperImage submissionId={submission.id} page={page} region={choice.region} alt={`原题选项 ${choice.id}`} allowRetry={false} /> : <TutorQuantity count={choice.count!} />}<HomeworkMathText text={choice.label ?? choice.id} /></button>)}</div>;
   return page ? <HomeworkQuestionPicture submission={submission} item={item} region={visual.region} alt="老师正在讲解的原题图片" /> : <p className="homework-tutor-no-photo">原题照片暂时没打开，请先查看原作业</p>;
@@ -294,7 +328,7 @@ export function HomeworkAiTutor({ submission, item, onBack, onData, onPractice, 
         <HomeworkPaperCompletion key={`${item.id}:${item.revision}`} submission={submission} item={item} correction={correction} disabled={busy || composerLocked} onLockChange={setMarkLocked} onData={value => { const current = [...value.submission.items, ...value.submission.tutorItems, ...(value.submission.originalPaperItems ?? [])].find(saved => saved.id === item.id); if (current?.studentCorrection) setData(saved => saved ? { ...saved, correction: current.studentCorrection } : saved); onData?.(value); }} />
       </div>
     </aside><div id={chatId} className="homework-tutor-lesson homework-tutor-chat" hidden={!chatOpen}>
-      <div ref={chatHeader} className="homework-tutor-teacher"><Image src={teacher.avatarPath} width={44} height={44} alt={isEssay ? homeworkStudentCopy.teacherEssayAlt : homeworkStudentCopy.teacherQuestionAlt} /><div><h2>问问老师</h2><p>哪里不懂，接着问</p></div><Button size="compact" variant="quiet" disabled={composerLocked} aria-expanded={chatOpen} aria-controls={chatId} onClick={closeChat}><ChevronDown />收起追问</Button></div>
+      <div ref={chatHeader} className="homework-tutor-teacher" data-speaking={voice.playingTurnId !== null ? "true" : "false"}><span className="homework-teacher-avatar-ring"><Image src={teacher.avatarPath} width={46} height={46} alt={isEssay ? homeworkStudentCopy.teacherEssayAlt : homeworkStudentCopy.teacherQuestionAlt} /></span><div><h2>问问老师</h2><p>{voice.playingTurnId !== null ? "正在温柔讲解" : "哪里不懂，接着问"}</p></div><Button size="compact" variant="quiet" disabled={composerLocked} aria-expanded={chatOpen} aria-controls={chatId} onClick={closeChat}><ChevronDown />收起追问</Button></div>
       <div className="homework-chat-log" ref={chatLog} role="log" aria-label="和老师的对话" aria-live="polite" aria-relevant="additions text" onScroll={event => { const log = event.currentTarget; followsLatest.current = log.scrollHeight - log.scrollTop - log.clientHeight < 96; if (followsLatest.current) setShowLatest(false); }}>
         {!conversationTurns.length && !outgoingReply && <div className="homework-chat-welcome"><Image src={teacher.avatarPath} width={48} height={48} alt="老师" /><p>不懂的地方，直接问老师。</p></div>}
         {conversationTurns.map(saved => <div className="homework-chat-exchange" data-turn-id={saved.id} key={saved.id}>{saved.message.trim() && childMessage(saved, `${saved.id}:child`)}<article className="homework-chat-message is-teacher" aria-label={saved.mode === "answer" ? "老师对答案的回复" : "老师对问题的回复"} data-speaking={voice.playingTurnId === saved.id}><Image className="homework-chat-avatar" src={teacher.avatarPath} width={36} height={36} alt="老师" /><div className="homework-chat-bubble">{teacherContent(saved)}</div></article></div>)}

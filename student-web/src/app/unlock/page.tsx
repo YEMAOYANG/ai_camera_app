@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "解锁学习空间" };
 
 export default function UnlockPage() {
   return (
-    <AuthShell>
+    <AuthShell switchHref="/pair" switchLabel="切换配对方式">
       <LearningPathPreview />
       <UnlockForm />
     </AuthShell>

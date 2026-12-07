@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 import 'package:warm_sight/src/features/home/domain/home_models.dart';
 import 'package:warm_sight/src/shared/widgets/status_chip.dart';
@@ -66,12 +67,32 @@ class _HomePressableState extends State<HomePressable> {
   }
 }
 
+Color homeToneColorFor(BuildContext context, StatusTone tone) {
+  final p = context.palette;
+  return switch (tone) {
+    StatusTone.success => p.sage,
+    StatusTone.warning => p.warningText,
+    StatusTone.danger => p.danger,
+    StatusTone.neutral => p.ink,
+  };
+}
+
+Color homeToneWashFor(BuildContext context, StatusTone tone) {
+  final p = context.palette;
+  return switch (tone) {
+    StatusTone.success => p.sageWash.withValues(alpha: p.isDusk ? 0.9 : 0.78),
+    StatusTone.warning => p.goldWash.withValues(alpha: p.isDusk ? 0.9 : 0.78),
+    StatusTone.danger => p.dangerWash.withValues(alpha: p.isDusk ? 0.9 : 0.76),
+    StatusTone.neutral => p.surface,
+  };
+}
+
 class HomeSoftPanel extends StatelessWidget {
   const HomeSoftPanel({
     super.key,
     required this.child,
     this.tone = StatusTone.neutral,
-    this.padding = const EdgeInsets.all(14),
+    this.padding = const EdgeInsets.all(16),
   });
 
   final Widget child;
@@ -80,11 +101,23 @@ class HomeSoftPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: homeToneWash(tone),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: homeToneColor(tone).withValues(alpha: 0.10)),
+        color: homeToneWashFor(context, tone),
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(
+          color: tone == StatusTone.neutral
+              ? p.borderSoft
+              : homeToneColorFor(context, tone).withValues(alpha: 0.18),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: p.shadowColor,
+            blurRadius: p.isDusk ? 18 : 14,
+            offset: const Offset(0, 5),
+          ),
+        ],
       ),
       child: Padding(padding: padding, child: child),
     );
@@ -107,6 +140,7 @@ class HomeSectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -116,12 +150,12 @@ class HomeSectionTitle extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: const TextStyle(
-                  color: AppColors.ink,
+                style: TextStyle(
+                  color: p.ink,
                   fontFamily: AppTypography.systemFont,
                   fontSize: 18,
-                  fontWeight: FontWeight.w900,
-                  height: 1.14,
+                  fontWeight: FontWeight.w800,
+                  height: 1.18,
                   letterSpacing: 0,
                 ),
               ),
@@ -129,8 +163,8 @@ class HomeSectionTitle extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   subtitle!,
-                  style: const TextStyle(
-                    color: AppColors.muted,
+                  style: TextStyle(
+                    color: p.muted,
                     fontFamily: AppTypography.systemFont,
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -149,14 +183,14 @@ class HomeSectionTitle extends StatelessWidget {
               button: true,
               label: actionLabel,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
                 child: Text(
                   actionLabel!,
-                  style: const TextStyle(
-                    color: AppColors.ink,
+                  style: TextStyle(
+                    color: p.isDusk ? p.gold : p.ink,
                     fontFamily: AppTypography.systemFont,
                     fontSize: 13,
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w800,
                     letterSpacing: 0,
                   ),
                 ),
@@ -176,10 +210,10 @@ class HomeToneIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = homeToneColor(tone);
+    final color = homeToneColorFor(context, tone);
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.10),
+        color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(13),
       ),
       child: SizedBox(

@@ -22,26 +22,23 @@ export function PairingForm() {
   const [usingCode, setUsingCode] = useState(false);
 
   return (
-    <div>
-      <section className="student-auth-panel">
-        <div className="relative">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="auth-form-welcome">第一次使用</p>
-              <h2 className="auth-form-title">和家长一起登录</h2>
-            </div>
+    <section className="student-auth-panel student-pair-panel">
+      <div className="auth-panel-inner">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="auth-form-welcome">第一次使用</p>
+            <h2 className="auth-form-title">和家长一起登录</h2>
           </div>
-          <p className="auth-form-description">请家长扫码确认，帮你准备好学习空间。</p>
-
-          <QrPairing paused={usingCode} />
-
-          <Disclosure className="auth-pair-disclosure" title={<span><KeyRound size={17} aria-hidden="true" />无法扫码？使用配对码</span>} onOpenChange={setUsingCode}>
-            <PairingCodeForm />
-          </Disclosure>
-
         </div>
-      </section>
-    </div>
+        <p className="auth-form-description">请家长扫码确认，帮你准备好学习空间。</p>
+
+        <QrPairing paused={usingCode} />
+
+        <Disclosure className="auth-pair-disclosure" title={<span><KeyRound size={17} aria-hidden="true" />无法扫码？使用配对码</span>} onOpenChange={setUsingCode}>
+          <PairingCodeForm />
+        </Disclosure>
+      </div>
+    </section>
   );
 }
 

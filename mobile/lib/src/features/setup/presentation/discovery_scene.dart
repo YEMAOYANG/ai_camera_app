@@ -50,15 +50,10 @@ class DiscoverySonarPainter extends CustomPainter {
       if (_connecting) {
         _drawConnectingPulse(canvas, center, radius);
       } else if (_activeSearch) {
-        _drawImpulseFills(canvas, center, radius);
-        _drawRadarWedge(canvas, center, radius);
-        _drawSonarGrid(canvas, center, radius);
+        // Plate 4: Organic concentric sage & warm-gold breathing water ripples
+        // (zero military radar wedges, sweep lines, or crosshair grids).
+        _drawOrganicRipples(canvas, center, radius);
         _drawTripleRings(canvas, center, radius);
-        if (collapseProgress < 0.92) {
-          _drawDualScanArcs(canvas, center, radius);
-          _drawScanLine(canvas, center, radius);
-          _drawOrbitBeacons(canvas, center, radius);
-        }
       }
       if (state == CameraDiscoveryVisualState.found && confirmPulse > 0) {
         _drawSuccessRing(canvas, center, radius, confirmPulse);
@@ -80,205 +75,66 @@ class DiscoverySonarPainter extends CustomPainter {
         ..shader = RadialGradient(
           colors: [
             AppColors.brandSageWash.withValues(
-              alpha: alpha * (2.0 - layer * 0.4),
+              alpha: alpha * (2.2 - layer * 0.4),
             ),
             AppColors.brandWarmWash.withValues(
-              alpha: alpha * (1.2 - layer * 0.2),
+              alpha: alpha * (1.4 - layer * 0.2),
             ),
             Colors.transparent,
           ],
-          stops: const [0, 0.48, 1],
+          stops: const [0, 0.52, 1],
         ).createShader(rect);
       canvas.drawCircle(center, radius * scale, glow);
     }
   }
 
-  void _drawImpulseFills(Canvas canvas, Offset center, double radius) {
+  void _drawOrganicRipples(Canvas canvas, Offset center, double radius) {
     final collapse = collapseProgress.clamp(0.0, 1.0);
-    for (var i = 0; i < 2; i++) {
-      final phase = ((progress + i * 0.5) % 1);
-      final r = radius * (0.28 + phase * 0.82) * (1 - collapse * 0.5);
-      final alpha = ((1 - phase) * 0.14).clamp(0.0, 0.14) * (1 - collapse);
-      final color = i == 0 ? AppColors.brandSage : AppColors.brandWarm;
+    final bands = [
+      (scale: 1.18, color: AppColors.brandSage, baseAlpha: 0.10),
+      (scale: 0.92, color: AppColors.brandSage, baseAlpha: 0.14),
+      (scale: 0.70, color: AppColors.brandWarm, baseAlpha: 0.18),
+      (scale: 0.50, color: AppColors.brandWarm, baseAlpha: 0.22),
+    ];
+    for (var i = 0; i < bands.length; i++) {
+      final b = bands[i];
+      final wave = math.sin(progress * math.pi * 2 - i * 0.75) * 0.045;
+      final r = radius * (b.scale + wave) * (1 - collapse * 0.32);
       canvas.drawCircle(
         center,
         r,
-        Paint()..color = color.withValues(alpha: alpha),
+        Paint()
+          ..color = b.color.withValues(alpha: b.baseAlpha * (1 - collapse * 0.4)),
       );
-    }
-  }
-
-  void _drawRadarWedge(Canvas canvas, Offset center, double radius) {
-    final collapse = collapseProgress.clamp(0.0, 1.0);
-    final angle = progress * math.pi * 2;
-    final sweep = math.pi / 4.8;
-    final wedgeRadius = radius * (0.98 - collapse * 0.2);
-    final path = Path()
-      ..moveTo(center.dx, center.dy)
-      ..arcTo(
-        Rect.fromCircle(center: center, radius: wedgeRadius),
-        angle,
-        sweep,
-        false,
-      )
-      ..close();
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = AppColors.brandSage.withValues(alpha: 0.16 * (1 - collapse)),
-    );
-  }
-
-  void _drawScanLine(Canvas canvas, Offset center, double radius) {
-    final angle = progress * math.pi * 2;
-    final end = Offset(
-      center.dx + math.cos(angle) * radius * 0.94,
-      center.dy + math.sin(angle) * radius * 0.94,
-    );
-    final linePaint = Paint()
-      ..strokeWidth = 1.4
-      ..strokeCap = StrokeCap.round
-      ..shader = LinearGradient(
-        colors: [
-          AppColors.brandWarm.withValues(alpha: 0.08),
-          AppColors.brandWarm.withValues(alpha: 0.68),
-          AppColors.brandSage.withValues(alpha: 0.46),
-        ],
-        stops: const [0, 0.72, 1],
-      ).createShader(Rect.fromPoints(center, end));
-    canvas.drawLine(center, end, linePaint);
-  }
-
-  void _drawSonarGrid(Canvas canvas, Offset center, double radius) {
-    final collapse = collapseProgress.clamp(0.0, 1.0);
-    final gridAlpha = (0.15 * (1 - collapse * 0.7)).clamp(0.0, 0.15);
-    final paint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.8
-      ..color = AppColors.brandSage.withValues(alpha: gridAlpha);
-    for (var i = 1; i <= 3; i++) {
-      canvas.drawCircle(center, radius * (0.32 + i * 0.22), paint);
-    }
-    for (var i = 0; i < 8; i++) {
-      final angle = i * math.pi / 4 + progress * 0.15;
-      final end = Offset(
-        center.dx + math.cos(angle) * radius * 0.92,
-        center.dy + math.sin(angle) * radius * 0.92,
+      canvas.drawCircle(
+        center,
+        r,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.0
+          ..color = b.color.withValues(
+            alpha: (b.baseAlpha * 1.45) * (1 - collapse * 0.4),
+          ),
       );
-      canvas.drawLine(center, end, paint);
     }
   }
 
   void _drawTripleRings(Canvas canvas, Offset center, double radius) {
     final collapse = collapseProgress.clamp(0.0, 1.0);
-    final minScale = 0.34;
+    const minScale = 0.36;
     for (var band = 0; band < 3; band++) {
       final phase = ((progress + band * 0.33) % 1);
-      final expand = phase * (1 - collapse * 0.88);
-      final ringRadius = radius * (minScale + expand * 0.98);
-      final opacity = ((1 - phase) * 0.66).clamp(0.0, 0.66) * (1 - collapse);
-      final stroke = 2.4 - phase * 1.25;
-      final rect = Rect.fromCircle(center: center, radius: ringRadius);
-      final ringPaint = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = stroke
-        ..shader = SweepGradient(
-          colors: [
-            AppColors.brandSage.withValues(alpha: 0),
-            AppColors.brandSage.withValues(alpha: opacity),
-            AppColors.brandWarm.withValues(alpha: opacity * 0.85),
-            AppColors.brandSage.withValues(alpha: 0),
-          ],
-          transform: GradientRotation(progress * math.pi * 2 + band),
-        ).createShader(rect);
-      canvas.drawCircle(center, ringRadius, ringPaint);
-    }
-  }
-
-  void _drawDualScanArcs(Canvas canvas, Offset center, double radius) {
-    final primaryAngle = progress * math.pi * 2;
-    final secondaryAngle = -progress * math.pi * 1.6 + math.pi * 0.35;
-    _drawScanArc(
-      canvas,
-      center,
-      radius * 0.88,
-      primaryAngle,
-      math.pi * 0.72,
-      AppColors.brandWarm,
-      3.2,
-      0.52,
-    );
-    _drawScanArc(
-      canvas,
-      center,
-      radius * 0.62,
-      secondaryAngle,
-      math.pi * 0.55,
-      AppColors.brandSage,
-      2.4,
-      0.38,
-    );
-  }
-
-  void _drawScanArc(
-    Canvas canvas,
-    Offset center,
-    double orbit,
-    double angle,
-    double sweep,
-    Color color,
-    double strokeWidth,
-    double alpha,
-  ) {
-    final rect = Rect.fromCircle(center: center, radius: orbit);
-    final arcPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round
-      ..color = color.withValues(alpha: alpha);
-    canvas.drawArc(rect, angle, sweep, false, arcPaint);
-
-    final tipAngle = angle + sweep;
-    final tip = Offset(
-      center.dx + math.cos(tipAngle) * orbit,
-      center.dy + math.sin(tipAngle) * orbit,
-    );
-    for (var i = 0; i < 4; i++) {
-      final sparkOffset = Offset(
-        tip.dx - math.cos(tipAngle) * i * 5,
-        tip.dy - math.sin(tipAngle) * i * 5,
-      );
+      final expand = phase * (1 - collapse * 0.85);
+      final ringRadius = radius * (minScale + expand * 0.92);
+      final opacity = ((1 - phase) * 0.42).clamp(0.0, 0.42) * (1 - collapse);
+      final color = band.isEven ? AppColors.brandSage : AppColors.brandWarm;
       canvas.drawCircle(
-        sparkOffset,
-        3.2 - i * 0.55,
+        center,
+        ringRadius,
         Paint()
-          ..color = color.withValues(
-            alpha: (0.65 - i * 0.14).clamp(0.15, 0.65),
-          ),
-      );
-    }
-    final glowPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth + 4
-      ..color = color.withValues(alpha: alpha * 0.22);
-    canvas.drawArc(rect, angle, sweep, false, glowPaint);
-  }
-
-  void _drawOrbitBeacons(Canvas canvas, Offset center, double radius) {
-    for (var i = 0; i < 6; i++) {
-      final angle = i * math.pi * 2 / 6 + progress * math.pi * 2;
-      final orbit = radius * (0.52 + (i.isEven ? 0.18 : 0.32));
-      final dot = Offset(
-        center.dx + math.cos(angle) * orbit,
-        center.dy + math.sin(angle) * orbit * 0.88,
-      );
-      final pulse = (math.sin(progress * math.pi * 4 + i) + 1) / 2;
-      canvas.drawCircle(
-        dot,
-        2.2 + pulse * 1.2,
-        Paint()
-          ..color = (i.isEven ? AppColors.brandSage : AppColors.brandWarm)
-              .withValues(alpha: 0.18 + pulse * 0.38),
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.0 - phase * 0.9
+          ..color = color.withValues(alpha: opacity),
       );
     }
   }

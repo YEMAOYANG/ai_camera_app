@@ -1,53 +1,90 @@
 :root {
-  --mira-on-brand: #29383b;
-  --mira-picture-blue: #4c8bb5;
-  --mira-bg: #fcf6ec;
-  --mira-bg-warm: #fcf6ec;
-  --mira-surface: #fffcf6;
-  --mira-surface-soft: #f2ebdd;
-  --mira-ink: #29383b;
-  --mira-muted: #6b706c;
-  --mira-subtle: #73756c;
-  --mira-brand: #efb73d;
-  --mira-brand-deep: #f7c752;
-  --mira-brand-wash: #f7edce;
-  --mira-ai: #7b662e;
-  --mira-sky: #f3eddf;
-  --mira-mint: #e4f0e7;
-  --mira-mint-deep: #36765b;
-  --mira-sun: #ffd166;
-  --mira-sun-soft: #f8edcc;
-  --mira-peach: #f9e8df;
-  --mira-lilac: #eee9f5;
-  --mira-buddy-body: #f8fbff;
-  --mira-buddy-line: #2a4a85;
-  --mira-buddy-cheek: #ffb8ae;
-  --mira-buddy-mouth: #ff8c7a;
-  --mira-buddy-antenna: #ffd166;
-  --mira-buddy-book: #bfead4;
-  --mira-success: #36765b;
-  --mira-warning: #926718;
-  --mira-danger: #b63e3c;
-  --mira-border: #ded8ca;
-  --mira-border-soft: #e9e1d4;
-  --mira-disabled: #eee8dc;
-  --mira-radius-control: 10px;
+  /* Sunlit Storybook Studio Palette (「浮空绘本工坊」) */
+  --mira-on-brand: #23373e;
+  --mira-picture-blue: #3479a6;
+  --mira-bg: #fdf8ee;
+  --mira-bg-warm: #fbf4e6;
+  --mira-desk-oak: #ebd9be;
+  --mira-desk-oak-edge: #dfc8a4;
+  --mira-desk-oak-shadow: #c7ae87;
+  --mira-surface: #fffdf9;
+  --mira-surface-soft: #f5ede0;
+  --mira-ink: #23373e;
+  --mira-muted: #5d6968;
+  --mira-subtle: #78827e;
+  --mira-brand: #f4bd41;
+  --mira-brand-deep: #f4bd41;
+  --mira-brand-base: #c78a16;
+  --mira-brand-wash: #fcf1d2;
+  --mira-ai: #3b7157;
+  --mira-sky: #f3ecdf;
+  --mira-mint: #e4f3ec;
+  --mira-mint-deep: #2e6b50;
+  --mira-sun: #f6c959;
+  --mira-sun-soft: #fcf1d2;
+  --mira-peach: #fceae5;
+  --mira-lilac: #f3efe6;
+  --mira-craft-mat: #dde9de;
+  --mira-craft-mat-deep: #bfd3c2;
+  --mira-craft-grid: rgba(59, 113, 87, 0.14);
+
+  /* Buddy / legacy tokens kept for compatibility */
+  --mira-buddy-body: #fffdf9;
+  --mira-buddy-line: #23373e;
+  --mira-buddy-cheek: #f3a698;
+  --mira-buddy-mouth: #d85d48;
+  --mira-buddy-antenna: #f4bd41;
+  --mira-buddy-book: #cde6d6;
+
+  /* Semantic feedback */
+  --mira-success: #2e6b50;
+  --mira-success-base: #1f4f3a;
+  --mira-warning: #926010;
+  --mira-danger: #c4493b;
+  --mira-danger-wash: #fce9e5;
+  --mira-border: #e3d9c8;
+  --mira-border-soft: #ede4d5;
+  --mira-disabled: #efe8db;
+
+  /* Tactile radii (3 clear steps) */
+  --mira-radius-control: 14px;
   --mira-radius-button: 999px;
-  --mira-radius-card: 16px;
-  --mira-radius-playful: 30px;
+  --mira-radius-card: 20px;
+  --mira-radius-playful: 24px;
   --mira-radius-hero: 28px;
-  --mira-shadow-card: 0 18px 54px rgba(33, 54, 89, 0.09);
-  --mira-shadow-action: none;
-  --mira-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Architectural soft shadows + physical tactile base */
+  --mira-shadow-card: 0 14px 36px rgba(35, 55, 62, 0.08), 0 2px 6px rgba(35, 55, 62, 0.04);
+  --mira-shadow-lift: 0 20px 46px rgba(35, 55, 62, 0.12), 0 4px 10px rgba(35, 55, 62, 0.05);
+  --mira-shadow-action: 0 4px 0 var(--mira-brand-base), 0 10px 20px rgba(199, 138, 22, 0.22);
+
+  /* Emil Kowalski motion grammar */
+  --mira-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --mira-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --mira-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --mira-duration-press: 110ms;
   --mira-duration-fast: 160ms;
   --mira-duration-base: 260ms;
-  --mira-focus: #7d6530;
+  --mira-duration-sheet: 340ms;
+
+  --mira-focus: #b37e19;
   --mira-control-height: 48px;
-  --mira-control-hover: #f1e8d6;
+  --mira-control-hover: #f5ebd7;
   --font-mira-story: "Mira Storybook", "Kaiti SC", "STKaiti", "KaiTi", serif;
-  --book-chinese: #d76a54;
-  --book-math: #5b91ad;
-  --book-english: #649380;
+
+  /* Subject physical book & coaster palette */
+  --book-chinese: #d85d48;
+  --book-chinese-base: #9f3b2b;
+  --book-chinese-wash: #fceae5;
+  --book-math: #3479a6;
+  --book-math-base: #1f5275;
+  --book-math-wash: #e5f1f8;
+  --book-english: #3f8062;
+  --book-english-base: #275942;
+  --book-english-wash: #e4f3ec;
+  --book-science: #cf9024;
+  --book-science-base: #94610f;
+  --book-science-wash: #fbf0d9;
 }
 
 @theme inline {

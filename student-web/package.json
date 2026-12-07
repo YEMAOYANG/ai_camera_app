@@ -7,7 +7,8 @@
   },
   "scripts": {
     "assets:schoolbag": "node scripts/build-schoolbag-model.mjs",
-    "dev": "next dev --turbopack",
+    "dev": "next dev --webpack",
+    "dev:turbopack": "next dev --turbopack",
     "build": "next build --webpack",
     "build:turbopack": "next build --turbopack",
     "start": "next start",
@@ -27,6 +28,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "echarts": "6.1.0",
+    "gsap": "^3.15.1",
     "input-otp": "1.5.0",
     "katex": "0.16.47",
     "lucide-react": "^0.468.0",

@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, BookOpen, Check, Clock3, Hand, HelpCircle, PencilLine, Play, Pointer, RefreshCw, Volume2, X } from "lucide-react";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { runGridStagger, runPencilCircleDraw } from "@/lib/motion/gsap-studio";
 import { Button } from "@/components/ui/button";
 import { homeworkImagePath, type HomeworkDetail, type HomeworkItem, type HomeworkPage, type HomeworkSubmission } from "@/lib/contracts/homework";
 import { hasPracticePicture, homeworkAvailability, homeworkAvailabilityLabels } from "./homework-availability";
@@ -90,6 +91,22 @@ function markerGroups(items: HomeworkItem[]) {
   return groups;
 }
 
+function HomeworkPencilCircleOverlay({ activeKey }: { activeKey: string }) {
+  const svgRef = useRef<SVGSVGElement>(null);
+  useEffect(() => runPencilCircleDraw(svgRef.current), [activeKey]);
+  return <svg ref={svgRef} className="homework-pencil-circle" viewBox="0 0 120 68" preserveAspectRatio="none" aria-hidden="true">
+    <path
+      data-pencil-draw
+      d="M 16 18 C 36 4, 92 4, 108 20 C 120 34, 110 58, 74 62 C 34 66, 8 56, 8 34 C 8 20, 24 12, 46 11"
+      fill="none"
+      stroke="#CE5E48"
+      strokeWidth="4.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>;
+}
+
 /** Browser fetch preserves the student cookie; Next's image optimizer cannot forward it. */
 export function HomeworkPaperImage({ submissionId, page, region, focusRegion, alt, className = "", allowRetry = true, onImageState }: { submissionId: string; page: HomeworkPage; region?: Region | null; focusRegion?: Region | null; alt: string; className?: string; allowRetry?: boolean; onImageState?: (loaded: boolean) => void }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -102,11 +119,12 @@ export function HomeworkPaperImage({ submissionId, page, region, focusRegion, al
   const imageStyle: CSSProperties = crop ? { position: "absolute", width: `${100 / crop.width}%`, height: `${100 / crop.height}%`, left: `${-crop.x / crop.width * 100}%`, top: `${-crop.y / crop.height * 100}%`, maxWidth: "none" } : { width: "100%", height: "100%", objectFit: "contain" };
   const visibleArea = crop ?? { x: 0, y: 0, width: 1, height: 1 };
   const focus = usableRegion(focusRegion) && containsRegion(visibleArea, focusRegion) ? { left: `${(focusRegion.x - visibleArea.x) / visibleArea.width * 100}%`, top: `${(focusRegion.y - visibleArea.y) / visibleArea.height * 100}%`, width: `${focusRegion.width / visibleArea.width * 100}%`, height: `${focusRegion.height / visibleArea.height * 100}%` } : null;
+  const focusKey = focus ? `${focus.left}:${focus.top}:${focus.width}:${focus.height}` : "";
   return <div className={`homework-paper-image ${className}${failed || !src ? " is-unavailable" : ""}`} style={frame}>
     {src && !failed && loadedSrc !== src && <div className="homework-photo-loading" aria-hidden="true"><RefreshCw /><span>正在打开原作业图片…</span></div>}
     {src && !failed ? <Image key={retry} src={src} width={page.width} height={page.height} alt={alt} unoptimized style={imageStyle} onLoad={() => { setLoadedSrc(src); onImageState?.(true); }} onError={() => { setFailedSrc(src); setLoadedSrc(null); onImageState?.(false); }} />
       : <div className="homework-photo-unavailable"><span>原作业图片暂时没打开</span>{src && allowRetry && <Button size="compact" variant="quiet" onClick={() => { setFailedSrc(null); setRetry(v => v + 1); }}><RefreshCw />重新看图</Button>}</div>}
-    {src && !failed && loadedSrc === src && focus && <span className="homework-answer-focus" style={focus} aria-hidden="true" />}
+    {src && !failed && loadedSrc === src && focus && <span className="homework-answer-focus" style={focus} aria-hidden="true"><HomeworkPencilCircleOverlay activeKey={focusKey} /></span>}
   </div>;
 }
 
@@ -151,13 +169,23 @@ export function HomeworkGradingDetails({ item }: { item: HomeworkItem }) {
 }
 
 export function HomeworkCollection({ records, compact = false }: { records: HomeworkSubmission[]; compact?: boolean }) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => runGridStagger(rootRef.current, ".homework-document"), [records.length]);
   const groups = compact ? [{ title: "", records }] : [
     { title: "和老师再试试", records: records.filter(item => homeworkAvailability(item) === "ready") },
     { title: "还在准备", records: records.filter(item => homeworkAvailability(item) !== "ready" && !completedStates.includes(homeworkAvailability(item))) },
     { title: "已经看过的作业", records: records.filter(item => completedStates.includes(homeworkAvailability(item))) },
   ];
-  return <div className={`homework-library${compact ? " is-compact" : ""}`}>
-    {!compact && <div className="homework-library-intro"><p>找到自己的作业，和老师一起再试试。</p><LearningListenButton cue="choose" label="听入口说明" /></div>}
+  return <div ref={rootRef} className={`homework-library${compact ? " is-compact" : ""}`}>
+    {!compact && <div className="studio-station-banner studio-station-banner--homework">
+      <div className="studio-station-banner-art"><Image src="/images/studio/homework-desk-hero.webp" alt="" width={480} height={360} /></div>
+      <div className="studio-station-banner-copy">
+        <span className="studio-station-eyebrow">作业小台灯</span>
+        <h2>点开原作业，老师陪你圈题讲明白</h2>
+        <p>找到自己的作业，和老师一起再试试。</p>
+        <LearningListenButton cue="choose" label="听入口说明" />
+      </div>
+    </div>}
     {groups.filter(group => group.records.length).map(group => <section className="homework-library-group" key={group.title || "compact"}>
       {group.title && <h2>{group.title}<span>{group.records.length} 份</span></h2>}
       <div className="homework-documents">{group.records.map(item => {
@@ -234,7 +262,7 @@ function HomeworkQuestionOverview({ submission, onStart, onRefresh, onTutor, onD
     <div className="homework-overview-layout">
       <section className="homework-paper-panel" aria-label="原作业错题位置">
         <div className="homework-paper-caption"><h3>我的原作业</h3><span>{page ? `第 ${page.order + 1} 页` : "等待照片"}</span></div>
-        {page ? <div className="homework-paper-stage" style={{ aspectRatio: `${page.width} / ${page.height}` }}>
+        {page ? <div className="homework-craft-mat"><div className="homework-paper-stage" style={{ aspectRatio: `${page.width} / ${page.height}` }}>
           <HomeworkPaperImage submissionId={submission.id} page={page} alt="上传的原作业照片" onImageState={loaded => setLoadedPageId(loaded ? page.id : null)} />
           {markerGroups(loadedPageId === page.id && homeworkImagePath(page.assetUrl, submission.id, page.id) ? pageQuestions : []).map(group => {
             const item = group.items[0], context = item.reviewContext!, region = group.region;
@@ -242,7 +270,7 @@ function HomeworkQuestionOverview({ submission, onStart, onRefresh, onTutor, onD
             const multiple = group.items.length > 1;
             return <button type="button" key={item.id} className="homework-paper-marker" data-status={multiple ? "unknown" : homeworkPaperDisplayJudgment(item)} data-provisional={!multiple && !!homeworkProvisionalVerdict(item)} data-group={multiple} data-selected={group.items.some(item => selected?.id === item.id)} aria-label={multiple ? `看看这一区域的 ${group.items.length} 个原作答` : `听老师讲${sourceQuestionTitle(item)}，${judgmentLabel(item)}`} onClick={() => { if (multiple) { setSelectedId(undefined); setOverlapIds(group.items.map(item => item.id)); } else teach(item); }} style={{ left: `${region.x * 100}%`, top: `${region.y * 100}%`, width: `${region.width * 100}%`, height: `${region.height * 100}%` }}><span className="homework-paper-question-number">{multiple ? group.items.length : number}</span><span className="homework-paper-judgment">{multiple ? <BookOpen aria-hidden="true" /> : <JudgmentPicture item={item} />}</span></button>;
           })}
-        </div> : <div className="homework-paper-no-photo"><SubjectPicture subject="math" /><p>这份作业还没有可显示的原照片</p></div>}
+        </div></div> : <div className="homework-paper-no-photo"><SubjectPicture subject="math" /><p>这份作业还没有可显示的原照片</p></div>}
         {submission.pages.length > 1 && <nav className="homework-paper-pages" aria-label="原作业页码">{submission.pages.map(p => <Button key={p.id} size="compact" variant={page?.id === p.id ? "primary" : "secondary"} aria-pressed={page?.id === p.id} onClick={() => selectPage(p)}>第 {p.order + 1} 页</Button>)}</nav>}
         <p className="homework-paper-note">{pageHasProvisionalResults ? homeworkStudentCopy.checkNotice : pageQuestions.some(item => !!markerRegion(item)) ? "点照片上的题号，老师陪你看这道原题。" : "原图保存在这里，点老师就能看图讲解。"}</p>
       </section>

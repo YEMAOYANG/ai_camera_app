@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -6,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:warm_sight/src/app/router/app_route.dart';
 import 'package:warm_sight/src/app/router/app_router.dart';
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/core/theme/app_system_ui.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 import 'package:warm_sight/src/features/devices/presentation/onvif_auto_discovery_gate.dart';
@@ -14,6 +16,7 @@ import 'package:warm_sight/src/features/profile/application/profile_repository.d
 import 'package:warm_sight/src/features/profile/presentation/privacy_authorization_gate.dart';
 import 'package:warm_sight/src/features/tasks/application/task_repository.dart';
 import 'package:warm_sight/src/features/tasks/presentation/tasks_screen.dart';
+import 'package:warm_sight/src/shared/widgets/app_glass_surface.dart';
 import 'package:warm_sight/src/shared/widgets/app_state_view.dart';
 import 'package:warm_sight/src/shared/widgets/app_toast.dart';
 import 'package:warm_sight/src/shared/widgets/app_viewport.dart';
@@ -34,18 +37,24 @@ class AppShell extends ConsumerWidget {
     final hasRail = rail != null;
     final onLeft = rail?.edge == AppVerticalBarEdge.left;
     final railWidth = rail?.width ?? 0;
+    final p = context.palette;
     final navigation = _AppTabNavigation(
       selectedRoute: selectedRoute,
-      onSelected: (route) => context.go(route.path),
+      onSelected: (route) {
+        if (route != selectedRoute) {
+          unawaited(HapticFeedback.selectionClick());
+        }
+        context.go(route.path);
+      },
       canAddTask: canAddTask,
       onAddTask: () => _openTaskSheet(context, ref),
       vertical: hasRail,
     );
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: AppSystemUi.light(),
+      value: p.isDusk ? AppSystemUi.dark() : AppSystemUi.light(),
       child: Scaffold(
-        backgroundColor: AppColors.shellPaper,
+        backgroundColor: p.canvas,
         extendBody: true,
         body: Stack(
           children: [
@@ -229,15 +238,15 @@ class _AppTabNavigation extends StatelessWidget {
     AppRoute.live,
     AppRoute.profile,
   ];
-  static const _addSlotWidth = 64.0;
   static const _railItemHeight = 52.0;
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
     if (vertical) {
       return ColoredBox(
-        color: AppColors.navDockBg,
+        color: p.canvas,
         child: SafeArea(
           left: false,
           right: false,
@@ -252,7 +261,7 @@ class _AppTabNavigation extends StatelessWidget {
                     _railItemHeight *
                     (_tabRoutes.length + (canAddTask ? 1 : 0)),
                 width: AppChrome.sideNavigationWidth,
-                child: LayoutBuilder(builder: _buildTabs),
+                child: LayoutBuilder(builder: _buildVerticalRail),
               ),
             ),
           ),
@@ -260,14 +269,15 @@ class _AppTabNavigation extends StatelessWidget {
       );
     }
 
+    final bottomPadding = math.max(10.0, bottomInset);
     return Stack(
       clipBehavior: Clip.none,
       children: [
         Positioned(
-          top: -AppChrome.tabBarContentGap,
-          height: AppChrome.tabBarContentGap,
+          top: -14,
           left: 0,
           right: 0,
+          bottom: 0,
           child: IgnorePointer(
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -275,31 +285,64 @@ class _AppTabNavigation extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    AppColors.navDockBg.withValues(alpha: 0),
-                    AppColors.navDockBg,
+                    p.canvas.withValues(alpha: 0),
+                    p.canvas.withValues(alpha: 0.72),
+                    p.canvas.withValues(alpha: 0.96),
                   ],
+                  stops: const [0, 0.45, 1],
                 ),
               ),
             ),
           ),
         ),
-        ColoredBox(
-          color: AppColors.navDockBg,
-          child: Padding(
-            padding: EdgeInsets.only(
-              bottom: AppChrome.tabBarBottomGap(bottomInset),
-            ),
-            child: Center(
-              heightFactor: 1,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 520),
-                child: SizedBox(
-                  height: AppChrome.tabBarHeight,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: LayoutBuilder(builder: _buildTabs),
+        Padding(
+          padding: EdgeInsets.fromLTRB(16, 4, 16, bottomPadding),
+          child: Center(
+            heightFactor: 1,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 460),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Expanded(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(
+                          AppChrome.tabBarDockRadius,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: p.shadowColor.withValues(
+                              alpha: p.isDusk ? 0.48 : 0.14,
+                            ),
+                            blurRadius: 24,
+                            offset: const Offset(0, 8),
+                          ),
+                        ],
+                      ),
+                      child: AppGlassSurface(
+                        style: AppGlassStyle.navigation,
+                        borderRadius: BorderRadius.circular(
+                          AppChrome.tabBarDockRadius,
+                        ),
+                        child: SizedBox(
+                          height: 60,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 5,
+                            ),
+                            child: LayoutBuilder(builder: _buildFloatingDock),
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
+                  if (canAddTask) ...[
+                    const SizedBox(width: 10),
+                    _BottomNavAddAction(onTap: onAddTask),
+                  ],
+                ],
               ),
             ),
           ),
@@ -308,14 +351,60 @@ class _AppTabNavigation extends StatelessWidget {
     );
   }
 
-  Widget _buildTabs(BuildContext context, BoxConstraints constraints) {
+  Widget _buildFloatingDock(BuildContext context, BoxConstraints constraints) {
+    final p = context.palette;
+    final selectedIndex = _tabRoutes.indexOf(selectedRoute);
+    final tabWidth = constraints.maxWidth / _tabRoutes.length;
+    final selectedStart = selectedIndex * tabWidth;
+
+    return Stack(
+      fit: StackFit.expand,
+      clipBehavior: Clip.none,
+      children: [
+        if (selectedIndex >= 0)
+          AnimatedPositionedDirectional(
+            key: const ValueKey('bottomNavSelection'),
+            start: selectedStart,
+            top: 0,
+            bottom: 0,
+            width: tabWidth,
+            duration: AppMotion.duration(context, 300),
+            curve: const Cubic(0.22, 0.84, 0.24, 1),
+            child: IgnorePointer(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+                child: CustomPaint(
+                  painter: _ActivePillPainter(
+                    fill: p.dockActivePill,
+                    rim: p.specularRim,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var index = 0; index < _tabRoutes.length; index++)
+              Expanded(
+                child: _BottomNavItem(
+                  route: _tabRoutes[index],
+                  selected: selectedIndex == index,
+                  onTap: () => onSelected(_tabRoutes[index]),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _buildVerticalRail(BuildContext context, BoxConstraints constraints) {
+    final p = context.palette;
     final selectedIndex = _tabRoutes.indexOf(selectedRoute);
     final addIndex = _tabRoutes.indexOf(AppRoute.live);
-    final addExtent = canAddTask
-        ? (vertical ? _railItemHeight : _addSlotWidth)
-        : 0.0;
-    final extent = vertical ? constraints.maxHeight : constraints.maxWidth;
-    final tabExtent = (extent - addExtent) / _tabRoutes.length;
+    final addExtent = canAddTask ? _railItemHeight : 0.0;
+    final tabExtent = (constraints.maxHeight - addExtent) / _tabRoutes.length;
     final selectedStart =
         selectedIndex * tabExtent + (selectedIndex >= addIndex ? addExtent : 0);
 
@@ -326,34 +415,28 @@ class _AppTabNavigation extends StatelessWidget {
         if (selectedIndex >= 0)
           AnimatedPositionedDirectional(
             key: const ValueKey('bottomNavSelection'),
-            start: vertical ? 0 : selectedStart,
-            end: vertical ? 0 : null,
-            top: vertical ? selectedStart : 0,
-            bottom: vertical ? null : 0,
-            width: vertical ? null : tabExtent,
-            height: vertical ? tabExtent : null,
-            duration: AppMotion.duration(context, 320),
-            curve: const Cubic(.22, .80, .22, 1),
-            child: const IgnorePointer(
-              child: Align(
-                alignment: Alignment(0, -.58),
-                child: SizedBox(
-                  width: 56,
-                  height: 36,
-                  child: CustomPaint(painter: _NavigationWashPainter()),
+            start: 4,
+            end: 4,
+            top: selectedStart + 2,
+            height: tabExtent - 4,
+            duration: AppMotion.duration(context, 300),
+            curve: const Cubic(0.22, 0.84, 0.24, 1),
+            child: IgnorePointer(
+              child: CustomPaint(
+                painter: _ActivePillPainter(
+                  fill: p.dockActivePill,
+                  rim: p.specularRim,
                 ),
               ),
             ),
           ),
-        Flex(
-          direction: vertical ? Axis.vertical : Axis.horizontal,
+        Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (var index = 0; index < _tabRoutes.length; index++) ...[
               if (index == addIndex && canAddTask)
                 SizedBox(
-                  width: vertical ? null : addExtent,
-                  height: vertical ? addExtent : null,
+                  height: addExtent,
                   child: Center(child: _BottomNavAddAction(onTap: onAddTask)),
                 ),
               Expanded(
@@ -371,58 +454,32 @@ class _AppTabNavigation extends StatelessWidget {
   }
 }
 
-class _NavigationWashPainter extends CustomPainter {
-  const _NavigationWashPainter();
+class _ActivePillPainter extends CustomPainter {
+  const _ActivePillPainter({required this.fill, required this.rim});
+
+  final Color fill;
+  final Color rim;
 
   @override
   void paint(Canvas canvas, Size size) {
-    _paintWash(
-      canvas,
-      center: Offset(size.width * .61, size.height * .56),
-      radiusX: 20,
-      radiusY: 13,
-      gradient: const RadialGradient(
-        colors: [AppColors.navWashSecondary, AppColors.navWashSecondaryEdge],
-        stops: [.13, 1],
-      ),
+    final rect = Offset.zero & size;
+    final rrect = RRect.fromRectAndRadius(
+      rect,
+      Radius.circular(size.shortestSide / 2),
     );
-    _paintWash(
-      canvas,
-      center: Offset(size.width * .43, size.height * .50),
-      radiusX: 22,
-      radiusY: 16,
-      gradient: const RadialGradient(
-        colors: [
-          AppColors.navWashCenter,
-          AppColors.navWashFade,
-          AppColors.navWashEdge,
-        ],
-        stops: [.06, .62, 1],
-      ),
+    canvas.drawRRect(rrect, Paint()..color = fill);
+    canvas.drawRRect(
+      rrect.deflate(0.5),
+      Paint()
+        ..color = rim.withValues(alpha: 0.45)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.8,
     );
-  }
-
-  void _paintWash(
-    Canvas canvas, {
-    required Offset center,
-    required double radiusX,
-    required double radiusY,
-    required RadialGradient gradient,
-  }) {
-    final shaderBounds = Rect.fromCircle(center: Offset.zero, radius: 1);
-    canvas.save();
-    canvas.translate(center.dx, center.dy);
-    canvas.scale(radiusX, radiusY);
-    canvas.drawCircle(
-      Offset.zero,
-      1,
-      Paint()..shader = gradient.createShader(shaderBounds),
-    );
-    canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_NavigationWashPainter oldDelegate) => false;
+  bool shouldRepaint(_ActivePillPainter oldDelegate) =>
+      oldDelegate.fill != fill || oldDelegate.rim != rim;
 }
 
 class _BottomNavItem extends StatelessWidget {
@@ -438,10 +495,9 @@ class _BottomNavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final duration = AppMotion.duration(context, 200);
-    final foreground = selected
-        ? AppColors.navActiveFg
-        : AppColors.navInactiveFg;
+    final foreground = selected ? p.dockActiveFg : p.dockInactiveFg;
     return Semantics(
       button: true,
       selected: selected,
@@ -449,28 +505,24 @@ class _BottomNavItem extends StatelessWidget {
       child: Material(
         color: Colors.transparent,
         child: InkWell(
-          borderRadius: BorderRadius.circular(AppRadii.control),
-          focusColor: AppColors.navActiveBg.withValues(alpha: 0.52),
+          borderRadius: BorderRadius.circular(24),
+          focusColor: p.dockActivePill.withValues(alpha: 0.5),
           highlightColor: Colors.transparent,
           hoverColor: Colors.transparent,
           onTap: onTap,
           splashColor: Colors.transparent,
-          child: SizedBox(
-            height: AppChrome.tabBarHeight,
+          child: Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 AnimatedScale(
-                  scale: selected ? 1.08 : 1,
+                  scale: selected ? 1.07 : 1,
                   duration: duration,
                   curve: Curves.easeOutCubic,
-                  child: SizedBox(
-                    height: 26,
-                    child: Icon(
-                      selected ? route.selectedIcon : route.icon,
-                      color: foreground,
-                      size: 22,
-                    ),
+                  child: Icon(
+                    selected ? route.selectedIcon : route.icon,
+                    color: foreground,
+                    size: 21,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -483,7 +535,7 @@ class _BottomNavItem extends StatelessWidget {
                       style: TextStyle(
                         color: foreground,
                         fontFamily: AppTypography.systemFont,
-                        fontSize: 12,
+                        fontSize: 11.5,
                         fontWeight: selected
                             ? FontWeight.w700
                             : FontWeight.w500,
@@ -515,6 +567,7 @@ class _BottomNavAddActionState extends State<_BottomNavAddAction> {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final reduceMotion = MediaQuery.of(context).disableAnimations;
     return Semantics(
       button: true,
@@ -527,21 +580,34 @@ class _BottomNavAddActionState extends State<_BottomNavAddAction> {
           onTapDown: (_) => setState(() => _pressed = true),
           onTapCancel: () => setState(() => _pressed = false),
           onTapUp: (_) => setState(() => _pressed = false),
-          onTap: widget.onTap,
+          onTap: () {
+            unawaited(HapticFeedback.lightImpact());
+            widget.onTap();
+          },
           child: AnimatedScale(
-            scale: reduceMotion || !_pressed ? 1 : 0.965,
+            scale: reduceMotion || !_pressed ? 1 : 0.94,
             duration: AppMotion.duration(context, 120),
             curve: Curves.easeOutCubic,
-            child: const Center(
-              child: Material(
-                color: AppColors.navFabBg,
-                shape: CircleBorder(
-                  side: BorderSide(color: AppColors.navFabBorder),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: p.dockFabBg,
+                border: Border.all(
+                  color: p.isDusk
+                      ? const Color(0x55FFF7DF)
+                      : const Color(0x45DF9E28),
+                  width: 1,
                 ),
-                child: SizedBox.square(
-                  dimension: 34,
-                  child: Icon(Icons.add, color: AppColors.navFabFg, size: 21),
-                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: p.dockFabBg.withValues(alpha: p.isDusk ? 0.42 : 0.3),
+                    blurRadius: 14,
+                    offset: const Offset(0, 5),
+                  ),
+                ],
+              ),
+              child: Center(
+                child: Icon(Icons.add, color: p.dockFabFg, size: 24),
               ),
             ),
           ),

@@ -1,19 +1,19 @@
 /*
  * All ordinary student actions use <Button size="default|compact|icon">.
- * This file owns their shape, dimensions, typography, icons and states.
+ * This file owns their shape, dimensions, typography, icons and tactile states.
  * Page CSS may position them and themes may supply color tokens only.
  * Picture choices, playback overlays and learning objects remain independent.
  */
 :root {
-  --mira-button-height: 40px;
-  --mira-button-compact-height: 36px;
+  --mira-button-height: 44px;
+  --mira-button-compact-height: 38px;
   --mira-button-touch-target: 48px;
   --mira-button-font-size: 14px;
-  --mira-button-font-weight: 500;
-  --mira-button-padding: 9px 14px;
-  --mira-button-compact-padding: 7px 10px;
-  --mira-button-gap: 6px;
-  --mira-button-radius: 8px;
+  --mira-button-font-weight: 600;
+  --mira-button-padding: 10px 18px;
+  --mira-button-compact-padding: 7px 14px;
+  --mira-button-gap: 7px;
+  --mira-button-radius: 999px;
   --mira-button-border-width: 1px;
   --mira-button-icon-size: 18px;
 }
@@ -41,7 +41,12 @@
   box-shadow: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms ease;
+  transition:
+    background-color var(--mira-duration-fast) var(--mira-ease-out),
+    border-color var(--mira-duration-fast) var(--mira-ease-out),
+    color var(--mira-duration-fast) var(--mira-ease-out),
+    box-shadow var(--mira-duration-press) var(--mira-ease-out),
+    transform var(--mira-duration-press) var(--mira-ease-out);
 }
 
 .mira-button[data-size="compact"] {
@@ -60,42 +65,66 @@
   flex: none;
   width: var(--mira-button-icon-size);
   height: var(--mira-button-icon-size);
-  stroke-width: 1.7;
+  stroke-width: 1.85;
 }
 
+/* Chunky warm sunlit pill button with tactile physical base */
 .mira-button[data-variant="primary"] {
-  background: var(--mira-brand-deep);
+  background: var(--mira-brand);
   color: var(--mira-on-brand);
-  border-color: var(--mira-button-primary-border, transparent);
+  border-color: var(--mira-button-primary-border, rgba(199, 138, 22, 0.28));
+  box-shadow: 0 3px 0 var(--mira-brand-base), 0 8px 18px rgba(199, 138, 22, 0.2);
 }
+
 .mira-button[data-variant="secondary"] {
-  background: var(--mira-button-secondary-background, transparent);
+  background: var(--mira-button-secondary-background, var(--mira-surface));
   color: var(--mira-ink);
   border-color: var(--mira-border);
+  box-shadow: 0 2px 0 rgba(35, 55, 62, 0.08), 0 4px 12px rgba(35, 55, 62, 0.05);
 }
+
 .mira-button[data-variant="quiet"] {
-  background: transparent;
+  background: rgba(255, 253, 249, 0.62);
   color: var(--mira-muted);
+  border-color: rgba(227, 217, 200, 0.72);
 }
+
 .mira-button[aria-pressed="true"] {
   background: var(--mira-brand-wash);
   color: var(--mira-ink);
-  border-color: var(--mira-border);
+  border-color: var(--mira-brand);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .mira-button:hover:not(:disabled):not([aria-disabled="true"]) {
     background: var(--mira-control-hover, var(--mira-surface-soft));
     color: var(--mira-ink);
+    transform: translateY(-1px);
   }
   .mira-button[data-variant="primary"]:hover:not(:disabled):not([aria-disabled="true"]) {
-    background: var(--mira-button-primary-hover, var(--mira-brand));
+    background: var(--mira-button-primary-hover, #f7c752);
     color: var(--mira-on-brand);
+    box-shadow: 0 4px 0 var(--mira-brand-base), 0 12px 22px rgba(199, 138, 22, 0.24);
   }
 }
 
-.mira-button:focus-visible { outline: 2px solid var(--mira-focus, var(--mira-brand)); outline-offset: 4px; }
-.mira-button:active:not(:disabled):not([aria-disabled="true"]) { transform: translateY(1px); }
+.mira-button:focus-visible {
+  outline: 2.5px solid var(--mira-focus, var(--mira-brand));
+  outline-offset: 3px;
+}
+
+.mira-button:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: translateY(2px);
+}
+
+.mira-button[data-variant="primary"]:active:not(:disabled):not([aria-disabled="true"]) {
+  box-shadow: 0 1px 0 var(--mira-brand-base), 0 3px 8px rgba(199, 138, 22, 0.16);
+}
+
+.mira-button[data-variant="secondary"]:active:not(:disabled):not([aria-disabled="true"]) {
+  box-shadow: 0 0 0 rgba(35, 55, 62, 0.08);
+}
+
 .mira-button:is(:disabled, [aria-disabled="true"]) {
   background: var(--mira-disabled);
   color: var(--mira-subtle);
@@ -120,6 +149,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mira-button { transition: none; }
-  .mira-button:active:not(:disabled):not([aria-disabled="true"]) { transform: none; }
+  .mira-button {
+    transition: none;
+  }
+  .mira-button:hover:not(:disabled):not([aria-disabled="true"]),
+  .mira-button:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: none;
+  }
 }

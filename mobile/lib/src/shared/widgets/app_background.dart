@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/core/theme/app_system_ui.dart';
-import 'package:warm_sight/src/core/theme/app_tokens.dart';
 
-/// The same paper ground follows the content across routes.
+/// Adaptive Daylight Hearth / Bedtime Dusk paper ground across routes.
 class AppBackground extends StatelessWidget {
   const AppBackground({required this.child, super.key});
 
@@ -11,7 +11,18 @@ class AppBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(color: AppColors.appBackground, child: child);
+    final p = context.palette;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [p.canvasWarm, p.canvas],
+          stops: const [0, 0.35],
+        ),
+      ),
+      child: child,
+    );
   }
 }
 
@@ -36,10 +47,11 @@ class AppBackgroundScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: AppSystemUi.light(),
+      value: p.isDusk ? AppSystemUi.dark() : AppSystemUi.light(),
       child: Scaffold(
-        backgroundColor: AppColors.appBackground,
+        backgroundColor: p.canvas,
         extendBody: extendBody,
         body: AppBackground(child: child),
       ),

@@ -1,6 +1,7 @@
 "use client";
 
 import { Backpack, BookOpen, RotateCcw } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -110,7 +111,12 @@ export function LearningTextbookClassroom({ student, contentKey, requestedEntry 
   };
   return <SchoolbagShell student={student} className="textbook-classroom" onRest={pauseBeforeRest} prefetchHome={false}
     navigation={<Link href={back} prefetch={false}><Backpack size={32} aria-hidden="true" /><span>回到课本</span></Link>}>
-    {error ? <div className="textbook-state textbook-classroom-state" role="alert"><BookOpen className="textbook-classroom-state-icon" aria-hidden="true" /><h1>暂时没有打开课堂</h1><p>{error}</p>
+    {error ? <div className="textbook-state textbook-classroom-state textbook-classroom-state--studio" role="alert">
+      <div className="studio-classroom-art">
+        <Image src="/images/studio/classroom-opening-book.webp" alt="" width={600} height={338} />
+        <span className="studio-classroom-art-badge" aria-hidden="true"><BookOpen className="textbook-classroom-state-icon" /></span>
+      </div>
+      <h1>暂时没有打开课堂</h1><p>{error}</p>
       <Button onClick={() => { setError(""); retry(value => value + 1); }}><RotateCcw size={18} aria-hidden="true" />重新进入</Button></div>
       // The authenticated, origin-pinned runtime owns storage and nested
       // interactive sandboxes, like FullOpenMaicClassroom. Keep that reviewed
@@ -129,13 +135,26 @@ export function LearningTextbookClassroom({ student, contentKey, requestedEntry 
           title={section?.title ?? (entry.entry === TEXTBOOK_CHECK_ENTRY ? "共用小检查" : entry.title)}
           allow="microphone; autoplay; fullscreen" allowFullScreen referrerPolicy="no-referrer"
           tabIndex={frameReady ? undefined : -1} aria-hidden={!frameReady} />
-        {!frameReady && <div className="textbook-state textbook-classroom-state textbook-classroom-loading" role={frameTimedOut ? "alert" : "status"}>
-          <BookOpen className="textbook-classroom-state-icon" aria-hidden="true" />
-          <h1>{frameTimedOut ? "课堂暂时没有打开" : frameLoad === "slow" ? "课件还在加载…" : "正在翻开课本…"}</h1>
-          <p>{frameTimedOut ? "打开课堂花的时间有点久，请再试一次。" : frameLoad === "slow" ? "准备好后会自动打开课堂。" : "准备好，一起看图、听故事。"}</p>
-          {frameTimedOut && <Button onClick={() => { setEntry(undefined); setFrameLoad("loading"); retry(value => value + 1); }}><RotateCcw size={18} aria-hidden="true" />重新进入</Button>}
+        {!frameReady && <div className="textbook-classroom-loading-overlay">
+          <div className="textbook-state textbook-classroom-state textbook-classroom-state--studio" role={frameTimedOut ? "alert" : "status"}>
+            <div className="studio-classroom-art">
+              <Image src="/images/studio/classroom-opening-book.webp" alt="" width={600} height={338} />
+              <span className="studio-classroom-art-badge" aria-hidden="true"><BookOpen className="textbook-classroom-state-icon" /></span>
+            </div>
+            <h1>{frameTimedOut ? "课堂暂时没有打开" : frameLoad === "slow" ? "课件还在加载…" : "正在翻开课本…"}</h1>
+            <p>{frameTimedOut ? "打开课堂花的时间有点久，请再试一次。" : frameLoad === "slow" ? "准备好后会自动打开课堂。" : "准备好，一起看图、听故事。"}</p>
+            {!frameTimedOut && <div className="student-session-progress" aria-hidden="true"><i /></div>}
+            {frameTimedOut && <Button onClick={() => { setEntry(undefined); setFrameLoad("loading"); retry(value => value + 1); }}><RotateCcw size={18} aria-hidden="true" />重新进入</Button>}
+          </div>
         </div>}
       </div>
-      : <div className="textbook-state textbook-classroom-state" role="status"><BookOpen className="textbook-classroom-state-icon" aria-hidden="true" /><h1>正在翻开课本…</h1><p>准备好，一起看图、听故事。</p></div>}
+      : <div className="textbook-state textbook-classroom-state textbook-classroom-state--studio" role="status">
+        <div className="studio-classroom-art">
+          <Image src="/images/studio/classroom-opening-book.webp" alt="" width={600} height={338} />
+          <span className="studio-classroom-art-badge" aria-hidden="true"><BookOpen className="textbook-classroom-state-icon" /></span>
+        </div>
+        <h1>正在翻开课本…</h1><p>准备好，一起看图、听故事。</p>
+        <div className="student-session-progress" aria-hidden="true"><i /></div>
+      </div>}
   </SchoolbagShell>;
 }

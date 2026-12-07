@@ -1,9 +1,11 @@
 "use client";
 
 import { ArrowUpRight, Backpack, BookOpen, RefreshCw } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { runGridStagger } from "@/lib/motion/gsap-studio";
 
 import { SchoolbagShell } from "@/components/student/schoolbag-shell";
 import { Button } from "@/components/ui/button";
@@ -15,7 +17,9 @@ function TextbookTrial({ book }: { book: InternationalTrialTextbook }) {
   const chinese = book.subject === "chinese";
   return <article className={styles.book} aria-labelledby={`${book.id}-title`}>
     <div className={`${styles.subject} ${chinese ? styles.chinese : styles.english}`}>
-      <BookOpen aria-hidden="true" />
+      <div className={styles.coverArt} aria-hidden="true">
+        <Image src={chinese ? "/images/studio/book-chinese.png" : "/images/studio/book-english.png"} alt="" width={96} height={118} />
+      </div>
       <strong>{chinese ? "语文" : "英语"}</strong>
       <span>{chinese ? "五年级 · 下学期" : "六年级 · 上学期"}</span>
     </div>
@@ -47,6 +51,8 @@ export function LearningInternationalTrials({ student }: { student: Student }) {
   const [result, setResult] = useState<{ key: string; data?: InternationalTrials; error?: string }>({ key: "" });
   const data = result.key === key ? result.data : undefined;
   const error = result.key === key ? result.error : undefined;
+  const pageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => (data?.textbooks.length ? runGridStagger(pageRef.current, "article") : undefined), [data?.textbooks.length]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -69,7 +75,7 @@ export function LearningInternationalTrials({ student }: { student: Student }) {
 
   const refresh = () => setRevision(value => value + 1);
   return <SchoolbagShell student={student}>
-    <div className={styles.page}>
+    <div ref={pageRef} className={styles.page}>
       <header className={styles.heading}>
         <div><p className={styles.eyebrow}>家长与设置</p><h1>国际教材测试</h1><p>分别核对语文五年级下学期、英语六年级上学期的教材与课件。</p></div>
         <Button asChild variant="quiet" size="compact"><Link href="/learning"><Backpack aria-hidden="true" />回到书包</Link></Button>

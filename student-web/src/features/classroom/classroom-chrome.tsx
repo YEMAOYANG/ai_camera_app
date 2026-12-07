@@ -7,12 +7,12 @@ import {
   ChevronLeft,
   ChevronRight,
   CirclePause,
+  Clock3,
   LockKeyhole,
   ListTree,
   LoaderCircle,
   MessageCircleQuestion,
   Play,
-  Sparkles,
   Volume2,
   X,
 } from "lucide-react";
@@ -31,7 +31,7 @@ export function ClassroomHeader({ studentName, title, minutes }: { studentName: 
     <header className="classroom-header">
       <Link href="/today" className="focus-ring classroom-back" aria-label="回到今天课程"><ArrowLeft className="size-5" /><span>今天课程</span></Link>
       <div className="classroom-title"><MiraMark compact /><div><p>{studentName}的互动课堂</p><h1>{title}</h1></div></div>
-      <p className="classroom-duration"><Sparkles className="size-4" />约 {minutes} 分钟</p>
+      <p className="classroom-duration"><Clock3 className="size-4" aria-hidden="true" />约 {minutes} 分钟</p>
     </header>
   );
 }
@@ -62,7 +62,7 @@ export function SceneRail({
           return <li key={scene.id}><button type="button" disabled={locked} onClick={() => onSelect(scene)} className={`focus-ring classroom-scene-button phase-${scene.phaseRole || scene.type} ${active ? "is-active" : ""} ${completed ? "is-completed" : ""} ${locked ? "is-locked" : ""}`} aria-current={active ? "step" : undefined} aria-label={locked ? `${scene.title}，完成前面场景后解锁` : undefined}><span className="classroom-scene-index">{locked ? <LockKeyhole className="size-4" /> : active ? <Play className="size-4 fill-current" /> : completed ? <Check className="size-4" /> : index + 1}</span><span><strong>{scene.title}</strong><small>{locked ? "完成前面场景后解锁" : sceneTypeLabel(scene)}</small></span></button></li>;
         })}
       </ol>
-      <div className="classroom-rail-tip"><BookOpenText className="size-5" /><p>跟着 Mira 一步一步来，不用赶时间。</p></div>
+      <div className="classroom-rail-tip"><BookOpenText className="size-5" aria-hidden="true" /><p>跟着小暖一步一步来，不用赶时间。</p></div>
     </aside>
   );
 }
@@ -145,7 +145,7 @@ export function ClassroomBackdrop({ open, onClose }: { open: boolean; onClose: (
 function sceneTypeLabel(scene: ClassroomScene) {
   if (scene.phaseRole === "teach") return "认识新知识";
   if (scene.phaseRole === "demo") return "看老师示范";
-  if (scene.phaseRole === "guided") return "Mira 陪你练";
+  if (scene.phaseRole === "guided") return "小暖陪你练";
   if (scene.phaseRole === "independent") return "自己来挑战";
   if (scene.phaseRole === "recap") return "一起回顾";
   if (scene.type === "interactive") return "动手实验";

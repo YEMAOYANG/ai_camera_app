@@ -1,5 +1,5 @@
 /* Mira's light component skin: Radix supplies behaviour; these tokens supply identity. */
-html:has(.schoolbag-shell) { background: #f6f8fa; }
+html:has(.schoolbag-shell) { background: var(--mira-bg, #fdf8ee); }
 .schoolbag-shell :is(h1, h2, h3) { text-wrap: balance; }
 .schoolbag-shell .mira-input { width: 100%; min-height: 52px; border: 1px solid var(--mira-border); border-radius: var(--mira-radius-control); background: var(--mira-surface); padding: 12px 16px; color: var(--mira-ink); font-size: 17px; font-weight: 500; transition: border-color 180ms, background-color 180ms; }
 .schoolbag-shell .mira-input::placeholder { color: var(--mira-muted); opacity: 1; }

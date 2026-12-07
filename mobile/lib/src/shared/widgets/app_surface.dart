@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 
 class AppSurface extends StatelessWidget {
@@ -7,7 +8,7 @@ class AppSurface extends StatelessWidget {
     this.padding = const EdgeInsets.all(16),
     this.color,
     this.borderColor,
-    this.radius = AppRadii.cardMedium,
+    this.radius = AppRadii.cardLarge,
     this.onTap,
     super.key,
   });
@@ -21,11 +22,19 @@ class AppSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final box = DecoratedBox(
       decoration: BoxDecoration(
-        color: color ?? AppColors.surface,
+        color: color ?? p.surface,
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: borderColor ?? AppColors.borderSoft),
+        border: Border.all(color: borderColor ?? p.borderSoft),
+        boxShadow: [
+          BoxShadow(
+            color: p.shadowColor,
+            blurRadius: p.isDusk ? 18 : 14,
+            offset: const Offset(0, 5),
+          ),
+        ],
       ),
       child: Padding(padding: padding, child: child),
     );
@@ -52,29 +61,28 @@ class AppEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return AppSurface(
       padding: const EdgeInsets.fromLTRB(18, 28, 18, 26),
       child: Column(
         children: [
           DecoratedBox(
             decoration: BoxDecoration(
-              color: AppColors.brand.withValues(alpha: 0.1),
+              color: p.sageWash,
               borderRadius: BorderRadius.circular(AppRadii.control),
             ),
             child: SizedBox(
-              width: 46,
-              height: 46,
-              child: Center(
-                child: Icon(icon, color: AppColors.brand, size: 24),
-              ),
+              width: 48,
+              height: 48,
+              child: Center(child: Icon(icon, color: p.sage, size: 24)),
             ),
           ),
           const SizedBox(height: 14),
           Text(
             title,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.ink,
+            style: TextStyle(
+              color: p.ink,
               fontFamily: AppTypography.systemFont,
               fontSize: 17,
               fontWeight: FontWeight.w700,
@@ -86,8 +94,8 @@ class AppEmptyState extends StatelessWidget {
           Text(
             message,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.muted,
+            style: TextStyle(
+              color: p.muted,
               fontFamily: AppTypography.systemFont,
               fontSize: 13,
               fontWeight: FontWeight.w500,

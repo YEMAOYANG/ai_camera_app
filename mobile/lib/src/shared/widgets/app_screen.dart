@@ -1,6 +1,7 @@
 import 'package:easy_refresh/easy_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/core/theme/app_system_ui.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 import 'package:warm_sight/src/shared/widgets/app_background.dart';
@@ -120,10 +121,11 @@ class AppScreen extends StatelessWidget {
       bottomPadding,
     );
 
+    final p = context.palette;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: AppSystemUi.light(),
+      value: p.isDusk ? AppSystemUi.dark() : AppSystemUi.light(),
       child: Scaffold(
-        backgroundColor: backgroundColor ?? AppColors.appBackground,
+        backgroundColor: backgroundColor ?? p.canvas,
         body: Stack(
           children: [
             if (!plainBackground && backgroundColor == null)
@@ -278,6 +280,7 @@ class _AppScreenFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return Positioned(
       left: 0,
       right: 0,
@@ -288,9 +291,9 @@ class _AppScreenFooter extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              AppColors.appBackground.withValues(alpha: 0),
-              AppColors.appBackground.withValues(alpha: 0.94),
-              AppColors.appBackground,
+              p.canvas.withValues(alpha: 0),
+              p.canvas.withValues(alpha: 0.94),
+              p.canvas,
             ],
             stops: const [0, 0.34, 1],
           ),
@@ -322,6 +325,7 @@ class _AppLargeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -329,13 +333,13 @@ class _AppLargeHeader extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: AppTypography.pageHeading),
+              Text(title, style: AppTypography.pageHeading.copyWith(color: p.ink)),
               if (subtitle != null) ...[
                 const SizedBox(height: 7),
                 Text(
                   subtitle!,
-                  style: const TextStyle(
-                    color: AppColors.mutedStrong,
+                  style: TextStyle(
+                    color: p.mutedStrong,
                     fontFamily: AppTypography.systemFont,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -380,13 +384,14 @@ class _AppPinnedHeader extends StatelessWidget {
   final bool compact;
   final Color? backgroundColor;
 
-  Widget _surface(Widget child) {
+  Widget _surface(BuildContext context, Widget child) {
+    final p = context.palette;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: backgroundColor ?? AppColors.shellPaper,
+        color: backgroundColor ?? p.canvas,
         border: headerContent != null || compact
             ? null
-            : const Border(bottom: BorderSide(color: AppColors.shellRule)),
+            : Border(bottom: BorderSide(color: p.borderSoft)),
       ),
       child: child,
     );
@@ -395,12 +400,14 @@ class _AppPinnedHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasBack = onBack != null;
+    final p = context.palette;
 
     return Positioned(
       left: 0,
       right: 0,
       top: 0,
       child: _surface(
+        context,
         Padding(
           padding: EdgeInsets.fromLTRB(
             horizontalInset,
@@ -433,8 +440,11 @@ class _AppPinnedHeader extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: compact
-                                ? AppTypography.navigationTitle
+                                ? AppTypography.navigationTitle.copyWith(
+                                    color: p.ink,
+                                  )
                                 : AppTypography.pageHeading.copyWith(
+                                    color: p.ink,
                                     fontSize: hasBack ? 24 : 28,
                                   ),
                           ),
@@ -444,8 +454,8 @@ class _AppPinnedHeader extends StatelessWidget {
                               subtitle!,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: AppColors.mutedStrong,
+                              style: TextStyle(
+                                color: p.mutedStrong,
                                 fontFamily: AppTypography.systemFont,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
@@ -481,16 +491,18 @@ class AppIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return IconButton(
       tooltip: label,
       onPressed: onTap,
       style: IconButton.styleFrom(
         fixedSize: const Size.square(AppControls.iconButtonSize),
-        backgroundColor: Colors.transparent,
-        foregroundColor: AppColors.ink,
+        backgroundColor: p.surface.withValues(alpha: p.isDusk ? 0.65 : 0.72),
+        foregroundColor: p.ink,
+        side: BorderSide(color: p.borderSoft),
         shape: const CircleBorder(),
       ),
-      icon: Icon(icon, size: 18),
+      icon: Icon(icon, size: 17),
     );
   }
 }

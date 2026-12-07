@@ -790,32 +790,26 @@ class _QrScanOverlay extends StatelessWidget {
       child: FractionallySizedBox(
         widthFactor: 0.72,
         heightFactor: 0.66,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: Colors.white, width: 2),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.brand.withValues(alpha: 0.48),
-                blurRadius: 18,
-              ),
-            ],
-          ),
+        child: CustomPaint(
+          painter: const _GoldBracketPainter(),
           child: const Align(
             alignment: Alignment.bottomCenter,
             child: Padding(
-              padding: EdgeInsets.only(bottom: 12),
+              padding: EdgeInsets.only(bottom: 14),
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: Color(0xAA18262B),
+                  color: Color(0xCC13252B),
                   borderRadius: BorderRadius.all(Radius.circular(999)),
+                  border: Border.fromBorderSide(
+                    BorderSide(color: Color(0x55DF9E28)),
+                  ),
                 ),
                 child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 13, vertical: 7),
+                  padding: EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                   child: Text(
                     '将二维码放入框内',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: Color(0xFFFFFBF2),
                       fontFamily: AppTypography.systemFont,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -829,6 +823,75 @@ class _QrScanOverlay extends StatelessWidget {
       ),
     );
   }
+}
+
+class _GoldBracketPainter extends CustomPainter {
+  const _GoldBracketPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(rect, const Radius.circular(22)),
+      Paint()
+        ..color = const Color(0x28DF9E28)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2,
+    );
+    final paint = Paint()
+      ..color = const Color(0xFFE5AE3E)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.6
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    const arm = 26.0;
+    const r = 16.0;
+
+    // Top-left
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, arm)
+        ..lineTo(0, r)
+        ..quadraticBezierTo(0, 0, r, 0)
+        ..lineTo(arm, 0),
+      paint,
+    );
+    // Top-right
+    canvas.drawPath(
+      Path()
+        ..moveTo(size.width - arm, 0)
+        ..lineTo(size.width - r, 0)
+        ..quadraticBezierTo(size.width, 0, size.width, r)
+        ..lineTo(size.width, arm),
+      paint,
+    );
+    // Bottom-left
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, size.height - arm)
+        ..lineTo(0, size.height - r)
+        ..quadraticBezierTo(0, size.height, r, size.height)
+        ..lineTo(arm, size.height),
+      paint,
+    );
+    // Bottom-right
+    canvas.drawPath(
+      Path()
+        ..moveTo(size.width - arm, size.height)
+        ..lineTo(size.width - r, size.height)
+        ..quadraticBezierTo(
+          size.width,
+          size.height,
+          size.width,
+          size.height - r,
+        )
+        ..lineTo(size.width, size.height - arm),
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_GoldBracketPainter oldDelegate) => false;
 }
 
 class _ScannerCameraError extends StatelessWidget {

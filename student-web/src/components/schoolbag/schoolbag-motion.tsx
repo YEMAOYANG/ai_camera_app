@@ -61,8 +61,14 @@ function readRect(element: HTMLElement): Rect {
   const { left, top, width, height } = element.getBoundingClientRect(); return { left, top, width, height };
 }
 function centerRect(): Rect {
-  const width = Math.min(window.innerWidth, 1100), height = window.innerHeight;
-  return { left: (window.innerWidth - width) / 2, top: (window.innerHeight - height) / 2, width, height };
+  const width = Math.min(window.innerWidth * 0.88, 720);
+  const height = Math.min(window.innerHeight * 0.66, 540);
+  return {
+    left: (window.innerWidth - width) / 2,
+    top: Math.max(20, (window.innerHeight - height) / 2 - 34),
+    width,
+    height,
+  };
 }
 
 export function SchoolbagMotionProvider({ children }: { children: ReactNode }) {
@@ -170,9 +176,9 @@ export function SchoolbagMotionProvider({ children }: { children: ReactNode }) {
     const frame = (now: number) => {
       if (journey.current?.id !== id) return;
       const elapsed = now - began, t = motionProgress(action, elapsed), target = centerRect();
-      const move = phase(t.progress, 0, .32);
+      const move = phase(t.progress, 0, .28);
       position({ left: mix(from.left, target.left, move), top: mix(from.top, target.top, move), width: mix(from.width, target.width, move), height: mix(from.height, target.height, move) });
-      if (curtain.current) curtain.current.style.opacity = String(phase(t.progress, 0, .19));
+      if (curtain.current) curtain.current.style.opacity = String(phase(t.progress, 0, .24));
       if (paper.current) paper.current.style.opacity = String(t.paper);
       try { engine.current?.frame(action, elapsed, subject); } catch { skipAnimation(); return; }
       if (elapsed < MOTION_DURATION[action]) raf.current = requestAnimationFrame(frame); else navigate();
@@ -191,11 +197,11 @@ export function SchoolbagMotionProvider({ children }: { children: ReactNode }) {
     const began = performance.now(), from = host.current ? readRect(host.current) : centerRect();
     const land = (now: number) => {
       if (journey.current?.id !== tx.id) return;
-      const p = phase(now - began, 0, 430);
+      const p = phase(now - began, 0, 450);
       if (stage.current) {
         const target = readRect(stage.current.element);
         position({ left: mix(from.left, target.left, p), top: mix(from.top, target.top, p), width: mix(from.width, target.width, p), height: mix(from.height, target.height, p) });
-        engine.current?.setPose(stage.current.pose, mix(1, 1.3, p));
+        engine.current?.setPose(stage.current.pose);
       }
       if (curtain.current) curtain.current.style.opacity = String(1 - p);
       if (paper.current) paper.current.style.opacity = String(tx.action === "open" ? 1 - p : 0);

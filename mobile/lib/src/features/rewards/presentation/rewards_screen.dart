@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:warm_sight/src/app/router/app_route.dart';
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 import 'package:warm_sight/src/features/points/application/point_repository.dart';
 import 'package:warm_sight/src/features/points/application/point_settings.dart';
@@ -15,6 +18,7 @@ import 'package:warm_sight/src/shared/widgets/app_list_row.dart';
 import 'package:warm_sight/src/shared/widgets/app_screen.dart';
 import 'package:warm_sight/src/shared/widgets/app_state_view.dart';
 import 'package:warm_sight/src/shared/widgets/app_surface.dart';
+import 'package:warm_sight/src/shared/widgets/app_tactile_primitives.dart';
 import 'package:warm_sight/src/shared/widgets/app_text_field.dart';
 import 'package:warm_sight/src/shared/widgets/app_toast.dart';
 import 'package:warm_sight/src/shared/widgets/status_chip.dart';
@@ -124,112 +128,134 @@ class _RewardBalancePanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final value = balance ?? 0;
     final threshold = settings.stageThreshold;
     final fullStages = value ~/ threshold;
     final remainder = value % threshold;
     final pendingCount = _pendingRedemptions(redemptions).length;
 
-    return AppSurface(
-      color: AppColors.brandWarmWash,
-      borderColor: AppColors.brandWarmWash,
-      radius: AppRadii.cardMedium,
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 17),
+    return GestureDetector(
       onTap: onOpenPoints,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: p.isDusk
+                ? [const Color(0xFF3A311B), const Color(0xFF282213)]
+                : [const Color(0xFFFBE9B9), const Color(0xFFF2CF7E)],
+          ),
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(
+            color: p.gold.withValues(alpha: p.isDusk ? 0.45 : 0.6),
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: p.gold.withValues(alpha: p.isDusk ? 0.16 : 0.24),
+              blurRadius: 20,
+              offset: const Offset(0, 8),
+            ),
+          ],
+        ),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 18, 18, 17),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  color: AppColors.surface,
-                  borderRadius: BorderRadius.circular(17),
-                ),
-                child: const SizedBox(
-                  width: 50,
-                  height: 50,
-                  child: Center(
-                    child: Icon(
-                      Icons.redeem_outlined,
-                      color: AppColors.warning,
-                      size: 24,
+              Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          pointsLoading
+                              ? '正在同步${settings.unitLabel}'
+                              : '当前可兑换${settings.unitLabel}',
+                          style: TextStyle(
+                            color: p.isDusk ? p.gold : const Color(0xFF6B480A),
+                            fontFamily: AppTypography.systemFont,
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 0,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          pointsLoading ? '同步中' : settings.amount(value),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: p.isDusk ? p.ink : const Color(0xFF1A3138),
+                            fontFamily: AppTypography.systemFont,
+                            fontSize: 28,
+                            fontWeight: FontWeight.w900,
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              ),
-              const SizedBox(width: 13),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      pointsLoading
-                          ? '正在同步${settings.unitLabel}'
-                          : '当前可兑换${settings.unitLabel}',
-                      style: TextStyle(
-                        color: AppColors.mutedStrong,
-                        fontFamily: AppTypography.systemFont,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0,
+                  const SizedBox(width: 12),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: p.isDusk ? 0.12 : 0.65),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: p.gold.withValues(alpha: 0.45),
+                        width: 1.5,
                       ),
                     ),
-                    const SizedBox(height: 5),
-                    Text(
-                      pointsLoading ? '同步中' : settings.amount(value),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppColors.ink,
-                        fontFamily: AppTypography.systemFont,
-                        fontSize: 25,
-                        fontWeight: FontWeight.w900,
-                        letterSpacing: 0,
+                    child: Padding(
+                      padding: const EdgeInsets.all(10),
+                      child: Image.asset(
+                        'assets/images/points/unit-star.png',
+                        width: 44,
+                        height: 44,
+                        excludeFromSemantics: true,
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: _CompactStageDots(
-                  threshold: threshold,
-                  remainder: remainder,
-                ),
+              const SizedBox(height: 16),
+              Row(
+                children: [
+                  Expanded(
+                    child: _CompactStageDots(
+                      threshold: threshold,
+                      remainder: remainder,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    '$fullStages 阶段',
+                    style: TextStyle(
+                      color: p.isDusk ? p.onAnchorMuted : const Color(0xFF6B480A),
+                      fontFamily: AppTypography.systemFont,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 12),
+              const SizedBox(height: 12),
               Text(
-                '$fullStages 阶段',
+                pendingCount > 0
+                    ? '$pendingCount 个兑换待兑现，先处理再承诺新的奖励。'
+                    : '兑换由家长确认并手动兑现，不自动承诺奖励。',
                 style: TextStyle(
-                  color: AppColors.mutedStrong,
+                  color: p.isDusk ? p.onAnchorMuted : const Color(0xFF5A4318),
                   fontFamily: AppTypography.systemFont,
                   fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0,
+                  fontWeight: FontWeight.w600,
+                  height: 1.42,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          Text(
-            pendingCount > 0
-                ? '$pendingCount 个兑换待兑现，先处理再承诺新的奖励。'
-                : '兑换由家长确认并手动兑现，不自动承诺奖励。',
-            style: TextStyle(
-              color: AppColors.mutedStrong,
-              fontFamily: AppTypography.systemFont,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              height: 1.42,
-              letterSpacing: 0,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -392,40 +418,177 @@ class _RewardItemsPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppSurface(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _PanelTitle(title: '可兑换奖励', meta: '${items.length} 项'),
-          const SizedBox(height: 8),
-          for (final item in items)
-            AppListRow(
-              icon: _iconForReward(item),
-              title: item.title,
-              subtitle: item.description.isEmpty
-                  ? '${settings.amount(item.pointsCost)}兑换'
-                  : '${item.description} · ${settings.amount(item.pointsCost)}',
-              tone: item.pointsCost <= balance
-                  ? AppListRowTone.green
-                  : AppListRowTone.blue,
-              trailing: StatusChip(
-                label: !pointsReady
-                    ? '同步中'
-                    : item.pointsCost <= balance
-                    ? '可兑换'
-                    : '差 ${item.pointsCost - balance}',
-                tone: !pointsReady
-                    ? StatusTone.neutral
-                    : item.pointsCost <= balance
-                    ? StatusTone.success
-                    : StatusTone.warning,
-              ),
-              onTap: () => context.go('$rewardDetailPath/${item.id}'),
+    final p = context.palette;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _PanelTitle(title: '可兑换奖励', meta: '${items.length} 项'),
+        const SizedBox(height: 10),
+        for (var row = 0; row < items.length; row += 2) ...[
+          if (row > 0) const SizedBox(height: 10),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (var col = 0; col < 2 && row + col < items.length; col++) ...[
+                  if (col > 0) const SizedBox(width: 10),
+                  Expanded(
+                    child: _RewardShelfTile(
+                      item: items[row + col],
+                      settings: settings,
+                      balance: balance,
+                      pointsReady: pointsReady,
+                      palette: p,
+                    ),
+                  ),
+                ],
+                if (row + 1 >= items.length) const Expanded(child: SizedBox()),
+              ],
             ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+class _RewardShelfTile extends StatelessWidget {
+  const _RewardShelfTile({
+    required this.item,
+    required this.settings,
+    required this.balance,
+    required this.pointsReady,
+    required this.palette,
+  });
+
+  final RewardItem item;
+  final PointRewardSettings settings;
+  final int balance;
+  final bool pointsReady;
+  final AppPalette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    final affordable = pointsReady && item.pointsCost <= balance;
+    final progress = item.pointsCost <= 0
+        ? 1.0
+        : (balance / item.pointsCost).clamp(0.0, 1.0);
+    final ringColor = affordable ? palette.sage : palette.gold;
+    return AppSculptedCard(
+      onTap: () => context.go('$rewardDetailPath/${item.id}'),
+      radius: 20,
+      padding: const EdgeInsets.fromLTRB(12, 16, 12, 14),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Hero(
+            tag: 'rewardBadge_${item.id}',
+            child: SizedBox.square(
+              dimension: 62,
+              child: CustomPaint(
+                painter: _RewardRingPainter(
+                  progress: pointsReady ? progress : 0,
+                  color: ringColor,
+                  track: palette.borderSoft,
+                ),
+                child: Center(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: ringColor.withValues(alpha: 0.12),
+                      shape: BoxShape.circle,
+                    ),
+                    child: SizedBox.square(
+                      dimension: 46,
+                      child: Icon(
+                        _iconForReward(item),
+                        color: ringColor,
+                        size: 22,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            item.title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: palette.ink,
+              fontSize: 14,
+              fontWeight: FontWeight.w800,
+              height: 1.25,
+            ),
+          ),
+          const SizedBox(height: 8),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              color: affordable ? palette.sageWash : palette.goldWash,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              child: Text(
+                settings.amount(item.pointsCost),
+                style: TextStyle(
+                  color: affordable ? palette.sage : palette.warningText,
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w800,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
   }
+}
+
+class _RewardRingPainter extends CustomPainter {
+  const _RewardRingPainter({
+    required this.progress,
+    required this.color,
+    required this.track,
+  });
+
+  final double progress;
+  final Color color;
+  final Color track;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = (size.shortestSide - 4) / 2;
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..color = track
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3.2,
+    );
+    if (progress > 0) {
+      canvas.drawArc(
+        Rect.fromCircle(center: center, radius: radius),
+        -math.pi / 2,
+        math.pi * 2 * progress.clamp(0.06, 1.0),
+        false,
+        Paint()
+          ..color = color
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = 3.4,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RewardRingPainter oldDelegate) =>
+      oldDelegate.progress != progress || oldDelegate.color != color;
 }
 
 class _RedemptionsPanel extends ConsumerWidget {

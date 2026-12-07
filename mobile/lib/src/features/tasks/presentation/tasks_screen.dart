@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/legacy.dart';
 import 'package:go_router/go_router.dart';
 import 'package:warm_sight/src/app/router/app_route.dart';
 import 'package:warm_sight/src/core/platform/native_date_picker.dart';
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 import 'package:warm_sight/src/features/points/application/point_repository.dart';
 import 'package:warm_sight/src/features/profile/application/profile_repository.dart';
@@ -19,6 +20,7 @@ import 'package:warm_sight/src/shared/widgets/app_screen.dart';
 import 'package:warm_sight/src/shared/widgets/app_segmented_control.dart';
 import 'package:warm_sight/src/shared/widgets/app_state_view.dart';
 import 'package:warm_sight/src/shared/widgets/app_surface.dart';
+import 'package:warm_sight/src/shared/widgets/app_tactile_primitives.dart';
 import 'package:warm_sight/src/shared/widgets/app_time_picker_sheet.dart';
 import 'package:warm_sight/src/shared/widgets/app_toast.dart';
 import 'package:warm_sight/src/shared/widgets/status_chip.dart';
@@ -95,7 +97,6 @@ class _TasksScreenState extends ConsumerState<TasksScreen> {
 
     return AppScreen(
       title: '任务',
-      backgroundColor: AppColors.shellPaper,
       pinnedHeaderHeight:
           164 +
           (MediaQuery.textScalerOf(context).scale(85) - 85)
@@ -485,25 +486,24 @@ class _DayChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final compact = MediaQuery.sizeOf(context).width <= 340;
     final isToday = _sameDay(date, DateTime.now());
+    final activeCircleBg = p.isDusk ? p.gold : p.anchor;
+    final activeCircleFg = p.isDusk ? p.anchorDeep : p.onAnchor;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: onTap,
+      onTap: () {
+        HapticFeedback.selectionClick();
+        onTap();
+      },
       child: AnimatedContainer(
-        constraints: BoxConstraints(minHeight: compact ? 50 : 56),
+        constraints: BoxConstraints(minHeight: compact ? 54 : 60),
         duration: AppMotion.duration(context, 180),
         curve: Curves.easeOutCubic,
         padding: EdgeInsets.symmetric(
           horizontal: compact ? 2 : 3,
-          vertical: compact ? 4 : 6,
-        ),
-        decoration: BoxDecoration(
-          color: selected ? AppColors.brandSageWash : Colors.transparent,
-          borderRadius: BorderRadius.circular(AppRadii.card),
-          border: Border.all(
-            color: isToday ? AppColors.shellRule : Colors.transparent,
-          ),
+          vertical: compact ? 4 : 5,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -512,41 +512,72 @@ class _DayChip extends StatelessWidget {
             Text(
               _weekdayShort(date),
               style: TextStyle(
-                color: selected ? AppColors.navActiveFg : AppColors.muted,
+                color: selected ? p.ink : p.muted,
                 fontFamily: AppTypography.systemFont,
                 fontSize: compact ? 10 : 11,
-                fontWeight: FontWeight.w600,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
                 height: 1.1,
                 letterSpacing: 0,
               ),
             ),
-            SizedBox(height: compact ? 3 : 5),
-            Text(
-              '${date.day}',
-              style: TextStyle(
-                color: selected ? AppColors.navActiveFg : AppColors.ink,
-                fontFamily: AppTypography.systemFont,
-                fontSize: compact ? 17 : 19,
-                fontWeight: FontWeight.w700,
-                height: 1,
-                letterSpacing: 0,
+            SizedBox(height: compact ? 4 : 5),
+            AnimatedContainer(
+              duration: AppMotion.duration(context, 200),
+              curve: Curves.easeOutCubic,
+              width: compact ? 30 : 34,
+              height: compact ? 30 : 34,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: selected
+                    ? activeCircleBg
+                    : (isToday ? p.sageWash : Colors.transparent),
+                border: isToday && !selected
+                    ? Border.all(color: p.sage.withValues(alpha: 0.45))
+                    : null,
+              ),
+              child: Center(
+                child: Text(
+                  '${date.day}',
+                  style: TextStyle(
+                    color: selected ? activeCircleFg : p.ink,
+                    fontFamily: AppTypography.systemFont,
+                    fontSize: compact ? 14.5 : 16,
+                    fontWeight: FontWeight.w800,
+                    height: 1,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
               ),
             ),
-            SizedBox(height: compact ? 3 : 5),
-            Text(
-              count > 0 ? '$count项' : (isToday ? '今天' : ''),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: selected || isToday
-                    ? AppColors.brandSage
-                    : AppColors.muted,
-                fontFamily: AppTypography.systemFont,
-                fontSize: compact ? 9.5 : 10.5,
-                fontWeight: FontWeight.w600,
-                height: 1.1,
-                letterSpacing: 0,
-              ),
+            const SizedBox(height: 5),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if (count > 0)
+                  for (var dot = 0; dot < count.clamp(1, 3); dot++) ...[
+                    if (dot > 0) const SizedBox(width: 3),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: dot == 0 ? p.sage : p.gold,
+                      ),
+                      child: const SizedBox.square(dimension: 4.5),
+                    ),
+                  ]
+                else
+                  SizedBox(
+                    height: 4.5,
+                    child: isToday
+                        ? DecoratedBox(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: p.border,
+                            ),
+                            child: const SizedBox.square(dimension: 4.5),
+                          )
+                        : null,
+                  ),
+              ],
             ),
           ],
         ),
@@ -741,82 +772,111 @@ class _TaskTimelineCard extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(width: 6),
+        const SizedBox(width: 8),
         Expanded(
-          child: AppSurface(
-            onTap: onTap,
-            padding: const EdgeInsets.fromLTRB(8, 3, 0, 12),
-            radius: AppRadii.card,
-            color: Colors.transparent,
-            borderColor: Colors.transparent,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: AppSculptedCard(
+              onTap: onTap,
+              radius: 20,
+              color: muted
+                  ? context.palette.sageWash.withValues(
+                      alpha: context.palette.isDusk ? 0.55 : 0.62,
+                    )
+                  : context.palette.surface,
+              borderColor: task.status.awaitsParent
+                  ? context.palette.gold.withValues(alpha: 0.45)
+                  : context.palette.borderSoft,
+              padding: const EdgeInsets.fromLTRB(14, 12, 12, 12),
+              elevated: !muted,
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
-                      child: Text(
-                        task.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: muted ? AppColors.muted : AppColors.ink,
-                          fontFamily: AppTypography.systemFont,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          height: 1.25,
-                          letterSpacing: 0,
+                    if (!muted) ...[
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: task.status.awaitsParent
+                              ? context.palette.gold
+                              : tone,
+                          borderRadius: BorderRadius.circular(999),
                         ),
+                        child: const SizedBox(width: 4),
+                      ),
+                      const SizedBox(width: 11),
+                    ],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  task.title,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    color: muted
+                                        ? context.palette.muted
+                                        : context.palette.ink,
+                                    fontFamily: AppTypography.systemFont,
+                                    fontSize: 15.5,
+                                    fontWeight: FontWeight.w700,
+                                    height: 1.25,
+                                    letterSpacing: 0,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              StatusChip(
+                                label: task.status.label,
+                                tone: task.status.tone,
+                              ),
+                              const SizedBox(width: 3),
+                              Icon(
+                                Icons.chevron_right,
+                                size: 18,
+                                color: context.palette.muted,
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 7),
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 6,
+                            children: [
+                              _TaskMetaPill(label: task.timeLabel),
+                              _TaskMetaPill(label: task.typeLabel),
+                              if (task.rewardPoints > 0)
+                                _TaskMetaPill(label: '+${task.rewardPoints} 分'),
+                              if (task.requiresParentConfirmation)
+                                const _TaskMetaPill(label: '需家长确认'),
+                            ],
+                          ),
+                          if (showObservation) ...[
+                            const SizedBox(height: 8),
+                            Text(
+                              task.observationText,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: context.palette.muted,
+                                fontFamily: AppTypography.systemFont,
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                                height: 1.48,
+                                letterSpacing: 0,
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    StatusChip(
-                      label: task.status.label,
-                      tone: task.status.tone,
-                    ),
-                    const SizedBox(width: 3),
-                    const Icon(
-                      Icons.chevron_right,
-                      size: 18,
-                      color: AppColors.navInactiveFg,
-                    ),
                   ],
                 ),
-                const SizedBox(height: 7),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    _TaskMetaPill(label: task.timeLabel),
-                    _TaskMetaPill(label: task.typeLabel),
-                    if (task.rewardPoints > 0)
-                      _TaskMetaPill(label: '+${task.rewardPoints} 分'),
-                    if (task.requiresParentConfirmation)
-                      const _TaskMetaPill(label: '需家长确认'),
-                  ],
-                ),
-                if (showObservation) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    task.observationText,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.muted,
-                      fontFamily: AppTypography.systemFont,
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w600,
-                      height: 1.48,
-                      letterSpacing: 0,
-                    ),
-                  ),
-                ],
-                if (!isLast) ...[
-                  const SizedBox(height: 10),
-                  const Divider(height: 1, color: AppColors.shellRule),
-                ],
-              ],
+              ),
             ),
           ),
         ),

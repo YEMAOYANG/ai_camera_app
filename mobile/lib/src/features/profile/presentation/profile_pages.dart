@@ -13,6 +13,7 @@ import 'package:go_router/go_router.dart';
 import 'package:warm_sight/src/app/router/app_route.dart';
 import 'package:warm_sight/src/core/platform/contact_picker.dart';
 import 'package:warm_sight/src/core/storage/onboarding_store.dart';
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/core/theme/app_system_ui.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 import 'package:warm_sight/src/features/auth/application/auth_repository.dart';
@@ -41,6 +42,7 @@ import 'package:warm_sight/src/shared/widgets/app_screen.dart';
 import 'package:warm_sight/src/shared/widgets/app_segmented_control.dart';
 import 'package:warm_sight/src/shared/widgets/app_state_view.dart';
 import 'package:warm_sight/src/shared/widgets/app_surface.dart';
+import 'package:warm_sight/src/shared/widgets/app_tactile_primitives.dart';
 import 'package:warm_sight/src/shared/widgets/app_text_field.dart';
 import 'package:warm_sight/src/shared/widgets/app_time_picker_sheet.dart';
 import 'package:warm_sight/src/shared/widgets/app_toast.dart';
@@ -4318,7 +4320,60 @@ class _BooleanSettingsPageState extends ConsumerState<_BooleanSettingsPage> {
       children: setting.when(
         data: (data) {
           _draft ??= Map<String, dynamic>.from(data.value);
+          final p = context.palette;
           return [
+            if (widget.settingKey == 'privacy') ...[
+              AppSculptedCard(
+                color: p.sageWash,
+                borderColor: p.sage.withValues(alpha: 0.24),
+                radius: 20,
+                padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+                child: Row(
+                  children: [
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: p.sage.withValues(alpha: 0.16),
+                        shape: BoxShape.circle,
+                      ),
+                      child: SizedBox.square(
+                        dimension: 42,
+                        child: Icon(
+                          Icons.verified_user_outlined,
+                          color: p.sage,
+                          size: 22,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '所有画面仅家庭授权可见',
+                            style: TextStyle(
+                              color: p.ink,
+                              fontSize: 14.5,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            'AI 只提供温和建议，不替家长做决定',
+                            style: TextStyle(
+                              color: p.mutedStrong,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+            ],
             for (final row in widget.rows) ...[
               _SwitchRow(
                 title: row.title,
@@ -5859,6 +5914,7 @@ class _ReportPane extends ConsumerWidget {
 List<Widget> _reportSections(ReportData data) {
   final sections = <Widget>[
     _ReportHero(data: data),
+    _ReportRhythmSplineCard(data: data),
     if (data.learning.lessons.isNotEmpty ||
         data.learning.weekendReviews.isNotEmpty ||
         (data.learning.homeworkProgress?.submissionCount ?? 0) > 0)
@@ -5901,20 +5957,24 @@ class _ReportHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppSurface(
-      color: AppColors.brandSageWash,
-      borderColor: AppColors.shellRule,
-      radius: AppRadii.cardLarge,
-      padding: const EdgeInsets.fromLTRB(16, 17, 16, 16),
+    final p = context.palette;
+    return AppAnchorHeroCard(
+      radius: 24,
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: Text(
                   data.headline.isEmpty ? data.summary : data.headline,
-                  style: AppTypography.sectionHeading,
+                  style: AppTypography.sectionHeading.copyWith(
+                    color: p.onAnchor,
+                    fontSize: 20,
+                    height: 1.32,
+                  ),
                 ),
               ),
               if (data.periodLabel.isNotEmpty) ...[
@@ -5925,20 +5985,38 @@ class _ReportHero extends StatelessWidget {
           ),
           if (data.body.isNotEmpty) ...[
             const SizedBox(height: 9),
-            Text(data.body, style: AppTypography.caption),
+            Text(
+              data.body,
+              style: AppTypography.caption.copyWith(color: p.onAnchorMuted),
+            ),
           ],
           const SizedBox(height: 16),
-          Row(
-            children: [
-              _Metric(
-                label: '任务完成',
-                value: '${data.taskCompleted}/${data.taskTotal}',
-              ),
-              const SizedBox(width: 8),
-              _Metric(label: '积分', value: '+${data.pointsEarned}'),
-              const SizedBox(width: 8),
-              _Metric(label: '完成率', value: '${data.completionRate}%'),
-            ],
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.08),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+            ),
+            child: Row(
+              children: [
+                _EditorialHeroMetric(
+                  label: '任务完成',
+                  value: '${data.taskCompleted}/${data.taskTotal}',
+                ),
+                const SizedBox(width: 8),
+                _EditorialHeroMetric(
+                  label: '积分',
+                  value: '+${data.pointsEarned}',
+                  highlighted: true,
+                ),
+                const SizedBox(width: 8),
+                _EditorialHeroMetric(
+                  label: '完成率',
+                  value: '${data.completionRate}%',
+                ),
+              ],
+            ),
           ),
           if (data.pendingItems > 0) ...[
             const SizedBox(height: 10),
@@ -5948,6 +6026,186 @@ class _ReportHero extends StatelessWidget {
       ),
     );
   }
+}
+
+class _EditorialHeroMetric extends StatelessWidget {
+  const _EditorialHeroMetric({
+    required this.label,
+    required this.value,
+    this.highlighted = false,
+  });
+
+  final String label;
+  final String value;
+  final bool highlighted;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Text(
+            label,
+            style: TextStyle(
+              color: p.onAnchorMuted,
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            style: TextStyle(
+              color: highlighted ? p.gold : p.onAnchor,
+              fontSize: 18,
+              fontWeight: FontWeight.w800,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Plate 6 Botanical Sage Spline Trend Card visualizing routine consistency.
+class _ReportRhythmSplineCard extends StatelessWidget {
+  const _ReportRhythmSplineCard({required this.data});
+
+  final ReportData data;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final rate = (data.completionRate / 100).clamp(0.15, 1.0);
+    final points = [
+      (rate * 0.62).clamp(0.16, 0.92),
+      (rate * 0.88).clamp(0.24, 0.94),
+      (rate * 0.78).clamp(0.22, 0.92),
+      (rate * 0.70).clamp(0.20, 0.90),
+      (rate * 0.96).clamp(0.30, 0.98),
+      (rate * 0.84).clamp(0.26, 0.95),
+      rate,
+    ];
+    const days = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+    return AppSculptedCard(
+      radius: 22,
+      padding: const EdgeInsets.fromLTRB(16, 15, 16, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '专注与作息节奏',
+            style: TextStyle(
+              color: p.ink,
+              fontSize: 15,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 12),
+          ExcludeSemantics(
+            child: SizedBox(
+              height: 92,
+              width: double.infinity,
+              child: CustomPaint(
+                painter: _BotanicalSplinePainter(
+                  values: points,
+                  sage: p.sage,
+                  gold: p.gold,
+                  surface: p.surface,
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              for (final d in days)
+                Text(
+                  d,
+                  style: TextStyle(
+                    color: p.muted,
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BotanicalSplinePainter extends CustomPainter {
+  const _BotanicalSplinePainter({
+    required this.values,
+    required this.sage,
+    required this.gold,
+    required this.surface,
+  });
+
+  final List<double> values;
+  final Color sage;
+  final Color gold;
+  final Color surface;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (values.length < 2) return;
+    final stepX = (size.width - 16) / (values.length - 1);
+    final pts = [
+      for (var i = 0; i < values.length; i++)
+        Offset(8 + i * stepX, size.height - 10 - (size.height - 22) * values[i]),
+    ];
+    final line = Path()..moveTo(pts.first.dx, pts.first.dy);
+    for (var i = 0; i < pts.length - 1; i++) {
+      final midX = (pts[i].dx + pts[i + 1].dx) / 2;
+      line.cubicTo(
+        midX,
+        pts[i].dy,
+        midX,
+        pts[i + 1].dy,
+        pts[i + 1].dx,
+        pts[i + 1].dy,
+      );
+    }
+    final fill = Path.from(line)
+      ..lineTo(pts.last.dx, size.height)
+      ..lineTo(pts.first.dx, size.height)
+      ..close();
+    canvas.drawPath(
+      fill,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            sage.withValues(alpha: 0.34),
+            sage.withValues(alpha: 0.02),
+          ],
+        ).createShader(Offset.zero & size),
+    );
+    canvas.drawPath(
+      line,
+      Paint()
+        ..color = sage
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.4
+        ..strokeCap = StrokeCap.round,
+    );
+    for (final pt in pts) {
+      canvas.drawCircle(pt, 4.2, Paint()..color = surface);
+      canvas.drawCircle(pt, 2.8, Paint()..color = gold);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_BotanicalSplinePainter oldDelegate) =>
+      oldDelegate.sage != sage || oldDelegate.gold != gold;
 }
 
 class _ReportPeriodLabel extends StatelessWidget {
@@ -6715,52 +6973,6 @@ class _HubRow {
   final String subtitle;
   final String path;
   final AppListRowTone tone;
-}
-
-class _Metric extends StatelessWidget {
-  const _Metric({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    return Expanded(
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: AppColors.surface.withValues(alpha: .82),
-          borderRadius: BorderRadius.circular(14),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                value,
-                style: const TextStyle(
-                  color: AppColors.ink,
-                  fontFamily: AppTypography.systemFont,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                label,
-                style: const TextStyle(
-                  color: AppColors.mutedStrong,
-                  fontFamily: AppTypography.systemFont,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 class _DarkIcon extends StatelessWidget {

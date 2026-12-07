@@ -1,9 +1,12 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Backpack, BookOpen, Check, ChevronLeft, ChevronRight, Compass, LayoutGrid, List, Play, RefreshCw, UsersRound } from "lucide-react";
+import { ArrowLeft, ArrowRight, Backpack, BookOpen, Check, ChevronLeft, ChevronRight, Compass, LayoutGrid, List, Play, RefreshCw, Sparkles, Star, UsersRound } from "lucide-react";
+import { motion } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { runDirectoryPageTurn, runGridStagger } from "@/lib/motion/gsap-studio";
 
 import { SchoolbagShell } from "@/components/student/schoolbag-shell";
 import { useSchoolbagMotion, useSchoolbagBook } from "@/components/schoolbag/schoolbag-motion";
@@ -85,14 +88,22 @@ export function LearningTextbooks({ student, location }: { student: Student; loc
   const introduction = location?.introductionId ? (detail?.introduction?.introductionId === location.introductionId ? detail.introduction : introUnit?.introduction) : null;
   if (detail && introduction) return <LearningTextbookIntroduction key={`${contentsKey}:${introduction.contentSha256}`} student={student} contents={detail} introduction={introduction} unitId={introUnit?.unitId} />;
 
-  return <SchoolbagShell student={student} className="textbook-page storybook-directory textbook-browser"
+  const activeSubject = detail?.book.subject ?? book?.subject ?? location?.subject ?? "chinese";
+  return <SchoolbagShell student={student} className={`textbook-page storybook-directory textbook-browser textbook-subject--${activeSubject}`}
     navigation={<Link href="/learning" onClick={goHome}><Backpack size={32} aria-hidden="true" /><span>回到书包</span></Link>}>
     {!detail && <header className="textbook-empty-heading"><h1>{book ? `我的${subjectNames[book.subject]}课本` : location?.subject ? `${subjectNames[location.subject]}教材目录` : "我的课本"}</h1><Button variant="quiet" size="compact" onClick={refreshAll}><RefreshCw aria-hidden="true" />刷新教材</Button></header>}
     {error && !detail ? <div className="textbook-state" role="alert"><p>{error}</p><Button onClick={refreshAll}>再试一次</Button></div>
       : !data && !detail ? <TextbookLoading label="正在打开教材目录" />
-      : !books.length && !edition ? <div className="textbook-state"><BookOpen size={32} aria-hidden="true" /><h2>请家长帮你放入课本</h2><p>在家长 App 的“学校教材”中确认用书，再回到书包刷新。</p><Button asChild><Link href="/learning">回到书包</Link></Button></div>
-      : !edition ? <section className="textbook-state" aria-label="可浏览的教材目录">
-        <UsersRound size={56} role="img" aria-label="请家长一起看课本" />
+      : !books.length && !edition ? <div className="textbook-state textbook-state--studio">
+        <div className="studio-state-banner"><Image src="/images/studio/directory-book-hero.webp" alt="" width={640} height={360} /></div>
+        <BookOpen size={32} aria-hidden="true" />
+        <h2>请家长帮你放入课本</h2>
+        <p>在家长 App 的“学校教材”中确认用书，再回到书包刷新。</p>
+        <Button asChild><Link href="/learning">回到书包</Link></Button>
+      </div>
+      : !edition ? <section className="textbook-state textbook-state--studio" aria-label="可浏览的教材目录">
+        <div className="studio-state-banner"><Image src="/images/studio/directory-book-hero.webp" alt="" width={640} height={360} /></div>
+        <UsersRound size={48} role="img" aria-label="请家长一起看课本" />
         <LearningListenButton cue="selection" label="听老师说，请家长帮忙" />
         <p>请家长帮你认一认教材版本。这里可以浏览目录；学校用书仍由家长在 App 中确认。</p>
         <ul className="textbook-edition-list">{books.map(item => <li key={bookKey(item)}>
@@ -106,11 +117,16 @@ export function LearningTextbooks({ student, location }: { student: Student; loc
           : location?.introductionId ? <div className="textbook-state" role="alert"><h2>这份导学还没有准备好</h2><Button asChild><Link href="/learning/textbooks">回到教材目录</Link></Button></div>
           : <>
             <section className="textbook-welcome" aria-label="走进这门学科">
-              <div><p className="textbook-bookline">{detail.selected ? "我的学校课本" : "教材目录"}</p>
+              <div className="textbook-welcome-bar">
+                <span className="textbook-welcome-cover" aria-hidden="true">
+                  <Image src={`/images/studio/book-${detail.book.subject}.png`} alt="" width={44} height={54} />
+                </span>
+                <p className="textbook-bookline">{detail.selected ? "我的学校课本" : "教材目录"}</p>
                 <h1>{detail.book.title.split(/\s+/).map((part, index) => <span key={`${index}-${part}`}>{index > 0 ? " " : ""}{part}</span>)}</h1>
                 {detail.explorationCourse ? <Link prefetch={false} className="textbook-discover-link" href={`/learning/textbooks/courses/${detail.explorationCourse.contentKey}`}><Compass size={20} aria-hidden="true" />先认识{subjectNames[detail.book.subject]}<ArrowRight size={20} aria-hidden="true" /></Link>
                   : detail.introduction ? <Link className="textbook-discover-link" href={textbookIntroductionPath(detail.book, detail.introduction.introductionId)}><Compass size={20} aria-hidden="true" />先认识{subjectNames[detail.book.subject]}<ArrowRight size={20} aria-hidden="true" /></Link> : null}
-              </div>{detail.introduction?.presentation ? <div className="textbook-welcome-art"><TextbookPicture art={detail.introduction.presentation.scenes[0].art} thumbnail /></div> : null}
+              </div>
+              {detail.introduction?.presentation ? <div className="textbook-welcome-art"><TextbookPicture art={detail.introduction.presentation.scenes[0].art} thumbnail /></div> : null}
             </section>
             {books.filter(item => item.subject === detail.book.subject).length > 1 && <Disclosure className="textbook-book-info" title="查看其他教材版本与册次">
               <SelectField label="选择教材目录（请家长帮忙）" value={bookKey(detail.book)}
@@ -119,8 +135,14 @@ export function LearningTextbooks({ student, location }: { student: Student; loc
                   label: `${item.selected ? "学校课本 · " : ""}${item.publisher} · ${item.editionLabel} · ${item.volume === "upper" ? "上册" : item.volume === "lower" ? "下册" : "全册"}${item.schoolSystem === "five_four" ? " · 五四制" : ""}` }))} />
             </Disclosure>}
             {pictureFirst && <div className="textbook-view-switch" role="group" aria-label="课程显示方式">
-              <button type="button" aria-pressed={view === "pictures"} onClick={() => { setView("pictures"); setChoosingUnit(false); }}><LayoutGrid size={21} aria-hidden="true" />图片学习</button>
-              <button type="button" aria-pressed={view === "directory"} onClick={() => { setView("directory"); setChoosingUnit(false); }}><List size={21} aria-hidden="true" />完整目录</button>
+              <button type="button" aria-pressed={view === "pictures"} onClick={() => { setView("pictures"); setChoosingUnit(false); }}>
+                {view === "pictures" && <motion.span className="textbook-view-thumb" layoutId="textbook-view-thumb" transition={{ type: "spring", stiffness: 360, damping: 28 }} aria-hidden="true" />}
+                <span className="textbook-view-label"><LayoutGrid size={20} aria-hidden="true" />图片学习</span>
+              </button>
+              <button type="button" aria-pressed={view === "directory"} onClick={() => { setView("directory"); setChoosingUnit(false); }}>
+                {view === "directory" && <motion.span className="textbook-view-thumb" layoutId="textbook-view-thumb" transition={{ type: "spring", stiffness: 360, damping: 28 }} aria-hidden="true" />}
+                <span className="textbook-view-label"><List size={20} aria-hidden="true" />完整目录</span>
+              </button>
             </div>}
             {showPictures && activeUnit ? choosingUnit
               ? <PictureUnitPicker key={`${contentsKey}:${activeUnit.unitId}`} units={detail.units} activeUnit={activeUnit} onChoose={chooseUnit} onCancel={() => setChoosingUnit(false)} />
@@ -129,31 +151,24 @@ export function LearningTextbooks({ student, location }: { student: Student; loc
             <section className="textbook-full-directory" aria-label="完整目录">
             {detail.book.coverage.status === "partial" ? <p className="textbook-notice">目前展示 {detail.book.unitCount} 个单元，其余目录正在补齐。</p> : null}
             {detail.book.coverage.status === "index_only" ? <p className="textbook-notice">教材版本已确认，目录待补齐。</p> : null}
-            {activeUnit ? <div className="textbook-layout">
-              <aside className="textbook-unit-sidebar"><h3>目录</h3><p>{detail.book.unitCount} 个板块 · {detail.book.lessonCount} 个课次</p>
+            {activeUnit ? <div className="textbook-layout directory-book-spread" data-subject={detail.book.subject}>
+              <aside className="textbook-unit-sidebar">
+                <div className="directory-toc-header">
+                  <span className="directory-toc-emblem" aria-hidden="true"><BookOpen size={18} /></span>
+                  <div>
+                    <h3>目录</h3>
+                    <p>{detail.book.unitCount} 个板块 · {detail.book.lessonCount} 个课次</p>
+                  </div>
+                </div>
                 <div className="textbook-mobile-choice"><span>选择单元</span><SelectField label="选择单元" value={activeUnit.unitId} onValueChange={chooseUnit} options={detail.units.map(unit => ({ value: unit.unitId, label: unit.title }))} /></div>
-                <nav className="textbook-unit-nav" aria-label="教材单元">{detail.units.map(unit => <button key={unit.unitId} type="button" aria-current={activeUnit.unitId === unit.unitId ? "true" : undefined} onClick={() => chooseUnit(unit.unitId)}>
-                  <span>{unit.title}</span><small>{unit.lessons.length}</small>
+                <nav className="textbook-unit-nav" aria-label="教材单元">{detail.units.map((unit, unitIndex) => <button key={unit.unitId} type="button" aria-current={activeUnit.unitId === unit.unitId ? "true" : undefined} onClick={() => chooseUnit(unit.unitId)}>
+                  <em className="directory-unit-index" aria-hidden="true">{String(unitIndex + 1).padStart(2, "0")}</em>
+                  <span className="directory-unit-title">{unit.title}</span>
+                  <small>{unit.lessons.length}</small>
                 </button>)}</nav>
               </aside>
-              <section className="textbook-unit-content" key={activeUnit.unitId} aria-label={activeUnit.title}>
-                <header className="textbook-unit-heading"><h3>{activeUnit.title}</h3></header>
-                {activeUnit.guideCourse ? <div className="textbook-unit-introduction">
-                  <div className="textbook-unit-art"><LessonPicture title={activeUnit.guideCourse.title} subject={detail.book.subject} contentKey={activeUnit.guideCourse.contentKey} /></div>
-                  <div className="textbook-unit-invitation"><p>单元导学 · 互动探索</p><h4>{activeUnit.guideCourse.title}</h4><Button asChild><Link prefetch={false} href={`/learning/textbooks/courses/${activeUnit.guideCourse.contentKey}`}>开始探索<ArrowRight size={20} aria-hidden="true" /></Link></Button></div>
-                </div> : activeUnit.introduction ? <div className="textbook-unit-introduction">
-                  {activeUnit.introduction.presentation && <div className="textbook-unit-art"><TextbookPicture art={activeUnit.introduction.presentation.scenes[0].art} thumbnail /></div>}
-                  <div className="textbook-unit-invitation"><p>单元导学 · 约 {activeUnit.introduction.estimatedMinutes} 分钟</p><h4>{activeUnit.introduction.title}</h4><Button asChild><Link href={textbookIntroductionPath(detail.book, activeUnit.introduction.introductionId)}>开始探索<ArrowRight size={20} aria-hidden="true" /></Link></Button></div>
-                </div> : null}
-                <h4 className="textbook-lessons-heading">课本里的课程</h4>
-                <ol className="textbook-lessons">{activeUnit.lessons.map(lesson => <li key={lesson.nodeId} className="textbook-lesson" aria-current={detail.currentNodeId === lesson.nodeId ? "step" : undefined}>
-                  <div>{lesson.sectionTitle ? <p>{lesson.sectionTitle}</p> : null}<h4>{lesson.title}</h4><p>{lesson.printedPage ? `课本第 ${lesson.printedPage} 页` : "对应课本课程"}{detail.currentNodeId === lesson.nodeId ? " · 学校当前进度" : ""}</p></div>
-                  {lesson.status === "ready" && lesson.course && (detail.selected || detail.accessMode === "published") ? lesson.course.delivery === "fixed_textbook"
-                    ? <Button asChild><Link prefetch={false} href={textbookCoursePath(lesson.course.contentKey, lesson.course.entry)}>开始上课<ArrowRight size={20} aria-hidden="true" /></Link></Button>
-                    : <LearningCourseStartButton courseId={lesson.course.courseId} version={lesson.course.courseVersion} />
-                    : <span className="textbook-lesson-status">{lesson.status === "locked" ? lesson.message || "请先完成前面的课程" : "课件待生成"}</span>}
-                </li>)}</ol>
-              </section>
+              <span className="directory-book-spine" aria-hidden="true" />
+              <DirectoryUnitPage key={activeUnit.unitId} detail={detail} activeUnit={activeUnit} />
             </div> : null}
             </section>
             <Disclosure className="textbook-book-info" title="教材信息与学习说明">
@@ -167,15 +182,71 @@ export function LearningTextbooks({ student, location }: { student: Student; loc
   </SchoolbagShell>;
 }
 
+function DirectoryUnitPage({ detail, activeUnit }: { detail: TextbookContents; activeUnit: TextbookUnit }) {
+  const pageRef = useRef<HTMLElement>(null);
+  useEffect(() => runDirectoryPageTurn(pageRef.current), [activeUnit.unitId]);
+  const readyCount = activeUnit.lessons.filter(lesson => lesson.status === "ready").length;
+  return <section ref={pageRef} className="textbook-unit-content" aria-label={activeUnit.title}>
+    <header className="textbook-unit-heading">
+      <div className="directory-unit-heading-row">
+        <h3>{activeUnit.title}</h3>
+        <span className="picture-lesson-trail" aria-hidden="true" />
+        <span className="directory-unit-count">{readyCount > 0 ? `可学 ${readyCount} / ${activeUnit.lessons.length} 课` : `共 ${activeUnit.lessons.length} 课`}</span>
+      </div>
+    </header>
+    {activeUnit.guideCourse ? <div className="textbook-unit-introduction">
+      <div className="textbook-unit-art"><LessonPicture title={activeUnit.guideCourse.title} subject={detail.book.subject} contentKey={activeUnit.guideCourse.contentKey} /></div>
+      <div className="textbook-unit-invitation">
+        <p className="directory-guide-pill"><Sparkles size={14} aria-hidden="true" />单元导学 · 互动探索</p>
+        <h4>{activeUnit.guideCourse.title}</h4>
+        <Button asChild><Link prefetch={false} href={`/learning/textbooks/courses/${activeUnit.guideCourse.contentKey}`}>开始探索<ArrowRight size={20} aria-hidden="true" /></Link></Button>
+      </div>
+    </div> : activeUnit.introduction ? <div className="textbook-unit-introduction">
+      {activeUnit.introduction.presentation && <div className="textbook-unit-art"><TextbookPicture art={activeUnit.introduction.presentation.scenes[0].art} thumbnail /></div>}
+      <div className="textbook-unit-invitation">
+        <p className="directory-guide-pill"><Sparkles size={14} aria-hidden="true" />单元导学 · 约 {activeUnit.introduction.estimatedMinutes} 分钟</p>
+        <h4>{activeUnit.introduction.title}</h4>
+        <Button asChild><Link href={textbookIntroductionPath(detail.book, activeUnit.introduction.introductionId)}>开始探索<ArrowRight size={20} aria-hidden="true" /></Link></Button>
+      </div>
+    </div> : null}
+    <h4 className="textbook-lessons-heading">课本里的课程</h4>
+    <ol className="textbook-lessons">{activeUnit.lessons.map((lesson, lessonIndex) => {
+      const isCurrent = detail.currentNodeId === lesson.nodeId;
+      const isReady = lesson.status === "ready" && lesson.course && (detail.selected || detail.accessMode === "published");
+      return <li key={lesson.nodeId} className={`textbook-lesson${isCurrent ? " is-current" : ""}${isReady ? " is-ready" : " is-muted"}`} aria-current={isCurrent ? "step" : undefined}>
+        <span className="textbook-lesson-badge" aria-hidden="true">
+          {isCurrent ? <Star size={16} fill="currentColor" /> : String(lessonIndex + 1).padStart(2, "0")}
+        </span>
+        <div className="textbook-lesson-body">
+          {lesson.sectionTitle ? <p className="textbook-lesson-section">{lesson.sectionTitle}</p> : null}
+          <h4>{lesson.title}</h4>
+          <p className="textbook-lesson-meta">
+            <span>{lesson.printedPage ? `课本第 ${lesson.printedPage} 页` : "对应课本课程"}</span>
+            {isCurrent ? <span className="textbook-lesson-current-tag">学校当前进度</span> : null}
+          </p>
+        </div>
+        <div className="textbook-lesson-action">
+          {isReady && lesson.course ? lesson.course.delivery === "fixed_textbook"
+            ? <Button asChild><Link prefetch={false} href={textbookCoursePath(lesson.course.contentKey, lesson.course.entry)}>开始上课<ArrowRight size={20} aria-hidden="true" /></Link></Button>
+            : <LearningCourseStartButton courseId={lesson.course.courseId} version={lesson.course.courseVersion} />
+            : <span className="textbook-lesson-status">{lesson.status === "locked" ? lesson.message || "请先完成前面的课程" : "课件待生成"}</span>}
+        </div>
+      </li>;
+    })}</ol>
+  </section>;
+}
+
 function PictureUnitPicker({ units, activeUnit, onChoose, onCancel }: { units: TextbookUnit[]; activeUnit: TextbookUnit; onChoose(unit: string): void; onCancel(): void }) {
   const heading = useRef<HTMLHeadingElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
   const pageSize = 9;
   const [page, setPage] = useState(() => Math.floor(Math.max(0, units.findIndex(unit => unit.unitId === activeUnit.unitId)) / pageSize));
   const pages = Math.ceil(units.length / pageSize);
+  useEffect(() => runGridStagger(gridRef.current, ".picture-unit-choice"), [page]);
   return <section className="picture-unit-picker" aria-label="图片单元">
     <header><div><h2 ref={heading} tabIndex={-1}>想去哪个单元？</h2><p>点一张图片，看看里面的课程。</p></div><Button variant="secondary" size="compact" type="button" onClick={onCancel}><ArrowLeft aria-hidden="true" />回到课程</Button></header>
-    <div className="picture-unit-grid">
+    <div ref={gridRef} className="picture-unit-grid">
       {units.slice(page * pageSize, (page + 1) * pageSize).map(unit => <button key={unit.unitId} type="button" className="picture-unit-choice" aria-label={unit.title} aria-pressed={unit.unitId === activeUnit.unitId} onClick={() => onChoose(unit.unitId)}>
         <span className="picture-unit-art">{unit.introduction?.presentation ? <TextbookPicture art={unit.introduction.presentation.scenes[0].art} thumbnail /> : <BookOpen size={48} aria-hidden="true" />}
           {unit.unitId === activeUnit.unitId && <span className="picture-unit-selected"><Check size={20} aria-hidden="true" /><span>正在这里</span></span>}
@@ -189,6 +260,7 @@ function PictureUnitPicker({ units, activeUnit, onChoose, onCancel }: { units: T
 
 function PictureLessons({ detail, unit, onChooseUnits }: { detail: TextbookContents; unit: TextbookUnit; onChooseUnits(): void }) {
   const heading = useRef<HTMLHeadingElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
   const lessons = unit.lessons.filter(isPictureLesson);
   const guide = unit.introduction?.presentation ? unit.introduction : undefined;
@@ -199,21 +271,37 @@ function PictureLessons({ detail, unit, onChooseUnits }: { detail: TextbookConte
   const page = Math.min(chosenPage, pages - 1);
   const first = page * PICTURE_PAGE_SIZE;
   const last = first + PICTURE_PAGE_SIZE;
+  const hasHero = (Boolean(unit.guideCourse) || Boolean(guide?.presentation)) && page === 0;
+  useEffect(() => runGridStagger(gridRef.current, ".learning-picture-launch"), [unit.unitId, page]);
   return <section className="picture-lesson-directory" aria-label="图片选课">
-    <header><div><h2 ref={heading} tabIndex={-1}>{unit.title}</h2><p>点图片，开始玩</p></div><div className="picture-lesson-tools"><Button variant="secondary" size="compact" type="button" onClick={onChooseUnits}><LayoutGrid aria-hidden="true" />换个单元</Button><LearningListenButton cue={count ? "choose" : "unavailable"} /></div></header>
-    <div className="picture-lesson-choices" data-size={count <= 2 ? "small" : "large"}>
-      {unit.guideCourse && page === 0 ? <Link className="learning-picture-launch" prefetch={false} href={`/learning/textbooks/courses/${unit.guideCourse.contentKey}`} aria-label={unit.guideCourse.title}>
-        <span className="picture-course-art"><LessonPicture title={unit.guideCourse.title} subject={detail.book.subject} contentKey={unit.guideCourse.contentKey} /><span className="learning-picture-play"><Play size={30} fill="currentColor" aria-hidden="true" /></span></span>
+    <header>
+      <div className="picture-lesson-title-block">
+        <h2 ref={heading} tabIndex={-1}>{unit.title}</h2>
+        <span className="picture-lesson-trail" aria-hidden="true" />
+        <p>点图片，开始玩</p>
+      </div>
+      <div className="picture-lesson-tools"><Button variant="secondary" size="compact" type="button" onClick={onChooseUnits}><LayoutGrid aria-hidden="true" />换个单元</Button><LearningListenButton cue={count ? "choose" : "unavailable"} /></div>
+    </header>
+    <div ref={gridRef} className="picture-lesson-choices" data-size={count <= 2 ? "small" : "large"} data-has-hero={hasHero ? "true" : "false"}>
+      {unit.guideCourse && page === 0 ? <Link className="learning-picture-launch learning-picture-hero" prefetch={false} href={`/learning/textbooks/courses/${unit.guideCourse.contentKey}`} aria-label={unit.guideCourse.title}>
+        <span className="picture-course-art"><LessonPicture title={unit.guideCourse.title} subject={detail.book.subject} contentKey={unit.guideCourse.contentKey} /><span className="learning-picture-play learning-picture-play-hero" aria-hidden="true"><svg className="hero-play-ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="41" fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth="6" /><circle cx="46" cy="46" r="41" fill="none" stroke="#DF9E28" strokeWidth="6" strokeDasharray="190 260" strokeLinecap="round" transform="rotate(-90 46 46)" /></svg><Play size={30} fill="currentColor" aria-hidden="true" /></span></span>
         <span className="learning-picture-caption"><span>单元探索</span><strong>{unit.guideCourse.title}</strong></span>
-      </Link> : guide?.presentation && page === 0 && <Link className="learning-picture-launch" href={textbookIntroductionPath(detail.book, guide.introductionId)} aria-label={guide.title}>
-        <span className="picture-course-art"><TextbookPicture art={guide.presentation.scenes[0].art} thumbnail /><span className="learning-picture-play"><Play size={30} fill="currentColor" aria-hidden="true" /></span></span>
+      </Link> : guide?.presentation && page === 0 && <Link className="learning-picture-launch learning-picture-hero" href={textbookIntroductionPath(detail.book, guide.introductionId)} aria-label={guide.title}>
+        <span className="picture-course-art"><TextbookPicture art={guide.presentation.scenes[0].art} thumbnail /><span className="learning-picture-play learning-picture-play-hero" aria-hidden="true"><svg className="hero-play-ring" viewBox="0 0 92 92"><circle cx="46" cy="46" r="41" fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth="6" /><circle cx="46" cy="46" r="41" fill="none" stroke="#DF9E28" strokeWidth="6" strokeDasharray="190 260" strokeLinecap="round" transform="rotate(-90 46 46)" /></svg><Play size={30} fill="currentColor" aria-hidden="true" /></span></span>
         <span className="learning-picture-caption"><span>单元探索 · 约 {guide.estimatedMinutes} 分钟</span><strong>{guide.title}</strong></span>
       </Link>}
-      {lessons.slice(Math.max(0, first - guideCount), last - guideCount).map(lesson => <Link className="learning-picture-launch" prefetch={false} key={lesson.nodeId}
-        href={textbookCoursePath(lesson.course!.contentKey, lesson.course!.entry)} aria-label={`开始上课，${lesson.title}`}>
-        <span className="picture-course-art"><LessonPicture title={lesson.title} subject={detail.book.subject} contentKey={lesson.course!.contentKey} /><span className="learning-picture-play"><Play size={30} fill="currentColor" aria-hidden="true" /></span></span>
-        <span className="learning-picture-caption"><span>互动课堂</span><strong>{lesson.title}</strong></span>
-      </Link>)}
+      {lessons.slice(Math.max(0, first - guideCount), last - guideCount).map(lesson => {
+        const isCurrent = detail.currentNodeId === lesson.nodeId;
+        return <Link className="learning-picture-launch" data-current={isCurrent ? "true" : undefined} prefetch={false} key={lesson.nodeId}
+          href={textbookCoursePath(lesson.course!.contentKey, lesson.course!.entry)} aria-label={`开始上课，${lesson.title}`}>
+          <span className="picture-course-art">
+            <LessonPicture title={lesson.title} subject={detail.book.subject} contentKey={lesson.course!.contentKey} />
+            {isCurrent ? <span className="learning-current-pill" aria-hidden="true">正在学 <Play size={12} fill="currentColor" /></span>
+              : <span className="learning-picture-play" aria-hidden="true"><Play size={22} fill="currentColor" /></span>}
+          </span>
+          <span className="learning-picture-caption"><span>{isCurrent ? "学校当前进度" : "互动课堂"}</span><strong>{lesson.title}</strong></span>
+        </Link>;
+      })}
     </div>
     {pages > 1 && <DirectoryPagination page={page} pages={pages} count={count} label="图片课程翻页" onChange={setPage} />}
     {!lessons.length && <p className="textbook-notice">{unit.guideCourse
@@ -231,5 +319,9 @@ function DirectoryPagination({ page, pages, count, label, onChange }: { page: nu
 }
 
 function TextbookLoading({ label }: { label: string }) {
-  return <div className="textbook-loading" role="status"><span>{label}…</span><div aria-hidden="true" /><div aria-hidden="true" /><div aria-hidden="true" /></div>;
+  return <div className="textbook-loading textbook-loading--studio" role="status">
+    <div className="studio-state-banner"><Image src="/images/studio/directory-book-hero.webp" alt="" width={520} height={292} /></div>
+    <span className="textbook-loading-label">{label}…</span>
+    <div className="textbook-loading-bars" aria-hidden="true"><i /><i /><i /></div>
+  </div>;
 }

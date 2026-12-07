@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "连接学习空间" };
 
 export default function PairPage() {
   return (
-    <AuthShell>
+    <AuthShell switchHref="/unlock" switchLabel="已有小钥匙？去解锁">
       <LearningPathPreview />
       <PairingForm />
     </AuthShell>

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fresnel/fresnel.dart' as glass;
 import 'package:fresnel/primitives.dart' as glass_renderer;
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 
 enum AppGlassStyle { navigation, header, sheet, overlayControl }
@@ -24,17 +25,23 @@ class AppGlassScope extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => glass.FresnelTheme(
-    data: glass.FresnelThemeData.light().copyWith(
-      onGlass: AppColors.ink,
-      accent: AppColors.brand,
-      opaqueFallback: AppGlass.opaqueSurface,
-      blurSigma: AppGlass.androidBlurSigma,
-      thickness: AppGlass.androidThickness,
-      refraction: AppGlass.androidRefraction,
-    ),
-    child: glass.FresnelScope(child: child),
-  );
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    final base = p.isDusk
+        ? glass.FresnelThemeData.dark()
+        : glass.FresnelThemeData.light();
+    return glass.FresnelTheme(
+      data: base.copyWith(
+        onGlass: p.ink,
+        accent: p.isDusk ? p.gold : p.anchor,
+        opaqueFallback: p.isDusk ? p.surface : AppGlass.opaqueSurface,
+        blurSigma: AppGlass.androidBlurSigma,
+        thickness: AppGlass.androidThickness,
+        refraction: AppGlass.androidRefraction,
+      ),
+      child: glass.FresnelScope(child: child),
+    );
+  }
 }
 
 /// Native iOS 26 glass with Flutter-owned content, gestures and semantics.
@@ -79,9 +86,14 @@ class AppGlassSurface extends StatelessWidget {
       );
     }
 
+    final p = context.palette;
     final overImage = style == AppGlassStyle.overlayControl;
     final opaque = reduceEffects;
-    final color = !opaque && isAndroid
+    final color = p.isDusk
+        ? (overImage
+            ? (opaque ? p.anchor : const Color(0x99112227))
+            : (opaque ? p.surface : p.dockSurface))
+        : !opaque && isAndroid
         ? switch (style) {
             AppGlassStyle.navigation => AppGlass.androidNavigationFill,
             AppGlassStyle.header => AppGlass.androidHeaderFill,
@@ -96,8 +108,10 @@ class AppGlassSurface extends StatelessWidget {
         color: color,
         borderRadius: borderRadius,
         border: Border.all(
-          color: highContrast ? AppColors.mutedStrong : AppGlass.fallbackRim,
-          width: 0.6,
+          color: highContrast
+              ? p.mutedStrong
+              : (p.isDusk ? p.dockBorder : AppGlass.fallbackRim),
+          width: 0.7,
         ),
       ),
       child: child,

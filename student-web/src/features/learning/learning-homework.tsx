@@ -44,7 +44,13 @@ export function HomeworkInvitation({ compact = false }: { compact?: boolean }) {
     {captureTasks.map(task => <HomeworkCapture key={task.taskId} task={task} />)}
     {error ? <div role="alert"><p>{error}</p><Button size="compact" onClick={() => setReload(v => v + 1)}><RefreshCw />再试一次</Button></div>
       : !submissions ? <p role="status">正在整理小练习…</p>
-      : !records?.length && captureTasks.length ? null : !records?.length ? <div className="learning-review-rest"><Check className="learning-review-state-icon" /><h2>暂时没有需要订正的题目</h2><p>上传的作业准备好后，老师会在这里陪你讲题、再试一试。</p><Button asChild><Link href="/learning"><Backpack />回到书包</Link></Button></div>
+      : !records?.length && captureTasks.length ? null : !records?.length ? <div className="learning-review-rest learning-review-rest--studio">
+        <div className="studio-state-banner"><Image src="/images/studio/homework-desk-hero.webp" alt="" width={480} height={360} /></div>
+        <Check className="learning-review-state-icon" />
+        <h2>暂时没有需要订正的题目</h2>
+        <p>上传的作业准备好后，老师会在这里陪你讲题、再试一试。</p>
+        <Button asChild><Link href="/learning"><Backpack />回到书包</Link></Button>
+      </div>
       : <><HomeworkCollection records={records.slice(0, compact ? 1 : 50)} compact={compact} />{compact && pending && pending.length > 1 && <Button asChild size="compact" variant="quiet"><Link href="/learning/homework">其他作业<ArrowRight /></Link></Button>}</>}
   </section>;
 }
@@ -65,12 +71,10 @@ function HomeworkCapture({ task }: { task: z.infer<typeof captureTaskSchema> }) 
     } catch (error) { setError(error instanceof Error ? error.message : "请在家长 App 上传作业"); }
     finally { sending.current = false; setBusy(false); }
   }
-  return <div className="homework-capture" aria-busy={busy}>
-    <svg viewBox="0 0 360 170" role="img" aria-label="把作业纸平放在摄像头下，让整张纸进入画面">
-      <rect x="8" y="16" width="120" height="134" rx="12" fill="#eee5d3" /><rect x="37" y="39" width="66" height="88" rx="3" fill="#fffaf0" stroke="#788675" strokeWidth="2" /><path d="M49 57h42M49 71h42M49 85h28" stroke="#788675" strokeWidth="4" />
-      <path d="M145 84h35m-10-10 10 10-10 10" fill="none" stroke="#57705c" strokeWidth="5" />
-      <rect x="198" y="16" width="154" height="134" rx="12" fill="#e1eadc" /><path d="M263 43v-12h30v12" fill="none" stroke="#57705c" strokeWidth="5" /><rect x="253" y="41" width="49" height="26" rx="7" fill="#57705c" /><circle cx="278" cy="54" r="6" fill="#fffaf0" /><path d="m263 68-22 28h72l-22-28" fill="#ccdbc9" /><rect x="243" y="98" width="66" height="38" rx="3" fill="#fffaf0" stroke="#788675" strokeWidth="2" /><path d="M254 111h43M254 122h28" stroke="#788675" strokeWidth="3" />
-    </svg>
+  return <div className="homework-capture homework-capture--studio" aria-busy={busy}>
+    <div className="homework-capture-art">
+      <Image src="/images/studio/homework-camera-guide.webp" width={540} height={304} alt="把作业纸平放在摄像头下，让整张纸进入画面" />
+    </div>
     <div><h3>{task.title}</h3><p>{task.available ? "把作业放好，点相机拍一张" : "这台设备暂不支持拍作业，请用家长 App 上传"}</p><Button size="compact" disabled={busy || !task.available} onClick={() => void capture()}><Camera />{busy ? "正在拍摄…" : "拍作业"}</Button>{error && <p role="alert">{error}</p>}</div>
   </div>;
 }
@@ -196,7 +200,7 @@ export function HomeworkActivity({ id, initialData, initialItemId, onBackToOverv
     {onBackToOverview && <Button size="compact" variant="quiet" className="homework-back-to-paper" disabled={busy} onClick={() => { voice.stop(); onBackToOverview(); }}><ArrowLeft />回到错题概览</Button>}
     {error && <p role="alert" className="learning-review-error">{error}<Button variant="quiet" size="compact" onClick={() => void refresh()}><RefreshCw />刷新</Button></p>}
     {!submission ? <p role="status">正在打开老师的订正课…</p>
-      : availability === "clear" ? <div className="learning-review-rest"><Check className="learning-review-state-icon" /><h2>{homeworkAvailabilityLabels.clear}</h2><p>老师已检查这份作业，结果已经保存。</p><Button asChild><Link href="/learning"><Backpack />回到书包</Link></Button></div>
+      : availability === "clear" ? <div className="learning-review-rest learning-review-rest--studio"><div className="studio-state-banner studio-state-banner--celebration"><Image src="/images/studio/review-complete-hero.webp" alt="" width={440} height={330} /></div><Check className="learning-review-state-icon" /><h2>{homeworkAvailabilityLabels.clear}</h2><p>老师已检查这份作业，结果已经保存。</p><Button asChild><Link href="/learning"><Backpack />回到书包</Link></Button></div>
       : availability === "self_reported" && !showingSavedAnswer ? <div className="learning-review-rest"><PencilLine className="learning-review-state-icon" /><h2>纸上订正标记已保存</h2><p>老师还没核对新答案，复习时再试试；也可以回到原作业继续订正。</p>{onBackToOverview && <Button size="compact" variant="secondary" onClick={onBackToOverview}><ArrowLeft />看原作业</Button>}</div>
       : availability === "completed_partial" && !showingSavedAnswer ? <div className="learning-review-rest"><Check className="learning-review-state-icon" /><h2>可订正的 {submission.summary.corrected} 道题完成啦</h2><p>另外 {(submission.originalSummary?.unsupported ?? 0) + (submission.studentSummary?.unsupportedCorrection ?? 0)} 道题的原题讲解尚未准备好，尚未计作订正或全对。</p><p>你和老师一起完成的记录已保存，家长也能看到。</p><Button asChild><Link href="/learning"><Backpack />回到书包</Link></Button></div>
       : availability === "completed" && !showingSavedAnswer ? <div className="learning-review-rest"><Check className="learning-review-state-icon" /><h2>这次订正完成啦</h2><p>你和老师一起完成的记录已保存，家长也能看到。</p><Button asChild><Link href="/learning"><Backpack />回到书包</Link></Button></div>

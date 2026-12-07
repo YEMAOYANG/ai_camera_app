@@ -7,6 +7,7 @@ import { SchoolbagShell } from "@/components/student/schoolbag-shell";
 import { Button } from "@/components/ui/button";
 import { TextbookPicture } from "@/features/learning/textbook-picture";
 import { textbookContentsPath } from "@/features/learning/textbook-navigation";
+import { runCelebrationPop, runStorybookSpreadTurn } from "@/lib/motion/gsap-studio";
 import type { PictureGuideSegment, TextbookContents, TextbookIntroduction } from "@/lib/contracts/textbooks";
 import type { Student } from "@/lib/contracts/student-session";
 
@@ -19,6 +20,7 @@ export function LearningTextbookIntroduction(props: Props) {
 
 function PictureIntroduction({ student, contents, introduction, unitId }: Props) {
   const [index, setIndex] = useState(0);
+  const [turnDirection, setTurnDirection] = useState<1 | -1>(1);
   const [choice, setChoice] = useState<number | null>(null);
   const [tried, setTried] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
@@ -28,10 +30,15 @@ function PictureIntroduction({ student, contents, introduction, unitId }: Props)
   const audio = useRef<HTMLAudioElement | null>(null);
   const playAttempt = useRef(0);
   const heading = useRef<HTMLHeadingElement>(null);
+  const spreadRef = useRef<HTMLDivElement>(null);
+  const finishRef = useRef<HTMLDivElement>(null);
   const returnPath = textbookContentsPath(contents.book, unitId);
   const presentation = introduction.presentation;
   const finished = index === 4;
   const current = presentation && (index === 1 && choice !== null ? presentation.choices[choice] : presentation.scenes[Math.min(index, 3)]);
+
+  useEffect(() => runStorybookSpreadTurn(spreadRef.current, turnDirection), [index, choice, turnDirection]);
+  useEffect(() => (finished ? runCelebrationPop(finishRef.current) : undefined), [finished]);
 
   function releaseAudio() {
     playAttempt.current += 1;
@@ -82,6 +89,7 @@ function PictureIntroduction({ student, contents, introduction, unitId }: Props)
   }
 
   function move(next: number) {
+    setTurnDirection(next >= index ? 1 : -1);
     releaseAudio(); setPhase("idle"); setProgress(0); setIndex(next);
     if (presentation && next < 4) startAudio(next === 1 && choice !== null ? presentation.choices[choice] : presentation.scenes[next]);
     requestAnimationFrame(() => heading.current?.focus());
@@ -97,16 +105,32 @@ function PictureIntroduction({ student, contents, introduction, unitId }: Props)
     navigation={<Link href={returnPath}><ArrowLeft size={21} aria-hidden="true" /><span>返回目录</span></Link>}
     tools={<>{pagination}{current && <Button type="button" size="compact" variant="quiet" className="storybook-caption-toggle" aria-label="字幕" aria-pressed={showTranscript} aria-controls={transcriptId} onClick={() => setShowTranscript(value => !value)}><Captions aria-hidden="true" /><span>字幕</span></Button>}</>}>
     <header className="storybook-title"><p>{contents.book.title}</p><h1>{presentation?.title ?? introduction.title}</h1></header>
-    {!presentation || !current ? <section className="picture-guide-unavailable"><BookOpen size={40} aria-hidden="true" /><h2>图画和配音正在准备</h2><p>准备好后，就可以一起看图听故事了。</p><Button asChild><Link href={returnPath}>返回教材目录</Link></Button></section> : <section className="storybook-lesson" aria-label="看图听故事">
-      <div className="storybook-scene" data-interactive={index === 1} data-speaking={phase === "playing"}>
-        <div className="storybook-illustration" key={`${index}:${choice}`}><TextbookPicture art={current.art} landscape /></div>
-        {index === 1 && <div className="storybook-explore" role="group" aria-label="点图探索">{presentation.choices.map((item, i) => <button type="button" key={item.caption} aria-pressed={choice === i} onClick={() => { setChoice(i); startAudio(item); }}>
-          <TextbookPicture art={item.art} thumbnail /><span>{item.caption}{choice === i && <Check size={17} aria-hidden="true" />}</span>
-        </button>)}</div>}
+    {!presentation || !current ? <section className="picture-guide-unavailable"><BookOpen size={40} aria-hidden="true" /><h2>图画和配音正在准备</h2><p>准备好后，就可以一起看图听故事了。</p><Button asChild><Link href={returnPath}>返回教材目录</Link></Button></section> : <section className="storybook-lesson storybook-spread" aria-label="看图听故事">
+      <div className="storybook-book-frame">
+        <div ref={spreadRef} className="storybook-scene" data-interactive={index === 1} data-speaking={phase === "playing"}>
+          <div className="storybook-illustration" key={`${index}:${choice}`}><TextbookPicture art={current.art} landscape /></div>
+          {index === 1 && <div className="storybook-explore" role="group" aria-label="点图探索">
+            <p className="storybook-explore-heading" aria-hidden="true">点一点 · 试一试</p>
+            {presentation.choices.map((item, i) => <button type="button" key={item.caption} aria-pressed={choice === i} onClick={() => { setChoice(i); startAudio(item); }}>
+              <TextbookPicture art={item.art} thumbnail /><span>{item.caption}{choice === i && <Check size={17} aria-hidden="true" />}</span>
+            </button>)}
+          </div>}
+        </div>
+        <span className="storybook-spine" aria-hidden="true" />
       </div>
-      <div className="storybook-player">
-        {!finished && <button type="button" onClick={listen} aria-pressed={phase === "playing"} className="storybook-play"><span>{phase === "playing" || phase === "loading" ? <Pause size={26} fill="currentColor" aria-hidden="true" /> : <Play size={26} fill="currentColor" aria-hidden="true" />}</span><b>{playLabel}</b></button>}
+      <div ref={finishRef} className="storybook-player storybook-turntable-dock">
         <h2 ref={heading} tabIndex={-1}>{finished ? "带上好奇心，出发！" : current.caption}</h2>
+        {!finished && <button type="button" onClick={listen} aria-pressed={phase === "playing"} className="storybook-play">
+          <svg className="storybook-sun-ring" viewBox="0 0 88 88" aria-hidden="true">
+            <circle cx="44" cy="44" r="39" fill="none" stroke="rgba(223, 158, 40, 0.22)" strokeWidth="5" />
+            <circle cx="44" cy="44" r="39" fill="none" stroke="#DF9E28" strokeWidth="5" strokeLinecap="round"
+              strokeDasharray={`${Math.round(2 * Math.PI * 39)}`}
+              strokeDashoffset={`${Math.round(2 * Math.PI * 39 * (1 - Math.max(0.06, progress)))}`}
+              transform="rotate(-90 44 44)" />
+          </svg>
+          <span>{phase === "playing" || phase === "loading" ? <Pause size={28} fill="currentColor" aria-hidden="true" /> : <Play size={28} fill="currentColor" aria-hidden="true" />}</span>
+          <b>{playLabel}</b>
+        </button>}
         {finished ? <div className="storybook-finish"><Button asChild><Link href={returnPath}>去看教材<ArrowRight size={22} aria-hidden="true" /></Link></Button><Button variant="quiet" onClick={() => { setChoice(null); setTried(false); move(0); }}><RotateCcw size={18} aria-hidden="true" />再玩一次</Button></div>
           : <div className="storybook-turns">{index > 0 && <Button type="button" size="icon" variant="quiet" onClick={() => move(index - 1)} aria-label="上一幅"><ArrowLeft aria-hidden="true" /></Button>}<Button type="button" size="compact" variant="quiet" onClick={() => move(index + 1)}><span>{index === 3 ? "准备好啦" : "下一幅"}</span><ArrowRight aria-hidden="true" /></Button></div>}
       </div>

@@ -79,3 +79,12 @@ Only a newly submitted question or answer in the current view can authorize auto
 Grade 1–2 still needs the original pictures, meaningful teaching visuals and the teacher voice. Conversation text is supplementary. Preserve per-message source and answer checks; listening to a reply is not a successful independent correction. A paper completion mark remains separate from an assessed answer.
 
 References reviewed: [Khanmigo speech support](https://blog.khanacademy.org/text-to-speech-is-live-on-khanmigo/) for reducing reading burden and [Duolingo conversation practice](https://blog.duolingo.com/video-call/) for clear character-led speaking feedback and repetition. Use Mira's own assets and shared button standard.
+
+### Luminous Storybook Studio & Anime.js v4 motion layer, revised 2026-12-07
+
+- **Shared visual layer (`src/styles/luminous-studio.css`)**: Imported immediately after `storybook.css` and before `buttons.css` so `buttons.css` keeps sole ownership of button sizing while every student route shares the sunlit cotton-paper (`#FDF8EE`) to warm oak desk (`#EBD9BE`) backdrop, official WarmSight logo mark (`public/images/brand/nuantong-logo-mark.png`), 4px physical-depth subject coasters, floating golden teacher voice orb, asymmetric hero + 2×2 picture storyboard, open double-page hardcover guide spread with radial SVG Sun-Turntable play progress ring, sage craft cutting mat with Montessori 2×5 ten-frame bead boards, and stepping-stone review station with emerald wax-seal feedback.
+- **Anime.js v4 + Motion v12 choreography (`src/lib/motion/anime-helpers.ts`, `schoolbag-renderer.ts`)**:
+  - Three.js schoolbag book hover lift (`+.14` clearance) and subtle bag lean use Anime.js v4 `spring({ stiffness: 280, damping: 20 })` and cancel cleanly on pose change or dispose; resting geometry and `bookFlight()` remain mathematically intact.
+  - One-shot desk/grid stagger (`runDeskEntrance`, `runGridStagger`), SVG hand-drawn coral pencil circle (`runPencilCircleDraw` via `svg.createDrawable`), emerald wax-seal burst (`runWaxSealBurst`), Montessori ten-frame bead stagger (`runBeadStagger`), and damped PIN shake (`runPinErrorShake`) all guard against SSR/jsdom and respect both `prefers-reduced-motion: reduce` and `mira.schoolbag.reduced-motion`.
+  - No idle loops on `/learning`; hover elevation is gated behind `@media (hover: hover) and (pointer: fine)`.
+

@@ -2,21 +2,25 @@ import 'dart:async';
 
 import 'package:easy_refresh/easy_refresh.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:warm_sight/src/app/realtime/app_realtime_helpers.dart';
 import 'package:warm_sight/src/app/router/app_route.dart';
 import 'package:warm_sight/src/core/state/async_value_ui.dart';
 import 'package:warm_sight/src/core/state/refresh_guard.dart';
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/features/setup/presentation/add_camera_sheet.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 import 'package:warm_sight/src/features/devices/application/selected_device_controller.dart';
 import 'package:warm_sight/src/features/live_care/application/camera_repository.dart';
 import 'package:warm_sight/src/features/live_care/domain/camera_models.dart';
+import 'package:warm_sight/src/shared/widgets/app_glass_surface.dart';
 import 'package:warm_sight/src/shared/widgets/app_list_row.dart';
 import 'package:warm_sight/src/shared/widgets/app_screen.dart';
 import 'package:warm_sight/src/shared/widgets/app_state_view.dart';
 import 'package:warm_sight/src/shared/widgets/app_surface.dart';
+import 'package:warm_sight/src/shared/widgets/app_tactile_primitives.dart';
 import 'package:warm_sight/src/shared/widgets/status_chip.dart';
 
 class LiveCareScreen extends ConsumerStatefulWidget {
@@ -29,6 +33,7 @@ class LiveCareScreen extends ConsumerStatefulWidget {
 class _LiveCareScreenState extends ConsumerState<LiveCareScreen> {
   final _refreshGuard = RefreshGuard();
   var _previewRefreshing = false;
+  var _privacyShutterClosed = false;
   var _refreshGeneration = 0;
 
   @override
@@ -130,7 +135,6 @@ class _LiveCareScreenState extends ConsumerState<LiveCareScreen> {
 
     return AppScreen(
       title: '实时看护',
-      backgroundColor: AppColors.shellPaper,
       fixedHeader: false,
       showHeader: false,
       padding: const EdgeInsets.fromLTRB(
@@ -145,16 +149,21 @@ class _LiveCareScreenState extends ConsumerState<LiveCareScreen> {
           subtitle: subtitle,
           status: liveStatus,
           snapshot: snapshotFrame,
+          privacyShutterClosed: _privacyShutterClosed,
+          onTogglePrivacyShutter: () {
+            unawaited(HapticFeedback.mediumImpact());
+            setState(() => _privacyShutterClosed = !_privacyShutterClosed);
+          },
           onRefresh: () => unawaited(_refreshLiveCare(analyzeFrame: true)),
           previewRefreshing: _previewRefreshing,
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 12),
         _LiveActions(
           status: liveStatus,
           previewRefreshing: _previewRefreshing,
           onRefresh: () => unawaited(_refreshLiveCare(analyzeFrame: true)),
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: 14),
         _CareFocusPanel(status: liveStatus, events: events),
       ],
     );
@@ -216,6 +225,8 @@ class _LiveCareHero extends StatelessWidget {
     required this.subtitle,
     required this.status,
     required this.snapshot,
+    required this.privacyShutterClosed,
+    required this.onTogglePrivacyShutter,
     required this.onRefresh,
     this.previewRefreshing = false,
   });
@@ -224,11 +235,14 @@ class _LiveCareHero extends StatelessWidget {
   final String subtitle;
   final AsyncValue<LiveCareStatus> status;
   final AsyncValue<CameraSnapshotFrame> snapshot;
+  final bool privacyShutterClosed;
+  final VoidCallback onTogglePrivacyShutter;
   final VoidCallback onRefresh;
   final bool previewRefreshing;
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final care = status.asData?.value;
     final statusInitialLoad = isInitialAsyncLoad(status);
     final label = statusInitialLoad ? '正在连接' : care?.label ?? '状态检查中';
@@ -242,12 +256,34 @@ class _LiveCareHero extends StatelessWidget {
         _LiveCareHeading(
           title: title,
           subtitle: subtitle,
-          trailing: StatusChip(label: label, tone: tone),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              StatusChip(label: label, tone: tone),
+              const SizedBox(width: 6),
+              Tooltip(
+                message: '看护提醒中心',
+                child: IconButton(
+                  onPressed: () => context.push(AppRoute.alerts.path),
+                  style: IconButton.styleFrom(
+                    fixedSize: const Size.square(40),
+                    backgroundColor: p.surface,
+                    foregroundColor: p.ink,
+                    side: BorderSide(color: p.borderSoft),
+                    shape: const CircleBorder(),
+                  ),
+                  icon: const Icon(Icons.notifications_none_rounded, size: 19),
+                ),
+              ),
+            ],
+          ),
         ),
-        const SizedBox(height: 15),
+        const SizedBox(height: 14),
         _LiveViewport(
           status: status,
           snapshot: snapshot,
+          privacyShutterClosed: privacyShutterClosed,
+          onTogglePrivacyShutter: onTogglePrivacyShutter,
           previewRefreshing: previewRefreshing,
           onRefresh: onRefresh,
         ),
@@ -265,6 +301,7 @@ class _LiveCareHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return Padding(
       padding: const EdgeInsets.fromLTRB(2, 7, 2, 0),
       child: Row(
@@ -276,7 +313,10 @@ class _LiveCareHeading extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: AppTypography.shellHeading.copyWith(fontSize: 29),
+                  style: AppTypography.shellHeading.copyWith(
+                    color: p.ink,
+                    fontSize: 28,
+                  ),
                 ),
                 if (subtitle != null) ...[
                   const SizedBox(height: 5),
@@ -284,8 +324,8 @@ class _LiveCareHeading extends StatelessWidget {
                     subtitle!,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: AppColors.mutedStrong,
+                    style: TextStyle(
+                      color: p.mutedStrong,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
@@ -305,12 +345,16 @@ class _LiveViewport extends StatelessWidget {
   const _LiveViewport({
     required this.status,
     required this.snapshot,
+    required this.privacyShutterClosed,
+    required this.onTogglePrivacyShutter,
     required this.onRefresh,
     this.previewRefreshing = false,
   });
 
   final AsyncValue<LiveCareStatus> status;
   final AsyncValue<CameraSnapshotFrame> snapshot;
+  final bool privacyShutterClosed;
+  final VoidCallback onTogglePrivacyShutter;
   final VoidCallback onRefresh;
   final bool previewRefreshing;
 
@@ -319,6 +363,7 @@ class _LiveViewport extends StatelessWidget {
     final care = status.asData?.value;
     final frame = snapshot.asData?.value;
     final available = care?.isAvailable ?? false;
+    final streamAvailable = care?.cameraStatus?.streamAvailable ?? available;
     final statusInitialLoad = isInitialAsyncLoad(status);
 
     if (statusInitialLoad) {
@@ -347,68 +392,130 @@ class _LiveViewport extends StatelessWidget {
         : Icons.videocam_off_outlined;
     final copy = _viewportCopy(status, snapshot);
 
-    return AppSurface(
-      color: const Color(0xFF18262B),
-      borderColor: Colors.white.withValues(alpha: 0.08),
-      radius: AppRadii.cardMedium,
-      padding: EdgeInsets.zero,
-      child: AspectRatio(
-        aspectRatio: 16 / 9.4,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(AppRadii.cardMedium),
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF1B2A30),
-                    gradient: available
-                        ? const LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [Color(0xFF24363C), Color(0xFF16242A)],
-                          )
-                        : null,
+    return Hero(
+      tag: 'warmSightLiveViewport',
+      child: AppSurface(
+        color: const Color(0xFF18262B),
+        borderColor: Colors.white.withValues(alpha: 0.12),
+        radius: 24,
+        padding: EdgeInsets.zero,
+        child: AspectRatio(
+          aspectRatio: 16 / 10,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(24),
+            child: Stack(
+              children: [
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF1B2A30),
+                      gradient: available
+                          ? const LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [Color(0xFF24363C), Color(0xFF16242A)],
+                            )
+                          : null,
+                    ),
                   ),
                 ),
-              ),
-              if (frame?.available == true && frame?.bytes != null)
-                Positioned.fill(
-                  child: Image.memory(
-                    frame!.bytes!,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) =>
-                        const _ViewportIcon(icon: Icons.broken_image_outlined),
-                  ),
-                )
-              else
-                Positioned.fill(child: _ViewportIcon(icon: icon)),
-              Positioned(
-                left: 16,
-                right: 16,
-                bottom: 16,
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.30),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(13),
-                    child: Text(
-                      copy,
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.84),
-                        fontFamily: AppTypography.systemFont,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        height: 1.45,
-                        letterSpacing: 0,
+                if (frame?.available == true && frame?.bytes != null)
+                  Positioned.fill(
+                    child: Image.memory(
+                      frame!.bytes!,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => const _ViewportIcon(
+                        icon: Icons.broken_image_outlined,
+                      ),
+                    ),
+                  )
+                else
+                  Positioned.fill(child: _ViewportIcon(icon: icon)),
+                Positioned(
+                  left: 12,
+                  right: 12,
+                  top: 12,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.34),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 11,
+                        vertical: 7,
+                      ),
+                      child: Text(
+                        copy,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.90),
+                          fontFamily: AppTypography.systemFont,
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w600,
+                          height: 1.35,
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+                // Physical privacy shutter curtain overlay (Plate 2)
+                Positioned.fill(
+                  child: AppPrivacyShutterCurtain(
+                    closed: privacyShutterClosed,
+                    onReopen: onTogglePrivacyShutter,
+                  ),
+                ),
+                // Floating Fresnel Liquid Glass optical control capsule (Plate 2)
+                Positioned(
+                  left: 14,
+                  right: 14,
+                  bottom: 12,
+                  child: Center(
+                    child: AppGlassSurface(
+                      style: AppGlassStyle.overlayControl,
+                      borderRadius: BorderRadius.circular(999),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 5,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            _ViewportGlassAction(
+                              icon: Icons.videocam_rounded,
+                              label: '监控',
+                              onTap: available && streamAvailable
+                                  ? () => context.go(liveMonitorPath)
+                                  : null,
+                            ),
+                            const SizedBox(width: 4),
+                            _ViewportGlassAction(
+                              icon: previewRefreshing
+                                  ? Icons.sync_rounded
+                                  : Icons.refresh_rounded,
+                              label: '刷新',
+                              onTap: previewRefreshing ? null : onRefresh,
+                            ),
+                            const SizedBox(width: 4),
+                            _ViewportGlassAction(
+                              icon: privacyShutterClosed
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
+                              label: privacyShutterClosed ? '打开画面' : '隐私快门',
+                              emphasized: privacyShutterClosed,
+                              onTap: onTogglePrivacyShutter,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -522,6 +629,61 @@ class _ViewportIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Icon(icon, color: Colors.white.withValues(alpha: 0.68), size: 54),
+    );
+  }
+}
+
+class _ViewportGlassAction extends StatelessWidget {
+  const _ViewportGlassAction({
+    required this.icon,
+    required this.label,
+    this.emphasized = false,
+    this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool emphasized;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = onTap != null;
+    return Material(
+      color: emphasized
+          ? Colors.white.withValues(alpha: 0.92)
+          : Colors.white.withValues(alpha: enabled ? 0.14 : 0.06),
+      borderRadius: BorderRadius.circular(999),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: 15,
+                color: emphasized
+                    ? AppColors.ink
+                    : Colors.white.withValues(alpha: enabled ? 0.95 : 0.45),
+              ),
+              const SizedBox(width: 5),
+              Text(
+                label,
+                style: TextStyle(
+                  color: emphasized
+                      ? AppColors.ink
+                      : Colors.white.withValues(alpha: enabled ? 0.95 : 0.45),
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -775,6 +937,71 @@ class _CareFocusPanel extends StatelessWidget {
               onTap: () => context.go(liveEventsPath),
               subtitleMaxLines: 1,
             ),
+          if (summaryEvents.length > 1) ...[
+            const SizedBox(height: 12),
+            Text(
+              '今日温暖片刻',
+              style: TextStyle(
+                color: context.palette.ink,
+                fontSize: 13.5,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 8),
+            SizedBox(
+              height: 76,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: (summaryEvents.length - 1).clamp(0, 6),
+                separatorBuilder: (_, _) => const SizedBox(width: 10),
+                itemBuilder: (context, index) {
+                  final item = summaryEvents[index + 1];
+                  final p = context.palette;
+                  return SizedBox(
+                    width: 186,
+                    child: AppSculptedCard(
+                      onTap: () => context.go(liveEventsPath),
+                      radius: 16,
+                      padding: const EdgeInsets.fromLTRB(12, 9, 12, 9),
+                      color: p.surfaceSoft,
+                      elevated: false,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            '${item.timeLabel} · ${item.recordCategoryLabel}',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: p.sage,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            item.displayTitle,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: p.ink,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w700,
+                              height: 1.25,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
         ],
       ),
     );

@@ -1,8 +1,10 @@
 "use client";
 
 import { ArrowRight, BookOpen, Check, Clock3, Heart, LoaderCircle, Sparkles, Target } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { runGridStagger, runStageReveal } from "@/lib/motion/gsap-studio";
 
 import { SchoolbagShell } from "@/components/student/schoolbag-shell";
 import { DocumentLink } from "@/components/navigation/document-link";
@@ -29,6 +31,17 @@ export function LearningCourseDetail({
   const [loading, setLoading] = useState(true);
   const [favoriteBusy, setFavoriteBusy] = useState(false);
   const [error, setError] = useState("");
+  const detailRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!data) return;
+    const stopStage = runStageReveal(detailRef.current);
+    const stopGoals = runGridStagger(detailRef.current, ".course-detail-goals > li");
+    return () => {
+      stopStage();
+      stopGoals();
+    };
+  }, [data]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -110,11 +123,15 @@ export function LearningCourseDetail({
   const item = data.item;
   return (
     <SchoolbagShell student={student} className="course-detail">
+      <div ref={detailRef} className="course-detail-studio">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">课程详情</h1>
         <Button size="compact" variant="quiet" asChild><Link href="/learning">回到书包</Link></Button>
       </div>
       <section className="course-detail-hero">
+        <div className="course-detail-art" aria-hidden="true">
+          <Image src="/images/studio/directory-book-hero.webp" alt="" width={600} height={338} />
+        </div>
         <div className="course-detail-copy">
           <p className="course-detail-caption">{item.course.subjectLabel} · {completed ? "已经学完" : "课程介绍"}</p>
           <h2>{item.course.title}</h2>
@@ -153,6 +170,7 @@ export function LearningCourseDetail({
       </section>
       {item.report ? <section className="course-detail-report"><span className="course-detail-result-icon"><Check aria-hidden="true" /></span><div><p className="course-detail-caption">上次学习结果</p><h2>{item.report.summary}</h2><p>{item.report.nextStep}</p></div><strong>{item.report.score}<small>分</small></strong></section> : null}
       {error ? <p className="course-action-error" role="alert">{error}</p> : null}
+      </div>
     </SchoolbagShell>
   );
 }

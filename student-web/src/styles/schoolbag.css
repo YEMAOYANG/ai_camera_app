@@ -1,4 +1,4 @@
-body:has(.schoolbag-shell) { background: #f6f8fa; }
+body:has(.schoolbag-shell) { background: var(--mira-bg, #fdf8ee); }
 .schoolbag-shell { min-height: 100dvh; background: var(--mira-bg); color: var(--mira-ink); }
 .schoolbag-shell :is(a, button, summary, select, input):not([data-input-otp]):focus-visible { outline: 2px solid var(--mira-focus); outline-offset: 3px; }
 .schoolbag-shell button { cursor: pointer; }

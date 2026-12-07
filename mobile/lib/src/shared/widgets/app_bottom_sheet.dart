@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 import 'package:warm_sight/src/shared/widgets/app_button.dart';
 import 'package:warm_sight/src/shared/widgets/app_surface.dart';
@@ -101,12 +102,13 @@ class AppBottomSheetFrame extends StatelessWidget {
             size.height * maxHeightFactor.clamp(0.32, 0.94),
             availableHeight,
           );
+    final p = context.palette;
     return Padding(
       padding: EdgeInsets.only(bottom: bottomInset),
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: maxHeight),
         child: Material(
-          color: AppColors.surface,
+          color: p.surface,
           clipBehavior: Clip.antiAlias,
           borderRadius: const BorderRadius.vertical(
             top: Radius.circular(AppGlass.sheetRadius),
@@ -150,6 +152,7 @@ class AppBottomSheetBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final header = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -157,14 +160,17 @@ class AppBottomSheetBody extends StatelessWidget {
         SizedBox(height: handleTitleGap),
         Text(
           title,
-          style: AppTypography.sectionHeading.copyWith(fontSize: titleFontSize),
+          style: AppTypography.sectionHeading.copyWith(
+            color: p.ink,
+            fontSize: titleFontSize,
+          ),
         ),
         if (subtitle != null) ...[
           const SizedBox(height: 6),
           Text(
             subtitle!,
             style: TextStyle(
-              color: AppColors.mutedStrong,
+              color: p.mutedStrong,
               fontFamily: AppTypography.systemFont,
               fontSize: subtitleFontSize,
               fontWeight: FontWeight.w500,
@@ -230,6 +236,7 @@ class AppSheetHandle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     return SizedBox(
       height: AppControls.minTouchTarget,
       child: Stack(
@@ -238,7 +245,7 @@ class AppSheetHandle extends StatelessWidget {
             alignment: Alignment.center,
             child: DecoratedBox(
               decoration: BoxDecoration(
-                color: AppColors.muted.withValues(alpha: 0.54),
+                color: p.muted.withValues(alpha: 0.42),
                 borderRadius: BorderRadius.circular(AppRadii.full),
               ),
               child: const SizedBox(width: 36, height: 4),
@@ -260,13 +267,13 @@ class AppSheetHandle extends StatelessWidget {
                         AppControls.minTouchTarget,
                       ),
                       padding: EdgeInsets.zero,
-                      foregroundColor: AppColors.mutedStrong,
+                      foregroundColor: p.mutedStrong,
                     ),
                     icon: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: AppColors.surfaceElevated,
+                        color: p.surfaceSoft,
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppColors.borderSoft),
+                        border: Border.all(color: p.borderSoft),
                       ),
                       child: const SizedBox.square(
                         dimension: 32,

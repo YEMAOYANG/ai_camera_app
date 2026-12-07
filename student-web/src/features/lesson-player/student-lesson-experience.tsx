@@ -1,8 +1,10 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, BookOpen, Check, CircleAlert, CircleHelp, Eraser, Lightbulb, LoaderCircle, PartyPopper, PenLine, Sparkles, Trophy } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { runCelebrationPop, runStageReveal } from "@/lib/motion/gsap-studio";
 
 import { MiraMark } from "@/components/student/mira-mark";
 import { StudentStatusScreen } from "@/components/student/student-status-screen";
@@ -47,6 +49,9 @@ export function StudentLessonExperience({
   const [stage, setStage] = useState<LessonStage>("teach");
   const [error, setError] = useState(initialError);
   const [loading, setLoading] = useState(!initialStart && !initialError);
+  const stageBodyRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => (loading || error ? undefined : runStageReveal(stageBodyRef.current)), [stage, loading, error]);
 
   useEffect(() => {
     let active = true;
@@ -104,7 +109,7 @@ export function StudentLessonExperience({
             </div>
           </div>
 
-          <div className="min-h-[560px] p-5 sm:p-8 lg:p-10">
+          <div ref={stageBodyRef} className="min-h-[560px] p-5 sm:p-8 lg:p-10">
             {stage === "teach" ? (
               <TeachScene lesson={lesson} onNext={() => setStage("demo")} />
             ) : null}
@@ -326,9 +331,14 @@ function PracticeScene({
 }
 
 function ReportScene({ lesson, report }: { lesson: LearningLesson; report: LearningReport | null }) {
+  const reportRef = useRef<HTMLDivElement>(null);
+  useEffect(() => runCelebrationPop(reportRef.current), []);
   return (
-    <div className="lesson-player-report mx-auto max-w-3xl text-center">
-      <span className="lesson-player-trophy" aria-hidden="true"><Trophy /></span>
+    <div ref={reportRef} className="lesson-player-report mx-auto max-w-3xl text-center">
+      <div className="studio-state-banner studio-state-banner--celebration mx-auto" data-celebration-art>
+        <Image src="/images/studio/review-complete-hero.webp" alt="" width={400} height={300} />
+      </div>
+      <span className="lesson-player-trophy" aria-hidden="true" data-celebration-item><Trophy /></span>
       <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-[var(--mira-sun-soft)] px-4 py-2 text-sm font-extrabold text-[var(--mira-warning)]"><PartyPopper className="size-4" aria-hidden="true" />这节课完成啦</p>
       <h2 className="mt-4 text-[clamp(34px,6vw,52px)] font-black tracking-[-.05em]">学会一点，就是很棒！</h2>
       {report ? (

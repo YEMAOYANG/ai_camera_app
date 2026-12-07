@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:warm_sight/src/core/theme/app_palette.dart';
 import 'package:warm_sight/src/core/theme/app_tokens.dart';
 
 class AppPrimaryButton extends StatelessWidget {
@@ -17,24 +18,23 @@ class AppPrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final enabled = onTap != null && !loading;
+    final bg = p.isDusk ? p.gold : p.anchor;
+    final fg = p.isDusk ? p.anchorDeep : p.onAnchor;
     return _TapScale(
       onTap: enabled ? onTap : null,
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadii.button),
+        borderRadius: BorderRadius.circular(AppRadii.full),
         child: DecoratedBox(
-          // One flat ink fill: the primary action is the only dark block on a
-          // page, so it needs no gradient or sheen to stand out.
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadii.button),
-            color: enabled || loading
-                ? AppColors.primaryButtonStart
-                : AppColors.disabledFill,
+            borderRadius: BorderRadius.circular(AppRadii.full),
+            color: enabled || loading ? bg : p.surfaceTinted,
             boxShadow: [
               if (enabled || loading)
                 BoxShadow(
-                  color: AppColors.primaryButtonShadow.withValues(alpha: 0.14),
-                  blurRadius: 12,
+                  color: bg.withValues(alpha: p.isDusk ? 0.28 : 0.18),
+                  blurRadius: 14,
                   offset: const Offset(0, 5),
                 ),
             ],
@@ -50,9 +50,7 @@ class AppPrimaryButton extends StatelessWidget {
                     Text(
                       label,
                       style: TextStyle(
-                        color: enabled || loading
-                            ? AppColors.onPrimary
-                            : AppColors.disabledInk,
+                        color: enabled || loading ? fg : p.subtle,
                         fontFamily: AppTypography.systemFont,
                         fontSize: 15,
                         fontWeight: FontWeight.w700,
@@ -90,6 +88,7 @@ class AppSecondaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = context.palette;
     final enabled = onTap != null;
     return _TapScale(
       onTap: enabled ? onTap : null,
@@ -97,9 +96,9 @@ class AppSecondaryButton extends StatelessWidget {
         opacity: enabled ? 1 : 0.58,
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: AppColors.surfaceElevated,
-            borderRadius: BorderRadius.circular(AppRadii.buttonSecondary),
-            border: Border.all(color: AppColors.border),
+            color: p.surface,
+            borderRadius: BorderRadius.circular(AppRadii.full),
+            border: Border.all(color: p.border),
           ),
           child: SizedBox(
             height: height,
@@ -110,7 +109,7 @@ class AppSecondaryButton extends StatelessWidget {
                 Text(
                   label,
                   style: TextStyle(
-                    color: enabled ? AppColors.ink : AppColors.disabledInk,
+                    color: enabled ? p.ink : p.subtle,
                     fontFamily: AppTypography.systemFont,
                     fontSize: 15,
                     fontWeight: FontWeight.w600,

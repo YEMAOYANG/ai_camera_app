@@ -19,7 +19,7 @@ export function PinInput({ id, value, onChange, disabled, invalid, describedBy, 
     disabled={disabled} aria-invalid={invalid} aria-describedby={describedBy}
     containerClassName="mira-pin" data-invalid={invalid || undefined}
     render={({ slots, isFocused }) => <div className="mira-pin-slots" data-invalid={invalid || undefined} data-disabled={disabled || undefined} aria-hidden="true">
-      {slots.map((slot, index) => <div key={index} className="mira-pin-slot" data-active={isFocused && slot.isActive || undefined} data-filled={Boolean(slot.char) || undefined}>
+      {slots.map((slot, index) => <div key={index} className="mira-pin-slot" data-active={isFocused && slot.isActive || undefined} data-ready-slot={!disabled && index === value.length ? "true" : undefined} data-filled={Boolean(slot.char) || undefined}>
         {slot.char ? <span className="mira-pin-dot" /> : slot.hasFakeCaret ? <span className="mira-pin-caret" /> : <span className="mira-pin-placeholder" />}
       </div>)}
     </div>} />;
