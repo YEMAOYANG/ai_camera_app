@@ -7,27 +7,32 @@
  * receive the document marker.
  */
 html[data-mira-student-theme='storybook'] {
-  --mira-orbit-space: #f5efe3;
-  --mira-orbit-panel: #fffbf3;
-  --mira-orbit-raised: #f2eadb;
-  --mira-orbit-line: #ded4c2;
-  --mira-orbit-text: #303b38;
-  --mira-orbit-muted: #6d726b;
-  --mira-orbit-cyan: #786747;
-  --mira-orbit-lime: #f3c65b;
+  /* Unified WarmSight 「浮空绘本工坊」 palette tokens (matching student-web/src/styles/tokens.css) */
+  --mira-orbit-space: #fdf8ee;
+  --mira-orbit-desk: #f5ebda;
+  --mira-orbit-panel: #fffdf9;
+  --mira-orbit-raised: #f5ede0;
+  --mira-orbit-line: #e3d9c8;
+  --mira-orbit-line-soft: #ede4d5;
+  --mira-orbit-text: #23373e;
+  --mira-orbit-muted: #5d6968;
+  --mira-orbit-cyan: #7d6134;
+  --mira-orbit-lime: #f4bd41;
+  --mira-orbit-lime-base: #c78a16;
+  --mira-orbit-lime-wash: #fcf1d2;
   --mira-orbit-control-height: var(--mira-classroom-secondary-size, 48px);
   --mira-orbit-control-radius: var(--mira-classroom-control-radius, 8px);
   --mira-orbit-compact-control-height: var(--mira-classroom-secondary-size, 48px);
   --mira-orbit-control-font-size: 15px;
   --mira-orbit-compact-font-size: 14px;
   --mira-orbit-control-icon-size: 18px;
-  --mira-orbit-speech-teacher: #f3e7cc;
-  --mira-orbit-speech-agent: #e8ede4;
-  --mira-orbit-speech-user: #f8df9a;
-  --mira-orbit-speech-line: #d9c59b;
-  --mira-orbit-note-surface: #fffdf8;
+  --mira-orbit-speech-teacher: #fff9ec;
+  --mira-orbit-speech-agent: #eaf3ec;
+  --mira-orbit-speech-user: #fcf1d2;
+  --mira-orbit-speech-line: #ead6aa;
+  --mira-orbit-note-surface: #fffdf9;
   --mira-orbit-note-selected: #fcf3de;
-  --mira-orbit-note-playing: #f3dca5;
+  --mira-orbit-note-playing: #f6e1ae;
   background: var(--mira-orbit-space);
   scrollbar-gutter: auto;
   overflow: hidden;
@@ -36,9 +41,46 @@ html[data-mira-student-theme='storybook'] {
 html[data-mira-student-theme='storybook'] body,
 html[data-mira-student-theme='storybook'] [data-mira-classroom-surface='storybook'],
 html[data-mira-student-theme='storybook'] [data-mira-playback-shell='storybook'],
-html[data-mira-student-theme='storybook'] [data-mira-canvas-area],
-html[data-mira-student-theme='storybook'] [data-mira-canvas-surround] {
+html[data-mira-student-theme='storybook'] [data-mira-canvas-area] {
   background: var(--mira-orbit-space);
+}
+
+/* Warm sunlit studio backdrop around the centered 16:9 teaching stage.
+ * Authored slide/game interiors keep their own exact colors and geometry;
+ * only the outer letterbox surround and card frame share the WarmSight desk. */
+html[data-mira-student-theme='storybook'] [data-mira-canvas-surround] {
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 0%, #fffdf8 0%, var(--mira-orbit-space) 56%, var(--mira-orbit-desk) 100%);
+  padding: 12px 16px;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-canvas-surround]:not([class*='bg-blue-'])
+  > div {
+  border-radius: 18px;
+  border: 1px solid var(--mira-orbit-line);
+  box-shadow:
+    0 14px 36px rgba(35, 55, 62, 0.08),
+    0 2px 8px rgba(35, 55, 62, 0.04);
+  --tw-ring-color: transparent;
+}
+
+/* For interactive scenes, remove the wide full-bleed white letterbox strip
+ * behind the centered 16:9 game viewport unless the whiteboard overlay is open. */
+html[data-mira-student-theme='storybook']
+  [data-mira-canvas-surround][class*='bg-blue-']
+  > div:not(:has([data-mira-whiteboard-scene])) {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  --tw-ring-color: transparent;
+}
+
+html[data-mira-student-theme='storybook'] .interactive-iframe-viewport {
+  border-radius: 18px !important;
+  box-shadow:
+    0 16px 40px rgba(35, 55, 62, 0.11),
+    0 0 0 1px rgba(227, 217, 200, 0.95);
 }
 
 html[data-mira-student-theme='storybook']
@@ -708,15 +750,15 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
   [data-mira-avatar-ring='active'] {
-  border-color: var(--mira-orbit-cyan);
-  box-shadow: 0 0 0 3px #7867470d;
+  border-color: var(--mira-orbit-lime);
+  box-shadow: 0 0 0 3px rgba(244, 189, 65, 0.24);
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
   [data-mira-avatar-ring='cue'] {
-  border-color: var(--mira-orbit-cyan);
-  box-shadow: 0 0 0 3px #f3c65b14;
+  border-color: var(--mira-orbit-lime);
+  box-shadow: 0 0 0 3px rgba(244, 189, 65, 0.2);
 }
 
 html[data-mira-student-theme='storybook']
@@ -869,7 +911,8 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-
   color: var(--mira-orbit-text);
   background: var(--mira-orbit-speech-teacher);
   border-color: var(--mira-orbit-speech-line);
-  box-shadow: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(125, 97, 52, 0.08);
   backdrop-filter: none;
 }
 
@@ -1008,8 +1051,8 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='play-hint']:hover >
 }
 
 html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] {
-  background: #f5efe3b3;
-  backdrop-filter: blur(3px);
+  background: rgba(253, 248, 238, 0.82);
+  backdrop-filter: blur(6px);
 }
 
 html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] [role='dialog'] {
@@ -1305,25 +1348,34 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] {
   height: 48px;
   min-height: 48px;
   padding-inline: 24px;
+  background: var(--mira-orbit-space);
+  border-bottom: 1px solid var(--mira-orbit-line-soft);
 }
 html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] > div > div {
   flex-direction: row;
-  align-items: baseline;
-  gap: 12px;
+  align-items: center;
+  gap: 10px;
 }
 html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] h1 {
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--mira-orbit-text);
 }
 html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] span {
-  color: var(--mira-orbit-muted);
+  color: var(--mira-orbit-cyan);
+  background: var(--mira-orbit-raised);
+  border: 1px solid var(--mira-orbit-line);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='scene-sidebar']
   [data-mira-scene-active='true'] {
-  border-color: #dac28a;
-  box-shadow: none;
+  border-color: #e5c063;
+  background: var(--mira-orbit-lime-wash);
+  box-shadow: 0 2px 10px rgba(199, 138, 22, 0.1);
 }
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
@@ -1331,14 +1383,17 @@ html[data-mira-student-theme='storybook']
   border-color: var(--mira-orbit-line);
 }
 html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] [role='dialog'] {
-  border: 0;
-  border-radius: 24px;
-  background: #fffaf0;
+  border: 1px solid var(--mira-orbit-line);
+  border-radius: 26px;
+  background: var(--mira-orbit-panel);
   padding: 32px;
-  box-shadow: 0 12px 48px #54462b14;
+  box-shadow:
+    0 20px 50px rgba(35, 55, 62, 0.12),
+    0 4px 12px rgba(35, 55, 62, 0.05);
 }
 html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] h2 {
-  font-size: 26px;
+  font-size: 25px;
+  font-weight: 700;
   line-height: 1.4;
 }
 html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] button {
@@ -1346,7 +1401,18 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] button
   height: 52px;
   border-radius: 999px;
   font-size: 16px;
-  box-shadow: none;
+  font-weight: 700;
+  background: var(--mira-orbit-lime);
+  color: var(--mira-orbit-text);
+  box-shadow:
+    0 4px 0 var(--mira-orbit-lime-base),
+    0 10px 20px rgba(199, 138, 22, 0.22);
+}
+html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] button:hover {
+  background: #f6c959;
+  box-shadow:
+    0 4px 0 var(--mira-orbit-lime-base),
+    0 12px 24px rgba(199, 138, 22, 0.28);
 }
 html[data-mira-student-theme='storybook']
   [data-mira-fixed-textbook]
@@ -1890,9 +1956,10 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-
     [data-mira-playback-group] {
     min-height: 32px;
     height: 32px;
-    padding-inline: 2px;
+    padding-inline: 4px;
     gap: 0;
-    border-radius: 7px;
+    border-radius: 10px;
+    border: 1px solid var(--mira-orbit-line);
     background: var(--mira-orbit-raised);
   }
 
