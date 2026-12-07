@@ -1,0 +1,38 @@
+/* Query the actual question width, including a narrow embedded classroom. */
+.container {
+  container-type: inline-size;
+}
+
+@container (max-width: 560px) {
+  .options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .options > button,
+  .options > .option > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    min-width: 56px;
+    min-height: 136px;
+  }
+
+  .options > button > [data-quiz-visual="image"],
+  .options > .option > button > [data-quiz-visual="image"] {
+    flex: 1 1 0%;
+    min-width: 0;
+  }
+
+  /* Labels remain supplementary; the picture receives the available width. */
+  .options > button > span:last-of-type,
+  .options > .option > button > span:last-of-type {
+    flex: 0 0 4em;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* The viewer is a sibling of the answer, with its own touch area. */
+.option { min-width: 0; display: flex; flex-direction: column; }
+.option > button { width: 100%; }
+.optionControl { flex: 0 0 auto; display: flex; justify-content: center; }

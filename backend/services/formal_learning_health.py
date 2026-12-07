@@ -23,10 +23,10 @@ FORMAL_EVENT_RECEIPT_SCHEMA = (
 RUNTIME_UPSTREAM_VERSION = "1.0.0"
 RUNTIME_UPSTREAM_COMMIT = "aa2bfb3c1d406c47100c6744d90e788abdf1f6d5"
 # Deployment pins must match openmaic-runtime/upstream.lock.json.
-RUNTIME_PATCH_COUNT = 265
-RUNTIME_LATEST_PATCH = "0265-mira-qwen-image-v2-policy.patch"
+RUNTIME_PATCH_COUNT = 6
+RUNTIME_LATEST_PATCH = "0006-mira-upstream-test-adjustments.patch"
 RUNTIME_LATEST_PATCH_SHA256 = (
-    "8f6dd212dcef28b032d3da0344c499388979c67a199ef9b597f4b6646d9ad4f9"
+    "cb3dc009d5a6f31cc0bea2ebf8ccdbfa9c380295441b53a3f3a9abf90d26c40d"
 )
 
 

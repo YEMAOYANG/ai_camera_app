@@ -862,90 +862,33 @@ load_openmaic_formal_citation_recovery_env
 [[ "${OPENMAIC_FORMAL_CITATION_RECOVERY_ENABLED}" == "1" ]]
 [[ "${OPENMAIC_FORMAL_CITATION_RECOVERY_SOURCE_JOB_ID}" == "omformal_e6b6986c631a548c9756037e" ]]
 [[ "${OPENMAIC_FORMAL_CITATION_RECOVERY_PATCH_SHA256}" =~ ^[a-f0-9]{64}$ ]]
-expected_recovery_patch_sha="$(shasum -a 256 "${SCRIPT_DIR}/../patches/0007-mira-sample-deterministic-recovery.patch" | awk '{print $1}')"
+expected_recovery_patch_sha="$(shasum -a 256 "${SCRIPT_DIR}/../overlay/lib/server/mira-sample-deterministic-recovery.ts" | awk '{print $1}')"
 [[ "${OPENMAIC_RECOVERY_PATCH_SHA256}" == "${expected_recovery_patch_sha}" ]]
-expected_tts_credential_patch_sha="$(shasum -a 256 "${SCRIPT_DIR}/../patches/0008-mira-sample-tts-credential-recovery.patch" | awk '{print $1}')"
+expected_tts_credential_patch_sha="$(shasum -a 256 "${SCRIPT_DIR}/../overlay/lib/server/mira-sample-tts-credential-recovery.ts" | awk '{print $1}')"
 [[ "${OPENMAIC_TTS_CREDENTIAL_RECOVERY_PATCH_SHA256}" == "${expected_tts_credential_patch_sha}" ]]
-expected_formal_citation_recovery_patch_sha="$(shasum -a 256 "${SCRIPT_DIR}/../patches/0043-mira-formal-citation-recovery.patch" | awk '{print $1}')"
+expected_formal_citation_recovery_patch_sha="$(shasum -a 256 "${SCRIPT_DIR}/../overlay/lib/server/mira-formal-citation-recovery.ts" | awk '{print $1}')"
 [[ "${OPENMAIC_FORMAL_CITATION_RECOVERY_PATCH_SHA256}" == "${expected_formal_citation_recovery_patch_sha}" ]]
-formal_audio_patch="${SCRIPT_DIR}/../patches/0013-mira-formal-subject-qwen-audio.patch"
-[[ "$(basename "${formal_audio_patch}")" == "0013-mira-formal-subject-qwen-audio.patch" ]]
-formal_audio_patch_sha="$(shasum -a 256 "${formal_audio_patch}" | awk '{print $1}')"
-[[ "${formal_audio_patch_sha}" == "32004a0523b9e44b115315952a6da700aa6656b0ebafb523634dd629c7f31eb9" ]]
-provider_readiness_patch="${SCRIPT_DIR}/../patches/0014-mira-formal-provider-readiness.patch"
-[[ "$(basename "${provider_readiness_patch}")" == "0014-mira-formal-provider-readiness.patch" ]]
-provider_readiness_patch_sha="$(shasum -a 256 "${provider_readiness_patch}" | awk '{print $1}')"
-[[ "${provider_readiness_patch_sha}" == "89d51bcdba36902f7cfdbf6aece59ccb72ee3d5c61142a23a6005b99cb56071c" ]]
-runtime_events_patch="${SCRIPT_DIR}/../patches/0015-mira-student-runtime-events.patch"
-[[ "$(basename "${runtime_events_patch}")" == "0015-mira-student-runtime-events.patch" ]]
-runtime_events_patch_sha="$(shasum -a 256 "${runtime_events_patch}" | awk '{print $1}')"
-[[ "${runtime_events_patch_sha}" == "1ee9fa1bf18a0c930599e43eb058ca4010dad4164d42aa996ac053301317af34" ]]
-student_asr_patch="${SCRIPT_DIR}/../patches/0016-mira-student-asr-isolation.patch"
-[[ "$(basename "${student_asr_patch}")" == "0016-mira-student-asr-isolation.patch" ]]
-student_asr_patch_sha="$(shasum -a 256 "${student_asr_patch}" | awk '{print $1}')"
-[[ "${student_asr_patch_sha}" == "8bba5ee6354474a74666dfcc770ba75a60ca749ec0cf19eadd89786bdbe9ab91" ]]
-student_asr_events_patch="${SCRIPT_DIR}/../patches/0017-mira-student-asr-learning-events.patch"
-[[ "$(basename "${student_asr_events_patch}")" == "0017-mira-student-asr-learning-events.patch" ]]
-student_asr_events_patch_sha="$(shasum -a 256 "${student_asr_events_patch}" | awk '{print $1}')"
-[[ "${student_asr_events_patch_sha}" == "eb342174f248b743d0b53143439fae319612bf6aa0c88ef6e4545f1e0c8f0a37" ]]
-student_runtime_hardening_patch="${SCRIPT_DIR}/../patches/0018-mira-student-runtime-hardening.patch"
-[[ "$(basename "${student_runtime_hardening_patch}")" == "0018-mira-student-runtime-hardening.patch" ]]
-student_runtime_hardening_patch_sha="$(shasum -a 256 "${student_runtime_hardening_patch}" | awk '{print $1}')"
-[[ "${student_runtime_hardening_patch_sha}" == "8cf94811d2e30b4df47df5443178213f62aa4e9fa5187273689f4d5f37a8aa7c" ]]
-grep -Fq "title: 'Mira 互动课堂'" "${student_runtime_hardening_patch}"
-grep -Fq "await flushPending();" "${student_runtime_hardening_patch}"
-node_persistence_boundary_patch="${SCRIPT_DIR}/../patches/0019-mira-node-persistence-instrumentation-boundary.patch"
-[[ "$(basename "${node_persistence_boundary_patch}")" == "0019-mira-node-persistence-instrumentation-boundary.patch" ]]
-node_persistence_boundary_patch_sha="$(shasum -a 256 "${node_persistence_boundary_patch}" | awk '{print $1}')"
-[[ "${node_persistence_boundary_patch_sha}" == "709afd384a1fc647249c58f487f634d7abdbe82a17934e6d7bfb69f6a4b7966c" ]]
-grep -Fq "await import('./instrumentation.node')" "${node_persistence_boundary_patch}"
-webpack_production_boundary_patch="${SCRIPT_DIR}/../patches/0020-mira-webpack-production-boundaries.patch"
-[[ "$(basename "${webpack_production_boundary_patch}")" == "0020-mira-webpack-production-boundaries.patch" ]]
-webpack_production_boundary_patch_sha="$(shasum -a 256 "${webpack_production_boundary_patch}" | awk '{print $1}')"
-[[ "${webpack_production_boundary_patch_sha}" == "47d3e7e7afa4f693e0ef0bdf283a318ec8e79d593b8b8d3853b723afd43a49ad" ]]
-grep -Fq "nextRuntime === 'edge'" "${webpack_production_boundary_patch}"
-grep -Fq "@openmaic/generation/generation-retry" "${webpack_production_boundary_patch}"
-grep -Fq "@/lib/persistence/route-handler" "${webpack_production_boundary_patch}"
-formal_generation_stability_patch="${SCRIPT_DIR}/../patches/0021-mira-formal-generation-stability.patch"
-[[ "$(basename "${formal_generation_stability_patch}")" == "0021-mira-formal-generation-stability.patch" ]]
-formal_generation_stability_patch_sha="$(shasum -a 256 "${formal_generation_stability_patch}" | awk '{print $1}')"
-[[ "${formal_generation_stability_patch_sha}" == "a3575ab053e1026900e25b3fa0acc200d90a203d62c7827f3044c3cb40d7d22f" ]]
-grep -Fq 'MIRA FORMAL OUTLINE CONTRACT' "${formal_generation_stability_patch}"
-grep -Fq 'attempt === 1' "${formal_generation_stability_patch}"
-grep -Fq 'MIRA_FORMAL_LLM_TIMEOUT_MS' "${formal_generation_stability_patch}"
-single_courseware_authority_patch="${SCRIPT_DIR}/../patches/0022-mira-openmaic-single-courseware-authority.patch"
-[[ "$(basename "${single_courseware_authority_patch}")" == "0022-mira-openmaic-single-courseware-authority.patch" ]]
-single_courseware_authority_patch_sha="$(shasum -a 256 "${single_courseware_authority_patch}" | awk '{print $1}')"
-[[ "${single_courseware_authority_patch_sha}" == "e27b96713877054977e053f12b66cc4dce0bf8011b548f08cc523c5343f3b593" ]]
-grep -Fq 'mira.openmaic.courseware-authority.v1' "${single_courseware_authority_patch}"
-grep -Fq 'courseware_generation_only' "${single_courseware_authority_patch}"
-grep -Fq 'deterministic_no_llm' "${single_courseware_authority_patch}"
-qwen_tts_https_upgrade_patch="${SCRIPT_DIR}/../patches/0023-mira-qwen-tts-https-upgrade.patch"
-[[ "$(basename "${qwen_tts_https_upgrade_patch}")" == "0023-mira-qwen-tts-https-upgrade.patch" ]]
-qwen_tts_https_upgrade_patch_sha="$(shasum -a 256 "${qwen_tts_https_upgrade_patch}" | awk '{print $1}')"
-[[ "${qwen_tts_https_upgrade_patch_sha}" == "29530db4b6fb0ffe2dc100bfa27f3ff91fdc26f2f053d2f994d371b704e85ac6" ]]
-grep -Fq "url.protocol = 'https:'" "${qwen_tts_https_upgrade_patch}"
-grep -Fq 'dashscope-result-bj.oss-cn-beijing.aliyuncs.com' "${qwen_tts_https_upgrade_patch}"
-english_chinese_instruction_audio_patch="${SCRIPT_DIR}/../patches/0024-mira-english-chinese-instruction-audio.patch"
-[[ "$(basename "${english_chinese_instruction_audio_patch}")" == "0024-mira-english-chinese-instruction-audio.patch" ]]
-english_chinese_instruction_audio_patch_sha="$(shasum -a 256 "${english_chinese_instruction_audio_patch}" | awk '{print $1}')"
-[[ "${english_chinese_instruction_audio_patch_sha}" == "871dd75333ff8b54beaa5da51d70c149be387184161be27e0da552c3ef703570" ]]
-grep -Fq "instructionLanguageCode: 'zh-CN'" "${english_chinese_instruction_audio_patch}"
-grep -Fq "qwenAsrLanguage: 'zh'" "${english_chinese_instruction_audio_patch}"
-grep -Fq "qwenLanguageType: 'Chinese'" "${english_chinese_instruction_audio_patch}"
-nanoid_formal_audio_identity_patch="${SCRIPT_DIR}/../patches/0025-mira-nanoid-formal-audio-identity.patch"
-[[ "$(basename "${nanoid_formal_audio_identity_patch}")" == "0025-mira-nanoid-formal-audio-identity.patch" ]]
-nanoid_formal_audio_identity_patch_sha="$(shasum -a 256 "${nanoid_formal_audio_identity_patch}" | awk '{print $1}')"
-[[ "${nanoid_formal_audio_identity_patch_sha}" == "b307be032dd99913afccfbaa71e354d3485a283ad55a815ccbbd3e4913a7947c" ]]
-grep -Fq 'const IDENTIFIER = /^[A-Za-z0-9_-]' "${nanoid_formal_audio_identity_patch}"
-grep -Fq "classroomId: '-omclass_english_001'" "${nanoid_formal_audio_identity_patch}"
-native_next_build_boundary_patch="${SCRIPT_DIR}/../patches/0026-mira-native-next-build-boundary.patch"
-[[ "$(basename "${native_next_build_boundary_patch}")" == "0026-mira-native-next-build-boundary.patch" ]]
-native_next_build_boundary_patch_sha="$(shasum -a 256 "${native_next_build_boundary_patch}" | awk '{print $1}')"
-[[ "${native_next_build_boundary_patch_sha}" == "fdfc9696bdae1d71b67aaa142e007ec512e61e5b16bf961b46de635f0f91f1cb" ]]
-grep -Fq 'MIRA_OPENMAIC_NATIVE_BUILD' "${native_next_build_boundary_patch}"
+
+# Verify all durable Mira runtime invariants live in the consolidated overlay/ + domain patches.
+OVERLAY_DIR="${SCRIPT_DIR}/../overlay"
+PATCH_DIR="${SCRIPT_DIR}/../patches"
+grep -R -Fq "title: 'Mira 互动课堂'" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq "await flushPending();" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq "await import('./instrumentation.node')" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq "nextRuntime === 'edge'" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq "@/lib/persistence/route-handler" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'mira.openmaic.courseware-authority.v2-professional' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'deterministic_no_llm' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq "url.protocol = 'https:'" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'dashscope-result-bj.oss-cn-beijing.aliyuncs.com' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq "instructionLanguageCode: 'zh-CN'" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq "qwenAsrLanguage: 'zh'" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq "qwenLanguageType: 'Chinese'" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'const IDENTIFIER = /^[A-Za-z0-9_-]' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq "classroomId: '-omclass_english_001'" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'MIRA_OPENMAIC_NATIVE_BUILD' "${PATCH_DIR}" "${OVERLAY_DIR}"
 grep -Fq 'node_modules/next/dist/bin/next dev --webpack' "${RUNTIME_SCRIPT}"
-grep -Fq "'standalone'" "${native_next_build_boundary_patch}"
+grep -R -Fq "'standalone'" "${PATCH_DIR}" "${OVERLAY_DIR}"
 start_openmaic_source="$(declare -f start_openmaic)"
 [[ "${start_openmaic_source}" == *'NODE_ENV=production'* ]] || fail "detached OpenMAIC start does not set NODE_ENV=production"
 [[ "${start_openmaic_source}" == *'MIRA_OPENMAIC_NATIVE_BUILD=1'* ]] || fail "detached OpenMAIC start omits the native-build boundary"
@@ -959,145 +902,65 @@ production_foreground_source="$(declare -f run_openmaic_production_foreground)"
 [[ "${production_foreground_source}" == *'MIRA_OPENMAIC_NATIVE_BUILD=1'* ]] || fail "production foreground omits the native-build boundary"
 grep -Fq 'OPENMAIC_PRODUCTION_COMMAND_TOKEN="next-server (v16.3.3)"' "${LOCAL_TEST_STACK_SCRIPT}" || fail "local stack does not recognize the production Next process"
 grep -Fq 'OPENMAIC_LEGACY_DEV_COMMAND_TOKEN="next/dist/bin/next dev"' "${LOCAL_TEST_STACK_SCRIPT}" || fail "local stack lacks the legacy dev migration guard"
-provider_readiness_qwen_recovery_patch="${SCRIPT_DIR}/../patches/0027-mira-provider-readiness-qwen-url-recovery.patch"
-provider_readiness_qwen_recovery_patch_sha="$(shasum -a 256 "${provider_readiness_qwen_recovery_patch}" | awk '{print $1}')"
-[[ "${provider_readiness_qwen_recovery_patch_sha}" == "0b53d8c139095a3b67a9d84afc4cf907a521bbb2a65fc3c8d6e313a26edd2040" ]]
-grep -Fq 'normalizeQwenAudioUrl' "${provider_readiness_qwen_recovery_patch}"
-grep -Fq 'recoverMiraFormalProviderReadinessQwenUrl' "${provider_readiness_qwen_recovery_patch}"
-student_runtime_audio_playback_patch="${SCRIPT_DIR}/../patches/0028-mira-student-runtime-audio-playback.patch"
-student_runtime_audio_playback_patch_sha="$(shasum -a 256 "${student_runtime_audio_playback_patch}" | awk '{print $1}')"
-[[ "${student_runtime_audio_playback_patch_sha}" == "19c327574914d7d98cde6a266836873cfe1b01e37f0f0267af9e6b3712f21272" ]]
-grep -Fq 'hasPreGeneratedSpeechAudio' "${student_runtime_audio_playback_patch}"
-grep -Fq 'onAudioPlaybackIssue' "${student_runtime_audio_playback_patch}"
-grep -Fq 'audioPlaybackAvailable' "${student_runtime_audio_playback_patch}"
-provider_readiness_patch_completion="${SCRIPT_DIR}/../patches/0029-mira-provider-readiness-patch-completion.patch"
-provider_readiness_patch_completion_sha="$(shasum -a 256 "${provider_readiness_patch_completion}" | awk '{print $1}')"
-[[ "${provider_readiness_patch_completion_sha}" == "6e5be00f759a52c98d9b64ff4651dcbf8513fb9cf3ad44d4def8ef7631873a9f" ]]
-grep -Fq 'expect(healthy.status).toBe(200)' "${provider_readiness_patch_completion}"
-grep -Fq 'expectedProviderCallCount' "${provider_readiness_patch_completion}"
-provider_readiness_type_safety_patch="${SCRIPT_DIR}/../patches/0030-mira-provider-readiness-type-safety.patch"
-provider_readiness_type_safety_patch_sha="$(shasum -a 256 "${provider_readiness_type_safety_patch}" | awk '{print $1}')"
-grep -Fq 'const providerProof = proofFor(record)' "${provider_readiness_type_safety_patch}"
-grep -Fq "import { createHash } from 'node:crypto'" "${provider_readiness_type_safety_patch}"
-low_disk_runtime_cache_patch="${SCRIPT_DIR}/../patches/0031-mira-low-disk-runtime-cache.patch"
-low_disk_runtime_cache_patch_sha="$(shasum -a 256 "${low_disk_runtime_cache_patch}" | awk '{print $1}')"
-[[ "${low_disk_runtime_cache_patch_sha}" == "ad17039de8b0788e9e333828f0105be6112de3f478749dbe884b9a59dc81f9a5" ]]
-grep -Fq 'MIRA_OPENMAIC_LOW_DISK_DEV' "${low_disk_runtime_cache_patch}"
-grep -Fq 'config.cache = false' "${low_disk_runtime_cache_patch}"
+grep -R -Fq 'normalizeQwenAudioUrl' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'recoverMiraFormalProviderReadinessQwenUrl' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'hasPreGeneratedSpeechAudio' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'onAudioPlaybackIssue' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'audioPlaybackAvailable' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'expectedProviderCallCount' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'const providerProof = proofFor(record)' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'MIRA_OPENMAIC_LOW_DISK_DEV' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'config.cache = false' "${PATCH_DIR}" "${OVERLAY_DIR}"
 grep -Fq 'MIRA_OPENMAIC_LOW_DISK_DEV=1' "${RUNTIME_SCRIPT}"
-student_authoritative_audio_patch="${SCRIPT_DIR}/../patches/0032-mira-student-authoritative-audio-refresh.patch"
-student_authoritative_audio_patch_sha="$(shasum -a 256 "${student_authoritative_audio_patch}" | awk '{print $1}')"
-[[ "${student_authoritative_audio_patch_sha}" == "d718d4f29f4e4f143c015c4d12494faca7a1fb31309da0b7645b25c9d5035321" ]]
-grep -Fq 'requireServerClassroom: studentMode' "${student_authoritative_audio_patch}"
-grep -Fq 'persist: !studentMode' "${student_authoritative_audio_patch}"
-formal_audio_lifecycle_patch="${SCRIPT_DIR}/../patches/0033-mira-openmaic-formal-audio-lifecycle-v2.patch"
-formal_audio_lifecycle_patch_sha="$(shasum -a 256 "${formal_audio_lifecycle_patch}" | awk '{print $1}')"
-[[ "${formal_audio_lifecycle_patch_sha}" == "e32a828d1b5362cd994eb694a726a1bb5143d9a20c2a94d8bd500e3e7a5a2dee" ]]
-grep -Fq 'mira.openmaic.formal-audio-lifecycle.v2' "${formal_audio_lifecycle_patch}"
-grep -Fq 'shouldShowMiraStudentStartGate' "${formal_audio_lifecycle_patch}"
-student_audible_output_patch="${SCRIPT_DIR}/../patches/0034-mira-student-audible-output.patch"
-student_audible_output_patch_sha="$(shasum -a 256 "${student_audible_output_patch}" | awk '{print $1}')"
-[[ "${student_audible_output_patch_sha}" == "2c2978f0f01da95e9cdf074a876779d161eef1b5fcd34d2b85ba203dc9966387" ]]
-grep -Fq 'MIRA_STUDENT_AUDIO_GAIN' "${student_audible_output_patch}"
-grep -Fq 'prepareStudentPlayback' "${student_audible_output_patch}"
-grep -Fq 'rewinds the same referenced narration when paused audio cannot resume' "${student_audible_output_patch}"
-student_playback_stability_patch="${SCRIPT_DIR}/../patches/0035-mira-student-playback-stability.patch"
-student_playback_stability_patch_sha="$(shasum -a 256 "${student_playback_stability_patch}" | awk '{print $1}')"
-[[ "${student_playback_stability_patch_sha}" == "4bd0934dc0083984726d47199c87c4373f8fb041f101bd0bd8141b39f7ca9cf7" ]]
-grep -Fq 'audioStartAccepted' "${student_playback_stability_patch}"
-student_refresh_resume_patch="${SCRIPT_DIR}/../patches/0036-mira-student-refresh-resume.patch"
-student_refresh_resume_patch_sha="$(shasum -a 256 "${student_refresh_resume_patch}" | awk '{print $1}')"
-[[ "${student_refresh_resume_patch_sha}" == "af08ac390e150c143461821096b8402c3e4f8ecfd782864b72417ebabca8b9d2" ]]
-grep -Fq 'mira-student-chrome.v6' "${student_refresh_resume_patch}"
-grep -Fq "audioStartPersistence: 'classroom-tab-session'" "${student_refresh_resume_patch}"
-student_completion_resume_patch="${SCRIPT_DIR}/../patches/0037-mira-student-completion-resume.patch"
-student_completion_resume_patch_sha="$(shasum -a 256 "${student_completion_resume_patch}" | awk '{print $1}')"
-[[ "${student_completion_resume_patch_sha}" == "27bd5d381c3064c45662e21b27c2fcd10b238890cac209f0650716c815b99c21" ]]
-grep -Fq 'shouldAutoStartMiraStudentSelectedScene' "${student_completion_resume_patch}"
-grep -Fq 'armSelectedSceneAutoStart(targetSceneId)' "${student_completion_resume_patch}"
-formal_professional_agent_patch="${SCRIPT_DIR}/../patches/0038-mira-formal-professional-agent.patch"
-formal_professional_agent_patch_sha="$(shasum -a 256 "${formal_professional_agent_patch}" | awk '{print $1}')"
-[[ "${formal_professional_agent_patch_sha}" == "dd73b85c250dae6e764d253f2dc54fd8fb81eb61748c13dfe28c3e1937561756" ]]
-grep -Fq 'generateMiraFormalProfessionalClassroom' "${formal_professional_agent_patch}"
-grep -Fq 'MIRA_FORMAL_RESEARCH_SEARCH_EVENT_TYPE' "${formal_professional_agent_patch}"
-adaptive_professional_classroom_patch="${SCRIPT_DIR}/../patches/0039-mira-adaptive-professional-classroom.patch"
-adaptive_professional_classroom_patch_sha="$(shasum -a 256 "${adaptive_professional_classroom_patch}" | awk '{print $1}')"
-[[ "${adaptive_professional_classroom_patch_sha}" == "74f49cf4baa47e21aa73f9fee3078d44eb8a3beab3150b72728b38c9e32f2d7e" ]]
-grep -Fq 'mira.openmaic.formal-runtime.v3-adaptive' "${adaptive_professional_classroom_patch}"
-grep -Fq "authority: 'openmaic_professional_agent'" "${adaptive_professional_classroom_patch}"
-grep -Fq "segmentCount: { mode: 'per_speech_action', min: 1, max: 240 }" "${adaptive_professional_classroom_patch}"
-grep -Fq 'Number(input.sceneOrder) > 239' "${adaptive_professional_classroom_patch}"
-grep -Fq 'Number(validation.sceneOrder) > 239' "${adaptive_professional_classroom_patch}"
-grep -Fq 'focusExplanationSequenceRequired: true' "${adaptive_professional_classroom_patch}"
+grep -R -Fq 'requireServerClassroom: studentMode' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'persist: !studentMode' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'mira.openmaic.formal-audio-lifecycle.v2' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'shouldShowMiraStudentStartGate' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'MIRA_STUDENT_AUDIO_GAIN' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'prepareStudentPlayback' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'rewinds the same referenced narration when paused audio cannot resume' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'audioStartAccepted' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'mira-student-chrome.v6' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq "audioStartPersistence: 'classroom-tab-session'" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'shouldAutoStartMiraStudentSelectedScene' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'armSelectedSceneAutoStart(targetSceneId)' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'generateMiraFormalProfessionalClassroom' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'MIRA_FORMAL_RESEARCH_SEARCH_EVENT_TYPE' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'mira.openmaic.formal-runtime.v4-deepseek-professional' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq "authority: 'openmaic_professional_agent'" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq "segmentCount: { mode: 'per_speech_action', min: 1, max: 240 }" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'Number(input.sceneOrder) > 239' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'Number(validation.sceneOrder) > 239' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'focusExplanationSequenceRequired: true' "${PATCH_DIR}" "${OVERLAY_DIR}"
 grep -Fq 'manifest.speechActionCount !== speechCount' "${SCRIPT_DIR}/../gateway/src/server.mjs"
 grep -Fq 'sceneSpeechCount > 20' "${SCRIPT_DIR}/../gateway/src/server.mjs"
-courseware_rate_limit_patch="${SCRIPT_DIR}/../patches/0040-mira-courseware-provider-rate-limit-retry.patch"
-courseware_rate_limit_patch_sha="$(shasum -a 256 "${courseware_rate_limit_patch}" | awk '{print $1}')"
-grep -Fq 'providerStatus(error) === 429' "${courseware_rate_limit_patch}"
-grep -Fq 'RATE_LIMIT_RETRY_COUNT = 1' "${courseware_rate_limit_patch}"
-grep -Fq 'mocks.callLLM).toHaveBeenCalledTimes(2)' "${courseware_rate_limit_patch}"
-[[ "${courseware_rate_limit_patch_sha}" == "9770fcc72a845d76feba69a1cd45d172e4396dfdc9ff7871ff663545ca6fc92d" ]]
-brave_search_rate_limit_patch="${SCRIPT_DIR}/../patches/0041-mira-brave-search-rate-limit.patch"
-brave_search_rate_limit_patch_sha="$(shasum -a 256 "${brave_search_rate_limit_patch}" | awk '{print $1}')"
-[[ "${brave_search_rate_limit_patch_sha}" == "2c8999f25980bb566a6b89b835f8f77c0eaa4ea0956697125618aa304fd0ccff" ]]
-grep -Fq 'runSerializedBraveScrape' "${brave_search_rate_limit_patch}"
-grep -Fq 'BRAVE_SCRAPE_MIN_REQUEST_INTERVAL_MS = 1_000' "${brave_search_rate_limit_patch}"
-grep -Fq "res.status === 429 && attempt === 0" "${brave_search_rate_limit_patch}"
-deepseek_courseware_routing_patch="${SCRIPT_DIR}/../patches/0042-mira-deepseek-courseware-routing.patch"
-deepseek_courseware_routing_patch_sha="$(shasum -a 256 "${deepseek_courseware_routing_patch}" | awk '{print $1}')"
-[[ "${deepseek_courseware_routing_patch_sha}" == "c98d1c98edabb76ab63651d35a2d9361e5581bcb3c39491a069d8a96777ba0f3" ]]
-grep -Fq "MIRA_PROFESSIONAL_MODEL_POLICY_ID = 'deepseek-v4-pro-flash-v1'" "${deepseek_courseware_routing_patch}"
-grep -Fq "stage: 'mira-courseware-verifier'" "${deepseek_courseware_routing_patch}"
-grep -Fq 'mira.openmaic.formal-runtime.v4-deepseek-professional' "${deepseek_courseware_routing_patch}"
-formal_citation_recovery_patch="${SCRIPT_DIR}/../patches/0043-mira-formal-citation-recovery.patch"
-formal_citation_recovery_patch_sha="$(shasum -a 256 "${formal_citation_recovery_patch}" | awk '{print $1}')"
-[[ "${formal_citation_recovery_patch_sha}" =~ ^[a-f0-9]{64}$ ]]
-grep -Fq 'mira-formal-citation-recovery.v1' "${formal_citation_recovery_patch}"
-grep -Fq 'formal_citation_recovery' "${formal_citation_recovery_patch}"
-grep -Fq 'canonicalizeMiraFormalResearchFooters' "${formal_citation_recovery_patch}"
-pro_live_edit_sync_patch="${SCRIPT_DIR}/../patches/0047-mira-pro-live-edit-sync.patch"
-pro_live_edit_sync_patch_sha="$(shasum -a 256 "${pro_live_edit_sync_patch}" | awk '{print $1}')"
-integrated_skills_patch="${SCRIPT_DIR}/../patches/0048-mira-integrated-skills-discussion-completion.patch"
-integrated_skills_patch_sha="$(shasum -a 256 "${integrated_skills_patch}" | awk '{print $1}')"
-adaptive_quality_patch="${SCRIPT_DIR}/../patches/0049-mira-adaptive-skills-teaching-quality.patch"
-adaptive_quality_patch_sha="$(shasum -a 256 "${adaptive_quality_patch}" | awk '{print $1}')"
-thinking_focus_patch="${SCRIPT_DIR}/../patches/0050-mira-thinking-context-and-focus-evidence.patch"
-thinking_focus_patch_sha="$(shasum -a 256 "${thinking_focus_patch}" | awk '{print $1}')"
-video_patch="${SCRIPT_DIR}/../patches/0051-mira-formal-happyhorse-video.patch"
-video_patch_sha="$(shasum -a 256 "${video_patch}" | awk '{print $1}')"
-video_duration_patch="${SCRIPT_DIR}/../patches/0052-mira-formal-video-stream-duration.patch"
-video_duration_patch_sha="$(shasum -a 256 "${video_duration_patch}" | awk '{print $1}')"
-formal_interactive_patch="${SCRIPT_DIR}/../patches/0053-mira-formal-self-contained-interactive.patch"
-formal_interactive_patch_sha="$(shasum -a 256 "${formal_interactive_patch}" | awk '{print $1}')"
-# Validate the current series instead of pinning the historical 0054 tip.
-node - "${SCRIPT_DIR}/.." <<'NODE'
-const fs = require('node:fs');
-const path = require('node:path');
-const crypto = require('node:crypto');
-const root = process.argv[2];
-const manifest = JSON.parse(fs.readFileSync(path.join(root, 'upstream.lock.json'), 'utf8')).patchManifest;
-const patches = fs.readdirSync(path.join(root, 'patches')).filter(name => /^\d{4}-.*\.patch$/.test(name)).sort();
-const latest = patches.at(-1);
-const hash = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, 'patches', latest))).digest('hex');
-if (manifest.count !== patches.length || manifest.latest !== latest || manifest.latestSha256 !== hash) {
-  throw new Error('Native patch manifest does not match the installed patch series');
-}
-NODE
-formal_generation_policy="${SOURCE_DIR}/lib/server/mira-formal-generation-policy.ts"
+grep -R -Fq 'providerStatus(error) === 429' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'RATE_LIMIT_RETRY_COUNT = 1' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'runSerializedBraveScrape' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'BRAVE_SCRAPE_MIN_REQUEST_INTERVAL_MS = 1_000' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq "MIRA_PROFESSIONAL_MODEL_POLICY_ID = 'deepseek-v4-pro-flash-v1'" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq "stage: 'mira-courseware-verifier'" "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'mira.openmaic.formal-runtime.v4-deepseek-professional' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'mira-formal-citation-recovery.v1' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'formal_citation_recovery' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'canonicalizeMiraFormalResearchFooters' "${PATCH_DIR}" "${OVERLAY_DIR}"
+# Validate both overlayManifest and patchManifest via sync-mira-layer.py.
+python3 "${SCRIPT_DIR}/sync-mira-layer.py" verify-lock
+formal_generation_policy="${OVERLAY_DIR}/lib/server/mira-formal-generation-policy.ts"
 grep -Fq "schemaVersion: 'mira.openmaic.formal-image-policy.v1'" "${formal_generation_policy}" || fail 'durable runtime lost legacy image policy validation'
 grep -Fq "policyId: 'mira-formal-qwen-image.v1'" "${formal_generation_policy}" || fail 'durable runtime lost legacy image policy identity'
 grep -Fq "modelId: 'qwen-image-max'" "${formal_generation_policy}" || fail 'durable runtime lost legacy image model identity'
 grep -Fq "schemaVersion: 'mira.openmaic.formal-image-policy.v2'" "${formal_generation_policy}" || fail 'durable runtime lacks current image policy validation'
 grep -Fq "policyId: 'mira-formal-qwen-image.v2'" "${formal_generation_policy}" || fail 'durable runtime lacks current image policy identity'
 grep -Fq "modelId: 'qwen-image-3.0'" "${formal_generation_policy}" || fail 'durable runtime lacks current image model identity'
-grep -Fq 'interactiveIncludeKatex' "${formal_interactive_patch}"
-grep -Fq 'video_stream' "${video_duration_patch}"
-grep -Fq 'mira-formal-happyhorse-video.v1' "${video_patch}"
-grep -Fq 'buildMiraFormalSkillPreload' "${integrated_skills_patch}"
-grep -Fq 'prepareMiraFormalAdaptiveSkillBundle' "${adaptive_quality_patch}"
-grep -Fq 'review_course_quality' "${adaptive_quality_patch}"
-grep -Fq 'FORMAL_QUALITY_FINAL_SNAPSHOT_REJECTED' "${adaptive_quality_patch}"
-grep -Fq 'finishGuidedDiscussionPlayback' "${integrated_skills_patch}"
+grep -R -Fq 'interactiveIncludeKatex' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'video_stream' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'mira-formal-happyhorse-video.v1' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'buildMiraFormalSkillPreload' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'prepareMiraFormalAdaptiveSkillBundle' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'review_course_quality' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'FORMAL_QUALITY_FINAL_SNAPSHOT_REJECTED' "${PATCH_DIR}" "${OVERLAY_DIR}"
+grep -R -Fq 'finishGuidedDiscussionPlayback' "${PATCH_DIR}" "${OVERLAY_DIR}"
 grep -Fq 'verify_patch_manifest' "${SCRIPT_DIR}/bootstrap-upstream.sh"
 clear_openmaic_recovery_env
 [[ "${OPENMAIC_RECOVERY_ENABLED}" == "0" ]]

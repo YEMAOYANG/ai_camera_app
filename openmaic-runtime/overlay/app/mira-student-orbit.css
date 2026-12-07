@@ -1,0 +1,2180 @@
+/*
+ * Storybook is a presentation skin for the authenticated Mira student document.
+ * The runtime intentionally retains its light rendering preference: slide
+ * colors, authored interactive iframes and whiteboard ink are content, not
+ * chrome. Only the player's marked overlay is styled within the viewport;
+ * authored content and thumbnails retain their colors. Operator routes never
+ * receive the document marker.
+ */
+html[data-mira-student-theme='storybook'] {
+  --mira-orbit-space: #f5efe3;
+  --mira-orbit-panel: #fffbf3;
+  --mira-orbit-raised: #f2eadb;
+  --mira-orbit-line: #ded4c2;
+  --mira-orbit-text: #303b38;
+  --mira-orbit-muted: #6d726b;
+  --mira-orbit-cyan: #786747;
+  --mira-orbit-lime: #f3c65b;
+  --mira-orbit-control-height: var(--mira-classroom-secondary-size, 48px);
+  --mira-orbit-control-radius: var(--mira-classroom-control-radius, 8px);
+  --mira-orbit-compact-control-height: var(--mira-classroom-secondary-size, 48px);
+  --mira-orbit-control-font-size: 15px;
+  --mira-orbit-compact-font-size: 14px;
+  --mira-orbit-control-icon-size: 18px;
+  --mira-orbit-speech-teacher: #f3e7cc;
+  --mira-orbit-speech-agent: #e8ede4;
+  --mira-orbit-speech-user: #f8df9a;
+  --mira-orbit-speech-line: #d9c59b;
+  --mira-orbit-note-surface: #fffdf8;
+  --mira-orbit-note-selected: #fcf3de;
+  --mira-orbit-note-playing: #f3dca5;
+  background: var(--mira-orbit-space);
+  scrollbar-gutter: auto;
+  overflow: hidden;
+}
+
+html[data-mira-student-theme='storybook'] body,
+html[data-mira-student-theme='storybook'] [data-mira-classroom-surface='storybook'],
+html[data-mira-student-theme='storybook'] [data-mira-playback-shell='storybook'],
+html[data-mira-student-theme='storybook'] [data-mira-canvas-area],
+html[data-mira-student-theme='storybook'] [data-mira-canvas-surround] {
+  background: var(--mira-orbit-space);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-classroom-surface='storybook']
+  > :not([data-mira-playback-shell]):has(> .text-center),
+html[data-mira-student-theme='storybook']
+  [data-mira-classroom-surface='storybook']
+  > :has(> .text-muted-foreground) {
+  background: var(--mira-orbit-space);
+  color: var(--mira-orbit-text);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome] {
+  --background: var(--mira-orbit-panel);
+  --foreground: var(--mira-orbit-text);
+  --card: var(--mira-orbit-panel);
+  --card-foreground: var(--mira-orbit-text);
+  --popover: var(--mira-orbit-raised);
+  --popover-foreground: var(--mira-orbit-text);
+  --primary: var(--mira-orbit-lime);
+  --primary-foreground: var(--mira-orbit-text);
+  --secondary: var(--mira-orbit-raised);
+  --secondary-foreground: var(--mira-orbit-text);
+  --muted: var(--mira-orbit-raised);
+  --muted-foreground: var(--mira-orbit-muted);
+  --accent: var(--mira-orbit-raised);
+  --accent-foreground: var(--mira-orbit-cyan);
+  --border: var(--mira-orbit-line);
+  --input: var(--mira-orbit-line);
+  --ring: var(--mira-orbit-cyan);
+  color: var(--mira-orbit-text);
+  font-family: 'Inter Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color-scheme: light;
+}
+
+/* Navigation stays distinct from the white teaching canvas. */
+html[data-mira-student-theme='storybook'] [data-mira-chrome='scene-sidebar'],
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] {
+  background: var(--mira-orbit-panel);
+  border-color: var(--mira-orbit-line);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='scene-sidebar']
+  > div
+  > div:first-child
+  > span {
+  color: var(--mira-orbit-cyan);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='scene-sidebar']
+  [data-testid='scene-item'] {
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: none;
+  transition:
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='scene-sidebar']
+  [data-testid='scene-item']:hover {
+  background: var(--mira-orbit-raised);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='scene-sidebar']
+  [data-mira-scene-active='true'] {
+  border-color: var(--mira-orbit-cyan);
+  background: #f8efd7;
+  box-shadow: 0 0 14px #f3c65b14;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='scene-sidebar']
+  [data-testid='scene-title'] {
+  color: var(--mira-orbit-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='scene-sidebar']
+  [data-mira-scene-active='true']
+  [data-testid='scene-title'] {
+  color: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='scene-sidebar']
+  [data-testid='scene-item']
+  > div:first-child
+  > div
+  > span:first-child {
+  width: 22px;
+  height: 22px;
+  color: var(--mira-orbit-cyan);
+  background: var(--mira-orbit-raised);
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='scene-sidebar']
+  [data-mira-scene-active='true']
+  > div:first-child
+  > div
+  > span:first-child {
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-lime);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-course-thumbnail] {
+  color: #303b38;
+  color-scheme: light;
+  background: white;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] {
+  border-bottom: 1px solid var(--mira-orbit-line);
+  background: var(--mira-orbit-space);
+  padding-inline: 24px;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] h1 {
+  color: var(--mira-orbit-text);
+  font-size: clamp(17px, 1.7vw, 23px);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] span {
+  color: var(--mira-orbit-cyan);
+  font-size: 11px;
+}
+
+/* Only chrome containers are remapped. The lesson/whiteboard viewport is not
+ * inside any of these selectors, including when the lesson opens an iframe. */
+html[data-mira-student-theme='storybook']
+  :is(
+    [data-mira-chrome='discussion'],
+    [data-mira-chrome='discussion-prompt'],
+    [data-mira-chrome='chat'],
+    [data-mira-chrome='playback-controls'],
+    [data-mira-chrome='complete']
+  )
+  :is(
+    [class*='bg-white'],
+    [class*='bg-gray-'],
+    [class*='bg-slate-'],
+    [class*='from-white'],
+    [class*='from-gray-']
+  ) {
+  background-color: var(--mira-orbit-panel);
+  background-image: none;
+  border-color: var(--mira-orbit-line);
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook']
+  :is(
+    [data-mira-chrome='discussion'],
+    [data-mira-chrome='discussion-prompt'],
+    [data-mira-chrome='chat'],
+    [data-mira-chrome='playback-controls'],
+    [data-mira-chrome='complete']
+  )
+  :is([class*='text-gray-'], [class*='text-slate-']) {
+  color: var(--mira-orbit-text);
+}
+
+html[data-mira-student-theme='storybook']
+  :is(
+    [data-mira-chrome='discussion'],
+    [data-mira-chrome='discussion-prompt'],
+    [data-mira-chrome='chat'],
+    [data-mira-chrome='playback-controls']
+  )
+  :is([class*='text-purple-'], [class*='text-violet-'], [class*='text-blue-']) {
+  color: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook']
+  :is(
+    [data-mira-chrome='discussion'],
+    [data-mira-chrome='discussion-prompt'],
+    [data-mira-chrome='chat'],
+    [data-mira-chrome='playback-controls']
+  )
+  :is([class*='bg-purple-'], [class*='bg-violet-'], [class*='from-purple-']) {
+  background: #eee4cf;
+}
+
+/* Sidebar history uses ChatSession, independently of the presentation bubble.
+ * Semantic hooks cover every originalRole, including teachers recorded as agents. */
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-chat-session] {
+  background: var(--mira-orbit-panel);
+  border-color: var(--mira-orbit-line);
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-chat-session][data-active='true'] {
+  border-color: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-chat-bubble] {
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-speech-teacher);
+  border: 1px solid var(--mira-orbit-speech-line);
+  --tw-ring-color: transparent;
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-chat-bubble='agent'] {
+  background: var(--mira-orbit-speech-agent);
+  border-color: #c9d3c3;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-chat-bubble='user'] {
+  background: var(--mira-orbit-speech-user);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-chat-speaker] {
+  color: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-chat-avatar] {
+  background: var(--mira-orbit-raised);
+  --tw-ring-color: var(--mira-orbit-line);
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-chat-message] {
+  background: transparent;
+  border: 1px solid transparent;
+  /* Upstream Motion writes a repeating purple box-shadow inline. */
+  box-shadow: none !important;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-chat-message][data-active='true'] {
+  background: var(--mira-orbit-note-selected);
+  border-color: var(--mira-orbit-speech-line);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-session-badge] {
+  color: var(--mira-orbit-cyan);
+  background: #eee4cf;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-session-dot] > span {
+  background: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-chat-continue] {
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-lime);
+  border-color: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-chat-continue]:hover {
+  background: #ecc05a;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-chat-continue] span {
+  color: inherit;
+}
+
+/* Notes have three distinct states: page, current page, and the spoken line.
+ * Semantic hooks keep the skin independent of upstream utility class colors. */
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-lecture-notes] {
+  background: var(--mira-orbit-space);
+  padding-block: 12px;
+  scroll-padding-block: 12px;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-note-page] {
+  background: var(--mira-orbit-note-surface);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-note-page][data-active='true'] {
+  background: var(--mira-orbit-note-selected);
+  border-color: var(--mira-orbit-speech-line);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-note-label] {
+  color: var(--mira-orbit-cyan);
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-note-current] {
+  color: #675127;
+  background: var(--mira-orbit-note-playing);
+  padding: 2px 7px;
+  font-size: 10px;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-note-page] h4 {
+  color: var(--mira-orbit-text);
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-note-line] {
+  color: var(--mira-orbit-text);
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 4px 6px;
+  font-size: 13px;
+  line-height: 1.8;
+  opacity: 1;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-note-line]:not(:disabled):hover {
+  background: var(--mira-orbit-speech-teacher);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-note-line][data-active='true'] {
+  color: #493e27;
+  background: var(--mira-orbit-note-playing);
+  border-color: var(--mira-orbit-speech-line);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-chat-header] {
+  height: 64px;
+  margin-block: 0;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--mira-orbit-line);
+  background: var(--mira-orbit-panel);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-chat-header]
+  [role='tablist'] {
+  height: 48px;
+  padding: 0;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-chat-collapse] {
+  width: 48px;
+  height: 48px;
+  color: var(--mira-orbit-muted);
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-chat-collapse]:hover {
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-raised);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-chat-empty] {
+  opacity: 1;
+  color: var(--mira-orbit-muted);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-chat-empty] > p {
+  color: var(--mira-orbit-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] > div,
+html[data-mira-student-theme='storybook'] [data-mira-chrome='playback-controls'] {
+  background: var(--mira-orbit-panel);
+  border-color: var(--mira-orbit-line);
+  backdrop-filter: none;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [role='alert'] {
+  color: #805425;
+  background: #fff2d7;
+  border-color: #dec58e;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [role='alert'] button {
+  min-height: var(--mira-orbit-control-height);
+}
+
+html[data-mira-student-theme='storybook'] [data-testid='roundtable-non-presentation-card'] {
+  border: 1px solid var(--mira-orbit-line);
+  border-radius: 18px;
+  background: var(--mira-orbit-raised);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] textarea,
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] textarea {
+  color: var(--mira-orbit-text);
+  caret-color: var(--mira-orbit-cyan);
+  font-size: 17px;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome] textarea::placeholder {
+  color: var(--mira-orbit-muted);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='playback-controls'] {
+  min-height: 48px;
+  gap: 8px;
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='scene-sidebar']
+  > div
+  > div:first-child
+  > button,
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [role='tab'] {
+  min-width: var(--mira-orbit-control-height);
+  min-height: var(--mira-orbit-control-height);
+  height: var(--mira-orbit-control-height);
+  border-radius: var(--mira-orbit-control-radius);
+  color: var(--mira-orbit-muted);
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [role='tab'][data-state='active'] {
+  color: var(--mira-orbit-cyan);
+  background: var(--mira-orbit-raised);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [role='tab']::after {
+  display: none;
+}
+
+/* One keyboard focus outline; do not stack Radix's ring and focus border. */
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [role='tab']:focus-visible {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='playback-controls']
+  > .flex-1
+  > .inline-flex {
+  height: auto;
+  min-height: var(--mira-orbit-control-height);
+}
+
+/* Tiny state marks must remain distinct from the surrounding chrome surface. */
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-indicator='note-position'],
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-indicator='student-status'] {
+  background: var(--mira-orbit-muted);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-indicator='note-position'][data-active='true'],
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-indicator='student-status'][data-active='true'] {
+  background: var(--mira-orbit-lime);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion-prompt']
+  [data-mira-indicator='discussion-progress-track'] {
+  background: var(--mira-orbit-line);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion-prompt']
+  [data-mira-indicator='discussion-progress'][data-paused='true'] {
+  background: var(--mira-orbit-muted);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-resize-handle] {
+  background: transparent;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-resize-handle]:hover,
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-resize-handle]:active {
+  background: var(--mira-orbit-raised);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-indicator='resize-grip'] {
+  background: var(--mira-orbit-muted);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-resize-handle]:hover
+  [data-mira-indicator='resize-grip'],
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='chat']
+  [data-mira-resize-handle]:active
+  [data-mira-indicator='resize-grip'] {
+  background: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook']
+  :is([data-mira-chrome='discussion'], [data-mira-chrome='chat'])
+  :is([data-mira-indicator='activity-dot'], [data-mira-indicator='voice-wave']),
+html[data-mira-student-theme='storybook']
+  :is([data-mira-chrome='discussion'], [data-mira-chrome='chat'])
+  [data-mira-loading-dots]
+  > :is(div, span) {
+  background: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook']
+  :is([data-mira-chrome='discussion'], [data-mira-chrome='playback-controls'])
+  [data-mira-indicator='toolbar-divider'] {
+  background: var(--mira-orbit-line);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='playback-controls']
+  [data-mira-indicator='whiteboard-content'] {
+  background: var(--mira-orbit-lime);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='playback-controls']
+  [data-mira-volume-slider] {
+  background: var(--mira-orbit-muted);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='playback-controls']
+  [data-mira-volume-slider]::-webkit-slider-thumb {
+  background: var(--mira-orbit-lime);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='playback-controls']
+  [data-mira-volume-slider]::-moz-range-thumb {
+  background: var(--mira-orbit-lime);
+}
+
+/* Keep the action visible during playback, including on touch screens. The
+ * upstream waveform and hover-only icon are not reliable action affordances. */
+html[data-mira-student-theme='storybook'] [data-mira-chrome] [data-mira-bubble-control] {
+  border-color: var(--mira-orbit-line);
+  color: var(--mira-orbit-cyan);
+  background: #eee4cf;
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome] [data-mira-bubble-control] > svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  color: var(--mira-orbit-cyan);
+  opacity: 1;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome] [data-mira-bubble-control]:hover {
+  background: #e5d7ba;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome] [data-mira-audio-bars] {
+  display: none;
+}
+
+/* Discussion rails: quiet surfaces, legible selected modes, and consistent avatar rings. */
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-discussion-rail] {
+  background: var(--mira-orbit-panel);
+  border-color: var(--mira-orbit-line);
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-rail-decoration] {
+  background: transparent;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-input-mode] {
+  color: var(--mira-orbit-muted);
+  background: var(--mira-orbit-raised);
+  border: 1px solid var(--mira-orbit-line);
+  border-radius: 10px;
+  box-shadow: none;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-input-mode]:not(:disabled):hover {
+  color: var(--mira-orbit-cyan);
+  border-color: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-input-mode][data-active='true'] {
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-lime);
+  border-color: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-input-mode][data-active='true']:hover {
+  color: var(--mira-orbit-text);
+  background: #ecc05a;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-input-mode]:disabled {
+  color: var(--mira-orbit-muted);
+  background: var(--mira-orbit-panel);
+  opacity: 0.45;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-input-mode]
+  svg {
+  color: inherit;
+  stroke: currentColor;
+  filter: none;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-avatar-ring] {
+  border-color: var(--mira-orbit-line);
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-avatar-ring='active'] {
+  border-color: var(--mira-orbit-cyan);
+  box-shadow: 0 0 0 3px #7867470d;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-avatar-ring='cue'] {
+  border-color: var(--mira-orbit-cyan);
+  box-shadow: 0 0 0 3px #f3c65b14;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-avatar-spinner] {
+  border-color: var(--mira-orbit-cyan);
+  border-top-color: transparent;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-avatar-label] {
+  color: var(--mira-orbit-muted);
+  background: transparent;
+  border-color: var(--mira-orbit-line);
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-avatar-label][data-active='true'] {
+  color: var(--mira-orbit-cyan);
+  border-color: #78674740;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-speaking-badge] {
+  background: var(--mira-orbit-lime);
+  border-color: var(--mira-orbit-panel);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-speaking-badge]
+  > div {
+  background: var(--mira-orbit-space);
+}
+
+/* Arrow gutters never overlap the portraits. The track padding also contains
+   the active avatar's scale, speaking badge, and breathing ring. */
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-participant-carousel] {
+  padding-inline: 14px;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-participant-viewport] {
+  padding-inline: 0;
+  scroll-padding-inline: 6px;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-participant-track] {
+  gap: 4px;
+  padding: 6px;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-participant-avatar] {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-participant-avatar]:focus-visible {
+  outline: 2px solid var(--mira-orbit-cyan);
+  outline-offset: 2px;
+  opacity: 1;
+  filter: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-participant-scroll] {
+  width: 14px;
+  color: var(--mira-orbit-cyan);
+  background: transparent;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-participant-carousel]:focus-within
+  [data-mira-participant-scroll] {
+  opacity: 1;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-participant-scroll]:focus-visible {
+  outline: 1px solid var(--mira-orbit-cyan);
+  outline-offset: -1px;
+  border-radius: 5px;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-participant-scroll]
+  svg {
+  color: inherit;
+}
+
+/* Recording controls keep the existing microphone behavior and animations. */
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-recording-panel]
+  :is([class*='border-purple-'], [class*='border-indigo-']) {
+  border-color: var(--mira-orbit-line);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-recording-control]
+  [data-mira-recording-disc] {
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-lime);
+  border-color: var(--mira-orbit-cyan);
+  box-shadow: 0 0 0 4px #f3c65b12;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-recording-disc]
+  svg {
+  color: var(--mira-orbit-text);
+  stroke: currentColor;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-recording-control]
+  [data-mira-recording-ring] {
+  border-color: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-recording-glow] {
+  background: var(--mira-orbit-lime);
+}
+
+/* Every speaker uses a warm, readable bubble, independent of upstream role colors. */
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-speech-card] {
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-speech-teacher);
+  border-color: var(--mira-orbit-speech-line);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-speech-card='agent'] {
+  background: var(--mira-orbit-speech-agent);
+  border-color: #c9d3c3;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-speech-card='user'] {
+  background: var(--mira-orbit-speech-user);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-bubble-avatar] {
+  border-color: var(--mira-orbit-cyan);
+  --tw-ring-color: var(--mira-orbit-cyan);
+  box-shadow: none;
+}
+
+/* One calm focus boundary around the composer; keep the lesson readable while typing. */
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-composer] {
+  min-width: 0;
+  width: min(440px, 100%);
+  max-width: 100%;
+  padding: 10px 12px;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--mira-orbit-line);
+  border-radius: 16px;
+  background: var(--mira-orbit-raised);
+  box-shadow: none;
+  backdrop-filter: none;
+  transition: border-color 160ms ease;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-composer]:focus-within {
+  border-color: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-composer]
+  > div {
+  padding: 0;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-composer]
+  textarea {
+  display: block;
+  min-height: 24px;
+  max-height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font-size: 15px;
+  line-height: 24px;
+  background: transparent;
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-composer]
+  textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-send] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-lime);
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-send] svg {
+  color: inherit;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-send]:not(:disabled):hover {
+  background: #ecc05a;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-send]:disabled {
+  color: var(--mira-orbit-muted);
+  background: var(--mira-orbit-line);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-input-obscured='true'] {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* The central play hint is player chrome, separate from authored slide colors. */
+html[data-mira-student-theme='storybook'] [data-mira-chrome='play-hint'] > div {
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-lime);
+  box-shadow:
+    0 4px 30px #f3c65b33,
+    inset 0 0 0 1px #ecc05a;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='play-hint'] svg {
+  color: var(--mira-orbit-text);
+  fill: currentColor;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='play-hint']:hover > div {
+  background: #ecc05a;
+  box-shadow:
+    0 4px 32px #f3c65b4d,
+    inset 0 0 0 1px #f9e4ac;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] {
+  background: #f5efe3b3;
+  backdrop-filter: blur(3px);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] [role='dialog'] {
+  max-width: 380px;
+  padding: 28px;
+  border: 1px solid var(--mira-orbit-line);
+  border-radius: 16px;
+  background: var(--mira-orbit-panel);
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] h2 {
+  color: var(--mira-orbit-text);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: 0;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] p {
+  margin-top: 10px;
+  color: var(--mira-orbit-muted);
+  font-size: 13px;
+  line-height: 22px;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] p:first-child {
+  margin-top: 0;
+  margin-bottom: 6px;
+  color: var(--mira-orbit-cyan);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0.02em;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] button {
+  min-height: 44px;
+  height: 44px;
+  margin-top: 20px;
+  padding: 0 20px;
+  border-radius: 12px;
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-lime);
+  box-shadow: 0 2px 8px #f3c65b14;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.02em;
+  transition:
+    box-shadow 180ms ease,
+    background-color 180ms ease;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] button:hover {
+  background: #ecc05a;
+  box-shadow: 0 2px 8px #f3c65b26;
+}
+
+@media (pointer: coarse) {
+  html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] button {
+    min-height: 48px;
+    height: 48px;
+  }
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='loading'],
+html[data-mira-student-theme='storybook'] [data-mira-chrome='complete'] {
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-space);
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='complete'] > div.absolute {
+  background: var(--mira-orbit-space) !important;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='complete']
+  :is(h1, h2, [class*='text-amber-'], [class*='text-orange-']) {
+  color: var(--mira-orbit-cyan);
+}
+
+/* The response cue keeps its larger voice/text target, with the same palette. */
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-cue-action] {
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-lime);
+  border-color: var(--mira-orbit-cyan);
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-cue-action]:hover {
+  background: #ecc05a;
+  border-color: #ecc05a;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-cue-action]
+  svg {
+  color: inherit;
+  filter: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-cue-decoration] {
+  border-color: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-cue-decoration='glow'] {
+  background: transparent;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-user-cue]
+  :is([class*='text-amber-'], [class*='text-purple-']) {
+  color: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-cue-decoration='wave'] {
+  background: var(--mira-orbit-cyan);
+}
+
+/* One size vocabulary for discussion choices, recovery, history and navigation. */
+html[data-mira-student-theme='storybook'] [data-mira-chrome] [data-mira-discussion-actions] {
+  align-items: stretch;
+  gap: 8px;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome] [data-mira-discussion-action] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--mira-orbit-control-height);
+  min-height: var(--mira-orbit-control-height);
+  padding: 0 12px;
+  border: 1px solid var(--mira-orbit-line);
+  border-radius: var(--mira-orbit-control-radius);
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-raised);
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome]
+  [data-mira-discussion-action]:not(:disabled):hover {
+  border-color: var(--mira-orbit-cyan);
+  background: #eee4cf;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome]
+  [data-mira-discussion-action='primary'] {
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-lime);
+  border-color: var(--mira-orbit-cyan);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome]
+  [data-mira-discussion-action='primary']:not(:disabled):hover {
+  background: #ecc05a;
+  border-color: #ecc05a;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome] [data-mira-discussion-action='end'] {
+  color: #9e4941;
+  background: #fff0ec;
+  border-color: #e1b4ac;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome]
+  [data-mira-discussion-action='end']:not(:disabled):hover {
+  background: #fae1da;
+  border-color: #9e4941;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome] [data-mira-discussion-action='pause'] {
+  width: var(--mira-orbit-control-height);
+  min-width: var(--mira-orbit-control-height);
+  padding: 0;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome]
+  [data-mira-discussion-action]:disabled {
+  opacity: 0.45;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion-prompt']
+  [data-mira-discussion-badge] {
+  /* Persona colors are content metadata, not the student chrome palette. */
+  color: var(--mira-orbit-cyan) !important;
+  background: #eee4cf !important;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion-confirm'] {
+  color: var(--mira-orbit-text);
+  background: var(--mira-orbit-panel);
+  border: 1px solid var(--mira-orbit-line);
+  box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion-confirm'] :is(h3, p) {
+  color: var(--mira-orbit-text);
+}
+
+@media (pointer: coarse) {
+  html[data-mira-student-theme='storybook'] {
+    --mira-orbit-control-height: var(--mira-classroom-secondary-size, 48px);
+  }
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome]
+  :is(button, a, textarea, input, [role='tab']):focus-visible {
+  outline: 2px solid var(--mira-orbit-cyan);
+  outline-offset: 3px;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome] {
+  scrollbar-color: var(--mira-orbit-line) transparent;
+}
+
+@media (max-width: 760px) {
+  html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] {
+    padding-inline: 16px;
+  }
+  html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] [role='dialog'] {
+    padding: 24px;
+  }
+  html[data-mira-student-theme='storybook'] [data-mira-chrome='playback-controls'] {
+    gap: 2px;
+    padding-inline: 4px;
+  }
+  html[data-mira-student-theme='storybook'] [data-mira-chrome='playback-controls'] > .flex-1 {
+    order: 1;
+    flex-basis: 100%;
+  }
+  html[data-mira-student-theme='storybook'] [data-mira-chrome='playback-controls'] > .flex-1 > div {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  html[data-mira-student-theme='storybook']
+    [data-mira-chrome='playback-controls']
+    > div:last-child {
+    margin-left: auto;
+  }
+}
+
+/* Low-cost classroom motion: no continuous environmental effects behind the
+ * lesson. Existing semantic feedback remains, with reduced-motion respected. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-mira-student-theme='storybook'] [data-mira-chrome],
+  html[data-mira-student-theme='storybook'] [data-mira-chrome] *,
+  html[data-mira-student-theme='storybook'] [data-mira-chrome] *::before,
+  html[data-mira-student-theme='storybook'] [data-mira-chrome] *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-mira-student-theme='storybook'] [data-mira-chrome] *,
+  html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] {
+    backdrop-filter: none !important;
+  }
+}
+
+/* The classroom shares the paper desk with the schoolbag. These are player
+ * surfaces only: authored slides, exercises and whiteboard keep their colors. */
+html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] {
+  height: 48px;
+  min-height: 48px;
+  padding-inline: 24px;
+}
+html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] > div > div {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 12px;
+}
+html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] h1 {
+  font-size: 18px;
+  font-weight: 600;
+}
+html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] span {
+  color: var(--mira-orbit-muted);
+  letter-spacing: 0.02em;
+}
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='scene-sidebar']
+  [data-mira-scene-active='true'] {
+  border-color: #dac28a;
+  box-shadow: none;
+}
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-bubble-avatar] {
+  border-color: var(--mira-orbit-line);
+}
+html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] [role='dialog'] {
+  border: 0;
+  border-radius: 24px;
+  background: #fffaf0;
+  padding: 32px;
+  box-shadow: 0 12px 48px #54462b14;
+}
+html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] h2 {
+  font-size: 26px;
+  line-height: 1.4;
+}
+html[data-mira-student-theme='storybook'] [data-mira-chrome='start-gate'] button {
+  min-height: 52px;
+  height: 52px;
+  border-radius: 999px;
+  font-size: 16px;
+  box-shadow: none;
+}
+html[data-mira-student-theme='storybook']
+  [data-mira-fixed-textbook]
+  [data-mira-discussion-rail='teacher']
+  > .absolute {
+  display: none;
+}
+html[data-mira-student-theme='storybook']
+  [data-mira-fixed-textbook]
+  [data-mira-discussion-rail='teacher']
+  > .flex-1 {
+  padding-top: 4px;
+}
+
+/* One divider belongs to the toolbar. Avatar rails and speech surfaces don't
+ * draw another frame against that same edge. Keep every original interaction. */
+html[data-mira-student-theme='storybook'] [data-mira-roundtable-layout='standard'] {
+  border: 0;
+  flex-shrink: 0;
+}
+html[data-mira-student-theme='storybook']
+  [data-mira-roundtable-layout='standard']
+  > div:first-child {
+  flex-shrink: 0;
+  border-block: 1px solid var(--mira-orbit-line);
+}
+html[data-mira-student-theme='storybook']
+  [data-mira-roundtable-layout='standard']
+  [data-mira-chrome='playback-controls'] {
+  min-height: 56px;
+  padding-block: 4px;
+  border: 0;
+}
+html[data-mira-student-theme='storybook']
+  [data-mira-roundtable-layout='standard']
+  [data-mira-discussion-rail] {
+  border: 0;
+}
+html[data-mira-student-theme='storybook'] [data-testid='roundtable-non-presentation-card'] {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding-inline: 12px;
+}
+html[data-mira-student-theme='storybook']
+  [data-mira-roundtable-layout='standard']
+  [data-mira-discussion-rail='participants'] {
+  width: 216px;
+  padding-block: 8px;
+}
+html[data-mira-student-theme='storybook'] [data-mira-participant-input] {
+  gap: 12px;
+}
+html[data-mira-student-theme='storybook'] [data-mira-input-modes] {
+  flex-direction: row;
+  gap: 4px;
+}
+html[data-mira-student-theme='storybook'] [data-mira-user-avatar] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+html[data-mira-student-theme='storybook'] [data-mira-user-name] {
+  max-width: 84px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--mira-orbit-muted);
+  font-size: 11px;
+}
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-participant-avatar] {
+  width: 48px;
+  height: 48px;
+}
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-participant-scroll] {
+  min-height: 48px;
+  opacity: 1;
+}
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-speech-card] {
+  max-width: 100%;
+}
+@media (max-width: 640px) {
+  html[data-mira-student-theme='storybook']
+    [data-mira-fixed-textbook][data-mira-roundtable-layout='standard'] {
+    height: 272px !important;
+  }
+  html[data-mira-student-theme='storybook']
+    [data-mira-roundtable-layout='standard']
+    [data-mira-discussion-rail='participants'] {
+    width: 176px;
+  }
+  html[data-mira-student-theme='storybook']
+    [data-mira-roundtable-layout='standard']
+    [data-mira-discussion-rail='teacher'] {
+    width: 64px;
+  }
+}
+
+/* Respond to the space between the two resizable sidebars, not the window.
+ * A narrow classroom uses two toolbar rows and a separate classmates row. */
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] {
+  container: mira-classroom / inline-size;
+}
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-input-mode] {
+  min-width: 48px;
+  min-height: 48px;
+  width: 48px;
+  height: 48px;
+}
+@container mira-classroom (max-width: 640px) {
+  html[data-mira-student-theme='storybook'] [data-mira-roundtable-layout='standard'] {
+    height: 304px !important;
+  }
+  html[data-mira-student-theme='storybook'] [data-mira-chrome='playback-controls'] {
+    display: grid;
+    height: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0;
+  }
+  html[data-mira-student-theme='storybook'] [data-mira-chrome='playback-controls'] > .flex-1 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+  }
+  html[data-mira-student-theme='storybook']
+    [data-mira-chrome='playback-controls']
+    > div:last-child {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+  html[data-mira-student-theme='storybook']
+    [data-mira-chrome='playback-controls']
+    > [data-mira-indicator='toolbar-divider'] {
+    display: none;
+  }
+  html[data-mira-student-theme='storybook'] [data-mira-interaction-row] {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) 88px;
+  }
+  html[data-mira-student-theme='storybook']
+    [data-mira-roundtable-layout='standard']
+    [data-mira-discussion-rail='teacher'] {
+    width: 64px;
+  }
+  html[data-mira-student-theme='storybook'] [data-mira-speech-stage] {
+    min-width: 0;
+    margin: 0 8px 0 0;
+  }
+  html[data-mira-student-theme='storybook'] [data-mira-speech-card] {
+    width: 100%;
+  }
+  html[data-mira-student-theme='storybook']
+    [data-mira-roundtable-layout='standard']
+    [data-mira-discussion-rail='participants'] {
+    grid-column: 1 / -1;
+    width: auto;
+    min-width: 0;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 8px;
+  }
+  html[data-mira-student-theme='storybook'] [data-mira-participant-carousel] {
+    flex: 1;
+    min-width: 0;
+  }
+  html[data-mira-student-theme='storybook']
+    [data-mira-discussion-rail='participants']
+    > [data-mira-indicator='toolbar-divider'] {
+    display: none;
+  }
+  html[data-mira-student-theme='storybook'] [data-mira-participant-input] {
+    flex: 0 0 auto;
+    padding-inline: 4px;
+    gap: 8px;
+  }
+  html[data-mira-student-theme='storybook'] [data-mira-user-avatar] > div:first-child {
+    width: 52px;
+    height: 52px;
+  }
+  html[data-mira-student-theme='storybook']
+    [data-mira-user-avatar]
+    > div:first-child
+    > div:not([data-mira-avatar-ring]) {
+    max-width: 48px;
+    max-height: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  html[data-mira-student-theme='storybook']
+    [data-mira-picture-course='true']
+    > [data-mira-chrome='scene-sidebar'] {
+    position: absolute;
+    inset: 0 auto 0 0;
+    max-width: 85%;
+    z-index: 30;
+  }
+  html[data-mira-student-theme='storybook'] [data-mira-picture-chat='true'] {
+    position: absolute;
+    inset: 0 0 360px auto;
+    max-width: 100%;
+    z-index: 30;
+  }
+  html[data-mira-student-theme='storybook']
+    [data-mira-picture-chat='true']
+    > [data-mira-chrome='chat'] {
+    max-width: 100%;
+  }
+}
+
+/* Fullscreen previews and student classrooms share touch-safe navigation.
+ * The dock/input follow the measured toolbar height, including wrapped rows. */
+@media (max-width: 640px) {
+  [data-mira-presentation-chrome] [data-mira-presentation-toolbar] {
+    right: 0 !important;
+    padding-inline: 4px;
+  }
+  [data-mira-presentation-chrome] [data-mira-presentation-toolbar] > div {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 4px;
+    border-radius: 20px;
+  }
+  [data-mira-presentation-chrome] [data-mira-chrome="playback-controls"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 0;
+    height: auto;
+    width: 100%;
+    padding: 0;
+  }
+  [data-mira-presentation-chrome]
+    [data-mira-chrome="playback-controls"]
+    > .flex-1 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+  }
+  [data-mira-presentation-chrome]
+    [data-mira-chrome="playback-controls"]
+    > div:last-child {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    padding: 0;
+  }
+  [data-mira-presentation-chrome]
+    [data-mira-chrome="playback-controls"]
+    > .flex-1
+    > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+    height: auto;
+    width: 100%;
+    padding: 0;
+  }
+  [data-mira-presentation-chrome]
+    [data-mira-chrome="playback-controls"]
+    [data-mira-indicator="toolbar-divider"] {
+    display: none;
+  }
+  [data-mira-presentation-chrome] [data-mira-presentation-dock],
+  [data-mira-presentation-chrome] [data-mira-presentation-end-flash] {
+    bottom: calc(var(--mira-presentation-toolbar-height, 176px) + 12px);
+  }
+  [data-mira-presentation-chrome] [data-mira-presentation-backdrop] {
+    bottom: var(--mira-presentation-toolbar-height, 176px);
+  }
+  [data-mira-presentation-chrome] [data-mira-presentation-dock] {
+    right: 12px !important;
+    max-width: calc(100vw - 24px);
+  }
+  [data-mira-presentation-chrome] [data-mira-presentation-input] {
+    bottom: calc(
+      var(--mira-presentation-toolbar-height, 176px) +
+        var(--mira-presentation-dock-height, 76px) + 24px
+    );
+    right: 0 !important;
+  }
+}
+
+/* Reserve actual fullscreen chrome space in the content viewport. The pooled
+ * iframe follows this slot without reparenting or replacing its document. */
+@media (max-width: 640px) {
+  [data-mira-classroom-root]:fullscreen
+    [data-mira-presentation-dock] [data-mira-discussion-rail="dock"] > button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 48px;
+    min-height: 48px;
+  }
+  [data-mira-classroom-root]:fullscreen [data-mira-canvas-area] {
+    box-sizing: border-box;
+    padding-bottom: var(--mira-presentation-content-inset, 276px);
+  }
+}
+
+/* Short landscape reserves two stable rows: narration/discussion above the
+ * navigation row. Showing chrome never moves a pressed activity control. */
+@media (min-width: 641px) and (max-height: 500px) {
+  [data-mira-classroom-root]:fullscreen [data-mira-canvas-area] {
+    box-sizing: border-box;
+    padding-bottom: var(--mira-presentation-content-inset, 176px);
+  }
+  [data-mira-presentation-chrome] [data-mira-left-speech] {
+    position: fixed;
+    left: 8px;
+    bottom: calc(var(--mira-presentation-toolbar-height, 76px) + 12px);
+  }
+  [data-mira-presentation-chrome] [data-mira-presentation-dock] {
+    bottom: calc(var(--mira-presentation-toolbar-height, 76px) + 12px);
+    right: 8px !important;
+  }
+  [data-mira-presentation-chrome] [data-mira-presentation-toolbar] {
+    right: 0 !important;
+    padding-inline: 4px;
+  }
+  [data-mira-presentation-chrome] [data-mira-presentation-toolbar] > div { max-width: 100%; padding: 4px; }
+  [data-mira-presentation-chrome] [data-mira-chrome="playback-controls"] { height: auto; padding: 0; gap: 0; }
+  [data-mira-presentation-chrome] [data-mira-discussion-rail="dock"] > button {
+    box-sizing: border-box; min-width: 48px; min-height: 48px; height: 48px; flex-shrink: 0;
+  }
+  [data-mira-presentation-chrome] [data-mira-chrome="playback-controls"] [data-mira-indicator="toolbar-divider"] { display: none; }
+}
+
+/* A browser window in landscape needs the same reachable lesson as fullscreen.
+ * Keep a stable navigation row and a compact conversation row. Expanding speech
+ * is an explicit overlay; typing and recording never resize the activity. */
+[data-mira-compact-discussion-toggle] { display: none; }
+@media (max-width: 640px), (min-width: 641px) and (max-height: 500px) {
+  [data-mira-classroom-root]:not(:fullscreen) [data-mira-chrome='header'] {
+    height: 48px; min-height: 48px; padding: 0 8px; gap: 8px; flex-shrink: 0; border-block: 0;
+  }
+  [data-mira-classroom-root]:not(:fullscreen) [data-mira-chrome='header'] button {
+    min-width: 48px; min-height: 48px;
+  }
+  [data-mira-classroom-root]:not(:fullscreen) [data-mira-chrome='header'] h1 { font-size: 16px; }
+  [data-mira-classroom-root]:not(:fullscreen) [data-testid='header-controls'] { gap: 8px; height: 48px; }
+  [data-mira-classroom-root]:not(:fullscreen) [data-testid='header-controls'] > div { padding-block: 0; border-block: 0; align-items: center; }
+  [data-mira-classroom-root]:not(:fullscreen) [data-mira-chrome='header'] h1 + span,
+  [data-mira-classroom-root]:not(:fullscreen) [data-mira-chrome='header'] span.text-\[10px\] { display: none; }
+  [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] {
+    height: 105px !important; min-height: 105px; flex-shrink: 0; transition: none;
+  }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] > div:first-child {
+    border: 0; height: 48px; min-height: 48px; flex: 0 0 48px;
+  }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-chrome='playback-controls'] {
+    display: flex !important; flex-wrap: nowrap; height: 48px; min-height: 48px; padding: 0 4px; gap: 0;
+  }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-indicator='toolbar-divider'],
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-rail-decoration],
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-avatar-label] { display: none; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-interaction-row] {
+    display: flex !important; height: 56px; min-height: 56px; flex: 0 0 56px; align-items: center;
+  }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-discussion-rail='teacher'] {
+    width: 56px !important; height: 56px; flex: 0 0 56px;
+  }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-discussion-rail='teacher'] > div { visibility: hidden; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-compact-discussion-toggle] {
+    display: flex; align-items: center; justify-content: center; position: absolute;
+    bottom: 4px; left: 4px; width: 48px; height: 48px; z-index: 40;
+    background: white; border: 1px solid #cbd5e1; border-radius: 12px;
+  }
+  [data-mira-compact-discussion-toggle] img { width: 36px; height: 36px; border-radius: 50%; }
+  [data-mira-compact-discussion-toggle] svg { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; background: white; border-radius: 50%; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-speech-stage] { min-width: 0; height: 56px; margin: 0 4px; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-testid='roundtable-non-presentation-card'] {
+    padding: 0 4px; border-radius: 12px; overflow: visible;
+  }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-speech-card] {
+    width: 100%; max-width: 100%; max-height: 52px; min-height: 48px; padding: 2px 32px 2px 4px;
+  }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'][data-mira-discussion-expanded='true'] [data-mira-speech-stage] {
+    position: absolute; left: 4px; right: 4px; bottom: 105px;
+    height: min(220px, calc(100dvh - 160px)); margin: 0; z-index: 30;
+    background: white; border: 1px solid #cbd5e1; border-radius: 12px;
+  }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'][data-mira-discussion-expanded='true'] [data-mira-speech-card] { max-height: 100%; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-discussion-rail='participants'] {
+    display: flex; flex-direction: row; align-items: center; width: 300px !important;
+    min-width: 0; height: 56px; padding: 0; gap: 4px; flex-shrink: 0;
+  }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-participant-carousel] { flex: 1; min-width: 0; height: 56px; padding: 0; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-participant-viewport] { margin: 0 48px; padding: 0; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-participant-track] { gap: 4px; padding: 4px 0; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-participant-scroll] { width: 48px; min-width: 48px; min-height: 48px; opacity: 1; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-participant-avatar] { width: 48px; height: 48px; transform: none !important; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-participant-input] { flex: 0 0 auto; padding: 0; gap: 4px; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-input-modes] { flex-direction: row; gap: 4px; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-input-mode] { width: 48px; height: 48px; min-width: 48px; min-height: 48px; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-user-avatar],
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-user-avatar] > div:first-child { width: 48px; height: 48px; transform: none !important; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-user-avatar] > div:first-child > div:not([data-mira-avatar-ring]) { max-width: 44px; max-height: 44px; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-user-name] { display: none; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-testid='roundtable-non-presentation-input-stage'] { inset: 0; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-composer] { width: 100%; min-width: 0; max-width: 100%; height: 56px; padding: 2px; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-composer] > div { padding: 0; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-composer] textarea { min-height: 48px; max-height: 48px; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-send] { min-width: 48px; min-height: 48px; padding: 0; margin: 0; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-recording-disc] { width: 48px; height: 48px; }
+}
+
+/* Phone navigation keeps all original actions in two stable rows. Whiteboard
+ * joins the first navigation row; the six playback controls fill the second. */
+@media (max-width: 640px) {
+  html [data-mira-classroom-root] [data-mira-chrome='discussion'] [data-mira-roundtable-layout='standard'] {
+    height: 153px !important; min-height: 153px;
+  }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] > div:first-child {
+    height: 96px; min-height: 96px; flex-basis: 96px;
+  }
+  html [data-mira-classroom-root] :is([data-mira-roundtable-layout='standard'], [data-mira-presentation-chrome]) [data-mira-chrome='playback-controls'] {
+    position: relative; display: grid !important; grid-template-columns: minmax(0, 1fr) 96px;
+    grid-template-rows: 48px 48px; gap: 0; width: 100%; height: 96px; min-height: 96px;
+    padding: 0; border: 0;
+  }
+  html [data-mira-classroom-root] :is([data-mira-roundtable-layout='standard'], [data-mira-presentation-chrome]) [data-mira-chrome='playback-controls'] > div:first-child { padding: 0; gap: 0; }
+  html [data-mira-classroom-root] :is([data-mira-roundtable-layout='standard'], [data-mira-presentation-chrome]) [data-mira-chrome='playback-controls'] > .flex-1 {
+    grid-column: 1 / -1; grid-row: 2; min-width: 0; width: 100%;
+  }
+  html [data-mira-classroom-root] :is([data-mira-roundtable-layout='standard'], [data-mira-presentation-chrome]) [data-mira-chrome='playback-controls'] > .flex-1 > div {
+    display: flex; flex-wrap: nowrap; gap: 0; justify-content: center; width: 100%; height: 48px; padding: 0;
+  }
+  html [data-mira-classroom-root] :is([data-mira-roundtable-layout='standard'], [data-mira-presentation-chrome]) [data-mira-chrome='playback-controls'] > div:last-child {
+    grid-column: 2; grid-row: 1; padding: 0; gap: 0;
+  }
+  html [data-mira-classroom-root] :is([data-mira-roundtable-layout='standard'], [data-mira-presentation-chrome]) [data-mira-chrome='playback-controls'] [data-mira-whiteboard-toggle] {
+    position: absolute; top: 0; right: 96px;
+  }
+  html [data-mira-classroom-root] :is([data-mira-roundtable-layout='standard'], [data-mira-presentation-chrome]) [data-mira-chrome='playback-controls'] [data-mira-indicator='toolbar-divider'] { display: none; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-speech-stage] { display: none; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'][data-mira-discussion-expanded='true'] [data-mira-speech-stage] {
+    display: block; bottom: 153px; height: min(220px, calc(100dvh - 208px));
+  }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-discussion-rail='participants'] {
+    flex: 1; width: calc(100% - 56px) !important;
+  }
+  /* The text input button is the same action as the redundant user portrait. */
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-user-avatar] { display: none; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-participant-avatar] { flex-shrink: 0; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'][data-mira-discussion-input-active='true'] [data-mira-speech-card] { visibility: hidden; }
+  [data-mira-presentation-chrome] [data-mira-presentation-toolbar] > div { padding: 0; margin-bottom: 4px; }
+  [data-mira-presentation-chrome] [data-mira-left-speech] {
+    position: fixed; left: 8px; bottom: calc(var(--mira-presentation-toolbar-height, 102px) + 12px);
+  }
+  [data-mira-presentation-chrome] [data-mira-collapsed-speech] > button[data-mira-speech-card] {
+    width: 48px; height: 48px; padding: 0; justify-content: center;
+  }
+  [data-mira-presentation-chrome] [data-mira-collapsed-speech] > button[data-mira-speech-card] > span,
+  [data-mira-presentation-chrome] [data-mira-collapsed-speech] > button[data-mira-bubble-control] { display: none; }
+  [data-mira-presentation-chrome] [data-mira-collapsed-speech] > button[data-mira-speech-card] > svg { position: absolute; right: 0; bottom: 0; }
+  [data-mira-presentation-chrome] [data-mira-send] { min-width: 48px; min-height: 48px; }
+}
+
+@media (max-width: 640px) {
+  [data-mira-classroom-root]:not(:fullscreen) [data-mira-chrome='header'] { padding-inline: 4px; gap: 0; }
+  [data-mira-classroom-root]:not(:fullscreen) [data-mira-chrome='header'] > div:first-child { gap: 0; }
+  [data-mira-classroom-root]:not(:fullscreen) [data-testid='header-controls'] { gap: 0; }
+  [data-mira-classroom-root]:not(:fullscreen) [data-testid='header-controls'] > div { padding: 0; gap: 0; border: 0; }
+  [data-mira-classroom-root]:not(:fullscreen) [data-testid='header-controls'] > label {
+    width: 48px; height: 48px; padding: 0; gap: 0; border: 0;
+  }
+  [data-mira-classroom-root]:not(:fullscreen) [data-testid='header-controls'] > label > span { display: none; }
+}
+
+/* Live discussion uses the same stable phone rows as recorded lessons. The
+ * complete action names remain accessible while compact controls use icons. */
+@media (max-width: 640px), (min-width: 641px) and (max-height: 500px) {
+  [data-mira-classroom-root] [data-mira-chrome='playback-controls'] [data-mira-live-controls] { gap: 0; }
+  [data-mira-classroom-root] [data-mira-live-control-label] { display: none; }
+  [data-mira-classroom-root] [data-mira-live-control-icon] { display: block; }
+}
+@media (max-width: 640px) {
+  [data-mira-classroom-root] [data-mira-chrome='playback-controls'] [data-mira-live-control='continue'] {
+    position: absolute; top: 0; right: 144px;
+  }
+}
+
+
+/* Phone directories overlay the canvas, leaving activity viewport and state
+ * unchanged. The close action stays inside the panel, above other chrome. */
+@media (max-width: 640px), (max-width: 1024px) and (max-height: 500px) {
+  [data-mira-classroom-root] [data-mira-chrome='scene-sidebar'] {
+    position: absolute; inset-block: 0; left: 0; z-index: 70;
+  }
+  [data-mira-classroom-root] [data-mira-chrome='scene-sidebar'][data-mira-sidebar-collapsed='false'] {
+    width: min(280px, calc(100% - 16px)) !important;
+    box-shadow: 8px 0 24px rgb(0 0 0 / 18%);
+  }
+  [data-mira-classroom-root] [data-mira-chrome='scene-sidebar'][data-mira-sidebar-collapsed='true'] { visibility: hidden; pointer-events: none; }
+  [data-mira-classroom-root] [data-mira-sidebar-header] { height: 48px; margin-top: 4px; }
+  [data-mira-classroom-root] [data-mira-sidebar-close] { width: 48px; height: 48px; min-width: 48px; scale: 1; }
+  [data-mira-classroom-root] [data-mira-sidebar-resize] { display: none; }
+  [data-mira-presentation-chrome] [data-mira-left-speech][data-mira-speech-collapsed='false'] { z-index: 60; }
+  /* The hidden legacy portrait must not extend the compact discussion row
+   * and make focus scroll its overflow-hidden parent above the header. */
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-discussion-rail='teacher'] > div { padding: 0; }
+  /* Native horizontal scrolling needs no arrows layered over classmates.
+   * Both directions and each portrait remain available within this rail. */
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-participant-scroll] { display: none; }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-participant-viewport] {
+    margin: 0; padding: 0; max-width: 100%; min-width: 0; overflow-x: auto; touch-action: pan-x; scroll-snap-type: x proximity;
+  }
+  html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-participant-avatar] {
+    display: block; width: 48px; min-width: 48px; height: 48px; scale: var(--mira-orbit-touch-scale, 1) !important; transform: none !important; scroll-snap-align: start;
+  }
+}
+
+/* Mouse-operated classrooms use the original toolbar's quiet, compact scale.
+ * Narrow / touch layouts retain their existing 48px targets and wrapping. */
+@media (min-width: 641px) and (min-height: 501px) and (hover: hover) and (pointer: fine) {
+  html[data-mira-student-theme='storybook'] {
+    --mira-orbit-control-height: var(--mira-classroom-secondary-size, 48px);
+    --mira-orbit-control-radius: var(--mira-classroom-control-radius, 8px);
+  }
+
+  html[data-mira-student-theme='storybook'] [data-mira-chrome='playback-controls'],
+  html[data-mira-student-theme='storybook']
+    [data-mira-roundtable-layout='standard']
+    [data-mira-chrome='playback-controls'] {
+    min-height: 40px;
+    padding-block: 4px;
+    gap: 4px;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-mira-chrome='playback-controls']
+    [data-mira-playback-group] {
+    min-height: 32px;
+    height: 32px;
+    padding-inline: 2px;
+    gap: 0;
+    border-radius: 7px;
+    background: var(--mira-orbit-raised);
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-mira-chrome='playback-controls']
+    > :is(div:first-child, div:last-child) {
+    gap: 2px;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-mira-chrome='playback-controls']
+    [data-mira-indicator='toolbar-divider'] {
+    height: 12px;
+    margin-inline: 3px;
+    opacity: 0.7;
+  }
+
+  html[data-mira-student-theme='storybook'] [data-mira-chrome] [data-mira-discussion-action] {
+    font-weight: 500;
+  }
+}
+
+/* Fixed-canvas games and ordinary teaching slides need a larger fitted viewport.
+ * Keep the same toolbar and discussion controls in a bottom row and side gutters
+ * on short landscape screens. The existing fullscreen root and iframe stay put. */
+@media (min-width: 640px) and (min-height: 352px) and (max-height: 500px) and (orientation: landscape) {
+  [data-mira-classroom-root]:fullscreen :is([data-mira-fixed-game-landscape], [data-mira-compact-student-slide]) [data-mira-canvas-area] {
+    box-sizing: border-box;
+    padding: 0 56px 52px;
+  }
+  [data-mira-classroom-root]:fullscreen :is([data-mira-fixed-game-landscape], [data-mira-compact-student-slide]) [data-mira-canvas-surround] {
+    padding: 0;
+  }
+  [data-mira-classroom-root]:fullscreen :is([data-mira-fixed-game-landscape], [data-mira-compact-student-slide]) [data-mira-presentation-toolbar] {
+    right: 0 !important;
+    padding-inline: 4px;
+    opacity: 1;
+    translate: none;
+    transform: none;
+  }
+  [data-mira-classroom-root]:fullscreen :is([data-mira-fixed-game-landscape], [data-mira-compact-student-slide]) [data-mira-presentation-toolbar] > div {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0;
+    margin: 0 0 2px;
+  }
+  [data-mira-classroom-root]:fullscreen :is([data-mira-fixed-game-landscape], [data-mira-compact-student-slide]) [data-mira-presentation-chrome] [data-mira-chrome='playback-controls'] {
+    display: flex !important;
+    flex-wrap: nowrap;
+    height: 48px;
+    min-height: 48px;
+    gap: 0;
+  }
+  [data-mira-classroom-root]:fullscreen :is([data-mira-fixed-game-landscape], [data-mira-compact-student-slide]) [data-mira-chrome='playback-controls'] > .flex-1 {
+    width: auto;
+  }
+  [data-mira-classroom-root]:fullscreen :is([data-mira-fixed-game-landscape], [data-mira-compact-student-slide]) [data-mira-chrome='playback-controls'] > .flex-1 > div {
+    width: auto;
+  }
+  [data-mira-classroom-root]:fullscreen :is([data-mira-fixed-game-landscape], [data-mira-compact-student-slide]) [data-mira-chrome='playback-controls'] [data-mira-whiteboard-toggle],
+  [data-mira-classroom-root]:fullscreen :is([data-mira-fixed-game-landscape], [data-mira-compact-student-slide]) [data-mira-chrome='playback-controls'] [data-mira-live-control='continue'] {
+    position: relative;
+    top: auto;
+    right: auto;
+  }
+  [data-mira-classroom-root]:fullscreen :is([data-mira-fixed-game-landscape], [data-mira-compact-student-slide]) [data-mira-presentation-dock] {
+    right: 4px !important;
+    bottom: 64px;
+  }
+  [data-mira-classroom-root]:fullscreen :is([data-mira-fixed-game-landscape], [data-mira-compact-student-slide]) [data-mira-discussion-rail='dock'] {
+    flex-direction: column;
+    gap: 2px;
+    padding: 0;
+  }
+  [data-mira-classroom-root]:fullscreen :is([data-mira-fixed-game-landscape], [data-mira-compact-student-slide]) [data-mira-left-speech] {
+    left: 4px;
+    bottom: 64px;
+  }
+}
+
+/* Reserve the same canvas-side column while notes are open across a short
+ * textbook lesson. The header, teacher and playback controls keep their rows. */
+@media (max-width: 640px) and (max-height: 380px) and (orientation: landscape) {
+  html [data-mira-classroom-root] [data-mira-playback-shell]:has(> [data-mira-short-game-chat]) {
+    --mira-short-game-chat-width: min(176px, 28vw);
+  }
+
+  html [data-mira-classroom-root] [data-mira-short-game-chat] {
+    position: absolute;
+    inset: 48px 0 105px auto;
+    width: var(--mira-short-game-chat-width);
+    max-width: none;
+    z-index: 30;
+  }
+
+  html [data-mira-classroom-root] [data-mira-short-game-chat] [data-mira-chrome='chat'] {
+    width: 100% !important;
+  }
+
+  html [data-mira-classroom-root] [data-mira-short-game-chat] [data-mira-resize-handle] {
+    display: none;
+  }
+
+  html [data-mira-classroom-root] [data-mira-short-game-chat] [data-mira-chat-header] {
+    padding-inline: 4px;
+  }
+
+  html [data-mira-classroom-root] [data-mira-short-game-chat] [role='tab'] {
+    min-width: 0;
+    padding-inline: 2px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  html [data-mira-classroom-root] [data-mira-short-game-chat] [role='tab'] > svg {
+    display: none;
+  }
+
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-playback-shell]:has(> [data-mira-short-game-chat])
+    [data-mira-canvas-area] {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    padding-inline-end: var(--mira-short-game-chat-width);
+  }
+
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-playback-shell]:has(> [data-mira-short-game-chat])
+    [data-mira-canvas-surround] {
+    min-inline-size: 0;
+  }
+
+  html [data-mira-classroom-root]:fullscreen [data-mira-short-game-chat] {
+    inset-block: 0 52px;
+  }
+
+  html [data-mira-classroom-root]:fullscreen [data-mira-playback-shell]:has(> [data-mira-short-game-chat])
+    [data-mira-canvas-area] {
+    padding-inline-end: calc(56px + var(--mira-short-game-chat-width));
+  }
+
+  html [data-mira-classroom-root]:fullscreen [data-mira-playback-shell]:has(> [data-mira-short-game-chat])
+    [data-mira-presentation-dock] {
+    right: calc(4px + var(--mira-short-game-chat-width)) !important;
+  }
+}
+
+/* Short embedded teaching slides, picture quizzes and certified games share the compact discussion
+ * row and keep the existing navigation available on one line. */
+@media (max-width: 640px) and (max-height: 380px) and (orientation: landscape) {
+  [data-mira-student-quiz] {
+    --mira-classroom-secondary-size: 48px;
+    --mira-classroom-primary-size: 48px;
+    --mira-classroom-toolbar-size: 48px;
+  }
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-game] [data-mira-chrome='discussion'] [data-mira-roundtable-layout='standard'],
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-slide] [data-mira-chrome='discussion'] [data-mira-roundtable-layout='standard'],
+  html [data-mira-classroom-root] [data-mira-student-quiz] [data-mira-chrome='discussion'] [data-mira-roundtable-layout='standard'] {
+    height: 105px !important;
+    min-height: 105px;
+  }
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-game] [data-mira-roundtable-layout='standard'] > div:first-child,
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-slide] [data-mira-roundtable-layout='standard'] > div:first-child,
+  html [data-mira-student-quiz] [data-mira-roundtable-layout='standard'] > div:first-child {
+    height: 48px;
+    min-height: 48px;
+    flex-basis: 48px;
+  }
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-game] [data-mira-chrome='playback-controls'],
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-slide] [data-mira-chrome='playback-controls'],
+  html [data-mira-classroom-root] [data-mira-student-quiz] [data-mira-chrome='playback-controls'] {
+    display: flex !important;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 4px;
+  }
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-game] [data-mira-chrome='playback-controls'] > .flex-1,
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-slide] [data-mira-chrome='playback-controls'] > .flex-1,
+  html [data-mira-classroom-root] [data-mira-student-quiz] [data-mira-chrome='playback-controls'] > .flex-1 {
+    order: 0;
+    flex: 1 0 auto;
+    width: auto;
+  }
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-game] [data-mira-chrome='playback-controls'] > .flex-1 > div,
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-slide] [data-mira-chrome='playback-controls'] > .flex-1 > div,
+  html [data-mira-classroom-root] [data-mira-student-quiz] [data-mira-chrome='playback-controls'] > .flex-1 > div {
+    width: auto;
+  }
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-game] [data-mira-chrome='playback-controls'] :is([data-mira-whiteboard-toggle], [data-mira-live-control='continue']),
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-slide] [data-mira-chrome='playback-controls'] :is([data-mira-whiteboard-toggle], [data-mira-live-control='continue']),
+  html [data-mira-classroom-root] [data-mira-student-quiz] [data-mira-chrome='playback-controls'] :is([data-mira-whiteboard-toggle], [data-mira-live-control='continue']) {
+    position: static;
+  }
+  html [data-mira-student-quiz] [data-mira-canvas-surround] { padding: 4px; }
+  [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-slide] [data-mira-canvas-surround] {
+    padding: 4px;
+  }
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-slide]
+    [data-mira-roundtable-layout='standard'][data-mira-discussion-expanded='true'] [data-mira-speech-stage] {
+    bottom: 105px;
+    height: min(220px, calc(100dvh - 160px));
+  }
+
+  /* The top-center toast remains readable and interactive within the header. */
+  html:has([data-mira-student-quiz]) [data-sonner-toaster][data-y-position='top'] {
+    top: 0;
+  }
+  html:has([data-mira-student-quiz]) [data-sonner-toast][data-y-position='top'] {
+    max-height: 48px;
+    overflow-y: auto;
+    padding-block: 4px;
+  }
+}
+
+@media (max-width: 520px) and (max-height: 380px) and (orientation: landscape) {
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-game] [data-mira-chrome='playback-controls'],
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-compact-student-slide] [data-mira-chrome='playback-controls'],
+  html [data-mira-classroom-root] [data-mira-student-quiz] [data-mira-chrome='playback-controls'] {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    touch-action: pan-x;
+    scrollbar-width: none;
+  }
+}
+
+/* In short embedded lessons the teacher uses the playback row. The same
+ * toggle opens discussion above the row without resizing the lesson. */
+@media (max-width: 640px) and (max-height: 350px) and (orientation: landscape) {
+  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide]) [data-mira-short-game-chat] {
+    bottom: 48px;
+  }
+
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-short-game-layout] [data-mira-canvas-surround] {
+    box-sizing: border-box;
+    max-height: 204px;
+    padding-block: 0;
+  }
+
+  html [data-mira-classroom-root]:not(:fullscreen) [data-mira-short-game-layout][data-mira-playback-shell]:has(> [data-mira-short-game-chat])
+    [data-mira-canvas-surround] {
+    padding-block: 6px;
+  }
+
+  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide])
+    [data-mira-chrome='discussion'] [data-mira-roundtable-layout='standard'] {
+    height: 48px !important;
+    min-height: 48px;
+  }
+
+  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide]) [data-mira-roundtable-layout='standard']
+    [data-mira-chrome='playback-controls'] {
+    box-sizing: border-box;
+    width: calc(100% - 52px);
+  }
+
+  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide]) [data-mira-compact-discussion-toggle] {
+    left: auto;
+    right: 4px;
+    bottom: 0;
+  }
+
+  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide]) [data-mira-interaction-row] {
+    display: none !important;
+  }
+
+  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide])
+    [data-mira-roundtable-layout='standard'][data-mira-discussion-expanded='true'] [data-mira-interaction-row] {
+    display: flex !important;
+    position: absolute;
+    inset: auto 0 100%;
+    z-index: 30;
+    background: var(--mira-orbit-panel, white);
+    border-top: 1px solid var(--mira-orbit-line, #cbd5e1);
+  }
+
+  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide])[data-mira-playback-shell]:has(> [data-mira-short-game-chat])
+    [data-mira-interaction-row] {
+    inset-inline-end: var(--mira-short-game-chat-width);
+  }
+
+  html [data-mira-classroom-root]:not(:fullscreen) :is([data-mira-short-game-layout], [data-mira-compact-student-slide])
+    [data-mira-roundtable-layout='standard'][data-mira-discussion-expanded='true'] [data-mira-speech-stage] {
+    bottom: 100%;
+    height: min(164px, calc(100dvh - 154px));
+  }
+}

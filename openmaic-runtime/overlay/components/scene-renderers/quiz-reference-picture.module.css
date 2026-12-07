@@ -1,0 +1,100 @@
+.controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.controls > [role='status'] {
+  flex-basis: 100%;
+}
+
+.control {
+  display: inline-flex;
+}
+
+.viewport:focus-visible {
+  outline: 3px solid #31775a;
+  outline-offset: 2px;
+}
+
+/* Portalled outside question descendants, and showModal enters the top layer. */
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(1100px, calc(100vw - 16px));
+  height: calc(100dvh - 16px);
+  max-width: none;
+  max-height: none;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 0;
+  border: 2px solid #597469;
+  border-radius: 12px;
+  background: #f7faf8;
+  color: #254b3b;
+  overflow: hidden;
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.dialog::backdrop {
+  background: rgb(15 30 23 / 60%);
+}
+.toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid #b9c9bf;
+  background: #fff;
+}
+.toolbar h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.zoomControls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.zoomControls output {
+  min-width: 42px;
+  font-size: 14px;
+  text-align: center;
+}
+.viewport {
+  flex: 1 1 0%;
+  min-height: 0;
+  min-width: 0;
+  padding: 8px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.surface {
+  min-width: 100%;
+  margin: 0 auto;
+}
+.fullImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* The picture viewer is portalled outside the compact quiz shell. */
+@media (max-width: 640px) and (max-height: 380px) and (orientation: landscape) {
+  :global(html[data-mira-student-theme='storybook']) .dialog {
+    --mira-classroom-secondary-size: 48px;
+  }
+}

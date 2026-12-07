@@ -1,0 +1,361 @@
+{
+  "schemaVersion": "mira.frozen-textbook-scene-authoring.v1",
+  "contract": {
+    "schemaVersion": "mira.textbook.scene-authoring-contract.v1",
+    "binding": {
+      "editionId": "smartedu-english-six-year-g1-upper-sync-af05bc77",
+      "revisionId": "20260928-metadata-1",
+      "unitId": "dbfdd12d-fdf5-3b62-95ae-90300fc4ee7b",
+      "unitTitle": "Module 1",
+      "nodeId": "c67ec0f1-568d-3047-8b87-87e1ef8fae60",
+      "lessonTitle": "Unit 1 Hello!",
+      "gradeCode": "primary_1",
+      "subject": "english",
+      "volume": "upper",
+      "schoolSystem": "six_year",
+      "printedPages": [
+        2,
+        3,
+        4
+      ],
+      "pdfPages": [
+        7,
+        8,
+        9
+      ]
+    },
+    "teacherContract": {
+      "subject": "english",
+      "teacherProfileId": "mira_english_standard",
+      "teacherProfileVersion": 2,
+      "teacherProfileHash": "4725f27c5438c0f68fe8923ac977fa1dd01452b990ac58912b880320750ee040",
+      "teacherName": "Mia 老师",
+      "voiceId": "Jennifer",
+      "languageCode": "en-US",
+      "source": "backend/content/teacher_profiles.py"
+    },
+    "qualityRules": [
+      "本课按九个必要教学动作制作，不套其他课14页或全互动配额。3个原生单题quiz各覆盖一个目标；3项主要活动使用真实情境模型、听音记忆、可修改的对话作品。按实际机制验收，标签不算玩法。",
+      "默认零英语基础且不能独立读字；短中文口头指令解释动作，英文目标用清晰完整语块示范。使用现有英语Jennifer教师的Auto语言政策，所有语音文本先保存；此作者步骤不调用TTS/ASR。不能要求先读英文按钮才能预听。",
+      "原创人物Alex、Lily、Ben使用固定脸型服装肖像；说话者和听话者用可见动作/朝向/同步点亮表达。不得复制课本角色、插画或版式。页2控制位置与朝向时复用同一人物图片。",
+      "每张slide具有真实可见元素spotlight紧接speech。每个场景1—20条非空speech，全课不超240；英文语块保持准确，汉语引导短而可懂。所有interactive的指令、重听、反馈、重试和完成cue逐字绑定本页独立speech。不要浏览器TTS或在讲解队列提前播放答对/答错反馈。",
+      "每个互动HTML的head必须有meta name=mira-responsive-activity content=low-reading-v1；mira-narration-cues静态JSON用mira.interactive.narration-cues.v1。全页面自包含，无外站资源、localStorage/sessionStorage/indexedDB、cookie和网络请求。图片用真实本课originalMedia路径。",
+      "真实宽度布局重排，禁止固定1000/1280根或transform整体缩放；在1000宽、390/360浏览器及真实iframe约357/327 CSS px检查，无横向溢出。所有儿童触控目标至少56 CSS px。不能仅在未嵌入的独立HTML验收。",
+      "语音请求queued保留旧画面，仅该cue真实playing换画面，仅playing后ready标记已听并推进；忽略null-ready。失败、隐藏和pagehide取消动作并可主动重听，不得定时器模拟播完。不得覆盖正式window.miraNarrate。",
+      "拖动必须真实pointercapture、多指隔离、cancel/lost恢复、实时落点判断；提供点对象再点位置的等价路径。错误不清空作品，不限时间；可撤销、重试与主动演示。多个有效对话必须被接受而非唯一答案模板。",
+      "问候/告别可选Hello/Hi、Bye/Goodbye，自我介绍是I’m加名字；不扩展How are you、I’m fine、字母书写、颜色数字或语法术语。角色跟读与现实交流是可选、不评分；点击与配对不能作为发音/口语/独立识读达标证据。",
+      "三道原生quiz按第3/6/8页各出现一次，题干、答案和analysis完整保留；使用合法native visual/optionVisuals真实图片路径，制作依据asset等不是原生额外字段。题目和选项图保持同尺寸待遇，先听再选，答案解析只答后。",
+      "每个活动逐页说明目标、儿童决策、领域状态、状态更新、可见结果和修改机会。至少验证正确路径、错用语句、撤销修改、重播/隐藏恢复；不能把音频门控当作玩法多样性。",
+      "生成范围限定原创教研预览，保存stage和全部素材回执，read_stage复查真实HTML/题数/语音与人物一致性；不自动导出、不配音、不发布。封面后续从本课首张slide已有原图裁切，不另生成。",
+      "独立审稿补充：完成后的重听只播放当前语句，不再次执行画面状态提交、配对结算、追加对话轮次或前进；未完成的失败重试保留待完成步骤，真实playing后ready可完成一次。业务提交使用稳定步骤ID保证幂等；playing中的肖像提示不得重复增加作品/得分。参考narrationGate已区分completed重播和未完成retry，禁止重新带回旧end回调。",
+      "证据边界：第3页hello-meeting-01与第8页hello-goodbye-03的锁定中文题干已给出见面/告别线索，成绩仅支持中英语音与图片提示下的场景辨认，不能写成独立英语听辨、词义掌握或口语达标；题干、选项、答案、解析原样保留。第5页可凭相同肖像完成配对，记录为图片与语音共同支持的记忆活动，不声称必须听懂英文才能通过。",
+      "第7页对话作品按已保存序列逐项计算：每轮保留speakerId、phraseId与场景状态；两位已选角色交替，I’m加名字必须对应本轮说话者的固定肖像。meeting接受Hello或Hi，leaving接受Bye或Goodbye；介绍自己可选且只在见面交流中使用。两至四轮内允许问候互答、问候加各自介绍或告别互答等多种有效作品；换角色/顺序/情境后重新检查当前作品，保留不合适项并指明哪个角色或场景需要调整，不能自动删改/代填。教师固定cue只复述儿童已选轮次，不自动新增台词。"
+    ],
+    "scopeReview": {
+      "status": "draft",
+      "objectives": [
+        "在图片和教师语音支持下辨认见面时的Hello或Hi问候。",
+        "听完整自我介绍I’m加名字，结合刚见过的固定人物肖像识别说话人。",
+        "在新的场景中辨认离开时的Bye或Goodbye告别。"
+      ],
+      "knowledgePoints": [
+        "Hello和Hi用于见面问候；Bye和Goodbye用于离开告别，结合人物动作和情境判断。",
+        "I’m加名字用于介绍自己，以完整语块理解，不讲缩写语法。",
+        "声音与固定人物肖像建立联系；同一教师示范角色由画面说明。",
+        "图像、语音和已学习肖像支持的表现只说明此次理解；不推断独立阅读、真实发音或口语交流达标。"
+      ],
+      "priorKnowledge": [
+        "能听懂简短中文日常指令；不要求认识英文或中文题目。",
+        "零英语基础可先听示范、重播、指图；不要求自行读姓名。"
+      ],
+      "excludedTopics": [
+        "Unit 2 How are you? / I’m fine",
+        "字母书写、拼读和语法术语",
+        "数字、颜色及后续单元词汇",
+        "独立阅读或口语发音的自动评分",
+        "教材原文原题插图录音版式复制"
+      ],
+      "assessmentMode": "objective",
+      "reviewNote": "2026-10-19 AI逐页核对GitHub镜像印刷2—4页与官方系列/目录；镜像混入末页和后续目录差异已记录，核验仅本课。无人工教学终审、配音、发布或学生验收结论。"
+    },
+    "pagePlan": [
+      {
+        "page": 1,
+        "type": "slide",
+        "title": "和新朋友见面",
+        "move": "原创学校门口的同伴见面、各自指自己、离开挥手，按三个独立步骤逐幅示范Hello/Hi、I’m加名字、Bye/Goodbye；一次只强调一个动作。首张原创图作课程封面。"
+      },
+      {
+        "page": 2,
+        "type": "interactive",
+        "widgetType": "simulation",
+        "title": "见面还是告别",
+        "move": "在原创庭院里孩子可控制一个人物走近同伴或离开；人物距离和朝向形成meeting/leaving领域状态。听语音图标后选择问候或告别，角色根据情境回应，错用保留原状态并提醒观察；允许退回、改情境、换另一种有效表达。不凭固定选项ID答对；动作改变真实位置/情境后才改变适用语义。",
+        "mechanism": "可修改情境的语义分支，Hello/Hi在meeting均有效，Bye/Goodbye在leaving均有效；不评动作速度。"
+      },
+      {
+        "page": 3,
+        "type": "quiz",
+        "title": "听到问候",
+        "questionIds": [
+          "hello-meeting-01"
+        ],
+        "move": "一题一屏，听Hello从三张同等尺寸图片辨认见面场景；人物/背景与练习页有变化。"
+      },
+      {
+        "page": 4,
+        "type": "slide",
+        "title": "听听我是谁",
+        "move": "按顺序展示原创Alex、Lily、Ben三位固定肖像，各配指向自己的动作和完整短句；名字只作辅助标签，不能作为唯一身份。同一老师示范三位角色，画面明确当前说话者，不冒充三种真实声音。"
+      },
+      {
+        "page": 5,
+        "type": "interactive",
+        "widgetType": "game",
+        "title": "记住朋友的声音",
+        "move": "六张可翻卡含三对固定人物，翻开时本次人物肖像加完整自我介绍录音；最多同时打开两张，等真实语音结束再判断配对，同一人两卡匹配留下，错误两卡可主动翻回。重新开始更换位置并保留一致肖像，不依赖姓名文字。允许随时重听当前卡。",
+        "mechanism": "听音和肖像支持的记忆配对；不是独立听音命名或儿童口语测试。"
+      },
+      {
+        "page": 6,
+        "type": "quiz",
+        "title": "找到说话的朋友",
+        "questionIds": [
+          "hello-speaker-02"
+        ],
+        "move": "听I’m Alex，从刚认识的三幅一致人物肖像中识别说话人；三图同待遇，选前不高亮Alex。"
+      },
+      {
+        "page": 7,
+        "type": "interactive",
+        "widgetType": "diagram",
+        "title": "编一段小对话",
+        "move": "提供两个角色站位与见面/离开场景，儿童按角色轮流选听过的问候、自我介绍或告别语音块，构建自己的两到四轮对话；以图标、肖像、预听表达，文字补充。可撤销、换次序、重放和修改；重放时轮流点亮真实说话者，使用固定已审cue而不是合成新语音。Hi/Hello、Bye/Goodbye和可省略的自我介绍产生多种有效对话。不得点下一步自动代填正确台词。",
+        "mechanism": "可编辑的角色轮流对话作品；与page2的情境选择不同，保留完整对话序列并能重放修改；不冒充孩子实际开口或双人合作能力。"
+      },
+      {
+        "page": 8,
+        "type": "quiz",
+        "title": "听到告别",
+        "questionIds": [
+          "hello-goodbye-03"
+        ],
+        "move": "换成公园出口的原创场景，从三张图辨认Goodbye的告别语义，不重用练习页布局。"
+      },
+      {
+        "page": 9,
+        "type": "slide",
+        "title": "生活里试一试",
+        "move": "用见面、自我介绍、告别三幅缩略情境依次回顾，鼓励与家人用一句打招呼；可跟读但不评分。来源用教师可展开的静态文字展示，完整URL非加载资源，不配音朗读。"
+      }
+    ],
+    "lockedAssessments": [
+      {
+        "id": "hello-meeting-01",
+        "page": 3,
+        "type": "single",
+        "points": 10,
+        "question": "听一听，Hello! 请找到正在见面打招呼的那一幅图。",
+        "choices": [
+          {
+            "value": "A",
+            "label": "第一张图",
+            "asset": "departure-new"
+          },
+          {
+            "value": "B",
+            "label": "第二张图",
+            "asset": "meeting-new"
+          },
+          {
+            "value": "C",
+            "label": "第三张图",
+            "asset": "sleeping-new"
+          }
+        ],
+        "answer": "B",
+        "analysis": "两位朋友刚刚见面，他们可以说，Hello!",
+        "visualContract": "三幅原创情境：离开挥手、走近相望招手、独自在家睡觉。人物朝向和空间关系清楚；不出现答案文字或区别性描边。"
+      },
+      {
+        "id": "hello-speaker-02",
+        "page": 6,
+        "type": "single",
+        "points": 10,
+        "question": "听一听，I’m Alex. 请找到正在介绍自己的那位小朋友。",
+        "choices": [
+          {
+            "value": "A",
+            "label": "第一张图",
+            "asset": "portrait-alex"
+          },
+          {
+            "value": "B",
+            "label": "第二张图",
+            "asset": "portrait-lily"
+          },
+          {
+            "value": "C",
+            "label": "第三张图",
+            "asset": "portrait-ben"
+          }
+        ],
+        "answer": "A",
+        "analysis": "这是刚才的Alex，他指着自己说，I’m Alex.",
+        "visualContract": "三张刚学过的相同人物肖像，不凭姓名阅读，服装和脸型与page4/page5固定；所有人物同样可见、没有选前的说话高亮。"
+      },
+      {
+        "id": "hello-goodbye-03",
+        "page": 8,
+        "type": "single",
+        "points": 10,
+        "question": "听一听，Goodbye! 请找到小朋友离开时告别的那一幅图。",
+        "choices": [
+          {
+            "value": "A",
+            "label": "第一张图",
+            "asset": "park-meeting"
+          },
+          {
+            "value": "B",
+            "label": "第二张图",
+            "asset": "park-playing"
+          },
+          {
+            "value": "C",
+            "label": "第三张图",
+            "asset": "park-departure"
+          }
+        ],
+        "answer": "C",
+        "analysis": "小朋友要离开了，回头挥挥手，说，Goodbye!",
+        "visualContract": "公园中新人物和布局，分别刚走近见面、并排玩球、转身离开回头挥手。用空间关系及动作表达，不加答案箭头。"
+      }
+    ],
+    "catalogEvidence": {
+      "manifestSha256": "54d15ab9dfce10dfa611a4418a581c8394fa91f69c9ddcfe4b04ed59b760034a",
+      "lessonScopeSha256": "05b769a7684137214f3cb193f4b9db30e6a2b12baadc5f9b50d07a60eb365042"
+    },
+    "interactionPolicy": {
+      "schemaVersion": "mira.frozen-interaction-policy.v1",
+      "policy": {
+        "schemaVersion": "mira.textbook.interaction-policy.v1",
+        "policyId": "mira-textbook-meaningful-interactivity",
+        "version": 1,
+        "title": "教材约束下的多样化互动与游戏规则",
+        "appliesTo": [
+          "chinese",
+          "math",
+          "english",
+          "science"
+        ],
+        "executionBoundary": {
+          "automatic": "新工作台任务冻结完整策略及摘要，并注入实际派发请求；只证明规则已交给作者。",
+          "requiresReview": "教材准确性、机制真实性、多样性、低阅读理解与实玩质量须逐课审查，不能由策略摘要、页面类型数或生成成功自动判定。",
+          "historicalJobs": "旧冻结、排队、运行及发布课程保留原合同。升级须新修订及实际验收，不覆盖原请求、不重派已有任务。"
+        },
+        "precedence": [
+          "精确教材版次、册次、节点、已核来源与目标、锁定测评身份及顺序、教师合同、安全、音频与发布权限始终保留。本策略不能扩大教学范围或改动这些合同。",
+          "对新任务的互动教学设计，本策略覆盖旧通用默认中正文必须全互动、互动占比至少60%、相邻页必须不同widgetType、固定页数/模板顺序等配额；不得覆盖本次用户明确指定或已批准的逐页计划，遇到冲突须报告并通过修订流程解决。",
+          "textbook_courseware_quality.v1.json 的 proposed_not_enforced 旧提案不作为新任务的配额依据：不继承每课游戏数量、每游戏动作种类数、每单元3D/视频数量、3D状态数量或低阅读选项数量配额。旧冻结合同及既有发布校验不被改写或绕过；出现不可兼容的合同冲突须明确报告。",
+          "低阅读策略中的点图、拖配、模仿等输入列表是示例，不是玩法或输入白名单。遵守可理解、可操作、可替代输入的原则，允许其他适龄操作。"
+        ],
+        "activityContract": {
+          "location": "写入已有pagePlan或教学设计；原生场景只能使用其合法字段，必要时将机制说明放入keyPoints，不给原生工具增加未支持的字段。",
+          "requiredFields": {
+            "role": "practice、exploration、game、creation、assessment等真实教学角色；观察、描写、配对不必虚称游戏。",
+            "targetIds": "引用已核教材目标的ID或完整名称，不凭玩法新增目标。",
+            "learningMechanism": {
+              "family": "可扩展的机制名称，不能用tap/drag/game/diagram代替机制说明。",
+              "childDecision": "儿童实际决定什么；与所学知识有什么关系。",
+              "domainState": "与学科任务相关的状态，如已计数对象、结构、路线、实验条件、情景选择或作品内容；纯分数和按钮颜色不算。",
+              "stateTransition": "合法操作如何改变领域状态，结果如何根据真实状态计算。",
+              "observableOutcome": "儿童可看见或听见的后果及其教学含义。",
+              "revisionOpportunity": "如何撤销、比较、改条件、重试、重玩或改进作品；不适用时说明理由。"
+            },
+            "inputModes": "实际输入方式及低年级等价易操作路径，与玩法分类分开。",
+            "widgetType": "仅互动页按真实渲染能力选择原生类型；slide/quiz不适用，不为填字段或凑多样性改标签。",
+            "evidenceClaim": "分别写observed、supports、doesNotSupport：记录到什么、能支持何种判断、不能推出何种能力。",
+            "repetitionRationale": "重复主要机制时说明具体巩固目标、难度/情境变化及如何迁移；非重复时可为空。"
+          }
+        },
+        "rules": [
+          {
+            "id": "goal_before_mechanic",
+            "requirement": "先确定已核教材目标，再选择儿童的决策与反馈机制。学习性游戏须有可理解的任务目标、规则、知识相关的决策、由操作产生的状态/后果和可恢复尝试。拖拽只是输入；三选一加分、倒计时、奖励或过关动画仍是选择练习，不能冒充构建、探索或策略游戏。"
+          },
+          {
+            "id": "diversity_is_semantic",
+            "requirement": "按childDecision、domainState、stateTransition、observableOutcome和学习证据比较主要活动。换图、字卡、台词、背景、分数或widgetType不构成新机制；同widgetType可以承载不同机制。每课选择目标确实需要的组合，不设最低游戏种数；不能整课重复听音选卡/拖到唯一答案而宣称多样。窄目标的必要重复须说明教学理由并另做迁移检查，审查者判断是否充分，理由文字本身不算通过。"
+          },
+          {
+            "id": "real_exploration_and_creation",
+            "requirement": "适合的目标提供探索、构建试验、调整条件、空间路线、声音比较/记忆、角色轮流、情景分支或表达创作。构建须保留孩子作品并按结构检验；路线须按当前位置移动；实验须由条件驱动结果。禁止选中预定答案后自动完成全部操作。允许多条有效路径和多个合理作品；开放表达不得伪造唯一正确答案。"
+          },
+          {
+            "id": "purposeful_lesson_structure",
+            "requirement": "按需要组合情境、观察、教师示范、尝试、解释、巩固、迁移与回顾，允许必要短讲解，不把讲解硬套互动外壳。页数取完成教学所需的规模，遵守现有技术上限，不能凑固定页数或类型顺序。一屏一事可以通过多阶段状态推进；较长任务分段并可恢复。保留本课已有锁定题数量与顺序，不把某课四题推广为所有课程硬配额。"
+          },
+          {
+            "id": "feedback_and_revision",
+            "requirement": "反馈解释可观察原因并指向下一次尝试，不只报对错或播放庆祝。可撤销、重置、重试或比较前后结果，提示逐级按需提供。首答前不高亮答案；记录独立尝试与获助/演示后的完成。失败不惩罚孩子，不因拖拽精度或操作速度低而判学科不会。"
+          },
+          {
+            "id": "low_reading_and_accessibility",
+            "requirement": "一二年级遮住非目标文字仍能听懂当前任务、识别有意义且可区分的图片、操作、理解反馈并继续。目标字形可见但指令不可依赖识字；人物造型和说听关系一致。装饰图、emoji、拼音和给纯文字选项加喇叭不达标。触控目标至少48px，窄屏可玩；精细拖动/轨迹提供容错及等价点选操作，手部精度与学科证据分开。不能机械强制所有活动有三个选项。"
+          },
+          {
+            "id": "teacher_and_audio_pacing",
+            "requirement": "使用本学科冻结教师及预录音频。先说清当前任务，再让儿童尝试；只在有教学意义的状态变化讲解，重播定位当前状态。正式音频完成、失败重试、页面隐藏取消、恢复不重答等可靠性要求保留，但不计为新玩法。不得用浏览器/系统合成音替代；不把中文录音字数经验无区别用于英语短词、音素或数词，按实际音频合同核验。"
+          },
+          {
+            "id": "media_with_learning_value",
+            "requirement": "3D用于空间关系或观察视角，视频用于必须观察的真实变化，编程用于真实顺序/规则目标；选择时说明儿童能做/看到什么和教学收益。无关技术、计时和敏捷操作不能充数；有更清楚的2D方案时可采用。数目、字形、发音、科学因果必须准确，不能让生成图片或随机特效决定正确答案。"
+          },
+          {
+            "id": "bounded_learning_evidence",
+            "requirement": "探索、练习、独立检测与迁移分开。完成动画、看过区域、点击配对或听过声音不能证明已经认字、说过/读过、发音正确或掌握现实行为。新情境检测同一目标，避免超纲；不得将原题、原布局或固定答案位置的重放当作独立迁移，窄目标允许正确答案值重复。作品和观察记录只支持实际记录的能力；涉及口语必须有相应真实证据。课堂分数不能冒充正式积分账本或奖励发放。"
+          },
+          {
+            "id": "review_actual_play",
+            "requirement": "逐课实际操作并记录儿童做了什么、改变什么、从结果能判断什么。对游戏至少核验有效路径、错误/替代路径、撤销或重试以及恢复；开放创作核验多种产物可保留修改。对照代码确认改变决策确实改变领域状态/结果。教材范围、图片理解、教师音频、玩法真实性与多样性、触控恢复分别验收，不能总分抵消硬失败。设计稿、已生成、实玩通过、正式音频、审查、发布回执和学生入口验收分别报告。"
+          }
+        ],
+        "subjectExamples": {
+          "chinese": "依本课目标选择声音比较、规范书写轨迹、词句情境表达或角色回应；听音选卡只能声称相应识别练习，不能证明独立发音。",
+          "math": "一一对应、可撤销点数、轮廓试装、相邻位置路线、改变摆放后比较；按真实对象身份、数量和几何结果计算。",
+          "english": "教材内情境轮流沟通、听辨比较、语义分支或角色回应；区分听懂、模仿与实际口语证据。",
+          "science": "放大观察、选取并标记证据、比较特征、改变条件或制作观察记录；视觉记忆不等于科学概念掌握。"
+        },
+        "officialComparisons": [
+          {
+            "url": "https://open.maic.chat/classroom/U96_9bhRtme4owN8NK3Cs",
+            "lesson": "分数",
+            "observed": "分切和交付、分数搭桥、调整切线检验等分",
+            "principle": "规则与结果由同一知识模型驱动，而非选择后自动过关"
+          },
+          {
+            "url": "https://open.maic.chat/classroom/mWaTO92icaXwC4eZgv1Jb",
+            "lesson": "电子电路",
+            "observed": "线路构建、调整信号参数",
+            "principle": "保留中间状态，允许试验和修订；不照搬低年级不适合的知识难度"
+          },
+          {
+            "url": "https://open.maic.chat/classroom/adSd7bead8SsLX2FNjWng",
+            "lesson": "Photoshop",
+            "observed": "讲解与实验穿插，蒙版自由涂抹和调整",
+            "principle": "必要讲解与真实创造并存，不要求每步唯一答案"
+          },
+          {
+            "url": "https://open.maic.chat/classroom/W7OH7Ba7_L4r7wlz0g6mh",
+            "lesson": "Python",
+            "observed": "编辑、运行、结果界面及分级提示",
+            "principle": "尝试—检查—解释—修改；仅参考机制，不为低年级强加编程"
+          }
+        ]
+      },
+      "sha256": "c0f2ef49247131cadd690288ec0b457355d831ca232f867474d7b64e1ca2279f"
+    }
+  },
+  "sha256": "a8c5abe6f83e62b15373f889b8bdab6678344a73a184b089739ea8fc016c8c2e"
+}

@@ -5,13 +5,12 @@ import {chromium} from '../../student-web/node_modules/playwright/index.mjs';
 
 const fixture = process.env.MIRA_FIXED_GAME_TEST_PREVIEW;
 const useDraftPatch = process.env.MIRA_FIXED_GAME_TEST_DRAFT === '1';
-const patch = new URL('../patches/0308-mira-fixed-game-landscape-fullscreen.patch', import.meta.url);
+const orbitCss = new URL('../overlay/app/mira-student-orbit.css', import.meta.url);
 
 function draftStyle() {
-  const cssHunks = readFileSync(patch, 'utf8').split('diff --git a/app/mira-student-orbit.css b/app/mira-student-orbit.css')[1];
-  assert.ok(cssHunks, 'Fullscreen patch must contain the authored CSS');
-  return cssHunks.split('\n').filter(line => line.startsWith('+') && !line.startsWith('+++'))
-    .map(line => line.slice(1)).join('\n');
+  const css = readFileSync(orbitCss, 'utf8');
+  assert.ok(css.includes('data-mira-fixed-game-landscape'), 'Overlay CSS must contain the authored fullscreen layout');
+  return css;
 }
 
 test('short landscape fullscreen fits a fixed game with all classroom controls reachable', {

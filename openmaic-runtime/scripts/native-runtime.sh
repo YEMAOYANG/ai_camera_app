@@ -351,8 +351,9 @@ load_openmaic_recovery_env() {
     return 1
   }
   patch_file="${RUNTIME_ROOT}/patches/0007-mira-sample-deterministic-recovery.patch"
+  [[ -f "${patch_file}" ]] || patch_file="${RUNTIME_ROOT}/overlay/lib/server/mira-sample-deterministic-recovery.ts"
   [[ -f "${patch_file}" ]] || {
-    echo "Deterministic recovery patch 0007 is missing." >&2
+    echo "Deterministic recovery source is missing." >&2
     return 1
   }
   patch_sha="$(shasum -a 256 "${patch_file}" | awk '{print $1}')"
@@ -382,8 +383,9 @@ load_openmaic_recovery_env() {
     return 1
   }
   child_patch_file="${RUNTIME_ROOT}/patches/0008-mira-sample-tts-credential-recovery.patch"
+  [[ -f "${child_patch_file}" ]] || child_patch_file="${RUNTIME_ROOT}/overlay/lib/server/mira-sample-tts-credential-recovery.ts"
   [[ -f "${child_patch_file}" ]] || {
-    echo "TTS credential recovery patch 0008 is missing." >&2
+    echo "TTS credential recovery source is missing." >&2
     return 1
   }
   child_patch_sha="$(shasum -a 256 "${child_patch_file}" | awk '{print $1}')"
@@ -424,8 +426,9 @@ load_openmaic_formal_citation_recovery_env() {
     return 1
   }
   patch_file="${RUNTIME_ROOT}/patches/0043-mira-formal-citation-recovery.patch"
+  [[ -f "${patch_file}" ]] || patch_file="${RUNTIME_ROOT}/overlay/lib/server/mira-formal-citation-recovery.ts"
   [[ -f "${patch_file}" ]] || {
-    echo "Formal citation recovery patch 0043 is missing." >&2
+    echo "Formal citation recovery source is missing." >&2
     return 1
   }
   patch_sha="$(shasum -a 256 "${patch_file}" | awk '{print $1}')"
