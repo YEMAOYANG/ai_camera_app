@@ -1940,6 +1940,9 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-
  * is an explicit overlay; typing and recording never resize the activity. */
 [data-mira-compact-discussion-toggle] { display: none; }
 @media (max-width: 640px), (min-width: 641px) and (max-height: 500px) {
+  html[data-mira-student-theme='storybook'] [data-mira-canvas-surround] {
+    padding: 4px;
+  }
   html[data-mira-student-theme='storybook'] [data-mira-canvas-surround] > div,
   html[data-mira-student-theme='storybook'] .interactive-iframe-viewport {
     border: 0 !important;
@@ -1980,21 +1983,23 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-
   html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-compact-discussion-toggle] {
     display: flex; align-items: center; justify-content: center; position: absolute;
     bottom: 4px; left: 4px; width: 48px; height: 48px; z-index: 40;
-    background: white; border: 1px solid #cbd5e1; border-radius: 12px;
+    background: #fffbf0; border: 1.5px solid #dbc193; border-radius: 14px;
+    box-shadow: 0 2px 0 #d1b581;
   }
   [data-mira-compact-discussion-toggle] img { width: 36px; height: 36px; border-radius: 50%; }
-  [data-mira-compact-discussion-toggle] svg { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; background: white; border-radius: 50%; }
+  [data-mira-compact-discussion-toggle] svg { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; background: #fffbf0; border-radius: 50%; }
   html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-speech-stage] { min-width: 0; height: 56px; margin: 0 4px; }
   html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-testid='roundtable-non-presentation-card'] {
     padding: 0 4px; border-radius: 12px; overflow: visible;
   }
   html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-speech-card] {
-    width: 100%; max-width: 100%; max-height: 52px; min-height: 48px; padding: 2px 32px 2px 4px;
+    width: 100%; max-width: 100%; max-height: 52px; min-height: 48px; padding: 2px 32px 2px 14px;
   }
   html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'][data-mira-discussion-expanded='true'] [data-mira-speech-stage] {
     position: absolute; left: 4px; right: 4px; bottom: 105px;
     height: min(220px, calc(100dvh - 160px)); margin: 0; z-index: 30;
-    background: white; border: 1px solid #cbd5e1; border-radius: 12px;
+    background: #fffdf7; border: 1.5px solid #dbc193; border-radius: 16px;
+    box-shadow: 0 12px 28px rgba(84, 56, 20, 0.18);
   }
   html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'][data-mira-discussion-expanded='true'] [data-mira-speech-card] { max-height: 100%; }
   html [data-mira-classroom-root] [data-mira-roundtable-layout='standard'] [data-mira-discussion-rail='participants'] {
@@ -2127,7 +2132,8 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-
   }
 }
 
-/* Mouse-operated classrooms use the original toolbar's quiet, compact scale.
+/* Mouse-operated classrooms use the original toolbar's quiet, compact scale
+ * and maximize the 16:9 learning stage by reclaiming vertical chrome height.
  * Narrow / touch layouts retain their existing 48px targets and wrapping. */
 @media (min-width: 641px) and (min-height: 501px) and (hover: hover) and (pointer: fine) {
   html[data-mira-student-theme='storybook'] {
@@ -2135,14 +2141,140 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-
     --mira-orbit-control-radius: var(--mira-classroom-control-radius, 8px);
   }
 
+  /* Slim scene header and flush sidebar header to give the 16:9 stage +10px height */
+  html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] {
+    height: 38px;
+    min-height: 38px;
+    padding-inline: 18px;
+  }
+
+  html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] h1 {
+    font-size: 15.5px;
+  }
+
+  html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] span {
+    padding: 1px 9px;
+    font-size: 11px;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-mira-chrome='scene-sidebar']
+    [data-mira-sidebar-header] {
+    height: 38px;
+    min-height: 38px;
+    margin-top: 0;
+    margin-bottom: 0;
+    border-bottom: 1px solid rgba(224, 204, 168, 0.65);
+  }
+
+  /* Tighter sunlit surround padding + refined picture frame for +22px vertical stage room */
+  html[data-mira-student-theme='storybook'] [data-mira-canvas-surround] {
+    padding: 5px 10px;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-mira-canvas-surround]:not([class*='bg-blue-'])
+    > div {
+    border-radius: 18px;
+    border-width: 2px;
+    box-shadow:
+      0 14px 34px rgba(84, 56, 20, 0.13),
+      0 3px 10px rgba(84, 56, 20, 0.07);
+  }
+
+  html[data-mira-student-theme='storybook'] .interactive-iframe-viewport {
+    border-radius: 18px !important;
+    box-shadow:
+      0 0 0 2px #fffdf8,
+      0 0 0 3.5px rgba(217, 194, 152, 0.95),
+      0 16px 36px rgba(84, 56, 20, 0.15),
+      0 3px 10px rgba(84, 56, 20, 0.08);
+  }
+
   html[data-mira-student-theme='storybook'] [data-mira-chrome='playback-controls'],
   html[data-mira-student-theme='storybook']
     [data-mira-roundtable-layout='standard']
     [data-mira-chrome='playback-controls'] {
-    min-height: 46px;
-    padding-block: 5px;
+    min-height: 40px;
+    padding-block: 3px;
     padding-inline: 12px;
     gap: 8px;
+  }
+
+  /* Compact desktop bottom roundtable dock when viewing/listening (+58px vertical stage room).
+   * Automatically expands when the student opens voice/text input or drags the dock. */
+  html[data-mira-student-theme='storybook']
+    [data-testid='roundtable-region'][data-mira-roundtable-layout='standard'][data-collapsed='false']:not([data-dragging='true']):not([data-mira-discussion-input-active='true']) {
+    max-height: 158px;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-testid='roundtable-region'][data-mira-roundtable-layout='standard'][data-collapsed='false']:not([data-dragging='true']):not([data-mira-discussion-input-active='true'])
+    [data-mira-discussion-rail='participants'] {
+    padding-block: 2px;
+    gap: 2px;
+    justify-content: center;
+    background: transparent;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-testid='roundtable-region'][data-mira-roundtable-layout='standard'][data-collapsed='false']:not([data-dragging='true']):not([data-mira-discussion-input-active='true'])
+    [data-mira-participant-track] {
+    padding-block: 2px;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-testid='roundtable-region'][data-mira-roundtable-layout='standard'][data-collapsed='false']:not([data-dragging='true']):not([data-mira-discussion-input-active='true'])
+    [data-mira-participant-input] {
+    padding-block: 0;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-testid='roundtable-region'][data-mira-roundtable-layout='standard'][data-collapsed='false']:not([data-dragging='true']):not([data-mira-discussion-input-active='true'])
+    [data-mira-speech-card] {
+    max-height: 98px;
+    padding-block: 6px;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-testid='roundtable-region'][data-mira-roundtable-layout='standard'][data-collapsed='false']:not([data-dragging='true']):not([data-mira-discussion-input-active='true'])
+    [data-mira-participant-avatar] {
+    width: 38px;
+    height: 38px;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-testid='roundtable-region'][data-mira-roundtable-layout='standard'][data-collapsed='false']:not([data-dragging='true']):not([data-mira-discussion-input-active='true'])
+    [data-mira-participant-scroll] {
+    min-height: 38px;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-testid='roundtable-region'][data-mira-roundtable-layout='standard'][data-collapsed='false']:not([data-dragging='true']):not([data-mira-discussion-input-active='true'])
+    [data-mira-user-avatar] > div:first-child {
+    width: 40px;
+    height: 40px;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-testid='roundtable-region'][data-mira-roundtable-layout='standard'][data-collapsed='false']:not([data-dragging='true']):not([data-mira-discussion-input-active='true'])
+    [data-mira-user-avatar] > div:first-child > div:not([data-mira-avatar-ring]):not(.absolute) {
+    width: 34px;
+    height: 34px;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-testid='roundtable-region'][data-mira-roundtable-layout='standard'][data-collapsed='false']:not([data-dragging='true']):not([data-mira-discussion-input-active='true'])
+    [data-mira-user-avatar] > div:first-child > div.absolute:not([data-mira-avatar-ring]) {
+    width: 15px;
+    height: 15px;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-testid='roundtable-region'][data-mira-roundtable-layout='standard'][data-collapsed='false']:not([data-dragging='true']):not([data-mira-discussion-input-active='true'])
+    [data-mira-discussion-rail='teacher']
+    > .flex-1 {
+    padding-top: 2px;
   }
 
   html[data-mira-student-theme='storybook']
@@ -2168,16 +2300,16 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-
   html[data-mira-student-theme='storybook']
     [data-mira-chrome='playback-controls']
     [data-mira-playback-group] {
-    min-height: 36px;
-    height: 36px;
+    min-height: 32px;
+    height: 32px;
     padding-inline: 8px;
     gap: 2px;
     border-radius: 999px;
     border: 1.5px solid #dbc294;
     background: linear-gradient(180deg, #fffefb 0%, #faf0db 100%);
     box-shadow:
-      0 3px 0 #d1b581,
-      0 6px 16px rgba(96, 66, 22, 0.12);
+      0 2.5px 0 #d1b581,
+      0 5px 14px rgba(96, 66, 22, 0.12);
   }
 
   html[data-mira-student-theme='storybook']

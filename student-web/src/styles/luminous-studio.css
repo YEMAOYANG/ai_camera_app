@@ -3554,12 +3554,15 @@ body:has(.schoolbag-shell) {
 
 @media (max-width: 768px) {
   .schoolbag-shell .schoolbag-header {
-    height: 52px;
-    padding: 0 16px;
+    height: auto;
+    min-height: 52px;
+    padding: env(safe-area-inset-top, 0px) max(14px, env(safe-area-inset-right, 0px)) 0 max(14px, env(safe-area-inset-left, 0px));
+    gap: 10px;
   }
   .textbook-classroom .schoolbag-header {
-    height: 46px;
-    padding: 0 14px;
+    height: auto;
+    min-height: 44px;
+    padding: env(safe-area-inset-top, 0px) max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
   }
   .schoolbag-desk-owner {
     display: none;
@@ -3567,7 +3570,7 @@ body:has(.schoolbag-shell) {
   .schoolbag-auth .student-auth-header {
     position: relative;
     height: auto;
-    padding: 16px 20px;
+    padding: max(14px, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) 14px max(18px, env(safe-area-inset-left, 0px));
     background: #fbf6ea;
   }
   .schoolbag-auth .student-auth-main {
@@ -3586,10 +3589,54 @@ body:has(.schoolbag-shell) {
   }
   .schoolbag-auth .student-auth-panel {
     min-height: 0;
-    padding: 28px 20px 40px;
+    padding: 24px 18px max(36px, env(safe-area-inset-bottom, 0px));
   }
   .schoolbag-home .schoolbag-main {
-    padding: 8px 18px 24px;
+    padding: 8px 14px max(24px, env(safe-area-inset-bottom, 0px));
+  }
+  .schoolbag-shell.textbook-page.storybook-directory .schoolbag-main {
+    padding: 12px 14px max(28px, env(safe-area-inset-bottom, 0px));
+  }
+  .learning-review-shell .schoolbag-main {
+    padding: 10px 14px max(24px, env(safe-area-inset-bottom, 0px));
+  }
+  .textbook-page .textbook-welcome {
+    grid-template-columns: 1fr;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .directory-book-spread .textbook-unit-sidebar {
+    padding: 16px 14px;
+  }
+  .directory-book-spread .textbook-unit-content {
+    padding: 18px 14px 22px;
+  }
+  .directory-book-spread .textbook-unit-introduction {
+    padding: 14px;
+  }
+  .studio-station-banner,
+  .learning-review-start--studio,
+  .homework-capture--studio,
+  .course-detail .course-detail-hero,
+  .course-detail .course-detail-outline,
+  .course-detail .course-detail-report {
+    padding: 16px 14px;
+  }
+  .homework-craft-mat {
+    padding: 16px 14px;
+  }
+  .homework-answer-form {
+    padding: 14px;
+  }
+  .homework-review-dialog {
+    max-width: calc(100vw - 20px);
+    max-height: calc(100dvh - 28px);
+    padding: 14px;
+  }
+  .schoolbag-subjects.studio-subject-coasters .schoolbag-subject {
+    grid-template-columns: 60px minmax(0, 1fr);
+    padding: 12px 14px 12px 12px;
+    gap: 12px;
   }
   .studio-desk-top {
     flex-direction: column;
@@ -3625,30 +3672,153 @@ body:has(.schoolbag-shell) {
   }
   .storybook-player.storybook-turntable-dock {
     margin-top: 14px;
-    border-radius: 24px;
+    padding: 10px 14px;
+    border-radius: 22px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
   }
   .storybook-book-frame {
-    padding: 16px 16px 26px;
+    padding: 14px 14px 22px;
   }
   .storybook-book-frame .storybook-illustration,
   .storybook-book-frame .storybook-illustration:has([data-wide="true"]) {
-    height: clamp(240px, 42svh, 380px);
+    height: clamp(220px, 40svh, 360px);
+  }
+  .textbook-classroom-section {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 12px;
   }
   .textbook-classroom .textbook-classroom-frame,
   .textbook-classroom .textbook-classroom-stage--section {
-    height: calc(100dvh - 46px);
+    height: calc(100dvh - 44px - env(safe-area-inset-top, 0px));
+  }
+}
+
+@media (max-width: 560px) {
+  .directory-book-spread .textbook-lesson {
+    grid-template-columns: 38px minmax(0, 1fr);
+    padding: 12px 14px;
+    gap: 10px 12px;
+  }
+  .directory-book-spread .textbook-lesson > a,
+  .directory-book-spread .textbook-lesson > button {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    justify-content: center;
+  }
+  .learning-next-picture.desk-tray-card .desk-continue-card,
+  .learning-next-picture.desk-tray-card .learning-picture-rest {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .storybook-book-frame .storybook-explore button {
+    grid-template-columns: 76px minmax(0, 1fr);
   }
 }
 
 @media (max-width: 480px) {
+  .schoolbag-shell .schoolbag-header-start {
+    gap: 8px;
+  }
+  .schoolbag-shell .schoolbag-brand > span.schoolbag-brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .schoolbag-shell .schoolbag-brand-mark img {
+    width: 28px;
+    height: 28px;
+  }
+  .schoolbag-shell .schoolbag-brand strong {
+    font-size: 16px;
+  }
+  .schoolbag-shell .schoolbag-context-nav a,
+  .schoolbag-shell .schoolbag-rest {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+  .full-openmaic-toolbar {
+    padding: 0 max(10px, env(safe-area-inset-right, 0px)) 0 max(10px, env(safe-area-inset-left, 0px));
+    gap: 8px;
+  }
+  .full-openmaic-back {
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+  .full-openmaic-context > span {
+    display: none;
+  }
   .schoolbag-subjects.studio-subject-coasters {
     grid-template-columns: 1fr;
   }
+  .learning-review-choices > button {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .learning-review-choices > button > svg {
+    width: 84px;
+    flex-shrink: 0;
+  }
+  .homework-digit-choices button {
+    min-width: 46px;
+    min-height: 46px;
+  }
   .schoolbag-auth .mira-pin-slot {
-    height: 62px;
+    height: 58px;
   }
   .auth-pair-inline-link {
     white-space: normal;
     text-align: center;
+  }
+}
+
+/* Short landscape phones (e.g. 844x390 / 667x375): prevent auth clipping and maximize classroom height */
+@media (max-height: 520px) and (orientation: landscape) {
+  .schoolbag-auth .student-auth-header {
+    height: 52px;
+    padding: 0 20px;
+  }
+  .schoolbag-auth .student-auth-intro {
+    padding: 56px 20px 12px;
+  }
+  .schoolbag-auth .student-auth-intro h1 {
+    font-size: 24px;
+  }
+  .schoolbag-auth .bag-scene-slot {
+    height: 200px;
+    min-height: 170px;
+  }
+  .schoolbag-auth .student-auth-panel {
+    padding: 54px 20px 16px;
+  }
+  .schoolbag-auth .mira-pin-slot {
+    height: 48px;
+  }
+  .unlock-keypad button {
+    height: 40px;
+  }
+  .textbook-classroom .schoolbag-header {
+    height: 38px;
+    min-height: 38px;
+    padding: 0 max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
+  }
+  .textbook-classroom .schoolbag-context-nav a,
+  .textbook-classroom .schoolbag-rest {
+    min-height: 28px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .textbook-classroom .textbook-classroom-frame,
+  .textbook-classroom .textbook-classroom-stage--section {
+    height: calc(100dvh - 38px);
+  }
+  .full-openmaic-toolbar {
+    height: 38px;
+    min-height: 38px;
+  }
+  .full-openmaic-stage {
+    height: calc(100dvh - 38px);
   }
 }

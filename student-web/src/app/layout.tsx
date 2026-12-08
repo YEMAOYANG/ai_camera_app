@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { SchoolbagMotionProvider } from "@/components/schoolbag/schoolbag-motion";
 import "katex/dist/katex.min.css";
 import "./globals.css";
@@ -23,6 +23,13 @@ export const metadata: Metadata = {
     template: "%s · 暖瞳学习空间",
   },
   description: "面向小学一至六年级的互动学习空间",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#fdf8ee",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
