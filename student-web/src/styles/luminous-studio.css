@@ -1171,76 +1171,192 @@ body:has(.schoolbag-shell) {
   padding: 16px 36px 44px;
 }
 
-.textbook-page .textbook-welcome {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 18px;
-  padding: 12px 22px;
-  border-radius: 24px;
-  background: rgba(255, 253, 249, 0.94);
-  border: 1.5px solid #e7dcc8;
-  box-shadow: 0 5px 0 rgba(218, 202, 176, 0.72), 0 12px 28px rgba(45, 32, 16, 0.08);
-  margin-bottom: 16px;
-}
-
-.textbook-page .textbook-welcome > div.textbook-welcome-bar {
+.schoolbag-shell.textbook-page .textbook-welcome.textbook-studio-masthead {
+  position: relative;
+  z-index: 20;
+  overflow: visible;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px 14px;
+  justify-content: space-between;
+  gap: 14px 24px;
+  padding: 12px 18px 12px 16px;
+  border-radius: 22px;
+  background: linear-gradient(
+    108deg,
+    color-mix(in srgb, var(--dir-wash, #faf1df) 78%, #fffdf9) 0%,
+    #fffdf9 44%,
+    #fffdf9 100%
+  );
+  border: 1.5px solid #e7dcc8;
+  box-shadow: 0 4px 0 rgba(218, 202, 176, 0.65), 0 12px 26px rgba(45, 32, 16, 0.06);
+  margin-bottom: 18px;
+}
+
+.schoolbag-shell.textbook-page .textbook-welcome.textbook-studio-masthead > div.textbook-welcome-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .textbook-welcome-cover {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 54px;
+  width: 48px;
+  height: 56px;
+  padding: 3px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--dir-wash, #faf1df) 85%, #fffdf9);
+  border: 1px solid color-mix(in srgb, var(--dir-accent, #2e6796) 22%, #e7dcc8);
   flex-shrink: 0;
-  filter: drop-shadow(0 4px 8px rgba(45, 32, 16, 0.18));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 3px 8px rgba(45, 32, 16, 0.08);
 }
 
 .textbook-welcome-cover img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  transform: rotate(-3deg);
+  filter: drop-shadow(0 3px 6px rgba(45, 32, 16, 0.18));
+}
+
+.textbook-masthead-title {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.textbook-masthead-headline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  min-width: 0;
 }
 
 .textbook-page .textbook-bookline {
   display: inline-flex;
   align-items: center;
-  padding: 5px 14px;
+  margin: 0;
+  padding: 2.5px 10px;
   border-radius: 999px;
-  background: linear-gradient(180deg, var(--dir-accent, #df6a52) 0%, var(--dir-accent-deep, #b8422d) 100%);
-  color: #fffdf9;
-  font-size: 13px;
+  background: color-mix(in srgb, var(--dir-accent, #df6a52) 13%, #fffdf9);
+  border: 1px solid color-mix(in srgb, var(--dir-accent, #df6a52) 30%, transparent);
+  color: var(--dir-accent-deep, #b8422d);
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
-.textbook-page .textbook-welcome h1 {
+.schoolbag-shell.textbook-page .textbook-welcome.textbook-studio-masthead h1 {
   font-family: var(--font-mira-sans);
-  font-size: clamp(22px, 2vw, 27px);
+  font-size: clamp(20px, 1.8vw, 24px);
   font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   margin: 0;
   color: #1e343b;
 }
 
+.textbook-masthead-meta {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #6d6150;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.textbook-masthead-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+
 .textbook-page .textbook-discover-link {
-  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 38px;
+  padding: 0 14px;
   border-radius: 999px;
   background: var(--dir-wash, #faf1df);
-  border: 1px solid rgba(212, 195, 166, 0.8);
+  border: 1px solid color-mix(in srgb, var(--dir-accent, #df6a52) 26%, #d9c9ad);
   color: #1e343b;
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 13.5px;
+  font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
   transition: transform 150ms var(--mira-ease-out), background-color 150ms ease;
+}
+
+.textbook-edition-switcher {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.textbook-edition-switcher .mira-disclosure-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #fbf6eb;
+  border: 1.5px solid #e2d4bc;
+  box-shadow: 0 2px 0 rgba(214, 198, 170, 0.55);
+  color: #3c342a;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 140ms var(--mira-ease-out), background-color 140ms ease, border-color 140ms ease;
+}
+
+.textbook-edition-switcher .mira-disclosure-trigger:hover {
+  background: #f6ecda;
+  border-color: #d6c19d;
+}
+
+.textbook-edition-switcher .mira-disclosure-trigger svg {
+  transition: transform 180ms var(--mira-ease-out);
+  color: #7c6b54;
+}
+
+.textbook-edition-switcher .mira-disclosure-trigger[data-state="open"] {
+  background: #f4e8d2;
+  border-color: #d3b88c;
+  color: #1e343b;
+}
+
+.textbook-edition-switcher .mira-disclosure-trigger[data-state="open"] svg {
+  transform: rotate(180deg);
+}
+
+.textbook-edition-switcher .mira-disclosure-content:not([hidden]) {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 50;
+  width: min(390px, calc(100vw - 36px));
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: rgba(255, 253, 249, 0.99);
+  border: 1.5px solid #e2d3b8;
+  box-shadow: 0 18px 40px rgba(45, 32, 16, 0.16), 0 4px 12px rgba(45, 32, 16, 0.06);
 }
 
 .textbook-page .textbook-welcome-art {
@@ -1769,28 +1885,29 @@ body:has(.schoolbag-shell) {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
-  margin: 0 0 14px;
+  gap: 3px;
+  padding: 3px;
+  margin: 0;
   border-bottom: 0;
   border-radius: 999px;
-  background: #e6dac4;
-  border: 1px solid #d7c7ac;
-  box-shadow: inset 0 2px 5px rgba(35, 55, 62, 0.08);
+  background: #ebe0cc;
+  border: 1px solid #d9c8ac;
+  box-shadow: inset 0 1.5px 4px rgba(35, 55, 62, 0.08);
 }
 
 .textbook-browser .textbook-view-switch button {
   position: relative;
   z-index: 1;
-  min-height: 44px;
-  padding: 0 22px;
+  min-height: 36px;
+  padding: 0 15px;
   margin: 0;
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #5b4f3e;
-  font-size: 15px;
+  color: #5d5141;
+  font-size: 13.5px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .textbook-browser .textbook-view-switch button[aria-pressed="true"] {
@@ -1804,7 +1921,7 @@ body:has(.schoolbag-shell) {
   z-index: 0;
   border-radius: 999px;
   background: #fffdf9;
-  box-shadow: 0 3px 10px rgba(35, 55, 62, 0.12), inset 0 1px 0 #ffffff;
+  box-shadow: 0 2px 8px rgba(35, 55, 62, 0.11), inset 0 1px 0 #ffffff;
 }
 
 .textbook-view-label {
@@ -1812,7 +1929,7 @@ body:has(.schoolbag-shell) {
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 /* Dotted Golden Chapter Trail */
@@ -1820,40 +1937,49 @@ body:has(.schoolbag-shell) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  margin-bottom: 20px;
+  gap: 16px;
+  margin-bottom: 16px;
 }
 
 .picture-lesson-title-block {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px 18px;
+  gap: 4px 16px;
   flex: 1;
   min-width: 0;
 }
 
 .picture-lesson-title-block h2 {
   margin: 0;
-  font-size: clamp(24px, 2.4vw, 32px);
+  font-size: clamp(22px, 2.1vw, 28px);
   font-weight: 800;
   color: #1e343b;
 }
 
 .picture-lesson-trail {
   flex: 1;
-  min-width: 90px;
-  height: 5px;
-  background-image: radial-gradient(circle, rgba(223, 158, 40, 0.65) 2.2px, transparent 2.6px);
-  background-size: 15px 5px;
+  min-width: 72px;
+  height: 4px;
+  background-image: radial-gradient(circle, rgba(223, 158, 40, 0.65) 2px, transparent 2.4px);
+  background-size: 14px 4px;
   background-repeat: repeat-x;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
 }
 
 .picture-lesson-title-block p {
   width: 100%;
   margin: 0;
-  font-size: 14px;
+  font-size: 13.5px;
   color: var(--mira-muted);
+}
+
+.picture-lesson-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .picture-lesson-tools .learning-listen {
@@ -3504,6 +3630,9 @@ body:has(.schoolbag-shell) {
    10. Unified Responsive Breakpoints (1280 / 1024 / 768 / 480)
    ---------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
+  .schoolbag-shell.textbook-page .textbook-welcome.textbook-studio-masthead {
+    flex-wrap: wrap;
+  }
   .schoolbag-subjects.studio-subject-coasters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -3600,10 +3729,50 @@ body:has(.schoolbag-shell) {
   .learning-review-shell .schoolbag-main {
     padding: 10px 14px max(24px, env(safe-area-inset-bottom, 0px));
   }
-  .textbook-page .textbook-welcome {
-    grid-template-columns: 1fr;
+  .schoolbag-shell.textbook-page .textbook-welcome.textbook-studio-masthead {
+    flex-direction: column;
+    align-items: stretch;
     padding: 12px 14px;
-    gap: 10px;
+    gap: 12px;
+  }
+  .textbook-masthead-meta {
+    white-space: normal;
+  }
+  .textbook-masthead-controls {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    width: 100%;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(214, 198, 170, 0.65);
+  }
+  .textbook-edition-switcher {
+    flex: 1 1 auto;
+  }
+  .textbook-edition-switcher .mira-disclosure-trigger {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .textbook-edition-switcher .mira-disclosure-content:not([hidden]) {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    box-shadow: none;
+    background: #fcf8ef;
+  }
+  .textbook-browser .textbook-view-switch {
+    flex: 1 0 auto;
+    justify-content: stretch;
+  }
+  .textbook-browser .textbook-view-switch button {
+    flex: 1;
+    justify-content: center;
+  }
+  .picture-lesson-directory > header {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+  }
+  .picture-lesson-trail {
+    display: none;
   }
   .directory-book-spread .textbook-unit-sidebar {
     padding: 16px 14px;

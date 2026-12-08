@@ -116,34 +116,42 @@ export function LearningTextbooks({ student, location }: { student: Student; loc
           : !detail ? <TextbookLoading label="正在读取单元" />
           : location?.introductionId ? <div className="textbook-state" role="alert"><h2>这份导学还没有准备好</h2><Button asChild><Link href="/learning/textbooks">回到教材目录</Link></Button></div>
           : <>
-            <section className="textbook-welcome" aria-label="走进这门学科">
+            <section className="textbook-welcome textbook-studio-masthead" aria-label="走进这门学科">
               <div className="textbook-welcome-bar">
                 <span className="textbook-welcome-cover" aria-hidden="true">
-                  <Image src={`/images/studio/book-${detail.book.subject}.png`} alt="" width={44} height={54} />
+                  <Image src={`/images/studio/book-${detail.book.subject}.png`} alt="" width={46} height={56} />
                 </span>
-                <p className="textbook-bookline">{detail.selected ? "我的学校课本" : "教材目录"}</p>
-                <h1>{detail.book.title.split(/\s+/).map((part, index) => <span key={`${index}-${part}`}>{index > 0 ? " " : ""}{part}</span>)}</h1>
-                {detail.explorationCourse ? <Link prefetch={false} className="textbook-discover-link" href={`/learning/textbooks/courses/${detail.explorationCourse.contentKey}`}><Compass size={20} aria-hidden="true" />先认识{subjectNames[detail.book.subject]}<ArrowRight size={20} aria-hidden="true" /></Link>
-                  : detail.introduction ? <Link className="textbook-discover-link" href={textbookIntroductionPath(detail.book, detail.introduction.introductionId)}><Compass size={20} aria-hidden="true" />先认识{subjectNames[detail.book.subject]}<ArrowRight size={20} aria-hidden="true" /></Link> : null}
+                <div className="textbook-masthead-title">
+                  <div className="textbook-masthead-headline">
+                    <h1>{detail.book.title.split(/\s+/).map((part, index) => <span key={`${index}-${part}`}>{index > 0 ? " " : ""}{part}</span>)}</h1>
+                    <p className="textbook-bookline">{detail.selected ? "我的学校课本" : "教材目录"}</p>
+                  </div>
+                  <p className="textbook-masthead-meta">
+                    {[detail.book.publisher, detail.book.editionLabel, detail.book.unitCount > 0 ? `${detail.book.unitCount} 个单元` : null].filter(Boolean).join(" · ")}
+                  </p>
+                </div>
               </div>
-              {detail.introduction?.presentation ? <div className="textbook-welcome-art"><TextbookPicture art={detail.introduction.presentation.scenes[0].art} thumbnail /></div> : null}
+              <div className="textbook-masthead-controls">
+                {detail.explorationCourse ? <Link prefetch={false} className="textbook-discover-link" href={`/learning/textbooks/courses/${detail.explorationCourse.contentKey}`}><Compass size={16} aria-hidden="true" />先认识{subjectNames[detail.book.subject]}<ArrowRight size={15} aria-hidden="true" /></Link>
+                  : detail.introduction ? <Link className="textbook-discover-link" href={textbookIntroductionPath(detail.book, detail.introduction.introductionId)}><Compass size={16} aria-hidden="true" />先认识{subjectNames[detail.book.subject]}<ArrowRight size={15} aria-hidden="true" /></Link> : null}
+                {books.filter(item => item.subject === detail.book.subject).length > 1 && <Disclosure className="textbook-edition-switcher" title="查看其他教材版本与册次">
+                  <SelectField label="选择教材目录（请家长帮忙）" value={bookKey(detail.book)}
+                    onValueChange={value => { const next = books.find(item => bookKey(item) === value); if (next) router.push(`/learning/textbooks?${new URLSearchParams({ editionId: next.editionId, revisionId: next.revisionId })}`); }}
+                    options={books.filter(item => item.subject === detail.book.subject).map(item => ({ value: bookKey(item),
+                      label: `${item.selected ? "学校课本 · " : ""}${item.publisher} · ${item.editionLabel} · ${item.volume === "upper" ? "上册" : item.volume === "lower" ? "下册" : "全册"}${item.schoolSystem === "five_four" ? " · 五四制" : ""}` }))} />
+                </Disclosure>}
+                {pictureFirst && <div className="textbook-view-switch" role="group" aria-label="课程显示方式">
+                  <button type="button" aria-pressed={view === "pictures"} onClick={() => { setView("pictures"); setChoosingUnit(false); }}>
+                    {view === "pictures" && <motion.span className="textbook-view-thumb" layoutId="textbook-view-thumb" transition={{ type: "spring", stiffness: 360, damping: 28 }} aria-hidden="true" />}
+                    <span className="textbook-view-label"><LayoutGrid size={16} aria-hidden="true" />图片学习</span>
+                  </button>
+                  <button type="button" aria-pressed={view === "directory"} onClick={() => { setView("directory"); setChoosingUnit(false); }}>
+                    {view === "directory" && <motion.span className="textbook-view-thumb" layoutId="textbook-view-thumb" transition={{ type: "spring", stiffness: 360, damping: 28 }} aria-hidden="true" />}
+                    <span className="textbook-view-label"><List size={16} aria-hidden="true" />完整目录</span>
+                  </button>
+                </div>}
+              </div>
             </section>
-            {books.filter(item => item.subject === detail.book.subject).length > 1 && <Disclosure className="textbook-book-info" title="查看其他教材版本与册次">
-              <SelectField label="选择教材目录（请家长帮忙）" value={bookKey(detail.book)}
-                onValueChange={value => { const next = books.find(item => bookKey(item) === value); if (next) router.push(`/learning/textbooks?${new URLSearchParams({ editionId: next.editionId, revisionId: next.revisionId })}`); }}
-                options={books.filter(item => item.subject === detail.book.subject).map(item => ({ value: bookKey(item),
-                  label: `${item.selected ? "学校课本 · " : ""}${item.publisher} · ${item.editionLabel} · ${item.volume === "upper" ? "上册" : item.volume === "lower" ? "下册" : "全册"}${item.schoolSystem === "five_four" ? " · 五四制" : ""}` }))} />
-            </Disclosure>}
-            {pictureFirst && <div className="textbook-view-switch" role="group" aria-label="课程显示方式">
-              <button type="button" aria-pressed={view === "pictures"} onClick={() => { setView("pictures"); setChoosingUnit(false); }}>
-                {view === "pictures" && <motion.span className="textbook-view-thumb" layoutId="textbook-view-thumb" transition={{ type: "spring", stiffness: 360, damping: 28 }} aria-hidden="true" />}
-                <span className="textbook-view-label"><LayoutGrid size={20} aria-hidden="true" />图片学习</span>
-              </button>
-              <button type="button" aria-pressed={view === "directory"} onClick={() => { setView("directory"); setChoosingUnit(false); }}>
-                {view === "directory" && <motion.span className="textbook-view-thumb" layoutId="textbook-view-thumb" transition={{ type: "spring", stiffness: 360, damping: 28 }} aria-hidden="true" />}
-                <span className="textbook-view-label"><List size={20} aria-hidden="true" />完整目录</span>
-              </button>
-            </div>}
             {showPictures && activeUnit ? choosingUnit
               ? <PictureUnitPicker key={`${contentsKey}:${activeUnit.unitId}`} units={detail.units} activeUnit={activeUnit} onChoose={chooseUnit} onCancel={() => setChoosingUnit(false)} />
               : <PictureLessons key={`${contentsKey}:${activeUnit.unitId}`} detail={detail} unit={activeUnit} onChooseUnits={() => setChoosingUnit(true)} />
