@@ -8,31 +8,37 @@
  */
 html[data-mira-student-theme='storybook'] {
   /* Unified WarmSight 「浮空绘本工坊」 palette tokens (matching student-web/src/styles/tokens.css) */
-  --mira-orbit-space: #fdf8ee;
-  --mira-orbit-desk: #f5ebda;
-  --mira-orbit-panel: #fffdf9;
-  --mira-orbit-raised: #f5ede0;
-  --mira-orbit-line: #e3d9c8;
-  --mira-orbit-line-soft: #ede4d5;
-  --mira-orbit-text: #23373e;
-  --mira-orbit-muted: #5d6968;
-  --mira-orbit-cyan: #7d6134;
-  --mira-orbit-lime: #f4bd41;
-  --mira-orbit-lime-base: #c78a16;
-  --mira-orbit-lime-wash: #fcf1d2;
+  --mira-orbit-space: #fcf6e8;
+  --mira-orbit-desk: #ebd7b5;
+  --mira-orbit-desk-deep: #dfc59b;
+  --mira-orbit-sidebar: #f6ead4;
+  --mira-orbit-sidebar-deep: #ede0c5;
+  --mira-orbit-panel: #fffdf7;
+  --mira-orbit-raised: #f7ebd5;
+  --mira-orbit-line: #dec8a0;
+  --mira-orbit-line-soft: #eadbc0;
+  --mira-orbit-text: #2c241e;
+  --mira-orbit-muted: #685847;
+  --mira-orbit-cyan: #875817;
+  --mira-orbit-lime: #f5bc3b;
+  --mira-orbit-lime-bright: #fbd15c;
+  --mira-orbit-lime-base: #c78310;
+  --mira-orbit-lime-wash: #fdf0cc;
+  --mira-orbit-sage: #3f8062;
+  --mira-orbit-sage-wash: #edf7f1;
   --mira-orbit-control-height: var(--mira-classroom-secondary-size, 48px);
   --mira-orbit-control-radius: var(--mira-classroom-control-radius, 8px);
   --mira-orbit-compact-control-height: var(--mira-classroom-secondary-size, 48px);
   --mira-orbit-control-font-size: 15px;
   --mira-orbit-compact-font-size: 14px;
   --mira-orbit-control-icon-size: 18px;
-  --mira-orbit-speech-teacher: #fff9ec;
-  --mira-orbit-speech-agent: #eaf3ec;
-  --mira-orbit-speech-user: #fcf1d2;
-  --mira-orbit-speech-line: #ead6aa;
-  --mira-orbit-note-surface: #fffdf9;
-  --mira-orbit-note-selected: #fcf3de;
-  --mira-orbit-note-playing: #f6e1ae;
+  --mira-orbit-speech-teacher: #fffdf6;
+  --mira-orbit-speech-agent: #f1faf4;
+  --mira-orbit-speech-user: #fdf1cf;
+  --mira-orbit-speech-line: #e2c58e;
+  --mira-orbit-note-surface: #fffdf7;
+  --mira-orbit-note-selected: #fdf2d4;
+  --mira-orbit-note-playing: #f8e0a4;
   background: var(--mira-orbit-space);
   scrollbar-gutter: auto;
   overflow: hidden;
@@ -45,23 +51,36 @@ html[data-mira-student-theme='storybook'] [data-mira-canvas-area] {
   background: var(--mira-orbit-space);
 }
 
-/* Warm sunlit studio backdrop around the centered 16:9 teaching stage.
+/* WarmSight Sunlit Study Wall + Oak Desk Horizon behind the centered 16:9 stage.
  * Authored slide/game interiors keep their own exact colors and geometry;
- * only the outer letterbox surround and card frame share the WarmSight desk. */
+ * only the outer desk surround and picture-mat frame share the studio palette. */
 html[data-mira-student-theme='storybook'] [data-mira-canvas-surround] {
   background:
-    radial-gradient(ellipse 85% 65% at 50% 0%, #fffdf8 0%, var(--mira-orbit-space) 56%, var(--mira-orbit-desk) 100%);
-  padding: 12px 16px;
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      transparent 72%,
+      rgba(222, 194, 148, 0.28) 72.6%,
+      rgba(211, 178, 126, 0.5) 100%
+    ),
+    radial-gradient(
+      ellipse 80% 60% at 24% 0%,
+      #fffef9 0%,
+      var(--mira-orbit-space) 54%,
+      #f4e6cb 100%
+    );
+  padding: 14px 20px;
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-canvas-surround]:not([class*='bg-blue-'])
   > div {
-  border-radius: 18px;
-  border: 1px solid var(--mira-orbit-line);
+  border-radius: 22px;
+  border: 4px solid #fffdf8;
+  outline: 1.5px solid rgba(217, 194, 152, 0.92);
   box-shadow:
-    0 14px 36px rgba(35, 55, 62, 0.08),
-    0 2px 8px rgba(35, 55, 62, 0.04);
+    0 20px 44px rgba(84, 56, 20, 0.14),
+    0 4px 12px rgba(84, 56, 20, 0.07);
   --tw-ring-color: transparent;
 }
 
@@ -73,14 +92,18 @@ html[data-mira-student-theme='storybook']
   background: transparent;
   box-shadow: none;
   border-radius: 0;
+  border: 0;
+  outline: 0;
   --tw-ring-color: transparent;
 }
 
 html[data-mira-student-theme='storybook'] .interactive-iframe-viewport {
-  border-radius: 18px !important;
+  border-radius: 22px !important;
   box-shadow:
-    0 16px 40px rgba(35, 55, 62, 0.11),
-    0 0 0 1px rgba(227, 217, 200, 0.95);
+    0 0 0 4px #fffdf8,
+    0 0 0 5.5px rgba(217, 194, 152, 0.95),
+    0 22px 46px rgba(84, 56, 20, 0.16),
+    0 4px 12px rgba(84, 56, 20, 0.08);
 }
 
 html[data-mira-student-theme='storybook']
@@ -116,13 +139,31 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome] {
   color-scheme: light;
 }
 
-/* Navigation stays distinct from the white teaching canvas. */
-html[data-mira-student-theme='storybook'] [data-mira-chrome='scene-sidebar'],
-html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] {
-  background: var(--mira-orbit-panel);
-  border-color: var(--mira-orbit-line);
-  box-shadow: none;
+/* WarmSight Honey-Linen Book Spine Sidebar & Notes Drawer */
+html[data-mira-student-theme='storybook'] [data-mira-chrome='scene-sidebar'] {
+  background: linear-gradient(180deg, var(--mira-orbit-sidebar) 0%, var(--mira-orbit-sidebar-deep) 100%);
+  border-right: 2px solid #dfcaa3;
+  box-shadow:
+    inset -1px 0 0 rgba(255, 253, 248, 0.65),
+    4px 0 22px rgba(92, 62, 22, 0.07);
   backdrop-filter: none;
+}
+
+html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] {
+  background: linear-gradient(180deg, var(--mira-orbit-sidebar) 0%, var(--mira-orbit-sidebar-deep) 100%);
+  border-left: 2px solid #dfcaa3;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 253, 248, 0.65),
+    -4px 0 22px rgba(92, 62, 22, 0.07);
+  backdrop-filter: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='scene-sidebar']
+  [data-mira-sidebar-header] {
+  border-bottom: 1.5px solid rgba(217, 193, 150, 0.72);
+  padding-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 html[data-mira-student-theme='storybook']
@@ -130,51 +171,100 @@ html[data-mira-student-theme='storybook']
   > div
   > div:first-child
   > span {
-  color: var(--mira-orbit-cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #4b3314;
   font-size: 15px;
-  letter-spacing: 0.08em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='scene-sidebar']
+  > div
+  > div:first-child
+  > span::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fbd05a 0%, #ea9f1a 100%);
+  box-shadow: 0 1px 0 #c17e0d;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='scene-sidebar']
+  [data-mira-sidebar-close] {
+  background: linear-gradient(180deg, #fffefb 0%, #f8ecd5 100%);
+  border: 1.5px solid #dec69b;
+  color: #6b4c21;
+  border-radius: 10px;
+  box-shadow: 0 2px 0 #d4b988;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='scene-sidebar']
+  [data-mira-sidebar-close]:hover {
+  background: #fff6e0;
+  color: #4a310d;
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='scene-sidebar']
   [data-testid='scene-item'] {
   padding: 10px;
-  border: 1px solid transparent;
-  border-radius: 14px;
-  background: transparent;
-  box-shadow: none;
+  border: 1.5px solid #e6d6b8;
+  border-radius: 16px;
+  background: #fffcf4;
+  box-shadow:
+    0 2px 0 #dfd0b0,
+    0 4px 10px rgba(92, 62, 22, 0.05);
   transition:
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1),
     border-color 160ms ease,
-    background-color 160ms ease;
+    background-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='scene-sidebar']
   [data-testid='scene-item']:hover {
-  background: var(--mira-orbit-raised);
+  background: #fff8e8;
+  border-color: #d9b879;
+  transform: translateY(-1px);
+  box-shadow:
+    0 3px 0 #d5bc8a,
+    0 8px 16px rgba(92, 62, 22, 0.09);
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='scene-sidebar']
   [data-mira-scene-active='true'] {
-  border-color: var(--mira-orbit-cyan);
-  background: #f8efd7;
-  box-shadow: 0 0 14px #f3c65b14;
+  border: 2px solid #e4a120;
+  background: linear-gradient(180deg, #fff9e5 0%, #fcebc2 100%);
+  box-shadow:
+    0 3px 0 #c98510,
+    0 10px 22px rgba(199, 138, 22, 0.22);
+  --tw-ring-color: transparent;
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='scene-sidebar']
   [data-testid='scene-title'] {
-  color: var(--mira-orbit-muted);
+  color: #5b4a36;
   font-size: 13px;
-  line-height: 1.6;
+  font-weight: 700;
+  line-height: 1.55;
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='scene-sidebar']
   [data-mira-scene-active='true']
   [data-testid='scene-title'] {
-  color: var(--mira-orbit-cyan);
+  color: #573506;
+  font-weight: 800;
 }
 
 html[data-mira-student-theme='storybook']
@@ -185,8 +275,11 @@ html[data-mira-student-theme='storybook']
   > span:first-child {
   width: 22px;
   height: 22px;
-  color: var(--mira-orbit-cyan);
-  background: var(--mira-orbit-raised);
+  font-size: 11px;
+  font-weight: 800;
+  color: #77511e;
+  background: #efe1c4;
+  border: 1px solid #dec79e;
   box-shadow: none;
 }
 
@@ -196,14 +289,19 @@ html[data-mira-student-theme='storybook']
   > div:first-child
   > div
   > span:first-child {
-  color: var(--mira-orbit-text);
-  background: var(--mira-orbit-lime);
+  color: #3d2404;
+  background: linear-gradient(180deg, #fbd15b 0%, #efa81e 100%);
+  border-color: #c8830d;
+  box-shadow: 0 1.5px 0 #bc790a;
 }
 
 html[data-mira-student-theme='storybook'] [data-mira-course-thumbnail] {
-  color: #303b38;
+  color: #2c241e;
   color-scheme: light;
-  background: white;
+  background: #fffdf9;
+  border-radius: 10px;
+  border: 1px solid #e4d4b6;
+  overflow: hidden;
 }
 
 html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] {
@@ -238,7 +336,7 @@ html[data-mira-student-theme='storybook']
     [class*='bg-slate-'],
     [class*='from-white'],
     [class*='from-gray-']
-  ) {
+  ):not([data-mira-roundtable-layout]):not([data-mira-discussion-rail]):not([data-mira-playback-group]):not([data-mira-speech-card]):not([data-mira-input-mode]):not([data-mira-participant-scroll]):not([data-mira-avatar-label]):not([data-mira-bubble-control]):not([data-mira-control]):not([data-testid='roundtable-non-presentation-card']) {
   background-color: var(--mira-orbit-panel);
   background-image: none;
   border-color: var(--mira-orbit-line);
@@ -431,8 +529,8 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-c
   height: 64px;
   margin-block: 0;
   padding: 8px 12px;
-  border-bottom: 1px solid var(--mira-orbit-line);
-  background: var(--mira-orbit-panel);
+  border-bottom: 1.5px solid #dfcaa3;
+  background: linear-gradient(180deg, #f9f0de 0%, #f3e4c9 100%);
 }
 
 html[data-mira-student-theme='storybook']
@@ -470,9 +568,18 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='chat'] [data-mira-c
 }
 
 html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] > div,
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-roundtable-layout='standard'] {
+  background-color: #ecd9b7;
+  background-image: linear-gradient(180deg, #f3e4c7 0%, #e7d1aa 100%);
+  border-color: #d9bf91;
+  box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.72);
+  backdrop-filter: none;
+}
+
 html[data-mira-student-theme='storybook'] [data-mira-chrome='playback-controls'] {
-  background: var(--mira-orbit-panel);
-  border-color: var(--mira-orbit-line);
+  background: linear-gradient(180deg, #f5e8cf 0%, #ecdbb9 100%);
+  border-color: #d9bf91;
+  box-shadow: inset 0 1px 0 rgba(255, 253, 248, 0.78);
   backdrop-filter: none;
 }
 
@@ -654,35 +761,52 @@ html[data-mira-student-theme='storybook']
 /* Keep the action visible during playback, including on touch screens. The
  * upstream waveform and hover-only icon are not reliable action affordances. */
 html[data-mira-student-theme='storybook'] [data-mira-chrome] [data-mira-bubble-control] {
-  border-color: var(--mira-orbit-line);
-  color: var(--mira-orbit-cyan);
-  background: #eee4cf;
-  box-shadow: none;
+  border: 1px solid #d5971c;
+  color: #4f3104;
+  background: linear-gradient(180deg, #fde8ab 0%, #f6c754 100%);
+  box-shadow: 0 2px 0 #c68612;
 }
 
 html[data-mira-student-theme='storybook'] [data-mira-chrome] [data-mira-bubble-control] > svg {
   display: block;
   width: 14px;
   height: 14px;
-  color: var(--mira-orbit-cyan);
+  color: #4f3104;
   opacity: 1;
 }
 
 html[data-mira-student-theme='storybook'] [data-mira-chrome] [data-mira-bubble-control]:hover {
-  background: #e5d7ba;
+  background: linear-gradient(180deg, #fef0c2 0%, #f8d168 100%);
 }
 
 html[data-mira-student-theme='storybook'] [data-mira-chrome] [data-mira-audio-bars] {
   display: none;
 }
 
-/* Discussion rails: quiet surfaces, legible selected modes, and consistent avatar rings. */
+/* Discussion rails: warm honey-oak desk continuity, sunburst teacher halo & tactile 3D keys. */
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
   [data-mira-discussion-rail] {
-  background: var(--mira-orbit-panel);
-  border-color: var(--mira-orbit-line);
+  background: transparent;
+  border-color: rgba(196, 165, 114, 0.55);
   box-shadow: none;
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-discussion-rail='participants'] {
+  background: rgba(255, 251, 242, 0.42);
+  border-left: 1.5px dashed rgba(196, 165, 114, 0.58);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-discussion-rail='dock'] {
+  background: linear-gradient(180deg, #fffefb 0%, #faf0db 100%);
+  border: 1.5px solid #dbc294;
+  box-shadow:
+    0 3px 0 #d1b581,
+    0 10px 24px rgba(84, 56, 20, 0.16);
 }
 
 html[data-mira-student-theme='storybook']
@@ -692,44 +816,64 @@ html[data-mira-student-theme='storybook']
 }
 
 html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-input-mode] {
-  color: var(--mira-orbit-muted);
-  background: var(--mira-orbit-raised);
-  border: 1px solid var(--mira-orbit-line);
-  border-radius: 10px;
-  box-shadow: none;
+  color: #5d4017;
+  background: linear-gradient(180deg, #fffefb 0%, #f8edd5 100%);
+  border: 1.5px solid #dbc294;
+  border-radius: 14px;
+  box-shadow:
+    0 3px 0 #cfb37e,
+    0 6px 12px rgba(92, 62, 22, 0.1);
   transition:
+    transform 120ms cubic-bezier(0.23, 1, 0.32, 1),
     color 160ms ease,
     background-color 160ms ease,
-    border-color 160ms ease;
+    border-color 160ms ease,
+    box-shadow 160ms ease;
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
   [data-mira-input-mode]:not(:disabled):hover {
-  color: var(--mira-orbit-cyan);
-  border-color: var(--mira-orbit-cyan);
+  color: #462c08;
+  background: linear-gradient(180deg, #fffcf2 0%, #fcecc6 100%);
+  border-color: #d6a43e;
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 0 #caa561,
+    0 8px 16px rgba(92, 62, 22, 0.14);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-input-mode]:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #cfb37e;
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
   [data-mira-input-mode][data-active='true'] {
-  color: var(--mira-orbit-text);
-  background: var(--mira-orbit-lime);
-  border-color: var(--mira-orbit-cyan);
+  color: #3d2404;
+  background: linear-gradient(180deg, #fbd25c 0%, #efa920 100%);
+  border-color: #c7830d;
+  box-shadow:
+    0 3px 0 #b87609,
+    0 8px 16px rgba(199, 138, 22, 0.25);
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
   [data-mira-input-mode][data-active='true']:hover {
-  color: var(--mira-orbit-text);
-  background: #ecc05a;
+  color: #3d2404;
+  background: linear-gradient(180deg, #fde07d 0%, #f5b935 100%);
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
   [data-mira-input-mode]:disabled {
   color: var(--mira-orbit-muted);
-  background: var(--mira-orbit-panel);
+  background: rgba(255, 252, 245, 0.55);
+  box-shadow: none;
   opacity: 0.45;
 }
 
@@ -743,22 +887,35 @@ html[data-mira-student-theme='storybook']
 }
 
 html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-avatar-ring] {
-  border-color: var(--mira-orbit-line);
-  box-shadow: none;
+  border-color: #d8be90;
+  box-shadow: 0 2px 6px rgba(92, 62, 22, 0.1);
+}
+
+html[data-mira-student-theme='storybook']
+  [data-mira-chrome='discussion']
+  [data-mira-discussion-rail='teacher']
+  [data-mira-avatar-ring] {
+  border-width: 2.5px;
+  border-color: #efa922;
+  box-shadow:
+    0 0 0 4px rgba(244, 189, 65, 0.28),
+    0 6px 14px rgba(138, 90, 25, 0.16);
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
   [data-mira-avatar-ring='active'] {
-  border-color: var(--mira-orbit-lime);
-  box-shadow: 0 0 0 3px rgba(244, 189, 65, 0.24);
+  border-color: #e89f18;
+  box-shadow:
+    0 0 0 4px rgba(244, 189, 65, 0.34),
+    0 6px 14px rgba(199, 138, 22, 0.22);
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
   [data-mira-avatar-ring='cue'] {
   border-color: var(--mira-orbit-lime);
-  box-shadow: 0 0 0 3px rgba(244, 189, 65, 0.2);
+  box-shadow: 0 0 0 4px rgba(244, 189, 65, 0.26);
 }
 
 html[data-mira-student-theme='storybook']
@@ -769,17 +926,21 @@ html[data-mira-student-theme='storybook']
 }
 
 html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-avatar-label] {
-  color: var(--mira-orbit-muted);
-  background: transparent;
-  border-color: var(--mira-orbit-line);
-  box-shadow: none;
+  color: #5c3e12;
+  background: #fffbf0;
+  border: 1px solid #dcc498;
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-weight: 700;
+  box-shadow: 0 1px 0 #d5bc8d;
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
   [data-mira-avatar-label][data-active='true'] {
-  color: var(--mira-orbit-cyan);
-  border-color: #78674740;
+  color: #4f2f04;
+  background: #fdf0cc;
+  border-color: #e2a428;
 }
 
 html[data-mira-student-theme='storybook']
@@ -906,27 +1067,36 @@ html[data-mira-student-theme='storybook']
   background: var(--mira-orbit-lime);
 }
 
-/* Every speaker uses a warm, readable bubble, independent of upstream role colors. */
+/* WarmSight Storybook Dialogue Ribbon */
 html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-mira-speech-card] {
   color: var(--mira-orbit-text);
-  background: var(--mira-orbit-speech-teacher);
-  border-color: var(--mira-orbit-speech-line);
-  border-radius: 16px;
-  box-shadow: 0 4px 14px rgba(125, 97, 52, 0.08);
+  background: linear-gradient(180deg, #fffefb 0%, #fff7e6 100%);
+  border: 1.5px solid #e1c58e;
+  border-left: 4px solid #f0b024;
+  border-radius: 20px;
+  box-shadow:
+    0 3px 0 #dbc08b,
+    0 8px 20px rgba(96, 66, 22, 0.1);
   backdrop-filter: none;
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
   [data-mira-speech-card='agent'] {
-  background: var(--mira-orbit-speech-agent);
-  border-color: #c9d3c3;
+  background: linear-gradient(180deg, #f9fdfb 0%, #eaf6ef 100%);
+  border-color: #bdd8c7;
+  border-left: 4px solid var(--mira-orbit-sage);
+  box-shadow:
+    0 3px 0 #b1cfbc,
+    0 8px 18px rgba(46, 107, 80, 0.09);
 }
 
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
   [data-mira-speech-card='user'] {
-  background: var(--mira-orbit-speech-user);
+  background: linear-gradient(180deg, #fffdf4 0%, #fceec9 100%);
+  border-color: #e4c177;
+  border-left: 4px solid #e09915;
 }
 
 html[data-mira-student-theme='storybook']
@@ -1342,14 +1512,15 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome] {
   }
 }
 
-/* The classroom shares the paper desk with the schoolbag. These are player
- * surfaces only: authored slides, exercises and whiteboard keep their colors. */
+/* The classroom shares the sunlit oak studio desk with the schoolbag. These are
+ * player surfaces only: authored slides, exercises and whiteboard keep their colors. */
 html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] {
   height: 48px;
   min-height: 48px;
   padding-inline: 24px;
-  background: var(--mira-orbit-space);
-  border-bottom: 1px solid var(--mira-orbit-line-soft);
+  background: linear-gradient(180deg, #fdf8ec 0%, #f6ead4 100%);
+  border-bottom: 1.5px solid #e0cca8;
+  box-shadow: 0 2px 10px rgba(96, 68, 28, 0.05);
 }
 html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] > div > div {
   flex-direction: row;
@@ -1358,24 +1529,28 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] > div > di
 }
 html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] h1 {
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--mira-orbit-text);
+  letter-spacing: -0.01em;
 }
 html[data-mira-student-theme='storybook'] [data-mira-chrome='header'] span {
-  color: var(--mira-orbit-cyan);
-  background: var(--mira-orbit-raised);
-  border: 1px solid var(--mira-orbit-line);
+  color: #633d06;
+  background: linear-gradient(180deg, #fde8b2 0%, #f6d076 100%);
+  border: 1px solid #d99d29;
   border-radius: 999px;
-  padding: 2px 9px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  padding: 2px 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 1.5px 0 #d29420;
 }
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='scene-sidebar']
   [data-mira-scene-active='true'] {
-  border-color: #e5c063;
-  background: var(--mira-orbit-lime-wash);
-  box-shadow: 0 2px 10px rgba(199, 138, 22, 0.1);
+  border: 2px solid #e4a120;
+  background: linear-gradient(180deg, #fff9e5 0%, #fcebc2 100%);
+  box-shadow:
+    0 3px 0 #c98510,
+    0 10px 22px rgba(199, 138, 22, 0.22);
 }
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
@@ -1451,20 +1626,22 @@ html[data-mira-student-theme='storybook']
   [data-mira-discussion-rail] {
   border: 0;
 }
-html[data-mira-student-theme='storybook'] [data-testid='roundtable-non-presentation-card'] {
+html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-testid='roundtable-non-presentation-card'] {
   border: 0;
   border-radius: 0;
   background: transparent;
+  background-color: transparent;
+  background-image: none;
   padding-inline: 12px;
 }
 html[data-mira-student-theme='storybook']
   [data-mira-roundtable-layout='standard']
   [data-mira-discussion-rail='participants'] {
   width: 216px;
-  padding-block: 8px;
+  padding-block: 2px;
 }
 html[data-mira-student-theme='storybook'] [data-mira-participant-input] {
-  gap: 12px;
+  gap: 10px;
 }
 html[data-mira-student-theme='storybook'] [data-mira-input-modes] {
   flex-direction: row;
@@ -1474,15 +1651,21 @@ html[data-mira-student-theme='storybook'] [data-mira-user-avatar] {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 html[data-mira-student-theme='storybook'] [data-mira-user-name] {
   max-width: 84px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--mira-orbit-muted);
-  font-size: 11px;
+  color: #5c3e12;
+  background: #fffbf0;
+  border: 1px solid #dcc498;
+  border-radius: 999px;
+  padding: 0 7px;
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 700;
 }
 html[data-mira-student-theme='storybook']
   [data-mira-chrome='discussion']
@@ -1754,6 +1937,13 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-
  * is an explicit overlay; typing and recording never resize the activity. */
 [data-mira-compact-discussion-toggle] { display: none; }
 @media (max-width: 640px), (min-width: 641px) and (max-height: 500px) {
+  html[data-mira-student-theme='storybook'] [data-mira-canvas-surround] > div,
+  html[data-mira-student-theme='storybook'] .interactive-iframe-viewport {
+    border: 0 !important;
+    outline: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
   [data-mira-classroom-root]:not(:fullscreen) [data-mira-chrome='header'] {
     height: 48px; min-height: 48px; padding: 0 8px; gap: 8px; flex-shrink: 0; border-block: 0;
   }
@@ -1946,35 +2136,103 @@ html[data-mira-student-theme='storybook'] [data-mira-chrome='discussion'] [data-
   html[data-mira-student-theme='storybook']
     [data-mira-roundtable-layout='standard']
     [data-mira-chrome='playback-controls'] {
-    min-height: 40px;
-    padding-block: 4px;
-    gap: 4px;
+    min-height: 46px;
+    padding-block: 5px;
+    padding-inline: 12px;
+    gap: 8px;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-mira-chrome='playback-controls']
+    > div:first-child {
+    padding: 2px 10px 2px 4px;
+    gap: 6px;
+    border-radius: 999px;
+    border: 1.5px solid #dec69b;
+    background: linear-gradient(180deg, #fffefb 0%, #faf0db 100%);
+    box-shadow: 0 2px 0 #d4b988;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-mira-chrome='playback-controls']
+    > div:first-child
+    > span {
+    color: #5c3e12;
+    font-size: 12px;
+    font-weight: 800;
   }
 
   html[data-mira-student-theme='storybook']
     [data-mira-chrome='playback-controls']
     [data-mira-playback-group] {
-    min-height: 32px;
-    height: 32px;
-    padding-inline: 4px;
-    gap: 0;
-    border-radius: 10px;
-    border: 1px solid var(--mira-orbit-line);
-    background: var(--mira-orbit-raised);
+    min-height: 36px;
+    height: 36px;
+    padding-inline: 8px;
+    gap: 2px;
+    border-radius: 999px;
+    border: 1.5px solid #dbc294;
+    background: linear-gradient(180deg, #fffefb 0%, #faf0db 100%);
+    box-shadow:
+      0 3px 0 #d1b581,
+      0 6px 16px rgba(96, 66, 22, 0.12);
   }
 
   html[data-mira-student-theme='storybook']
     [data-mira-chrome='playback-controls']
-    > :is(div:first-child, div:last-child) {
+    button[data-mira-control='toolbar'] {
+    border-radius: 999px;
+    color: #6b4d24;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-mira-chrome='playback-controls']
+    button[data-mira-control='toolbar']:hover:not(:disabled) {
+    background: #f6e6c3;
+    color: #462c08;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-mira-chrome='playback-controls']
+    button[data-mira-control='toolbar'][data-toolbar-control='play'],
+  html[data-mira-student-theme='storybook']
+    [data-mira-chrome='playback-controls']
+    button[data-mira-control='toolbar'][data-toolbar-control='play'][data-mira-control-active='true'] {
+    border-radius: 999px;
+    background-color: #f4b632;
+    background-image: linear-gradient(180deg, #fbd25c 0%, #f0ac22 100%);
+    border-color: #c98610;
+    color: #3d2404;
+    box-shadow:
+      0 2px 0 #be7b0b,
+      0 4px 10px rgba(199, 138, 22, 0.28);
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-mira-chrome='playback-controls']
+    button[data-mira-control='toolbar'][data-toolbar-control='play']:hover:not(:disabled) {
+    background-color: #f6c042;
+    background-image: linear-gradient(180deg, #fde07d 0%, #f5b935 100%);
+    color: #3d2404;
+  }
+
+  html[data-mira-student-theme='storybook']
+    [data-mira-chrome='playback-controls']
+    > div:last-child {
+    padding: 2px 4px;
     gap: 2px;
+    border-radius: 999px;
+    border: 1.5px solid #dec69b;
+    background: linear-gradient(180deg, #fffefb 0%, #faf0db 100%);
+    box-shadow: 0 2px 0 #d4b988;
   }
 
   html[data-mira-student-theme='storybook']
     [data-mira-chrome='playback-controls']
     [data-mira-indicator='toolbar-divider'] {
-    height: 12px;
-    margin-inline: 3px;
-    opacity: 0.7;
+    height: 14px;
+    margin-inline: 4px;
+    background: #dec69b;
+    opacity: 0.9;
   }
 
   html[data-mira-student-theme='storybook'] [data-mira-chrome] [data-mira-discussion-action] {
