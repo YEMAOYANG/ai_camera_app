@@ -51,7 +51,16 @@ export function HomeworkInvitation({ compact = false }: { compact?: boolean }) {
         <p>上传的作业准备好后，老师会在这里陪你讲题、再试一试。</p>
         <Button asChild><Link href="/learning"><Backpack />回到书包</Link></Button>
       </div>
-      : <><HomeworkCollection records={records.slice(0, compact ? 1 : 50)} compact={compact} />{compact && pending && pending.length > 1 && <Button asChild size="compact" variant="quiet"><Link href="/learning/homework">其他作业<ArrowRight /></Link></Button>}</>}
+      : <>{!compact && <div className="studio-station-banner">
+        <div className="studio-station-banner-art">
+          <Image src="/images/studio/homework-desk-hero.webp" alt="" width={600} height={375} />
+        </div>
+        <div className="studio-station-banner-copy">
+          <span className="studio-station-eyebrow">作业小台灯</span>
+          <h2>老师陪你一起把错题弄明白</h2>
+          <p>先看原题、听老师讲思路，再自己动手改一遍，错题就能真正掌握。</p>
+        </div>
+      </div>}<HomeworkCollection records={records.slice(0, compact ? 1 : 50)} compact={compact} />{compact && pending && pending.length > 1 && <Button asChild size="compact" variant="quiet"><Link href="/learning/homework">其他作业<ArrowRight /></Link></Button>}</>}
   </section>;
 }
 
@@ -201,10 +210,10 @@ export function HomeworkActivity({ id, initialData, initialItemId, onBackToOverv
     {error && <p role="alert" className="learning-review-error">{error}<Button variant="quiet" size="compact" onClick={() => void refresh()}><RefreshCw />刷新</Button></p>}
     {!submission ? <p role="status">正在打开老师的订正课…</p>
       : availability === "clear" ? <div className="learning-review-rest learning-review-rest--studio"><div className="studio-state-banner studio-state-banner--celebration"><Image src="/images/studio/review-complete-hero.webp" alt="" width={440} height={330} /></div><Check className="learning-review-state-icon" /><h2>{homeworkAvailabilityLabels.clear}</h2><p>老师已检查这份作业，结果已经保存。</p><Button asChild><Link href="/learning"><Backpack />回到书包</Link></Button></div>
-      : availability === "self_reported" && !showingSavedAnswer ? <div className="learning-review-rest"><PencilLine className="learning-review-state-icon" /><h2>纸上订正标记已保存</h2><p>老师还没核对新答案，复习时再试试；也可以回到原作业继续订正。</p>{onBackToOverview && <Button size="compact" variant="secondary" onClick={onBackToOverview}><ArrowLeft />看原作业</Button>}</div>
-      : availability === "completed_partial" && !showingSavedAnswer ? <div className="learning-review-rest"><Check className="learning-review-state-icon" /><h2>可订正的 {submission.summary.corrected} 道题完成啦</h2><p>另外 {(submission.originalSummary?.unsupported ?? 0) + (submission.studentSummary?.unsupportedCorrection ?? 0)} 道题的原题讲解尚未准备好，尚未计作订正或全对。</p><p>你和老师一起完成的记录已保存，家长也能看到。</p><Button asChild><Link href="/learning"><Backpack />回到书包</Link></Button></div>
-      : availability === "completed" && !showingSavedAnswer ? <div className="learning-review-rest"><Check className="learning-review-state-icon" /><h2>这次订正完成啦</h2><p>你和老师一起完成的记录已保存，家长也能看到。</p><Button asChild><Link href="/learning"><Backpack />回到书包</Link></Button></div>
-      : !question || !ready ? <div className="learning-review-rest"><SubjectPicture subject="math" /><h2>{homeworkAvailabilityLabels[availability ?? "unavailable"]}</h2><p>{availability === "needs_check" ? "原作业已保存。可以回到原作业，选择原题请老师讲解。" : processing ? "照片已收到，老师准备好后，会在这里陪你讲解和作答。" : availability === "unsupported" ? "原作业已保存，这道原题的讲解还没准备好。" : "这份作业的图片或声音尚未准备好，再看看准备情况。"}</p><div className="learning-review-actions">{onBackToOverview && <Button size="compact" variant="secondary" onClick={onBackToOverview}><ArrowLeft />看原作业</Button>}<Button onClick={() => void refresh()}><RefreshCw />再看看</Button><Button asChild variant="secondary"><Link href="/learning"><Backpack />回到书包</Link></Button></div></div>
+      : availability === "self_reported" && !showingSavedAnswer ? <div className="learning-review-rest learning-review-rest--studio"><div className="studio-state-banner"><Image src="/images/studio/homework-desk-hero.webp" alt="" width={440} height={330} /></div><PencilLine className="learning-review-state-icon" /><h2>纸上订正标记已保存</h2><p>老师还没核对新答案，复习时再试试；也可以回到原作业继续订正。</p>{onBackToOverview && <Button size="compact" variant="secondary" onClick={onBackToOverview}><ArrowLeft />看原作业</Button>}</div>
+      : availability === "completed_partial" && !showingSavedAnswer ? <div className="learning-review-rest learning-review-rest--studio"><div className="studio-state-banner studio-state-banner--celebration"><Image src="/images/studio/review-complete-hero.webp" alt="" width={440} height={330} /></div><Check className="learning-review-state-icon" /><h2>可订正的 {submission.summary.corrected} 道题完成啦</h2><p>另外 {(submission.originalSummary?.unsupported ?? 0) + (submission.studentSummary?.unsupportedCorrection ?? 0)} 道题的原题讲解尚未准备好，尚未计作订正或全对。</p><p>你和老师一起完成的记录已保存，家长也能看到。</p><Button asChild><Link href="/learning"><Backpack />回到书包</Link></Button></div>
+      : availability === "completed" && !showingSavedAnswer ? <div className="learning-review-rest learning-review-rest--studio"><div className="studio-state-banner studio-state-banner--celebration"><Image src="/images/studio/review-complete-hero.webp" alt="" width={440} height={330} /></div><Check className="learning-review-state-icon" /><h2>这次订正完成啦</h2><p>你和老师一起完成的记录已保存，家长也能看到。</p><Button asChild><Link href="/learning"><Backpack />回到书包</Link></Button></div>
+      : !question || !ready ? <div className="learning-review-rest learning-review-rest--studio"><div className="studio-state-banner"><Image src="/images/studio/homework-desk-hero.webp" alt="" width={440} height={330} /></div><SubjectPicture subject="math" /><h2>{homeworkAvailabilityLabels[availability ?? "unavailable"]}</h2><p>{availability === "needs_check" ? "原作业已保存。可以回到原作业，选择原题请老师讲解。" : processing ? "照片已收到，老师准备好后，会在这里陪你讲解和作答。" : availability === "unsupported" ? "原作业已保存，这道原题的讲解还没准备好。" : "这份作业的图片或声音尚未准备好，再看看准备情况。"}</p><div className="learning-review-actions">{onBackToOverview && <Button size="compact" variant="secondary" onClick={onBackToOverview}><ArrowLeft />看原作业</Button>}<Button onClick={() => void refresh()}><RefreshCw />再看看</Button><Button asChild variant="secondary"><Link href="/learning"><Backpack />回到书包</Link></Button></div></div>
       : question.answerMode === "paper_box" ? <>
         <HomeworkOriginalQuestion submission={submission} item={question} />
         {question.tutorAvailable && onTutor && <Button size="compact" variant="secondary" disabled={busy} onClick={() => { voice.stop(); onTutor(question.id); }}><Volume2 />听原题讲解</Button>}

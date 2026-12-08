@@ -36,28 +36,28 @@ body:has(.schoolbag-shell) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   max-width: none;
-  height: 76px;
-  padding: 0 max(36px, calc((100% - 1340px) / 2));
-  background: rgba(253, 248, 238, 0.88);
+  height: 54px;
+  padding: 0 max(28px, calc((100% - 1340px) / 2));
+  background: rgba(253, 248, 238, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(227, 217, 200, 0.5);
+  border-bottom: 1px solid rgba(227, 214, 190, 0.65);
   box-shadow: none;
 }
 
 .schoolbag-shell .schoolbag-header-start {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
   min-width: 0;
 }
 
 .schoolbag-shell .schoolbag-brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 8px;
   text-decoration: none;
   color: var(--mira-ink);
   flex: none;
@@ -66,18 +66,18 @@ body:has(.schoolbag-shell) {
 .schoolbag-shell .schoolbag-brand > span.schoolbag-brand-mark {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   padding: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   background: transparent;
   border: 0;
   box-shadow: none;
 }
 
 .schoolbag-shell .schoolbag-brand-mark img {
-  width: 42px;
-  height: 42px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
 }
 
@@ -86,7 +86,7 @@ body:has(.schoolbag-shell) {
   align-items: baseline;
   gap: 6px;
   font-family: var(--font-mira-sans);
-  font-size: 21px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.01em;
   color: #1e343b;
@@ -95,7 +95,7 @@ body:has(.schoolbag-shell) {
 .schoolbag-desk-owner {
   font-style: normal;
   font-weight: 600;
-  font-size: 18px;
+  font-size: 15px;
   color: #34484d;
   letter-spacing: 0.01em;
 }
@@ -108,15 +108,15 @@ body:has(.schoolbag-shell) {
 .schoolbag-shell .schoolbag-context-nav a {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 42px;
-  padding: 0 16px;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 13px;
   border-radius: 999px;
   background: #fffdf9;
-  border: 1px solid #e3d8c4;
-  box-shadow: 0 3px 0 rgba(217, 203, 180, 0.7), 0 6px 14px rgba(35, 55, 62, 0.06);
+  border: 1px solid #e1d3ba;
+  box-shadow: 0 2px 0 rgba(214, 198, 170, 0.72), 0 4px 10px rgba(35, 55, 62, 0.05);
   color: #23373e;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -124,39 +124,39 @@ body:has(.schoolbag-shell) {
 }
 
 .schoolbag-shell .schoolbag-context-nav a svg {
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
 }
 
 .schoolbag-shell .schoolbag-account {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 12px;
+  gap: 10px;
 }
 
 .schoolbag-shell .schoolbag-rest {
   border-radius: 999px;
-  min-height: 40px;
-  padding: 0 16px;
-  background: rgba(242, 233, 217, 0.9);
-  border: 1px solid rgba(220, 207, 184, 0.85);
+  min-height: 34px;
+  padding: 0 13px;
+  background: rgba(242, 233, 217, 0.92);
+  border: 1px solid rgba(218, 202, 175, 0.88);
   color: #24373e;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 2px 0 rgba(208, 193, 168, 0.65);
+  box-shadow: 0 2px 0 rgba(206, 190, 162, 0.68);
 }
 
 .schoolbag-shell .schoolbag-settings .mira-disclosure-trigger {
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 34px;
+  padding: 0 13px;
   border-radius: 999px;
-  background: rgba(242, 233, 217, 0.9);
-  border: 1px solid rgba(220, 207, 184, 0.85);
+  background: rgba(242, 233, 217, 0.92);
+  border: 1px solid rgba(218, 202, 175, 0.88);
   color: #24373e;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 2px 0 rgba(208, 193, 168, 0.65);
+  box-shadow: 0 2px 0 rgba(206, 190, 162, 0.68);
 }
 
 .schoolbag-shell .schoolbag-settings .mira-disclosure-content {
@@ -571,8 +571,8 @@ body:has(.schoolbag-shell) {
   -webkit-backdrop-filter: none;
   border-bottom: 0;
   box-shadow: none;
-  height: clamp(76px, 8.5svh, 96px);
-  padding: clamp(14px, 1.8svh, 24px) max(36px, calc((100% - 1340px) / 2)) 0;
+  height: 58px;
+  padding: 6px max(28px, calc((100% - 1340px) / 2)) 0;
 }
 
 .schoolbag-home .schoolbag-main {
@@ -2884,12 +2884,40 @@ body:has(.schoolbag-shell) {
   background-position: center, center 64%;
 }
 
+.textbook-classroom .schoolbag-header {
+  height: 44px;
+  padding: 0 20px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fbf3e3 100%);
+  border-bottom: 1px solid #e3d2b4;
+}
+
+.textbook-classroom .schoolbag-brand > span.schoolbag-brand-mark {
+  width: 28px;
+  height: 28px;
+}
+
+.textbook-classroom .schoolbag-brand-mark img {
+  width: 28px;
+  height: 28px;
+}
+
+.textbook-classroom .schoolbag-brand strong {
+  font-size: 16.5px;
+}
+
+.textbook-classroom .schoolbag-context-nav a,
+.textbook-classroom .schoolbag-rest {
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
 .textbook-classroom .textbook-classroom-frame {
-  height: calc(100dvh - 76px);
+  height: calc(100dvh - 44px);
 }
 
 .textbook-classroom .textbook-classroom-stage--section {
-  height: calc(100dvh - 76px);
+  height: calc(100dvh - 44px);
 }
 
 .textbook-classroom-loading-overlay {
@@ -3232,18 +3260,178 @@ body:has(.schoolbag-shell) {
   background: linear-gradient(90deg, #df624b 0%, #f4bd41 38%, #3c8867 72%, #3479a6 100%);
 }
 
+/* Full OpenMAIC Classroom (/lesson/[taskId]/classroom) & Legacy Classroom Chrome */
+.full-openmaic-shell {
+  grid-template-rows: 44px minmax(0, 1fr);
+  background: #fcf6e8;
+}
+
+.full-openmaic-toolbar {
+  min-height: 44px;
+  height: 44px;
+  padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+  gap: 14px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fbf3e3 100%);
+  border-bottom: 1px solid #e3d2b4;
+  box-shadow: none;
+}
+
+.full-openmaic-back {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: #fffdf9;
+  border: 1px solid #e1d3ba;
+  box-shadow: 0 2px 0 rgba(214, 198, 170, 0.72);
+  color: #23373e;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.full-openmaic-brand {
+  gap: 10px;
+}
+
+.full-openmaic-mark img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.full-openmaic-context span {
+  color: #875817;
+  background: #fdf0cc;
+  border: 1px solid #e2c27e;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.full-openmaic-context strong {
+  color: #2c241e;
+  font-size: 14.5px;
+  font-weight: 800;
+}
+
+.full-openmaic-stage {
+  background: #fcf6e8;
+}
+
+.full-openmaic-stage__loading {
+  background-color: #f8f1e2;
+  background-image:
+    linear-gradient(180deg, rgba(253, 249, 241, 0.72) 0%, rgba(246, 234, 211, 0.45) 100%),
+    url("/images/studio/desk-home-bg.webp");
+  background-size: cover, cover;
+  background-position: center, center 64%;
+  color: #2c241e;
+}
+
+.full-openmaic-loading-card,
+.classroom-preparing-card {
+  width: min(100%, 480px);
+  padding: 20px 22px 26px;
+  border-radius: 28px;
+  background: rgba(255, 253, 249, 0.97);
+  border: 1.5px solid #e7dcc8;
+  box-shadow: 0 8px 0 rgba(217, 200, 172, 0.78), 0 24px 52px rgba(45, 32, 16, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.classroom-preparing-state {
+  background-color: #f8f1e2;
+  background-image:
+    linear-gradient(180deg, rgba(253, 249, 241, 0.72) 0%, rgba(246, 234, 211, 0.45) 100%),
+    url("/images/studio/desk-home-bg.webp");
+  background-size: cover, cover;
+  background-position: center, center 64%;
+}
+
 .classroom-header {
-  background: rgba(253, 248, 238, 0.92);
+  min-height: 52px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fbf3e3 100%);
   backdrop-filter: blur(10px);
-  border-bottom: 1.5px solid rgba(227, 214, 190, 0.8);
+  border-bottom: 1.5px solid #e3d2b4;
 }
 
 .classroom-scene-rail,
 .classroom-teacher,
 .classroom-controls {
-  background: rgba(255, 253, 249, 0.96);
-  border-color: #e6dac4;
-  box-shadow: 0 6px 0 rgba(217, 200, 172, 0.65), 0 14px 30px rgba(45, 32, 16, 0.08);
+  background: linear-gradient(180deg, #fffdf8 0%, #f8eedb 100%);
+  border-color: #dec8a0;
+  border-radius: 22px;
+  box-shadow: 0 5px 0 rgba(214, 194, 158, 0.72), 0 14px 30px rgba(84, 56, 20, 0.08);
+}
+
+.classroom-scene-button {
+  border-radius: 14px;
+  border: 1.5px solid #e6d6b8;
+  background: #fffcf4;
+}
+
+.classroom-scene-button.is-active {
+  border-color: #e4a120;
+  background: linear-gradient(180deg, #fff9e5 0%, #fcebc2 100%);
+  box-shadow: 0 3px 0 #c98510;
+}
+
+.classroom-speech-bubble {
+  background: linear-gradient(180deg, #fffefb 0%, #fff7e6 100%);
+  border: 1.5px solid #e1c58e;
+  border-left: 4px solid #f0b024;
+  border-radius: 18px;
+}
+
+/* Homework Paper Overview, Zoom Explorer, Digit Keypad & Completion Polish */
+.homework-workspace .homework-overview-card,
+.homework-workspace .homework-paper-item,
+.homework-workspace .homework-question-card,
+.homework-tutor-paper-completion {
+  border-radius: 22px;
+  background: rgba(255, 253, 249, 0.97);
+  border: 1.5px solid #e6d7bd;
+  box-shadow: 0 5px 0 rgba(217, 200, 172, 0.72), 0 12px 26px rgba(45, 32, 16, 0.08);
+}
+
+.homework-teacher {
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fffefb 0%, #faf0db 100%);
+  border: 1.5px solid #e1c89a;
+  box-shadow: 0 5px 0 rgba(214, 193, 154, 0.72), 0 12px 26px rgba(84, 56, 20, 0.08);
+}
+
+.homework-answer-form {
+  padding: 20px 22px;
+  border-radius: 24px;
+  background: rgba(255, 253, 249, 0.97);
+  border: 1.5px solid #e6d7bd;
+  box-shadow: 0 5px 0 rgba(217, 200, 172, 0.72);
+}
+
+.homework-digit-choices button {
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fffefb 0%, #f8edd5 100%);
+  border: 1.5px solid #dbc294;
+  box-shadow: 0 3px 0 #cfb37e, 0 5px 10px rgba(84, 56, 20, 0.08);
+  font-weight: 800;
+  color: #2c241e;
+}
+
+.homework-review-dialog {
+  border-radius: 26px;
+  border: 2px solid #dec8a0;
+  background: #fcf6e8;
+  box-shadow: 0 24px 64px rgba(45, 32, 16, 0.28);
+}
+
+.homework-review-dialog::backdrop {
+  background: rgba(44, 36, 30, 0.45);
+  backdrop-filter: blur(6px);
 }
 
 /* ----------------------------------------------------------------------------
@@ -3366,8 +3554,12 @@ body:has(.schoolbag-shell) {
 
 @media (max-width: 768px) {
   .schoolbag-shell .schoolbag-header {
-    height: 68px;
-    padding: 0 18px;
+    height: 52px;
+    padding: 0 16px;
+  }
+  .textbook-classroom .schoolbag-header {
+    height: 46px;
+    padding: 0 14px;
   }
   .schoolbag-desk-owner {
     display: none;
@@ -3444,7 +3636,7 @@ body:has(.schoolbag-shell) {
   }
   .textbook-classroom .textbook-classroom-frame,
   .textbook-classroom .textbook-classroom-stage--section {
-    height: calc(100dvh - 68px);
+    height: calc(100dvh - 46px);
   }
 }
 

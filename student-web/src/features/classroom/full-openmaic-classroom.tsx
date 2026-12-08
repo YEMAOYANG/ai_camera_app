@@ -1,10 +1,10 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, BookOpen } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 
 import { DocumentLink } from "@/components/navigation/document-link";
-import { MiraMark } from "@/components/student/mira-mark";
 import { Button } from "@/components/ui/button";
 import type { LearningStartResponse } from "@/lib/contracts/learning";
 import type { OpenMaicFormalRuntimeLaunch } from "@/lib/contracts/openmaic-runtime";
@@ -23,13 +23,19 @@ export function FullOpenMaicClassroom({
   if (missing.length > 0) {
     return (
       <main id="main-content" className="mira-ui-surface classroom-preparing-state">
-        <p>课程制作中</p>
-        <h1>完整互动课堂制作未完成</h1>
-        <span>还有课堂内容或互动能力没有通过检查，准备好后就会自动开放。</span>
-        <div>
-          <Button asChild>
-            <DocumentLink href="/learning">看看其他课程</DocumentLink>
-          </Button>
+        <div className="classroom-preparing-card">
+          <div className="studio-classroom-art">
+            <Image src="/images/studio/classroom-opening-book.webp" alt="" width={600} height={338} />
+            <span className="studio-classroom-art-badge" aria-hidden="true"><BookOpen className="textbook-classroom-state-icon" /></span>
+          </div>
+          <p>课程制作中</p>
+          <h1>完整互动课堂制作未完成</h1>
+          <span>还有课堂内容或互动能力没有通过检查，准备好后就会自动开放。</span>
+          <div>
+            <Button asChild>
+              <DocumentLink href="/learning">看看其他课程</DocumentLink>
+            </Button>
+          </div>
         </div>
       </main>
     );
@@ -47,12 +53,12 @@ export function FullOpenMaicClassroom({
           className="focus-ring full-openmaic-back"
           aria-label="返回课程列表"
         >
-          <ArrowLeft className="size-5" aria-hidden="true" />
+          <ArrowLeft className="size-4" aria-hidden="true" />
           <span>返回课程列表</span>
         </DocumentLink>
         <div className="full-openmaic-brand">
-          <div className="full-openmaic-mark">
-            <MiraMark compact />
+          <div className="full-openmaic-mark" role="img" aria-label="Mira 学习空间">
+            <Image src="/images/brand/nuantong-logo-mark.png" alt="" width={28} height={28} aria-hidden="true" />
           </div>
           <span className="full-openmaic-brand-divider" aria-hidden="true" />
           <span className="full-openmaic-context">
@@ -64,8 +70,14 @@ export function FullOpenMaicClassroom({
       <section className="full-openmaic-stage" aria-label={`${start.lesson.title}课堂内容`}>
         {!frameLoaded ? (
           <div className="full-openmaic-stage__loading" aria-live="polite">
-            <span />
-            正在请老师进入课堂…
+            <div className="full-openmaic-loading-card">
+              <div className="studio-classroom-art">
+                <Image src="/images/studio/classroom-opening-book.webp" alt="" width={600} height={338} />
+                <span className="studio-classroom-art-badge" aria-hidden="true"><BookOpen className="textbook-classroom-state-icon" /></span>
+              </div>
+              <p>正在请老师进入课堂…</p>
+              <div className="student-session-progress" aria-hidden="true"><i /></div>
+            </div>
           </div>
         ) : null}
         {/* The origin is pinned by the BFF and by the route Permissions-Policy.
